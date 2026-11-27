@@ -1,0 +1,10 @@
+status undone
+depends client.testing.render-capture
+fact The shore texture index locates BeachWave in bank 0003/bt000000.bin. [1]
+rule Paint a tileable translucent foam strip for shallow coastline and ship wakes using a muted palette. In the SDL3 capture place adjacent copies across dark water and inspect seams and alpha edges.
+output assets/water/shore-foam.png
+ref [1] resources.uwo-extracted/environment/sky-and-shore.tsv | BeachWave, texture ending in 0000000052-000.png
+ref [2] resources.uwo-extracted/groups/containers/0003/bt000000.bin/cda3190ee11627de0099/textures/0000000052-000.png | first indexed BeachWave texture
+ref [3] resources.dredge-reference/WaveMask.png | game assets environment mask preview
+ref [4] resources.dredge-reference/sources.txt | WaveMask Texture2D path ID -1044810058708785654
+test ShoreFoam_should_blend_cleanly_when_tiled_over_dark_water

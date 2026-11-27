@@ -1,0 +1,7 @@
+status undone
+depends server.crew.aide-post, server.quest.clue-sequence
+fact The navigator trait quest includes an eighty-day voyage to Hawaii with an Oceanic language requirement. The lookout variant instead requires naval combat. [1]
+rule Bind the aide and target trait at acceptance. Validate the particular objective and its deadline, and unlock only that aide's matching cap at report.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=AdjutantLimitbreak/table, navigator Hawaii and lookout naval battle rows
+test AideTraitCap_should_unlock_navigator_when_hawaii_objective_is_met
+test AideTraitCap_should_keep_cap_when_eighty_day_deadline_has_passed

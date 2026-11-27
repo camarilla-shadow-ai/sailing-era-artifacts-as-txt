@@ -1,0 +1,10 @@
+status undone
+depends server.quest.clue-sequence
+fact The Copernicus biography opens with a chapter on studying in Italy. [1]
+rule Unlock a biography chapter only after its documented prior chapter and clue conditions. Store completed chapters by biography and ordinal. Add an original journal entry on completion and retain the old entries when a new chapter opens.
+rule On completing the final chapter, unlock its listed skill-cap extension for that captain.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=TheLivesOfHeros/NicolausCopernicus, #d50d19b1
+ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/21001.html | Biography, completion bonus
+test BiographyChapter_should_append_italian_study_when_first_chapter_completes
+test BiographyChapter_should_withhold_later_chapter_when_prerequisite_is_missing
+test BiographyChapter_should_extend_mapped_skill_cap_when_last_chapter_finishes

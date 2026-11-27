@@ -1,0 +1,7 @@
+status undone
+depends server.estate.quarters, server.production.execute-recipe
+fact An aide waiting at home can produce an assigned recipe when real time crosses midnight. [1]
+rule Reserve an available home aide and choose an eligible home recipe and storage. At the world's configured midnight settle one batch from stored inputs. Stop when inputs or output capacity fail and retain the recorded reason.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Adjutant/Sidejob, #c149811a
+test HomeProduction_should_complete_batch_when_midnight_passes
+test HomeProduction_should_stop_without_consumption_when_storage_is_full

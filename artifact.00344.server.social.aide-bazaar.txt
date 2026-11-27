@@ -1,0 +1,7 @@
+status undone
+depends server.crew.hire-aide, server.trade.settle-cargo
+fact An aide can act as a bazaar vendor. [1]
+rule Assign an available aide to a stall with escrowed sale lots. Process purchases against the current lot balance even while the owner is away. Closing the stall releases the aide and returns unsold goods plus sale proceeds once.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Adjutant, #bazaar
+test AideBazaar_should_settle_sale_when_owner_is_absent
+test AideBazaar_should_return_unsold_stock_when_stall_closes

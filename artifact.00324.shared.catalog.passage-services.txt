@@ -1,0 +1,15 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client liner table contains 51 records. [1]
+rule Display the selected travel service, using local menus and typed journey benefits. Keep passenger ship names separate from owned hulls and overland reductions separate from sailing time.
+rule The six-minute overland wait reduction cannot change liner departure times.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule Keep railway companies and investment effects in their own source namespaces. An increase in train freight capacity applies only to rail journeys.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/liner.jsonl | English block 4, liner, all rows, native key at array offset 0, 51 records, native IDs 1 to 51
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/overland_effect.jsonl | English block 4, overland_effect, all rows, native key at array offset 0, 20 records, native IDs 1 to 20
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/tavern_menu.jsonl | English block 4, tavern_menu, all rows, native key at array offset 0, 244 records, native IDs 1 to 244
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/gemstone_intro.jsonl | English block 4, gemstone_intro, all rows, native key at array offset 0, 9 records, native IDs 1 to 9
+ref [5] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/railway_company.jsonl | English block 4, railway_company, all rows, native key at array offset 0, 7 records, native IDs 1 to 7
+ref [6] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/railway_investment.jsonl | English block 4, railway_investment, all rows, native key at array offset 0, 12 records, native IDs 1 to 12
+test PassageServices_should_leave_liner_time_unchanged_when_overland_reduction_applies
+test PassageServices_should_preserve_ship_hold_when_train_capacity_increases

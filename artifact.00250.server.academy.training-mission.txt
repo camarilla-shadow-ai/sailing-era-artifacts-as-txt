@@ -1,0 +1,7 @@
+status undone
+depends server.quest.guild-offer
+fact The revised school offers individual training quests from instructors in Sagres regardless of nationality. [1]
+rule At Sagres offer the next original tutorial quest for the chosen adventure, trade or maritime course. Record course completion per captain. A completed stage unlocks the next lecture and its challenge mission.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Scholar, #r732fd83
+test TrainingMission_should_offer_same_course_when_nationality_differs
+test TrainingMission_should_unlock_next_lecture_when_current_training_is_reported

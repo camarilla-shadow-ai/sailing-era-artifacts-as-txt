@@ -1,0 +1,9 @@
+status undone
+depends server.quest.clue-sequence
+fact Quest 18704 records discovery 5353, report experience 630 and report reputation 500. [1]
+rule After the last clue validate position and survey skill before registering the discovery. At a guild report the completed quest, post its configured balance and award the report experience and reputation once. Expose the completion flag to successor offers.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | quest.id=18704, discovery,report_experience,report_reputation,reward_money,advance_payment
+test DiscoveryReport_should_record_discovery_when_survey_matches_final_clue
+test DiscoveryReport_should_credit_630_experience_and_500_reputation_when_guild_accepts_report
+test DiscoveryReport_should_reject_report_when_discovery_is_missing
+test DiscoveryReport_should_skip_second_reward_when_report_is_replayed

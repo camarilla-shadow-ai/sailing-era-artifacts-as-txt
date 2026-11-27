@@ -1,0 +1,7 @@
+status undone
+depends server.voyage.storm-response, server.actor.scene-interaction
+fact One Hayreddin advice entry prevents one turn of storm damage. Another prevents a single NPC ambush. [1]
+rule Store the granted advice effect on the captain. Consume it only on a matching authoritative incident, before damage or encounter start. Replayed notifications cannot spend another charge.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=KhairadDin, #cf8d4b51
+test CorsairAdvice_should_prevent_first_storm_tick_when_weather_advice_is_held
+test CorsairAdvice_should_preserve_storm_advice_when_ambushed

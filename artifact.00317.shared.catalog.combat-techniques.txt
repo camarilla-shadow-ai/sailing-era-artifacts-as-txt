@@ -1,0 +1,11 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client technique table contains 221 records. [1]
+rule Show learned weapon techniques with their required weapon, gauge and valid targets. Keep composable display names independent of combat stats.
+rule For technique 1018972 show a cost of 50, even when its display name is customized.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/technique.jsonl | English block 4, technique, all rows, native key at array offset 0, 221 records, native IDs 1 to 221
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/original_ougi_prefix.jsonl | English block 4, original_ougi_prefix, all rows, native key at array offset 0, 199 records, native IDs 1 to 199
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/original_ougi_suffix.jsonl | English block 4, original_ougi_suffix, all rows, native key at array offset 0, 81 records, native IDs 1 to 81
+ref [4] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, technique, all rows, key=id, 188 records, native IDs 40282 to 3323854
+test CombatTechniques_should_preserve_gauge_cost_when_technique_name_changes

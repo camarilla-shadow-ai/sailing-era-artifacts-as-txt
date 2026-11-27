@@ -1,0 +1,14 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client historical_period table contains 37 records. [1]
+fact Historical person 1 identifies Hayreddin and historical NPC 1 identifies Kemal Reis. [2] [3]
+rule Look up a period, participant or biography chapter in its own catalog and expose only verified cross-links. A portrait is a historical identity reference until a dated scene binding is available.
+rule Return the identity from the requested table when historical actor IDs overlap.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/historical_period.jsonl | English block 4, historical_period, all rows, native key at array offset 0, 37 records, native IDs 1 to 180
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/historical_npc.jsonl | English block 4, historical_npc, all rows, native key at array offset 0, 12 records, native IDs 1 to 12
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/historical_person.jsonl | English block 4, historical_person, all rows, native key at array offset 0, 161 records, native IDs 1 to 161
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/biography.jsonl | English block 4, biography, all rows, native key at array offset 0, 11 records, native IDs 1 to 11
+ref [5] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/biography_chapter.jsonl | English block 4, biography_chapter, all rows, native key at array offset 0, 44 records, native IDs 1 to 44
+ref [6] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/biography_intro.jsonl | English block 4, biography_intro, all rows, native key at array offset 0, 11 records, native IDs 1 to 11
+test HistoricalRegister_should_keep_actors_distinct_when_period_catalogs_reuse_key_one

@@ -1,0 +1,7 @@
+status undone
+depends server.wonders.beast-encounter
+fact Investigating every lion-shaped relic on the first floor guarantees a beast area on the next floor. [1]
+rule Track distinct investigations on this route instance. Completing the entire first-floor set overrides the ordinary route draw at the next transition. Partial investigation uses the route profile.
+ref [1] https://www.gamecity.ne.jp/dol/topics_cms/update/16150.html | changes to chances of reaching mythical beast waters
+test LionRelics_should_select_beast_chamber_when_all_first_floor_lions_are_investigated
+test LionRelics_should_ignore_duplicate_when_same_relic_is_inspected_twice

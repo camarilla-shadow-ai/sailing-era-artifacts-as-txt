@@ -1,0 +1,8 @@
+status undone
+depends server.shipyard.raise-grade
+fact At the shipwright dismantling destroys a grade-one or higher hull and yields blueprints. The guide lists a fee of one quarter the rebuild cost. [1]
+rule At the shipwright preview the lost hull, fee and blueprint quantities by size, grade and grade experience. Require an inactive owned hull with fittings removed and grade at least one. On confirmation destroy that hull and issue the listed blueprints in one transaction. Reject a stale preview before debiting the fee.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Ship/Rebuild, #r7e582aa
+test DismantleGrade_should_replace_hull_with_blueprints_when_dismantling_is_confirmed
+test DismantleGrade_should_preserve_hull_when_preview_is_stale
+test DismantleGrade_should_refuse_dismantling_when_grade_is_zero

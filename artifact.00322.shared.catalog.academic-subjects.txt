@@ -1,0 +1,14 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client university_navigation table contains 302 records. [1]
+rule For a chosen research topic show admissible actions, report threshold and rewards. Preserve opaque blobs until independently decoded.
+rule For topic 3062148 action 3062146 gives five pages. A topic without documented action values cannot borrow these five pages.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/university_navigation.jsonl | English block 4, university_navigation, all rows, native key at array offset 0, 302 records, native IDs 1 to 302
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/university_research.jsonl | English block 4, university_research, all rows, native key at array offset 0, 271 records, native IDs 1 to 271
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/university_subject.jsonl | English block 4, university_subject, all rows, native key at array offset 0, 104 records, native IDs 1 to 104
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/university_theme.jsonl | English block 4, university_theme, all rows, native key at array offset 0, 14 records, native IDs 1 to 14
+ref [5] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, major, all rows, key=id, 178 records, native IDs 2898617 to 3388193
+ref [6] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, research, all rows, key=id, 218 records, native IDs 2898619 to 3388303
+ref [7] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, researchaction, all rows, key=id, 92 records, native IDs 2898549 to 3387871
+test AcademicSubjects_should_show_five_pages_when_topic_and_action_match

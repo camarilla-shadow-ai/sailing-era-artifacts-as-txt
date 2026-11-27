@@ -1,0 +1,7 @@
+status undone
+depends shared.catalog.item-awards, server.storage.command-receipt
+fact A numbered lot requires free inventory space and has a common award pool plus awards specific to its number. [1]
+rule Resolve one configured draw for one held lot. Record the chosen award in its receipt before granting it and removing the lot. Retain the lot if space is unavailable.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Item/Consumer/lot, #we95159f
+test NumberedLot_should_award_number_specific_item_when_selected
+test NumberedLot_should_preserve_lot_when_inventory_is_full

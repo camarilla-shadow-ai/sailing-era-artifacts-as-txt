@@ -1,0 +1,22 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client profession table contains 95 records. [1]
+rule Show the requirements for one profession, permit, title or skill from its own record and the linked nation. Preserve choices and cumulative prerequisites as distinct expressions.
+rule A missing fame requirement cannot become a numeric zero requirement; keep the source field unknown pending review.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/profession.jsonl | English block 4, profession, all rows, native key at array offset 0, 95 records, native IDs 1 to 95
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/skill.jsonl | English block 4, skill, all rows, native key at array offset 0, 1499 records, native IDs 1 to 6419
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/rank.jsonl | English block 4, rank, all rows, native key at array offset 0, 28 records, native IDs 1 to 28
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/country.jsonl | English block 4, country, all rows, native key at array offset 0, 11 records, native IDs 1 to 11
+ref [5] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/title.jsonl | English block 4, title, all rows, native key at array offset 0, 92 records, native IDs 0 to 91
+ref [6] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/stage_title.jsonl | English block 4, stage_title, all rows, native key at array offset 0, 16 records, native IDs 1 to 16
+ref [7] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/pirate_title.jsonl | English block 4, pirate_title, all rows, native key at array offset 0, 10 records, native IDs 201 to 210
+ref [8] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, job, all rows, key=id, 91 records, native IDs 2458 to 3376706
+ref [9] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, skill, all rows, key=id, 466 records, native IDs 2270 to 3799827
+ref [10] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, skillrefinementeffect, all rows, key=id, 43 records, native IDs 67422 to 3700866
+ref [11] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, nation, all rows, key=id, 11 records, native IDs 2061 to 61479
+ref [12] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, title, all rows, key=id, 99 records, native IDs 1935 to 3702988
+ref [13] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, courtrank, all rows, key=id, 28 records, native IDs 2001 to 2059
+ref [14] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, portpermit, all rows, key=id, 26 records, native IDs 354399 to 354724
+ref [15] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, certificate, all rows, key=id, 70 records, native IDs 1881 to 3376055
+test ProfessionSkills_should_retain_alternatives_when_permit_has_a_choice_of_quests

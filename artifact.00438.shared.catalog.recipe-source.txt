@@ -1,0 +1,12 @@
+status undone
+depends shared.catalog.production-book, shared.catalog.annex-record
+fact The Japanese recipe list has 2041 entries and records skill, product and ingredient text by source page. [1]
+rule For a requested recipe return source-specific book, skill, ingredients, products and acquisition location from the archived listings. Distinguish a locally bound station recipe from a portable book. Keep alternative listings as observations when only their translated names match.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | gvdb_recipe_list, all 2041 rows; recipe_id 58, cooking
+ref [2] resources.jp/gvo.2026-11-26.sqlite3 | gvdb_recipe view, all 2596 rows, ID 662, line 16439
+ref [3] resources.jp/gvdb.recipe-cyouri.html | archived cooking list, RecipeShow ID 58
+ref [4] resources.general/source.11.03-recipe-firenze.952e8357ebe3.json | Florentine fixed recipes, first book, get and list
+ref [5] resources.general/source.11.04-recipe-around.51a5ccc2d02a.json | fixed location recipe list, first book, Lisbon
+ref [6] resources.general/source.11.05-material.ea0ba636e00f.json | material list, flour after first category separator
+test RecipeSource_should_retain_station_gate_when_florentine_recipe_is_listed
+test RecipeSource_should_keep_distinct_rows_when_translated_recipe_names_match

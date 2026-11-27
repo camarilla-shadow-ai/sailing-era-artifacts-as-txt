@@ -1,0 +1,12 @@
+status undone
+depends server.session.authority
+fact The English guide describes a fleet as a player party and company membership as a separate association. [1]
+fact The English party guide limits fleets to five including the admiral and transfers leadership to the first invitee on an admiral disconnect. [2]
+rule An admitted captain invites another online captain. Acceptance joins the fleet under its leader. Ignore expired invitations and refuse membership in two fleets. On leader departure transfer leadership to the earliest remaining member, or close an empty fleet.
+rule Require nearby captains for invitations and reserve no slot until acceptance. At five members refuse the sixth.
+ref [1] resources.fandom/pages.sqlite3 | page.title=Fleets and Companies, revision 117326
+ref [2] resources.fandom/pages.sqlite3 | page.title=Party System, revision 99957
+test Membership_should_join_fleet_when_invitation_is_accepted
+test Membership_should_refuse_second_fleet_when_already_enrolled
+test Membership_should_transfer_leadership_when_leader_leaves
+test Membership_should_refuse_sixth_member_when_fleet_is_full

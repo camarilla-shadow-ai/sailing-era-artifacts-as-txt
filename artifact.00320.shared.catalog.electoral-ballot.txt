@@ -1,0 +1,18 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client elector table contains 9 records. [1]
+rule Display an election ballot and the documented effects of candidate, elector and office choices. Preserve personal and party benefits under separate scopes.
+rule General Advisor occurs in both office tables. A personal appointment must not automatically award every nearby player its party variant.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/elector.jsonl | English block 4, elector, all rows, native key at array offset 0, 9 records, native IDs 1 to 9
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/emperor.jsonl | English block 4, emperor, all rows, native key at array offset 0, 28 records, native IDs 1 to 28
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/emperor_combo.jsonl | English block 4, emperor_combo, all rows, native key at array offset 0, 9 records, native IDs 1 to 9
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/emperor_effect.jsonl | English block 4, emperor_effect, all rows, native key at array offset 0, 15 records, native IDs 1 to 15
+ref [5] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/emperor_event.jsonl | English block 4, emperor_event, all rows, native key at array offset 0, 99 records, native IDs 1 to 99
+ref [6] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/emperor_option.jsonl | English block 4, emperor_option, all rows, native key at array offset 0, 8 records, native IDs 1 to 8
+ref [7] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/emperor_period.jsonl | English block 4, emperor_period, all rows, native key at array offset 0, 33 records, native IDs 1 to 33
+ref [8] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/emperor_skill.jsonl | English block 4, emperor_skill, all rows, native key at array offset 0, 47 records, native IDs 1 to 47
+ref [9] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/imperial_reward.jsonl | English block 4, imperial_reward, all rows, native key at array offset 0, 28 records, native IDs 1 to 28
+ref [10] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/office_party.jsonl | English block 4, office_party, all rows, native key at array offset 0, 24 records, native IDs 1 to 24
+ref [11] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/office_self.jsonl | English block 4, office_self, all rows, native key at array offset 0, 24 records, native IDs 1 to 24
+test ElectoralBallot_should_choose_personal_description_when_office_scope_is_self

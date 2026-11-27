@@ -1,0 +1,15 @@
+status undone
+depends shared.research.world-npc-catalog
+fact The stock event reader constructs a position and direction in case 10. [1]
+fact The position helper multiplies the two input coordinates by ten for scene X and Z and sets Y to zero. [2]
+fact The direction helper looks up a horizontal vector. [3]
+fact The appearance probe records 7931 parts and 118 body variants, and rendered eight body shapes. [4]
+rule For one candidate actor record identity, scene, appearance conditions and model parts. Preserve the standing position, units and facing or the movement route and spawn conditions. Record interaction trigger, direction, actor and observed response only when independently traced. Close the lookup with its evidence or explicit missing binding.
+ref [1] resources.uwo-decompiled/c/00ae2500.c | FUN_00ae2500, case 10
+ref [2] resources.uwo-decompiled/c/00509280.c | FUN_00509280, four output components
+ref [3] resources.uwo-decompiled/c/00509610.c | FUN_00509610, lookup and four output components
+ref [4] resources.game.uwo/offline-tests/character-assets/verification.json | appearance_catalog.part_records, body_catalog.body_variant_records, body_samples, verified.body_shapes_rendered
+test ActorBinding_should_keep_transform_unknown_when_only_a_portrait_is_known
+test ActorBinding_should_retain_route_conditions_when_actor_roams
+test ActorBinding_should_keep_interaction_unknown_when_only_population_message_is_traced
+open Which stock records bind an actor to a complete appearance, transform or route and interaction response?

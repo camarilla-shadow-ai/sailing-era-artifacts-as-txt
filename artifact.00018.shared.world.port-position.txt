@@ -1,0 +1,9 @@
+status undone
+depends server.storage.catalog-provider
+fact Seville and Lisbon are entries 0 and 1 in the same port coordinate bank, at (15903,3261) and (15793,3203). [1]
+fact The Japanese Lisbon town guide gives (15784,3204). [2]
+rule Key chart points by bank and entry. Use the client bank coordinates in chart units for the playable ports. Preserve the guide position as a separately labelled observation. Import all named rows from this bank and retain unmatched IDs for review.
+ref [1] resources.uwo-extracted/world/coordinates.tsv | 0003/sm000001.bin, entries 0 and 1, x and y
+ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Town/Lisbon, #q3693fda
+test PortPosition_should_return_distinct_chart_points_when_two_ports_share_a_bank
+test PortPosition_should_preserve_bank_position_when_a_guide_disagrees

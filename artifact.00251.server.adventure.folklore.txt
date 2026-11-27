@@ -1,0 +1,7 @@
+status undone
+depends server.quest.guild-offer
+fact Folklore accounts can be learned by visiting a location or reading at a city library. [1]
+rule On a qualifying visit or reading log a vague account. Offer its investigation through Henrique in Sagres. Complete the account only after its linked discovery quest is verified. Repeated readings leave a single account.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Quest/Adventure/Folklore, #g1451a7f
+test Folklore_should_offer_investigation_when_account_was_learned
+test Folklore_should_reveal_account_when_linked_discovery_is_complete

@@ -1,0 +1,7 @@
+status undone
+depends server.crew.rescue-at-sea
+fact The rescue guide lists fleet reinforcement, trade goods, recommendations and a wreck map among benefits. [1]
+rule At a valid redemption point choose an unlocked benefit for the held rescue letters. Validate cost, context and inventory capacity before spending. An aid-in-battle benefit can activate only in an eligible battle. Duplicate redemption returns the same grant.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=RescueNPC, #benefit
+test RescueBenefit_should_spend_letters_when_selected_benefit_is_eligible
+test RescueBenefit_should_preserve_letters_when_reinforcement_is_requested_outside_battle

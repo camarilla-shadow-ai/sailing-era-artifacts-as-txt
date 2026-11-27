@@ -1,0 +1,8 @@
+status undone
+depends server.fleet.membership, server.company.admission
+fact The English guide lists fleet, world and school channels, offline mail, friends and blocking. [1]
+rule Route a chat message to eligible recipients of its selected channel. Enforce membership at send time and recipient blocks before delivery. A disbanded fleet is no longer a valid channel.
+ref [1] resources.fandom/pages.sqlite3 | page.title=Fleets and Companies, revision 117326
+test ChannelMessage_should_deliver_to_roster_when_sender_belongs_to_fleet
+test ChannelMessage_should_exclude_blocked_sender_when_recipient_has_a_block
+test ChannelMessage_should_reject_fleet_post_when_fleet_is_disbanded

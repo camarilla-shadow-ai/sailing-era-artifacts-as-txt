@@ -1,0 +1,8 @@
+status undone
+depends server.progression.learn-skill
+fact The skill guide separates required proficiency from the list of actions that train each skill. [1]
+rule Credit proficiency only for that skill's eligible action. At the threshold advance one rank, carry configured overflow and stop at the active cap. Replaying an action receipt cannot add proficiency. Derive threshold and cap from current profession and skill profile.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Skill, #requirement
+test RankTraining_should_advance_rank_when_threshold_is_met
+test RankTraining_should_retain_rank_when_one_point_short
+test RankTraining_should_stop_advancement_when_job_cap_is_reached

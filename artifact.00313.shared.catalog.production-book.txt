@@ -1,0 +1,15 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client recipe table contains 3458 records. [1]
+fact Of 3006 Korean recipes, 2893 have neither industrial flag set and 113 have at least one set. [5]
+rule List recipes available in the selected book, installation or NPC workshop. Show inputs, quantity and separate success, great success and failure outcomes. Preserve rank, investment and era gates.
+rule Apply individual era and access checks to all candidate recipes. Hold the 113 industrial-flagged rows for review.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/recipe.jsonl | English block 4, recipe, all rows, native key at array offset 0, 3458 records, native IDs 1 to 3458
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/experiment_furnace.jsonl | English block 4, experiment_furnace, all rows, native key at array offset 0, 19 records, native IDs 1 to 19
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/transmutation_alchemy.jsonl | English block 4, transmutation_alchemy, all rows, native key at array offset 0, 282 records, native IDs 1 to 282
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/pursuit_production.jsonl | English block 4, pursuit_production, all rows, native key at array offset 0, 7 records, native IDs 1 to 7
+ref [5] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, recipe, all rows, key=id, 3006 records, native IDs 9426 to 3686512
+ref [6] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, recipebook, all rows, key=id, 532 records, native IDs 9376 to 3620888
+ref [7] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, transmutation, all rows, key=id, 235 records, native IDs 729410 to 3924962
+test ProductionBook_should_exclude_industrial_recipes_when_loading_sailing_era_book

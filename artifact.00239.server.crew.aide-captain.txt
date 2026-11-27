@@ -1,0 +1,7 @@
+status undone
+depends server.crew.aide-post, server.ship.active-hull
+fact An aide captain's daily expense is the sum of the aide's levels times 50 ducats. [1]
+rule Assign an eligible aide to a second owned hull. Charge the recorded daily fee once per served sea day and expose that hull as the aide's vessel. Refuse the active flagship as its own escort.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Adjutant/Pilot, #iaee8a66
+test AideCaptain_should_charge_1500_when_assigned_aide_has_total_level_30
+test AideCaptain_should_refuse_escort_when_chosen_hull_is_flagship

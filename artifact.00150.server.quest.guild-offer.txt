@@ -1,0 +1,9 @@
+status undone
+depends server.progression.learn-skill
+fact The Athens trade quest 5230 lists Chinese, chain position five, three predecessor references and successor 5375. [1]
+rule Present eligible guild offers by city, profession, chain and documented access alternatives. Keep independent prerequisite groups separate. Accepting stores the quest version and any advance once. Use this Athens brief. A factor has missed two sailings. Ask at the Athens tavern before following his account east.
+ref [1] resources.jp/quests.csv | CP932, ID 5230, columns 5-7 and 13-16 (one-based), updated 2018-10-08
+ref [2] resources.general/source.06.01-edit.40b37fbb1062.xlsx | The Expedition, A1:E1, Istanbul quest, skill, fame and discovery gates
+test GuildOffer_should_offer_athens_trade_brief_when_chain_gate_is_met
+test GuildOffer_should_withhold_offer_when_required_language_is_missing
+test GuildOffer_should_credit_advance_once_when_acceptance_repeats

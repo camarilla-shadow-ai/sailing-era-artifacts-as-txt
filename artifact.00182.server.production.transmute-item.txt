@@ -1,0 +1,8 @@
+status undone
+depends server.production.alchemy-experiment
+fact Policy 2726445 lists base 9209, 1400 Sophia and a successful product of one 2726433. [1]
+rule At a transmutation installation choose an owned base and unlocked policy. Confirm the exact skill and point costs. Consume these and replace the base according to the server-selected result. Reject an incompatible base or insufficient points before rolling.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | transmutation.id=2726445, base_material,policy,requirements,products
+ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Skill/Product/Alchemy/Sophia, #i3b60f60
+test TransmuteItem_should_grant_one_2726433_when_policy_succeeds
+test TransmuteItem_should_refuse_attempt_when_sophia_is_1399

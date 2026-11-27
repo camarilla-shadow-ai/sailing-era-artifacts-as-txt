@@ -1,0 +1,8 @@
+status undone
+depends server.company.admission
+fact Company delivery uses a monthly assessment period, eligible goods fixed for the period and a limit of four times membership. [1]
+rule Snapshot eligible membership and the city's delivery list at period start. Debit matching cargo, consume one available company submission and add its points. New members qualify at next assessment. Store rankings by assessment period.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Company, #bfa5c176
+test DeliveryCompetition_should_credit_points_when_eligible_member_delivers
+test DeliveryCompetition_should_reject_new_member_when_period_already_started
+test DeliveryCompetition_should_refuse_delivery_when_company_quota_is_exhausted

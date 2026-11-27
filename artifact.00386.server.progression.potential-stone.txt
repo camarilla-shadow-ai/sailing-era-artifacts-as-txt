@@ -1,0 +1,7 @@
+status undone
+depends server.quest.discovery-report
+fact The Legendary Giant Tree prerequisite quest grants the Stone of Life. Later dated updates add different stones. [1]
+rule Unlock the stone for the captain on the mapped quest completion. Allow selection only among unlocked stones and persist the choice with the quest receipt.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Status/PotentialGem, #j190cdfb
+test PotentialStone_should_grant_life_stone_when_tree_quest_finishes
+test PotentialStone_should_refuse_unearned_stone_when_selecting_potential

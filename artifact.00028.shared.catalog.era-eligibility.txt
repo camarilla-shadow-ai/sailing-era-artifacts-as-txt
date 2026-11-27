@@ -1,0 +1,8 @@
+status undone
+depends shared.catalog.source-identity
+fact The English planner marks 2-mast Cog 50000003 as steam=false, with six days and levels 2,4,0. [1]
+rule Retain raw catalog rows from all editions. Only admit a hull, recipe, discovery or quest to the playable catalog after its dependencies and era have been checked. Hold Legacy, industrial production and steamship requirements in a separate review state. An industrial port may still offer an independently verified ordinary service.
+ref [1] resources.general/source.03.02-resships.83947ee9ee10.js | record 50000003, steam, days and levels
+test EraEligibility_should_admit_sailing_cog_when_era_and_dependencies_match
+test EraEligibility_should_hold_steam_variant_when_it_shares_a_hull_name
+test EraEligibility_should_admit_ordinary_service_when_city_also_has_a_factory

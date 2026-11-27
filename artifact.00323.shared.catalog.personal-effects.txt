@@ -1,0 +1,15 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client tarot_card table contains 22 records. [1]
+rule Resolve a selected social action, title component or timed benefit by its own source key. Return its verified trigger, display name and scope.
+rule The Lovers is a tarot effect and stand is an emote. Reusing an integer in both catalogs cannot start an effect when the emote plays.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/tarot_card.jsonl | English block 4, tarot_card, all rows, native key at array offset 0, 22 records, native IDs 1 to 22
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/daily_dialogue.jsonl | English block 4, daily_dialogue, all rows, native key at array offset 0, 82 records, native IDs 1 to 229
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/action_emotion.jsonl | English block 4, action_emotion, all rows, native key at array offset 0, 27 records, native IDs 1 to 124
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/title_prefix.jsonl | English block 4, title_prefix, all rows, native key at array offset 0, 271 records, native IDs 1 to 271
+ref [5] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/title_suffix.jsonl | English block 4, title_suffix, all rows, native key at array offset 0, 271 records, native IDs 1 to 271
+ref [6] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/mentor_guide.jsonl | English block 4, mentor_guide, all rows, native key at array offset 0, 4 records, native IDs 1 to 4
+ref [7] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, tarotcard, all rows, key=id, 22 records, native IDs 8611 to 8632
+ref [8] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, protection, all rows, key=id, 5 records, native IDs 876567 to 879375
+test PersonalEffects_should_preserve_effect_state_when_emote_shares_a_numeric_key

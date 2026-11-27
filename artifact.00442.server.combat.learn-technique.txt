@@ -1,0 +1,7 @@
+status undone
+depends server.combat.land-technique, server.progression.learn-skill
+fact Eligible land victories can teach a technique based on skills, weapon and technique rank. The revised rules allow learning a technique unused by the opponent. [1]
+rule On a settled land victory evaluate learnable techniques against the winner's skills and equipped weapon. Use a configured draw and persist at most one new technique for the victory receipt. Keep already learned entries out of the pool.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Combat/Technic, #d01debac
+test LearnTechnique_should_learn_eligible_technique_when_opponent_did_not_use_it
+test LearnTechnique_should_preserve_skill_list_when_weapon_requirement_fails

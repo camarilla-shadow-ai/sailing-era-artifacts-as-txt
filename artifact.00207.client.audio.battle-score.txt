@@ -1,0 +1,9 @@
+status undone
+depends client.session.join
+fact The Korean numbered music guide identifies 000023 as an offensive battle cue. [1]
+rule Compose an original battle loop with a distinct downbeat that survives the sailing-to-battle crossfade. Export the loop and check its seam in the client mixer.
+output assets/audio/music/naval-battle.ogg
+ref [1] https://uwodb.blogspot.com/2012/02/bgm.html | Korean archive 0006, entry 000023.bin
+ref [2] resources.uwo-extracted/groups/audio/0006/000023.bin/e294c1b252f02aa89838/000023.ogg | US archive entry 23, Vorbis reference
+ref [3] resources.uwo-extracted/audio-tracks.tsv | client_source=0006/000023.bin
+test BattleScore_should_repeat_without_gap_when_battle_exceeds_one_loop

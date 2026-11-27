@@ -1,0 +1,7 @@
+status undone
+depends server.competition.ship-race, server.history.world-clock
+fact A historical race runs through logout. A national gift for a race achievement renews emergency return, which cannot be used with trade cargo. [1]
+rule Record start and finish as server instants. On the qualifying gift renew the captain's return use. Check the hold before consuming the use and moving to the event return port.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock/Race, #v80156ce
+test RaceReturn_should_preserve_elapsed_time_when_racer_logs_out
+test RaceReturn_should_preserve_return_use_when_trade_cargo_is_aboard

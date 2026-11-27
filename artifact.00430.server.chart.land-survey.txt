@@ -1,0 +1,7 @@
+status undone
+depends server.chart.survey, server.world.overland-passage
+fact Land surveys feature three-point observation using triangle area and searching for designated landmarks. [1]
+rule Record three distinct points within the target land site and evaluate triangle area in the site frame. Require its designated landmark checks before publishing the completed map. Collinear points give zero survey area.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldAtlas, #n78f4787
+test LandSurvey_should_reject_zero_area_when_points_are_collinear
+test LandSurvey_should_publish_map_when_area_and_landmarks_qualify

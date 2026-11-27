@@ -1,0 +1,27 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client additional_armor table contains 130 records. [1]
+rule List the parts compatible with a named hull slot and direction. Preserve modifiers, wear and decorative positions as different fields.
+rule A bow-only slot cannot list a side-only gun. A decorative crest cannot change penetration.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/additional_armor.jsonl | English block 4, additional_armor, all rows, native key at array offset 0, 130 records, native IDs 800100 to 801431
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/aux_sail.jsonl | English block 4, aux_sail, all rows, native key at array offset 0, 101 records, native IDs 600100 to 601883
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/cannon.jsonl | English block 4, cannon, all rows, native key at array offset 0, 798 records, native IDs 700100 to 742065
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/cannonball.jsonl | English block 4, cannonball, all rows, native key at array offset 0, 19 records, native IDs 0 to 18
+ref [5] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/figurehead.jsonl | English block 4, figurehead, all rows, native key at array offset 0, 149 records, native IDs 1000100 to 1004300
+ref [6] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/special_equipment.jsonl | English block 4, special_equipment, all rows, native key at array offset 0, 151 records, native IDs 900001 to 901416
+ref [7] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/crew_equipment.jsonl | English block 4, crew_equipment, all rows, native key at array offset 0, 214 records, native IDs 2600001 to 2602161
+ref [8] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/ship_decoration.jsonl | English block 4, ship_decoration, all rows, native key at array offset 0, 321 records, native IDs 2500001 to 2545091
+ref [9] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/emblem.jsonl | English block 4, emblem, all rows, native key at array offset 0, 197 records, native IDs 1100001 to 1100197
+ref [10] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, cannon, all rows, key=id, 560 records, native IDs 8776 to 3886789
+ref [11] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, studdingsail, all rows, key=id, 72 records, native IDs 9016 to 3896674
+ref [12] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, figurehead, all rows, key=id, 144 records, native IDs 9068 to 3886791
+ref [13] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, extraarmor, all rows, key=id, 93 records, native IDs 9191 to 3934742
+ref [14] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, specialequipment, all rows, key=id, 99 records, native IDs 9263 to 3896678
+ref [15] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, sailorequipment, all rows, key=id, 56 records, native IDs 2662828 to 3907469
+ref [16] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, shipdecor, all rows, key=id, 107 records, native IDs 2282145 to 3924970
+ref [17] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, crest, all rows, key=id, 125 records, native IDs 9287 to 3925147
+ref [18] resources.general/source.03.06-ressails.2984b642066f.js | 29 keyed entries, 022000213 Delphin Gaff Sail, string ID retained
+ref [19] resources.general/source.03.07-resgunports.b67d837716ae.js | 10 keyed entries, 022000513 Augmented Gun Port, string ID retained
+test FittingList_should_exclude_side_mount_when_browsing_bow_slot
+test FittingList_should_preserve_stats_when_listing_a_decorative_crest

@@ -1,0 +1,7 @@
+status undone
+depends server.progression.court-rank
+fact The Japanese guide changes titles in character information and gives some equipment a required title. [1]
+rule Select one unlocked title and recompute its access and effect grants. An item with a title gate becomes usable only when the active title qualifies. Clearing the title removes the temporary grant.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Appellation, #wadd67c8
+test EquipTitle_should_enable_equipment_when_required_title_is_selected
+test EquipTitle_should_reject_unearned_title_when_selected

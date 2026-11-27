@@ -1,0 +1,10 @@
+status undone
+depends server.travel.rail-passage, server.bank.transfer-funds
+fact Rail investment is once per day on the home world. The four-day rail event blocks investment. [1]
+fact Transportable goods is a rail investment benefit. [2]
+rule At a participating station accept one paid investment per captain and home-world day. Resolve the selected company's unlocked benefit from its own threshold schedule. Refuse a closed event day before debiting.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=TranscontinentalRailroad, #CompanyandInvestment
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/railway_investment.jsonl | English block 4, record 2
+ref [3] resources.general/source.08.01-edit.788fa846f645.xlsx | Railway(1. ECI X), E2:F2, investment closure on first day
+test RailwayInvestment_should_reject_second_investment_when_day_matches
+test RailwayInvestment_should_preserve_deposit_when_rail_event_closes_investment

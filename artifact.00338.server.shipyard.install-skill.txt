@@ -1,0 +1,8 @@
+status undone
+depends server.shipyard.improve-hull
+fact Hull 14167 lists ship skill 14099 with material references 8635 and 8641. [1]
+rule At the yard select an available optional or dedicated skill. Verify hull-compatible mode, free slot, materials and any ship-skill prerequisites. Consume inputs once and attach the skill to the hull instance. Reject incompatible recipes before consuming parts.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | ship.id=14167, ship_skills
+ref [2] resources.general/source.03.03-resskills.103c18d07e37.js | 74 keyed entries, 00002007 Aide's Cabin, string ID retained
+test InstallSkill_should_install_14099_when_required_parts_and_slot_are_present
+test InstallSkill_should_refuse_install_when_optional_slots_are_full

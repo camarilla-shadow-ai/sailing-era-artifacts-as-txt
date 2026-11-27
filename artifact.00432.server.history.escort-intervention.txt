@@ -1,0 +1,7 @@
+status undone
+depends server.history.world-clock, server.combat.naval-volley
+fact The historical naval commission requires defeating the enemy while avoiding destruction of the entire allied fleet. [1]
+rule Track allied hulls independently of the player fleet. At the terminal encounter snapshot require enemy defeat and at least one allied survivor for a reportable victory.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock/Quest/NavalBattle, #q926613e
+test EscortIntervention_should_allow_report_when_one_allied_ship_survives
+test EscortIntervention_should_fail_objective_when_all_allies_sink

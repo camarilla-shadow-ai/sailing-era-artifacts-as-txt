@@ -1,0 +1,7 @@
+status undone
+depends server.crew.hire-aide
+fact The first aide academy topic begins in Sagres. Later topics and reports are available from scholars elsewhere. [1]
+rule Bind topic progress to its enrolled aide. Require Sagres for initial enrollment, then accept eligible reports at other scholars. Completing a topic adds the listed academic skill to that aide only.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 48
+test AideTopic_should_refuse_first_topic_when_outside_sagres
+test AideTopic_should_credit_enrolled_aide_when_report_is_made_elsewhere

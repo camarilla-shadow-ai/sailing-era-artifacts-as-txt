@@ -1,0 +1,10 @@
+status undone
+depends server.progression.learn-skill
+fact Body language supports conversation but does not allow book reading. Aides and translation materials can supply language access. [1]
+fact The Germanic memo lists English, Dutch, German and Norwegian. [2]
+rule Resolve language separately for speech, reading and quest acceptance. A qualifying aide or listed dictionary grants the permitted mode. Reject library use when the captain has only body language. Consume a translation item only on accepted use.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Language, #m3dbcae5
+ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Translator, #memo
+test LanguageAccess_should_allow_conversation_when_using_body_language
+test LanguageAccess_should_refuse_reading_when_only_body_language_is_available
+test LanguageAccess_should_allow_german_when_using_germanic_memo

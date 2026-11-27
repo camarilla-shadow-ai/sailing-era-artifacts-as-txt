@@ -1,0 +1,5 @@
+status undone
+depends shared.testing.network-end-to-end, server.history.event-program, server.trade.port-tariff, server.history.ceuta-participation, server.history.world-effects
+rule Start two sessions on one dedicated host with a short Ceuta fixture calendar. Earn Portuguese battle merit through the encounter command, then expire the participation window. Request a foreign buyer's quote in a Portuguese town through the other session. Reconnect that buyer and verify the reduced tariff until day 21 ends. At expiry requote at the ordinary rate with one stored historical result.
+test HistoryEffect_should_show_lower_tariff_to_second_session_when_portugal_wins
+test HistoryEffect_should_restore_ordinary_quote_when_effect_window_expires

@@ -1,0 +1,7 @@
+status undone
+depends server.history.world-clock, server.progression.port-permit
+fact Canal passage requires both national opening and the individual's imperial-order permit. [1]
+rule Credit a qualifying imperial commission report to its nation's project and the captain's personal record in one commit. Open the route when the world's project reaches its target. A captain lacking the personal permit still cannot use it.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Port, #e4466d03
+test ImperialOrder_should_open_route_when_national_target_is_met
+test ImperialOrder_should_deny_individual_passage_when_personal_permit_is_missing

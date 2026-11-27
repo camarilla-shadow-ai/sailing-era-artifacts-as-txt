@@ -1,0 +1,14 @@
+status undone
+depends server.world.facility-entry
+fact A reader charges 1000 ducats and a displayed card prevents a new draw. The guide measures nearly three hours of logged-in time. [1]
+fact The English account presents five face-down choices for a 1000-ducat draw. [2]
+rule Draw from the selected reader's eligible deck and start a three-hour online timer. Reject a second draw while the card persists. Pause elapsed time on logout. Apply the card modifier only during the configured active phase and clear it on expiry.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Tarot, #v612197a
+ref [2] resources.fandom/pages.sqlite3 | page.title=Tarot cards, revision 109197, #Obtaining tarot cards
+ref [3] https://w.atwiki.jp/corazones/pages/188.html | Eos company reader survey, methodology and observation limits
+ref [4] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | tarotcard.id=8617, description,effect,summary
+test TarotDraw_should_charge_once_when_eligible_reader_draws
+test TarotDraw_should_pause_timer_when_captain_logs_out
+test TarotDraw_should_reject_redraw_when_card_is_displayed
+test TarotDraw_should_remove_modifier_when_card_expires
+open What activates each card and what weights select cards at each reader?

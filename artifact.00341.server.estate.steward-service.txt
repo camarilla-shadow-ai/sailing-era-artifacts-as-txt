@@ -1,0 +1,7 @@
+status undone
+depends server.estate.quarters
+fact The quarters guide includes stationing a steward in the residence. [1]
+rule Choose an unlocked steward and assign that character to the captain's residence. Return its authored household service menu only to permitted visitors. Replacing a steward retains stored items and furniture.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 30
+test StewardService_should_replace_attendant_when_new_steward_is_assigned
+test StewardService_should_preserve_storage_when_attendant_changes

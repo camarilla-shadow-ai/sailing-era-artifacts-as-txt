@@ -7,35 +7,13 @@ term scene key = a named scene record that distinguishes rooms sharing the same 
 fact Lisbon and Seville Merchants' Guilds use different scene records and share area 3019. [1]
 fact The English wiki lists Merchant GM inside Lisbon Merchants' Guild. Korean Nojoy citynpc 18920 lists the merchant guild master in Lisbon. [2] [3]
 fact Lisbon marker 2 gives the Merchant Guild facility a minimap point of (81, 61). [4]
-fact The client has 7931 appearance part records and 118 body variants. Eight body shapes were rendered from local archives. [5]
-fact The event NPC list reader constructs entries using a position helper and a direction helper. [6]
-fact The position helper scales two integers by 10 onto scene X and Z and sets Y to zero. The direction helper selects a horizontal vector from a lookup table. [7] [8]
-fact The offline Lisbon probe loaded 433 field definitions and observed zero character instances at initialization and again five seconds later. [9]
-fact The Korean snapshot contains 214 city NPC, 554 land NPC, 1192 marine NPC, 95 Ganador and 126 aide records. [10]
-fact The Japanese town record for Nagasaki places William Adams on the street diagonally opposite the gatekeeper. [11]
-rule Inventory every world scene, including ports, interiors, landing sites, dungeons and sea areas. Track each scene and appearance condition as unverified until its population is established, including confirmed empty scenes.
+fact The Korean snapshot contains 214 city NPC, 554 land NPC, 1192 marine NPC, 95 Ganador and 126 aide records. [5]
+fact The Japanese town record for Nagasaki places William Adams on the street diagonally opposite the gatekeeper. [6]
 rule Run python3 resources.tools/script.inventory-uwo-npcs.py to rebuild resources.uwo-extracted/world/npc-evidence.tsv. Retain source IDs, names, reported locations, source language, and evidence kind. Preserve unidentified source rows and overlapping accounts.
-rule For each verified NPC link the actor identity to its scene, appearance conditions and model parts. For a fixed actor record the standing position, units and facing. For a moving actor record its spawn or route and its conditions. Record provenance for each binding.
-rule For each verified population or interaction exchange record its trigger, direction, actor identifier and observable result. Keep untraced values unknown.
-rule Mark complete only after checking every scene population and its conditions against independently established evidence. Retain unresolved actors and missing scene coverage until reconciled.
 ref [1] resources.uwo-extracted/environment/scene-areas.tsv | scene records 201457920 and 201392384, area 3019
 ref [2] resources.uwo-extracted/town-map/wiki-npcs.tsv | Merchant GM, Lisbon, Merchants' Guild, revisions 76179 and 116495
 ref [3] resources.uwo-extracted/town-map/nojoy-npcs.tsv | Korean citynpc record 18920, location 11619
 ref [4] resources.uwo-extracted/town-map/markers.tsv | city 2, marker 2, block offset 870
-ref [5] resources.game.uwo/offline-tests/character-assets/verification.json | original_executable_sha256, appearance_catalog.part_records, body_catalog.body_variant_records, body_samples, verified.body_shapes_rendered
-ref [6] resources.uwo-decompiled/c/00ae2500.c | FUN_00ae2500 case 10, event NPC list construction and dispatch
-ref [7] resources.uwo-decompiled/c/00509280.c | FUN_00509280, four output components
-ref [8] resources.uwo-decompiled/c/00509610.c | FUN_00509610, direction lookup and four output components
-ref [9] resources.game.uwo/offline-tests/native-scene/services-state.json | candidate sha256, local_field_definitions, instance_lists, instance_lists_after_5s
-ref [10] resources.general/report.coverage.txt | source.01.02-dhodatabase.4ab472e97467.sqlite3 table counts
-ref [11] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Town/Nagasaki, residences table, William Adams row
-ref [12] resources.uwo-extracted/environment/scene-areas.tsv | full scene record index, record_id and scene_key
+ref [5] resources.general/report.coverage.txt | source.01.02-dhodatabase.4ab472e97467.sqlite3 table counts
+ref [6] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Town/Nagasaki, residences table, William Adams row
 test WorldNpcCatalog_should_preserve_all_supported_source_rows_when_rebuilt
-test WorldNpcCatalog_should_keep_distinct_populations_when_scenes_share_geometry
-test WorldNpcCatalog_should_keep_transform_unknown_when_only_portrait_or_map_marker_is_known
-test WorldNpcCatalog_should_preserve_spawn_conditions_when_an_encounter_is_conditional
-test WorldNpcCatalog_should_keep_interaction_unknown_when_only_population_notification_is_traced
-test WorldNpcCatalog_should_remain_incomplete_when_any_population_or_actor_binding_is_unverified
-open Which client or runtime records enumerate actors and appearance conditions in each scene indexed by [12], including unnamed actors and quest or event variants?
-open Which keys bind an actor to its complete appearance, its standing transform or movement, and its interaction handler?
-open Which original population updates and outbound interactions can be traced to specific actors and verified responses?

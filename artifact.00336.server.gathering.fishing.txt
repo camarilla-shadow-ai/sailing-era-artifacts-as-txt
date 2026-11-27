@@ -1,0 +1,8 @@
+status undone
+depends server.world.sea-boundary, server.progression.learn-skill
+fact The fishing guide allows sea catches to be sold or converted into sailing provisions. [1]
+rule At a fishing site select from documented species eligible for the current skill or tool. Respect remaining hold capacity. Let the captain keep the catch as cargo or convert the chosen quantity into provisions at the configured yield. No fish may count in both inventories.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Skill/Collect/Fish, #Sea
+test Fishing_should_offer_local_catch_when_rank_matches
+test Fishing_should_replace_fish_with_provisions_when_converted
+test Fishing_should_leave_hold_unchanged_when_no_space_remains

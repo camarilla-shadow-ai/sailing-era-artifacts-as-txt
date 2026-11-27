@@ -1,0 +1,11 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The Korean Nojoy shipmaterial table contains 270 records. [1]
+rule For one yard operation list eligible materials, improvement ranges and optional skills by hull, mode and rank. Keep ranges and unknown values intact.
+rule Processed rope 8768 has a range, so a preview must show both endpoints.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, shipmaterial, all rows, key=id, 270 records, native IDs 8633 to 3747652
+ref [2] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, shipskill, all rows, key=id, 87 records, native IDs 14099 to 3595645
+ref [3] resources.general/source.03.05-respanels.d458d4f2c5bf.js | 40 keyed entries, 022001600 Nocturnal Metal Paneling, string ID retained
+ref [4] resources.jp/fs_build.csv | CP932, submitted build ID 1853, C.W. Morgan, sail and gun port
+test YardMaterials_should_return_range_when_improvement_is_variable

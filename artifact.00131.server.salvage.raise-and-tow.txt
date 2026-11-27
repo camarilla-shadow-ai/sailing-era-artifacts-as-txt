@@ -1,0 +1,8 @@
+status undone
+depends server.salvage.assemble-map
+fact The salvage guide describes towing the raised wreck before onboard exploration. [1]
+rule At the matched wreck point require an assembled map and salvage skill or substitute item. Attach the raised wreck to its rescuer. At dock change it to explorable. Losing the tow leaves its recorded location available for recovery.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Salvaging, #gh34sozf
+test RaiseAndTow_should_attach_wreck_when_map_position_and_tool_match
+test RaiseAndTow_should_open_wreck_when_tow_reaches_dock
+test RaiseAndTow_should_preserve_site_when_tow_breaks

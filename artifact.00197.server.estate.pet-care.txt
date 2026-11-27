@@ -1,0 +1,8 @@
+status undone
+depends server.estate.quarters
+fact The bear requires apartment rank 2 and certificate 6227. Food 5854 increases closeness by two. [1]
+rule Present the listed certificate at eligible quarters to register the pet. Feeding an owned compatible food applies its closeness gain once. Unlock the pet's gated actions when closeness and rank qualify.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | pet.id=1537592, apartment_rank,certificate,feed,skills
+test PetCare_should_register_bear_when_rank_two_and_certificate_match
+test PetCare_should_add_two_closeness_when_food_5854_is_given
+test PetCare_should_refuse_adoption_when_quarters_are_rank_one

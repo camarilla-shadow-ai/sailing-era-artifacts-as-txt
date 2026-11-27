@@ -1,0 +1,12 @@
+status undone
+depends server.history.world-clock
+fact A captain's answers to Alias determine a stance and the fortune can later be retaken in Frankfurt. [1]
+fact Stances determine direction and player actions affect distance. [2]
+rule Keep the latest eligible answer per captain for the open clock cycle. At closure use the majority stance for direction and the configured activity thresholds for distance. A tie holds the period. Persist the decision before entering the new cycle.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock, #xa59717e
+ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock, #n17f15b9
+ref [3] https://www.gamecity.ne.jp/dol/topics/10th_anniversary/memorial_monthly.htm | historical events in Memorial World, period changes
+test ClockStance_should_hold_period_when_stances_tie
+test ClockStance_should_use_latest_stance_when_a_captain_revises_answer
+test ClockStance_should_ignore_vote_when_cycle_is_closed
+open What stock weighting converts player actions and stances into the distance moved by the World Clock?

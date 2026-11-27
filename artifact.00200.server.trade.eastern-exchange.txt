@@ -1,0 +1,7 @@
+status undone
+depends server.travel.caravan-leg
+fact In Xian the eastern merchant exchanges East Asian goods for selected products and credits land trade contribution. [1]
+rule At Xian quote a stock-sensitive exchange between eligible classes. On confirmation revalidate both stocks and the offered cargo, then post received units, city stocks and contribution together. Refresh an obsolete quote.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=EasternTrade, #e4747883
+test EasternExchange_should_grant_contribution_when_exchange_settles
+test EasternExchange_should_preserve_cargo_when_stock_quote_is_stale

@@ -1,0 +1,7 @@
+status undone
+depends server.travel.offline-passage, server.bank.transfer-funds
+fact Registering or changing a base with the port officer costs 100000 ducats. [1]
+rule At an eligible port replace the captain's single return destination and debit the fee together. Only accepted forwarding bookings use the new destination. Existing bookings keep their stored destination.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Port, #Forwarding
+test RegisterBase_should_replace_old_base_when_registration_is_paid
+test RegisterBase_should_retain_base_when_funds_are_short

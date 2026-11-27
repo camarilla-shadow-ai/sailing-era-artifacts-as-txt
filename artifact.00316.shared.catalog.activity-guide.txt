@@ -1,0 +1,19 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client guide_category table contains 10 records. [1]
+rule Resolve current help and action labels by context, locale and native key. Keep service advertisements, sentinel strings and historical tutorials out of playable command dispatch.
+rule A help label mentioning a steamship remains searchable in the source inventory while the corresponding playable action is unavailable.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/guide_category.jsonl | English block 4, guide_category, all rows, native key at array offset 0, 10 records, native IDs 0 to 9
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/help_topic.jsonl | English block 4, help_topic, all rows, native key at array offset 0, 28 records, native IDs 0 to 27
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/beginner_tutorial.jsonl | English block 4, beginner_tutorial, all rows, native key at array offset 0, 53 records, native IDs 1 to 53
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/beginner_log.jsonl | English block 4, beginner_log, all rows, native key at array offset 0, 30 records, native IDs 1 to 30
+ref [5] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/training_experience.jsonl | English block 4, training_experience, all rows, native key at array offset 0, 4 records, native IDs 1 to 4
+ref [6] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, voyage_guide, all rows, native key at array offset 0, 48 records, native IDs 1 to 48
+ref [7] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_log.jsonl | English block 4, voyage_log, all rows, native key at array offset 0, 53 records, native IDs 1 to 53
+ref [8] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/command.jsonl | English block 4, command, all rows, native key at array offset 0, 489 records, native IDs 1 to 489
+ref [9] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/information_type.jsonl | English block 4, information_type, all rows, native key at array offset 0, 17 records, native IDs 1 to 17
+ref [10] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/information_service.jsonl | English block 4, information_service, all rows, native key at array offset 0, 15 records, native IDs 1 to 15
+ref [11] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/option_service.jsonl | English block 4, option_service, all rows, native key at array offset 0, 20 records, native IDs 1 to 20
+ref [12] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/placeholder_text.jsonl | English block 4, placeholder_text, all rows, native key at array offset 0, 72 records, native IDs 1 to 72
+test ActivityGuide_should_suppress_dispatch_when_help_describes_a_deferred_activity

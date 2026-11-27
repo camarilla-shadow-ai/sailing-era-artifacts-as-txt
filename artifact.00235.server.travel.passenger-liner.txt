@@ -1,0 +1,7 @@
+status undone
+depends server.port.arrival
+fact Scheduled passenger ships connect major ports and charge a fare for passage. [1]
+rule Offer departures only at matching terminals during their boarding window. Reserve one paid passage on the selected sailing, lock helm commands in transit, and deliver at its recorded destination. A missed departure cannot consume the fare.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=OceanLiner, #dfae68f9
+test PassengerLiner_should_arrive_at_ticketed_port_when_liner_docks
+test PassengerLiner_should_preserve_fare_when_departure_is_missed

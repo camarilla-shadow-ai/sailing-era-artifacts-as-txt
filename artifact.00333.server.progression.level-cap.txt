@@ -1,0 +1,7 @@
+status undone
+depends server.quest.discovery-report
+fact The level-60 to 65 release has separate adventure, trade and battle conditions. [1]
+rule Store experience and caps per career. Apply a verified cap release only to its matching career after its own objectives are reported. A trade release permits advancement above trade 60 while the old battle cap still holds.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Event/Limitbreak, #e3044aa5
+test LevelCap_should_raise_trade_cap_when_trade_release_is_reported
+test LevelCap_should_preserve_battle_cap_when_only_trade_release_is_complete

@@ -1,0 +1,9 @@
+status undone
+depends server.voyage.sailing-leg
+fact The port guide associates running out of food or water with increased fatigue. [1]
+rule Accumulate sea ticks across course changes. At the configured ticks per day, advance the ship's voyage-day counter once and debit each ration at the configured crew rate down to zero. Apply the configured shortage fatigue once per short day. Docked time adds no sea ticks.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Port, #ne18b81e
+test ShipDay_should_consume_rations_once_when_day_boundary_is_crossed
+test ShipDay_should_increase_fatigue_when_water_cannot_cover_crew
+test ShipDay_should_preserve_elapsed_sea_time_when_heading_changes
+test ShipDay_should_ignore_docked_time_when_advancing_clock

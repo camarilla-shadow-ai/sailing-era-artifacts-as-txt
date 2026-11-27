@@ -1,0 +1,9 @@
+status undone
+depends shared.catalog.localized-record
+fact The annex distinguishes CSV exports with individual hashes and header information. [1]
+rule Resolve a record in any of the seven CP932 tab-separated exports by export, source row and native key. Read only declared headers; preserve repeated IDs across types and submitted builds. Return original evidence and allow reviewed links to existing catalogs. A short URL is a locator and confers no gameplay eligibility.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | gvdb_export, all seven records, file, sha256, header_json and data_rows
+ref [2] resources.jp/gvdb.exports.jsonl | all seven published exports, encoding and header declarations
+test AnnexRecord_should_retain_first_town_when_export_has_no_header
+test AnnexRecord_should_skip_header_when_reading_quests
+test AnnexRecord_should_distinguish_discovery_when_another_type_uses_same_key

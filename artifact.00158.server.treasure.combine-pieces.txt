@@ -1,0 +1,11 @@
+status undone
+depends server.treasure.collect-piece
+fact At the tavern the base must belong to the current theme and differ from the added piece. Failure loses the added piece. [1]
+rule Validate both holdings and select a configured result on the server. Success consumes the selected pieces and grants the higher ranked piece. Failure removes the added piece and retains the base. Reject identical piece IDs before rolling.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=TreasureHunt, #r9705e3a
+ref [2] resources.fandom/pages.sqlite3 | page.title=Treasure Hunt, revision 122499, #Assemble Clues
+ref [3] https://www.gamecity.ne.jp/dol/hangame/static/2nd_age/han_chapter1_2.htm | relic piece synthesis and success
+test CombinePieces_should_grant_higher_piece_when_combination_succeeds
+test CombinePieces_should_keep_base_when_combination_fails
+test CombinePieces_should_reject_attempt_when_base_and_added_piece_match
+open What success probability applies to each rank and piece combination?

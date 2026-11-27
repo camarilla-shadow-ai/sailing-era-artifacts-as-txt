@@ -1,0 +1,8 @@
+status undone
+depends server.trade.settle-cargo
+fact The Lisbon guide lists a recipe book reward at one million ducats invested. [1]
+rule At the local official debit an affordable positive investment and add it to the captain's city total. Issue each threshold reward once on crossing it and expose newly eligible local listings. Other cities retain their totals.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Town/Lisbon, #q3693fda
+test PortInvestment_should_grant_lisbon_book_when_total_reaches_one_million
+test PortInvestment_should_preserve_other_cities_when_investing_in_lisbon
+test PortInvestment_should_reject_amount_when_wallet_is_short

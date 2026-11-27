@@ -1,0 +1,7 @@
+status undone
+depends server.trade.port-investment
+fact The weekly settlement check grants central city status when culture, commerce and armaments each reach 40000 before the post-check reduction. [1]
+rule Calculate the town type from one snapshot of its three totals. Apply the weekly reduction once, after publishing the result. Retain the type until the next checkpoint.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Colony, #o4188e69
+test ColonialDevelopment_should_select_central_city_when_three_totals_reach_40000
+test ColonialDevelopment_should_preserve_result_when_weekly_update_replays

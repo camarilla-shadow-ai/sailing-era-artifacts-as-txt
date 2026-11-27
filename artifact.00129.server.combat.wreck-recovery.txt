@@ -1,0 +1,8 @@
+status undone
+depends server.combat.loot-settlement
+fact Bank deposits survive wreck or incapacitation in the Japanese guide. [1]
+rule When the flagship is disabled and recovery is chosen, return its owner to the last valid dock with the authored recovery hull condition. Preserve deposited funds, apply only recorded encounter losses, and clear battle control. Rejoining during recovery yields the same result.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Bank, #d6508a24
+test WreckRecovery_should_return_to_last_dock_when_flagship_is_disabled
+test WreckRecovery_should_preserve_deposits_when_wreck_is_settled
+test WreckRecovery_should_preserve_previous_loss_when_recovery_is_retried

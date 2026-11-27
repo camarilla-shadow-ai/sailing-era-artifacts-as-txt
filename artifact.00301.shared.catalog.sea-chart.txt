@@ -1,0 +1,15 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client ocean table contains 130 records. [1]
+rule Return an area and its survey goals from an explicit chart selection. Preserve the source coordinate frame and keep sea ratings separate from velocities.
+rule A field can list a sea without specifying a navigable approach. Mark that passage unresolved.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/ocean.jsonl | English block 4, ocean, all rows, native key at array offset 0, 130 records, native IDs 1 to 130
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/ocean_group.jsonl | English block 4, ocean_group, all rows, native key at array offset 0, 26 records, native IDs 1 to 26
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/region.jsonl | English block 4, region, all rows, native key at array offset 0, 32 records, native IDs 1 to 32
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/region_detail.jsonl | English block 4, region_detail, all rows, native key at array offset 0, 18 records, native IDs 1 to 18
+ref [5] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/sea_survey_guide.jsonl | English block 4, sea_survey_guide, all rows, native key at array offset 0, 20 records, native IDs 1 to 20
+ref [6] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/land_survey_goal.jsonl | English block 4, land_survey_goal, all rows, native key at array offset 0, 16 records, native IDs 1 to 16
+ref [7] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, sea, all rows, key=id, 127 records, native IDs 3131 to 3100759
+ref [8] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, field, all rows, key=id, 556 records, native IDs 11785 to 3621013
+test SeaChart_should_keep_approach_unknown_when_only_sea_membership_is_recorded

@@ -1,0 +1,7 @@
+status undone
+depends server.quest.discovery-report
+fact The university guide describes research themes and progress separately from special skills. [1]
+rule Enroll in an available Oxford topic. Accept verified activities matching its discipline and grant their configured pages. Submit the finished thesis for credits and eligibility to equip its academic effect. Duplicate submissions cannot add credit.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=University, #o52ffc8e
+test UniversityThesis_should_credit_pages_when_subject_action_matches
+test UniversityThesis_should_unlock_effect_when_completed_thesis_is_submitted

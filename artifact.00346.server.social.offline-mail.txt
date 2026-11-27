@@ -1,0 +1,7 @@
+status undone
+depends server.session.authority, server.storage.unit-of-work
+fact The English guide identifies mail to offline characters. [1]
+rule Resolve the addressed captain and persist mail with one message ID. On next join show unread entries, mark read on opening, and preserve read status across sessions. Blocked or nonexistent recipients receive nothing.
+ref [1] resources.fandom/pages.sqlite3 | page.title=Fleets and Companies, revision 117326
+test OfflineMail_should_show_unread_message_when_recipient_rejoins
+test OfflineMail_should_preserve_read_state_when_recipient_reconnects

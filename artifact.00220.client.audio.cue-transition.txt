@@ -1,0 +1,13 @@
+status undone
+depends client.audio.sea-score, client.audio.coastal-ambience, server.combat.naval-volley, client.audio.battle-score, client.audio.event-score
+fact The Japanese royal fleet guide changes the at-sea music after acceptance of a Grand Naval Battle quest. [1]
+fact The Korean music guide identifies archive 000038.bin with a Grand Naval Battle. [2]
+rule Choose the music from the acknowledged scene and encounter. Give active battle precedence over event sailing, then ordinary sailing. Crossfade one outgoing and one incoming original cue. An identical snapshot leaves playhead and transition intact. On battle exit resume the eligible sailing cue.
+ref [1] https://www.gamecity.ne.jp/dol/tierra_americana/chapter1_4.htm | Royal Fleet, paragraph after national prestige and hostility
+ref [2] https://uwodb.blogspot.com/2012/02/bgm.html | section 2, Korean 0006 example 000038.bin
+ref [3] resources.uwo-extracted/groups/audio/0006/000038.bin/51389faf1bcaa59c489c/000038.ogg | US reference for same archive number
+ref [4] resources.uwo-extracted/audio-tracks.tsv | client_source=0006/000038.bin, hashes and stream fields
+test CueTransition_should_play_battle_cue_when_battle_starts_during_event
+test CueTransition_should_resume_event_cue_when_battle_ends
+test CueTransition_should_preserve_playhead_when_context_is_unchanged
+open Which original 0006 archive entries play in each scene and what precedence governs overlapping stock cues?

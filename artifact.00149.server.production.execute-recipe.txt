@@ -1,0 +1,17 @@
+status undone
+depends server.progression.learn-skill, server.storage.unit-of-work
+fact Recipe 9426 requires skill 2318 rank 6. Its inputs are one 6918, three 2756 and three 2763. Its success output is one 6914. [1]
+fact Cooking recipe 10227 mills one wheat into one flour on failure, two on success or three on great success at rank one. [2]
+fact The English and Japanese recipe lists give a one-to-three flour yield. [3] [4]
+rule At an eligible production station require the recipe, all access conditions and all input quantities. On confirmation consume inputs and configured costs and publish just the selected documented outcome. Preserve inventory on validation failure.
+rule For milling, settle one wheat against exactly one of the three documented output counts. Drive the outcome selector explicitly in the acceptance fixture.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | recipe.id=9426, recipe_book_id,required_Skill,ingredients,success,consumption_contribution
+ref [2] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | recipe.id=10227, required_Skill,ingredients,success,greatsuccess,failure
+ref [3] resources.fandom/pages.sqlite3 | page.title=Simple recipes, revision 117906
+ref [4] resources.general/source.11.02-recipe.ff4608c4d419.json | Simple Recipes Anyone Can Make, list index 3, milling flour
+test ExecuteRecipe_should_produce_one_6914_when_rank_six_and_inputs_match
+test ExecuteRecipe_should_reject_rank_five_when_rank_six_is_required
+test ExecuteRecipe_should_preserve_inputs_when_third_ingredient_is_short
+test ExecuteRecipe_should_grant_one_flour_when_milling_fails
+test ExecuteRecipe_should_grant_two_flour_when_milling_succeeds
+test ExecuteRecipe_should_grant_three_flour_when_milling_greatly_succeeds

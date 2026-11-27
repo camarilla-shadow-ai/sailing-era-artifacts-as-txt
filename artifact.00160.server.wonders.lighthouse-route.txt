@@ -1,0 +1,12 @@
+status undone
+depends server.progression.port-permit, server.quest.clue-sequence
+fact The Japanese guide dates a change to 2020-08-18 that reduces the initial prerequisite to the Indian Ocean permit. [1]
+fact The English guide describes a relic prerequisite. The Japanese August 2020 update instead starts the event at the home port official with an Indian Ocean permit. [2] [3]
+rule Use the updated Japanese access profile. After the official and Ibn introduction, collect the Tunis, Naples and Cairo testimony in any order and return to Ibn. Open the approach northwest of Alexandria only for the eligible captain.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Tradition, #m5cbcfc4
+ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/16150.html | changes to access requirements, August 18 2020
+ref [3] resources.fandom/pages.sqlite3 | page.title=Sea of Wonders, revision 122525, #Introduction
+ref [4] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Tradition, #Alexandria
+test LighthouseRoute_should_unlock_entry_when_three_testimonies_and_permit_match
+test LighthouseRoute_should_keep_entrance_closed_when_cairo_testimony_is_missing
+test LighthouseRoute_should_refuse_introduction_when_indian_ocean_permit_is_missing

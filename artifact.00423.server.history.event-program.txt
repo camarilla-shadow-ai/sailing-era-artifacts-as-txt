@@ -1,0 +1,12 @@
+status undone
+depends shared.catalog.clock-event-register, server.history.world-clock, server.history.trade-intervention, server.history.imperial-election, server.history.race-return
+fact The guide distinguishes quest, investment and election interventions. Historical quests occupy the imperial-order slot. An election has a winning candidate and no third outcome. [1]
+rule Register each reviewed event by period, intervention type, branch table and effect schedule. Route a verified activity only to the active event's handler. Require its actual participation for personal benefits. Reject an election profile with a draw branch before activation.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock, #qa5ba85c
+ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock/GIW, #p7f7b202
+ref [3] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock/Election, #g191b81f
+ref [4] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock/Ganador, #c383851b
+ref [5] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock/The Battle of Pavia, #d4c85f27
+test EventProgram_should_reject_draw_branch_when_registering_electoral_event
+test EventProgram_should_reject_commission_when_imperial_slot_is_occupied
+test EventProgram_should_withhold_personal_benefit_when_captain_did_not_intervene

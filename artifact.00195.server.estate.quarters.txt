@@ -1,0 +1,7 @@
+status undone
+depends server.bank.transfer-funds
+fact The client guide offers quarters at a bank and lists storage, furniture, a steward and production among their uses. [1]
+rule Buy one residence for the captain through the bank. Within it permit installation of owned furnishings into compatible slots. Derive storage and workstation services from installed pieces. Refuse removal when occupied capacity would be lost.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 30
+test Quarters_should_unlock_workstation_when_matching_furniture_is_installed
+test Quarters_should_preserve_furniture_when_storage_would_overflow

@@ -1,0 +1,7 @@
+status undone
+depends server.quest.discovery-report
+fact The journal shows challenge missions, and completing missions opens higher missions on login. [1]
+rule Recompute the captain's next eligible challenge tier on login using committed completions. Show earned awards with a single claim receipt and prevent replay across reconnects.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=CharangeMission, #i195f250
+test ChallengeJournal_should_show_next_tier_when_previous_challenge_is_complete
+test ChallengeJournal_should_issue_single_award_when_claim_repeats

@@ -1,0 +1,8 @@
+status undone
+depends server.ship.fit-equipment
+fact The Colossus guide lists a mast flag and four hull-side positions. Decoration and ship type constrain mounting positions. [1]
+rule Bind an owned cosmetic fitting to one compatible hull anchor. Publish the change to observers. Preserve all hull performance values. A mast-top item on a hull without a flag has no visible model.
+ref [1] https://www.gamecity.ne.jp/dol/topics_cms/update/11099.html | chapter 2, ship decorations, locations and mast-top exception
+ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=ShipItem/Decoration, #m0eaaaa5
+test DecorationSlot_should_show_lantern_when_mounted_on_eligible_rear_side
+test DecorationSlot_should_preserve_performance_when_decoration_is_applied

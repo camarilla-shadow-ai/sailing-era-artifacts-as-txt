@@ -1,0 +1,8 @@
+status undone
+depends server.production.execute-recipe
+fact The Florentine guide exchanges industrial contribution earned through craftsman information for special production and lists a Pisa carriage to Florence. [1]
+rule At Florence check the requested workshop recipe, ingredients and accumulated contribution. Debit its contribution cost with the craft. Reject production at an ordinary port bench. These artisan recipes use their own access flag.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 23
+ref [2] resources.general/source.10.01-edit.5e688f0458e4.xlsx | Sheet1, A1:M1, trade goods and production discipline contribution columns
+test FlorentineWorkshop_should_produce_local_recipe_when_florence_and_contribution_match
+test FlorentineWorkshop_should_preserve_points_when_workshop_is_wrong

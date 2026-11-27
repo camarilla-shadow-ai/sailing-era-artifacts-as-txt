@@ -1,0 +1,8 @@
+status undone
+depends server.quest.discovery-report, server.port.tavern-service
+fact A tavern hostess can report an eligible completed quest taken in another port. Company immigration quests use a different official. [1]
+rule With an eligible hostess, offer remote reporting only for completed eligible quests from another port. Settle through the same quest receipt as the guild. Route company immigration reports to the company office.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Bar, #Barmaids
+test TavernReport_should_accept_report_when_quest_origin_is_another_port
+test TavernReport_should_refuse_report_when_in_origin_port
+test TavernReport_should_prevent_second_reward_when_guild_was_paid

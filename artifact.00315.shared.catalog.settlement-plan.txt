@@ -1,0 +1,10 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client colony_building table contains 84 records. [1]
+rule List building and decoration choices for a selected company colony plot. Preserve undeveloped land as a starting state.
+rule Colony building 1 denotes uncleared brush. Clearing it must not be presented as completing a new service building.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/colony_building.jsonl | English block 4, colony_building, all rows, native key at array offset 0, 84 records, native IDs 1 to 84
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/colony_decoration.jsonl | English block 4, colony_decoration, all rows, native key at array offset 0, 60 records, native IDs 1 to 60
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/colony_port.jsonl | English block 4, colony_port, all rows, native key at array offset 0, 8 records, native IDs 1 to 8
+test SettlementPlan_should_show_undeveloped_plot_when_brush_is_selected

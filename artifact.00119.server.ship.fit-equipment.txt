@@ -1,0 +1,8 @@
+status undone
+depends server.ship.active-hull
+fact Hull 14167 supports one side cannon fitting and zero bow cannon fittings. [1]
+rule At a fitting service move an owned part into a compatible hull slot, applying its listed modifiers once. Return a replaced part to inventory. Reject incompatible bow, side or stern placement and require enough free storage for the swap.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | ship.id=14167, ship_parts
+test FitEquipment_should_apply_side_part_when_slot_accepts_it
+test FitEquipment_should_refuse_bow_cannon_when_hull_has_no_bow_slot
+test FitEquipment_should_return_old_part_when_replacement_fits

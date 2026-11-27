@@ -1,0 +1,8 @@
+status undone
+depends server.port.provision-hold
+fact The port lists repair timber as a supply for restoring hull durability. [1]
+rule Use one repair unit on a damaged owned vessel. Increase current durability by the configured repair amount up to its current maximum. Reject repair with no material or at full durability.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Port, #ne18b81e
+test RepairDamage_should_cap_durability_when_repair_exceeds_missing_points
+test RepairDamage_should_preserve_material_when_hull_is_full
+test RepairDamage_should_reject_repair_when_material_is_empty

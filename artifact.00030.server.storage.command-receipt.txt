@@ -1,0 +1,6 @@
+status undone
+depends server.session.authority, server.storage.unit-of-work
+rule Store each accepted mutating command ID, authenticated actor, input digest, result and new state revision in one PostgreSQL transaction. Repeating the same input returns its receipt. Reusing the ID with different input rejects it. Concurrent requests for the same command cannot both debit a wallet.
+test CommandReceipt_should_commit_single_debit_when_identical_commands_race
+test CommandReceipt_should_reject_changed_input_when_receipt_id_is_reused
+test CommandReceipt_should_preserve_old_state_when_receipt_write_fails

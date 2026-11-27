@@ -1,0 +1,8 @@
+status undone
+depends server.combat.naval-volley
+fact The guide uses Ganador Transport to reach the command center and the spy to plan a battle for rewards. [1]
+rule At the command center select an available named foe, check era, preparations and party limits, then instantiate its mission. A verified defeat of the mission boss grants the configured reward pool once per eligible participant.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 3
+test GanadorMission_should_start_mission_when_preparations_match
+test GanadorMission_should_withhold_prize_when_party_withdraws
+test GanadorMission_should_award_once_when_boss_is_defeated

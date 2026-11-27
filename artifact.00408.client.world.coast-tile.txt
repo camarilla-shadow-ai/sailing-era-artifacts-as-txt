@@ -1,0 +1,9 @@
+status undone
+depends client.testing.render-capture, server.voyage.sailing-leg
+fact The first tile in variant 000000 uses X and Z spacing 400 in its native frame. [1]
+rule Author one original coastal tile with a visible headland and a continuous shore edge. Bind its chart-space extent to an authored approach. Verify in the client that neighboring instances meet at the shared edge as the ship crosses the tile boundary.
+output assets/terrain/coastal-headland.glb
+ref [1] resources.uwo-extracted/terrain/tiles.tsv | variant 000000, column 0, row 0, spacing and native_source
+ref [2] resources.uwo-extracted/terrain/000000/00-00/surface.ply | reconstructed tile surface, native coordinate reference
+ref [3] resources.uwo-extracted/terrain/000000-vertex-colors.png | terrain overview, variant 000000
+test CoastTile_should_keep_shore_continuous_when_ship_crosses_tile_edge

@@ -1,0 +1,7 @@
+status undone
+depends server.combat.loot-settlement
+fact Enemy NPCs at land or sea may yield treasure boxes of different rarities. [1]
+rule For an eligible NPC victory draw from the configured box pool for that opponent's tier. Preserve rarity and unopened identity in inventory. At appraisal consume one box, choose from its tier's contents and issue a receipt.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=TreasureAppraisal, #ud1b48f4
+test TreasureAppraisal_should_preserve_box_tier_when_it_is_carried_to_appraiser
+test TreasureAppraisal_should_grant_contents_once_when_same_box_is_appraised_twice

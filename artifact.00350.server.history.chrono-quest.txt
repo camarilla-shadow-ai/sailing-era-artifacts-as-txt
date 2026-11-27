@@ -1,0 +1,7 @@
+status undone
+depends server.history.world-clock, server.progression.equip-title
+fact The Japanese guide distinguishes historical-period quests from ordinary quests. [1]
+rule Associate a chrono quest with its documented period and issuing port. Record its personal era entitlement on successful report. Evaluate personal era access separately from the shared World Clock so equipping a title cannot advance the world.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Quest/ChronoQuest, #l07010d2
+test ChronoQuest_should_unlock_personal_period_when_chrono_quest_is_reported
+test ChronoQuest_should_keep_world_clock_unchanged_when_era_title_is_equipped

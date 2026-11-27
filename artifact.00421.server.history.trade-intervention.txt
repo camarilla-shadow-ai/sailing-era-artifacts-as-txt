@@ -1,0 +1,8 @@
+status undone
+depends server.history.world-clock, server.trade.settle-cargo, server.quest.imperial-order
+fact The historical trade intervention requires buying the specified category in the named culture and selling in eligible Europe for at least one ducat of profit. [1]
+rule Track qualifying purchases made after accepting the historical commission. Accept a report only with the linked sale receipt meeting the destination and profit gates. Credit the captain's intervention once.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock/Quest/Trading, #ee73a574
+test TradeIntervention_should_credit_participation_when_sale_earns_one_ducat
+test TradeIntervention_should_reject_import_when_provenance_differs
+test TradeIntervention_should_reject_break_even_when_reporting_sale

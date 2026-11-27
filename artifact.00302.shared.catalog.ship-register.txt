@@ -1,0 +1,22 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client ship table contains 1202 records. [1]
+fact Korean hull 14167 has cargo 43. The ship table distinguishes 572 sailing ships, 109 galleys and eight steamships. [6]
+rule For a selected hull and grade, return verified capacities, base material and grade modifiers. Keep ordinary, custom and rebuilt variants separately keyed.
+rule Stage the sailing ships and galleys for sailing-era review and retain the eight steam rows as deferred.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/ship.jsonl | English block 4, ship, all rows, native key at array offset 0, 1202 records, native IDs 1 to 1221
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/armor_texture.jsonl | English block 4, armor_texture, all rows, native key at array offset 0, 117 records, native IDs 1 to 117
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/sail_rig.jsonl | English block 4, sail_rig, all rows, native key at array offset 0, 43 records, native IDs 0 to 42
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/ship_grade_skill.jsonl | English block 4, ship_grade_skill, all rows, native key at array offset 0, 32 records, native IDs 1 to 32
+ref [5] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/ship_grade_type.jsonl | English block 4, ship_grade_type, all rows, native key at array offset 0, 7 records, native IDs 1 to 7
+ref [6] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, ship, all rows, key=id, 689 records, native IDs 14167 to 3738494
+ref [7] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, shipbasematerial, all rows, key=id, 95 records, native IDs 33792 to 3631772
+ref [8] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, gradeperformance, all rows, key=id, 117 records, native IDs 38417 to 3889514
+ref [9] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, gradebonus, all rows, key=id, 23 records, native IDs 38617 to 38668
+ref [10] resources.general/source.03.02-resships.83947ee9ee10.js | 618 keyed entries, 50000003 2-mast Cog, string ID retained
+ref [11] resources.general/source.05.01-edit.4bad7ec1e4aa.xlsx | Ships, A1:D1, named hull, size, type and cost
+ref [12] resources.general/source.07.01-edit.adf778715e4a.xlsx | Ships, A1:D1, alternate community copy
+ref [13] resources.general/source.20.02-uwo-ship-stats.10b9fb7f0ac0.xlsx | Ships, A1:D1, older shared layout
+test ShipRegister_should_return_43_cargo_when_querying_hull_14167
+test ShipRegister_should_exclude_eight_steam_hulls_when_filtering_by_propulsion

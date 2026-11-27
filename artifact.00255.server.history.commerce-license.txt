@@ -1,0 +1,7 @@
+status undone
+depends server.competition.sea-feud
+fact The national commerce license is available to members of a royal fleet. [1]
+rule Issue a national license to a qualifying enrolled captain. Count verified commerce actions toward the issuing nation's active campaign and allow the captain to exchange settled merit for the configured reward. Prevent reuse of credited merit.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=CommerceLicense, #y4b944e7
+test CommerceLicense_should_issue_license_when_royal_fleet_enrollment_is_current
+test CommerceLicense_should_refuse_credit_when_license_has_lapsed

@@ -1,0 +1,12 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The Korean Nojoy treasurebox table contains 7482 records. [1]
+fact The treasurebox table has 7482 rows grouped under 339 distinct IDs. Rows 66 and 67 share box ID 351464 but contain different award lists. [2]
+rule Return the documented contents of a selected box with its region, acquisition period and container type. Separate historical paid offers from gameplay-earned boxes and leave weights unknown unless explicitly documented.
+rule A currency-priced dated sale is a provenance record. Do not enable purchase or copy its pool to a battle chest.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule Stage each relation row by pinned database snapshot and SQLite rowid. Retain its native grouping ID. Never deduplicate listings or awards solely by grouping ID. Group rows for display only after preserving their original identities.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, treasurebox, all rows, occurrence key=snapshot and rowid, grouping field=id, 7482 records, native IDs 351464 to 3919669
+ref [2] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | treasurebox, rowid 66 and 67, id and row contents
+test ItemAwards_should_exclude_historical_sale_when_listing_battle_rewards
+test ItemAwards_should_keep_both_award_rows_when_box_key_351464_repeats

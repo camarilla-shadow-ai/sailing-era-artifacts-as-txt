@@ -1,0 +1,9 @@
+status undone
+depends server.encounter.regional-fleet, server.ship.fit-equipment
+fact The Japanese gunnery guide distinguishes charged shots and bow or stern critical hits. [1]
+rule For a ready mounted battery, validate target, range, firing arc and ammunition in the encounter. Spend one configured salvo and start reload. Resolve server damage from its battery profile, including the target aspect. Refusal spends nothing.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Bombardment, #d3501669
+test NavalVolley_should_damage_target_when_loaded_battery_has_clear_arc
+test NavalVolley_should_reject_shot_when_target_is_outside_arc
+test NavalVolley_should_reject_shot_when_reload_is_active
+test NavalVolley_should_withhold_shot_when_ammo_is_empty

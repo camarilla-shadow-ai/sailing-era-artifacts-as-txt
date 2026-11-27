@@ -1,0 +1,7 @@
+status undone
+depends server.fleet.membership, server.progression.rank-training
+fact The status guide documents a mentor system with mentor effects and disadvantages. [1]
+rule With both captains' consent bind an eligible senior and junior in the same fleet. Apply the configured effective-level and reward adjustments only during the mentoring session. On leaving restore base levels and skills.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Status, #mentor
+test MentorEffect_should_apply_mentor_profile_when_both_captains_accept
+test MentorEffect_should_restore_base_level_when_mentoring_ends

@@ -1,0 +1,7 @@
+status undone
+depends server.world.dungeon-floor
+fact In the great labyrinth, room contents change between entries and rooms can contain devices or strong enemies. [1]
+rule Generate a connected room layout from an instance seed. Retain it for reconnecting explorers. Verify each room device before unlocking its gate. A fresh expedition may choose a new seed.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Labyrinth, #o508a5a8
+test LabyrinthLayout_should_restore_same_rooms_when_rejoining_existing_expedition
+test LabyrinthLayout_should_keep_gate_closed_when_device_is_unsolved

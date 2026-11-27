@@ -1,0 +1,15 @@
+status undone
+depends server.history.ceuta-resolution, server.trade.port-investment
+fact The Japanese event schedule gives the branch effect 14 days from day 8 through day 21. [1]
+fact Ceuta lists three effects for each of three outcomes. [2]
+rule Activate each branch modifier on its specified nation, region and operation. Load all effects from the Ceuta branch table, including influence, prestige, tariff or investment changes. Apply temporary rates to new quotes during the effect window. At expiry remove the rates, retain history and invalidate stale quotes.
+rule Portuguese victory increases Portuguese influence in Iberia and Dutch influence in Germany, and lowers tariffs in Portuguese cities. A draw reduces Spanish influence in Iberia and Portuguese influence in West Africa, and increases Iberian investment effectiveness. Spanish victory increases Spanish influence in Iberia, lowers Spanish prestige and increases investment effectiveness in French cities.
+rule Gate personal rewards on a recorded intervention; publish world-level changes at the port or nation scope identified by the event.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock, #n58dd0b4
+ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock/Battle of Ceuta, #m0b73ed5
+ref [3] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock, #qa5ba85c
+test WorldEffects_should_lower_tariff_when_portuguese_branch_and_city_match
+test WorldEffects_should_raise_iberian_investment_when_ceuta_draws
+test WorldEffects_should_affect_french_investment_when_spain_wins
+test WorldEffects_should_retire_rate_when_effect_window_ends
+test WorldEffects_should_withhold_participant_reward_when_captain_has_no_intervention

@@ -1,0 +1,13 @@
+status undone
+depends server.voyage.sailing-leg
+fact The Korean buccaneer entry has four ships and five listed sea areas including 3174. [1]
+fact The North Sea list distinguishes ordinary encounters from ambushes. [2]
+rule At an authored encounter point in an eligible sea area instantiate the selected roster once. Ordinary fleets can be approached or avoided. A scheduled ambush initiates an encounter for a ship in its trigger area. Retain the encounter ID and member IDs across updates. Omit templates without verified eligibility from the spawn pool.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | marinenpc.id=12949, fleet_count,sea_areas,description
+ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=EnemyShip/SeaArea/Europe, #NorthSea
+ref [3] https://w.atwiki.jp/dolbesp/pages/42.html | player observations, fixed ambush areas and visible fleets
+test RegionalFleet_should_create_four_members_when_buccaneers_spawn_in_area_3174
+test RegionalFleet_should_reject_spawn_when_area_is_unlisted
+test RegionalFleet_should_keep_sailing_when_ordinary_fleet_is_avoided
+test RegionalFleet_should_start_encounter_when_ambush_trigger_is_crossed
+open Which timers and weights select ordinary and ambush encounters in the original game?

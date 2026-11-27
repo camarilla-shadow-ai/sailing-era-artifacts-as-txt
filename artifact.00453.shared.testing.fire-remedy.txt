@@ -1,0 +1,5 @@
+status undone
+depends shared.testing.network-end-to-end, client.effects.voyage-feedback, server.voyage.shipboard-fire, shared.network.snapshot-order
+rule Start a hosted voyage with an authored fire tick, vulnerable cargo and one extinguishing item. Observe the fire in the SDL3 client, submit the remedy, and reconnect. Verify the item was spent once, the fire indicator clears and the next voyage tick causes no further fire loss.
+test FireRemedy_should_stop_fire_loss_when_reconnected_after_confirmed_remedy
+test FireRemedy_should_spend_one_remedy_when_client_retries_command

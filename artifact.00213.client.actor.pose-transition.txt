@@ -1,0 +1,9 @@
+status undone
+depends client.art.named-captain, server.actor.scene-interaction
+fact The US English emotion table maps Stand and Sit to separate action records. [1]
+rule Map accepted stand, sit and walk states onto original clips for the bound rig. Transition once on a state change. Keep an idle pose when a clip is missing. Returning from a seated state restores the standing root height.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/action_emotion.jsonl | English block 4, record 2
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/action_emotion.jsonl | English block 4, record 1
+test PoseTransition_should_restore_standing_height_when_seated_actor_stands
+test PoseTransition_should_keep_current_clip_time_when_duplicate_state_arrives
+test PoseTransition_should_use_idle_when_animation_is_missing

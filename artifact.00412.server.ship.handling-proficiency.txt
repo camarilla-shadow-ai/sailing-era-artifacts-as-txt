@@ -1,0 +1,7 @@
+status undone
+depends server.shipyard.improve-hull, server.voyage.ship-day
+fact The Japanese guide says handling proficiency allows a ship's improved performance to take effect. Sailing, naval combat and production at sea can raise proficiency. [1]
+rule Track handling per vessel. For each eligible activity receipt advance that hull's proficiency up to its cap. Expose effective improvements at its current proficiency without changing the installed upgrades.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Ship/Custom, #zf655453
+test HandlingProficiency_should_apply_full_upgrade_when_hull_reaches_proficiency_cap
+test HandlingProficiency_should_preserve_other_hull_when_active_ship_gains_proficiency

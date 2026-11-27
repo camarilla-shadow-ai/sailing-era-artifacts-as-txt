@@ -1,0 +1,7 @@
+status undone
+depends server.quest.clue-sequence
+fact The Japanese defection guide describes restarting national story progression after changing nation. [1]
+rule Key national story chapters by nation and captain. Offer only the current nation's opening or next eligible episode. On switching nations reset the playable national chapter as specified, leaving general discoveries and guild receipts intact.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Government, #defection
+test NationalStory_should_offer_new_prologue_when_captain_changes_nation
+test NationalStory_should_preserve_guild_discoveries_when_story_restarts

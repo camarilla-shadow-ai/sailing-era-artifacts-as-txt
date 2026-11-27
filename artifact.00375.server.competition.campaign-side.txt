@@ -1,0 +1,7 @@
+status undone
+depends server.competition.battle-campaign
+fact The official FAQ permits a mercenary to change sides after returning to port and boarding the transport again. [1]
+rule Bind campaign side at the transport. Reject a mid-battle side switch. After returning to port issue a new ticket for the other eligible side and clear old side chat access.
+ref [1] https://www.gamecity.ne.jp/dol/hangame/static/support/faq09.htm | Battle Campaign, mercenary side change
+test CampaignSide_should_replace_side_when_mercenary_reboards_at_port
+test CampaignSide_should_refuse_side_change_when_at_battlefield

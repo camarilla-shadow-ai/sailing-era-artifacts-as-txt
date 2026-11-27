@@ -1,0 +1,14 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client treasure_category table contains 27 records. [1]
+rule List pieces under their reviewed theme and relic, ordered by rank and then native ID, with original project clues and quest links. Resolve by content and provenance because the English table names alone do not determine record meaning.
+rule The first English treasure_relic row is a scribbled note. Korean relic 40024 instead identifies a whole relic with ranked pieces.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/treasure_category.jsonl | English block 4, treasure_category, all rows, native key at array offset 0, 27 records, native IDs 1 to 27
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/treasure_clue_text.jsonl | English block 4, treasure_clue_text, all rows, native key at array offset 0, 401 records, native IDs 1 to 401
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/treasure_relic.jsonl | English block 4, treasure_relic, all rows, native key at array offset 0, 909 records, native IDs 1 to 2877
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/treasure_theme.jsonl | English block 4, treasure_theme, all rows, native key at array offset 0, 49 records, native IDs 1 to 49
+ref [5] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, treasurehunttheme, all rows, key=id, 26 records, native IDs 40053 to 2549760
+ref [6] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, relic, all rows, key=id, 48 records, native IDs 40024 to 2549780
+ref [7] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, relicpiece, all rows, key=id, 891 records, native IDs 39534 to 2549923
+test TreasureJournal_should_keep_piece_distinct_from_relic_when_table_names_differ

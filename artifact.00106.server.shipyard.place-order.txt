@@ -1,0 +1,11 @@
+status undone
+depends server.port.arrival, server.storage.unit-of-work
+fact Hull 14167 lists rank 1, two days and Lisbon among standard construction cities. [1]
+fact The Japanese shipbuilding guide describes handing materials and money to the shipyard master. [2]
+rule At a participating yard, validate building mode, hull, chosen material, skill rank, owned ingredients and quoted price. In one commit take the inputs and issue an owned order recording terms and the captain's accumulated sea days. A shortfall leaves the wallet, stock and order book intact.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | ship.id=14167, build_info,standard_build_cities
+ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Ship/Shipbuilding, #h56abb3c
+test PlaceOrder_should_record_two_day_order_when_rank_one_captain_meets_lisbon_quote
+test PlaceOrder_should_reject_order_when_material_is_short
+test PlaceOrder_should_reject_order_when_yard_does_not_offer_hull
+test PlaceOrder_should_reject_order_when_rank_is_zero

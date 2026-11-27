@@ -1,0 +1,7 @@
+status undone
+depends server.actor.scene-interaction, server.storage.command-receipt
+fact Food sellers stock different dishes by town and buy them back for two thirds of their sale price. [1]
+rule Display the local food seller's eligible dishes and quantities. Quote buyback in whole ducats rounded down, then remove sold portions and credit the quoted amount atomically.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=DishesSales, #p0b3b025
+test DishVendor_should_credit_twenty_when_portion_sells_at_thirty
+test DishVendor_should_hide_dish_when_local_vendor_does_not_stock_it

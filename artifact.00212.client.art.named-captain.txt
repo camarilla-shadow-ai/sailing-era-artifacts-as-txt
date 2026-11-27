@@ -1,0 +1,10 @@
+status undone
+depends client.testing.render-capture
+fact The named character parts index pairs Hayreddin's body with the 108_hayreddin rig preview. [1]
+rule Create an original, grounded maritime captain model with weathered cloth and a recognizable silhouette. Use the static reference for proportions. Export skinned GLB in meters and inspect front, side and back captures in SDL3.
+output assets/characters/sea-captain.glb
+ref [1] resources.uwo-extracted/models/named-characters/parts.tsv | rig_label=108_hayreddin, part=body, mesh_entry
+ref [2] resources.uwo-extracted/models/named-characters/108_hayreddin.glb | static assembled research preview
+ref [3] resources.uwo-extracted/environment/named-portraits.tsv | historical_person record 1, Hayreddin, icon group 21
+test NamedCaptain_should_preserve_silhouette_when_viewed_from_three_angles
+test NamedCaptain_should_keep_clothing_attached_when_skeleton_is_posed

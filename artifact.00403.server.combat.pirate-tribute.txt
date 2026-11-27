@@ -1,0 +1,7 @@
+status undone
+depends server.encounter.regional-fleet, server.combat.retreat
+fact The wealthy merchants in Lisbon and London list player-pirate tributes by ship size and a separate regional pirate tribute for NPCs. [1]
+rule During a tribute-eligible encounter validate opponent type and the payer's ship size against the offer. Consume one matching item and end hostilities on acceptance, with one receipt for both sides.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Trader, #WealthyMerchant
+test PirateTribute_should_reject_npc_tribute_when_opponent_is_player
+test PirateTribute_should_end_encounter_when_eligible_tribute_is_accepted

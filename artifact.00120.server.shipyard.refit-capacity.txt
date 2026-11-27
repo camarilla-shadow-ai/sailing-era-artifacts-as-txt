@@ -1,0 +1,8 @@
+status undone
+depends server.shipyard.take-delivery
+fact The shipwright can change rigging and the allocation between cabin, guns and hold for a fee. [1]
+rule Accept a quoted reallocation only if the compartment total is conserved, dimensions remain within hull limits and existing load, guns and crew still fit. Debit the fee and persist new capacities together.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Ship/Shipbuilding, #b95ad5ac
+test RefitCapacity_should_increase_hold_when_other_compartment_releases_equal_space
+test RefitCapacity_should_reject_refit_when_loaded_goods_would_overflow
+test RefitCapacity_should_preserve_fee_when_total_changes

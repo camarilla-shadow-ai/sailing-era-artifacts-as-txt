@@ -1,0 +1,7 @@
+status undone
+depends server.company.admission, server.trade.settle-cargo
+fact The Japanese company guide lists a company shop. [1]
+rule Escrow a member's goods at the asking price. Buyer confirmation transfers stock and pays the seller net of the displayed fee atomically. Concurrent buyers cannot buy the same last unit. Cancellation returns the unsold balance only.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Company, #qfa0dd9a
+test ShopConsignment_should_pay_seller_when_goods_are_purchased
+test ShopConsignment_should_settle_once_when_two_buyers_request_last_unit

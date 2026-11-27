@@ -1,0 +1,7 @@
+status undone
+depends server.session.authority, server.storage.command-receipt
+fact The login stamp is shared among an account's characters and can be collected by one character per day. [1]
+rule Return the active day and award to eligible sessions. Claim atomically against account and reward day and grant to the winning character.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Item/LoginStamp, #t16c68bb
+test LoginStamp_should_grant_once_when_two_characters_claim_same_stamp
+test LoginStamp_should_allow_claim_when_next_reward_day_begins

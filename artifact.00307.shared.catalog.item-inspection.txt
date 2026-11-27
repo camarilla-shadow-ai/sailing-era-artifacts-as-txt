@@ -1,0 +1,18 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client item table contains 5933 records. [1]
+rule Inspect a selected owned item and report its class, active use effect, equipped effect and requirements independently. An item description never authorizes an undocumented effect.
+rule English equipment 0 denotes no equipment. It must not become a purchasable object.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | English block 4, item, all rows, native key at array offset 0, 5933 records, native IDs 1200001 to 2400118
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/equipment.jsonl | English block 4, equipment, all rows, native key at array offset 0, 8835 records, native IDs 0 to 599010
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item_major_category.jsonl | English block 4, item_major_category, all rows, native key at array offset 0, 5 records, native IDs 0 to 4
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item_minor_category.jsonl | English block 4, item_minor_category, all rows, native key at array offset 0, 27 records, native IDs 0 to 26
+ref [5] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/special_item.jsonl | English block 4, special_item, all rows, native key at array offset 0, 27 records, native IDs 1 to 27
+ref [6] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/magic_attribute.jsonl | English block 4, magic_attribute, all rows, native key at array offset 0, 9 records, native IDs 1 to 100
+ref [7] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, consumable, all rows, key=id, 2365 records, native IDs 5444 to 3819657
+ref [8] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, equipment, all rows, key=id, 3303 records, native IDs 6582 to 3798699
+ref [9] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, itemeffect, all rows, key=id, 400 records, native IDs 1357 to 3919231
+ref [10] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, equippedeffect, all rows, key=id, 58 records, native IDs 707579 to 3935063
+ref [11] resources.jp/tradeinfo.csv | CP932, ID 26814, Portobelo provider and cannon casting book
+test ItemInspection_should_keep_empty_slot_when_equipment_id_is_zero

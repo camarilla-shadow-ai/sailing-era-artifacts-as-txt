@@ -1,0 +1,7 @@
+status undone
+depends server.estate.private-farm, server.production.execute-recipe
+fact Technician recipes require the farm's production table, technology and completed facility count. The captain must visit the technician and spend action points. [1]
+rule Show a technician's recipe only while all three farm gates hold. Resolve it on site against carried ingredients and action points. Require no player production skill and award no skill proficiency.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Privatefarm/Recipe
+test FarmTechnician_should_enable_recipe_when_three_farm_gates_match
+test FarmTechnician_should_exclude_unfinished_facility_when_counting_gate

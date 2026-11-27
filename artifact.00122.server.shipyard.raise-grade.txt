@@ -1,0 +1,8 @@
+status undone
+depends server.shipyard.improve-hull
+fact The small general-purpose grade-three record includes accumulated durability and sail bonuses. [1]
+rule At the yard select distinct owned target and donor hulls. Preview success chance and next grade effects from the active rebuild profile. On confirmation consume donor and fee once. Success advances grade and replaces accumulated modifiers. Failure keeps grade and grants configured grade experience.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | gradeperformance.id=38419, ship_size,ship_type,grade,accumulated_stats
+test RaiseGrade_should_replace_bonus_when_grade_advances
+test RaiseGrade_should_keep_grade_when_rebuild_fails
+test RaiseGrade_should_reject_rebuild_when_donor_is_target

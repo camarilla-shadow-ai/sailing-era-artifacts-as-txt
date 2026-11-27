@@ -1,0 +1,8 @@
+status undone
+depends server.world.dungeon-entry
+fact Tier 34528 spans floors 4 through 8 and distinguishes boss-floor discovery from hidden-room chest discovery. [1]
+rule Clearing a floor unlocks its exit. At the tier endpoint issue the boss-clear discovery once. Opening a hidden chest grants only its own configured result. Key cleared rooms and opened chests by instance.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | dungeon.id=34528, floors,discoveries,acquisition_items
+test DungeonFloor_should_unlock_exit_when_floor_is_cleared
+test DungeonFloor_should_grant_boss_discovery_when_floor_eight_is_cleared
+test DungeonFloor_should_preserve_hidden_reward_when_chest_is_unopened

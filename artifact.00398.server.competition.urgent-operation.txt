@@ -1,0 +1,8 @@
+status undone
+depends server.competition.ganador-mission
+fact Urgent Ganador operations impose restrictions such as unavailable skills or items and weaker cannon fire. [1]
+rule Apply the selected operation modifiers during validation of every participant's command. Credit the encounter's coin reward once on victory and clear modifiers on departure.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Ganador/Urgent, #n5de26ca
+ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Ganador/Urgent, #Urgent
+test UrgentOperation_should_refuse_listed_skill_when_operation_disables_it
+test UrgentOperation_should_restore_skill_when_captain_leaves_operation

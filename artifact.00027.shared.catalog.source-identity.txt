@@ -1,0 +1,13 @@
+status undone
+depends server.storage.catalog-provider
+fact English ship record 1 identifies a Barca. [1]
+fact Korean ship record 14167 describes a one-masted small sailing vessel. [2]
+rule Store each imported source row under snapshot, collection, table and native key. An explicit reviewed mapping associates it with a project catalog ID. Preserve the source row and field offsets or column names. Equal names or integers in different catalogs cannot create mappings. Surface unresolved links to the content reviewer.
+rule For relations with repeated IDs retain each original row locator inside its immutable snapshot. Store the grouping ID separately. A database rowid or export line is not a stable cross-version entity key.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/ship.jsonl | English block 4, record 1
+ref [2] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | ship.id=14167, description,category
+ref [3] resources.jp/tinyurl.csv | CP932, discovery ID 1421, type plus ID and short URL
+test SourceIdentity_should_keep_native_ids_separate_when_names_match
+test SourceIdentity_should_reject_ambiguous_mapping_when_two_candidates_share_a_name
+test SourceIdentity_should_resolve_row_when_snapshot_table_and_key_match
+test SourceIdentity_should_preserve_each_occurrence_when_native_group_key_repeats

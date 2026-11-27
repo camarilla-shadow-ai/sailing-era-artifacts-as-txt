@@ -1,0 +1,7 @@
+status undone
+depends server.quest.guild-offer
+fact One standard request mediation letter refreshes all three professions' quest offers. [1]
+rule At a guild consume one letter and replace the captain's adventure, trade and maritime offer lists together. An active quest keeps its saved version.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Quest, #x59db85f
+test RefreshOffers_should_refresh_three_lists_when_one_letter_is_spent
+test RefreshOffers_should_preserve_offers_when_letter_is_missing

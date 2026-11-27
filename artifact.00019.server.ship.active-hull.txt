@@ -1,0 +1,9 @@
+status undone
+depends server.session.authority, server.storage.catalog-provider
+fact The Korean single-masted starter hull has five berths, two required sailors, two gunports and 43 cargo spaces. [1]
+fact English ship 1 is the single-masted Barca. [2]
+rule Give a new captain one owned starter hull with those capacities and current durability 20. Persist the active hull instance separately from its catalog type. Restore the same instance on the next join.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | ship.id=14167, capacity,category,description
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/ship.jsonl | English block 4, record 1
+test ActiveHull_should_assign_one_hull_when_captain_is_new
+test ActiveHull_should_restore_same_instance_when_captain_rejoins

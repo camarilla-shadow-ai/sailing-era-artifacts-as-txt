@@ -1,0 +1,7 @@
+status undone
+depends server.port.arrival, server.progression.ottoman-defection
+fact The guide conditions disguise checks on an Islamic port being Ottoman territory or allied to the Ottomans. Ottoman captains are exempt. [1]
+rule At the exit from dock to town, check the captain's nationality, current port allegiance, port designation and configured disguise threshold. A failed check leaves the ship docked and the captain outside town.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Town, #disguise
+test DisguiseCheck_should_admit_ottoman_captain_when_disguise_is_zero
+test DisguiseCheck_should_waive_disguise_when_port_changes_alliance

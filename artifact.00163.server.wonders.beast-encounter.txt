@@ -1,0 +1,10 @@
+status undone
+depends server.wonders.water-instance, server.combat.naval-volley
+fact The Colossus guide describes Leviathan engaging nearby ships and taking cannon damage, with some items and skills ineffective. [1]
+fact The Cetus chapter places its beast in a Lighthouse-route area and describes attacks on approaching ships. [2]
+rule Spawn the route's configured beast only in its eligible chamber. Enter naval combat on approach. Resolve the encounter from the beast profile, including immune effects and a configured attack warning before impact. Award the clear only to participating survivors.
+ref [1] https://www.gamecity.ne.jp/dol/topics_cms/update/11236.html | Colossus world guide 2, new sea battle
+ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/12738.html | chapter 3, new mythical beast
+test BeastEncounter_should_begin_fight_when_ship_approaches_leviathan
+test BeastEncounter_should_ignore_immune_effect_when_item_is_used
+test BeastEncounter_should_credit_clear_when_beast_is_defeated

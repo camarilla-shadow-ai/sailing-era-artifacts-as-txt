@@ -1,0 +1,14 @@
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+fact The US English client memorial_album table contains 171 records. [1]
+rule Resolve the membership of a selected album, star chart reward or debate combination. Each collection owns its own completion and payout criteria.
+rule A card used in a debate retains its discovery identity. Album rewards come from the named album issuer.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | English block 4, memorial_album, all rows, native key at array offset 0, 171 records, native IDs 1 to 171
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/constellation.jsonl | English block 4, constellation, all rows, native key at array offset 0, 138 records, native IDs 11 to 454
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/constellation_intro.jsonl | English block 4, constellation_intro, all rows, native key at array offset 0, 244 records, native IDs 101 to 4509
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/constellation_reward.jsonl | English block 4, constellation_reward, all rows, native key at array offset 0, 14 records, native IDs 1 to 14
+ref [5] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/card_attribute.jsonl | English block 4, card_attribute, all rows, native key at array offset 0, 5 records, native IDs 1 to 5
+ref [6] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, memorialalbum, all rows, key=id, 169 records, native IDs 24754 to 3835297
+ref [7] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy, debatecombo, all rows, key=id, 559 records, native IDs 25501 to 3470716
+test DiscoveryCollections_should_return_named_issuer_when_album_is_complete

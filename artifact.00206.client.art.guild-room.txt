@@ -1,0 +1,9 @@
+status undone
+depends client.testing.render-capture
+fact Area 3019 includes a static room mesh and object 0 starting at offset 544. [1]
+rule Model an original merchants' guild room in meters using weathered timber, a doorway and an unobstructed approach to the desk. Name the door and desk anchors. Load the model in the client and verify the camera can see the doorway from the desk.
+output assets/interiors/merchants-guild.glb
+ref [1] resources.uwo-extracted/areas/3019/objects.tsv | record 0, source_offset 544
+ref [2] resources.uwo-extracted/areas/3019/static.glb | interior reference geometry
+test GuildRoom_should_expose_door_and_desk_when_room_loads
+test GuildRoom_should_show_exit_when_viewed_from_desk

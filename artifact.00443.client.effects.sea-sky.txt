@@ -1,0 +1,9 @@
+status undone
+depends client.testing.render-capture, server.world.seasonal-wind
+fact The US sky archive indexes separate sun, moon, cloud and snow textures. [1]
+rule Draw an original sky gradient and sun or moon from the replicated ship time and weather. Shift illumination smoothly across the local horizon. Inspect noon, night and snow at fixed simulation ticks with the same camera.
+ref [1] resources.uwo-extracted/environment/sky-and-shore.tsv | names 00sun_1, 02moon, cloudplane and snow, client_source and png
+ref [2] resources.uwo-extracted/groups/containers/0003/wt000000.bin/a8a38989dd26058e2e2e/textures/0000000144-000.png | archive 0003/wt000000.bin, first indexed 00sun_1 texture
+test SeaSky_should_show_sun_above_horizon_when_scene_is_at_noon
+test SeaSky_should_show_moon_when_scene_enters_clear_night
+test SeaSky_should_reproduce_frame_when_server_time_and_weather_match

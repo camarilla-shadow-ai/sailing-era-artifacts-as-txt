@@ -1,0 +1,8 @@
+status undone
+depends client.session.join, server.shipyard.take-delivery
+fact The English command table lists Build Ship. [1]
+rule Show available hull and material choices, rank, cost and required sea days at the ordering yard. Confirm once and retain the returned order ID. On ready status offer collection at an eligible yard. A rejected order shows the missing requirement.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/command.jsonl | English block 4, record 80
+test OrderBook_should_show_two_days_when_starter_order_is_quoted
+test OrderBook_should_enable_collection_when_order_is_ready
+test OrderBook_should_preserve_material_selection_when_quote_is_rejected

@@ -1,0 +1,11 @@
+status undone
+depends shared.catalog.source-identity
+fact The upstream Korean ship table contains 692 rows. The Nojoy snapshot contains 689. [1] [2]
+rule For a chosen pair of related snapshots compare one selected table by typed native key. Report added, missing and conflicting rows. Keep both observations and their ancestry. Use all 18 upstream tables as eligible comparison inputs, including the shipSkill relation keyed by its full source row. Exclude administrative rows from playable records.
+rule Compare repeated-key relations as multisets of typed row values so a reordered snapshot does not create false additions. Preserve duplicate multiplicity and retain the original row locator on each side.
+ref [1] resources.general/source.02.02-dhodatabase.b769098d9c42.sqlite3 | ship, all rows, count 692
+ref [2] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | ship, all rows, count 689
+ref [3] resources.general/source.02.03-dhosqlreadme.6801cc92d148.md | upstream dhoSQL project README
+test SnapshotComparison_should_retain_both_versions_when_a_shared_hull_field_differs
+test SnapshotComparison_should_keep_upstream_only_row_when_derived_snapshot_omits_it
+test SnapshotComparison_should_report_one_removed_occurrence_when_duplicate_multiplicity_decreases

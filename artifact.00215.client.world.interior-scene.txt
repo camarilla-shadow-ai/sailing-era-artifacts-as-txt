@@ -1,0 +1,9 @@
+status undone
+depends client.session.join, server.world.facility-entry, client.art.guild-room
+fact The Lisbon and Seville merchants' guild scenes share geometry area 3019. [1]
+rule Load an original room layout keyed by area, with entrances, caption and occupants keyed by scene. When switching between guilds sharing the room, reuse geometry and replace the occupants and exit targets. Render a closed entrance when its scene link is unknown.
+ref [1] resources.uwo-extracted/environment/scene-areas.tsv | records 201457920 and 201392384
+ref [2] resources.uwo-extracted/areas/3019/static.glb | static interior geometry preview
+ref [3] resources.uwo-extracted/areas/3019/objects.tsv | record 0, source_offset 544, draw count 21
+test InteriorScene_should_replace_local_services_when_two_guilds_share_room_geometry
+test InteriorScene_should_show_closed_entrance_when_scene_target_is_missing

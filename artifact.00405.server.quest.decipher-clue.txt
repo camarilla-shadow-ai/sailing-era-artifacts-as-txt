@@ -1,0 +1,7 @@
+status undone
+depends server.quest.clue-sequence
+fact The archived Mysterious Document solution points to the interior of the Giza ruins across from Cairo. [1]
+rule Author an original cipher with a location as its answer. Present the text and accept discovery only at the resolved room with the required clue state. Keep incorrect attempts retryable.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Quest/Adventure/CodeOfQuest, #m75149fa
+test DecipherClue_should_advance_clue_when_captain_searches_correct_room
+test DecipherClue_should_retain_cipher_when_captain_searches_outside

@@ -1,0 +1,7 @@
+status undone
+depends server.quest.guild-offer, server.combat.land-technique
+fact San Francisco quest 241847 requests defeat of one level-25 counterfeit gold trader at the North American west-coast site. [1]
+rule Use this guild brief. Inspect the west-coast landing. The trader passing false gold has fled there. Count a server-confirmed victory over the named encounter in the designated field after acceptance. Present its result to the issuing guild for one settlement.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | quest.id=241847, guide,location,destination
+test CombatObjective_should_credit_objective_when_designated_trader_is_defeated
+test CombatObjective_should_ignore_victory_when_target_or_field_differs

@@ -1,0 +1,12 @@
+status undone
+depends server.company.admission, server.crew.hire-aide
+fact The regional company fleet follows participation and dispatch phases. [1]
+fact The guide credits the company with regional contribution and links aide experience and recipe access to the amount. [2]
+rule Enroll one available aide during registration. Reserve the aide for the selected region while dispatched. Advance its authored event sequence and retain a dated activity report. Release it and award its dispatch receipt once at return.
+rule Credit the dispatch result to the owning company and the assigned aide. Evaluate recipe eligibility against the recorded regional total.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Company/LocalFleet, #he7a7650
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 36
+test AideDispatch_should_reserve_aide_when_dispatch_begins
+test AideDispatch_should_refuse_second_assignment_when_aide_is_away
+test AideDispatch_should_release_aide_when_fleet_returns
+test AideDispatch_should_credit_dispatching_company_when_aide_returns
