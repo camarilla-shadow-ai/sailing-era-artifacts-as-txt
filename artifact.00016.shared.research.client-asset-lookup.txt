@@ -1,0 +1,9 @@
+status undone
+depends none
+rule Run resources.tools/script.extract-uwo.py on the local UWO installation. Resolve named items through the master tables and indexed image records.
+rule Cite the client region, build or archive hash, archive name and image ID or block number. Reopening that locator must identify the same image.
+rule Keep extracted files and locators in resources.uwo-extracted/. A second run over identical source and output must rewrite nothing.
+ref [1] resources.general/source.12.01-dho-vault.973f2a910d53.zip | root README.md, documented image search and PNG export in version 0.3.1
+test ClientAssetLookup_should_identify_same_image_when_locator_is_reopened
+test ClientAssetLookup_should_reuse_verified_outputs_when_run_twice
+test ClientAssetLookup_should_repair_missing_output_when_run_again

@@ -1,0 +1,13 @@
+status undone
+depends server.session.authority
+term goods class = commodity type used to match a trading skill
+fact Food Trading (Korean skill 2311) passively increases the amount of foodstuffs a player can buy. [1]
+fact Wheat (2824) and chickens (2613) both have category 1. Their classes are foodstuffs and livestock, respectively. [2]
+fact Japanese patch 1.006 distinguishes the trading skill's extra quantity from the base purchase limit. [3]
+rule Apply a learned trading skill's purchase bonus only when its goods class matches the good's class.
+ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | skill.id=2311 | description, action_point
+ref [2] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | tradegoods.id IN (2824, 2613) | name, category, classification
+ref [3] https://www.gamecity.ne.jp/dol/news/body_0180.htm | 2005-03-30, Ver.1.006, feature changes | snapshot f4918db09aff
+test FoodTrading_should_raise_wheat_purchase_limit_when_skill_is_learned
+test FoodTrading_should_leave_chicken_purchase_limit_unchanged_when_skill_is_learned
+test FoodTrading_should_add_no_wheat_purchase_bonus_when_skill_is_unlearned

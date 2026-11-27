@@ -1,0 +1,127 @@
+SAILING ERA | ARTIFACT AUTHORING AND REVIEW
+
+Use this guide for every run that creates, edits, extends or checks Sailing Era artifacts.
+Read current.task.txt for the active goal, scope, deliverables and completion criteria.
+A later request can target one rule, a group of files or the whole corpus.
+
+One plain-text file specifies one testable project requirement or game behavior.
+
+ARTIFACT SIZE
+Choose one useful outcome that a person can implement and verify in one focused session
+once its listed dependencies are ready. State an observable finish condition.
+Keep inputs, validation and failure cases together when they serve the same outcome.
+For example, accepting a shipyard order includes checking materials and recording the order.
+Delivering the finished ship can be a separate artifact with its own acceptance check.
+Split work that needs several sessions at independently testable outcomes. Group catalog
+rows that use the same behavior and checks, keeping each row traceable to its source.
+For an evidence lookup, name the sources and the question up front. When those sources
+are exhausted, record the answer or the precise evidence gap and close the lookup.
+
+FIXED STACK
+The client uses C# and SDL3. The authoritative server uses headless C#.
+All implementation waves use this stack.
+
+FILENAME
+artifact.<priority>.<side>.<group>.<name>.txt
+Example: artifact.00001.shared.project.solution-layout.txt
+Priority is a unique five-digit sequence from 00001 to 99999 across all artifacts.
+Give each prerequisite a lower number than every artifact that depends on it.
+server owns state and validation, client owns display and input, shared defines contracts.
+Use lowercase ASCII, dots between fields, hyphens within words. ID = <side>.<group>.<name>.
+
+BODY
+UTF-8, LF, final newline. Lowercase labels below are literal. Replace angle brackets with values.
+Write artifacts in English using printable ASCII and line breaks. Use plain punctuation.
+Translate source names and headings into English. Keep numeric IDs or section anchors for lookup.
+status <undone|processing|done|rejected>
+depends <comma-separated stable IDs or none>
+term <term> = <meaning or unit>
+fact <one scoped UWO observation> [<source number>]
+rule <one Sailing Era condition and observable result>
+output <repo-relative runtime asset path produced by this artifact>
+asset <producer's stable ID> | <existing reviewed Sailing Era asset path>
+ref [<source number>] <URL or project path> | <exact record, field, row or section>
+test <WhatWeTest>_should_<expected_fact>_when_<condition>
+open <specific unresolved question>
+
+Keep this order. Write status and depends once. Repeat other lines only as needed.
+For each UWO fact, cite a numbered ref. Name an NUnit test for each distinct outcome.
+Use unit tests for rules and services. Use end-to-end tests for behavior across running hosts.
+Use PascalCase for the subject and lowercase snake_case for the outcome and condition.
+Name boundaries explicitly, e.g. SkillRequirement_should_reject_rank_5_when_rank_6_is_required.
+Undone means pending work. Processing means work has started. Done means the tests passed.
+Rejected means the project declined the artifact. Record test results separately before marking done.
+
+EVIDENCE
+Research each system from local resources.*/ first. Architecture rules are project choices.
+Start with resources.uwo-extracted/artifact-sources.txt for system scope, verified lookup examples and outstanding gaps.
+Keep additional research maps and indexes in the relevant resources.*/ directory.
+resources.uwo-extracted/map.txt locates assets; artifact-source-index.tsv beside it locates source tables and pages.
+Put the evidence in the artifact that uses it. When an extracted map, mesh, texture, audio
+track or other file supports a fact or guides an asset requirement, add a numbered ref with
+its workspace-relative path. Cite the manifest row or original archive entry for provenance.
+For code-derived behavior, cite the decompiled function and branch; for a runtime observation,
+cite the verification record and field. Use asset for reviewed Sailing Era runtime files.
+For example, a Hayreddin appearance artifact can include these research references:
+ref [1] resources.uwo-extracted/models/named-characters/108_hayreddin.glb | static appearance preview, rig 108_hayreddin
+ref [2] resources.uwo-extracted/models/named-characters/parts.tsv | rig_label=108_hayreddin, part=body, mesh_entry
+Find systems in resources.jp/gvo.2026-11-26.sqlite3 (page.title and page.wikitext).
+Cross-check relevant claims against the Korean nojoy database in resources.general/ or
+resources.fandom/pages.sqlite3. Read each collection's coverage notes before claiming completeness.
+Use locators such as nojoy / recipe / id=9426 / required_Skill. This row records skill 2318 at rank 6.
+Cite the revision or snapshot hash when available. Keep original IDs, units, region and language.
+Keep unknown values unknown. Cite both sides of a conflict. Shared ancestry counts once.
+For client presentation, inspect the original asset, its reader or a recorded observation.
+Record the build, scene, coordinate frame or function address as appropriate. Distinguish
+stock behavior from an offline fixture. Trace authoritative outcomes separately from UI text.
+After the local pass, search Google or another available web search for missing systems,
+unresolved outcomes and version conflicts. Search English, Japanese or Korean names as useful.
+Open the underlying page. Prefer official manuals, patch notes and original observations.
+Cite the direct page, section, edition or date. Search snippets are leads. Where a page changed
+or disappeared, use an identifiable archived revision when available. Record failed lookups
+with the specific question. Continue work on rules the available evidence supports.
+A UWO fact describes evidence. A Sailing Era rule states what our project chooses to do.
+If a timer, probability, asset binding or server formula remains unknown, keep it open.
+
+PROJECT DEPENDENCIES
+The C# solution, build, protocol and authoritative server underpin dedicated hosting,
+the SDL3 client, player hosting, peer connections and network end-to-end tests. Gameplay builds on these foundations.
+Use PostgreSQL with Dapper and Npgsql for server storage. Follow the Golden Ring provider
+and unit-of-work examples in server.storage.unit-of-work and server.storage.catalog-provider.
+Generate artifacts in dependency order. For implementation, start when all dependencies are done.
+Choose one player decision or reusable contract. Check existing artifact files for overlap.
+Write prerequisites first. Group ordinary content that uses the same rule.
+Record outcome-changing questions on open lines. Resolve them before marking done.
+Keep IDs stable when renumbering.
+
+ART
+Use grounded maritime proportions, weathered materials, muted sea colors and strong silhouettes.
+Exclude anime styling. Use original artwork or assets cleared for modification and redistribution.
+Extract UWO references into resources.uwo-extracted/ with resources.tools/script.extract-uwo.py.
+Keep source locators and provenance in research manifests. Study resources.game.dredge/ for art direction.
+Create or restyle artwork for Sailing Era. For adapted assets, record the source and license.
+Reserve each output path once under assets/. Use GLB for ships and PNG for textures, icons and sprites.
+While art is pending, use depends to name its producer. After visual review, link the actual file with asset.
+Verify the final file in the client before marking its producer done.
+
+CREATING, EDITING AND CHECKING ARTIFACTS
+For additions, inspect related rules first. Extend the existing artifact when it already
+owns the outcome. Add a new artifact with status undone for a distinct behavior or contract.
+For edits, preserve stable IDs and existing user decisions. Check affected dependencies,
+catalog mappings, examples and test names. If a changed outcome invalidates a previous
+test result, record what needs rechecking before claiming the revised behavior is done.
+For check-only requests, report findings with artifact IDs, source locators and observed
+discrepancies. Apply corrections when the task calls for edits.
+
+For recurring content, specify the shared rule and cite the catalog selection, ID mapping
+and exceptions. Give separate treatment to variants that change access, authority or results.
+For guild quests, study offers, requirements and quest chains in resources.jp/quests.csv.
+Use UWO event text as evidence for clues and objectives. Write original Sailing Era briefs
+and dialogue. Specify the captain's decision, how the guild verifies it and what changes.
+
+Verify filenames, unique priorities and IDs, labels and ordering, ASCII/LF, numbered fact
+references, dependency order, output ownership, reviewed asset paths and test names.
+Read the cited records to check facts, units and conditions. Verify that each rule names
+an observable outcome, including relevant failure boundaries. Check the affected files and
+their dependents for a targeted change; audit the whole corpus for a corpus-wide task.
+Report what was created, changed or checked and any open questions relevant to that task.

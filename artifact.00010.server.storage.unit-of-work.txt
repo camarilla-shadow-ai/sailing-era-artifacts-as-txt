@@ -1,0 +1,13 @@
+status undone
+depends shared.project.build-and-test
+rule At server startup, register one NpgsqlDataSource for PostgreSQL and a scoped IUnitOfWork implemented by DAL.UnitOfWork.
+rule Use one scope per database operation. UnitOfWork creates its typed providers with one shared DbSession. DbSession passes the active transaction and cancellation token to Dapper.
+rule For an operation with multiple writes, the BLL service begins one transaction, commits on success and rolls back on failure or cancellation.
+ref [1] ../golden-ring/GoldenRing.API.Kassir/Program.cs | AddSingleton data source and AddScoped IUnitOfWork
+ref [2] ../golden-ring/GoldenRing.DAL/UnitOfWork.cs | constructor and typed provider properties
+ref [3] ../golden-ring/GoldenRing.DAL/DbSession.cs | Command, BeginTransactionAsync, CommitTransactionAsync and RollbackTransactionAsync
+ref [4] ../golden-ring/GoldenRing.BLL/Individuals/IndividualService.cs | transaction and rollback on failure
+test UnitOfWork_should_share_data_source_and_isolate_sessions_when_two_scopes_open
+test UnitOfWork_should_commit_all_writes_when_two_providers_succeed
+test UnitOfWork_should_roll_back_first_write_when_second_provider_fails
+test UnitOfWork_should_roll_back_pending_writes_when_operation_is_cancelled

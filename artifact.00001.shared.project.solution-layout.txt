@@ -1,0 +1,15 @@
+status undone
+depends none
+rule Create SailingEra.sln with ten sibling C# project folders. Each folder matches its .csproj name.
+rule SailingEra.Domain holds gameplay rules. SailingEra.Protocol holds wire contracts. Both are standalone libraries.
+rule SailingEra.Domain.Interfaces references Domain. SailingEra.BLL and SailingEra.DAL each reference Domain and Domain.Interfaces.
+rule SailingEra.Server composes BLL and DAL and uses Domain, Domain.Interfaces and Protocol. SailingEra.Client references only Protocol.
+rule SailingEra.Migrations.PostgreSQL is a separate executable for versioned SQL migrations. Server and Client are the game hosts.
+rule SailingEra.Tests.Unit tests rules and services in process. SailingEra.Tests.EndToEnd exercises running hosts. Production projects never reference test projects.
+ref [1] ../golden-ring/GoldenRing.sln | sibling projects, domain library and named hosts
+ref [2] ../golden-ring/GoldenRing.Devices.Protocol/GoldenRing.Devices.Protocol.csproj | separate protocol project
+ref [3] ../battle-city-1990-playground/Tests/GameServiceTests.cs | game rules and services exercised in process
+ref [4] ../golden-ring/GoldenRing.DAL/GoldenRing.DAL.csproj | domain references, Dapper and Npgsql
+ref [5] ../golden-ring/GoldenRing.Migrations.PostgreSQL/GoldenRing.Migrations.PostgreSQL.csproj | migration executable and SQL files
+test Solution_should_contain_ten_named_projects_when_loaded
+test ProjectReferences_should_match_allowed_edges_when_inspecting_production_projects
