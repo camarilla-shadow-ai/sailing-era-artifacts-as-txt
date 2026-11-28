@@ -3,10 +3,14 @@ depends client.session.join
 fact Bank 0006/000001.bin contains a stereo Vorbis stream at 44100 Hz, with a recorded raw loop-start sample of 124444. [1]
 fact The Taiwan OOP1 cue list identifies 000018 as Mediterranean and 000001 as opening-screen music. [3]
 rule Produce an original or redistribution-cleared stereo sea cue in Ogg Vorbis. Set explicit project loop points in decoded samples. Loop across the boundary without a click and audition at normal client mix level on a voyage.
+data Evidence 1 = audio-tracks.tsv / client_source=0006/000001.bin, sample_rate_hz, channels, raw_loop_start_sample
+data Evidence 2 = 000001.ogg / local reference stream, SHA-256 32921a6a7929fe8bc1aeef334bcab138277e9709ac43d34b9539546329546c94
+data Evidence 4 = 000018.ogg / US stream with the corresponding Mediterranean candidate number
+data Evidence 5 = audio-tracks.tsv / 0006/000018.bin, stereo 44100 Hz, raw loop sample 137261
 output assets/audio/music/open-sea.ogg
-ref [1] resources.uwo-extracted/audio-tracks.tsv | client_source=0006/000001.bin, sample_rate_hz, channels, raw_loop_start_sample
-ref [2] resources.uwo-extracted/groups/audio/0006/000001.bin/3e509bde587451b53619/000001.ogg | local reference stream, SHA-256 32921a6a7929fe8bc1aeef334bcab138277e9709ac43d34b9539546329546c94
+ref [1] artifact.00220.client.audio.cue-transition.txt | Research index / audio-tracks / client_source=0006/000001.bin, sample_rate_hz, channels, raw_loop_start_sample
+ref [2] map.txt | Source 67 / local reference stream, SHA-256 32921a6a7929fe8bc1aeef334bcab138277e9709ac43d34b9539546329546c94
 ref [3] https://static.hanghaimeng.com/src/9/9a3692bfa3a3740273c567aa810b9203.html | background music IDs 000001 and 000018, 2018-05-21
-ref [4] resources.uwo-extracted/groups/audio/0006/000018.bin/bfa8e3a61b7e09c64f29/000018.ogg | US stream with the corresponding Mediterranean candidate number
-ref [5] resources.uwo-extracted/audio-tracks.tsv | 0006/000018.bin, stereo 44100 Hz, raw loop sample 137261
+ref [4] map.txt | Source 68 / US stream with the corresponding Mediterranean candidate number
+ref [5] artifact.00220.client.audio.cue-transition.txt | Research index / audio-tracks / 0006/000018.bin, stereo 44100 Hz, raw loop sample 137261
 test SeaScore_should_repeat_without_audible_gap_when_playback_crosses_loop_end

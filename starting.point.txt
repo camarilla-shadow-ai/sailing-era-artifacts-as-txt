@@ -4,7 +4,7 @@ Use this guide for every run that creates, edits, extends or checks Sailing Era 
 Read current.task.txt for the active goal, scope, deliverables and completion criteria.
 A later request can target one rule, a group of files or the whole corpus.
 
-One plain-text file specifies one testable project requirement or game behavior.
+One base artifact specifies one testable requirement or behavior. Its numbered text parts belong to that same artifact.
 
 ARTIFACT SIZE
 Choose one useful outcome that a person can implement and verify in one focused session
@@ -28,16 +28,24 @@ Priority is a unique five-digit sequence from 00001 to 99999 across all artifact
 Give each prerequisite a lower number than every artifact that depends on it.
 server owns state and validation, client owns display and input, shared defines contracts.
 Use lowercase ASCII, dots between fields, hyphens within words. ID = <side>.<group>.<name>.
+Split large data collections at record boundaries. Keep the parent name and append
+[1], [2], [3], etc. immediately before .txt. For example,
+artifact.00306.shared.catalog.profession-skills[1].txt is part of
+artifact.00306.shared.catalog.profession-skills.txt. Number from one without gaps.
+The parent lists each filename, subject and record range. Parts share its priority,
+status, dependencies and acceptance tests. Each part starts with data Parent,
+data Section and data Part lines and contains data lines only.
 
 BODY
 UTF-8, LF, final newline. Lowercase labels below are literal. Replace angle brackets with values.
-Write artifacts in English using printable ASCII and line breaks. Use plain punctuation.
+Write instructions and field labels in English. Use printable UTF-8 for original names, quotations and source-language data. Use plain punctuation.
 Translate source names and headings into English. Keep numeric IDs or section anchors for lookup.
 status <undone|processing|done|rejected>
 depends <comma-separated stable IDs or none>
 term <term> = <meaning or unit>
 fact <one scoped UWO observation> [<source number>]
 rule <one Sailing Era condition and observable result>
+data <named value, record, table heading, or indexed part of this artifact>
 output <repo-relative runtime asset path produced by this artifact>
 asset <producer's stable ID> | <existing reviewed Sailing Era asset path>
 ref [<source number>] <URL or project path> | <exact record, field, row or section>
@@ -57,6 +65,17 @@ Research each system from local resources.*/ first. Architecture rules are proje
 Start with resources.uwo-extracted/artifact-sources.txt for system scope, verified lookup examples and outstanding gaps.
 Keep additional research maps and indexes in the relevant resources.*/ directory.
 resources.uwo-extracted/map.txt locates assets; artifact-source-index.tsv beside it locates source tables and pages.
+Put every factual value and gameplay record in the owning artifact's data section.
+Include all entries in a stated catalog. For jobs and skills this includes levels,
+prerequisites, costs, effects and exceptions. For ports include individual offers and
+gates. Name fields, units, edition and stable IDs. Distinguish project decisions
+from source observations. Record missing source values explicitly. A reviewer with
+only the artifact text files must be able to verify the rules and look up the facts.
+Reference another artifact by filename and named section when it already owns the
+same data. Source locators document provenance. An external spreadsheet, database,
+TSV, link, or generator cannot substitute for data in the artifacts. Link assets
+such as sprites, icons, meshes and audio directly or through map.txt. Code references
+may point to the actual implementation. Label future art targets as planned.
 Put the evidence in the artifact that uses it. When an extracted map, mesh, texture, audio
 track or other file supports a fact or guides an asset requirement, add a numbered ref with
 its workspace-relative path. Cite the manifest row or original archive entry for provenance.
@@ -119,7 +138,7 @@ For guild quests, study offers, requirements and quest chains in resources.jp/qu
 Use UWO event text as evidence for clues and objectives. Write original Sailing Era briefs
 and dialogue. Specify the captain's decision, how the guild verifies it and what changes.
 
-Verify filenames, unique priorities and IDs, labels and ordering, ASCII/LF, numbered fact
+Verify parent filenames, unique priorities and IDs, part numbering, labels and ordering, UTF-8/LF, numbered fact
 references, dependency order, output ownership, reviewed asset paths and test names.
 Read the cited records to check facts, units and conditions. Verify that each rule names
 an observable outcome, including relevant failure boundaries. Check the affected files and

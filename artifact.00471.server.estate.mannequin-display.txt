@@ -1,0 +1,792 @@
+status undone
+depends server.estate.redesign, server.estate.room-layout, server.estate.household-storage
+fact The mannequin holds wearable equipment and supports ten poses. Changing clothing resets its pose. [1] [2]
+rule Equip or retrieve owned pieces from a compatible mannequin at home, one per equipment slot. Preserve item identity and prevent simultaneous use elsewhere. Allow the owner to select one of ten poses. Changing its clothing returns the mannequin to the default pose. A visitor may inspect the appearance.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Apartment, #y43b7c54
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Apartment, #ed912d96
+data Evidence 3 = pages.sqlite3 / page.title=Quarters, revision 123165
+data Begin = Japanese wiki / Apartment  |  Records 21
+data Section = アパルタメント [#j3999e0c]
+data -アパルタメントの改装タイプ>Apartment/class
+data -オーナメント>Apartment/Ornaments
+data -ペット>Pet
+data -スキルブック>Skill#skillbook
+data -自宅生産>Adjutant/Sidejob
+data Section = 概要 [#r0dd26ed]
+data -アパルタメントとは、プレイヤーの家：自宅です。~
+data 所属国の本拠地に所有できます。
+data -%%La Frontera以降にアップグレードプレイヤーのみ所有できます。~%%
+data %%友人宅への訪問はオリジナル版でも可能です。%%
+data -%%一部の機能（R4改装、スキルブック使用、オーナメント展示、ペット飼育）はLa Frontera版では使うことが出来ません。%%
+data -アパルタメントには、物を飾ったり、友人を招いたりできます。
+data -亡命>Government#defectionした場合は、亡命先に引っ越します。
+data -公式マニュアル(アパルタメント)>http://dol.gamecity.ne.jp/dol/start/manual/chap06-017.htm
+data -購入時の内装はR1（基本タイプ/所属国の場所によって地中海or北海タイプ）となります。~
+data 北海基本（ロンドン、アムステルダム）と 地中海基本（セビリア、リスボン、マルセイユ、ヴェネツィア）で内観が違います。（改装で変更可能です）
+data -航海者訓練学校>Scholar初級を%%卒業%%修了すると無料で寄宿舎（R0相当）をプレゼントして貰えます。（旧仕様）~
+data 既にアパルタメントを購入している場合は、そちらが優先されます。~
+data （※体験版アカウント>https://www.gamecity.ne.jp/dol/support/comparison.htmでは、「寄宿舎」は与えられません。）~
+data Section = 購入 [#d6508a24]
+data -所属国の本拠地にある銀行>Bankで、購入できます。
+data -&color(blue){5,000,000D（5M）};必要です。
+data -購入後は家賃等の維持費は不要です。
+data -入居者の合計レベルが&color(blue){30以上};、合計名声が&color(blue){5000以上};に達していないと購入できません。
+data Section = 利用 [#d6508a24]
+data -広場に居る守衛に話しかけることにより入室できます。
+data --入退出すると追従状態は解除されます。訪問者は追従している場合も、各キャラクターでの訪問／退出のコマンド実行が必要です。
+data -状態設定で訪問許可にチェックを入れると、フレンド、艦隊メンバー、商会メンバーがアパルタメントを訪問できるようになります。（訪問者のレベル・名声値の制限はありません）
+data --「訪問許可」チェックボックスは、右上の&color(red){「コミュニケーション」→「状態設定」};にあります（執事依頼コマンドの中ではありません）
+data Section = 機能 [#d6508a24]
+data -室内でログアウト（訪問時を含む）した場合、次回のログインは守衛の前となります。
+data -%%室内でキャラを放置すると30分で&color(red){強制ログアウト};（10分ごとに警告表示あり）されます。街中以外の放置ログアウトと同様です。%% ~
+data (2009/02/17のアップデート以降、強制ログアウトされなくなりました)
+data -外出時（訪問者も）は執事>Apartment#butlerに話しかけてコマンド選択します。ドアをクリックしても反応しません。
+data -所有者が在室していない部屋には訪問できません。ただし、一旦入室すれば、所有者が外出、ログアウトしても、訪問者はその室内に居続けることができます。
+data -なお、守衛は対応した言語>Languageがないと話せませんが、執事>Apartment#butlerに話しかけるには言語>Languageは必要ありません。
+data Section = 収納 [#e20649ab]
+data -執事>Apartment#butlerに収納コマンドを使うことで所持品を預けることができます。(手数料は無料です)
+data ~
+data 初期状態（家具なし・未改装）では、「装備品」「船部品・素材」「消耗品」「書類」「交易品」をそれぞれ２品目ずつ預けることができます。
+data このうち「消耗品」「交易品」については１品目につき最大999個収納することができます。
+data -Gran Atlasよりアパルタメントの収納枠が5枠拡張されました。~
+data 家具を設置しなくても、既存の2枠と合わせて7品目まで収納できるようになりました。
+data -家具を設置すると収納可能品目数が増加します(家具は2006/12実装)~
+data 家具のある項目に品物を出入れすると家具の耐久度が減ります。容量は家具の容量とアパルトメントの容量で区別されており、家具に収納されている品物を出し入れすると、家具の耐久度が減ります。ただし、アパルトメントの容量が空いていたり、アパルトメントの容量で収納されているものを出し入れした場合には減りません。
+data -%%自国本拠地以外の%%各地の銀行>Bankでアパルタメントの収納を変更できるようになりました%%(2010年4月 「El Oriente」 Chapter2 「Ilha Formosa」より)%%(本拠地も可になりました。2013.4?)~
+data ただし、出入には手数料がかかる。本拠地から遠い街ほど費用が高い~
+data 交易品の収納変更不可。BC作戦本部・大投資戦における投資対象街では変更不可。~
+data -増築道具を使用すると1コにつき1品目増やせます。各種3回(+3品目)まで使用できます。~
+data クローゼット増築道具:装備品+1、ストレージ増築道具:船部品・素材+1、ラック増築道具:消耗品+1、キャビネット増築道具:書類+1、ウェアハウス増築道具:交易品+1~
+data Section = 装備品展示 [#y43b7c54]
+data -マネキンに装備品を着せて展示させられます。~
+data 好きな装備品(服飾品装備を除く5種)を着せることができます。
+data -着せた服は自由に取り戻せます。
+data -アパルタメント購入時に配置されているマネキンの性別はキャラクターと同じ、型は通常型。~
+data 各国本拠地工房で買えるマネキン(2006/12/06現在、通常型のみ確認)を購入、配置で入れ替えが可能です。~
+data キャラクター同様、マネキンが装備する場合も性別制限があります。（マネキンの性別に依存）~
+data Section = 副官配置 [#q806394e]
+data -執事に依頼することで、室内に副官>Adjutantを配置することができます。~
+data これに伴い、航海に連れて行く副官２名と、留守番の副官で合計３名を雇用できるようになります。（第2副官を雇用できる条件を満たしていること）
+data -R3改装が完了すると副官をもう一人留守番させられます。（随行2名、留守番2名の合計4名）
+data -東アジア海域の入港許可を得ると副官をさらに一人雇用できるようになります（留守番3名。%%R4改装済みであること%%）。
+data -雇用している副官が1名のみの場合、留守番にできません。
+data -留守番をさせている副官には経験値ボーナス航海日数(＠モバイル分含む)が取得できません。
+data Section = 配置変更 [#ed912d96]
+data -マネキンや家具、副官の位置を任意の場所に変更することができます。
+data -執事からではなく直接対象物をクリックするとサブメニューが出るので、位置や向きを変えることができます。
+data -マネキンは位置や向きだけではなく、10種類のポーズに変更する事ができますが、装備品を変更すると初期のポーズに戻ってしまいます。副官は座らせたり姿勢を変えることはできません。
+data -執事の位置は変えることができません。
+data -もともと室内に備え付けられているテーブルや椅子などの調度品の位置（配置）を変えることはできません。
+data Section = 訪問者退室 [#c24486c5]
+data -自分以外の訪問者を、強制的に退室させられます。
+data Section = 展示室 [#p9d884ae]
+data -展示室の購入~
+data 展示室はアパルタメントがRANK5以上になると購入できます（10M）。~
+data 展示室は所属国の本拠地にある銀行で購入できます。
+data -展示室はアパルタメントの別室です。「執事」から移動できます。
+data オーナメントを展示して楽しんだり、オーナメントの設置効果を得たりできます。
+data -オーナメントとオーナメント効果>Apartment/Ornaments
+data Section = 執事 [#butler]
+data -執事クエストを達成して新たな執事を獲得すると、アパルタメントのメニューから執事を変更できるようになる。~
+data 変更費用は一律30,000ドゥカート。
+data -Episode Atlantis Chapter2 Barca Solar>Update/15BarcaSolar#n0160957より執事にて食事可能（執事に飲み物や食べ物を注文し、行動力を回復できます。）。~
+data メニュー>Bar#Menuは執事クエストの舞台となった地方の料理になっている。コースメニューによる効果もあり。
+data |~名前|>|~特徴|~食事メニュー|>|>|~クエスト|h
+data |~名前|>|~特徴|~食事メニュー|>|>|~クエスト|f
+data |BGCOLOR(#FFE9DD):|CENTER:||||CENTER:||c
+data |執事|男|老人|イベリア / 大西洋 / 作戦本部 / 司令部>Bar#Lisbon|>|>|CENTER:(初期執事)|
+data |マリア|女|幼女(オレンジ髪)|~|リスボン|商人|オレンジの髪の娘>クエスト検索:オレンジの髪の娘|
+data |パブロ|男|老人（白髪、髭、コマンダージュストコール)|~|セビリア|海事|造船所親方の旧知>クエスト検索:造船所親方の旧知|
+data |ニルス|男|青年(シュルコー)|北欧>Bar#Stockholm|ストックホルム|冒険|壁の向こうの男>クエスト検索:壁の向こうの男|
+data |レナ|女|ふくよか（おばさん）|~|~|商人|忘れられない人>クエスト検索:忘れられない人|
+data |ティル|男|中背（眼鏡、ソンブレロ、コタルディ）|~|アムステルダム|海事|ある道化の愉快ないたずら>クエスト検索:ある道化の愉快ないたずら|
+data |ソフィア|女|標準(金髪、ルネサンスドレス)|フランス北部・パリ>Bar#Nantes|~|冒険|謎の手紙>クエスト検索:謎の手紙|
+data |エイブラハム|男|中背(金髪ロン毛メガネ)|ブリテン島>Bar#London|ロンドン|商人|酒場マスターの無理難題>クエスト検索:酒場マスターの無理難題|
+data |執事|男|初期執事とは別人|~|>|>|初期>https://twitter.com/doljp_delfin/status/758231802112716801|
+data |メイド|女||ロシア>Bar#SaintPetersburg|~|~|~|
+data |ジャン|男|スレンダー(金髪、コマンダージュストコール)|イタリア・南仏>Bar#Genoa|マルセイユ|冒険|人材紹介中>クエスト検索:人材紹介中|
+data |ヴィト|男|おデブ(銀髪、丸メガネ、シュルコー)|~|ジェノヴァ|冒険|追想>クエスト検索:追想|
+data |ドミニク|男|長身（銀髪ヒゲ）|~|~|冒険|最後の手紙>クエスト検索:最後の手紙|
+data |ポンペオ|男|筋肉質(見た目オルシーニ)|~|ヴェネツィア|海事|街で噂のいい男>クエスト検索:街で噂のいい男|
+data |スザンナ|女|マッチョ|~|~|海事|おかえりと言える日まで>クエスト検索:おかえりと言える日まで|
+data |テオ|男|少年|バルカン>Bar#Athens|アテネ|商人|魔法の薬>クエスト検索:魔法の薬|
+data |ライラ|女|細身アラブ風|トルコ>Bar#Istanbul|イスタンブール|商人|謎の重大任務>クエスト検索:謎の重大任務|
+data |ハーシウ|男|スレンダー（長髪ヒゲジャマダン）|北アフリカ>Bar#Tunis|アレクサンドリア|海事|ある酒場客の悩み>クエスト検索:ある酒場客の悩み|
+data |アイリーン|女|標準（軍人タイプ）|カリブ>Bar#SantoDomingo|サントドミンゴ|海事|大事なものの預け先>クエスト検索:大事なものの預け先|
+data |ジェシカ|女|細身|北米西岸>Bar#SanFrancisco|ジャカルタ|冒険|故郷の記憶>クエスト検索:故郷の記憶|
+data |バート|男|長身（タパ）|オセアニア>Bar#Kakadu|サンフランシスコ|海事|暴れん坊の雇い手募集>クエスト検索:暴れん坊の雇い手募集|
+data |ラナ|女|幼女（ポプンデタ）|~|~|交易|たっぷりのココナツ>クエスト検索:たっぷりのココナツ|
+data |ブルー&aname(blue);|不明|猫|独自>Butler/ブルー|サンクトペテルブルク|冒険|傷ついた猫の保護依頼>クエスト検索:傷ついた猫の保護依頼|
+data |アリスとテレス|女|幼女（魔女風)|ジュース各種、 / 薬品アルファ（酒）、 / 薬品ベータ（メインディッシュ）、 / 薬品ガンマ（オードブル）、 / 薬品デルタ（デザート）|アテネ|商人|不思議な配送依頼>クエスト検索:不思議な配送依頼|
+data Section = 家具 [#furniture]
+data -R2基本から置ける。(寄宿舎・R1では置けない)
+data -一旦設置したらインベントリに戻すことはできない。
+data -生産場所：
+data -リンク:
+data --街固定レシピの一覧(工芸)>Recipe/Town#TINKERING
+data --工芸レシピ一覧(大航海時代DB)>gvdb:recipe_kougei
+data --船大工の金づち、船大工ののこぎりは探索>Skill/Collect/Search
+data --スキルブック>Skill#skillbook
+data Section = 耐久： [#h6679054]
+data -初期の耐久値は100
+data -家具を利用すると、家具の耐久が1減る(収納のみで1、引き出しのみで1減る。収納と引き出しを同時に行った場合、消耗は1で済む)。
+data -名工の修復道具を使用すれば、家具の耐久を回復できる。名工の修復道具1コにつき、家具1つの耐久を5回復。~
+data (増築道具を素材にした家具を除けば、修復しないで新品の家具に交換した方がはるかに安上がり)
+data -本来のアパルタメントの収納力の範囲内の出し入れでは家具の耐久は減らない。出し入れの前後いずれかでアパルタメント本来の値を超過していれば減る。
+data Section = 一覧 [#h5f337ad]
+data |~名 / 称|~収 / 納 / 品|~効 / 果|~アイテム名|~スキル1|~スキル2 / (共有可)|~街|~材料1|~材料2|~材料3|h
+data |~名 / 称|~収 / 納 / 品|~効 / 果|~アイテム名|~スキル1|~スキル2 / (共有可)|~街|~材料1|~材料2|~材料3|f
+data |CENTER:|CENTER:|CENTER:||BGCOLOR(#FFEED9):|BGCOLOR(#FFEED9):||BGCOLOR(#FFEEFF):|BGCOLOR(#FFEEFF):|BGCOLOR(#FFEEFF):|c
+data |ク / ロ / ｜ / ゼ / ッ / ト|装 / 備 / 品|+1|インド調ラグ・日傘>gvdb:hJBvnUm6mS|工芸4|繊維取引3|コチン|インド更紗15|木材10|大工道具5|
+data |~|~|+1|衣装箱>gvdb:uNygrZunS4|工芸5|織物取引1|ピサ|木材15|鉄材15|大工道具5|
+data |~|~|+1|金装飾衣装箱|||テノチティトラン / (探索)||||
+data |~|~|+2|衣装ダンス>gvdb:MP9GkjE0c3|工芸15|工芸品取引5|リューベック|高級家具25|名工の大工道具25|加工木材|
+data |~|~|+2|カリブ調衣装箱>gvdb:mv3Jx0bbp0|工芸14|織物取引7|中南米開拓地|銅60|名工の大工道具25|加工木材|
+data |~|~|+3|イスラム調ワードローブ>gvdb:HxfFT9WP46|工芸16|織物取引10|ヤッファ|トルコ絨毯>gvdb:asqwafGCZ125|船大工ののこぎり|加工木材>gvdb:SKNCQA54JJ|
+data |~|~|+3|衣装用チェスト>gvdb:svMU9KGSG6|工芸17|工芸品取引8|バレンシア|高級家具>gvdb:bcnJm8tsAA35|船大工の金づち|加工木材|
+data |~|~|+4|大型クローゼット>gvdb:rFSUWrHKuD|工芸18|織物取引12|ブレーメン|高級衣料40|クローゼット増築道具|加工木材|
+data |||||||||||
+data |ス / ト / レ / ｜ / ジ|船 / 部 / 品 / ・ / 素 / 材|+1|ストックアンカー>gvdb:svMU9KGSG6|工芸4|工業品取引3|バレンシア|鉄材25|鉛5|大工道具5|
+data |~|~|+1|ラタン製道具入れ>gvdb:HxfFT9WP46|工芸5|繊維取引1|トレビゾント / ヤッファ|洋麻20|麻生地10|大工道具5|
+data |~|~|+2|道具箱>gvdb:uNygrZunS4|工芸14|工業品取引7|ピサ|鋼55|名工の大工道具25|加工木材|
+data |~|~|+2|猫車>gvdb:mv3Jx0bbp0|工芸15|家畜取引5|中南米開拓地|鉄材75|名工の大工道具25|加工木材|
+data |~|~|+3|木製コンテナ>gvdb:rFSUWrHKuD|工芸16|火器取引10|ブレーメン|真ちゅう>gvdb:H0BE4kSMPn95|船大工ののこぎり|加工木材|
+data |~|~|+3|部品収納用木箱>gvdb:hJBvnUm6mS|工芸16|武具取引10|コチン|青銅>gvdb:Yz4eUxxnXi90|船大工ののこぎり|加工木材|
+data |~|~|+4|ストレージボックス>gvdb:MP9GkjE0c3|工芸18|火器取引12|リューベック|鋼130|ストレージ増築道具|加工木材|
+data |||||||||||
+data |ラ / ッ / ク|消 / 耗 / 品|+1|オリエント調小物入れ>gvdb:HxfFT9WP46|工芸4|美術品取引3|トレビゾント / ヤッファ|ラクダ毛18|木材15|大工道具5|
+data |~|~|+1|収納付きサイドテーブル>gvdb:rFSUWrHKuD|工芸5|医薬品取引1|ブレーメン|陶磁器8|木材15|大工道具5|
+data |~|~|+1|錬金術簡易実験炉>gvdb:bTieCEA0Ei|錬金術10|鋳造10|ロンドン|砂50|粘土30|石灰|
+data |~|~|+2|カップボード>gvdb:uNygrZunS4|工芸14|工芸品取引7|ピサ|ガラス細工50|名工の大工道具25|加工木材|
+data |~|~|+2|ペルシャ調キャビネット>gvdb:hJBvnUm6mS|工芸15|宝石取引5|コチン|ペルシャ絨毯20|名工の大工道具25|加工木材|
+data |~|~|+2|錬金術実験炉 >gvdb:hL9BvY1zM2|錬金術11|鋳造11|ロンドン|砂75|粘土45|石灰|
+data |~|~|+3|引出型収納ラック>gvdb:MP9GkjE0c3|工芸17|繊維取引8|リューベック|毛皮>gvdb:fY1mqgQcmD75|船大工の金づち|加工木材|
+data |~|~|+3|小物用オープンラック>gvdb:mv3Jx0bbp0|工芸17|貴金属取引8|中南米開拓地|銀細工>gvdb:PI8w3RXSJ130|船大工の金づち|加工木材|
+data |~|~|+3|錬金術改良実験炉>gvdb:LgpeIRMnxD|錬金術12|鋳造12|ロンドン|砂90|粘土60|石灰|
+data |~|~|+4|収納用チェスト>gvdb:rFSUWrHKuD|工芸18|美術品取引9|ブレーメン|古美術品40|ラック増築道具|加工木材|
+data |||||||||||
+data |キ / ャ / ビ / ネ / ッ / ト|書 / 類|+1|本立て用石碑>gvdb:mv3Jx0bbp0|工芸4|鉱石取引3|中南米開拓地|石材15|丸太10|大工道具5|
+data |~|~|+1|本立て用金碑|||テノチティトラン / (探索)||||
+data |~|~|+1|両開きユニット書棚>gvdb:svMU9KGSG6|工芸5|雑貨取引1|バレンシア|毛織生地10|木材20|大工道具5|
+data |~|~|+1|変性錬金設備>gvdb:cvpXQuHPQm|工芸5|錬金術1|ヴェネツィア|貴重書50|魔術の刻印40|加工木材|
+data |~|~|+2|ブックシェルフ>gvdb:MP9GkjE0c3|工芸15|雑貨取引5|リューベック|オランダ更紗65|名工の大工道具25|加工木材|
+data |~|~|+2|書籍用フリーラック>gvdb:HxfFT9WP46|工芸15|染料取引5|ヤッファ|ペルシャンベリー55|名工の大工道具25|加工木材|
+data |~|~|+3|書籍用オープンシェルフ>gvdb:uNygrZunS4|工芸17|雑貨取引8|ピサ|レース>gvdb:eMmzWnyK9V50|船大工ののこぎり|加工木材|
+data |~|~|+3|飾り書棚>gvdb:hJBvnUm6mS|工芸16|香料取引10|コチン|絹生地>gvdb:qquWmziJHw40|船大工の金づち|加工木材|
+data |~|~|+3|錬金術複合設備>gvdb:vqcLr8eBjr|錬金術12|工芸12|ヴェネツィア|錬金術簡易実験炉|変性錬金設備|錬金術簡易実験台|
+data |~|~|+4|大型両開き書棚>gvdb:MP9GkjE0c3|工芸18|雑貨取引9|リューベック|フランネル130|キャビネット増築道具|加工木材|
+data |||||||||||
+data |ウ / ェ / ア / ハ / ウ / ス|交 / 易 / 品|+1|保管用樽>gvdb:MP9GkjE0c3|工芸4|酒類取引3|リューベック|木材10|大工道具5|気晴らしの酒樽10|
+data |~|~|+1|籐かご>gvdb:hJBvnUm6mS|工芸5|香辛料取引1|コチン|黄麻40|インド藍20|大工道具5|
+data |~|~|+1|錬金術簡易実験台>gvdb:wdjCcWaKhN|錬金術10|工芸10|ヴェネツィア|名工の大工道具30|実験用やすり40|加工木材|
+data |~|~|+2|保管用オープンラック>gvdb:rFSUWrHKuD|工芸14|嗜好品取引7|ブレーメン|陶磁器20|名工の大工道具25|加工木材|
+data |~|~|+2|フードバスケット>gvdb:mv3Jx0bbp0|工芸14|食料品取引7|中南米開拓地|麻生地40|名工の大工道具25|強化ロープ|
+data |~|~|+2|錬金術実験台>gvdb:WL505Hwetp|錬金術11|工芸11|ヴェネツィア|名工の大工道具35|ビーカー45|加工木材|
+data |~|~|+3|保管用ハイチェスト>gvdb:HxfFT9WP46|工芸16|調味料取引10|ヤッファ|金細工>gvdb:ao1WVASoPr30|船大工の金づち|加工木材|
+data |~|~|+3|サイドボード>gvdb:svMU9KGSG6|工芸17|嗜好品取引8|バレンシア|古美術品>gvdb:pcTwmNy5fu25|船大工の金づち|加工木材|
+data |~|~|+3|錬金術改良実験台>gvdb:m54eiibsoo|錬金術12|工芸12|ヴェネツィア|名工の大工道具>gvdb:wW70NnvXxJ40|錬金術のつぼ50|加工木材|
+data |~|~|+4|大型食品棚>gvdb:rFSUWrHKuD|工芸18|食料品取引12|ブレーメン|高級家具>gvdb:bcnJm8tsAA50|ウェアハウス増築道具|加工木材|
+data |||||||||||
+data ||ス / キ / ル / ブ / ッ / ク|+1|スキルブックシェルフ>gvdb:svMU9KGSG6|工芸6|保管1|バレンシア|名工の大工道具5|加工木材|加工鉄材|
+data |~|~|+2|スキルブックシェルフ2段>gvdb:sMJsdW2T1B|工芸8|保管2|ブレーメン|鉄材10|木材10|スキルブックシェルフ|
+data |~|~|+3|スキルブックシェルフ3段>gvdb:wFopbMoC1q|工芸10|保管3|リューベック|鉄材20|木材20|スキルブックシェルフ2段|
+data |~|~|+4|スキルブックシェルフ4段>gvdb:pAb826A0KR|工芸12|保管4|中南米開拓地 / (要投資)|加工鉄材|加工木材|スキルブックシェルフ3段|
+data |~|~|+5|スキルブックシェルフ5段>gvdb:cA8HYWriIz|工芸14|保管5|中南米開拓地 / (中枢都市限定・要投資)|加工鉄材|加工木材|スキルブックシェルフ4段|
+data Section = ライブイベントチューリップ バブル>LiveEvent/TulipBubble(終了)で入手できた家具一覧 [#mf4ce7f2]
+data |~収納品|~効果|~アイテム名|~説明|h
+data |装備品|+2|チューリップのチェスト|アイボリーの色調で統一された家具のひとつで、チューリップをあしらったチェスト。|
+data |~|~|チューリップのチェスト|ブラウンの色調で統一された家具のひとつで、チューリップをあしらったチェスト。|
+data |船部品 / 素材|+2|チューリップの道具入れ|アイボリーの色調で統一された家具のひとつで、チューリップをあしらった道具入れ。|
+data |~|~|チューリップの道具入れ|ブラウンの色調で統一された家具のひとつで、チューリップをあしらった道具入れ。|
+data |消耗品|+2|チューリップのラック|アイボリーの色調で統一された家具のひとつで、チューリップをあしらったラック。|
+data |~|~|チューリップのラック|ブラウンの色調で統一された家具のひとつで、チューリップをあしらったラック。|
+data |書類|+2|チューリップの書棚|アイボリーの色調で統一された家具のひとつで、チューリップをあしらった書棚。|
+data |~|~|チューリップの書棚|ブラウンの色調で統一された家具のひとつで、チューリップをあしらった書棚。|
+data |交易品|+2|チューリップの収納箱|アイボリーの色調で統一された家具のひとつで、チューリップをあしらった収納箱。|
+data |~|~|チューリップの収納箱|ブラウンの色調で統一された家具のひとつで、チューリップをあしらった収納箱。|
+data -イベント時は+1。メモリアルアルバム実装時に+2に変更された。
+data -現在は「装飾家具の発注書」から入手可能
+data -ブラウンは「投資御礼贈答品(NO.2)」からも入手可能
+data Section = ライブイベント聖ニコラウス祭>LiveEvent/SaintNicholas（終了）で入手できた家具一覧 [#gf06e483]
+data |~収納品|~効果|~アイテム名|~説明|h
+data |消耗品|+1|クリスマスツリー|クリスマスを彩る小型のツリー。家具として配置できる。|
+data |~|~|クリスマスツリー|クリスマスを彩る豪華なツリー。家具として配置できる。|
+data -「投資御礼贈答品(NO.8)」から入手可能
+data Section = 改装 [#reform]
+data +まず「アパルタメント情報」→「改装プラン」で改装プランを決めます。
+data +すると「改装準備」に入れるようになります。
+data +改装準備を行うと、改装度が上がります。
+data +以後、改装準備を繰り返します。
+data +改装度が必要改装度に到達すると、改装が完了します。
+data Section = 改装プランについて [#lf443511]
+data -改装中に改装プランを変更すると、改装度が下がります。
+data -改装条件を満たしていないプランに変更する事も可能。改装を完了させる事はできませんが、80％までは改装を進めることができます。
+data -現在の収納品目数が、改装後の最大収納数を越えている場合、改装を完了できません。アイテムを取り出し、収納している品目の数を改装後の最大収納数以下にすると、改装ができます。
+data -&size(18){それぞれの改装プラン・タイプの詳細はこちら>Apartment/class};
+data Section = 改装準備、改装度について [#e935cc3d]
+data -改装準備は、一日一度だけ実行できる。(午前０時リセット)
+data -改装度の増加量は、改装実施の場所・使用した補助素材・副官の能力(レベルや特性)により異なる。
+data -改装に使用できる補助素材は、改装ランクにより異なる。
+data -公認ネットカフェから改装準備を行った場合、通常の1.5倍の値が得られます。(07/08/22実装)
+data Section = 改装度の増加量 [#j7835ca0]
+data -%%R1→R2、R2基本→R2派生%% 増加量はランクには関係ない。必要改装度が変わる。
+data -ランクがあがるごとに使用可能な補助素材が増える：大工道具・木材（R2への改装から）、鉄材（R3〜）、純鉄の板金（R4〜）、ステンレス鋼（R5）
+data -どの種類の素材も効果に差はない。（例えば、純鉄の板金だけでも大工道具だけでも効果は同じ）
+data |~場所|~補助素材数|~計算値|h
+data |アパルタメント|5|補助素材無し×2.45|
+data |~|4|補助素材無し×2.12|
+data |~|3|補助素材無し×1.81|
+data |~|2|補助素材無し×1.52|
+data |~|1|補助素材無し×1.25|
+data |~|0|100＋自宅待機副官の最高のレベル÷2(切捨)|
+data |銀行|5|補助素材無し×2.45|
+data |~|4|補助素材無し×2.12|
+data |~|3|補助素材無し×1.81|
+data |~|2|補助素材無し×1.52|
+data |~|1|補助素材無し×1.25|
+data |~|0|80＋自宅待機副官の最高のレベル÷4(切捨)|
+data End = Japanese wiki / Apartment
+data Begin = English wiki / Quarters  |  Records 9
+data Section = Quarters
+data Quarters provide you with additional storage space and room for standby Aides. You are given the basic rank 0 quarters upon graduation of beginner school. Mannequins are not present in rank 0 quarters. You can purchase the rank 1 quarters for 5 million ducats at your home bank once you have reached:
+data * Total level 30
+data * Total fame 5000
+data * Title of 8th Knight or above
+data After purchase, you can enter your quarters by speaking to the the doorkeeper of your home capital. You can also place/withdraw most items from your quarters via any bank (a fee applies), with the exception of trade goods. The item Wind of Return allows you temporary physical access to quarters.
+data You will be given a certain number of slots (per type of item) to store in your quarters. The types are Equipment, Ship Parts, Consumables, Documents, and Trade Goods. You are additionally given mannequin(s) which can hold one each of Head, Body, Gloves, Boots, and Held equipment. The trade goods and mannequins can only be accessed when you are physically in your quarters, not from a bank.
+data Your friends and company members can visit your quarters when you are present, by speaking to the doorkeeper of your home capital.
+data Section = Upgrading Quarters
+data Upgrading your quarters at each rank requires a certain court rank, total level, total fame, and redesign preparation points. You may develop your quarters to increase the redesign preparation once a day. Development requires ducats, and you may optionally add up to 4 additional specified construction materials to increase the redesign prep gained.
+data Rank 2:
+data * Total level 35
+data * Total fame 10,000
+data * Title of 8th Knight or above
+data Rank 3:
+data * Total level 60
+data * Total fame 30,000
+data * Title of 6th Knight or above
+data Rank 4:
+data * Total level 90
+data * Total fame 60,000
+data * Title of 4th Knight or above
+data Rank 5:
+data * Total level 120
+data * Total fame 80,000
+data * Title of 2nd Knight or above
+data Section = Redesign Prep formula
+data If you are carrying out the redesign physically in your quarters, then
+data * Base redesign prep = 100 + (Highest standby aide level / 2)
+data If you are carrying out the redesign from a bank, then
+data * Base redesign prep = 80 + (Highest standby aide level / 4)
+data Adding the optional materials increases the base amount by a multiplier.
+data * 1 additional material(s): Multiplier = 1.25
+data * 2 additional material(s): Multiplier = 1.52
+data * 3 additional material(s): Multiplier = 1.81
+data * 4 additional material(s): Multiplier = 2.12
+data The total redesign prep gained is
+data * Total = Base redesign prep * Multiplier
+data There are 4 design themes (North Sea, Mediterranean, Islamic, Indian). The difference is cosmetic.
+data Section = Rank 0
+data Obtained by graduating beginner school.
+data {| class=biotable
+data !Style
+data !Lvl
+data !Fame
+data !Court Rank
+data !RDF
+data !RDR
+data !E
+data !S
+data !C
+data !D
+data !T
+data !A
+data !M
+data !O
+data !Visitors
+data |-
+data !Basic
+data |N/A
+data |N/A
+data |N/A
+data |N/A
+data |0
+data |1
+data |1
+data |1
+data |1
+data |1
+data |0
+data |0
+data |0
+data |5
+data |}
+data Table Legend:
+data * RDF = Redesign Fee (per day)
+data * RDR = Redesign level required
+data * E = Equipment
+data * S = Ship Parts
+data * C = Consumables
+data * D = Documents
+data * T = Trade Goods
+data * A = Aides
+data * M = Mannequins
+data * O = Ornaments
+data * V = Visitors
+data Section = Rank 1
+data Obtained by direct purchase.
+data {| class=biotable
+data !Style
+data !Lvl
+data !Fame
+data !Court Rank
+data !RDF
+data !RDR
+data !E
+data !S
+data !C
+data !D
+data !T
+data !A
+data !M
+data !O
+data !V
+data |-
+data !Basic
+data |30
+data |5000
+data |8th Knight
+data |5m
+data |0
+data |2
+data |2
+data |2
+data |2
+data |2
+data |1
+data |1
+data |1
+data |5
+data |}
+data Section = Rank 2
+data Obtained by upgrading a rank 1 quarters. You may add 1 Lumber and/or 1 Carpentry tools per development for additional redesign level.
+data You may add Furniture to a rank 2 quarters.
+data {| class=biotable
+data !Style
+data !Lvl
+data !Fame
+data !Court Rank
+data !RDF
+data !RDR
+data !E
+data !S
+data !C
+data !D
+data !T
+data !A
+data !M
+data !O
+data !V
+data |-
+data !Basic
+data |35
+data |10000
+data |8th Knight
+data |50k
+data |500
+data |2
+data |2
+data |2
+data |2
+data |2
+data |1
+data |1
+data |2
+data |5
+data |-
+data !2A
+data |42
+data |14000
+data |7th Knight
+data |78k
+data |775
+data |3
+data |1
+data |3
+data |2
+data |2
+data |1
+data |1
+data |2
+data |5
+data |-
+data !2B
+data |41
+data |13000
+data |7th Knight
+data |64k
+data |750
+data |1
+data |3
+data |3
+data |3
+data |2
+data |1
+data |1
+data |2
+data |5
+data |-
+data !2C
+data |45
+data |15000
+data |7th Knight
+data |74k
+data |750
+data |3
+data |3
+data |2
+data |2
+data |1
+data |1
+data |1
+data |2
+data |5
+data |-
+data !2D
+data |36
+data |11000
+data |7th Knight
+data |57k
+data |700
+data |3
+data |3
+data |3
+data |3
+data |0
+data |1
+data |1
+data |2
+data |5
+data |-
+data !2E
+data |38
+data |12000
+data |7th Knight
+data |61k
+data |725
+data |1
+data |1
+data |3
+data |3
+data |3
+data |1
+data |1
+data |2
+data |5
+data |-
+data !2F
+data |41
+data |15000
+data |7th Knight
+data |80k
+data |750
+data |2
+data |2
+data |0
+data |0
+data |3
+data |1
+data |1
+data |2
+data |5
+data |-
+data !2G
+data |46
+data |17000
+data |7th Knight
+data |90k
+data |825
+data |3
+data |1
+data |1
+data |1
+data |3
+data |1
+data |1
+data |2
+data |5
+data |-
+data !2H
+data |42
+data |16000
+data |7th Knight
+data |86k
+data |775
+data |1
+data |3
+data |1
+data |2
+data |3
+data |1
+data |1
+data |2
+data |5
+data |-
+data !2I
+data |37
+data |11000
+data |7th Knight
+data |85k
+data |725
+data |2
+data |2
+data |2
+data |2
+data |2
+data |1
+data |1
+data |2
+data |10
+data |}
+data Section = Rank 3
+data Obtained by upgrading a rank 2 quarters. You may add 1 Lumber, 1 Iron, and/or 1 Carpentry tools per development for additional redesign level.
+data {| class=biotable
+data !Style
+data !Lvl
+data !Fame
+data !Court Rank
+data !RDF
+data !RDR
+data !E
+data !S
+data !C
+data !D
+data !T
+data !A
+data !M
+data !O
+data !V
+data |-
+data !Basic
+data |60
+data |30000
+data |6th Knight
+data |100k
+data |1000
+data |2
+data |2
+data |3
+data |3
+data |2
+data |3
+data |2
+data |3
+data |10
+data |-
+data !3A
+data |67
+data |39000
+data |5th Knight
+data |180k
+data |900
+data |3
+data |2
+data |3
+data |3
+data |2
+data |3
+data |2
+data |3
+data |10
+data |-
+data !3B
+data |70
+data |38000
+data |5th Knight
+data |160k
+data |850
+data |2
+data |3
+data |3
+data |3
+data |2
+data |3
+data |2
+data |3
+data |10
+data |-
+data !3C
+data |66
+data |34000
+data |5th Knight
+data |150k
+data |800
+data |2
+data |2
+data |4
+data |4
+data |2
+data |3
+data |2
+data |3
+data |10
+data |-
+data !3D
+data |71
+data |40000
+data |5th Knight
+data |190k
+data |925
+data |2
+data |2
+data |3
+data |3
+data |3
+data |3
+data |2
+data |3
+data |10
+data |-
+data !3E
+data |74
+data |46000
+data |5th Knight
+data |190k
+data |1025
+data |4
+data |2
+data |2
+data |2
+data |2
+data |3
+data |2
+data |3
+data |10
+data |-
+data !3F
+data |69
+data |40000
+data |5th Knight
+data |170k
+data |975
+data |2
+data |4
+data |2
+data |2
+data |2
+data |3
+data |2
+data |3
+data |10
+data |-
+data !3G
+data |75
+data |47000
+data |5th Knight
+data |230k
+data |1075
+data |2
+data |2
+data |2
+data |2
+data |4
+data |3
+data |2
+data |3
+data |10
+data |-
+data !3H
+data |65
+data |32000
+data |5th Knight
+data |150k
+data |700
+data |2
+data |2
+data |3
+data |3
+data |2
+data |3
+data |2
+data |3
+data |15
+data |}
+data Section = Rank 4
+data Obtained by upgrading a rank 3 quarters. You may add 1 Lumber, 1 Iron, 1 Carpentry tools, and/or 1 Pure iron sheet per development for additional redesign level.
+data {| class=biotable
+data !Style
+data !Lvl
+data !Fame
+data !Court Rank
+data !RDF
+data !RDR
+data !E
+data !S
+data !C
+data !D
+data !T
+data !A
+data !M
+data !O
+data !V
+data |-
+data !Basic
+data |90
+data |60000
+data |4th Knight
+data |150k
+data |1500
+data |3
+data |3
+data |3
+data |3
+data |3
+data |3
+data |3
+data |5
+data |15
+data |}
+data Section = Rank 5
+data Obtained by upgrading a rank 4 quarters. You may add 1 Lumber, 1 Stainless Steel, 1 Master craftsman's carpentry tools, and/or 1 Pure iron sheet, and/or 1 Brick per development for additional redesign level.
+data {| class=biotable
+data !Style
+data !Lvl
+data !Fame
+data !Court Rank
+data !RDF
+data !RDR
+data !E
+data !S
+data !C
+data !D
+data !T
+data !A
+data !M
+data !O
+data !V
+data |-
+data !Basic
+data |120
+data |80000
+data |2nd Knight
+data |500k
+data |3000
+data |5
+data |5
+data |5
+data |5
+data |5
+data |3
+data |4
+data |5
+data |20
+data |}
+data Category:Content
+data Category:Guides
+data End = English wiki / Quarters
+ref [1] artifact.00471.server.estate.mannequin-display.txt | Japanese wiki / Apartment / page.title=Apartment, #y43b7c54
+ref [2] artifact.00471.server.estate.mannequin-display.txt | Japanese wiki / Apartment / page.title=Apartment, #ed912d96
+ref [3] artifact.00471.server.estate.mannequin-display.txt | English wiki / Quarters / page.title=Quarters, revision 123165
+test MannequinDisplay_should_return_same_equipment_when_owner_undresses_display
+test MannequinDisplay_should_reset_pose_when_clothing_changes
+test MannequinDisplay_should_refuse_equipping_when_character_accesses_from_bank

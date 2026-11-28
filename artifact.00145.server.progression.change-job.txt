@@ -2,7 +2,8 @@ status undone
 depends server.world.facility-entry
 fact Apprentice adventurer lists reference letter 1881, a cost of 100 and preferred skills including 2277. [1]
 rule At the guild validate required levels, letter and fee. On confirmation debit the fee, consume the required letter and set current job and preferred skills together. Retain learned ranks during a change.
-ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | job.id=2458, reference_letter,cost,preferred_skills,requirements
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / job.id=2458, reference_letter,cost,preferred_skills,requirements
+ref [1] artifact.00306.shared.catalog.profession-skills[3].txt | Nojoy / job / job.id=2458, reference_letter,cost,preferred_skills,requirements
 test ChangeJob_should_set_apprentice_job_when_letter_and_fee_match
 test ChangeJob_should_preserve_current_job_when_letter_is_missing
 test ChangeJob_should_preserve_learned_rank_when_preferences_change

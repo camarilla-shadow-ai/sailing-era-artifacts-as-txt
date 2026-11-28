@@ -4,10 +4,14 @@ rule Target net10.0. Select Microsoft.Testing.Platform in global.json.
 rule Configure both test projects as NUnit 4 executables with EnableNUnitRunner and NUnit3TestAdapter. Use FluentAssertions for assertions.
 rule command.build.sh runs dotnet build SailingEra.sln. command.test.sh runs unit tests with dotnet test --project. command.test.endtoend.sh runs the end-to-end project the same way.
 rule command.a.all.tests.sh builds, runs unit tests, then end-to-end tests. Stop at the first failing stage and return its exit code.
-ref [1] ../ai-as-actor/ai.as.statemachineservice.tests/ai.as.statemachineservice.tests.csproj | target framework, NUnit runner and assertions
-ref [2] ../ai-as-actor/global.json | test.runner
-ref [3] ../ai-as-actor/command.a.all.tests.sh | ordered build and test stages
-ref [4] ../battle-city-1990-playground/command.build.sh | root build entry point
+data Evidence 1 = ai.as.statemachineservice.tests.csproj / target framework, NUnit runner and assertions
+data Evidence 2 = global.json / test.runner
+data Evidence 3 = command.a.all.tests.sh / ordered build and test stages
+data Evidence 4 = command.build.sh / root build entry point
+ref [1] map.txt | Source 61 / target framework, NUnit runner and assertions
+ref [2] map.txt | Source 62 / test.runner
+ref [3] map.txt | Source 63 / ordered build and test stages
+ref [4] map.txt | Source 64 / root build entry point
 test Solution_should_target_net10_when_projects_are_loaded
 test Solution_should_build_both_hosts_and_migrator_when_run_from_clean_checkout
 test TestRunner_should_discover_nunit_tests_when_each_suite_runs

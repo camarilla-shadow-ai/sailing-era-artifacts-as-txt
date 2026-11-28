@@ -2,6 +2,75 @@ status undone
 depends server.port.arrival
 fact Scheduled passenger ships connect major ports and charge a fare for passage. [1]
 rule Offer departures only at matching terminals during their boarding window. Reserve one paid passage on the selected sailing, lock helm commands in transit, and deliver at its recorded destination. A missed departure cannot consume the fare.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=OceanLiner, #dfae68f9
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=OceanLiner, #dfae68f9
+data Begin = Japanese wiki / OceanLiner  |  Records 10
+data Section = 概要 [#dfae68f9]
+data -定期船とは、主要な街同士を結ぶ客船です。~
+data 運賃を払って乗船すれば、安全に目的地の港へ行けます。
+data -公式マニュアル(定期船)>http://cgi2.gamecity.ne.jp/dol/start/manual/mnl_07_04_01.htm
+data Section = 履歴 [#xf6542f1]
+data -体験アカウントでも乗船可能になりました。(2007/08/22)
+data -2008年7月23日ダイヤ改正(平日2便が4便に、土日3便が4便に、それぞれ増発)
+data -2009年5月26日ダイヤ改正(リオデジャネイロ〜リマ便が新設)
+data -2010年4月27日ダイヤ改正(大幅な増便・時間短縮)
+data --2時間おきに出発。所要時間は距離に応じて、5〜25分
+data --土日の区別が無くなる
+data -2013年1月8日 リスボン〜ヴェネツィア便新設
+data -2014年8月5日 リマ〜サンフランシスコ便、パナマ〜サンフランシスコ便新設
+data -2017年8月29日 各国首都〜サグレス便新設
+data -2018年4月17日 商会開拓街定期船開設
+data Section = 乗船 [#g456cbf0]
+data -主要都市の出航所では、%%1日に4回%%定期船が出航します。(2010.04.27変更)~
+data 乗船するには、定期船が停泊している街で、出航所の「定期船」を選びます。
+data -他ワールドでは定期船に乗船できません
+data -乗船するには、運賃が必要です。
+data -目的地の入港許可がなくても乗船できますが、目的地の街へ入ることはできません。(2007.3.14.変更)
+data -入港許可のない（上陸できない）港からでも乗船はできます。
+data -（未達成の）期限つきクエストを請け負っている場合や、船に交易品を積んでいる場合は、乗船できません。
+data -目的地に到着しても下船しないまま次の定期便出航の時間になってしまうと、折り返し出発地へと引き返してしまうことになります。ただし、下船しないまま往復を繰り返しても運賃は初回分しか徴収されません。
+data -ログアウト中に目的地に到着すると、次回ログイン時に目的街の出航所からスタートになります(2013.12.3仕様変更)。%%定期船内でログアウトしても、下船しない限りは乗船したままになります%%
+data --ただし、一度本来のワールドでログインするまでは乗船状態として扱われ、他のワールドからはログインできません
+data --ログインしたままだと出発地に戻ってきてしまいますが、そのまま船内でログアウトすれば次回は目的地で下船したことにされます。
+data --2018年4月実装の商会開拓街定期船のみ、乗船後のログアウト中に目的地に到着しても、下船が行われません。25分間の航海が終わるのを待ち、次の出航前に手動で降りる必要があります。
+data -同じアカウントの２キャラを同時に同じ定期便に乗船させることも可能です。
+data -定期船に乗っている間、同じアカウントの別キャラでプレイすることも可能です。
+data Section = 給仕 [#j0b3da25]
+data -飲み物や食事の「注文」ができます。
+data -船員に酒を奢ることはできません。
+data Section = 案内人 [#v8274e57]
+data -すべての航路の定期船航行情報を確認できます。
+data -また、停泊中の街の出航所へと移動できます。~
+data 出航前に出航所に戻っても、運賃は返ってきません。
+data Section = 時刻表 [#i8c84729]
+data -DOL定期船タイマー>gvdb:dol_liner（大航海時代データベース）
+data Section = 通常便 [#ed164c16]
+data |>|CENTER:BGCOLOR(#DDFFFF):毎偶数正時便||>|CENTER:BGCOLOR(#FFFF77):毎奇数正時便||CENTER:所要時間|CENTER:料金|CENTER:船名|CENTER:備考|h
+data |CENTER:出発港|CENTER:到着港|~|CENTER:出発港|CENTER:到着港|~|~|~|~|~|h
+data |||||||CENTER:|RIGHT:|||c
+data |セビリア|アムステルダム||アムステルダム|セビリア||10分|37,000|サンタ・マルガリタ号||
+data |セビリア|アテネ|~|アテネ|セビリア|~|10分|46,000|サンタ・バルバラ号||
+data |セビリア|サントドミンゴ|~|サントドミンゴ|セビリア|~|15分|147,000|サンタ・エウラリア号||
+data |リオデジャネイロ|サントドミンゴ|~|サントドミンゴ|リオデジャネイロ|~|15分|140,000|サンタ・イリヤーナ号||
+data |リマ|リオデジャネイロ|~|リオデジャネイロ|リマ|~|20分|189,000|サンタ・ユリアナ号||
+data |リマ|サンフランシスコ|~|サンフランシスコ|リマ|~|15分|169,000|サンタ・ルイーズ号||
+data |パナマ|サンフランシスコ|~|サンフランシスコ|パナマ|~|10分|71,000|サンタ・テレサ号||
+data |BGCOLOR(#E0D6CF):CENTER:出発港|BGCOLOR(#E0D6CF):CENTER:到着港|~|BGCOLOR(#E0D6CF):CENTER:出発港|BGCOLOR(#E0D6CF):CENTER:到着港|~|BGCOLOR(#E0D6CF):CENTER:所要時間|BGCOLOR(#E0D6CF):CENTER:料金|BGCOLOR(#E0D6CF):CENTER:船名|BGCOLOR(#E0D6CF):CENTER:備考|
+data |リスボン|ヴェネツィア|~|ヴェネツィア|リスボン|~|10分|55,000|サンタ・ヴェロニカ号||
+data |リスボン|サンジョルジュ|~|サンジョルジュ|リスボン|~|15分|60,000|サンタ・クリスティナ号||
+data |リスボン|ケープ|~|ケープ|リスボン|~|20分|196,000|サンタ・マリナ号||
+data |カリカット|ケープ|~|ケープ|カリカット|~|15分|175,000|サンタ・カタリナ号||
+data |カリカット|ジャカルタ|~|ジャカルタ|カリカット|~|10分|44,000|サンタ・ヴァレリー号||
+data |ジャカルタ|ケープ|~|ケープ|ジャカルタ|~|25分|231,000|サンタ・アニエス号||
+data |CENTER:出発港|CENTER:到着港||CENTER:出発港|CENTER:到着港||CENTER:所要時間|CENTER:料金|CENTER:船名|CENTER:備考|f
+data :&color(,#DDFFFF){毎偶数正時};|&color(,#DDFFFF){0時、2時、4時、6時、8時、10時、12時、14時、16時、18時、20時、22時};
+data :&color(,#FFFF77){毎奇数正時};|&color(,#FFFF77){1時、3時、5時、7時、9時、11時、13時、15時、17時、19時、21時、23時};
+data Section = 航海者養成学校便 [#vc4af001]
+data #include(Scholar/OceanLiner,notitle)
+data Section = 商会定期船 [#f52fdac3]
+data #include(NanbanTrade/OceanLiner,notitle)
+data Section = 臨時定期船 [#v966c9b9]
+data #include(Museum/OceanLiner,notitle)
+data End = Japanese wiki / OceanLiner
+ref [1] artifact.00235.server.travel.passenger-liner.txt | Japanese wiki / OceanLiner / page.title=OceanLiner, #dfae68f9
 test PassengerLiner_should_arrive_at_ticketed_port_when_liner_docks
 test PassengerLiner_should_preserve_fare_when_departure_is_missed

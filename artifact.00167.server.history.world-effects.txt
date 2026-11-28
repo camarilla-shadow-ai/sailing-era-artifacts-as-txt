@@ -5,9 +5,39 @@ fact Ceuta lists three effects for each of three outcomes. [2]
 rule Activate each branch modifier on its specified nation, region and operation. Load all effects from the Ceuta branch table, including influence, prestige, tariff or investment changes. Apply temporary rates to new quotes during the effect window. At expiry remove the rates, retain history and invalidate stale quotes.
 rule Portuguese victory increases Portuguese influence in Iberia and Dutch influence in Germany, and lowers tariffs in Portuguese cities. A draw reduces Spanish influence in Iberia and Portuguese influence in West Africa, and increases Iberian investment effectiveness. Spanish victory increases Spanish influence in Iberia, lowers Spanish prestige and increases investment effectiveness in French cities.
 rule Gate personal rewards on a recorded intervention; publish world-level changes at the port or nation scope identified by the event.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock, #n58dd0b4
-ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock/Battle of Ceuta, #m0b73ed5
-ref [3] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock, #qa5ba85c
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=WorldClock, #n58dd0b4
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=WorldClock/Battle of Ceuta, #m0b73ed5
+data Evidence 3 = gvo.2026-11-26.sqlite3 / page.title=WorldClock, #qa5ba85c
+data Begin = Japanese wiki / WorldClock/Battle of Ceuta  |  Records 5
+data Section = 大海戦 ポルトガルがセウタを攻略 [#zd42a8c1]
+data #Contents
+data Section = 15世紀第1期（1415年） 小事件 [#b13820fe]
+data ポルトガルの侵攻を受けセウタは陥落しようとしていた。~
+data この事態に対し、イスパニアはセウタ奪還の為に軍事計画を進めていました。~
+data Section = 事件と結末の影響 [#m0b73ed5]
+data -結末の種類~
+data 1.ポルトガル、権益確保（史実通り結末）~
+data 2.アフリカ騒乱（引き分け）~
+data 3.イスパニア、アフリカへの楔を打つ（史実と逆結末）~
+data -結末による影響~
+data 1の結末：1.イベリアのポルトガルの影響度増加、2.ポルトガルの街の交易品の関税減少、3.ドイツのネーデルラントの影響度増加~
+data 2の結末：1.イベリアのイスパニアの影響度減少、2.西アフリカのポルトガルの影響度減少、3.イベリアの街への投資効果増大~
+data 3の結末：1.イベリアのイスパニアの影響度増加、2.イスパニアの国威減少、3.フランスに所属する街への投資効果増加~
+data -事件による影響~
+data ・獲得戦闘経験上昇：獲得戦闘経験値がアップする。この効果はほかの経験値アップ効果（「お守り」やインターネットカフェボーナスなど）と累積する。~
+data ・国家貢献勲記獲得数上昇：~
+data Section = 発生クエスト [#i71ccdf3]
+data 発生週の週末の金・土・日にセウタで大海戦。~
+data イスパニアvsポルトガルで連盟国はなし。~
+data 他国の航海者は傭兵として参加可能。戦功を上げると陣営を変更できません。~
+data Section = 報酬その他 [#g0e32cc2]
+data -達成報酬
+data -称号
+data --歴史を打ち破る者>Item/Consumer/strongbox
+data End = Japanese wiki / WorldClock/Battle of Ceuta
+ref [1] artifact.00326.shared.catalog.clock-event-register.txt | Japanese wiki / WorldClock / page.title=WorldClock, #n58dd0b4
+ref [2] artifact.00167.server.history.world-effects.txt | Japanese wiki / WorldClock/Battle of Ceuta / page.title=WorldClock/Battle of Ceuta, #m0b73ed5
+ref [3] artifact.00326.shared.catalog.clock-event-register.txt | Japanese wiki / WorldClock / page.title=WorldClock, #qa5ba85c
 test WorldEffects_should_lower_tariff_when_portuguese_branch_and_city_match
 test WorldEffects_should_raise_iberian_investment_when_ceuta_draws
 test WorldEffects_should_affect_french_investment_when_spain_wins

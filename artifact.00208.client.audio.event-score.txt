@@ -2,9 +2,11 @@ status undone
 depends client.session.join
 fact The royal fleet guide describes the at-sea music change upon accepting the Grand Naval Battle quest. [1]
 rule Compose an original event sailing loop. Check that it plays in the SDL3 client for the full length of an event voyage and can be muted with the music control.
+data Evidence 2 = 000038.ogg / US reference stream for archive number 38
+data Evidence 3 = audio-tracks.tsv / client_source=0006/000038.bin
 output assets/audio/music/event-sailing.ogg
 ref [1] https://www.gamecity.ne.jp/dol/tierra_americana/chapter1_4.htm | Royal Fleet, music on quest acceptance
-ref [2] resources.uwo-extracted/groups/audio/0006/000038.bin/51389faf1bcaa59c489c/000038.ogg | US reference stream for archive number 38
-ref [3] resources.uwo-extracted/audio-tracks.tsv | client_source=0006/000038.bin
+ref [2] map.txt | Source 10 / US reference stream for archive number 38
+ref [3] artifact.00220.client.audio.cue-transition.txt | Research index / audio-tracks / client_source=0006/000038.bin
 test EventScore_should_repeat_event_score_when_event_voyage_continues
 test EventScore_should_mute_event_score_when_music_is_muted

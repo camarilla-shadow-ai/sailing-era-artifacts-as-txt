@@ -5,10 +5,75 @@ fact Food Trading (Korean skill 2311) passively increases the amount of foodstuf
 fact Wheat (2824) and chickens (2613) both have category 1. Their classes are foodstuffs and livestock, respectively. [2]
 fact Japanese patch 1.006 distinguishes the trading skill's extra quantity from the base purchase limit. [3]
 rule Apply a learned trading skill's purchase bonus only when its goods class matches the good's class.
-ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | skill.id=2311 | description, action_point
-ref [2] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | tradegoods.id IN (2824, 2613) | name, category, classification
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / skill.id=2311 | description, action_point
+data Evidence 2 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / tradegoods.id IN (2824, 2613) | name, category, classification
+data Evidence 4 = source.koei.f4918db09aff.html / feature changes, version 1.006, 2005-03-30
+data Begin = Source notes / source.koei.f4918db09aff.html  |  Records 60
+data Line 1 = Âç¹Ò³¤»þÂå Online
+data Line 2 = 2005.03.30 ¥¯¥é¥¤¥¢¥ó¥È¥Ñ¥Ã¥ÁÆâÍÆ¡¡¡ÌVer.1.005 ¢ª 1.006¤Ø¤ÎÊÑ¹¹¡Í
+data Line 3 = Ver.1.005 ¢ª 1.006¤Ø¤ÎÊÑ¹¹¡¡¡¦¡¡¥µ¡¼¥Ð¡¼¥¢¥Ã¥×¥Ç¡¼¥È¾ðÊó
+data Line 4 = ¡ãÉÔ¶ñ¹ç½¤Àµ¡ä
+data Line 5 = ¡ü¥¾¡¼¥Ë¥ó¥°¤ÈÄÌ¿®ÀÚÃÇ¤¬½Å¤Ê¤Ã¤¿¥±¡¼¥¹¤Ç¡¢Ä¹´ü´Ö¤ËÅÏ¤Ã¤ÆºÆ¥í¥°¥¤¥ó¤Ç¤­¤º¡¢¤«¤ÄºÆ¥í¥°¥¤¥ó¸å¤Ë
+data Line 6 = ¡¡Ãù¤Þ¤Ã¤Æ¤¤¤¿½èÍý¤¬°ì³ç¤·¤Æ¹Ô¤ï¤ì¤ë¤³¤È¤¬¤¢¤ëÉÔ¶ñ¹ç¤ò½¤Àµ
+data Line 7 = ¡ü¾¦´Û¥·¥ç¥Ã¥×¤Ç¹ØÆþ¤¹¤ëºÝ¤Ë¡¢½ÐÅ¸ÉÊ¤ÎÉ½¼¨¤¬¼ÂºÝ¤È°Û¤Ê¤ë¾ì¹ç¤¬¤¢¤ëÉÔ¶ñ¹ç¤ò½¤Àµ
+data Line 8 = ¡ü¾¦´Û¥·¥ç¥Ã¥×¤Ç¹ç·×100D°Ê¾å¤Ë¤Ê¤ë¾¦ÉÊ¤ò½ÐÅ¸¤·¤Æ¤â¡¢°ÑÂ÷¶â¤¬0D¤Ë¤Ê¤ë¾ì¹ç¤¬¤¢¤ëÉÔ¶ñ¹ç¤ò½¤Àµ
+data Line 9 = ¡ü°ìÉô¤Î¥¯¥¨¥¹¥È¤òÇË´þ¤·¤¿¤È¤­¡¢Á°¶â¤ò¤â¤é¤Ã¤Æ¤¤¤Ê¤¤¤Î¤ËÁ°¶â¤òÊÖµÑ¤¹¤ë¾ì¹ç¤¬¤¢¤ëÉÔ¶ñ¹ç¤ò½¤Àµ
+data Line 10 = ¡üºÆÈ¯¸«¤·¤¿È¯¸«Êª¤òÊó¹ð¤·¤¿¤È¤­¤Ë¼ß°Ì¤¬¤â¤é¤¨¤Æ¤·¤Þ¤¦ÉÔ¶ñ¹ç¤ò½¤Àµ¡ÊºÆÈ¯¸«¤Ç¤Ï¤â¤é¤¨¤Ê¤¤¡Ë
+data Line 11 = ¡ü´ÇÈÄÌ¼¤¬Æþ¹Á¤Ç¤­¤Ê¤¤Êäµë¹Á¤Ë¤Ä¤¤¤Æ¸ÀµÚ¤·¤Æ¤·¤Þ¤¦ÉÔ¶ñ¹ç¤ò½¤Àµ
+data Line 12 = ¡üÍò¤ÎÄ¾¸å¡¢ÉÅ¤ò²¼¤í¤·¤Æ¤¤¤Æ¤âÁàÈÁ¥¹¥­¥ë¤¬»ÈÍÑ¤Ç¤­¤Æ¤·¤Þ¤¦ÉÔ¶ñ¹ç¤ò½¤Àµ
+data Line 13 = ¡üÀïÆ®¤¬È¯À¸¤·¤¿¾ì¹ç¡¢Á¥¤¬¥¹¥¿¥Ã¥¯¤¹¤ë¤³¤È¤¬¤¢¤ëÉÔ¶ñ¹ç¤ò½¤Àµ
+data Line 14 = ¡ü½Ð¹Ò½ê¤Ç¡¢¥³¥Þ¥ó¥É¥Ü¥¿¥ó¤¬²¡¤»¤Ê¤¯¤Ê¤Ã¤Æ¤·¤Þ¤¦¾ì¹ç¤¬¤¢¤ëÉÔ¶ñ¹ç¤ò½¤Àµ
+data Line 15 = ¡ü´ÏÂâÊç½¸¤ÎÌÜÅªÃÏÍó¤Ë¡¢É½¼¨¤µ¤ì¤Ê¤¤¤è¤¦¤ÊÄ¹¤¤Ê¸»ú¿ô¤òÆþÎÏ¤Ç¤­¤Æ¤·¤Þ¤¦ÉÔ¶ñ¹ç¤ò½¤Àµ
+data Line 16 = ¡üÉÁ²è¤¬½Å¤¤´Ä¶­Åù¤Ë¤ª¤¤¤Æ¡¢¥À¥Ö¥ë¥¯¥ê¥Ã¥¯¤ò¹Ô¤Ã¤¿¸å¡¢Àµ¤·¤¯ÁªÂò¤Ç¤­¤Ê¤¯¤Ê¤ë¤³¤È¤¬¤¢¤ë
+data Line 17 = ¡¡ÉÔ¶ñ¹ç¤ò½¤Àµ
+data Line 18 = ¡üÆ»¶ñ²°¤ÇÊ£¿ô¸Ä¤¢¤ë¥¢¥¤¥Æ¥à¤Î°ìÉô¤òÇäµÑ¤¹¤ëºÝ¡¢½ê»ý¥¢¥¤¥Æ¥à¿ô¤¬Àµ¤·¤¯É½¼¨¤µ¤ì¤Ê¤¤¤³¤È¤¬¤¢¤ë
+data Line 19 = ¡¡ÉÔ¶ñ¹ç¤ò½¤Àµ
+data Line 20 = ¡ü°ìÉô¤ÎÁ¥¤Ë¤ª¤¤¤Æ¡¢çßÁõ¤ÎÀâÌÀ¤Î¸í¤ê¤ò½¤Àµ
+data Line 21 = ¡ü¥µ¥ó¥È¥É¥ß¥ó¥´¤Î³¹ÃÏ¿Þ¤Ë¾ëÌç¤Î°ÌÃÖ¤¬É½¼¨¤µ¤ì¤Æ¤¤¤Ê¤¤ÉÔ¶ñ¹ç¤ò½¤Àµ
+data Line 22 = ¡ü¥ó¥¸¥ó¥¬¡¦¥ó¥¯¥ïÅ¡¤ÎÌ¾¾Î¤Î¸í¤ê¤ò½¤Àµ
+data Line 23 = ¡ü°ìÉô¥¯¥¨¥¹¥È¤Î¸íÉ½µ­¤ò½¤Àµ
+data Line 24 = ¡ü°ìÉô¥¤¥Ù¥ó¥È¤Î¸íÉ½µ­¤ò½¤Àµ
+data Line 25 = ¡ãµ¡Ç½ÄÉ²Ã¡ä
+data Line 26 = ¡üµ¯Æ°´Ä¶­ÀßÄê¡Ý¥°¥é¥Õ¥£¥Ã¥¯¤Ë
+data Line 27 = ¡¡¡Ö¥Ð¥Ã¥¯¥Ð¥Ã¥Õ¥¡¥«¥¦¥ó¥È¡×¡Ö¥·¡¼¥óÀÚ¤êÂØ¤¨»þ¥Ç¥Ð¥¤¥¹¥ê¥»¥Ã¥È¡×ÀßÄê¤òÄÉ²Ã
+data Line 28 = ¢¨¥Ó¥Ç¥ª¥«¡¼¥É¥É¥é¥¤¥Ð¤ò¹¹¿·¤·¤Æ¤âÌäÂê¤¬È¯À¸¤¹¤ë¾ì¹ç¡¢¤³¤ÎÀßÄê¤òÊÑ¹¹¤¹¤ë¤³¤È¤ÇÌäÂê¤¬²ò¾Ã¤µ¤ì¤ë
+data Line 29 = ¡¡¾ì¹ç¤¬¤¢¤ê¤Þ¤¹
+data Line 30 = ¡ãµ¡Ç½ÊÑ¹¹¡ä
+data Line 31 = ¡ü¸ò°×ÉÊ¤Î¹ØÆþ²ÄÇ½ÎÌ¤Î´ðËÜÃÍ¤òÄì¾å¤²
+data Line 32 = ¢¨Á°²óVer1.005¤ÎÄ´À°¤Ï½êÂ°¹ñ¤Î°ã¤¤¡ÊÀµ³Î¤Ë¤Ï³¹¤ËÂÐ¤¹¤ë±Æ¶ÁÅÙ¤Î°ã¤¤¡Ë¤Ë¤è¤Ã¤Æ¹ØÆþ²ÄÇ½ÎÌ¤Ë
+data Line 33 = ¡¡¤¢¤Þ¤ê¤Ë¤â³Êº¹¤¬½Ð¤Æ¤¤¤¿ÅÀ¤òÄ´À°¤¹¤ë¤³¤È¤¬ÌÜÅª¤Ç¤·¤¿¡Ê ¡ä¡ä¡ä¡Ö³«È¯¤ÎÉô²°3/25¡×¤ò»²¾È ¡Ë¡£
+data Line 34 = ¡¡º£²ó¡¢Á´ÈÌÅª¤ËÄì¾å¤²¤ò²Ã¤¨¤ë¤³¤È¤Ç¡¢¤µ¤é¤Ë½êÂ°¹ñ¤Î°ã¤¤¤Ë¤è¤ë¹ØÆþ²ÄÇ½ÎÌ¤Î³Êº¹¤òÀ§Àµ¤·¤Þ¤¹
+data Line 35 = ¡¡¡ÊÆÃ¤ËÁ¥¤Î¾®¤µ¤Ê½é¡ÁÃæµé¥×¥ì¥¤¥ä¡¼Åù¡Ë
+data Line 36 = ¡¡¢£¢£¢£ ¤¢¤ë³¹¤ÇÆ±°ìÉÊÌÜ¤ò¹ØÆþ¤¹¤ë¤È¤­¤Î¹ØÆþ²ÄÇ½ÎÌ¤ÎÊÑ²½ ¢£¢£¢£
+data Line 37 = ¡¡Ver.1.004¡¡±Æ¶ÁÅÙ0%¤Î¹ñ¥¥¥10¸Ä, ±Æ¶ÁÅÙ100%¤Î¹ñ¥¥¥50¸Ä
+data Line 38 = ¡¡Ver.1.005¡¡±Æ¶ÁÅÙ0%¤Î¹ñ¥¥¥10¸Ä, ±Æ¶ÁÅÙ100%¤Î¹ñ¥¥¥30¸Ä
+data Line 39 = ¡¡Ver.1.006¡¡±Æ¶ÁÅÙ0%¤Î¹ñ¥¥¥15¸Ä, ±Æ¶ÁÅÙ100%¤Î¹ñ¥¥¥35¸Ä
+data Line 40 = ¡ü¼è°ú¥¹¥­¥ë¤Ë¤è¤ë¹ØÆþ²ÄÇ½ÎÌ¤ÎÁý²Ã¿ô¤¬¡¢Áê¾ì¤Ëº¸±¦¤µ¤ì¤Ê¤¤¤è¤¦¤ËÊÑ¹¹
+data Line 41 = ¢¨¼è°ú¥¹¥­¥ë¤Ë¤è¤ë¹ØÆþ²ÄÇ½ÎÌ¤ÎÁý²ÃÊ¬¤Ë¤Ä¤¤¤Æ¤ÏË½Æ­¡¦Ë½ÍîÅù¤Î±Æ¶Á¤ò¼õ¤±¤Ê¤¯¤Ê¤ë¤¿¤á¡¢
+data Line 42 = ¡¡¤è¤ê¥¹¥­¥ëRank¤ò¥À¥¤¥ì¥¯¥È¤Ë¼Â´¶¤Ç¤­¤ë¤è¤¦¤Ë¤Ê¤ê¤Þ¤¹¡£¤Ê¤ª¡¢¼è°ú¥¹¥­¥ë¤Î³ºÅö³°¤Î
+data Line 43 = ¡¡ÉÊÊª¤òÇäÇã¤¹¤ë¾ì¹ç¡¢ËÜÊÑ¹¹¤Ë¤è¤ë±Æ¶Á¤Ï°ìÀÚ¤´¤¶¤¤¤Þ¤»¤ó¡£
+data Line 44 = ¡ü°ìÉô¹â¥é¥ó¥¯¥ì¥·¥Ô¤ÎºàÎÁ¤òÄ´À°
+data Line 45 = ¢¨¹â¥é¥ó¥¯¤Î¥ì¥·¥Ô¤Î°ìÉô¡Ê·×13ÉÊÌÜ¡Ë¤Ë¤ª¤¤¤ÆÀ¸»º¤µ¤ì¤ëÉÊÊª¤Ë¤Õ¤µ¤ï¤·¤¤ºàÎÁ¤¬É¬Í×¤È¤µ¤ì¤ë¤è¤¦¤Ë
+data Line 46 = ¡¡¤·¤Þ¤·¤¿¡£
+data Line 47 = ¡ü°ìÉô¸ò°×ÉÊ¤Ë¤Ä¤¤¤Æ¸ò°×ÉÊ¹ØÆþ²ÄÇ½ÎÌ¤òÁý²Ã
+data Line 48 = ¢¨Á°²óVer.1.005¤Ë¤Æ°ì»þÅª¤Ë¹ØÆþ²ÄÇ½ÎÌ¤ò¸º¾¯¤µ¤»¤¿ÉÊÌÜ¤Ë¤Ä¤¤¤Æ¡¢¾åµ­¹â¥é¥ó¥¯¥ì¥·¥Ô¤ÎÄ´À°¤¬
+data Line 49 = ¡¡½ªÎ»¤·¤¿¤¿¤á¡¢ºÆ¤Ó¹ØÆþ²ÄÇ½ÎÌ¤òÁý²Ã¤µ¤»¤Þ¤¹¡£7ÅÔ»Ô·×7ÉÊÌÜ¤¬ËÜÄ´À°¤Ë³ºÅö¤·¤Þ¤¹¡£
+data Line 50 = ¡ü°ìÉô¸ò°×ÉÊ¤ÎÆÃÄêÃÏ°è¤Ç¤ÎÈÎÇä²Á³Ê¤òÄ´À°
+data Line 51 = ¢¨¥Õ¥é¥ó¥Í¥ë¡¢¸¨À¸ÃÏ¤Î2ÉÊÌÜ¤Ë¤Ä¤¤¤Æ¤Ï¡¢ÃÏ°è¤Ë¤è¤ëÇäÃÍ¤ÎÊÐ¤ê¤ò¾¯¤Ê¤¯¤·¤Þ¤¹
+data Line 52 = ¡üÂÐ¿ÍÀïÆ®¤Ç¤Ï¡¢µ¡ÍëÈ¯¸«°Ê³°¤Î¥¹¥­¥ë¤Î½ÏÎýÅÙ¤¬³ÍÆÀ¤Ç¤­¤Ê¤¤¤è¤¦¤ËÊÑ¹¹
+data Line 53 = ¡üÀÜ¸¿¥¹¥­¥ë¤Ë¤è¤ê¡¢ÇòÊ¼Àï¤ÎÀÜ¸¿µ÷Î¥¤¬Á°¸åÊý¸þ¤è¤ê¤âº¸±¦Êý¸þ¤ËÄ¹¤¯±äÄ¹¤µ¤ì¤ë¤è¤¦¤ËÄ´À°¡£
+data Line 54 = ¡¡¤Þ¤¿¡¢ÀÜ¸¿¥¹¥­¥ë»ÈÍÑ»þ¤â¥³¡¼¥ô¥¡¥¹¤Î¸ú²Ì¤¬ÀÜ¸¿µ÷Î¥¤Ë¾å¾è¤»¤µ¤ì¤ë¤è¤¦¤ËÊÑ¹¹
+data Line 55 = ¡üÂÑÇÈÀ­Ç½¤Î¹â¤¤Á¥¤Ï¡¢¤µ¤é¤ËÂçÍÉ¤ì¤¬µ¯¤³¤ê¤Ë¤¯¤¤¤è¤¦Ä´À°
+data Line 56 = ¢¨Á¥°÷¤¬¼º¤ï¤ì¤Ë¤¯¤¯¤Ê¤ê¤Þ¤¹
+data Line 57 = ¡ü°ìÉôNPC´ÏÂâ¤Î¥É¥í¥Ã¥×¥¢¥¤¥Æ¥à¤òÊÑ¹¹
+data Line 58 = ¢¨¥É¥í¥Ã¥×¤ËÁê±þ¤·¤¯¤Ê¤¤·×8¥¢¥¤¥Æ¥à¤Ë¤Ä¤¤¤Æ¡¢ÊÌ¤Î¤â¤Î¤ËÃÖ¤­´¹¤¨¤Æ¤¤¤Þ¤¹
+data Line 59 = ¡ü¡Ö¥Ð¥ë¥Æ¥£¥Ã¥¯³¤¡×¤È¤¤¤¦É½µ­¤ò¡Ö¥Ð¥ë¥È³¤¡×¤ËÅý°ì
+data Line 60 = ¡ü¥Á¥ã¥Ã¥È¥í¥°¤¬¹¹¿·¤µ¤ì¤ë¤¿¤Ó¤ËÊÝÂ¸¤µ¤ì¤ë¤è¤¦¤ËÊÑ¹¹
+data End = Source notes / source.koei.f4918db09aff.html
+ref [1] artifact.00306.shared.catalog.profession-skills[5].txt | Nojoy / skill / skill.id=2311 | description, action_point
+ref [2] artifact.00305.shared.catalog.market-stock[19].txt | Nojoy / tradegoods / tradegoods.id IN (2824, 2613) | name, category, classification
 ref [3] https://www.gamecity.ne.jp/dol/news/body_0180.htm | 2005-03-30, Ver.1.006, feature changes | snapshot f4918db09aff
-ref [4] resources.trade/source.koei.f4918db09aff.html | feature changes, version 1.006, 2005-03-30
+ref [4] artifact.00100.server.trade.purchase-skill-match.txt | Source notes / source.koei.f4918db09aff.html / feature changes, version 1.006, 2005-03-30
 test FoodTrading_should_raise_wheat_purchase_limit_when_skill_is_learned
 test FoodTrading_should_leave_chicken_purchase_limit_unchanged_when_skill_is_learned
 test FoodTrading_should_add_no_wheat_purchase_bonus_when_skill_is_unlearned

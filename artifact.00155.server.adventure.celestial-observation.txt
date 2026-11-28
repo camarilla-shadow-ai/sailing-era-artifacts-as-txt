@@ -2,6 +2,7 @@ status undone
 depends server.voyage.sailing-leg
 fact The English guide requires time, location, Astronomy and Recognition or a substitute item. [1]
 rule Evaluate the sky target against current region and server sky time. With Astronomy, accept Recognition or a valid substitute and record the observation. Consume a substitute only on a valid attempt.
-ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 6
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 6
+ref [1] artifact.00316.shared.catalog.activity-guide[3].txt | US client / voyage_guide / English block 4, record 6
 test CelestialObservation_should_record_star_when_time_place_and_skills_match
 test CelestialObservation_should_preserve_substitute_when_target_is_below_horizon

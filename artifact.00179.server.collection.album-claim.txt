@@ -3,8 +3,24 @@ depends server.world.facility-entry
 fact Album 2547631 lists reward NPC 18940 and reward item 2555912. [1]
 fact The Japanese album guide excludes bazaar, company shop and player-traded items from acquisition credit. [2]
 rule Mark each qualifying acquisition once in the captain's album. Enable the named NPC's claim only when all distinct required entries have been logged. Issue and mark the prize claimed in the same transaction.
-ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=2547631, reward_npc,reward_item,items
-ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum, #t389a182
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / memorialalbum.id=2547631, reward_npc,reward_item,items
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=MemorialAlbum, #t389a182
+data Begin = Japanese wiki / MemorialAlbum  |  Records 3
+data Section = メモリアルアルバム [#t1bb7229]
+data #include(MemorialAlbum/Index,notitle)
+data Section = 概要 [#t389a182]
+data +特定のアイテム、交易品を入手すると、「日誌」の「メモリアルアルバム」に「収集テーマ」が追加され、アイテムの記録が残ります。
+data +収集テーマに合ったアイテムを入手するたび、メモリアルアルバムに自動的に記録されていきます。
+data --&color(Red){メモリアルアルバムに記録されるのは、アップデート後に自分でアイテムを入手した場合のみです。};~
+data 以前から銀行に預けていた、街や海で拾った、他のPCから収奪した、バザールや商会ショップ、トレードなどで入手した場合はメモリアルアルバムに記録されません。
+data --（プライベートファームから引き出すのはOK）
+data +収集テーマ内のアイテムをすべて集めて報告すると、報酬がもらえます。
+data --報酬NPCが複数の収集テーマの報告先になっていて、複数のテーマが既に完成して報告できる状態になっている場合、特定のテーマの報酬だけ選んで貰うことは出来ない
+data Section = 情報 [#Log]
+data #include(MemorialAlbum/LogIndex,notitle)
+data End = Japanese wiki / MemorialAlbum
+ref [1] artifact.00321.shared.catalog.discovery-collections[2].txt | Nojoy / memorialalbum / memorialalbum.id=2547631, reward_npc,reward_item,items
+ref [2] artifact.00179.server.collection.album-claim.txt | Japanese wiki / MemorialAlbum / page.title=MemorialAlbum, #t389a182
 test AlbumClaim_should_grant_2555912_when_completed_album_is_presented_to_18940
 test AlbumClaim_should_reject_claim_when_one_entry_is_missing
 test AlbumClaim_should_reject_duplicate_when_reward_was_claimed

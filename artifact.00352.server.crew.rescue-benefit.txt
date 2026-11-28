@@ -2,6 +2,134 @@ status undone
 depends server.crew.rescue-at-sea
 fact The rescue guide lists fleet reinforcement, trade goods, recommendations and a wreck map among benefits. [1]
 rule At a valid redemption point choose an unlocked benefit for the held rescue letters. Validate cost, context and inventory capacity before spending. An aid-in-battle benefit can activate only in an eligible battle. Duplicate redemption returns the same grant.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=RescueNPC, #benefit
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=RescueNPC, #benefit
+data Begin = Japanese wiki / RescueNPC  |  Records 14
+data Section = RescueNPC
+data トップ>状態異常>Unusual>NPCの救助
+data Section = 災害の解決 [#b0685f57]
+data -NPCの船にも災害が起こることがあります。~
+data プレイヤーは様々な方法でNPCを救助できます。
+data --他のプレイヤーからは見えません。
+data --測量スキル使用中は測量地図上にNPCの出現マーカーが表示されます。
+data -NPCに話しかけると、［救援・救助］コマンドを実行できるので、災害の解決方法を選択しましょう。
+data --NPCに話しかけるためには、錨（いかり）を下ろし、PCの船を安定させる必要があります。
+data |~災害名|~解決方法|~航海者からの感謝状 / の入手枚数|h
+data |物資不足|積荷の物資をNPCに提供する。|食料と水10ずつ 1枚 / 食料と水100ずつ 2枚|
+data |船の損傷|修理スキルでNPCの船を修理する。(資材不要)|1枚|
+data |荷崩れ|視認スキルか採集スキルで積荷を探し、NPCに届ける。|1枚|
+data |難破|同じ海域内にある街までNPCの船を曳航する。|2枚|
+data |海賊被害|洋上戦闘でNPCの船を守り、戦闘に勝利する。 / 救助NPCの船種により敵NPCの強さが大体分かります。|下記参照|
+data Section = 海賊被害時の敵NPC [#de4c2e52]
+data |~救助NPCの船種|~敵艦隊|~構成|~獲得交易品|~獲得アイテム|~航海者からの感謝状 / の入手枚数|h
+data ||BGCOLOR(#FFDDDD):|||||c
+data |バルシャ / 戦闘用バルシャ|浅緋の海賊団|戦闘用バルシャ*4|魚肉|救命具|1枚|
+data |戦闘用バルシャ|藤黄の海賊団|戦闘用バルシャ*8|小麦|救命具、白煙弾|1枚|
+data |軽ガレー|銀朱の海賊団|軽ガレー*4|アーモンド、鉄鉱石|救命具、白煙弾|1枚|
+data |バルシャ|朽葉の海賊団|ハンザ・コグ*2 バルシャ*4 小型バルシャ*2|チーズ、アクアビット|救命具、白煙弾|1枚|
+data |キャラベル|焦香の海賊団|小型キャラック*2 キャラベル*2|ヤシ油|白煙弾|1枚|
+data |キャラベル|桑染の海賊団|重キャラベル*5|羊肉、ゼラニウム|懲罰のロープ||
+data |戦闘用ピンネース|栗梅の海賊団|戦闘用ピンネース*5|スズ鉱石||2枚|
+data |サムブーク|洗柿の海賊団|サムブーク*10|羊肉、孔雀石|懲罰のロープ、悪酔いの酒樽|2枚|
+data |戦闘用ガレオン|黒梅の海賊団|重フリゲート*4 作戦用武装サムブーク*6|ラム酒、真珠|疫病用特効薬、獅子心王の旗|2枚|
+data ||若緑の海賊団|重ガレー*5|||3枚|
+data |重ガレー|紅の海賊団|大型ガレー*5|||3枚|
+data |武装ジーベック|紺鉄の海賊団|重ガレー*1 武装ジーベック*4|羊肉|撤収の鐘、ネコイラズ|3枚|
+data |戦闘用ガレオン|薄藍の海賊団|戦闘用ガレオン*5||撤収の鐘、ネコイラズ|3枚|
+data |大型ガレオン|青藍の海賊団|大型ガレオン*5|サンゴ細工、カカオ|撤収の鐘、ネコイラズ|3枚|
+data ||紅鳶の海賊団|（名もなき傭兵艦隊*4より強い）||||
+data |戦闘用ガレオン|柘榴の海賊団|装甲戦列艦*2 戦列艦*3||||
+data Section = 救助確認海域[#w01c6945]
+data 遭難者がいるかどうかは「遭難者がいる可能性のある海域に移動した時」に確率判定(おおよそ10%前後)。~
+data 海域毎に発生率の変化があるかどうかは未検証。~
+data 遭難者がいる可能性のある海域の港→海域では判定は発生せず、あくまでも海上でのエリア移動が必要。~
+data 極論から言うと「遭難者がいる可能性のある海域に移動」をひたすら繰り返せば浮輪の発見率は上がる。
+data |~エリア|~海域名||~位置|~備考|h
+data |ヨーロッパ北部|北海||ブレーメン沖合・ヘルデル沖合||
+data |~|ビスケー湾||ボルドー沖・ナント北西沖||
+data |~|バルト海||リガ北沖(サーレマー島北側)||
+data ||||||
+data |ヨーロッパ西部|バレアレス諸島沖||パルマ周辺|ヒセラ（航行不能）、|
+data |~|カナリア沖||ラスパルマス周辺||
+data ||||||
+data |ヨーロッパ東部|イオニア海||シラクサ北・南周辺||
+data |~|東地中海||アレクサンドリア北東沖・アテネ北東・カンディア北・カンディア東||
+data ||||||
+data |アフリカ西部|穀物海岸||||
+data |~|黄金海岸沖||アビジャンとサンジョルジュの中間付近||
+data ||||||
+data |アフリカ南部|喜望峰沖||ケープ北西沖周辺||
+data ||||||
+data |アフリカ東部・インド |マダガスカル沖||ソファラ前・モザンビーク前・タマタブ北||
+data |~|インド南岸||コチン沖||
+data ||||||
+data |カリブ・北米東岸 |アンティル諸島||ナッソー近辺・サントドミンゴ北||
+data ||||||
+data |中南米東岸|メキシコ湾||ヴェラクルス沖||
+data |~|南カリブ海||ウィヘルムスタッド北周辺||
+data |~|サンロケ岬沖||ベルナンブコ北沖合||
+data |~|ブエノスアイレス沖||ブエノスアイレス東沖合||
+data ||||||
+data |東南アジア|シャム湾||ヤーディン南西沖合・ロッブリー南||
+data ||||||
+data |オセアニア|アラフラ海||||
+data ||||||
+data |中南米西岸・北米西岸|チリ海盆||ウシュアイアの南東周辺||
+data |~|アレキサンダー諸島沖||タコマ北西周辺||
+data ||||||
+data |アジア・その他の海域|東アジア東部||沖縄諸島北周辺||
+data ||||||
+data Section = 恩恵の獲得 [#benefit]
+data -NPCを救助すると、アイテム「航海者からの感謝状」を入手できます。~
+data アイテムを使用すると、一定時間、恩恵を獲得します。~
+data 恩恵にはいくつかの種類があります。
+data Section = 1.大艦隊援軍 [#t365f7af]
+data -(航海者からの感謝状の使用数2枚 30分)~
+data 援軍が現れるのは通常の洋上戦闘時のみで、特別な洋上戦闘(ガナドール、大海戦など)では無効。 / 現れる艦隊は、洋上戦闘ごとに変化する。対人戦時は攻撃側には援軍は現れない。
+data --援軍例
+data |CENTER:名称|CENTER:船種|h
+data |BGCOLOR(#FFDDDD):||c
+data |名もなき傭兵艦隊*4|ゼーアドラー、ラ・モール、サーヴェイフリゲート、装甲戦列艦、大型ガレオン|
+data Section = 2.交易品受領 [#gb3c5101]
+data -(航海者からの感謝状の使用数2枚 60分に一度だけ)~
+data 受け取れる交易品はNPCによって異なる。交易品を受け取る際には積荷に一定の空きが必要。 / また、NPCの所属国家との敵対度が高いと受け取れない（警戒から↑)。~
+data 交易品の数は条件により変わる（要検証）
+data Section = 3.推薦状受領 [#oc5df670]
+data -(航海者からの感謝状の使用数1枚 60分に一度だけ)~
+data 受け取れる推薦状はNPCによって異なる。推薦状を受け取る際には所持品に空きが必要。 / また、NPCの所属国家との敵対度が高いと受け取れない（警戒から↑)。~
+data Section = 4.委任航行図受領 [#l72724ef]
+data -(航海者からの感謝状の使用数3枚)~
+data 特別な航路図を受け取ると、NPCの所属国家の本拠地まで一度だけ回航許可証なしの委任航行が利用できる。~
+data だだし、航路図は一度に一つしか所持できない。~
+data また、NPCの所属国家との敵対度が高いと受け取れない（警戒から↑)。
+data Section = 5.大艦隊援軍(強) [#q3ef50a8]
+data -「幻の先へ」アップデートより
+data -(航海者からの感謝状の使用数4枚)~
+data 一定時間、洋上戦闘時にとても強力な援軍が駆け付けます。~
+data ※艦隊内で「大艦隊援軍」と「大艦隊援軍(強)」が同時に有効の場合、「大艦隊援軍(強)」の効果が発揮されます。
+data --援軍例
+data |CENTER:名称|CENTER:船種|h
+data |BGCOLOR(#FFDDDD):||c
+data |手練れの傭兵艦隊*4|スーパーフリゲート、オスマンガレアス、アプレット、一等戦列艦、重ガレアス|
+data Section = 6.沈没船地図受領 [#a5643f2c]
+data -「幻の先へ」アップデートより
+data -(航海者からの感謝状の使用数8枚)~
+data 一定時間中に一度、洋上で各国のNPCから沈没船の完成地図を受け取れます。~
+data ※すでに沈没船の調査が開始されている（《沈没船の断片地図》を1個以上使用している）場合、完成地図を受け取れません。~
+data ※NPCの所属国家との敵対度が高い場合や、キャラクターのサルベージスキルのランク、その海域に眠る沈没船の有無などにより、完成地図を受け取れない場合があります。~
+data ※基本的には、NPCに話しかけた海域にある沈没船の地図がもらえます
+data Section = 副官>Adjutantとして雇用可能な救助対象NPC [#Adjutant]
+data #table_edit(RescueNPC/Adjutant,2:5)
+data >編集>RescueNPC/Adjutant
+data Section = それ以外の救助対象NPC [#Other]
+data #table_edit(RescueNPC/table,4:5:1)
+data 直接編集>RescueNPC/table
+data Section = NPC転職状情報 [#s08b004e]
+data -基本職は除く
+data -NPCの職業は乗ってる船の系統(冒険船・交易船・海事船)で大まかに憶測できる。
+data -参考 - 国籍別NPC>EnemyShip#Flag
+data #table_edit(RescueNPC/table1)
+data 直接編集>RescueNPC/table1
+data End = Japanese wiki / RescueNPC
+ref [1] artifact.00352.server.crew.rescue-benefit.txt | Japanese wiki / RescueNPC / page.title=RescueNPC, #benefit
 test RescueBenefit_should_spend_letters_when_selected_benefit_is_eligible
 test RescueBenefit_should_preserve_letters_when_reinforcement_is_requested_outside_battle

@@ -1,9 +1,75 @@
 status undone
 depends server.voyage.sailing-leg, server.ship.fit-equipment
 fact The official FAQ names load, crew, wave resistance, wind, wave height, region and current magnitude and direction as sailing-speed factors. [1]
-rule Evaluate the active hull's authored performance curve for sail plan, wind, load fraction, crew and sea state before applying current displacement. Expose the resolved components for deterministic voyage tests. Missing curves keep the profile unavailable.
+rule Evaluate all hulls from their resolved sail, rowing and wave statistics. Use the following Sailing Era curve for normal play and publish its intermediate values for voyage tests.
+rule For effective fore-and-aft F and square S, headwind drive is (0.65F + 0.10S), beam drive (0.85F + 0.75S) and tail drive (0.60F + 1.10S). Linearly interpolate at the absolute wind-from angle to the bow from 0 to 90 to 180 degrees. Multiply by sail deployment (0 to 1) and wind strength (0 to 1). Add 0.5 times rowing when rowing is active.
+rule Through-water chart units per second equal drive / 100 times (1 - 0.25 times occupied cargo fraction) times min(1, crew / required crew) times max(0.5, 1 - 0.04 times max(0, wave height - wave resistance)). Clamp cargo fraction to [0,1], use max(1, capacity) as denominator. Add the current vector in chart units per second and integrate once per server tick. Anchoring and collision use the sailing-leg rules.
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Ship/ShipSpeed, #h5871872 provisional estimates for three relative wind directions
+data Begin = Japanese wiki / Ship/ShipSpeed  |  Records 8
+data Section = Ship/ShipSpeed
+data トップ>/>船>Ship>速度について
+data Section = 速度について [#sdba8f63]
+data 船の速度をデータ化し、船選択の際に役立たせるのが目的です。~
+data ここでいう速度とは、船の最大速度に限定し、停止→最大速度まで(加速力)は考慮しないものとします。~
+data また、速度上昇(％)については別項目とします。~
+data #include(Ship/Contents,notitle)
+data Section = 速度の計算方法 [#h5871872]
+data この計算方法は便宜上の数値です。~
+data 計算方法を確立するための情報提供をお願いします。~
+data :(ほぼ)追い風時|
+data (縦帆*2+横帆*4)/総容量*速度上昇率 (仮、要検証)
+data :(ほぼ)向かい風時|
+data (縦帆*2+横帆*2)/総容量*速度上昇率 (仮、要検証)
+data :(ほぼ)横風時|
+data (縦帆*3+横帆*3)/総容量*速度上昇率 (仮、要検証)
+data Section = 速度計算に関係する要素 [#d952532e]
+data 最大船速に影響する
+data -縦帆：向かい風に対して、速度が低下する角度が狭い
+data -横帆：向かい風に対して、速度が低下する角度が広い
+data -漕力：風の強さ、方向に影響しない。潮流の影響大？(仮、要検証)
+data -船形式：輸送船＜戦闘艦＜汎用船＜快速輸送船≦高速戦闘艦＜探検船 (仮、要検証)
+data -総容量：倉庫+船室+砲室 少ない程、最大船速が上がる
+data -船の材質：帆数値に係数が掛かる(材質の項>Ship/Shipbuilding#t012452dを参照)
+data -速度上昇率：海域毎で個別に設定されている。積荷の割合と対波数値で上下する
+data 速度上昇率に影響する
+data -積荷：食糧+水+交易品 倉庫を占めている割合が多い程、速度上昇率が下がる
+data -対波：数値が高いほど、積荷による速度上昇率の低下を軽減する
+data 加速に影響する
+data -総容量：少ない程、加速力が高くなる
+data -船形式：輸送船＜戦闘艦＜汎用船＜快速輸送船≦高速戦闘艦＜探検船 (仮、要検証)
+data -練度：高いほど、加速力が高くなる
+data Section = 画面右下の水色のバーについて [#ibe22dac]
+data -帆の向きに対して追い風を受けていると徐々に貯まっていく
+data -帆スロットの数(マストの本数)が多いほど、バーの貯まる時間がかかる
+data -バーの貯まり具合によって船速度も上がっていく
+data -最大まで貯まるとAutoSailingとなり、更に速度が上がり、帆の向きが自動で最適化される
+data Section = 検証方法と結果 [#ebc90468]
+data 検証する際の基本環境など
+data -海域:風向きの安定した海域
+data -船員数:必要船員数
+data -忠誠度:100%
+data -積荷:交易品なし、水・食料1日分
+data -補助帆:なし
+data 検証方法のアイデアと検証結果をコメントください。
+data Section = 予想・憶測・噂 [#r65d8680]
+data ざっくりとした、船の速さの違いなどもこちらに。
+data Section = 速度上昇について [#d8d04908]
+data 船情報の左下、速度上昇(％)についての情報です。
+data -各要素と速度上昇との関係（2008年7月 公式インカ告知より）
+data :積荷積載量|
+data 少ないほど速度が上昇します。航行中の物資消費などで積荷が少なくなった場合も、リアルタイムに移動速度に反映されます。
+data :対波性能|
+data 高いほど速度が上昇します。
+data :海域|
+data 積荷積載量と対波性能による速度上昇の割合に影響します。外洋の海域ほど速度の上昇割合が高くなります。
+data -外部サイトによる詳しい分析 (http://loc.to/dol/speedup.html )
+data --速度上昇(％)=最大上昇率 * ( 1 - 現積載量 / ( 倉庫容量 + 対波 * 50 ) )
+data --最大上昇率は海域ごとに設定されています
+data --倉庫容量に比して積荷が少なく、耐波性能が大きいほど海域の速度上昇の恩恵をより大きく受けられます
+data --一方で、総容量を大きくすることは基礎となる速度性能の低下を招く事になります
+data End = Japanese wiki / Ship/ShipSpeed
 ref [1] https://www.gamecity.ne.jp/dol/hangame/static/support/faq09.htm | Voyage FAQ, sail performance and ship speed
-ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Ship/ShipSpeed, #h5871872 provisional estimates for three relative wind directions
+ref [2] artifact.00373.server.ship.performance-profile.txt | Japanese wiki / Ship/ShipSpeed / page.title=Ship/ShipSpeed, #h5871872 provisional estimates for three relative wind directions
+ref [3] artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, riding levels, size, performance, equipment slots and handling
 test PerformanceProfile_should_reduce_speed_when_same_hull_has_heavier_load
 test PerformanceProfile_should_change_ground_track_when_cross_current_strength_changes
-open Which original speed equation and units combine these factors for each hull?

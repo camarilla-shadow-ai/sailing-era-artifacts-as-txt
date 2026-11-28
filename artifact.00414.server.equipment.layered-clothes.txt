@@ -2,7 +2,76 @@ status undone
 depends server.equipment.personal-loadout
 fact Layered clothing changes the look shown to others. Its durability does not decrease and formality and disguise use the higher corresponding value of the two pieces. [1]
 rule Spend one alteration tool to set or remove an overlay. Publish the overlay model with the underlying combat bonuses and the higher formality and disguise. Charge combat wear only to the functional layer.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Item, #fe757517
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Item, #fe757517
+data Begin = Japanese wiki / Item  |  Records 12
+data Section = Item
+data トップ>/ > アイテム
+data Section = アイテム [#hcfdddab]
+data #Contents
+data #include(Item/Contents,notitle)
+data -通常の取引でもらえるロットの考察はこちら>Item/Consumer/lot
+data Section = 概要 [#m2339f9a]
+data -アイテムの売値は耐久値によらず、価格の半額。
+data -店頭に無い場合は要投資>Investment。
+data Section = 消費アイテム [#Consumer]
+data -1回につき1個消費するタイプのアイテム。
+data Section = 一覧 [#y4f1e411]
+data -消費アイテム一覧(その他)>Item/Consumer/alllist
+data -翻訳メモ>Translator#memo
+data -戦闘>Item/Consumer/Battle
+data -強化・拡張>Item/Consumer/alllist/Reinforcement
+data -外見変更>Item/Consumer/Appearance
+data -No.ロット一覧>Item/Consumer/lot
+data -各種ロット>Item/Consumer/lot2
+data -各種宝箱>Item/Consumer/strongbox
+data -各種ボックス>Item/Consumer/box
+data -各種くじ>Item/Consumer/token
+data -投資御礼贈答品・投資御礼粗品>Item/Consumer/token2
+data -Delfinショップ陳列品>Item/Consumer/lot3
+data -商会開拓街>Company/Outpost#item
+data -地方艦隊>Company/LocalFleet#q1f4179b
+data -%%メメクーポン>Item/Consumer/Coupon%%
+data -ログインスタンプ>Item/LoginStamp
+data -料理一覧>Item/Consumer/dish
+data --(外洋>Item/Consumer/dish2)
+data -仕入発注書>Item/Consumer/alllist#StockOrder
+data Section = 入手法別 [#fe19b1fe]
+data -消費アイテム（行商人）>Pedlar
+data -消費アイテム（道具屋）>Item/Consumer/Shop- 仕入発注書>Item/Consumer/alllist#StockOrder
+data -消費アイテム（工房）>Item/Consumer/Atelier~
+data -消費アイテム（生産）>Item/Consumer/Product~
+data -消費アイテム（販売員・酒場）>DishesSales~
+data -消費アイテム（戦闘ドロップ、発見物、クエスト報酬、その他）>Item/Consumer/Others
+data Section = 消耗アイテム [#ubc9e595]
+data -消耗アイテム>Item/Expendables
+data Section = 素材アイテム [#ja7bda52]
+data -カスタム造船素材>Ship/Custom/ShipParts
+data -生産原料アイテム>Item/RawMaterial
+data Section = 装備品 [#Equipment]
+data -装備品のカテゴリは、大きく「頭装備」、「胴体装備」、「手装備」、「足装備」、「持物装備」、「服飾品装備」の6つがあります。~
+data -持物装備を装備した状態で、白兵戦・甲板戦>Boarding･陸上戦>Combatを行うと耐久減少あり。
+data -耐久が落ちるのは陸上戦中、白兵戦中、銀行>Bankから預金利息を受け取る日（洋上の航海日数30日毎）に判定がある。
+data -ブースト込みでの最高スキルランクはR20。それ以上はブーストしても効果無し。
+data Section = 種類 [#cc428d1e]
+data #include(EquipmentItem,notitle)
+data ---共通目次の編集>EquipmentItem
+data Section = ブースト装備 [#BoostItem]
+data #include(BoostItem,notitle)
+data -装備効果>BoostItem/SpecialEffect
+data -属性情報>Combat/Attribute
+data ---共通目次の編集>BoostItem
+data Section = 重ね着 [#fe757517]
+data -重ね着をするには、新アイテム《特殊加工道具》を利用します。~
+data これを使って、各種性能が反映される通常の装備品とは別に、見た目のみを変える重ね着用の装備品を設定できます。
+data -重ね着をすると、自分からも他の航海者からも、重ね着用に設定した装備が表示されます。
+data -重ね着として設定した装備品の耐久度は低下しません。また、設定した装備品は所持品枠から除外されます（副官船装備と同じように）。
+data -重ね着装備の取り外し(or 変更)には再度特殊加工道具を使用します。
+data -装備の性能は次のように反映されます。
+data --正装度、変装度 ： 装備品と重ね着を比較して、高い方の値が採用されます。
+data --その他（攻撃力、防御力、スキル補正、耐久度 ）： 重ね着装備品の性能は反映されません。通常の装備を行った装備品の性能のみが反映されます。
+data -一度重ね着をした後でなら、職業>Jobや称号>Appellationなどの変更でその装備品を着用できない状態になっても勝手に脱げることはありません。再び特殊加工道具を使用してその装備品に手を付けるまで重ね着した状態が続きます。
+data End = Japanese wiki / Item
+ref [1] artifact.00414.server.equipment.layered-clothes.txt | Japanese wiki / Item / page.title=Item, #fe757517
 ref [2] https://www.gamecity.ne.jp/dol/hangame/static/2nd_age/han_chapter2_2.htm | layering, formality and disguise
 test LayeredClothes_should_show_overlay_when_character_is_replicated
 test LayeredClothes_should_retain_base_attack_when_cosmetic_layer_is_equipped

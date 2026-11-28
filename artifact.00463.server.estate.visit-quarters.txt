@@ -1,0 +1,19 @@
+status undone
+depends server.fleet.membership, server.company.admission, server.estate.quarters, server.social.friendship, server.estate.redesign
+fact Friends, fleetmates and company members can visit when permission is enabled. The housing guide requires the owner to be present for entry. [1] [2] [3]
+rule At the home-capital doorkeeper admit the owner. Admit another captain only while the owner is inside, visits are enabled, a visitor slot is free, and an accepted friendship, current fleet or current company connects the pair. Reserve the slot atomically.
+rule Recheck relationships on each new entry. Existing guests may remain when the owner leaves or disconnects. A guest can exit through the steward, the owner can expel a guest, and a character who logs out indoors reconnects at the guard. Guests can see the household but cannot edit layout, stores or assignments.
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Apartment, #d6508a24
+data Evidence 3 = pages.sqlite3 / page.title=Quarters, revision 123165
+ref [1] https://www.gamecity.ne.jp/dol/lafrontera/aztec9.htm | visit permission and three eligible relationships
+ref [2] artifact.00471.server.estate.mannequin-display.txt | Japanese wiki / Apartment / page.title=Apartment, #d6508a24
+ref [3] artifact.00471.server.estate.mannequin-display.txt | English wiki / Quarters / page.title=Quarters, revision 123165
+test VisitQuarters_should_admit_friend_when_owner_is_home_and_visits_enabled
+test VisitQuarters_should_admit_company_peer_when_they_are_not_friends
+test VisitQuarters_should_admit_fleetmate_when_they_belong_to_different_companies
+test VisitQuarters_should_refuse_stranger_when_visits_are_enabled
+test VisitQuarters_should_refuse_entry_when_owner_is_absent_or_visits_disabled
+test VisitQuarters_should_admit_one_guest_when_two_claim_last_slot
+test VisitQuarters_should_keep_admitted_guest_when_owner_leaves
+test VisitQuarters_should_return_to_guard_when_guest_reconnects
+test VisitQuarters_should_remove_guest_when_owner_expels_them

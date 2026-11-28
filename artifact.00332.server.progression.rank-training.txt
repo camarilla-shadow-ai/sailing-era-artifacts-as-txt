@@ -2,7 +2,218 @@ status undone
 depends server.progression.learn-skill
 fact The skill guide separates required proficiency from the list of actions that train each skill. [1]
 rule Credit proficiency only for that skill's eligible action. At the threshold advance one rank, carry configured overflow and stop at the active cap. Replaying an action receipt cannot add proficiency. Derive threshold and cap from current profession and skill profile.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Skill, #requirement
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Skill, #requirement
+data Begin = Japanese wiki / Skill  |  Records 10
+data Section = Skill
+data トップ>/ > スキル
+data Section = スキル [#skilltop]
+data -スキル一覧>Skill/List
+data -スペシャルスキル>University#theme
+data Section = &aname(yuuguu);転職と優遇 [#preferential]
+data ■何度転職しても熟練度のロスは起こりません。~
+data ~
+data -優遇→優遇(専門)：変化無し。~
+data -通常→通常：変化無し。~
+data -優遇(専門)→通常：熟練度は2倍。必要熟練度は2倍に増。~
+data -通常→優遇(専門)：熟練度は1/2。必要熟練度は1/2に減。~
+data ~
+data ※具体的には、~
+data 優遇 R5 1000/2500 → 通常 R5 2000/5000 → 優遇 R5 1000/2500~
+data ※つまり、どのように転職を繰り返しても既に獲得した熟練度の実質値はそのまま。~
+data 新たに獲得できる熟練度は優遇・通常どちらでも同じなので、必要熟練度が半分になる分だけ優遇職のほうがスキル上げしやすくなる。~
+data ※ただし、通常 2001/5000 のような場合は、優遇転職時に端数は切り捨てられます。~
+data （2007/08/22現在）
+data Section = 必要熟練度 [#requirement]
+data 優遇時は、非優遇時の半分の熟練度でランクアップする。~
+data 次のランクへ上がるために必要な熟練度は下記。~
+data 優遇時計算式：スキルR×スキルR×100~
+data 非優遇時計算式：スキルR×スキルR×200
+data |CENTER:スキル / ランク|>|>|CENTER:必要熟練度|CENTER:備考|BGCOLOR(#FFFFFF):|>|>|BGCOLOR(#E9E0D6):CENTER:累積値|h
+data |~|BGCOLOR(#E9E0D6):CENTER:非優遇時|BGCOLOR(#E9E0D6):CENTER:優遇時|BGCOLOR(#E9E0D6):CENTER:錬成後優遇時|~|~|BGCOLOR(#E9E0D6):CENTER:非優遇時|BGCOLOR(#E9E0D6):CENTER:優遇時|BGCOLOR(#E9E0D6):CENTER:錬成後|
+data |BGCOLOR(#E9E3E3):CENTER:|RIGHT:|RIGHT:|RIGHT:|||RIGHT:|RIGHT:|RIGHT:|c
+data |1|200|100|80||BGCOLOR(#FFFFFF):|-|-|-|
+data |2|800|400|320||BGCOLOR(#FFFFFF):|200|100|80|
+data |3|1,800|900|720||BGCOLOR(#FFFFFF):|1,000|500|400|
+data |4|3,200|1,600|1,280||BGCOLOR(#FFFFFF):|2,800|1,400|1,120|
+data |5|5,000|2,500|2,000|体験版アカウント（通常時）の限界|BGCOLOR(#FFFFFF):|6,000|3,000|2,400|
+data |6|7,200|3,600|2,880||BGCOLOR(#FFFFFF):|11,000|5,500|4,400|
+data |7|9,800|4,900|3,920||BGCOLOR(#FFFFFF):|18,200|9,100|7,280|
+data |8|12,800|6,400|5,120||BGCOLOR(#FFFFFF):|28,000|14,000|11,200|
+data |9|16,200|8,100|6,480||BGCOLOR(#FFFFFF):|40,800|20,400|16,320|
+data |10|-|10,000|8,000|非優遇時に上げられるのはR10まで|BGCOLOR(#FFFFFF):|57,000|28,500|22,800|
+data |11|-|12,100|9,680|優遇職|BGCOLOR(#FFFFFF):|-|38,500|30,800|
+data |12|-|14,400|11,520|優遇職|BGCOLOR(#FFFFFF):|-|50,600|40,480|
+data |13|-|16,900|13,520|優遇職|BGCOLOR(#FFFFFF):|-|65,000|52,000|
+data |14|-|19,600|15,680|優遇職|BGCOLOR(#FFFFFF):|-|81,900|65,520|
+data |15|-|22,500|18,000|優遇職|BGCOLOR(#FFFFFF):|-|101,500|81,200|
+data |16|-|25,600|20,480|&color(red,){専門職};|BGCOLOR(#FFFFFF):|-|124,000|99,200|
+data |17|-|-|-|学術協会>BostonAcademicSocietyの職業別専用効果|BGCOLOR(#FFFFFF):|-|149,600|119,680|
+data なお、低R時の生産スキル100回生産や、航海技術スキルの長距離航海時などに起こる大量熟練度獲得時の余った熟練度蓄積上限は26000。
+data （26000で打ち止めの後、ランクアップに必要な熟練度が消費される形）
+data Section = スキルの熟練度の上昇法 [#training]
+data スキルランクによって獲得熟練度が変わる場合の計算はすべて実ランクを使う。ブースト分は含まない。~
+data なお、スキルノートに格納したスキルには、熟練度獲得時に、獲得熟練度に＋20％のボーナスが付く。~
+data 以下ランク（Rank・スキルランク）とあるものは原則として実ランクのこと。~
+data :行動力を伴うもの|基本的に使用したら上昇する。洋上で使用するスキルは日数が経つ時にも上昇する。~
+data 成功/失敗があるものは成功時にのみ上昇する。(失敗で上昇する例外もあり。例：石切)~
+data 発見時に必要なスキルは発見成功時に上昇する。(考古学 etc...)
+data :自動発動のもの|それに関する行動をした時に上昇する。~
+data ○○取引の場合、その種類の交易品を買うと上昇。熟練の計算式は下記。
+data :特殊なもの|~
+data 冒険スキル~
+data 行軍 - 陸上にいると上がる。~
+data 補給>Skill/Supply - 補給した資材の数量に応じて上昇する。種類は無関係なので水をひたすら買うと上昇しやすい。熟練は、(現在のR+1)*5の補給で熟練1。獲得熟練上限なし。(以前の記述：熟練はR3までは物資R*10ごとに1、それ以上は30ごとに1。)物資の値引率はR*4%。~
+data 釣った魚等の交易品を食料にしても熟練が入る。~
+data 口説き - 看板娘と一緒に飲むと上がる。さらに冒険談や贈り物をすると上がる。~
+data 酒宴 - 酒宴を開くと上がる。船員を雇うときにも上がる。~
+data ~
+data 交易スキル~
+data 社交>Skill/sociability - 投資や発見物の報告で上がる。ランク×ランク×1000＋1000以上の投資で最大熟練獲得。~
+data 会計>Skill/Merchant#mskill-k - ふっかけや値引きを成功させ取引を終了させた時点で熟練獲得。ふっかけ失敗のお情けでは上がらない~
+data ふっかけ１回で熟練３、２回で５、３回で７獲得。~
+data ふっかけ一回につき、販売価格が会計ランク数＋３％増えます。~
+data 都市によっては連続でふっかけることが可能ですが単純にそのまま%で上乗せされます(但し上限120%) ~
+data .Rank3 : 106%→112%→118%→120%
+data .Rank4 : 107%→114%→120%
+data .Rank5 : 108%→116%→120%
+data .Rank6 : 109%→118%→120%
+data .Rank7 : 110%→120%
+data ~
+data 各種取引>Skill/torihiki - 購入数÷スキルランク＝獲得熟練度（端数は切り捨て）~
+data 購入数は品目ごとではなく、分類ごとに計算する。（分類＝繊維、工業品など）~
+data ~
+data 生産>Skill/Product - 生産品ごとに獲得できる熟練度の基本値が設定されている。~
+data スキルランクよりも低いランクの生産品を作ると獲得できる熟練度は減り、逆に高いランクの生産品を作ると獲得できる熟練度は増える。~
+data 基本的に大成功の場合は獲得熟練度が増える。~
+data スキルランクより大幅に低ランクの生産品では熟練度をもらえないことがある。~
+data ~
+data 管理技術>Skill/Merchant#ship-kanri - 強化船で生産時、大成功のときにのみ熟練が入る。獲得熟練詳細はリンク先。~
+data ~
+data ~
+data 戦闘スキル~
+data 操舵 - 航海中に上がっていく。暗礁脱出時も上がる。Rank*日数毎に波の高さ数値分の熟練度が入る(累計なので寄港しても良い)~
+data 例：R10の時、ケープ海盆で、波:26で、10日毎に26P上がる。
+data 漕船 - 自力航海中に漕船を使っているとR5までは日に2、R6以上は日に1の熟練度が入る。~
+data 砲術 - 洋上戦で砲撃を1回すると1上がる。~
+data 水平 - 洋上戦で砲撃を1回すると1上がる。~
+data 弾道 - 洋上戦で砲撃を1回すると1上がる。~
+data 速射 - 洋上戦で砲撃を1回すると1上がる。~
+data 貫通 - 洋上戦で砲撃をし、R*5以上のダメージを与えると熟練度が入る。~
+data 剣術 - 白兵戦・陸上戦をすると上がる。敵が弱すぎると上がらない。(陸上戦の場合、剣術R*3以上のLVのNPCであれば熟練度が入る)~
+data 収奪 - 白兵戦で拿捕に成功すると上がる。~
+data 応急処置 - 砲撃を受けたり、白兵戦で上がる。また、罠を防いだときも上がる。 ~
+data 機雷敷設 - スキルを使うと上がる。爆破に成功するとさらに上がる。~
+data 救助 - （戦闘中）救助した人数一人につき1。(冒険スキル)
+data :スペシャルスキルによるブースト|大学のスペシャルスキルにより特定のスキルの熟練度を獲得しやすくなる。~
+data 学問知識1、学問知識2、学問調査技術、調査知識1、調査知識2、引き揚げ知識1、引き揚げ知識2
+data Section = スキル枠 [#capacity]
+data -ゲーム開始時（冒険・交易・戦闘レベルの合計：1）、スキル枠は12(習得済みのスキル数は、%%7%%8)。※現在では、最初から「身体言語」スキルが追加（習得）されています。
+data -合計レベルによるスキル枠の増加。
+data --合計レベル30までは、合計レベルが2増える毎にスキル枠が1増える。
+data --合計レベル30からは、合計レベルが5増える毎にスキル枠が1増える。
+data --合計レベル50からは、合計レベルが10増える毎にスキル枠が1増える。
+data --合計レベル180でスキル枠が44に到達。
+data --La Fronteraのレベル上限解除>Event/Limitbreakにより、合計レベル190でスキル枠が45に。
+data --El Orienteにより、合計レベル210でスキル枠が47に。
+data ※ 公式ガイドブックにおける計算方法
+data --合計レベル29以下 12+(レベル合計)/2
+data --合計レベル30〜49 21+(レベル合計)/5
+data --合計レベル50以上 26+(レベル合計)/10
+data -副官>Adjutant数によるスキル枠の増加。
+data --勅命クエスト>ImperialOrderで副官の人数に応じてスキル枠が増える。
+data --増加数＝副官の人数。最大で＋5。
+data ---中南米東岸入港許可+4
+data ---東アジア入港許可+1
+data --スキル枠拡大イベント発生時に副官を4人雇用しておらず、4枠未満しか増えなかった場合でも、その後、副官を増やせばスキル枠も拡大される。
+data 副官を解雇した場合のスキルの減少は起こりません。
+data --副官の雇用条件はこちら>Adjutant#requirement
+data --スキル枠の最大数は、上記により現時点(El Oriente)での計算上は52枠だが、レベル200+副官雇用数すべて満たしても50枠までしか増えない。
+data --レベル合計と副官雇用によるスキル枠早見表（計算値）~
+data 副官なしでも実際に50枠得られるかは未確認(レベルによるスキル枠に上限(45?)がある可能性もある)~
+data |>|BGCOLOR(#E3D9D0):~スキル枠数|>|>|>|>|>|>|>|>|>|>|>|>|>|>|>|>|>|>|>|>|~合計レベル|h
+data |>|~|1 / %%0%%|10|20|30|40|50|60|70|80|90|100|120|140|160|180|190|200|210|220|230|240|h
+data |BGCOLOR(#E3D9D0):副官数|BGCOLOR(#E3D9D0):なし|12|17|22|27|29|31|32|33|34|35|36|38|40|42|44|45|46|47|48|49|50|
+data |~|BGCOLOR(#E3D9D0):1人|-|-|23|28|30|32|33|34|35|36|37|39|41|43|45|46|47|48|49|>|50|
+data |~|BGCOLOR(#E3D9D0):2人|-|-|-|-|31|33|34|35|36|37|38|40|42|44|46|47|48|49|>|>|50|
+data |~|BGCOLOR(#E3D9D0):3人|-|-|-|-|32|34|35|36|37|38|39|41|43|45|47|48|49|>|>|>|50|
+data |~|BGCOLOR(#E3D9D0):4人|-|-|-|-|33|35|36|37|38|39|40|42|44|46|48|49|>|>|>|>|50|
+data |~|BGCOLOR(#E3D9D0):5人|-|-|-|-|34|36|37|38|39|40|41|43|45|47|49|>|>|>|>|>|50|
+data -航海者功労特典
+data --航海者功労特典「習得術指南依頼状」を30pで交換し、使用すると +3 される（各キャラクタにつき1回のみ）。「Tierra Americana」Extra Chapter「7th Anniversary」(2012/02/21)>Update/127thAnniversary#Privilegeより。最大枠数は53となる。~
+data 2016/12/06で航海者ポイントの配布が終了し、~
+data 2017/12/05で特典アイテムの交換終了に伴い航海者ポイントと「習得術指南依頼状」との交換も終了。~
+data 現在はDelfinショップで航海コイン>Privilege/Coinと交換。
+data -サンクトペテルブルクの学者%%（Gran Atrasアカウントのみ）%%
+data --「サンクトペテルブルク>Town/SaintPetersburg」の学者に話しかけることにより、+1 される。「Gran Atlas」Chapter 2「Astronomy」(2014/04/1)>Update/14Astronomy#skillより。最大枠数は54となる。
+data -ステージ特典
+data --ステージ特典>Privilege#Stageprivilegeによりスキル枠が追加。~
+data 「Gran Atlas」Chapter 4 「Ancient Glory」(2014/12/02)>Update/14AncientGloryより。最大枠数は56となる。~
+data 「Seven Wonders」 Chapter1 (2020/03/31)>Update/20SevenWondersで、最大枠数は58となる。~
+data |CENTER:製品版アカウントの / 累積有効日数|CENTER:ステージ名|CENTER:特典|h
+data |RIGHT:|||c
+data |900日|エメラルド|スキル習得可能数の上限が、1増えます|
+data |1080日|エメラルドPlus|スキル習得可能数の上限が、1増えます|
+data |1980日|オパール|スキル習得可能数の上限が1増加します。 / また、スキルブックの保管日数がスキルランクの1/4になります。※1日未満にはなりません|
+data |2160日|オパールPlus|スキル習得可能数の上限が1増加します。 / また、生産以外のスキル使用時の消費行動力が4減少します。※1未満にはなりません|
+data -スキル伝授
+data --初めてスキルを受け取った際に、+1 される。「Order of the Prince」 Chapter1(2017/08/29)>Update/17OrderOfThePrince#gc5dc70eより。最大枠数は57となる。~
+data 「Seven Wonders」 Chapter1 (2020/03/31)>Update/20SevenWondersで、最大枠数は59となる。
+data -戦闘レベル上限拡張
+data --戦闘レベル85以上で、レベル上限が90まで拡張済みであれば、レベル上限を95に引き上げられる。その上で戦闘レベルを91以上にしてサグレスの“エンリケ”に話しかければスキル習得が+1。「Seven Wonders」 Chapter3 「Pharos」（2021/8/3）>Update/21Pharosより。~
+data 最大枠数は60となる。
+data --戦闘レベルが83以上ある状態で、戦闘レベルの上限を97まで拡張し、戦闘レベル96以上にしてサグレスの“エンリケ”に話しかけることで+1。「Two Decades」>Update/250318update(2025/03/18)より。~
+data (最大枠数は61となる?。要検証)
+data -課金オプション「スキルノート>ChargedOption#skillnote」でさらに5枠使用可能。~
+data -以上、合計66枠でスキル>Skill/Listがアクティブな状態で保持可能。
+data --その他に、該当スキルを使用することはできないが、スキルブック>#skillbookへの保管（最大5）でランクや熟練度を維持した状態で保持可能（Gran Atlas Chapt4 時点）
+data Section = スキル練成 [#h6b7199c]
+data -“スキル練成”は、鍛え上げたスキルをいったん初期化する(練成する)ことで、ランクボーナスと追加効果を獲得できる新たな成長要素です。~
+data 練成を行ったスキルは、常にランクが＋2されるようになり、スキルに新たな効果が追加されます。
+data -スキル練成を行うためには、以下の2つの条件を満たしている必要があります。
+data --スキルのランクが15以上であること
+data --そのスキルが優遇または専門スキルである職業>Jobに就いていること
+data -なお、スキル練成を行うと、そのスキルのランクは1に戻ってしまいますが、再度鍛える際に必要な熟練度は軽減されます。
+data -練成ができないスキルもあります。（参考：スキル一覧>Skill/List）
+data -スキル練成は、ロシアの本拠地・サンクトペテルブルク>Town/SaintPetersburgのみで行えます。
+data 練成するスキル系統に応じたギルドマスターに話しかけてください。~
+data サンクトペテルブルク>Town/SaintPetersburgは、%%海域調査：バルト海を終了させ、%%ストックホルムの商人依頼仲介者より「ロシアの都の納品依頼>gvdb:devxwuFY1L」を受けることで発見可能。
+data -生産>Skill/Product系スキルを練成すると、そのスキルのマイスター>Meister称号は（再びランク15に到達するまで）失われる。-
+data |CENTER:BGCOLOR(#E3D9D0):|CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|c
+data |スキルレベル|BGCOLOR(#E9E0D6):1|BGCOLOR(#E9E0D6):2|BGCOLOR(#E9E0D6):3|BGCOLOR(#E9E0D6):4|BGCOLOR(#E9E0D6):5|BGCOLOR(#E9E0D6):6|BGCOLOR(#E9E0D6):7|BGCOLOR(#E9E0D6):8|BGCOLOR(#E9E0D6):9|BGCOLOR(#E9E0D6):10|BGCOLOR(#E9E0D6):11|BGCOLOR(#E9E0D6):12|BGCOLOR(#E9E0D6):13|BGCOLOR(#E9E0D6):14|BGCOLOR(#E9E0D6):15|BGCOLOR(#E9E0D6):16|BGCOLOR(#E9E0D6):17|
+data |必要な熟練値|80|320|720|1280|2000|2880|3920|5120|6480|8000|9680|11520|13520|15680|18000|20480|-|
+data Section = スキルブック [#skillbook]
+data -スキルブックを収納できる家具「スキルブックシェルフ」がアパルタメント>Apartmentに設置されている状態で
+data 学者に依頼すると、スキルを本に保管できます。
+data -一覧から保管するスキルをクリックしてください。
+data -保管できるスキル数は、スキルブックシェルフの段数によります。
+data -保管済みのスキルは、再習得の際には保管時の状態で取り出せます。
+data -保管手続きには、優遇時のスキルランク分の現実時間での日数(R5ならリアル5日)が経過すると保管完了となります。
+data -自分のスキル枠はスキルブックの作成を依頼した時点で空きます。
+data -スキル出し入れの際のみ、便宜的・一時的に自分の本来のスキル枠より多くスキルを入れることができます(貸金庫出し入れ時に50個より多く持てるのと同様)。このため、スキル出し入れ用にスキル枠を空けておく必要はありません。
+data -母国語は保管できません。
+data -保管手続きは1回に一つのみで、一度依頼してしまうと途中でキャンセル、または次の保管依頼もできないので考えて依頼しましょう。
+data -保管手続きした後、保管完了前でも、すでに保管済みのスキルの再習得は可能です。
+data -他の港の学者も依頼は共有されます。本拠地に限らず、学者のいるすべての港でスキルの出し入れは可能です
+data -アパルタメント>Apartmentの執事>Apartment#butlerにも依頼できます。
+data -%%La Frontera版でもスキルブックシェルフの設置はできますが、使用はできせん%%(2016年4月19日(火)「Age of Revolution」のサービス開始からは、製品版アカウントであればその種類に関係なく、「プレイチケット」のみで全ての機能をご利用いただけるように変更されます。)
+data -スタックアイテム「技能書記録手順書」を1個使用すると、保管手続き中の残り日数が一日減ります。必要な量を繰り返し使うことで、高ランク・複数のスキルを実日数をかけずに出し入れすることも可能です。「技能書記録手順書」は特定イベント限定配布やチャレンジミッション>CharangeMission報酬のため、通常時にNPCから入手することはできません。
+data Section = スキルブックシェルフ [#skillbookshelf]
+data |CENTER:アイテム名|CENTER:効果|CENTER:スキル1|CENTER:スキル2 / (共有可)|CENTER:街|CENTER:材料1|CENTER:材料2|CENTER:材料3|h
+data |SIZE(11):|CENTER:SIZE(11):|BGCOLOR(#FFEED9):SIZE(11):|BGCOLOR(#FFEED9):SIZE(11):|SIZE(11):|BGCOLOR(#FFEEFF):SIZE(11):|BGCOLOR(#FFEEFF):SIZE(11):|BGCOLOR(#FFEEFF):SIZE(11):|c
+data |スキルブックシェルフ|+1|工芸6|保管1|バレンシア(工房固定レシピ)|加工鉄材|加工木材|名工の大工道具5|
+data |スキルブックシェルフ2段|+2|工芸8|保管2|ブレーメン|鉄材10|木材10|スキルブックシェルフ|
+data |スキルブックシェルフ3段|+3|工芸10|保管3|リューベック|鉄材20|木材20|スキルブックシェルフ2段|
+data |スキルブックシェルフ4段|+4|工芸12|保管4|中南米開拓地(要投資)|加工鉄材|加工木材|スキルブックシェルフ3段|
+data |スキルブックシェルフ5段|+5|工芸14|保管5|中南米開拓地中枢都市(要投資)|加工鉄材|加工木材|スキルブックシェルフ4段|
+data ※加工鉄材・加工木材はカスタム造船の船大工固定レシピ
+data #br();
+data #br();
+data Section = スキルノート - 500円+税/30日間>ChargedOption#skillnote [#ne8dcfc7]
+data -スキルを上限数よりも多く(最大5種)習得できる有料サービス
+data -詳しくはリンク先
+data ----
+data End = Japanese wiki / Skill
+ref [1] artifact.00332.server.progression.rank-training.txt | Japanese wiki / Skill / page.title=Skill, #requirement
 test RankTraining_should_advance_rank_when_threshold_is_met
 test RankTraining_should_retain_rank_when_one_point_short
 test RankTraining_should_stop_advancement_when_job_cap_is_reached

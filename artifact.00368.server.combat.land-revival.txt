@@ -2,7 +2,375 @@ status undone
 depends server.combat.land-technique
 fact The land-combat revival table lists revival medicine at gauge 200 and reports a recovery delay. [1]
 rule When a teammate is down in an active land encounter, validate range, one dose and 200 gauge. Reserve the revival until its configured delay elapses. Restore the target once if the encounter still exists. Reject use on a standing target.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Combat, #k4bd1bba
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Combat, #k4bd1bba
+data Begin = Japanese wiki / Combat  |  Records 12
+data Section = 陸上戦 [#xcd6d8d8]
+data -テクニック>Combat/Technic（別ページ）
+data -オリジナル奥義>Combat/Original（別ページ）
+data -属性>Combat/Attribute（別ページ）
+data -敵（NPC）>LandingEnemy（別ページ）
+data -敵（遺跡ダンジョンNPC）>Dungeon/Enemy（別ページ）
+data -甲板戦>Boarding#combat（別ページ）
+data -コロッセウム>Colosseum（別ページ）
+data -旧陸上戦>RangeShiftBattle（別ページ）
+data Section = 概要 [#oe285956]
+data -決闘は「コミュニケーション>状態設定>決闘許可」で許可状態にしておくと、街の中でもプレイヤー同士で陸上戦ができます。
+data 決闘では、装備品の消耗はありません。
+data -撤退するときは洋上戦と同じようにリング外に出ることで戦闘から撤退できます。ただし、疲労度が大幅に増加します。
+data -敗北時は船員が1割前後逃げ出して所持金が収奪されます。%%まれに装備品も奪われます。%%収奪は保管スキルにより緩和され、所持金の量・%%装備品のロスト共%%に影響します。
+data -甲板戦の撤退はテクニックゲージ下の撤退コマンドです。撤退コマンドの成功率は時間経過とともに上がっていきます。相手がPCの場合は金、積荷の一部が収奪されます。収奪は保管スキルにより緩和され、所持金の量・装備品のロスト共に影響します。
+data -アイテムはあらかじめ陸上戦登録しておく必要があります。登録できるアイテムは最大4種です。
+data -得意武器は2015/12/1アップデートより任意で管理できるようになりました。
+data -得意武器の初期値は5枠、以下の条件を満たすことで最大8枠まで拡張されます。
+data --戦闘Lv76以上でサンクトペテルブルクの街役人と会話
+data --戦闘Lv81以上でサンフランシスコの海事ギルドマスターと会話
+data --戦闘Lv88以上でサグレスのエンリケと会話
+data -陸上戦も0.1秒単位の疑似ターン制を採用しています。
+data -テクニック使用はファンクションキーF1〜F3、アイテム使用はファンクションキーF5〜F8にそれぞれ対応しています。
+data -2011/7/12「Tierra Americana Chapter2「Vinland」:https://www.gamecity.ne.jp/dol/tierra_americana/chapter2_2.htm」で仕様改善。
+data -2015/12/1「Episode Atlantis Chapter3「Acropolis」:https://www.gamecity.ne.jp/dol/gran_atlas/atlantis/chapter3_3.htm」で仕様改善。
+data -2021/10/19「アップデート「Espada」:http://www.gamecity.ne.jp/dol/news_cms/update/2440.html」で仕様改善。
+data -2021/8/3「Seven Wonders Chapter3「Pharos」:http://www.gamecity.ne.jp/dol/topics_cms/update/18542.html」にて属性テクニック実装。
+data Section = 陸上戦に関わる事項 [#oe285959]
+data -スキル /
+data --剣術 /
+data 陸上戦で「剣、槍、斧、棍棒・杖」の攻撃力及びテクニック>Combat/Technicの習得条件
+data --応用剣術 /
+data 陸上戦で「剣、槍、斧、棍棒・杖」の攻撃力・攻撃速度・命中率・ガード率及びテクニック>Combat/Technicの習得条件 /
+data --投てき術 /
+data 陸上戦で「投げナイフ」の攻撃力・攻撃速度・命中率及びテクニック>Combat/Technicの習得条件 /
+data --銃撃 /
+data 陸上戦で「銃、拳銃」の攻撃速度及びテクニック>Combat/Technicの習得条件 /
+data --狙撃術 /
+data 陸上戦で「弓、銃、拳銃、クロスボウ」の攻撃力・攻撃速度・命中率及びテクニック>Combat/Technicの習得条件 /
+data --弓撃 /
+data 陸上戦で「弓、クロスボウ」での攻撃のクリティカル率が上がる。 /
+data --罠 /
+data 罠系統のテクニック>Combat/Technicの効果上昇及びテクニック>Combat/Technicの習得条件 /
+data 遺跡ダンジョン>Dungeon内に設置された罠を発見・無効化することができる。
+data ---罠テクニック>Combat/Technic習得条件となる他のスキル /
+data 補給、探索、生態調査、生物学、地理学、投てき術
+data --商品知識 /
+data アイテム系のテクニック>Combat/Technicの効果上昇及びテクニック>Combat/Technicの習得条件
+data ---アイテム系テクニック>Combat/Technic習得条件となる他のスキル /
+data 運用
+data --収奪 /
+data 収奪の効果上昇（陸上戦で勝利したとき、敵の所持品を奪いやすくなる。）~
+data %%(陸上戦では熟練度が増えません)%%→(陸上戦でアイテム・交易品を獲得すると、上がることがある)~
+data 2016/12/01 UPFATにて修正~
+data 参考:公式オンラインマニュアル>http://cgi2.gamecity.ne.jp/dol/start/manual/chap20-003.htm#10
+data --行軍 /
+data 陸上探検時の疲労度上昇を抑える。陸上戦で敵に襲われる確率を下げる。
+data --保管 /
+data 陸上で疲労が溜まって倒れたときや陸上戦で敗れたときの被害を抑える /
+data 装備品の耐久が減りにくくなる。
+data -体力(HP) /
+data --レベル
+data --疲労度
+data 疲労度に応じて現在HPが減少します。
+data ---最大HP = 30 + int(現在就いている職業の職種レベル +（それ以外の2つの職レベルの合計÷2）)×5
+data -攻撃力 /
+data --レベル
+data --武器の攻撃力及び会得度
+data --装備している武器系統により、剣術、応用剣術、狙撃術、投てき術で攻撃力上昇
+data --大学スキル[陸戦攻撃力上昇1, 陸戦攻撃力上昇2, 陸戦攻撃・防御力上昇1, 陸戦攻撃・防御力上昇2]
+data (5% + 10% + 10% + 15% = +40%)
+data ---攻撃力 = 装備数値 + 現職系統Lv×(戦闘職のみ1.1) + (対応陸戦スキル×4 + 応用剣術×2(近接武器のみ) + 会得度÷25)×0.8
+data ---攻撃力4毎に与ダメージ1点増加
+data -防御力 /
+data --レベル
+data --装備品の防御力
+data --大学スキル[陸戦攻撃・防御力上昇1, 陸戦攻撃・防御力上昇2]
+data (10% + 15% = +25%)
+data ---防御力 = 装備数値 + 現職系統Lv×(戦闘職のみ1.1)
+data ---防御力10毎に被ダメージ1点減少
+data -アクションゲージ /
+data アイテム、テクニック使用、武器交換に必要。最大で200まで貯まります。 /
+data 2021.10.19アップデートより、テクニックゲージの数値分が増加量に加算されるようになりました。
+data --行動力
+data 現在の行動力に応じて戦闘開始時に貯まっているアクションゲージが減少します。
+data --副官スキル[戦闘態勢]
+data 戦闘開始時のアクションゲージが最大+100されます。
+data -テクニックゲージ /
+data 1から始まり、攻撃やテクニック使用により最大5までゲージが貯まります。 /
+data 補充されたテクニックを解除することでもゲージが少し貯まります。 /
+data 表示されるゲージランクまでのテクニックが補充されます。
+data -称号 /
+data --剣闘士>Appellation#q4f2d1d9
+data --レリックハンター>Appellation#q4f2d1d9
+data --レリックチェイサー>Appellation#q4f2d1d9
+data --遺跡探索の雄>Appellation#q4f2d1d9
+data --深遠を覗きし者>Appellation#q4f2d1d9
+data --未知なる物の探求者>Appellation#q4f2d1d9
+data -ローマコイン /
+data コロッセウム>Colosseumや陸上戦>Combat（決闘および対人甲板戦を除く。）で勝利する、遺跡ダンジョン>Dungeonを攻略する、海事ギルドの組合に所属して戦闘で勝利する、などで入手できる。 / ただし、相手よりレベルがある程度高いと入手できないこともあります。 / ローマコインは、アイテムとの交換やオリジナル奥義>Combat/Originalの作成、ギルドショップなどで使う。
+data --ローマコインを集めるとローマ>Town/RomeにいるNPC"交換係"にて、色々な褒賞と交換できます。
+data Section = 陸上戦向け職業 [#rf9871e9]
+data ※2021.12.7アップデート対応済み
+data ||CENTER:職業|CENTER:剣術|CENTER:応用剣術|CENTER:投てき術|CENTER:狙撃術|CENTER:銃撃|CENTER:弓撃|CENTER:罠|CENTER:商品知識|CENTER:その他|h
+data |BGCOLOR(#FFE9DD):|BGCOLOR(#FFE9DD):|CENTER:30|CENTER:30|CENTER:30|CENTER:30|CENTER:30|CENTER:30|CENTER:30|CENTER:30||c
+data |戦闘系|熟練剣士|BGCOLOR(Red):◎|BGCOLOR(Yellow):○|||||||収奪、行軍|
+data |~|剣士|BGCOLOR(Red):◎|BGCOLOR(Yellow):○|||BGCOLOR(Yellow):○||||収奪|
+data |~|軽戦士|BGCOLOR(Red):◎||BGCOLOR(Yellow):○||||||収奪、行軍|
+data |~|銃士||||BGCOLOR(Yellow):○|BGCOLOR(Red):◎|BGCOLOR(Yellow):○|||行軍|
+data |~|海兵隊|BGCOLOR(Yellow):○|||BGCOLOR(Yellow):○|BGCOLOR(Red):◎|||||
+data |~|大提督|BGCOLOR(Yellow):○||||BGCOLOR(Yellow):○|||||
+data |~|ハイコマンダ|BGCOLOR(Yellow):○|BGCOLOR(Yellow):○|||BGCOLOR(Yellow):○|||||
+data |~|剣闘士|BGCOLOR(Yellow):○|BGCOLOR(Red):◎|BGCOLOR(Yellow):○|BGCOLOR(Yellow):○||BGCOLOR(Yellow):○|BGCOLOR(Yellow):○|BGCOLOR(Yellow):○||
+data ||||||||||||
+data |冒険系|遊撃隊士|BGCOLOR(Yellow):○||BGCOLOR(Yellow):○||BGCOLOR(Yellow):○||BGCOLOR(Yellow):○||行軍|
+data |~|盗賊|BGCOLOR(Yellow):○||||||||収奪|
+data |~|民俗学者|BGCOLOR(Yellow):○||BGCOLOR(Yellow):○|||||||
+data |~|遺跡探索家|||BGCOLOR(Yellow):○||||BGCOLOR(Yellow):○||行軍|
+data |~|ハンター|BGCOLOR(Yellow):○|||BGCOLOR(Yellow):○|BGCOLOR(Yellow):○|BGCOLOR(Yellow):○|||行軍|
+data |~|宮廷庭師||||BGCOLOR(Yellow):○|BGCOLOR(Yellow):○||BGCOLOR(Yellow):○||行軍|
+data |~|大冒険家|||||||BGCOLOR(Yellow):○|||
+data |~|ハイシ−カー|||||||BGCOLOR(Yellow):○|||
+data |~|ヴァイキング|BGCOLOR(Red):◎|BGCOLOR(Yellow):○|||||BGCOLOR(Yellow):○||収奪|
+data ||||||||||||
+data |交易系|キャラバン|BGCOLOR(Yellow):○|||BGCOLOR(Yellow):○||||BGCOLOR(Yellow):○|行軍|
+data |~|政商||||BGCOLOR(Yellow):○||||||
+data |~|薬剤師||||||||BGCOLOR(Yellow):○|運用|
+data |~|茶商||||||||BGCOLOR(Yellow):○|運用|
+data |~|蒸気技師|||||||BGCOLOR(Yellow):○|BGCOLOR(Yellow):○||
+data |~|ミリオネア||||||||BGCOLOR(Yellow):○||
+data -海事系職による優遇 /
+data アクションゲージの蓄積が33%多い。（4ずつ。他の職では3ずつ） /
+data 攻撃力と防御力にボーナス1.1倍。 /
+data 戦闘テクニックの選択率が上がる。 /
+data -冒険系職業による優遇 /
+data 罠テクニック使用時の待機時間が1秒になる。（他の職では2秒以上） /
+data 冒険テクニックの選択率が上がる。 /
+data -商人系職業による優遇 /
+data アイテム使用時に消費するゲージが75%になる。 /
+data 交易テクニックの選択率が上がる。 /
+data Section = コンボ利用可能 [#n0ed1df6]
+data -矢印の方向にアイテムを使用することでコンボが発生します。 /
+data #ref(attack.jpg,left,nowrap,コンボの発生)
+data -コンボをすることで効力を上げることができます(2コンボ目がランクが約1.5倍、3コンボ目がランクが約2倍)
+data -攻撃アイテムの最低ダメージは5です
+data -アクセサリ（各種護符やクーフーリンの腕輪など）の使用時効果は、陸戦用途以外のものに変更されている模様
+data -商人職の場合は必要ゲージが75%になります
+data -再使用時間は1につき0.1秒です
+data -商品知識のテクニック使用時による効果 /
+data スウィフト使用時は再使用時間が85%、ラピッド使用時は再使用時間が75%、フラッシュ使用時は再使用時間が65%になります。 /
+data アンプリファイ使用時はランクが3上がり、フォース使用時はランクが5上がり、エンハンス使用時はランクが7上がります。 /
+data さらにどのアイテム系テクニックを使った場合にも、商品知識ランクに依存した値がアイテムランクに上乗せされます（3月9日より）。
+data -コンボ成立後に戦闘テクニック使用するとフィニッシュアーツが発動することがあります
+data -2021.10.19アップデートより、「3コンボ後にランク3以上の戦闘テクを撃ち込む」ことでフィニッシュアーツが必ず発動するようになりました。
+data |アイテム名|使用時効果|ランク|必要ゲージ|再使用時間|入手方法|備考|備考2|h
+data |アイテム名|使用時効果|ランク|必要ゲージ|再使用時間|入手方法|備考|備考2|f
+data |BGCOLOR(#FFE9DD):||||||||c
+data |投げ矢|刺して攻撃|3|50|225|道具屋>Item/Consumer/Shop#LAND・鋳造>gvdb:DaTjQM2nxD|28-DF/9|ダメージ量 / 10+ランク×6-DF/9|
+data |投げナイフ|~|6|75|300|道具屋>Item/Consumer/Shop#LAND・鋳造>gvdb:ID6p4Lgb2p|46-DF/9|~|
+data |ジャベリン|~|9|100|450|行商人>Pedlar#LAND・鋳造>gvdb:HGgGznjfxL|64-DF/9|~|
+data |毒薬|毒攻撃|3|60|225|道具屋>Item/Consumer/Shop#LAND・工芸>gvdb:kZjUkGx4vG|毎秒3ダメージで16秒|毎秒ダメージ量 / ランク×1 / / 持続時間 / 10秒+ランク×2秒|
+data |砒石の毒|~|6|80|300|道具屋>Item/Consumer/Shop#LAND|毎秒6ダメージで22秒|~|
+data |ボルジアの秘毒|~|9|100|375|錬金術>gvdb:nfI2GxTFjx･陸戦ドロップ|毎秒9ダメージで28秒|~|
+data |毒の壺|~||||NPC専用|毎秒6ダメージで22秒|~|
+data |投てき用たいまつ|炎で攻撃|3|50|225|道具屋>Item/Consumer/Shop#LAND・工芸>gvdb:vzFYKZtZjo|42-DF/6|ダメージ量 / 18+ランク×8-DF/6|
+data |業火たいまつ|~|6|75|300|道具屋>Item/Consumer/Shop#LAND・工芸>gvdb:CQ97Z9626a|66-DF/6|~|
+data |アグニの火棒|~|9|100|375|行商人>Pedlar#LAND・工芸>gvdb:zGZ0cght0T|90-DF/6|~|
+data |祝融の炬火|~|12|85|300|サマルカンド生産|114-DF/6|~|
+data |泥酔の酒|幻惑攻撃|3|80|225|道具屋>Item/Consumer/Shop#LAND|11秒|敵のアイテムとテクニックを / 封じる。 / / 持続時間 / 5秒+ランク×2秒|
+data |陶酔の酒|~|6|100|575|道具屋>Item/Consumer/Shop#LAND|17秒|~|
+data |ディオニソスの酒|~|9|120|487|錬金術>gvdb:HtRTrfcWCg･陸戦ドロップ|23秒|~|
+data |螺鈿のカヤグム|~|20|150|450|李舜臣褒賞||~|
+data |青白磁の香炉|~|20|150|450|秦良玉褒賞||~|
+data |魔笛|~||||NPC専用||~|
+data |BGCOLOR(#E0D6CF):アイテム名|BGCOLOR(#E0D6CF):使用時効果|BGCOLOR(#E0D6CF):ランク|BGCOLOR(#E0D6CF):必要ゲージ|BGCOLOR(#E0D6CF):再使用時間|BGCOLOR(#E0D6CF):入手方法|BGCOLOR(#E0D6CF):備考|BGCOLOR(#E0D6CF):備考2|
+data |投石|投げて攻撃|3|50|225|道具屋>Item/Consumer/Shop#LAND・工芸>gvdb:kA9PTdAz88|32-DF/7|ダメージ量 / 8+ランク×8-DF/7|
+data |ブーメラン|~|6|75|300|道具屋>Item/Consumer/Shop#LAND・工芸>gvdb:bZaiQZj0Aj|56-DF/7|~|
+data |フランキスカ|~|9|100|450|行商人>Pedlar#LAND・工芸>gvdb:p5L0FmH9C5|80-DF/7|~|
+data |粘着油|粘着攻撃|3|40|225|道具屋>Item/Consumer/Shop#LAND・鋳造>gvdb:Ge3ZNpgvXq|16秒|敵の行動速度を鈍くする。 / / 持続時間 / 10秒+ランク×2秒|
+data |強力粘着油|~|6|60|300|道具屋>Item/Consumer/Shop#LAND|22秒|~|
+data |大蜘蛛の油|~|9|80|375|錬金術>gvdb:TRvWxoKM4w･陸戦ドロップ|28秒|~|
+data |烈火薬|爆発攻撃|3|50|150|道具屋>Item/Consumer/Shop#LAND・鋳造>gvdb:GwkxgT56iN|40-DF/6|ダメージ量 / 10+ランク×10-DF/6|
+data |炸裂薬|~|6|75|187|道具屋>Item/Consumer/Shop#LAND・鋳造>gvdb:XN0Ahuy1Qe|70-DF/6|~|
+data |爆裂薬|~|9|100|225|行商人>Pedlar#LAND・鋳造>gvdb:fMS9dTfjHV|100-DF/6|~|
+data |特殊爆弾|~||||NPC専用||~|
+data |催涙の粉袋|目つぶし攻撃|3|40|225|道具屋>Item/Consumer/Shop#LAND|11秒|敵の通常攻撃を封じる。 / / 持続時間 / 5秒+ランク×2秒|
+data |刺激的な粉袋|~|6|60|337|道具屋>Item/Consumer/Shop#LAND|17秒|~|
+data |ヘズの呪粉|~|9|80|450|錬金術>gvdb:xbHwbrAGhW･陸戦ドロップ|23秒|~|
+data |黒い粉|~||||NPC専用||~|
+data Section = 回復 [#x1166e5e]
+data -矢印の方向にアイテムを使用することでコンボが発生します。(複数)は不可 /
+data -陸戦治療はコンボすることで回復量がアップします。漸次回復量はコンボしても変化しません。 /
+data --漸次回復=リジェネ状態(徐々に回復) /
+data /
+data 陸戦治療←→漸次回復 /
+data ↑ ↑ /
+data ↓ ↓ /
+data 陸戦状態回復 /
+data |アイテム名|使用時効果|ランク|必要ゲージ|再使用時間|入手方法|備考|備考2|h
+data |アイテム名|使用時効果|ランク|必要ゲージ|再使用時間|入手方法|備考|備考2|f
+data |BGCOLOR(#FFE9DD):||||||||c
+data |傷薬|陸戦治療|5|40|225|道具屋>Item/Consumer/Shop#LAND・工芸>gvdb:S9TK5xKkT8|回復量50|回復量 / ランク×20-50|
+data |治療薬|~|10|55|300|道具屋>Item/Consumer/Shop#LAND・工芸>gvdb:RIQRvsxiXo|回復量150|~|
+data |秘伝の治療薬|~|15|70|375|道具屋>Item/Consumer/Shop#LAND・工芸>gvdb:pIiD6nwNG8|回復量250|~|
+data |医神の神薬|~|20|85|450|錬金術>gvdb:j4CUWph9XP･陸戦ドロップ|回復量350|~|
+data |パステル・デ・ナタ|~|5|15|100|追究生産|回復量50|~|
+data |ブリティッシュパンケーキ|~|5|25|50|追究生産|回復量50|~|
+data |シュネバーレン|~|10|35|160|追究生産|回復量150|~|
+data |フフ|~|10|45|110|追究生産|回復量150|~|
+data |フォイトーン|~|15|55|240|追究生産|回復量250|~|
+data |ナムル|~|15|65|170|追究生産|回復量250|~|
+data |ロミロミサーモン|~|20|75|280|追究生産|回復量350|~|
+data |ハンバーガー|~|20|85|230|追究生産|回復量350|~|
+data |神農の秘薬|~|20|80|260|サマルカンド生産|回復量350|~|
+data |傷薬詰め合わせ|陸戦治療（複数）|5|90|450|道具屋>Item/Consumer/Shop#LAND・工芸>gvdb:JCikLap1Kt|回復量100|回復量 / ランク×20|
+data |治療薬詰め合わせ|~|10|110|450|道具屋>Item/Consumer/Shop#LAND・工芸>gvdb:nS1GsVmzS4|回復量200|~|
+data |ダヌの祈り|~|10|40|750|錬金術>gvdb:qW6FX424W7･沈没船|回復量200|~|
+data |秘薬詰め合わせ|~|15|130|450|道具屋>Item/Consumer/Shop#LAND・工芸>gvdb:ds5mhCS0PK|回復量300|~|
+data |ヒュギエイアの杯|~|15|100|400|？？？ドロップ||~|
+data |瓊玉膏|~|20|150|450|李舜臣褒賞|回復量400|~|
+data |メディチ家の秘薬|~|20|100|400|陸上戦上級褒賞・錬金術>gvdb:ukbUK2oshR|回復量400|~|
+data |ブルターニュガレット|~|5|30|200|追究生産|回復量100|~|
+data |具だくさんオムレット|~|5|40|150|追究生産|回復量100|~|
+data |生ハム|~|10|50|260|追究生産|回復量200|~|
+data |ビリヤニ|~|10|60|210|追究生産|回復量200|~|
+data |ナシゴレン・チンダワン|~|15|70|320|追究生産|回復量300|~|
+data |海老焼売|~|15|80|270|追究生産|回復量300|~|
+data |ロシアン・ティー|~|20|90|380|追究生産|回復量400|~|
+data |卵サラダサンドイッチ|~|20|100|330|追究生産|回復量400|~|
+data |タヒボジュース|漸次回復|3|50|225|道具屋>Item/Consumer/Shop#LAND・調理>gvdb:seih871i9C|毎秒3回復で18秒|毎秒回復量 / ランク×0.7+1? / あるいは（ランク+4）/2 / (コンボによるアップはなし？) / / 持続時間 / 12秒+ランク×2秒|
+data |スーマジュース|~|6|75|315|行商人>Pedlar#LAND・調理>gvdb:Q3XLXIy40t|毎秒5回復で24秒|~|
+data |マラクジャジュース|~|9|100|225|行商人>Pedlar#LAND・調理>gvdb:nT7fwK4ycy|毎秒7回復で30秒|~|
+data |おみくじ（中吉）|~|9|100|225|イベント||~|
+data |アヒージョ|~|12|15|200|追究生産|毎秒9回復で23秒|~|
+data |フル・ブレックファスト|~|12|25|150|追究生産|毎秒9回復で23秒|~|
+data |フォカッチャサンド|~|15|35|300|追究生産|毎秒11回復で31秒|~|
+data |ジーラ・ラッシー|~|15|45|250|追究生産|毎秒11回復で31秒|~|
+data |トウホァ|~|18|55|400|追究生産|毎秒13回復で39秒|~|
+data |カルアポークのピザ|~|18|65|350|追究生産|毎秒13回復で39秒|~|
+data |タヒボボトル|漸次回復（複数）|3|50|450|道具屋>Item/Consumer/Shop#LAND・調理>gvdb:t0CpmMVp9S|毎秒3回復で18秒|~|
+data |スーマボトル|~|6|75|600|行商人>Pedlar#LAND・調理>gvdb:nm32rfj9NM|毎秒5回復で24秒|~|
+data |マラクジャボトル|~|9|100|750|行商人>Pedlar#LAND・調理>gvdb:fNvUs3vkv2|毎秒7回復で30秒|~|
+data |スコーンのクリーム添え|~|9|25|250|追究生産|毎秒7回復で22秒|~|
+data |ミートボールのソースがけ|~|9|35|200|追究生産|毎秒7回復で22秒|~|
+data |ファトゥーシュ|~|12|45|350|追究生産|毎秒9回復で30秒|~|
+data |チャイ|~|12|55|300|追究生産|毎秒9回復で30秒|~|
+data |パステル・デ・チョクロ|~|15|65|450|追究生産|毎秒11回復で38秒|~|
+data |ジャンバラヤ|~|15|75|400|追究生産|毎秒11回復で38秒|~|
+data |ソーマ|陸戦状態回復|5|10|187|コロッセウム販売員|||
+data |解毒剤|~|5|25|187|道具屋>Item/Consumer/Shop#LAND・工芸>gvdb:k23g5ZfcuS|~|~|
+data |点眼液|~|5|30|300|コロッセウム販売員|~|~|
+data |カリーヴルスト|~|5|10|180|追究生産|~|~|
+data |スーテイボダー|~|5|30|130|追究生産|~|~|
+data |奇跡の乳香|陸戦状態回復（複数）|10|80|450|錬金術>gvdb:ft2IbT5m4G･陸戦ドロップ|~|~|
+data |蒔絵のなつめ|~|20|80|450|伊達政宗褒賞|~|~|
+data |愛を伝えるマテ茶|~|20|60|350|追究生産|~|~|
+data |コザック|~|20|80|300|追究生産|~|~|
+data Section = 陸戦復活・状態変化 [#k4bd1bba]
+data |アイテム名|使用時効果|ランク|必要ゲージ|再使用時間|入手方法|備考|備考2|h
+data |アイテム名|使用時効果|ランク|必要ゲージ|再使用時間|入手方法|備考|備考2|f
+data |BGCOLOR(#FFE9DD):||||||||c
+data |気付け薬|陸戦復活|1|200|750|ダンジョン・錬金術>gvdb:Q11U0j8dY0|復活まで約30秒|体力全回復|
+data |ミノス王の護符|~|10|200|750|ラビュリントスドロップ|復活まで約15秒||
+data |BGCOLOR(#E0D6CF):アイテム名|BGCOLOR(#E0D6CF):使用時効果|BGCOLOR(#E0D6CF):ランク|BGCOLOR(#E0D6CF):必要ゲージ|BGCOLOR(#E0D6CF):再使用時間|BGCOLOR(#E0D6CF):入手方法|BGCOLOR(#E0D6CF):備考|BGCOLOR(#E0D6CF):備考2|
+data |煙玉|命中率低下|5|50|300|行商人>Pedlar#LAND・鋳造>gvdb:nY0T7CspbX|10秒|5秒+ランク×1秒|
+data |しびれ薬|麻痺|3|80|750|道具屋>Item/Consumer/Shop#LAND|8秒|持続時間 / 5秒+ランク×1秒|
+data |トリカブトの麻酔薬|~|6|100|750|錬金術>gvdb:H99athKjXV･陸戦ドロップ|11秒|~|
+data |メデューサの呪薬|石化|9|150|750|錬金術>gvdb:TzmjF8YJeB･陸戦ドロップ|10秒|敵を行動不能にする / 敵のゲージを30下げる / / 持続時間 / 1秒+ランク×1秒|
+data |メデューサの首|~||||NPC専用||~|
+data |強壮剤|狂戦士|5|50|750|道具屋>Item/Consumer/Shop#LAND・調理>gvdb:BCPebtfLjX|15秒|持続時間 / 10秒+ランク×1秒 / / 攻撃力2倍、防御力1/4 / テクニックとアイテムが使用不可に|
+data |ケルト戦士の戦化粧|~|5|50|750||15秒|~|
+data |チリペッパーソース|~|10|50|750|行商人>Pedlar#LAND・調理>gvdb:ixqfy0qLox|20秒|~|
+data |スパイスソース|~|15|50|750|行商人>Pedlar#LAND・調理>gvdb:u3oK07heoM|25秒|~|
+data |トビの羽|完全回避|3|80|750|道具屋>Item/Consumer/Shop#LAND|8秒|敵の通常攻撃が / 当たらなくなる。 / / 持続時間 / 5秒+ランク×1秒|
+data |タカの羽|~|6|100|750|道具屋>Item/Consumer/Shop#LAND|11秒|~|
+data |オオワシの羽|~|9|120|750|道具屋>Item/Consumer/Shop#LAND|14秒|~|
+data |古代の攻撃戦術書|攻撃力上昇|5|100|600|ダンジョン|50秒間25%上昇|持続時間 / ランク×10秒 / 効果量は固定|
+data |古代の防御戦術書|防御力上昇|5|100|600|ダンジョン|50秒間25%上昇|~|
+data |古代の攻防戦術書|攻撃力・防御力上昇|5|120|600|ダンジョン|50秒間25%上昇|~|
+data Section = 非戦闘時・その他 [#b4c69123]
+data |アイテム名|使用時効果|ランク|必要ゲージ|再使用時間|入手方法|備考|備考2|h
+data |アイテム名|使用時効果|ランク|必要ゲージ|再使用時間|入手方法|備考|備考2|f
+data |BGCOLOR(#FFE9DD):||||||||c
+data |薬つぼ|最大HP回復|なし|なし|なし|クエスト：医者が探す毒蛇>クエスト検索:医者が探す毒蛇 / クエスト：鹿皮の持ち主>クエスト検索:鹿皮の持ち主 / クエスト：宮廷医学の書>クエスト検索:宮廷医学の書 / 地図：古書の地図>gvdb:HcUYpoQiPJ / ダンジョン：宝箱 / ダンジョン：クリア達成時報酬|アイテム登録不要、非戦闘時使用|最大体力回復+10|
+data |芋がら縄|最大HP回復|なし|なし|なし|南蛮貿易褒賞：江戸|アイテム登録不要、非戦闘時使用|最大体力回復+10|
+data |茶梅|最大HP回復|なし|なし|なし|南蛮貿易褒賞：安平|アイテム登録不要、非戦闘時使用|最大体力回復+10|
+data |薬水|最大HP回復|なし|なし|なし|南蛮貿易褒賞：釜山|アイテム登録不要、非戦闘時使用|最大体力回復+10|
+data |鹿角霊芝|最大HP回復|なし|なし|なし|南蛮貿易褒賞：重慶|アイテム登録不要、非戦闘時使用|最大体力回復+10|
+data |探検家の常備薬|最大HP回復|なし|なし|なし|クエスト：調査対象の入手依頼>クエスト検索:調査対象の入手依頼 / ダンジョン：宝箱 / ダンジョン：クリア達成時報酬|アイテム登録不要、非戦闘時使用|最大体力回復+50|
+data |オートケーキ|最大HP回復|なし|なし|なし|生産：古代の名料理>gvdb:H3tspKdD3s|アイテム登録不要、非戦闘時使用|最大体力回復+50|
+data |神秘の秘薬|最大HP回復|なし|なし|なし|生産：上級錬金術|アイテム登録不要、非戦闘時使用|最大体力回復+100|
+data |BGCOLOR(#E0D6CF):アイテム名|BGCOLOR(#E0D6CF):使用時効果|BGCOLOR(#E0D6CF):ランク|BGCOLOR(#E0D6CF):必要ゲージ|BGCOLOR(#E0D6CF):再使用時間|BGCOLOR(#E0D6CF):入手方法|BGCOLOR(#E0D6CF):備考|BGCOLOR(#E0D6CF):備考2|
+data |水晶の眼|ダンジョン内戦闘中罠発見|20|50|450|上級錬金術|艦隊効果有||
+data |時神カイロスの護符|テクニックゲージ増加|1|150|700|ポセイドン神殿ドロップ||アクロポリス出現時のみ|
+data Section = モード特化装備（指南書） [#d85a3533]
+data -モード特化アクセ(パワー+2など)を装備すると該当する系統のテクニックが表示されやすくなる。
+data -指南書の名前はすべて変更になり、新たに計略指南書が登場
+data -攻撃→猛攻（パワー特化）、回避→連撃（クイック特化）、防御→奇手（フェイント特化）、回復→活用（アイテム特化）
+data に相当するアイテムに変わった模様
+data |アイテム名|効果|入手方法|h
+data |アイテム名|効果|入手方法|f
+data |BGCOLOR(#FFE9DD):|||c
+data |猛攻指南書第1巻|パワー特化 +2|各本拠地の道具屋 投資必要|
+data |猛攻指南書第2巻|パワー特化 +4|ハイダルLv24（ルクソール地方）|
+data |猛攻指南書第3巻|パワー特化 +6|ガイス・ガンナムLv29（ウル地方）|
+data |猛攻指南書第4巻|パワー特化 +8|クライスLv54（パガン地方），ボッシュLv54(ウルル周辺),コロッセウム陸上戦上級褒章|
+data |猛攻指南書第5巻|パワー特化 +10|リマダンジョン隠し部屋|
+data ||||
+data |奇手指南書第1巻|フェイント特化 +2|各本拠地の道具屋 投資必要|
+data |奇手指南書第2巻|フェイント特化 +4|ロッシLv12（カンパーニャ地方）|
+data |奇手指南書第3巻|フェイント特化 +6|ガイス・ガーリブLv20（ビブロス郊外）|
+data |奇手指南書第4巻|フェイント特化 +8|バルベルデLv51（マヤ低地）,コロッセウム陸上戦上級褒章|
+data |奇手指南書第5巻|フェイント特化 +10|ギザ深層隠し部屋|
+data ||||
+data |連撃指南書第1巻|クイック特化 +2|カンディア,アテネ,サロニカ,ボルドー,ハンブルク,ナポリ道具屋 投資必要|
+data |連撃指南書第2巻|クイック特化 +4|ラミアLv23（ギザ地方）|
+data |連撃指南書第3巻|クイック特化 +6|ガイス・ガーニムLv19（パフォス郊外）|
+data |連撃指南書第4巻|クイック特化 +8|コロッセウム陸上戦上級褒章|
+data |連撃指南書第5巻|クイック特化 +10|ギザ深層隠し部屋|
+data ||||
+data |活用指南書第1巻|アイテム特化 +2|カンディア,アテネ,サロニカ,ボルドー,ハンブルク,ナポリ道具屋 投資必要|
+data |活用指南書第2巻|アイテム特化 +4|カルロスLv10（ボイン渓谷）|
+data |活用指南書第3巻|アイテム特化 +6|ンデンモLv25（エチオピア北部）|
+data |活用指南書第4巻|アイテム特化 +8|サリナスLv52（ユカタン半島内陸）|
+data |活用指南書第5巻|アイテム特化 +10|?|
+data ||||
+data |計略指南書第1巻|罠特化 +2|各国本拠地|
+data |計略指南書第2巻|罠特化 +4|盗掘頭Lv20（ギザのピラミッド F3）|
+data |計略指南書第3巻|罠特化 +6|宝箱（安土上層、中層）|
+data |計略指南書第4巻|罠特化 +8|コロッセウム陸上戦上級褒章|
+data |計略指南書第5巻|罠特化 +10|?|
+data Section = 武器 [#rf9871e0]
+data -武器によりテクニックが異なります~
+data 戦闘系>Combat/Technic#Soldier （剣>Combat/Technic#Sword/斧>Combat/Technic#Ax/棍棒・杖>Combat/Technic#Club/槍>Combat/Technic#Spear/投げナイフ>Combat/Technic#Knife/銃>Combat/Technic#Gun/弓>Combat/Technic#Bow/拳銃>Combat/Technic#Pistol/クロスボウ>Combat/Technic#CrossBows）
+data -得意武器は初期5種類、最大8種類まで登録できます~
+data 戦闘レベル76以上@サンクトペテルブルク街役人で+1種類~
+data 戦闘レベル81以上@サンフランシスコ海事ギルドマスターで+1種類~
+data 戦闘レベル88以上@サグレスのエンリケで+1種類
+data -交換用持物装備品を登録しておくと、アクションゲージ50を消費して戦闘中に持ち替えることができます~
+data 人物>装備品>陸上戦登録
+data -武器には9種類の系統があります
+data --投げナイフ、剣、槍、棍棒・杖、斧、銃、弓、拳銃、クロスボウ~
+data (2016/04/19 拳銃、クロスボウ追加)
+data -武器により攻撃速度が違います
+data --投げナイフ＝拳銃＞棍棒・杖＞剣＝槍＝弓＞斧＞＞銃＝クロスボウ
+data -武器により射程が違います
+data --弓＝銃＝拳銃＝クロスボウ(120)＞投げナイフ(100)＞槍(80)＞剣＝斧＝棍棒・杖(50)
+data -武器によりクリティカル率が違います
+data --要検証 (斧と銃は高い、棍棒・杖と投げナイフと弓は低い、弓とクロスボウは弓撃スキルで上昇する)
+data -近接武器「剣、槍、棍棒・杖、斧」は確率で『オートガード』が発生し、発生すると受けるダメージが半減します。
+data -戦闘終了時に使用していた武器の耐久度が下がることがあります
+data -使用時効果のある武器は航海しても耐久が減りません
+data -2010/07/13 updateより銃系統の武器による攻撃で銃撃スキルの熟練度も得られるように変更されました
+data Section = 会得度 [#q92a91c0]
+data -会得度の最大値は1000
+data -会得度は攻撃力、攻撃速度、命中率、クリティカル率に影響します
+data -戦闘中に使用しなかった武器の会得度が下がることがあります
+data -装備している武器と同じ武器を登録して戦闘中に持ち替えた場合、会得度は一度に2上がります
+data -同系統の武器同士は、会得度の上昇補正を受けられる関係にある
+data --登録されている剣Aがすでに会得度を得ているならば、後から登録された /
+data 剣Bの一度に得られる会得度の値は加速される。 /
+data 剣Cも登録されたなら同じく剣Aの影響を受ける。
+data Section = 情報 [#d95d352d]
+data -過去ログ
+data --「Age of Revolution」まで>Combat/log1
+data End = Japanese wiki / Combat
+ref [1] artifact.00368.server.combat.land-revival.txt | Japanese wiki / Combat / page.title=Combat, #k4bd1bba
 test LandRevival_should_restore_ally_when_revival_delay_elapses
 test LandRevival_should_preserve_medicine_when_target_is_standing
 test LandRevival_should_reject_revival_when_gauge_is_199

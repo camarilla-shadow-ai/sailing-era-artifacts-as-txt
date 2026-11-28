@@ -2,7 +2,37 @@ status undone
 depends server.competition.ganador-mission
 fact Urgent Ganador operations impose restrictions such as unavailable skills or items and weaker cannon fire. [1]
 rule Apply the selected operation modifiers during validation of every participant's command. Credit the encounter's coin reward once on victory and clear modifiers on departure.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Ganador/Urgent, #n5de26ca
-ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Ganador/Urgent, #Urgent
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Ganador/Urgent, #n5de26ca
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Ganador/Urgent, #Urgent
+data Begin = Japanese wiki / Ganador/Urgent  |  Records 5
+data Section = Ganador/Urgent
+data トップ>FrontPage>ガナドール>Ganador>緊急討伐作戦
+data Section = 緊急討伐作戦 [#Urgent]
+data >緊急討伐作戦は新しい形式のガナドール戦です。~
+data 様々な種類の制限を受けた状態でガナドールと戦い、勝利して得られる「ガナドールコイン」と報酬を交換することができます。
+data #Contents
+data #include(Ganador/Contents,notitle)
+data Section = 概要 [#n5de26ca]
+data -通常のガナドール戦同様、司令部の「諜報官」から参加できます。~
+data [緊急討伐作戦]コマンドから作戦立案、または立案済みの作戦に参加しましょう。
+data -緊急討伐作戦は、特定のスキルやアイテムが使えなくなる、砲撃が弱められるなど、様々な妨害工作や、それに対抗する支援のなかでのガナドールとの戦闘になります。
+data Section = 開始 [#zc149123]
+data -通常のガナドール戦と同様、作戦を開始して洋上に出ると緊急討伐作戦が開始されます。~
+data ガナドールや配下の艦隊との戦闘中には、制限がかかった状態になります。
+data --※緊急討伐作戦を開始するには、難易度に応じた枚数の《国家貢献勲記》が必要です
+data --ガナドールの名前の色は難易度を表しています。
+data |CENTER:色|CENTER:難易度|CENTER:必要枚数|h
+data |赤|非常に高い|20|
+data |オレンジ|高い|10|
+data |黄|普通|5|
+data |白|低い|2|
+data Section = 報酬の交換 [#reward]
+data 緊急討伐作戦でガナドールや配下の艦隊を倒すと「ガナドールコイン」を獲得でき、集めると報酬と交換することができます。~
+data 「諜報官」の[報酬の交換]コマンドから交換が行えます。
+data #table_edit(Ganador/Urgent/table)
+data >直接編集>Ganador/Urgent/table
+data End = Japanese wiki / Ganador/Urgent
+ref [1] artifact.00398.server.competition.urgent-operation.txt | Japanese wiki / Ganador/Urgent / page.title=Ganador/Urgent, #n5de26ca
+ref [2] artifact.00398.server.competition.urgent-operation.txt | Japanese wiki / Ganador/Urgent / page.title=Ganador/Urgent, #Urgent
 test UrgentOperation_should_refuse_listed_skill_when_operation_disables_it
 test UrgentOperation_should_restore_skill_when_captain_leaves_operation

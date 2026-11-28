@@ -1,0 +1,28 @@
+status undone
+depends server.world.expedition-party, server.world.expedition-objectives, server.world.expedition-recovery
+fact The deep source tier spans 9-15. It lists discovery 5078 and equipment 7725 as prerequisites, and discoveries 5082 and 309112 from different triggers. [1] [4]
+rule Use Fort San Domingo upper floors 1-3 and middle floors 4-8 for learning the lookout signal and gate mechanics. Award their native clear and hidden discoveries separately. At the deep entrance require the middle discovery Hokutolite (5078) and equipped Netherlands Sailing Guide (7725) on the qualifying leader in every mode. Require five ready captains for pinnacle.
+rule On pinnacle, for deep floors 9-11 have two readers relay three flag colors in order to a gate operator while two partners cover separate marked posts. For floors 12-14 make the team transfer a lantern between posts while the harbor tide alternates the traversable side. Each successful section creates a checkpoint.
+rule On pinnacle floor 15 the commander calls one flag pattern above two shuttered lanes. Two distinct players occupy the signaled posts while a third opens the matching shutter within eight seconds. The other two keep the lookout and lantern occupied. Success exposes the boss for twelve seconds. At half health reverse the displayed order and telegraph the reversal before the call. Failure resets the pattern and closes the damage window. A wipe restarts floor 15.
+rule On boss completion grant Tamsui Dictionary (5082). On the optional hidden-room chest grant Contract of a Bloodless Surrender (309112). Keep both distinct across reconnect and retries. This is the sole pinnacle tier, an authored difficulty choice.
+rule Show call, target order and window start on all clients. On pinnacle accept station occupancy only from five distinct active party members inside their marked areas. Confirm before the eight-second deadline using server time. Reset all transient flags on wipe and re-arm the phase at full boss health.
+rule On standard deep floors 9-11 record the signals and latch the posts in order. On floors 12-14 secure the lantern at a marked mooring before crossing, then recover it. On floor 15 read the call, latch the posts and open the matching shutter; allow travel between actions. Broadcast the half-health reversal and validate the reversed order. For three to five standard captains offer lookout, posts and gate in parallel. Both standard and pinnacle preserve the dictionary and independent hidden chest.
+data Evidence 1 = pages.sqlite3 / page.title=Dungeons, revision 122858
+data Evidence 2 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / dungeon.id=34538, floors,entrance,discoveries
+data Evidence 3 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / dungeon.id=34540, floors,requirements,discoveries
+data Evidence 4 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / dungeon.id=34542, floors,requirements,discoveries,acquisition_items
+data Evidence 5 = dungeon.jsonl / English block 4, record 6
+data Evidence 6 = pages.sqlite3 / page.title=List of Abbreviations, revision 118681
+ref [1] artifact.00310.shared.catalog.dungeon-directory[4].txt | English wiki / Dungeons / page.title=Dungeons, revision 122858
+ref [2] artifact.00310.shared.catalog.dungeon-directory[1].txt | Nojoy / dungeon / dungeon.id=34538, floors,entrance,discoveries
+ref [3] artifact.00310.shared.catalog.dungeon-directory[1].txt | Nojoy / dungeon / dungeon.id=34540, floors,requirements,discoveries
+ref [4] artifact.00310.shared.catalog.dungeon-directory[1].txt | Nojoy / dungeon / dungeon.id=34542, floors,requirements,discoveries,acquisition_items
+ref [5] artifact.00310.shared.catalog.dungeon-directory.txt | US client / dungeon / English block 4, record 6
+ref [6] artifact.00310.shared.catalog.dungeon-directory[5].txt | English wiki / List of Abbreviations / page.title=List of Abbreviations, revision 118681
+test FortDeep_should_refuse_entrance_when_guide_is_in_bag_only
+test FortDeep_should_open_damage_window_when_five_assignments_match_before_deadline
+test FortDeep_should_keep_boss_guarded_when_only_four_assignments_are_filled
+test FortDeep_should_reverse_signal_order_when_boss_crosses_half_health
+test FortDeep_should_restart_floor_fifteen_when_final_party_wipes
+test FortDeep_should_grant_dictionary_only_when_boss_dies_with_hidden_chest_closed
+test FortDeep_should_complete_reversed_call_solo_when_standard_posts_are_latched

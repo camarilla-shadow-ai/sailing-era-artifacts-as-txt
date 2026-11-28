@@ -1,0 +1,97 @@
+status undone
+depends client.testing.render-capture, server.estate.workstation-menu
+fact The Basic Lab Bench, Basic Alchemy Test Kiln and Complex Alchemy Equipment each have an English item ID and an SB group 23 icon. Multiple furniture IDs share the bench or complex equipment icon. [8] [9] [10] [11] [12] [13] [14]
+rule Build an original modular furnishing kit with individually selectable bench, kiln, complex equipment, storage and display pieces. Assign storage, crafting, ornament and mannequin anchors per item. Use the reference index for silhouette, icon and scale comparisons. In a loaded room selecting the workstation must identify the same furnishing shown in its inventory icon.
+data Evidence 1 = pages.sqlite3 / page.title=Furniture, revision 123084
+data Evidence 2 = Basic_Lab_Bench.png / Basic Lab Bench item illustration, revision 99496
+data Evidence 3 = Basic_Alchemy_Test_Kiln.png / Basic Alchemy Test Kiln item illustration, revision 86189
+data Evidence 4 = Complex_Alchemy_Equipment.png / Complex Alchemy Equipment item illustration, revision 99494
+data Evidence 5 = quarters-visual-sources.tsv / all furniture illustration rows, file or URL with evidence and SHA-256
+data Evidence 8 = block-09008.png / stock SB group 23, bench IDs 2304902 to 2304904
+data Evidence 9 = block-08987.png / stock SB group 23, basic kiln 2302904
+data Evidence 10 = block-08998.png / stock SB group 23, distinct installations 2303903 and 2303904
+data Evidence 11 = decoration.jsonl / English block 4, record 2304902
+data Evidence 12 = decoration.jsonl / English block 4, record 2302904
+data Evidence 13 = decoration.jsonl / English block 4, record 2303904
+data Evidence 14 = quarters-visual-sources.tsv / all 531 stock decoration icon records with English names, SB group and source archive block
+data Begin = English wiki / Furniture  |  Records 8
+data Section = Where to buy Furniture
+data You can buy Furniture in
+data *Valencia
+data *Lubeck
+data *Home Ports (Capitals like London, Lisbon etc)
+data Furniture can be made by those skilled in Handicrafts. They will need access to a secondary skill (a nearby fleet member will work) and three different materials to create a furniture item. Craftsman in some towns know furniture recipes that can be accessed by the handicrafter. All of which is summarized in the recipes table below.
+data Section = Using Furniture
+data Furniture increases the amount of storage that is allowed in your quarters. To be able to place pieces, one must not only have purchased a Quarters (upgrade from the dormitory) but also have upgraded it to at least a rank 2 dwelling. After this the "Set Furniture" button will be highlighted on the "Quarters Information" window accessed from a bank or within your quarters. From here one furniture item from your inventory may be placed for each of six item types: Equipment, Parts/Hardwares, Consumables, Documents, Trade Goods, Skill Books. Once placed you cannot regain the furniture item. /
+data Furniture items also have a durability. The durability decreases by one on initial use, placing an item that uses the increased space(s), and also when removed. It is only decremented once if the item is swapped.
+data Changing multiple items/slots only use one durability point per withdrawal/deposit to your quarters. You can take goods out and add some goods, to an existing stack or a new one at the same time and it still only consumes one point. Adding to an existing stack still counts as a deposit and consumes one durability.
+data Unconfirmed:
+data *It is assumed that you can place a new item in the appropriate slot, effectively destroying the previous item. /
+data *Those with furniture increasing space by more than one should update if durability is decremented per slot used or just once in general. Also for stackable items is it decreased for changing the number of items in the stack? (I believe answered above, but if it's not clear, someone can brush up the wording.)
+data Section = Craftsman in Lubeck:
+data {{NPCprod/Table/Start}}
+data {{:NPC Productions/Basic/Handicrafts|Make storage barrels}}
+data {{:NPC Productions/Basic/Handicrafts|Expand skill bookcase- 3}}
+data {{:NPC Productions/Basic/Handicrafts|Make chest of drawers}}
+data {{:NPC Productions/Basic/Handicrafts|Make bookshelves}}
+data {{:NPC Productions/Basic/Handicrafts|Make draw storage rack}}
+data {{:NPC Productions/Basic/Handicrafts|Make storage boxes}}
+data {{:NPC Productions/Basic/Handicrafts|Make big 2-door bookcase}}
+data {{NPCprod/Table/End}}
+data Section = Craftsman in Jaffa & Trebizond:
+data {{NPCprod/Table/Start}}
+data {{:NPC Productions/Basic/Handicrafts|Make knickknack box}}
+data {{:NPC Productions/Basic/Handicrafts|Make rattan tool box}}
+data {{:NPC Productions/Basic/Handicrafts|Make rack bookcase}}
+data {{:NPC Productions/Basic/Handicrafts|Make wardrobes}}
+data {{:NPC Productions/Basic/Handicrafts|Make high chest}}
+data {{NPCprod/Table/End}}
+data Section = Craftsman in Pisa & Cochin:
+data {{NPCprod/Table/Start}}
+data {{:NPC Productions/Basic/Handicrafts|Make clothes trunk}}
+data {{:NPC Productions/Basic/Handicrafts|Make tool boxes}}
+data {{:NPC Productions/Basic/Handicrafts|Make cupboards}}
+data {{:NPC Productions/Basic/Handicrafts|Make open bookcase}}
+data {{NPCprod/Table/End}}
+data Section = Craftsman in Valencia:
+data {{NPCprod/Table/Start}}
+data {{:NPC Productions/Basic/Handicrafts|Make stock anchors}}
+data {{:NPC Productions/Basic/Handicrafts|Make 2-door bookcase}}
+data {{:NPC Productions/Basic/Handicrafts|Make skill bookcase}}
+data {{:NPC Productions/Basic/Handicrafts|Make clothes chests}}
+data {{:NPC Productions/Basic/Handicrafts|Make sideboards}}
+data {{NPCprod/Table/End}}
+data Section = Craftsman in Bremen:
+data {{NPCprod/Table/Start}}
+data {{:NPC Productions/Basic/Handicrafts|Make side tables}}
+data {{:NPC Productions/Basic/Handicrafts|Expand skill bookcase -2}}
+data {{:NPC Productions/Basic/Handicrafts|Make storage racks}}
+data {{:NPC Productions/Basic/Handicrafts|Make wood container}}
+data {{:NPC Productions/Basic/Handicrafts|Make big wardrobes}}
+data {{:NPC Productions/Basic/Handicrafts|Make storage chests}}
+data {{:NPC Productions/Basic/Handicrafts|Make large food rack}}
+data {{NPCprod/Table/End}}
+data Section = Various Craftmen in Caribbean ports: Pernambuco Cayenne Caracas Willemstad Grand Cayman Trujillo:
+data {{:Furniture making - Caribbean}}
+data Stone bookend, Skill Bookshelf 4 Tiers, Skill Bookshelf 5 Tiers, Food Basket, Caribbean Clothes Trunk, Wheel Barrow, Open Rack for Trinkets
+data Category:Furniture
+data End = English wiki / Furniture
+output assets/furniture/quarters-furnishings.glb
+output assets/icons/quarters-furnishings.png
+ref [1] artifact.00473.client.art.quarters-furnishings.txt | English wiki / Furniture / page.title=Furniture, revision 123084
+ref [2] map.txt | Source 13 / Basic Lab Bench item illustration, revision 99496
+ref [3] map.txt | Source 14 / Basic Alchemy Test Kiln item illustration, revision 86189
+ref [4] map.txt | Source 15 / Complex Alchemy Equipment item illustration, revision 99494
+ref [5] artifact.00474.client.art.household-characters.txt | Research index / quarters-visual-sources / all furniture illustration rows, file or URL with evidence and SHA-256
+ref [6] https://www.gamecity.ne.jp/dol/start/manual/images/chap06/chap06-17-apartment-11.jpg | Official housing manual, figure 11
+ref [7] https://www.gamecity.ne.jp/dol/start/manual/images/chap06/chap06-17-apartment-12.jpg | Official housing manual, figure 12
+ref [8] map.txt | Source 16 / stock SB group 23, bench IDs 2304902 to 2304904
+ref [9] map.txt | Source 17 / stock SB group 23, basic kiln 2302904
+ref [10] map.txt | Source 18 / stock SB group 23, distinct installations 2303903 and 2303904
+ref [11] artifact.00314.shared.catalog.estate-inventory[3].txt | US client / decoration / English block 4, record 2304902
+ref [12] artifact.00314.shared.catalog.estate-inventory[3].txt | US client / decoration / English block 4, record 2302904
+ref [13] artifact.00314.shared.catalog.estate-inventory[3].txt | US client / decoration / English block 4, record 2303904
+ref [14] artifact.00474.client.art.household-characters.txt | Research index / quarters-visual-sources / all 531 stock decoration icon records with English names, SB group and source archive block
+test QuartersFurnishings_should_distinguish_kiln_and_bench_when_both_are_placed
+test QuartersFurnishings_should_pick_complex_workstation_when_cursor_hits_its_mesh
+test QuartersFurnishings_should_keep_distinct_actions_when_two_installations_share_icon

@@ -2,6 +2,40 @@ status undone
 depends server.travel.caravan-leg
 fact In Xian the eastern merchant exchanges East Asian goods for selected products and credits land trade contribution. [1]
 rule At Xian quote a stock-sensitive exchange between eligible classes. On confirmation revalidate both stocks and the offered cargo, then post received units, city stocks and contribution together. Refresh an obsolete quote.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=EasternTrade, #e4747883
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=EasternTrade, #e4747883
+data Begin = Japanese wiki / EasternTrade  |  Records 8
+data Section = EasternTrade
+data トップ>/>東方貿易商
+data Section = 東方貿易商 [#g261566f]
+data #Contents
+data -オンラインマニュアル>http://dol.gamecity.ne.jp/dol/start/manual/chap06-028.htm
+data -キャラバン>Caravan
+data -南蛮貿易>NanbanTrade
+data Section = 概要 [#h6d89937]
+data 東アジア内陸の街「西安」に東方貿易商人が登場します。~
+data 東方貿易商人に話しかけると、東アジアの交易品と交換で東方特選品を入手できます。
+data Section = 東方特選品を入手しよう！ [#e4747883]
+data 西安の東方貿易商人が選りすぐった珍しい交易品と、東アジア文化圏の交易品を交換できます。~
+data 交換で入手できる東方特選品は、東アジアの文化圏の交易品より高く売れます。~
+data また、東方貿易商人と交換すると、陸上交易貢献度>Caravan#contributionを獲得できます。~
+data Section = 在庫を確認しよう [#w931b105]
+data 西安で在庫が少ない分類の交易品を、西安の在庫が多い分類の交易品と交換すると、有利に交換を進められます。~
+data 在庫は、会計スキルを覚えた状態で東方貿易商人に話しかけ、交換品情報を選ぶと確認できます。~
+data 在庫はプレイヤーが交易品を街に納めると変動するほか、一定の周期でも変動します。~
+data Section = 前提 [#a46a85ae]
+data キャラバンランク>Caravan#rankと東アジアの文化貢献度>NanbanTrade#contributionがそれぞれ一定以上になる~
+data Section = 条件 [#a71cbddf]
+data ※出身ワールド以外では、東方貿易商人との交換はできません。~
+data ※バザールに出展中の交易品は交換できません。~
+data ※一度に交換できるのは、同じ分類の交易品だけです。~
+data ※所持数が50未満の交易品は交換できません。~
+data ※東方特選品交換は連続して行えません。再び交換するためには、他の街（雲台山を除く）に行き、西安に戻ってくる必要があります。~
+data ※東方特選品交換は、1日5回まで行えます。
+data Section = 攻略 [#qf4c4b34]
+data 西安 東方貿易商人(街地図左端)
+data #table_edit(EasternTrade/table1)
+data >直接編集>EasternTrade/table1 (価格のみを更新する場合は右端の編集ボタンをクリックしてください。表を崩す心配がありません。)~
+data End = Japanese wiki / EasternTrade
+ref [1] artifact.00200.server.trade.eastern-exchange.txt | Japanese wiki / EasternTrade / page.title=EasternTrade, #e4747883
 test EasternExchange_should_grant_contribution_when_exchange_settles
 test EasternExchange_should_preserve_cargo_when_stock_quote_is_stale

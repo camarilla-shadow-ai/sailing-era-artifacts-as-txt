@@ -2,6 +2,30 @@ status undone
 depends server.voyage.storm-response, server.actor.scene-interaction
 fact One Hayreddin advice entry prevents one turn of storm damage. Another prevents a single NPC ambush. [1]
 rule Store the granted advice effect on the captain. Consume it only on a matching authoritative incident, before damage or encounter start. Replayed notifications cannot spend another charge.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=KhairadDin, #cf8d4b51
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=KhairadDin, #cf8d4b51
+data Begin = Japanese wiki / KhairadDin  |  Records 3
+data Section = KhairadDin
+data トップ>状態異常>Unusual>ハイレディン
+data Section = 概要 [#gba6364a]
+data -ハイレディンの助言を貰うことによって、航海に関する様々なメリットを得る。
+data -アルジェ>Town/Algiersのハイレディンに話しかけることで助言を貰える。
+data --毎回貰えるわけではない。以下はそれに関する考察(引き続き情報求む)
+data ---助言はそれぞれ１回だけ100％発動し、これが最大で3つまでストックされるのではなかろうか。~
+data ---発動していない助言はずっとストックされていて（一定時間で消滅？）それを消化しないと新たな助言は得られなさそう。
+data ---赤の盟約は各助言を貰った時にランダムで貰える。
+data -タロット>Tarotと同じような状態異常だけをまとめ、援軍とかは消費アイテム>Item#Consumer等他のページで
+data Section = 助言と効果 [#cf8d4b51]
+data |~助言の内容|~効果|~備考|h
+data |~助言の内容|~効果|~備考|f
+data |お前を狙う小うるさいネズミがいるようだな。 / 哨戒を強化するよう厳命しておく|洋上でNPCからの強襲を一回だけ防ぐ|一回だけ100％で強襲を防ぐ。 / 追従時でも有効。 / 「海軍の哨戒に恐れをなし、敵船が交戦をためらったようです」|
+data |空の言葉をよく聞け。 / お前なら感じられるはずだ|嵐に遭遇したときに１ターンだけ被害を防ぐことができる|「空の観察を行っていたため、悪天候に備えられました」|
+data |備品の管理を怠るな。 / 潮の侵食は侮れんぞ|装備品の耐久度低下を一回だけ防ぐ / 寄港した際、船の耐久度全回復|耐久が落ちるタイミングで１回だけ100%発生。 / 「備品管理を徹底していたため、耐久度の低下を防げました」|
+data |次の航海はお前にとって学ぶことも多かろう|航行して得られる経験値が少し上昇|寄港時に「助言を受け、多くの経験を得られました」メッセージ|
+data |お前に仕事を任せたヤツらの期待は裏切るな|クエスト報告時、一回だけ獲得経験・獲得名声にボーナスが付く|「依頼を詳細に報告し、多くの報酬を得られました」。 / 助言をもらった時点で達成済みのクエストも対象。 / ボーナスは+20％。 / 大海戦には効果なし。|
+data |死にたくなければ船をいたわれ。 / あれはお前を生かしも殺しもする|現在耐久度が減っているとき、最大耐久度の1/5回復（144/767→297/767になった）|別の街に入港時「船員が助言に従い点検を行いましたが、船に異常は無かったようです」 / 船の最大耐久回復？→耐久MAXではないのに回復しませんでした |
+data |持っていけ。 / なにかあれば駆けつけよう|アイテム「赤の盟約」入手|ハイレディンが援軍に来る。 / ただしオスマン契約時のみ有効。 / （これ以外にもランダムで他助言の効果が発生しているような気がする。要検証）|
+data |あらためて忠告することは無い|ハズレ？|一旦別の港に寄航で再助言可っぽい？|
+data End = Japanese wiki / KhairadDin
+ref [1] artifact.00385.server.specialist.corsair-advice.txt | Japanese wiki / KhairadDin / page.title=KhairadDin, #cf8d4b51
 test CorsairAdvice_should_prevent_first_storm_tick_when_weather_advice_is_held
 test CorsairAdvice_should_preserve_storm_advice_when_ambushed

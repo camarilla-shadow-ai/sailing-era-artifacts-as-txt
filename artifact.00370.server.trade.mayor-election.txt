@@ -2,6 +2,7 @@ status undone
 depends server.trade.port-investment
 fact The Japanese investment guide distinguishes honorary mayor status from ordinary investor ranking. [1]
 rule At the city's scheduled assessment compare eligible investment records and determine a single mayor under its announced tie rule. Enable the city's listed benefits for the recorded term. A port cannot inherit another city's mayor.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Investment, #HonoraryMayor
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Investment, #HonoraryMayor
+ref [1] artifact.00143.server.trade.port-investment.txt | Japanese wiki / Investment / page.title=Investment, #HonoraryMayor
 test MayorElection_should_enable_local_benefit_when_term_is_awarded
 test MayorElection_should_expire_benefit_when_another_mayor_takes_office

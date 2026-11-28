@@ -2,7 +2,10 @@ status undone
 depends server.estate.quarters, server.crew.hire-aide
 fact A waiting aide with total level at least 50 may enter national service. After defection the old nation's record cannot be consulted. [1]
 rule At home confirm commissioning the named aide. Remove active assignments and create a service record under the commissioning nation. Check current national access at the clerk before revealing it.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Adjutant/Succeed, #t14fd805
+rule Offer ordinary service through conversation with the owned standby aide at home. Completion releases that aide from the employable household roster. Report the commissioning nation, branch and service record at its clerk. A rejected or cancelled confirmation preserves the aide.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Adjutant/Succeed, #t14fd805
+ref [1] artifact.00467.server.crew.royal-fleet-service.txt | Japanese wiki / Adjutant/Succeed / page.title=Adjutant/Succeed, #t14fd805
 test NationalService_should_commission_aide_when_total_level_is_50
 test NationalService_should_refuse_commission_when_total_level_is_49
 test NationalService_should_hide_service_record_when_captain_defects
+test NationalService_should_preserve_aide_when_commission_is_cancelled

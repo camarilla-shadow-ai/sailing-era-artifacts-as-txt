@@ -2,6 +2,7 @@ status undone
 depends server.combat.naval-volley
 fact Epic Pirate Feud registration occurs through a mercenary mediator and uses the Nassau or Jolo region. [1]
 rule During registration bind the captain to one participating faction. Score eligible hostile encounters only in the announced pirate waters. Reject a faction change after the first scored action.
-ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 41
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 41
+ref [1] artifact.00316.shared.catalog.activity-guide[3].txt | US client / voyage_guide / English block 4, record 41
 test PirateFaction_should_enroll_captain_when_mediator_accepts_application
 test PirateFaction_should_ignore_score_when_battle_is_outside_announced_region

@@ -2,6 +2,7 @@ status undone
 depends server.world.facility-entry
 fact The English guide begins a chosen treasure theme at a tavern master. [1]
 rule At the tavern select an unlocked theme matching era and prerequisites. Record the active theme and show its first journal clue. Reject a locked theme without replacing an active hunt.
-ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 7
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 7
+ref [1] artifact.00316.shared.catalog.activity-guide[3].txt | US client / voyage_guide / English block 4, record 7
 test ChooseTheme_should_start_hunt_when_tavern_theme_is_eligible
 test ChooseTheme_should_retain_active_theme_when_new_theme_is_locked

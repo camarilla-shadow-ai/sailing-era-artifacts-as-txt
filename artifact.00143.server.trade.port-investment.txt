@@ -1,8 +1,381 @@
 status undone
 depends server.trade.settle-cargo
 fact The Lisbon guide lists a recipe book reward at one million ducats invested. [1]
+fact Players investing in a town collectively raise its development. The English FS guide identifies insufficient city development as a reason a ship can remain unavailable even when the builder has invested. [2] [3]
 rule At the local official debit an affordable positive investment and add it to the captain's city total. Issue each threshold reward once on crossing it and expose newly eligible local listings. Other cities retain their totals.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Town/Lisbon, #q3693fda
+rule Track personal investment in ducats by captain and port. For the same accepted deposit, debit once and credit the shared development pool of this port and world in the same transaction. Contributions from different captains accumulate. A replay restores the receipt without crediting either balance again.
+rule Persist city development in points separately from pooled ducats. Apply the edition-specific development update once per settlement and publish the new city value to every captain using that port. The Japanese investment notes report a 100 million ducat cap on the pooled amount reflected in a development update. Keep the full personal credit for each accepted deposit.
+rule Sailing Era starts a new port at zero points. On each UTC hour settle its world and port pool once. Apply up to 100000000 contributed ducats per hour, credit one point per 1000 ducats and carry all excess and fractional ducats into the next settlement. Cap the city at 100000 points. At the cap clear settled funds without issuing extra points. Keep personal investments uncapped and independent. Persist the carry and settlement hour together, including across restarts.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Town/Lisbon, #q3693fda
+data Evidence 3 = pages.sqlite3 / page.title=Special Shipbuilding, revision 120468
+data Evidence 4 = gvo.2026-11-26.sqlite3 / page.title=Investment, #je183239
+data Begin = Japanese wiki / Investment  |  Records 19
+data Section = Investment
+data トップ>/>街関連>街役人・王宮>Government>投資
+data Section = 投資 [#nfcbafed]
+data -大投資戦>GreatInvestmentWar
+data -文化投資>Ship/Investment
+data Section = 投資メモ [#je183239]
+data -投資するには高い正装度が必要(街のマークがモスクになってるイスラム圏ではオスマン同盟港有無に関わらず必要変装度も満たす必要がある)。
+data -大都市での投資は街役人ではなく王宮内
+data -他国本拠地・他国領地には、通常は投資できない~
+data （大海戦要塞戦の結果や歴史的事件の結末により、一時的に投資可能になる場合がある）
+data -ある程度投資するとレシピが貰える。ただし一部の港ではレシピの代わりにロットまたは国家貢献勲記が貰える。
+data -発展度が増すと街で扱う商品が増え、交易品もたくさん買える。~
+data -一定の投資をすることで造船所親方で造船できる船が増える街もある。
+data -始めは投資した者のみが恩恵にあずかれ、もっと発展すれば投資なしでも買える。
+data -投資で得られる名声は、投資口数＋投資額/10,000。ただし商人以外はその半分。
+data -冒険・交易・海事すべての名声値の合計が20,000を超えると、獲得名声は1/2(小数点は四捨五入)
+data -投資できる額は、一口 INT(今までの投資額/200,000)*1,000+3,000 ※INTとは小数点以下切り捨て~
+data 例：60,000ドゥカート投資済みの場合、次回投資できる一口あたりの金額は INT(60,000/200,000)*1,000+3,000 となる~
+data -1ヶ月ほどログインしてなかったら投資ランカーから外されてました。~
+data >長期間ログインしていないキャラクターは、投資ランキングから外される場合があります。~
+data 再度ランクインするためには、その街で一度投資をおこなってください。~
+data (投資の結果、総投資額5位以内に入らなかった場合はランクインしません)~
+data ランキングから外されたキャラクターが出た直後に、ランキング外のキャラクターが投資をおこなった場合、~
+data その投資者がランクインすることがありますが、総投資額をもとにランキングは判定されますので、~
+data 長期的には投資額を正常に反映したランキングとなっていきます。 −公式FAQより−
+data -発展度を上げるための投資では、（個人でなく全体で）100Mまでのプール額しか反映されないので、~
+data 発展度を上げるための投資では、100Mずつ投資をすることが必要。
+data -総投資額や影響度の変動は、100Mを超える投資を行っても、投資した額に応じて変動する。~
+data ただし影響度の変動は、プール額が一定の金額を超えた場合、超過分のドゥカートによる影響度変化が抑えられる
+data -影響度の変動は、影響度の大きさによって1%変動させるのに必要な金額が異なる。~
+data 影響度50%では、100Mでおよそ1%程度変動する。~
+data 影響度が90%を超えていたりすると1Gでも1%変動しないことがある。~
+data 国威に関係する国別の影響度の合計を上げるには、自国の影響度が少ない港に投資する方が金額的な効率が良い。~
+data 複数の国にプール額がある場合、影響度によって効果が異なる。同じプール額ならばより影響度が低い国の影響度がより大きく反映される。
+data Section = 投資ランカーの恩恵 [#c02d031c]
+data -1位 : 発展+5000, 関税 10%減免
+data -2位 : 発展+4000, 関税 8%減免
+data -3位 : 発展+3000, 関税 6%減免
+data -4位 : 発展+2000, 関税 4%減免
+data -5位 : 発展+1000, 関税 2%減免
+data ただし、発展度が必要な固定レシピなどに関しては、上記の発展度の恩恵は適用されない。~
+data 原則として、同盟港の投資ランキング1位が名誉市長に選出される。
+data Section = 名誉市長になるには [#j09ce19e]
+data -毎月の選出日22時時点で累積投資額一位の航海者が名誉市長に選ばれる。~
+data ただし、連続して就任することはできない。~
+data -累積投資額一位の航海者が前月の名誉市長である場合には、2位から5位のキャラクターの中から順位に応じた確率で名誉市長が選ばれる。~
+data 感覚的には、2位が65％、3位が20%、4位が10%、5位が5%ぐらいの確率(要検証)
+data --なお、投資額の上限である100G投資済みのキャラクタが複数いる場合、100G投資済みのキャラクタのうち市長でなかったキャラクタからランダムで選ばれるため、100G投資済みのキャラクタ以外は市長になれない。
+data Section = 名誉市長の恩恵 [#ufc7602c]
+data -名誉市長になると称号『名誉市長』を取得、５港以上で称号『偉大な名誉市長』を取得。
+data -名誉市長が選出港に投資したり、投資以外の方法で名声を稼いだりすると、市長貢献度が上がり、一定値以上になると、港の利用者に以下の恩恵が与えられる（造船素材は名誉市長のみ）。~
+data (投資のみの場合、400Mで街の状態が『繁栄』になり、1Gぐらいで『精力的』になる。~
+data 名誉市長になったら最低1Gは投資しておいた方がいいようである。)
+data --交易品購入量優待
+data --名産品コンボ優待
+data --銀行手数料優待
+data --回航許可証購入優待
+data --シップリビルド優待
+data --専用販売品
+data ---道具屋で各種交易品仕入発注書 1つ20000〜60000ドゥカート（かつて出回っていたものと違いトレード不可）
+data ---道具屋で各種お楽しみ箱>Item/Consumer/box（(NO.1〜NO.6)まであるようで1つ50M、トレード不可）
+data ---【名誉市長限定】工房で各種造船素材 1つ150M（かつて出回っていたものと違いトレード不可）
+data --街限定特別優待
+data --ほか
+data -一般の航海者が、名誉市長が選出されている街の機能を利用すると、街の活性度が上がり、一定の条件を満たすと週に一度、名誉市長に報酬が出る。
+data --実績値としては1M〜10M支給されている。
+data --称号名誉市長で+20%、偉大な名誉市長で+50%報酬が増加されます。~
+data 町役人に話しかけると報酬がその場で出てしまうので、称号の変更などに注意。
+data Section = 一覧 [#u34c0ae6]
+data -2007/06/01必要正装度の項目が全く書かれていなかったので、レシピ売却額に変更しました。~
+data 社交上げするのに知りたい人もいるかなと思ったので。
+data -2015/08/13 名誉市長就任による限定販売品がレシピ売却額欄に描かれていたので適当に分けました。
+data -2017/01/01各種交易品仕入発注書の購入可否は市長特典が有効か否かに準じます。~
+data もし自分のサーバで購入できなければ別のサーバの道具屋を試すことができます。~
+data また市長特典の各種交易品仕入発注書は市長戦直後には購入できない傾向があります。~
+data 同じ発注書を売ってる街をまわる、購入時期をずらすなど計画性をもった対応もご検討下さい。
+data -副官の航海記録は50M毎、副官能力育成法は5M毎、再交渉要望書は2M毎>Update/150512#town
+data Section = ヨーロッパ北部 [#europenorth]
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|h
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|f
+data ||||RIGHT:||RIGHT:|CENTER:|CENTER:|CENTER:|c
+data |サンクトペテルブルク|ノルド語|職人の教練書||ロシア本拠地|N/A|N/A|N/A|N/A|
+data |リガ|スラブ諸語|ジュエリーカット黄の書>gvdb:gsIjs36BPV|||03日|酒類 40k|NO.4|謹製ムーンセイル|
+data |コッコラ|ノルド語|副官の航海記録(戦闘)||50M毎|26日|酒類 40k|NO.4|謹製ムーンセイル|
+data |ストックホルム|ノルド語|北欧神話の彫刻術>gvdb:RaM3hL4yF3||スウェーデン本拠地|N/A|N/A|N/A|N/A|
+data |ヴィスビー|ノルド語|ロット(NO.1)(300k毎)|||14日|酒類 40k|NO.4||
+data |コペンハーゲン|ノルド語|料理長の肉料理>gvdb:knXjWR2GM4|12.5k||06日|酒類 40k||特注マスト|
+data |ヨーテボリ|ノルド語|ロット(NO.16)(500k毎)|||03日|酒類 40k|NO.4||
+data |オスロ|ノルド語|追加装甲軽量化法>gvdb:NPR3YM5Ltf|20k||20日|酒類 40k|NO.4|特注兵員室|
+data |ベルゲン|ノルド語|追加装甲硬化法>gvdb:LqtJsL5etg|||21日|繊維 50k||特殊拡張倉庫|
+data |ダンツィヒ|ドイツ語|ジュエリーカット黄の書>gvdb:gsIjs36BPV|||13日|酒類 40k|NO.4|舷側水槽|
+data |リューベック|ドイツ語|高級防具の鋳造法>gvdb:ceXtUB4F8b|400k||04日|酒類 40k||特殊拡張倉庫|
+data |ハンブルク|ドイツ語|船首砲鋳造法>gvdb:vc1wbdcxfB|||18日|繊維 50k|||
+data |ブレーメン|ドイツ語|ロット(NO.1)(300k毎)|||11日|繊維 50k||特殊拡張倉庫|
+data |アントワープ|オランダ語|副官能力育成法|||17日|調味料 20k||特注砲門|
+data |マンチェスター|英語|改良大型大砲鋳造法>gvdb:a4ekxXrzSf||産業革命都市|14日|調味料 20k|NO.1|特注リギング|
+data |ダブリン|英語|合金精錬の書>gvdb:TvQ9HysNIz|15K||22日|調味料 20k|NO.1|特注マスト|
+data |ロンドン|英語|北海の名物料理集>gvdb:xrHnkGX8ph||イングランド本拠地|N/A|N/A|N/A|N/A|
+data |ポーツマス|英語|改良大型大砲鋳造法>gvdb:a4ekxXrzSf||イングランド産業革命都市|N/A|N/A|N/A|N/A|
+data |プリマス|英語|モードデザイン集・第3巻>gvdb:BdKQY53KGp|50k|イングランド領地|N/A|N/A|N/A|N/A|
+data |エディンバラ|英語 / ケルト語|再交渉要望書||イングランド領地|N/A|N/A|N/A|N/A|
+data |ドーバー|英語|副官の航海記録(戦闘)||イングランド領地|N/A|N/A|N/A|N/A|
+data |アムステルダム|オランダ語|北海の名物料理集>gvdb:xrHnkGX8ph||ネーデルラント本拠地|N/A|N/A|N/A|N/A|
+data |ロッテルダム|オランダ語|改良大型大砲鋳造法>gvdb:a4ekxXrzSf||ネーデルラント産業革命都市|N/A|N/A|N/A|N/A|
+data |フローニンゲン|オランダ語|武具製作の技法書>gvdb:QkXYUPcJue|25k|ネーデルラント領地|N/A|N/A|N/A|N/A|
+data |ヘルデル|オランダ語 / 英語|織物秘伝・紋様染の書>gvdb:DttB3qDMPE|25k|ネーデルラント領地|N/A|N/A|N/A|N/A|
+data |ルアーブル|フランス語|改良大型大砲鋳造法>gvdb:a4ekxXrzSf||フランス産業革命都市|N/A|N/A|N/A|N/A|
+data |カレー|フランス語|副官能力育成法||フランス領地|N/A|N/A|N/A|N/A|
+data |ナント|フランス語|副官の航海記録(冒険)||フランス領地|N/A|N/A|N/A|N/A|
+data |ボルドー|フランス語|副官能力育成法||フランス領地|N/A|N/A|N/A|N/A|
+data Section = ヨーロッパ西部 [#europewest]
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|h
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|f
+data ||||RIGHT:||RIGHT:|CENTER:|CENTER:|CENTER:|c
+data |チュニス|アラビア語|船尾砲鋳造法>gvdb:FcqBwBF2wt|||01日|宝石 60k|||
+data |カサブランカ|ポルトガル語 / アラビア語|手軽で栄養豊富な豆料理>gvdb:Nzmq4YRLuU|||01日|香辛料 60k|NO.6||
+data |トリポリ|アラビア語|杖錬成・入門>gvdb:wtvPe3Z5y2|10k||02日|宝石 60k|||
+data |カルヴィ|フランス語 / イタリア語|製革秘伝>gvdb:uDpU1in0sI|8k||03日|調味料 20k|||
+data |アゾレス|ポルトガル語|ロット(NO.1)(500k毎)|||03日|香辛料 60k|||
+data |カリアリ|イタリア語 / スペイン語|酒造秘伝>gvdb:Y2d0MucJEy|||04日|調味料 20k|||
+data |サッサリ|イタリア語|パン屋さんのおいしいパン>gvdb:W47Zh0sQU6|||05日|調味料 20k|||
+data |セウタ|ポルトガル語|再交渉要望書|||13日|調味料 20k|||
+data |ラスパルマス|スペイン語|副官の航海記録(冒険)||50M毎|19日|調味料 20k|||
+data |アルギン|ポルトガル語|鉱石製錬の書>gvdb:tpf4DG1xsE|||20日|香辛料 60k|||
+data |ピサ|イタリア語|偉大な人物の像彫刻術>gvdb:hRk1GKzT6v|||26日|調味料 20k||特注砲門|
+data |セビリア|スペイン語|西地中海の名物料理集>gvdb:RKY3qAzAfd||イスパニア本拠地|N/A|N/A|N/A|N/A|
+data |ビルバオ|スペイン語|改良大型大砲鋳造法>gvdb:a4ekxXrzSf||イスパニア産業革命都市|N/A|N/A|N/A|N/A|
+data |マラガ|スペイン語|モードデザイン集・第3巻>gvdb:BdKQY53KGp||イスパニア領地|N/A|N/A|N/A|N/A|
+data |バルセロナ|スペイン語|武具製作の技法書>gvdb:QkXYUPcJue|25k|イスパニア領地|N/A|N/A|N/A|N/A|
+data |パルマ|スペイン語|副官の航海記録(冒険)||イスパニア領地|N/A|N/A|N/A|N/A|
+data |バレンシア|スペイン語|副官の航海記録(戦闘)||イスパニア領地|N/A|N/A|N/A|N/A|
+data |ヒホン|スペイン語 / ポルトガル語|副官能力育成法||イスパニア領地|N/A|N/A|N/A|N/A|
+data |アルジェ|アラビア語|高級衣装縫製術>gvdb:RcXwDTUsnX||オスマントルコ領地|N/A|N/A|N/A|N/A|
+data |ジェノヴァ|イタリア語|神の像彫刻術>gvdb:b7EiVhEwa2||ジェノヴァ本拠地|N/A|N/A|N/A|N/A|
+data |マルセイユ|フランス語|西地中海の名物料理集>gvdb:RKY3qAzAfd||フランス本拠地|N/A|N/A|N/A|N/A|
+data |モンペリエ|フランス語|酒造秘伝・第2巻>gvdb:SyImwiJPLH||フランス領地|N/A|N/A|N/A|N/A|
+data |リスボン|ポルトガル語|西地中海の名物料理集>gvdb:RKY3qAzAfd|25k|ポルトガル本拠地|N/A|N/A|N/A|N/A|
+data |ヴィアナドカステロ|ポルトガル語|改良大型大砲鋳造法>gvdb:a4ekxXrzSf||ポルトガル産業革命都市|N/A|N/A|N/A|N/A|
+data |オポルト|ポルトガル語|モードデザイン集・第3巻>gvdb:BdKQY53KGp|50k|ポルトガル領地|N/A|N/A|N/A|N/A|
+data |マディラ|ポルトガル語|再交渉要望書||ポルトガル領地|N/A|N/A|N/A|N/A|
+data |ファロ|ポルトガル語 / スペイン語|副官の航海記録(交易)||ポルトガル領地|N/A|N/A|N/A|N/A|
+data Section = ヨーロッパ東部 [#europeeast]
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|h
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|f
+data ||||RIGHT:||RIGHT:|CENTER:|CENTER:|CENTER:|c
+data |ファマガスタ|ギリシャ語 / トルコ語|東地中海の名物料理集>gvdb:VjSoKXFKcj|||07日|宝石 60k||舷側水槽|
+data |ベイルート|アラビア語 / トルコ語|人物の像彫刻術>gvdb:tFLe8mhXha|50k||08日|宝石 60k|||
+data |アンコナ|イタリア語|パスタ料理・上級編>gvdb:t7spxbxkPw|||08日|調味料 20k|||
+data |ヤッファ|アラビア語 / トルコ語|熟練職人の教練書>gvdb:xNqBh44VPy|10k||09日|宝石 60k|NO.5||
+data |サロニカ|ギリシャ語 / トルコ語|旅人の食料調達術>gvdb:PsyrdRLrzg|||10日|繊維 50k|NO.3|特注兵員室|
+data |アテネ|ギリシャ語 / トルコ語|ギリシャ神話の彫刻術>gvdb:HxirWRkUjT|150k||11日|繊維 50k||特注縫帆道具一式|
+data |カンディア|イタリア語 / ギリシャ語|職人の教練書>gvdb:f1kGjz9bgK|10k||12日|繊維 50k||特殊拡張倉庫|
+data |カイロ|アラビア語 / 古代エジプト語|古今芸術指南書>gvdb:HnGg5eieHG|||14日|宝石 60k|NO.5|特注マスト|
+data |ベンガジ|アラビア語|旅人の食料調達術>gvdb:PsyrdRLrzg|||15日|宝石 60k|||
+data |オデッサ|トルコ語|鉱石製錬の書>gvdb:tpf4DG1xsE||危険海域|16日|宝石 60k|NO.5||
+data |セヴァストポリ|トルコ語|ロット(NO.2)||危険海域|17日|宝石 60k|||
+data |ナポリ|イタリア語 / アラビア語|ローマ神話の彫刻術>gvdb:eRUSJYAK16|150k||24日|繊維 50k|||
+data |シラクサ|イタリア語|菓子職人のレシピ>gvdb:F0Svyim5Zy|||28日|調味料 20k|||
+data |イスタンブール|アラビア語 / トルコ語|高級衣装縫製術>gvdb:RcXwDTUsnX||オスマントルコ本拠地/危険海域|N/A|N/A|N/A|N/A|
+data |アレクサンドリア|アラビア語 / 古代エジプト語|高級衣装縫製術>gvdb:RcXwDTUsnX||オスマントルコ領地|N/A|N/A|N/A|N/A|
+data |カッファ|トルコ語 / スラブ諸語|国家貢献勲記(200k毎)||オスマントルコ領地/危険海域|N/A|N/A|N/A|N/A|
+data |トレビゾント|トルコ語 / アラビア語|国家貢献勲記(200k毎)||オスマントルコ領地/危険海域|N/A|N/A|N/A|N/A|
+data |ヴェネツィア|イタリア語 / アラビア語|東地中海の名物料理集>gvdb:VjSoKXFKcj||ヴェネツィア本拠地|N/A|N/A|N/A|N/A|
+data |カッターロ|イタリア語|改良大型大砲鋳造法>gvdb:a4ekxXrzSf||ヴェネツィア産業革命都市|N/A|N/A|N/A|N/A|
+data |ラグーザ|イタリア語|職人のブーツ強化法>gvdb:dkH18Eo3xs||ヴェネツィア領地|N/A|N/A|N/A|N/A|
+data |トリエステ|イタリア語|副官の航海記録(交易)||ヴェネツィア領地|N/A|N/A|N/A|N/A|
+data |ザダール|イタリア語|副官の航海記録(戦闘)||ヴェネツィア領地|N/A|N/A|N/A|N/A|
+data Section = アフリカ西部 [#africawest]
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|h
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|f
+data ||||RIGHT:||RIGHT:|CENTER:|CENTER:|CENTER:|c
+data |ガボン|西アフリカ諸語|ロット(NO.13)(500k毎)|||02日|工業品 40k|NO.1||
+data |ドゥアラ|西アフリカ諸語|ロット(NO.3) 400kごと|||18日|工業品 40k|||
+data |ベニン|西アフリカ諸語|ロット(NO.3) 400kごと|||19日|工業品 40k|||
+data |カーボヴェルデ|ポルトガル語|曲刀錬成・応用>gvdb:f9Pauznv1A|||21日|香辛料 60k||特注兵員室|
+data |シエラレオネ|ポルトガル語 / 西アフリカ諸語|アフリカ料理に挑戦！>gvdb:KSp71tqgTD|||22日|香辛料 60k|||
+data |アビジャン|ポルトガル語 / 西アフリカ諸語|特殊鉱石精錬の書>gvdb:jD26crBXxk|15k||23日|工業品 40k||特殊拡張倉庫|
+data |サンジョルジュ|ポルトガル語 / 西アフリカ諸語|特殊鉱石精錬の書>gvdb:jD26crBXxk|15k||24日|工業品 40k||特注マスト|
+data |サントメ|ポルトガル語 / 西アフリカ諸語|石切の書>gvdb:yZCuJCeCoF|||25日|工業品 40k|NO.1||
+data |ルアンダ|西アフリカ諸語|陸上動物の像彫刻術>gvdb:tVUYzeTIX2|||26日|工業品 40k||謹製ガフセイル|
+data Section = アフリカ南部 [#africasouth]
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|h
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|f
+data ||||RIGHT:||RIGHT:|CENTER:|CENTER:|CENTER:|c
+data |ベンゲラ|西アフリカ諸語|アフリカ料理に挑戦！>gvdb:KSp71tqgTD|||20日|工業品 40k|||
+data |カリビブ|西アフリカ諸語|鉱石製錬の書>gvdb:tpf4DG1xsE|||27日|工芸品 30k|NO.2||
+data |ケープ|西アフリカ諸語|ジュエリーカット白の書>gvdb:jPoYC9NowQ|||28日|工芸品 30k|NO.2|特注砲門|
+data |ソファラ|スワヒリ語|貴金属の製錬法>gvdb:MJsamK6aHb|||01日|工芸品 30k||特注縫帆道具一式|
+data |モザンビーク|スワヒリ語|実用衣装縫製術・第2巻>gvdb:oa8E6qtgQj|||02日|染料 20k||特殊拡張倉庫|
+data |タマタブ|スワヒリ語|香料秘伝>gvdb:iXjD11ZoFN|||03日|染料 20k|||
+data |ナタール|スワヒリ語|貴金属の製錬法>gvdb:MJsamK6aHb|||21日|工芸品 30k|NO.2|謹製ガフセイル|
+data |イニャンバネ|スワヒリ語|ロット(NO.13)|||27日|染料 20k|NO.1||
+data Section = アフリカ東部・インド [#africaeastandindia]
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|h
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|f
+data ||||RIGHT:||RIGHT:|CENTER:|CENTER:|CENTER:|c
+data |キルワ|スワヒリ語|香料秘伝>gvdb:iXjD11ZoFN|||22日|染料 20k|||
+data |ザンジバル|スワヒリ語|ジュエリーカット緑の書>gvdb:ZGb3oGTyha|||04日|染料 20k||特注兵員室|
+data |モンバサ|スワヒリ語|実用衣装縫製術・第2巻>gvdb:oa8E6qtgQj|||05日|染料 20k||特注マスト|
+data |マリンディ|スワヒリ語|ロット(NO.4)(400k毎)|||23日|染料 20k||謹製ムーンセイル|
+data |モガディシオ|スワヒリ語|おもてなし肉料理>gvdb:A5gE3Q60Ew|||06日|染料 20k||特注砲門|
+data |ソコトラ|アラビア語|香辛料を使ったスープ>gvdb:h7RgInmncz|||24日|美術品 30k||謹製ストームセイル|
+data |セイラ|アラビア語|ロット(NO.6)(500k毎)|||26日|美術品 30k|||
+data |マッサワ|アラビア語|アラブの神獣の像彫刻術>gvdb:N7CaUnXDcU|||08日|美術品 30k||特注ストームセイル|
+data |スエズ|アラビア語|香辛料を使ったスープ>gvdb:h7RgInmncz|||09日|美術品 30k||特注スカイセイル|
+data |ヤンブー|アラビア語|ロット(NO.13)(500k毎)|||日|鉱石 60k / 美術品 30k|NO.5||
+data |ジェッダ|アラビア語|特殊鉱石精錬の書>gvdb:jD26crBXxk|||27日|美術品 30k|||
+data |アデン|アラビア語|香料秘伝>gvdb:iXjD11ZoFN|||07日|美術品 30k||特注ストームセイル|
+data |ジョファール|アラビア語|ロット(NO.6)(500k毎)|||25日|美術品 30k|||
+data |マスカット|アラビア語|インド洋の名物料理集>gvdb:yQkjuS8NsZ|||10日|貴金属 60k|NO.4|特注マスト|
+data |ホルムズ|ペルシャ語|ジュエリーカット青の書>gvdb:V2haVbsaHJ|||11日|貴金属 60k|NO.4|特注砲門|
+data |マナーマ|アラビア語 / ペルシャ語|ロット(NO.13)(500k毎)|||日|織物 40k / 貴金属 60k|NO.4||
+data |バスラ|アラビア語 / ペルシャ語|インド洋の名物料理集>gvdb:yQkjuS8NsZ|||12日|貴金属 60k||謹製ストームセイル|
+data |ディヴ|インド諸語|ジュエリーカット赤の書>gvdb:NS0PwKkNbv|||13日|武具 30k|||
+data |ゴア|インド諸語|技能活用の覚書>Item/Consumer/alllist/Reinforcement#MemorandumOfSkillUtilization(50m毎)|||14日|武具 30k|||
+data |マンガロール|インド諸語|ロット(NO.13)(500k毎)|||25日|武具 30k|NO.6||
+data |カリカット|インド諸語|インド神話の彫刻術>gvdb:Y4gUpBjk64|150k||15日|武具 30k|NO.6||
+data |コチン|インド諸語|インド洋の名物料理集>gvdb:yQkjuS8NsZ|||16日|武具 30k|NO.6||
+data |セイロン|インド諸語|ジュエリーカット赤の書>gvdb:NS0PwKkNbv|||18日|武具 30k|||
+data |ポンディシェリ|インド諸語|インド民族衣装の縫製法>gvdb:Rwqfpb2ZjH|||17日|武具 30k|||
+data |マスリパタム|インド諸語|織物秘伝・紋様染の書>gvdb:DttB3qDMPE|||19日|武具 30k|||
+data |ヴィシャーカパトナム|インド諸語|ロット(NO.13)(500k毎)|||28日|嗜好品 40k / 武具 30k|NO.6||
+data |カルカッタ|インド諸語|職人のブーツ強化法>gvdb:dkH18Eo3xs|||20日|武具 30k|||
+data Section = カリブ・中米 [#carib]
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|h
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|f
+data ||||RIGHT:||RIGHT:|CENTER:|CENTER:|CENTER:|c
+data |ヴェラクルス|スペイン語 / マヤ諸語|豪商の自伝書>gvdb:gVm82BRWUx|80K||07日|香辛料 60k|NO.2||
+data |メリダ|スペイン語 / マヤ諸語|染料秘伝>gvdb:z1TDRMmk9x|||08日|香辛料 60k|NO.2||
+data |マラカイボ|スペイン語 / マヤ諸語|ロット(NO.11)|||10日|香辛料 60k|||
+data |ランバイェケ|ケチュア語|ロット(NO.10)(投資500kで確認)|||13日|香料 60k|||
+data |トゥンベス|ケチュア語|ロット(NO.10)(投資500kで確認)|||14日|香料 60k|||
+data |パナマ|マヤ諸語 / スペイン語?|アンデス衣装縫製法第1巻>gvdb:pwHapi8iIH|||15日|食料品 20k|||
+data |サンフアン|スペイン語 / マヤ諸語|カリブの衣服縫製法>gvdb:pzkTdtQkYK((500kの時と1Mの時に貰えました。))|||21日|火器 40k|NO.3||
+data |グァテマラ|ケチュア語|ロット(NO.10)(投資500kで確認)|||22日|香辛料 60k|||
+data |サントドミンゴ|スペイン語 / マヤ諸語|副官の航海記録(交易) ||50M毎|22日|火器 40k|NO.3||
+data |アカプルコ|スペイン語 / ケチュア語|ロット(NO.10)(投資500kで確認)|||23日|食料品 20k|NO.1||
+data |サンティアゴ|スペイン語 / マヤ諸語|秘伝・カリブ料理>gvdb:mFucc9zJDi|||23日|火器 40k|NO.3||
+data |ジャマイカ|スペイン語 / マヤ諸語|カリブの神獣の像彫刻術>gvdb:aLWAw96mXX|||24日|火器 40k||特注スカイセイル|
+data |ハワイ|||||25日|医薬品 20k|||
+data |ハバナ|スペイン語 / マヤ諸語|酒造秘伝・第2巻>gvdb:SyImwiJPLH|||25日|火器 40k|NO.3|特注兵員室|
+data |ヒバオア|オセアニア諸語|ロット(NO.14)(500k毎)|||28日|医薬品 20k|||
+data |ポルトベロ|スペイン語 / マヤ諸語|陸戦用小道具・調理の書>gvdb:msRoJ7h5jH|||28日|香辛料 60k||舷側水槽|
+data |トルヒーヨ|スペイン語|ロット(NO.11)(投資500kで確認)||イスパニア開拓地|N/A|N/A|N/A|N/A|
+data |グランドケイマン|英語|ロット(NO.11)(投資500kで確認)||イングランド開拓地|N/A|N/A|N/A|N/A|
+data |ウィレムスタッド|オランダ語|ロット(NO.11)||ネーデルラント開拓地|N/A|N/A|N/A|N/A|
+data |カイエンヌ|フランス語|ロット(NO.11)(投資500kで確認)||フランス開拓地|N/A|N/A|N/A|N/A|
+data |ペルナンブコ|ポルトガル語|ロット(NO.11)(投資500kで確認)||ポルトガル開拓地|N/A|N/A|N/A|N/A|
+data |カラカス|イタリア語|ロット||ヴェネツィア開拓地|N/A|N/A|N/A|N/A|
+data Section = 南米 [#americasouth]
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|h
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|f
+data ||||RIGHT:||RIGHT:|CENTER:|CENTER:|CENTER:|c
+data |バルパライソ|ケチュア語|ロット(NO.10)(投資500kで確認)|||10日|香料 60k|||
+data |コピアポ|ケチュア語|ロット(NO.10)(投資500kで確認)|||11日|香料 60k|||
+data |バイーア|ポルトガル語 / マヤ諸語|中南米の伝統料理>gvdb:m6hJE29xT6|||11日|香辛料 60k|||
+data |リマ|スペイン語 / ケチュア語|アンデスの特製料理集>gvdb:YvF3zD5rXV|||12日|食料品 20k||特注兵員室|
+data |リオデジャネイロ|ポルトガル語 / マヤ諸語|中南米の伝統料理>gvdb:m6hJE29xT6|||12日|香辛料 60k|||
+data |ブエノスアイレス|スペイン語 / マヤ諸語|陸戦用小道具・調理の書>gvdb:msRoJ7h5jH|||13日|香辛料 60k|||
+data |サンアントニオ|スペイン語 / マヤ諸語|銃器改造法>gvdb:y59gDcxjU2|||14日|香辛料 60k|||
+data Section = 東南アジア [#asiaeastsouth]
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|h
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|f
+data ||||RIGHT:||RIGHT:|CENTER:|CENTER:|CENTER:|c
+data |ダバオ|マラユ・タガログ語|ロット(NO.12)(500k毎)|||01日|家畜 20k||特注縫帆道具一式|
+data |マニラ|マラユ・タガログ語|ロット(NO.12)(500k毎)|||02日|家畜 20k||舷側水槽|
+data |ブルネイ|マラユ・タガログ語|ロット(NO.13)(500k毎)|||03日|家畜 20k||特注兵員室|
+data |ぺグー|タイ・ビルマ語|ロット(NO.12)(500k毎)|||04日|家畜 20k|NO.4||
+data |ディリ|マラユ・タガログ語|ロット(NO.12)(500k毎)|||05日|家畜 20k|NO.4||
+data |ジャンビ|マラユ・タガログ語|ロット(NO.13)(500k毎)|||06日|家畜 20k||特注ストームセイル|
+data |アンボイナ|オランダ語 / マラユ・タガログ語|ロット(NO.12)(500k毎)|||07日|織物 40k||舷側水槽|
+data |テルナーテ|オランダ語 / マラユ・タガログ語|ロット(NO.12)(500k毎)|||08日|雑貨 10k||特注縫帆道具一式|
+data |アチン|マラユ・タガログ語|ロット(NO.13)(500k毎)|||17日|家畜 20k|||
+data |サマライ|オセアニア諸語|ロット(NO.14)|||17日|医薬品 20k|NO.2||
+data |グアム|オセアニア諸語|ロット(NO.14)|||18日|医薬品 20k|||
+data |マラッカ|マラユ・タガログ語|東南アジア秘伝料理・海>gvdb:fz9FiQNdSC|||18日|家畜 20k|||
+data |パレンバン|マラユ・タガログ語|ロット(NO.13)(500k毎)|||19日|家畜 20k|||
+data |ジャカルタ|マラユ・タガログ語|東南アジア男性衣装縫製法>gvdb:WUaGQXYV9H|||20日|家畜 20k||特注砲門|
+data |スラバヤ|マラユ・タガログ語|ロット(NO.13)(500k毎)|||21日|家畜 20k|NO.4|特注縫帆道具一式|
+data |パタニ|タイ・ビルマ語|東南アジア秘伝料理・陸>gvdb:A7bTFkexC7|||22日|家畜 20k|||
+data |ロッブリー|タイ・ビルマ語|ロット(NO.12)(500k毎)|||23日|家畜 20k|||
+data |ヤーデイン|モン・クメール諸語|東南アジア女性衣装縫製法>gvdb:hhI9p1HeuX|||24日|家畜 20k|NO.4||
+data |クチン|マラユ・タガログ語|ロット(NO.13)(500k毎)|||25日|家畜 20k|NO.4|特殊拡張倉庫|
+data |バンジェルマシン|マラユ・タガログ語|ロット(NO.13)(500k毎)|||26日|家畜 20k|||
+data |マカッサル|マラユ・タガログ語|ロット(NO.13)(500k毎)|||27日|家畜 20k|||
+data |ルン|マラユ・タガログ語|ロット(NO.12)(500k毎)|||28日|家畜 20k|NO.4||
+data Section = オセアニア [#oceania]
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|h
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|f
+data ||||RIGHT:||RIGHT:|CENTER:|CENTER:|CENTER:|c
+data |カカドゥ|オセアニア諸語|オセアニア衣装縫製法>gvdb:JKCKuuVNar|25k||19日|医薬品 20k|NO.2||
+data |ホバート|オセアニア諸語|ロット(NO.14)(500k毎)|||20日|医薬品 20k|||
+data |ワンガヌイ|オセアニア諸語|オセアニア衣装縫製法>gvdb:JKCKuuVNar|25k||21日|医薬品 20k|||
+data |クガリ|オセアニア諸語|ロット(NO.14)(500k毎)|||26日|医薬品 20k|||
+data |ピンジャラ|オセアニア諸語|ロット(NO.14)(500k毎)|||27日|医薬品 20k|||
+data Section = 北米西岸 [#americanorthwest]
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|h
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|f
+data ||||RIGHT:||RIGHT:|CENTER:|CENTER:|CENTER:|c
+data |サンフランシスコ|北米諸語|ロット(NO.5)(500k毎)||サクラメントへ馬車で連絡可能|09日|調味料 20k / 嗜好品 40k|NO.1 / NO.4|特注マスト|
+data |タコマ|北米諸語|ロット(NO.5)(500k毎)|||10日|調味料 20k / 鉱石 60k|NO.5||
+data Section = 北米東岸 [#americanortheast]
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|h
+data |~都市名|~言語|~投資報酬|~レシピ売却額|~備考|~市長決定日|~仕入発注書|~お楽しみ箱|~造船素材|f
+data ||||RIGHT:||RIGHT:|CENTER:|CENTER:|CENTER:|c
+data |ボストン|英語|ロット(NO.5)(500k毎)||オマハへ馬車で連絡可能|21日|調味料 20k|NO.1||
+data End = Japanese wiki / Investment
+data Begin = English wiki / Special Shipbuilding  |  Records 8
+data Section = Introduction
+data This guide covers Special Shipbuilding (SSB), used both to build ships and to modify existing ships.
+data Section = Requirements
+data To build a ship using SSB you will need 3 things: Skill, Parts and Ducats. To build any ship requires the Shipbuilding skill, at the required rank. To build a ship with SSB you need the parts that go into that ship - there are 5 parts: Hull, Sail, Gunport and 1 or 2 additional parts. Study the various data about the ship you're trying to build to work out what parts are required. The [http://uwodbmirror.ivyro.net/eg/main.php UWO database] at ivyro.net is pretty good for what parts make what ships and skills.
+data Ship parts are classified as Small, Medium or Large, so you will see things like "Medium Row Boat" which is a hull used to make some standard-class galleys, or "Small Gaff sail" which is a type of sail used on light-class ships. Building a ship with SSB has one big advantage over buying from the yard or normal shipbuilding, you can "build-in" the first improvement (commonly called a "mod" in-game) for "free", producing a ship which is "1/5" (see the image above, which shows 5/5 - that ship has had 5 improvements out of 5 available).
+data To take a specific example: the popular Cruise Light Clipper (CLC) is made in Calicut using SSB. This ship cannot be bought direct from the yard, nor can it be built with normal shipbuilding (some ships can't be built with SSB, some can be both bought, built normally and built with SSB). In building a CLC it makes sense to add the Emergency Acceleration (EA) ship skill to it (skills are shown to the right of the improvements count in the image above). This can be done by including the correct parts in the build process. To build a CLC with EA would require:
+data #Medium Flush Deck Style Hull - the basic hull for this ship.
+data #Medium Gaff Sail - needed to give the ship EA skill.
+data #General Medium Gun port - this part is required, on this ship there is no point using a better one.
+data #Antifouling Paint - the other part needed to give the ship EA.
+data #optionally, add another part to increase some ship stat. Middle mast, for example, would add some H and V sail.
+data Once you have all the parts, you can present yourself to the Shipyard Master at Calicut, click the "Special Shipbuilding" button, then select "build ship", select your hull and you should see a list of ships which can be built. If you can't see the list, and your Shipbuilding rank is sufficient, then you will have to invest more money in the city. In some cases, the ship may still not show up if the city development is too low. For example it is currently impossible to build the Xebec Tug in the Gama server: it is only built in Aden and the city development is presently over 9000 too low.
+data To build the ship you click all the parts so that they are placed on the build ship menu, then proceed to build the ship as normal (selecting capacity, giving it a name etc.).
+data Here's an example with screenshots, of a ship I built today.
+data This is the menu from the Shipyard master after you click SSB and then "Build ship". It shows the kinds of ship you can build with the hull(s) in your inventory. Note the SB ranks are shown in orange. This is because my actual rank is R9+1.
+data {{-}}
+data The next menu after you select the hull you wish to use, showing the ships you can build with that hull and their base specs and price. I'm going to build the Xebec Cruiser. Notice there is no choice of hull material, all SSB builds are the same in this respect
+data {{-}}
+data This menu shows a build you can't do: I didn't include a gunport. SSB ship builds have to have a complete quota of parts - mods after building don't. In this case I'm adding a large storm sail which boosts H sail and wave res, the ship should then sail in storms (it doesn't as stock)
+data {{-}}
+data Now I added the gunport (in this case, a General Large Gun port is sufficient as it's not a battle ship), the Next button is now available. Notice the list of effects from the parts: this is a sum of effects - so the durability is getting some from the hull and some from the Improved rope. Normal success would hit around the midpoint of the range of values.
+data {{-}}
+data The final menu where you can set the capacity - this is the same as the normal ship building menu. Afer this you get the one where you name the ship and click "complete" to start the build.
+data {{-}}
+data One note of warning which applies both to this process and to later mods: never try to place 2 skills at once. Some skills require just one part to achieve - it's tempting to try for the "double" and get 2 for the price of one, but it doesn't work - and worse, there's no reliable way to say which skill will be applied, so you can waste parts and not achieve what you wanted.
+data Section = Improving ("modding") a ship with SSB
+data In addition to the process outlined above you can also make improvements to an existing ship using the SSB system. Most ships in the game can have 5 improvements. The process requires a Netmarble Cash-only item, the Special Shipbuilding Improvement Permit (SSIP). Anything between 2 and 10 permits are needed per mod, depending on the ship and how many mods it already has. Generally, higher level ships and higher level mods require more permits. The process is almost the same: you collect the required parts, then talk to the Shipyard Manager, select Custom Shipbuilding, and except this time, instead of selecting "build ship" you select the ship from your inventory which you intend to work on. Note, you can't mod the ship you're sailing, so you will need at least one other ship.
+data The differences in this process are 1) that you don't require a hull and 2) all parts are optional. You can make a mod which just adds 1 sail to increase speed, although this is a wasteful way to do it. Generally, you will make a mod to achieve the best effect you can. You also don't need the Shipbuilding skill yourself, you can fleet with a Shipbuilder near the yard and use their skill.
+data Here are a couple of screenshots from the mod process - I'm adding a second improvement to the Xebec Cruiser I made before:
+data The special shipbuilding menu where you select the ship you're going to improve. Note the 2 equipped ships at the top are greyed out. I've selected the ship I want to work on...
+data {{-}}
+data And here is the parts selection menu. I'm adding the parts for the EA skill, which for this ship are large gaff and antifouling paint. In addition I have another gunport (although that is now optional) and teak paneling. Although the original oak is stronger, teak is faster and this will be a ship for fast traveling not for fighting.
+data {{-}}
+data One major advantage in making mods is that, although mods have a required Shipbuilding rank just like building a ship, you can make mods requiring a rank up to 5 higher than your Shipbuilding rank. Thus if you are rank 7, for example, you can make mods which require up to rank 12. There is some thought that such modding "above" your normal rank may lead to more failures, although in my experience if there is an effect it is slight. This effect also seems to apply to SSB ship building, although I don't know if it is universal. I have personally built a R15 ship successfully with SSB, using my R9+1 rank. See screenhots above, showing the rank in orange. If it was within my normal rank, it's be white. If it's red, you can't do it, you'd have to fleet with a higher rank Shipbuilder.
+data "Failure" in a mod is represented by a low effect from the parts used: for example, a Painter rope offers increased turn rate, in the range 2-4. A normal success will add 3 turn, a fail adds just 2, while a great success adds 4. My experience is that failures are fairly rare and great successes even rarer!
+data Section = Optional skills
+data Every ship in the game has a short list (mostly of 3-5) "Optional skills" which can be added to the ship using SSB, either during the build process (as with that CLC described above) or in a mod. All ships are restricted to 2 optional skills, so you have to pick the 2 you most like! As mentioned above, study the data to see what parts are required. Sometimes, the parts are hard to find or they may not even be available, in which case that skill is currently also not available.
+data In modding any ship which will be armed it is good practice to add gunports, as these increase the available cannon spaces, which, in turn, will allow you more cargo space. For a pure trade ship which will never be equipped with cannons, adding gunports is a waste of money as you only get the benefit when fitting more than the minimum number of cannons.
+data Section = Original skills
+data In addition to the optional skills described, each ship can also have one (and one only) "Original skill". These are created through the "build original ship" process which is similar to SSB modding. The important difference is that you don't require those NC shop SSIB permits, instead you need one or more "Original ship permits" which you acquire from the Secretary in your national capital, in return for 200 Patriot awards. This makes it not exactly an easy process, but it does mean you don't need any NC.
+data Each ship has a much larger list of "Original skills" to choose from, although not all skills available can go on all ships, even as original skill. In each case, parts and permits are required. In the case of original skills there is no "boost" to your shipbuilding, if the requirement is R15 you need R15.
+data The other difference with Original skills is that at any time, you can replace the current skill on a ship, simply by doing the Original ship build process again, with different parts. This cannot be done with Optional skills.
+data Section = When it all goes wrong
+data If you set out to mod your new expensive ship and something goes wrong (it might be a failed mod, or maybe a mistake with parts leading to a poor outcome) there is a way to start over. This is another NC-only item, "Special Shipbuilding Dismantlement Techniques" and this allows the ship to be reset. This removes ALL the mods, and puts the ship back to 0/5. Obviously, not a cheap option - it's better to try to make sure the mods are right.
+data Section = Paneling
+data You've probably seen all the pretty-coloured "National" iron-plated ships. This is achieved with special coloured iron paneling (currently only sourced from treasure box etc) which is applied as one of the parts in a mod. Note that it makes subsequent mods considerably more expensive. For the ultimate effect, some people apply the paneling first, then use the dismantling permit described above, which resets the ship - however, the special hull material is NOT lost, so you can then start from 0/5 when making mods.
+data Section = Adding extra mods
+data Lastly, many ships can have additional mods added. As far as I know, no ship can have more than 2 additional mods. These extra mods are added at company colony shipyards, and require SSIB permits. A ship which was 5/5 can become 5/6 and even 5/7, allowing 2 more mods. There is, of course, a downside to this: it increases the ship's principal level by 5 - so for example, a level 52 Vaisseau (a battle type ship), if you added 1 extra mod, would become level 57 battle required. Adding 2 mods would make it level 62. Only the principal level requirement (adventure for an adventure-type ship, trade for a trade-type etc) is increased. Obviously, if a ship is already level 68, then you can't add mods as this would make it level 73, which would be above the (current) level cap.
+data Category:Guides
+data End = English wiki / Special Shipbuilding
+ref [1] artifact.00018.shared.world.port-position.txt | Japanese wiki / Town/Lisbon / page.title=Town/Lisbon, #q3693fda
+ref [2] https://www.gamecity.ne.jp/dol/sup_app/faqview?aid=611&c=a | Official FAQ 267, effects of town investment
+ref [3] artifact.00143.server.trade.port-investment.txt | English wiki / Special Shipbuilding / page.title=Special Shipbuilding, revision 120468
+ref [4] artifact.00143.server.trade.port-investment.txt | Japanese wiki / Investment / page.title=Investment, #je183239
+ref [5] artifact.00031.shared.catalog.fs-yard-profile.txt | Shipyard orders A-D, E-K, L-R and S-Z / all port_id, ship_id and structural_hull keys with order terms and provenance
 test PortInvestment_should_grant_lisbon_book_when_total_reaches_one_million
 test PortInvestment_should_preserve_other_cities_when_investing_in_lisbon
 test PortInvestment_should_reject_amount_when_wallet_is_short
+test PortInvestment_should_combine_contributions_when_two_captains_invest_in_one_port
+test PortInvestment_should_credit_each_deposit_once_when_two_captains_invest_and_one_retries
+test PortInvestment_should_publish_one_point_when_two_contributions_total_one_thousand

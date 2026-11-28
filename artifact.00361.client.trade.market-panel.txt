@@ -2,7 +2,8 @@ status undone
 depends client.session.join, client.art.wheat-icon, server.trade.settle-cargo
 fact The English command table includes Buy and assigns a separate record to the neighboring Sell action. [1]
 rule Select buy or sell and an available good. Display the current quote, maximum, quantity, total and labeled icon. Disable confirmation for an expired quote or a count outside the quoted bound. Display a completed trade only on receipt.
-ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/command.jsonl | English block 4, record 77
+data Evidence 1 = command.jsonl / English block 4, record 77
+ref [1] artifact.00316.shared.catalog.activity-guide.txt | US client / command / English block 4, record 77
 test MarketPanel_should_show_78_when_two_wheat_are_quoted_at_39
 test MarketPanel_should_disable_sale_when_quantity_exceeds_owned_units
 test MarketPanel_should_refresh_quote_when_server_reports_stale_version

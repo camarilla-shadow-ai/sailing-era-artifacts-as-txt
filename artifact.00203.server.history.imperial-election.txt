@@ -2,6 +2,7 @@ status undone
 depends server.history.world-clock
 fact The guide describes Frankfurt candidates, ducat support and policies of the winning emperor. [1]
 rule During an open election record each funded contribution against one active candidate. At close tally the stored support, publish the winner and activate only that candidate's policy set for the term. Use an announced tie policy.
-ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 34
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 34
+ref [1] artifact.00316.shared.catalog.activity-guide[3].txt | US client / voyage_guide / English block 4, record 34
 test ImperialElection_should_activate_winning_policy_when_election_closes
 test ImperialElection_should_reject_support_when_ballot_has_closed

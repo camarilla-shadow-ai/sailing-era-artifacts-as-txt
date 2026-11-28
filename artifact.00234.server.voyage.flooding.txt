@@ -2,6 +2,7 @@ status undone
 depends server.ship.repair-damage
 fact Flooding reduces speed. The guide lists a hand bucket and drainage pump among remedies. [1]
 rule Apply the configured flooding tier to effective speed and hull wear. An eligible pump action or bucket clears that condition. Removing flooding leaves existing hull damage for the repair service.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Unusual, #m9b571e5 flooding rows
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Unusual, #m9b571e5 flooding rows
+ref [1] artifact.00458.server.combat.temporary-impairment.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5 flooding rows
 test Flooding_should_restore_speed_when_flooding_is_cleared
 test Flooding_should_preserve_hull_damage_when_bucket_is_used

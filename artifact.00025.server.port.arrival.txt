@@ -2,8 +2,10 @@ status undone
 depends server.voyage.sailing-leg
 fact English city IDs 1 and 2 identify Seville and Lisbon respectively. [1] [2]
 rule Dock at a requested port only when the current position is inside its authored approach radius and the captain has entry rights there. Set the dock location and stop sailing. Refusal returns the failed distance or permit check and preserves position.
-ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/city.jsonl | English block 4, record 1
-ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/city.jsonl | English block 4, record 2
+data Evidence 1 = city.jsonl / English block 4, record 1
+data Evidence 2 = city.jsonl / English block 4, record 2
+ref [1] artifact.00300.shared.catalog.port-directory.txt | US client / city / English block 4, record 1
+ref [2] artifact.00300.shared.catalog.port-directory.txt | US client / city / English block 4, record 2
 test Arrival_should_dock_in_seville_when_inside_permitted_approach
 test Arrival_should_reject_remote_dock_when_outside_radius
 test Arrival_should_refuse_entry_when_permission_is_missing

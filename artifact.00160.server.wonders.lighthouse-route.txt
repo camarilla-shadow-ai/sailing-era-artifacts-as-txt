@@ -3,10 +3,278 @@ depends server.progression.port-permit, server.quest.clue-sequence
 fact The Japanese guide dates a change to 2020-08-18 that reduces the initial prerequisite to the Indian Ocean permit. [1]
 fact The English guide describes a relic prerequisite. The Japanese August 2020 update instead starts the event at the home port official with an Indian Ocean permit. [2] [3]
 rule Use the updated Japanese access profile. After the official and Ibn introduction, collect the Tunis, Naples and Cairo testimony in any order and return to Ibn. Open the approach northwest of Alexandria only for the eligible captain.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Tradition, #m5cbcfc4
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Tradition, #m5cbcfc4
+data Evidence 3 = pages.sqlite3 / page.title=Sea of Wonders, revision 122525, #Introduction
+data Evidence 4 = gvo.2026-11-26.sqlite3 / page.title=Tradition, #Alexandria
+data Begin = Japanese wiki / Tradition  |  Records 24
+data Section = 伝承航路 [#Tradition]
+data #Contents
+data -オンラインマニュアル>http://dol.gamecity.ne.jp/dol/start/manual/chap16-007.htm
+data -トレジャーハント>TreasureHunt
+data Section = 概要 [#kc3d1ef3]
+data >失われた何かを発見するため、幻ともされる「不思議な海域」を見つけ出し、伝承となった航路を探索しましょう。
+data >輝く丘などのトレジャーを発見している、または上位のガナドールを一定数討伐しているなどの条件を満たした状態で、~
+data 本拠地の出航所役人に話しかけると、伝承航路を求めるためのイベントが始まります。
+data Section = 情報を集める [#b8230c3a]
+data -上記のイベントを完了させ、アレクサンドリアにいるNPC「イブン」に話しかけると、「不思議な海域」の情報を得られるようになります。
+data -各地で情報を集め、イブンに再び話しかけると、「不思議な海域」に入れるようになります。
+data Section = 不思議な海域 [#c1fc1f52]
+data -「東地中海」に現れる入口から、「不思議な海域」に移動します。
+data -不思議な海域は4つの層で構成されており、それぞれの層に次の層へ移動する光る物体（右の写真）があります。~
+data これを調査すると、次の層に移動します。
+data -4つ目の層にたどり着くと、失われた何かを発見でき、その後、不思議な海域を脱出します。
+data --「不思議な海域」の航行には、制限時間があります。制限時間を過ぎると、元の「東地中海」の入口まで戻されます。
+data --「アイテム使用」の下の「不思議な海域から離脱する」を押すと、制限時間内でも脱出できます。
+data --「不思議な海域」では海事レベル0〜１までの非戦艦隊もNPC艦隊に強襲されます。
+data -- アレクサンドリア大灯台 制限時間:30min、ロードス島の巨像 制限時間:45min
+data Section = 不思議な遺物が描かれた紙片 [#vde06c43]
+data -不思議な海域の各層には調査できるものがあり、調査すると「塔が描かれた紙片」などの不思議な遺物が描かれた紙片や、~
+data イブンたち探求者の持つ特殊な生産レシピの材料などを獲得できることがあります。
+data -入手した不思議な遺物が描かれた紙片は、イブンたち探求者に話しかけると、別のアイテムに交換できます。
+data Section = 獅子の形をした遺物 [#fb258ff2]
+data -不思議な海域には、「獅子の形をした遺物」が存在していることがあります。
+data -この遺物も調査の対象であり、調査の順番によっては謎の手がかりを得られます。
+data -手がかりを入手していると、次の階層移動時に幻獣が潜む階層に迷い込む場合があります。
+data Section = 前提 [#m5cbcfc4]
+data -%%前提1(検証中)%%~
+data %%どれか一つを発見%%
+data |テーマ|レリック|必要スキル|場所|備考|h
+data |輝く丘|エルドラド|探索15、財宝鑑定17、宗教学13|リマ北東奥地||
+data |財宝伝説|エルドラド|財宝鑑定14、探索12、視認10|リマ北東奥地||
+data |古の都|空中庭園|考古学13、財宝鑑定9、探索11|ユーフラテス川上流奥地|テーマ開始に 要:時を知る者(紀元前)|
+data |東洋の秘境|桃源郷|財宝鑑定14、探索12、中国語|重慶南西奥地||
+data -%%前提2（要検証）（非必要）%%
+data %%上級ガナドール七体撃破%%
+data -2020/8/18アップデートより、前提は「インド洋」の入港許可のみ
+data Section = 攻略 [#q3a1cc62]
+data +各国本拠地出航所役人or案内人(出身サーバーのみ 前提要検証)
+data +アレクサンドリア イブン（必ず2回話すこと)~
+data +以下3人順不同（必ず2回話すこと)
+data ++チュニス 銀行横 職人風の男
+data ++ナポリ 門番横 若い商人
+data ++カイロ 道具屋横 壮年の男性
+data +アレクサンドリア イブン
+data +アレクサンドリア北西洋上 不思議な海域
+data +不思議な海域 最深部(3つ目のマップをクリア)
+data +発見物(伝承) アレクサンドリア大灯台
+data +アレクサンドリア イブン
+data Section = 不思議な海域で獲得できるアイテム [#if5334c4]
+data |破れた帆|壊れた大砲|割れた装甲|怪しい泥|
+data |風化した帆|風化した大砲|風化した装甲|塔が描かれた紙片|
+data |奇妙な帆|奇妙な大砲|奇妙な装甲||
+data Section = 普段と異なる珍しい海域で獲得できるアイテム [#Rare]
+data |女神アテナの聖木|大獅子の牙|象頭神ガネーシャの加護|光輝の耳飾り(頭装備 耐久100 変装20 攻撃力10 防御力20 生態調査+2 考古学+2 探索+3 名声5000)|
+data |帰還の風|撤収の煙玉*5個|アカンサス|古代の帽子(頭装備 耐久40 防御力10 行軍+1 補給+1 名声5000)|
+data Section = 塔が描かれた紙片と交換できるアイテム(ランダム) [#i641fc1b]
+data |名匠の仕立て道具*10、名工の修復道具*10、副官能力育成法、高級上納品(大型船用)*3 / 女神フレイヤの神酒*3、魔人ロキの杯*3、雷神トールの雷、天馬の羽根 / 大灯台の鉞(斧 耐久度100 変装度20 攻撃力90 防御力30 剣術+2 突撃+2 銃撃+2) / 大灯台の耳飾り(頭装備 耐久80 変装20 攻撃力5 防御力10 生態調査+2 考古学+2 探索+3)|
+data Section = ケートス [#i2e23141]
+data -
+data Section = 群青のケートス [#ca1525d5]
+data -
+data Section = 前提 [#db19ed70]
+data アレクサンドリア大灯台発見を報告後、自動的に開始。
+data >アレクサンドリア大灯台を前提1で開始した場合、下記の内いずれか一つの発見が必要。
+data |テーマ|レリック|必要スキル|場所|備考|h
+data |グリモワール|ヘルメス主義|探索9、宗教学11、財宝鑑定7|ヤッファ郊外|エメラルドタブレット|
+data |アトランティスの滅亡|ポセイドンの怒り|宗教学1、探索3、考古学5|ラビュリントス|アリアドネの糸玉|
+data >上記前提を満たさずにアレクサンドリア大灯台発見をイブンに報告した場合は、上記前提レリックを発見後~
+data 不思議な海域に進入できない状態でイブンに話しかけるとムルシドを紹介してもらえる。
+data >上記前提レリックを発見したが、不思議な海域に進入できる（測量MAPに黄色い☆マークが表示されている）状態の場合は、~
+data 不思議な海域から離脱するか、または改めてイブンにアレクサンドリア大灯台発見を報告するとイベントが再開される。
+data %%要検証%%
+data %%ガナドールを一定数討伐した場合の条件%%
+data Section = 攻略 [#yaa876ad]
+data +アレクサンドリア イブン(前提要検証)~
+data +カンディア ムルシド(1.をやらなくても進行できる場合あり。要検証)
+data +以下3人順不同（必ず2回話すこと)
+data ++ベンガジ 交易所横 恰幅のいい男
+data ++アテネ 造船所から西、ラ・ヴァレッテ邸北西 神経質そうな男
+data ++ファマガスタ 酒場横 頑固そうな男
+data +カンディア ムルシド（必ず2回話すこと)
+data +カンディア洋上東北東 不思議な海域
+data +不思議な海域 最深部(3つ目のマップをクリア)
+data +発見物(伝承) ロードス島の巨像
+data +カンディア ムルシド
+data Section = 不思議な海域で獲得できるアイテム [#xe13b148]
+data |破れた帆|壊れた大砲|割れた装甲|怪しい泥|
+data |風化した帆|風化した大砲|風化した装甲|巨像が描かれた紙片|
+data |異質な布地|異質な砲身|異質な装甲|伝承の鍵杖>TreasureHunt/古地図にまつわる伝承(トレード不可)|
+data Section = 普段と異なる珍しい海域で獲得できるアイテム [#Rare]
+data |女神アテナの聖木|大獅子の牙|象頭神ガネーシャの加護|光輝の耳飾り(頭装備 耐久100 変装20 攻撃力10 防御力20 生態調査+2 考古学+2 探索+3 名声5000)|
+data |帰還の風|撤収の煙玉*5個|松明|古代の服(体装備 耐久40 防御力25 工芸品取引+1 保管+1 名声5000)|
+data Section = 巨像が描かれた紙片と交換できるアイテム(ランダム) [#s11f5d63]
+data |名匠の仕立て道具*10、名工の修復道具*10、副官能力育成法、高級上納品(大型船用)*3 / 女神フレイヤの神酒*3、魔人ロキの杯*3、雷神トールの雷、天馬の羽根 / 記憶の踏破者の帽子(耐久度80 正装度10 変装度10 防御力15 視認+2 財宝鑑定+2 天文学+1) / 記憶の踏破者のコート(耐久度80 正装度10 変装度10 防御力50 生存+2 開錠+2 罠+2)) / 記憶の踏破者のブーツ(耐久度80 正装度10 変装度10 防御力10 回避+2 行軍+2 補給+1)|
+data Section = リヴァイアサン [#m3dd1c29]
+data -
+data Section = 灼熱のリヴァイアサン [#b258be54]
+data -
+data Section = 敵NPC [#Enemy]
+data -上納品使用不可、太陽の護符等のアイテムは効きません
+data |CENTER:艦隊|CENTER:構成|CENTER:獲得交易品|CENTER:獲得アイテム|h
+data |BGCOLOR(#FFDDDD):||||c
+data |略奪者|サティスファクション*5|-|-|
+data |放浪者|幽霊船*5|-|-|
+data |襲撃者|？？？(古代ガレー船)*5|-|-|
+data Section = 産業革命都市 溶鉱炉 [#odc06965]
+data |CENTER:レシピ名|CENTER:必要 / 生産 / ランク|CENTER:材料1|CENTER:材料2|CENTER:材料3|CENTER:生産物|CENTER:備考|h
+data |RIGHT:BGCOLOR(#FFDDCC):|RIGHT:BGCOLOR(#FFEEFF):|BGCOLOR(#FFEED9):|BGCOLOR(#FFEED9):|BGCOLOR(#FFEED9):|BGCOLOR(#FFFFFF):||c
+data |灯火設置台の製法|鋳造12 / 航行技術10|鋼50|コークス50|怪しい泥20|灯火設置台||
+data |対幻獣対策室の製法|鋳造12 / 兵器技術10|鋼50|コークス50|怪しい泥20|対幻獣対策室|~|
+data Section = アレクサンドリア イブン(要:アレクサンドリア大灯台の報告) [#u45cf51d]
+data |CENTER:レシピ名|CENTER:必要 / 生産 / ランク|CENTER:材料1|CENTER:材料2|CENTER:材料3|CENTER:生産物|CENTER:備考|h
+data |RIGHT:BGCOLOR(#FFDDCC):|RIGHT:BGCOLOR(#FFEEFF):|BGCOLOR(#FFEED9):|BGCOLOR(#FFEED9):|BGCOLOR(#FFEED9):|BGCOLOR(#FFFFFF):||c
+data |優等ステイスル製法|縫製15|メインローヤルステイスル|奇妙な帆5|特殊加工ロープ|優等ローヤルステイスル|耐久度70 縦帆+25 横帆+17|
+data |優等スル製法|縫製15|メイントップローヤルスル|奇妙な帆5|特殊加工ロープ|優等トップローヤルスル|耐久度70 縦帆+22 横帆+27|
+data |優等フルリグドセイル製法|縫製15|メインフルリグドセイル|奇妙な帆5|特殊加工ロープ|優等フルリグドセイル|耐久度70 縦帆+26 横帆+29 旋回-1|
+data |特殊セラフィム砲18門|鋳造15|セラフィム砲12門|奇妙な大砲5|修理道具一式|特殊セラフィム砲18門|耐久度80 最大貫通力1098 / 射程500 弾速7 炸裂3 装填4|
+data |特殊エクスプローダー18門|鋳造15|エクスプローダー砲10門|奇妙な大砲5|修理道具一式|特殊エクスプローダー18門|耐久度85 最大貫通力450 / 射程510 弾速7 炸裂7 装填2|
+data |特殊ハイペリエ砲18門|鋳造15|ハイペリエ砲10門|奇妙な大砲5|修理道具一式|特殊ハイペリエ砲18門|耐久度80 最大貫通力1260 / 射程600 弾速9 炸裂1 装填3|
+data |特殊キャノン砲18門|鋳造15|キャノン砲6門|奇妙な大砲5|修理道具一式|特殊キャノン砲18門|耐久度70 最大貫通力1854 / 射程300 弾速8 炸裂2 装填1|
+data |特殊カロネード砲18門|鋳造15|カロネード砲6門|奇妙な大砲5|修理道具一式|特殊カロネード砲18門|耐久度70 最大貫通力1350 / 射程380 弾速10 炸裂4 装填4|
+data |特殊ヴォルカン砲18門|鋳造15|ヴォルカン砲8門|奇妙な大砲5|修理道具一式|特殊ヴォルカン砲18門|耐久度70 最大貫通力1350 / 射程490 弾速7 炸裂7 装填4|
+data |特殊シュミネ砲18門|鋳造15|シュミネ砲8門|奇妙な大砲5|修理道具一式|特殊シュミネ砲18門|耐久度70 最大貫通力1260 / 射程580 弾速8 炸裂7 装填5|
+data |特殊鋼板の製造|鋳造15|強化鋼の板金1|奇妙な装甲5|修理道具一式|特殊鋼板|耐久度80 装甲+16 航行速度-14|
+data |特殊圧延鋼板の製造|鋳造15|特殊鋼板|強化鋼の板金2|奇妙な装甲3|特殊圧延鋼板|耐久度80 装甲+17 航行速度-16|
+data |特殊硬化鋼板の製造|鋳造15|特殊鋼板|強化鋼の板金3|奇妙な装甲2|特殊硬化鋼板|耐久度80 装甲+18 航行速度-18|
+data |海獣を模した衣服の製法|縫製16|プラチナ鉱石4|なめし革50|魚に似た幻獣の遺物8|海獣のローブ|耐久度100 変装度30 防御力60 / 速射+2 貫通+2 砲術+2 / 装備効果:幻獣攻撃時船員減少抑制(R5)|
+data |海獣を模した帽子の製法|縫製16|プラチナ鉱石4|最高級毛皮50|魚に似た幻獣の遺物6|海獣のフード|耐久度100 変装度10 防御力10 / 操舵+1 漕船+2 / 装備効果:航行速度上昇(R4)|
+data |海獣を模したブーツの製法|縫製16|プラチナ鉱石4|毛織生地50|魚に似た幻獣の遺物5|海獣のブーツ|耐久度100 攻撃力10 防御力15 / 航行技術+1 管理技術+1 回避+2 / 装備効果:行動力減少抑制(R5)|
+data |海獣を模した槍の製法|鋳造16|プラチナ鉱石4|鋼50|魚に似た幻獣の遺物7|海獣の魔槍|耐久度100 攻撃力75 / 機雷敷設+2 弾道学+2 水平射撃+2 / 装備効果:機雷ダメージ上昇(R5)|
+data |海獣の船装材の製法|工芸15|プラチナ鉱石5|魚に似た幻獣の遺物10|加工鉄材|幻鱗装材|材質強化:幻鱗 耐久力強化 0〜+20 / 船タイプ:すべて / 船サイズ:小型/中型/大型|
+data |海獣の牙模型の製法|工芸15|プラチナ鉱石2|大理石50|魚に似た幻獣の遺物2|海獣の牙 ||
+data |海獣の旗の製法|工芸15|綿生地50|プラチナ鉱石3|魚に似た幻獣の遺物5|海獣の旗||
+data |イスパニア軍鱗材の製法|工芸16|強化鋼の板金50|イスパニア軍公用装材|幻鱗装材|イスパニア軍公用鱗材||
+data |ポルトガル軍鱗材の製法|工芸16|強化鋼の板金50|ポルトガル軍公用装材|幻鱗装材|ポルトガル軍公用鱗材||
+data |ヴェネツィア軍鱗材の製法|工芸16|強化鋼の板金50|ヴェネツィア軍公用装材|幻鱗装材|ヴェネツィア軍公用鱗材||
+data |フランス軍鱗材の製法|工芸16|強化鋼の板金50|フランス軍公用装材|幻鱗装材|フランス軍公用鱗材||
+data |ネーデルラント軍鱗材の製法|工芸16|強化鋼の板金50|ネーデルラント軍公用装材|幻鱗装材|ネーデルラント軍公用鱗材||
+data |イングランド軍鱗材の製法|工芸16|強化鋼の板金50|イスパニア軍公用装材|幻鱗装材|イングランド軍公用鱗材||
+data |オスマントルコ軍鱗材の製法|工芸16|強化鋼の板金50|オスマントルコ軍公用装材|幻鱗装材|オスマントルコ軍公用鱗材||
+data |神聖ローマ帝国軍鱗材の製法|工芸16|強化鋼の板金50|神聖ローマ帝国軍公用装材|幻鱗装材|神聖ローマ帝国軍公用鱗材||
+data |スウェーデン軍鱗材の製法|工芸16|強化鋼の板金50|スウェーデン軍公用装材|幻鱗装材|スウェーデン軍公用鱗材||
+data |夜戦用鱗材製法|工芸16|強化鋼の板金*50|特殊船塗料*2|祝典用鱗材|夜戦用鱗材||
+data |祭礼用鱗材製法|工芸16|強化鋼の板金*50|特殊船塗料*2|貴賓用鱗材|祭礼用鱗材||
+data |儀典用鱗材製法|工芸16|強化鋼の板金*50|特殊船塗料*2|祝典用鱗材|儀典用鱗材||
+data Section = カンディア ムルシド [#c944a777]
+data |CENTER:レシピ名|CENTER:必要 / 生産 / ランク|CENTER:材料1|CENTER:材料2|CENTER:材料3|CENTER:生産物|CENTER:備考|h
+data |RIGHT:BGCOLOR(#FFDDCC):|RIGHT:BGCOLOR(#FFEEFF):|BGCOLOR(#FFEED9):|BGCOLOR(#FFEED9):|BGCOLOR(#FFEED9):|BGCOLOR(#FFFFFF):||c
+data |闘士のナックルガード製法|縫製15|皮革10|革ひも5|異質な布地5|闘士のナックルガード|耐久度50 変装度10 / 攻撃力5 防御力10 / 防御+2 戦術+1 収奪+1|
+data |闘士のレッグガード製法|縫製15|皮革10|革ひも5|異質な布地5|闘士のレッグガード|耐久度50 変装度10 / 攻撃力5 防御力10 / 突撃+2 戦術+1 収奪+1|
+data |強化火炎放射器・改製法|鋳造15|ステンレス鋼80|重油80|異質な砲身5|強化火炎放射器・改|火力220 射程500 / 射程範囲:普通 放熱速度10 / 搭載制限:すべて / 付加効果:白兵戦妨害|
+data |船首セイカー砲・改製法|鋳造15|船首セイカー砲|奇妙な大砲4|異質な砲身4|船首セイカー砲・改||
+data |船首カロネード砲・改製法|鋳造15|船首カロネード砲|奇妙な大砲4|異質な砲身4|船首カロネード砲・改||
+data |船首・メテオーラ砲・改製法|鋳造15|船首メテオーラ砲|奇妙な大砲4|異質な砲身4|船首メテオーラ砲・改|貫通力+24 射程+20|
+data |船首エンジェル砲・改製法|鋳造15|船首エンジェル砲|奇妙な大砲4|異質な砲身4|船首エンジェル砲・改||
+data |船尾セイカー砲・改製法|鋳造15|船尾セイカー砲|奇妙な大砲4|異質な砲身4|船尾セイカー砲・改||
+data |船尾カロネード砲・改製法|鋳造15|船尾カロネード砲|奇妙な大砲4|異質な砲身4|船尾カロネード砲・改||
+data |船尾・メテオーラ砲・改製法|鋳造15|船尾メテオーラ砲|奇妙な大砲4|異質な砲身4|船尾メテオーラ砲・改|貫通力+30 射程+20|
+data |船尾エンジェル砲・改製法|鋳造15|船尾エンジェル砲|奇妙な大砲4|異質な砲身4|船尾エンジェル砲・改||
+data |特殊鋼板・改製法|鋳造15|特殊鋼板|奇妙な装甲1|異質な装甲3|特殊鋼板・改|耐久度80 装甲15 航行速度-13|
+data |特殊圧延鋼板・改製法|鋳造15|特殊圧延鋼板|奇妙な装甲1|異質な装甲3|特殊圧延鋼板・改|耐久度70 装甲16 航行速度-13|
+data |特殊硬化鋼板・改製法|鋳造15|特殊硬化鋼板|奇妙な装甲1|異質な装甲3|特殊硬化鋼板・改|耐久度70 装甲17 航行速度-15|
+data |特大ラム・改製法|工芸15|特大ラム|奇妙な装甲5|異質な装甲5|特大ラム・改|耐久度90 衝突攻撃7|
+data |海竜のヒレ模型の製法|工芸15|竜血50|プラチナ鉱石5|幻獣の遺物10|海竜のヒレ|船デコ|
+data |海竜の牙模型の製法|工芸15|プラチナ鉱石5|大理石50|幻獣の遺物2|海竜の牙|~|
+data |海竜の旗の製法|工芸15|綿生地50|プラチナ鉱石5|幻獣の遺物5|海竜の旗|~|
+data |海竜を模した鎧の製法|鋳造15|プラチナ鉱石5|強化鋼の板金10|幻獣の遺物50|海竜のメイル|耐久度100 正装度10 変装度30 防御力65 / 貫通+2 弾道学+2 砲術+2 / 装備効果:幻獣攻撃時船員減少抑制(R7)|
+data |海竜を模した冠の製法|鋳造15|プラチナ鉱石3|強化鋼の板金5|幻獣の遺物40|海竜のサークレット|耐久度100 防御力10 / 操舵+1 漕船+2 / 装備効果:幻獣衝突時防火・防水対策(R1)|
+data |海竜を模したブーツの製法|鋳造15|プラチナ鉱石2|強化鋼の板金3|幻獣の遺物30|海竜のグリーヴ|耐久度100 防御力10 / 修理+1 外科医術+2 回避+1 / 装備効果:航行速度上昇(R5)|
+data End = Japanese wiki / Tradition
+data Begin = English wiki / Sea of Wonders  |  Records 7
+data Section = Credits
+data Info copied from yviro.
+data Thanks to Guilder for writing this guide, with info from Padda for Artisan NPC's name, Alrn for the recipe entries, MarcoS for the plunder info, and GFriend for taking Guilder on a first trip to the Sea of Wonders.
+data Section = Introduction
+data Beginning Steps
+data #Indian Ocean port permit (at minimum; some of the 1-C possible steps require port permit of W. Coast of Latin America or East Asia)
+data #Completion of a national story chapter depending on your nation. This step may actually be put off until later; I'm told it's more to do with opening the Mina storyline and not strictly necessary to access the Sea of Wonders. If that's wrong, please do mention it in a reply below. The chapters, just to be safe, are:
+data ##England: Chapter 11 -- "A Weakened Navy" completed
+data ##Portugal: Chapter 8 "A Letter to the North Sea" begun
+data ##Spain: Chapter 5 "17 Long Years Ago" completed
+data ##The Netherlands: Chapter 8 "Increasing the Pressure" completed
+data ##France: Chapter 5 "The Devil's Shadow" completed ("Non-war allowed")
+data ##Venice: Chapter 7 "An Ostentatious Banquet" completed
+data ##Ottoman: None. Because no storyline for you!
+data #To complete one of a few specific Treasure Hunt relic quest. The options are:
+data ##Shining Hill Shining Hill - El Dorado
+data ##Treasure Legends Treasure Legends - El Dorado
+data ##The Lost City The Lost City - Hanging Gardens of Babylon
+data ##A Mysterious Land of the East A Mysterious Land of the East - Peach Blossom Spring
+data Remember you really only need the 3rd skill listed to accept a quest if -- and I stress the word 'if' -- you can fleet with others doing the same TH who have the required ranks. Boost equips/translation items work for quest acceptance/completion if needed. Also, you only need ONE of the listed relics, not all of them, thankfully.
+data Once you've done all of that, take the following steps.
+data # Talk to Port Official (major capital player city, doesn't have to be your own) -- doing so triggers a cutscene with Ibn and Mina.
+data # Talk to Ibn in Alexandria twice -- he's not far from the Harbor entrance; when looking for him, keep in mind players will be crowded around him.
+data # Go and talk twice with:
+data ##Artisan looking man in Tunis, by the bank
+data ##Young Merchant in Naples, close to the Gatekeeper
+data ##Middle-aged Man in Cairo, next to the item shop
+data # Talk to Ibn in Alexandria again, once.
+data At this stage, the entry point to the Sea of Wonders should appear northwest of Alexandria. Look for a swirling blue cloud, similar to the cloudbank found at the entrance to Atlantis (if you've ever seen it).
+data Section = Mysterious Waters
+data The seas are a mysterious place indeed, but none quite like this fabled realm. The Sea of Wonders is like a water-bound dungeon -- there are treasure boxes to loot, enemies roaming about, multiple floors, and oh yes, a timer. While in the dungeon, consumption of Water/Food and decrease of Equipment Durability will not occur. Consumption of coal for steam engines is currently untested. Key points:
+data # You have a set period of time to investigate the Sea of Wonders before being kicked out -- 45 minutes if you enter solo, 30 real life minutes in a fleet of 2 or more. The timer located at the top-center of your screen helps you track how long you have left.
+data # You and your fleet members (if any) will be set at randomly generated positions on each level. So while 5 of you may enter the Sea of Wonders in a fancy 'V' formation, you'll each appear at different points on the map each time you move to the next level -- I suggest using party chat to coordinate and report your locations to one another while treating the Survey map as a compass, with four cardinal directions of North-South-East-West.
+data # Surveying skill is essential to surviving in here and finding your way around, so be sure you have that, or an item which mimics it. The actual skill is probably better since higher ranks mean it won't wear out as quickly.
+data # On the Surveying map, you will see icons. Their legend is as follows:
+data ## Red treasure chest icon -- Mysterious Objects, which contain treasure. They're covered under 2-F.
+data ## Star icon -- this is the exit to the current level. This changes locations every run, so don't expect it to always be where you recall seeing it last time.
+data ##An important note about the exit is that any member of your fleet can activate it. It only takes a single inspection to confirm activation, so it's advised to have one member of your fleet camp by the exit and wait for when the rest of your fleet has collected as much treasure as you can to speed up transition to the next level.
+data # Caution/High Lookout skills are not needed to avoid invisible enemy ambushes as there are none. Visible enemies are another story as three types of NPC ships can be found, and you often can't see them waiting in the fog until you're already in battle range. They are:
+data ## Wanderer -- -- x5 Ghost Ship-type ship; being ghosts, magic items like Amulet of the Sun will do little damage.
+data ## Assailant -- x5 Ancient Galley-type ship; reportedly AoS does okay damage to them as they are not ghosts.
+data ## Plunderers -- x5 Satisfaction-type ship; AoS is thought to do okay damage to them as they are not ghosts.
+data ## MarcoS has reported no item/trade good/ducat plunder from one of these fleets, and JP-wiki shows no drops from them either. Alrn reports: "If you somehow got defeated by the fleet, your ship durability (not the ship maximum dura) and crew will be restored, but you will back to your previous spawn location, so that's pretty annoying considering all the trouble to sailing through the narrow paths and chests. I don't know if you can get plundered, but it won't take much time for you to get shipwrecked because the fleet keeps attacking you with cannon." Troublingly, blue-flag no-attack items are said to not work while in SoW, and Ceasefire/Tribute items will not cancel the battle with any of the above fleets either. Pay very close attention to your surroundings and try to avoid these hinderances as best you can.
+data # Treasure box icons appear on your map. These are Mysterious Objects which represent, surprise surprise, treasure. They may appear as anything from sunken towers, to rotted titan statues, to shipwrecks -- get close enough and you can click on them to open said boxes for neat items. Available drops are:
+data {{:Broken Cannon|}} {{:Ripped Sails|}} {{:Broken Armour|}} {{:Weathered Cannon|}} {{:Weathered Sail|}} {{:Weathered Armour|}} {{:Strange Cannon|}} {{:Strange Sail|}} {{:Strange Armouring|}} {{:Paper Fragment with a Tower|}}
+data Arguably one of the best rewards is the Paper Fragment, which can later be turned in to Ibn for very nice (but random) rewards detailed under its article page. The Strange series are also sought after as they can be used to create nice new ship equipment. Be careful though; sometimes Objects will spawn just outside of your sailing range, and certain ones can be difficult to get close to without becoming stuck.
+data Section = Additional info
+data # Access to the next floor is designated by a star icon on the map. I'm unsure as to whether or not only fleet admirals can activate it; if not, try to have a player wait close by after raiding boxes in the area for speedy access to the next floor.
+data # Entry to the Sea of Wonders can only be done once every 3 real life hours. You will exit automatically when your timer hits zero, when you reach the deepest point and make a discovery detailed in section 3, or when you suffer a 2:2 disconnect error -- a common occurrence on Maris server. Sadly, this 3-hour cooldown rule applies absolutely as I understand it, barring a special item not apparently released in Maris yet called Feather Broom of the Wonder Map which seems to have an effect of Re-enter the Sea of Wonders -- pretty sure this was a special event item in JP servers, so who knows if and when it'll ever appear on Maris.
+data # On exiting the Sea of Wonders normally, you will sometimes be ambushed by a fleet of 200ish dura rowboats. Toast them with AoS, or sink them with cannons. You could possibly escape or let yourself be sunk too I guess; where's the fun in that? Don't know if Ceasefires/Tributes work on this fleet right now, though they might.
+data # To quote Alrn: "I don't know if anyone have this before, but after a lot of running Sea of Wonders, there appears to be a different map that features green-ish fog instead purple fog, making you able to see further than before. Also, the map features chests far more than chests in any map. The loots are amazing too. First time getting this one after so many runs.
+data Unfortunately, I don't have many time left to get all the chests, as my fleet members got disconnected and kicked out from Sea of Wonders. Now, I wonder if that map has actual meaning.."
+data How very mysterious. Hmm... If anyone has information on this strange occurrence, please share what you can about it.
+data # Funny thing: it is fully possible to fleet with and be escorted into the Sea of Wonders by those who have already unlocked it, even if you have not yet met the requirements yourself. This means anyone can enter regardless of their Sea of Wonders access completion status. This is not an exploit as you'll soon see, though.
+data Finally, we come to the ever-changing nature of the Sea of Wonders. You will explore and advance through three different levels, drawn from a specific pool of pre-rendered maps.
+data Section = Sea of Wonders maps
+data Maps are selected at random. Their difficulty ranges from easy to DOOM. The ones I know exist are:
+data #Sea Dragon -- easy; shaped a bit like a swimming serpent.
+data #Mushroom -- easy; it's shaped like the power-up from Super Mario and fits nicely on your survey map.
+data #Lobster -- bit tricky; the "claws", "legs" and "antennae" can be a little challenging to sail around sometimes and treasure is often nestled in-between its limbs.
+data #Coral Reef -- moderately difficult; it's an enclosed coral-like shaped maze full of tight turns and passages. As Alnr warns, there are several of this type; more specific guidance related to them will hopefully materialize later.
+data #Canals of Atlantis -- AKA the Circle of Doom, likely the worst of the maps and supremely difficult to navigate in a short amount of time. You may do better to head straight for the exit here.
+data Placement of treasure box icons sometimes hides narrow straits or dead-ends on Surveying map, so consult your compass mini-map too if you're close by. Enterprising/helpful voyagers would do well to consider screenshotting their survey maps and compiling them somewhere to look at -- UWO wikia, imgur, here, whatever. Just a thought.
+data Section = Wonderful Finds
+data Ibn will not give you access to his recipes or his Paper exchange program until you've found something wonderful deep within the Sea of Wonders. That is the Lighthouse of Alexandria discovery. To reach this mythic wonder of ages gone by, you must clear THREE maps in one run within the allotted time. /
+data Lighthouse of Alexandria /
+data Ibn has goodies for you. In fact, he has an exchange option for the Paper Fragments. They randomly give one of the following: /
+data {{:Great Lighthouse Earrings|}}
+data {{:Great Lighthouse Axe|}}
+data {{:Master's Repair Tools|10}}
+data {{:Master's Tailoring Tools|10}}
+data {{:Loki's goblet|3}}
+data {{:Freya's drink|3}}
+data {{:Thor's thunder|1}}
+data {{:Fine Tribute Goods (Large Ships)|3}}
+data {{:Large Ship Blueprint|1}}
+data {{:Fragment of Wisdom (Sml)|1}}
+data He also gives access to Casting/Sewing R15 recipes for some very nice new ship parts: /
+data {{:Production Techniques of the Great Lighthouse|}}
+data Section = Other info
+data #Regarding the time limit. If you do it solo, you will get 45 Minutes. If you do with someone up to full fleet, you will get 30 Minutes (regardless how many toon in your fleet).
+data #Regarding the maps, other than 4 you mentioned above..
+data #8-shaped map or (the EASIEST one, because the paths are really easy to navigate, but still be careful maneuvering in top-left because the objects are kinda blocking a path)
+data #Not all Coral Reefs are same, there is the most notable one with the top path being really narrow, so narrow you will going to have bad time to navigating it. Even worse, since the chests are the end of that passage, you will have to sail all the way again to the exit unless your fleet member is already in the star position.
+data #Another version of Coral Reef is the one with snakey-like passage in southwest of the map. I suggest to not using that passage and just go to center because usually the chests are located in the end of that passage.
+data #About the usage of Amulet of the Sun, when i got ambushed, there's still an option to use it, but it gives very small damage to 'Ghost Ship' fleet but okay damage to 'Ancient Galley' fleet. Not sure if it works with 'Satisfaction' fleet. But yes tributes will not work.
+data #If you somehow got defeated by the fleet, your ship durability (not the ship maximum dura) and crew will be restored, but you will back to your previous spawn location, so that's pretty annoying considering all the trouble to sailing through the narrow paths and chests. I don't know if you can get plundered, but it won't take much time for you to get shipwrecked because the fleet keeps attacking you with cannon.
+data #CaliCaddy46 said if someone in your fleet gets DC (2::2 issue), the toon will get kicked but still getting the loot somehow from the current map (but not for next map). Not sure if this is a bug, but just nice info considering how badly you get DCs here.
+data #Lastly, about the production recipe, it is possible to conserve the materials (if you have refined production skill, or getting Boston skill that conserve materials. Actually both stack together anyway.) especially for the Strange Sail/Cannon/Armouring so you might need less exploring if you aim for making something.
+data End = English wiki / Sea of Wonders
+ref [1] artifact.00160.server.wonders.lighthouse-route.txt | Japanese wiki / Tradition / page.title=Tradition, #m5cbcfc4
 ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/16150.html | changes to access requirements, August 18 2020
-ref [3] resources.fandom/pages.sqlite3 | page.title=Sea of Wonders, revision 122525, #Introduction
-ref [4] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Tradition, #Alexandria
+ref [3] artifact.00160.server.wonders.lighthouse-route.txt | English wiki / Sea of Wonders / page.title=Sea of Wonders, revision 122525, #Introduction
+ref [4] artifact.00160.server.wonders.lighthouse-route.txt | Japanese wiki / Tradition / page.title=Tradition, #Alexandria
 test LighthouseRoute_should_unlock_entry_when_three_testimonies_and_permit_match
 test LighthouseRoute_should_keep_entrance_closed_when_cairo_testimony_is_missing
 test LighthouseRoute_should_refuse_introduction_when_indian_ocean_permit_is_missing

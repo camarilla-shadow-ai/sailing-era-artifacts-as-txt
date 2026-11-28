@@ -2,6 +2,7 @@ status undone
 depends server.crew.hire-aide
 fact The aide guide includes a change-of-assignment procedure. [1]
 rule Assign an available aide to an eligible post. Replace the previous post's effects with the new post's qualifying skills on the next server revision. A dispatched aide cannot simultaneously fill a shipboard post.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Adjutant, #redeployment
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Adjutant, #redeployment
+ref [1] artifact.00116.server.crew.hire-aide[1].txt | Japanese wiki / Adjutant / page.title=Adjutant, #redeployment
 test AidePost_should_replace_post_effect_when_aide_changes_duty
 test AidePost_should_refuse_post_when_aide_is_assigned_away

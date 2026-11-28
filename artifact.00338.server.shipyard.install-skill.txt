@@ -1,8 +1,34 @@
 status undone
-depends server.shipyard.improve-hull
-fact Hull 14167 lists ship skill 14099 with material references 8635 and 8641. [1]
+depends server.shipyard.improve-hull, server.shipyard.grade-bonus
+fact Hull 14168 lists ship skill 14099 with material references 8635 and 8641. [1]
 rule At the yard select an available optional or dedicated skill. Verify hull-compatible mode, free slot, materials and any ship-skill prerequisites. Consume inputs once and attach the skill to the hull instance. Reject incompatible recipes before consuming parts.
-ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | ship.id=14167, ship_skills
-ref [2] resources.general/source.03.03-resskills.103c18d07e37.js | 74 keyed entries, 00002007 Aide's Cabin, string ID retained
+rule Match native optional skill recipes to actual FS parts and the hull compatibility list. Allow two ordinary optional slots before grade slot expansion. Keep inherited and dedicated skills separately identified. Grant a dedicated skill in its single replaceable slot at a home-capital master, with the recipe rank, earnable permits, material quantities and eligible ship class. One permit costs 200 national contribution awards at the clerk. Charge the original base price and building duration. A dedicated fit at the FS star cap remains possible and grants no part stat roll or durability restoration.
+rule Select the exact recipe by hull, skill and source row occurrence. Preserve all 3189 planner and 3805 Korean hull-to-skill combinations, including alternative inputs and absent slots. Read required sail, gunport and armament IDs from the chosen row. Resolve caps, installation and activation independently. Filter excluded hulls and paid-only inputs before offering any combination.
+rule Use the published ship and skill recipe with exact component quantities. Components such as tools in bundles are consumable ingredients. Only actual sail, gunport and armament components occupy fitting slots. When a specific documented installation names a component, the recipe authorizes that component for this hull. Validate the final skill capacity and charge once.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / ship.id=14168, ship_skills
+data Evidence 2 = source.03.03-resskills.103c18d07e37.js / 74 keyed entries, 00002007 Aide's Cabin, string ID retained
+data Evidence 3 = gvo.2026-11-26.sqlite3 / page.title=Ship/FreeStyle/ShipSkill, #option
+data Evidence 4 = fs-ship-mechanics.tsv / all 74 planner skills, Korean shipskill and Japanese skill rows
+data Evidence 5 = fs-ship-mechanics.tsv / planner and Nojoy hull-skill-recipe rows keyed by native hull and occurrence
+data Part artifact.00338.server.shipyard.install-skill[1].txt = Optional skill installations by ship  |  263 records  |  Adventure Galley [379] through Zeehaen [394]
+data Part artifact.00338.server.shipyard.install-skill[2].txt = Research / fs-japanese-skill-recipes  |  1250 records  |  124 / 1 through 140 / 1250
+data Part artifact.00338.server.shipyard.install-skill[3].txt = Research / fs-japanese-skill-recipes  |  21 records  |  140 / 1251 through 283 / 1271
+data Part artifact.00338.server.shipyard.install-skill[4].txt = Ship mechanics / hull-skill-recipe  |  1250 records  |  50000003/0 through 50000320/2
+data Part artifact.00338.server.shipyard.install-skill[5].txt = Ship mechanics / hull-skill-recipe  |  1250 records  |  50000320/3 through 50000667/1
+data Part artifact.00338.server.shipyard.install-skill[6].txt = Ship mechanics / hull-skill-recipe  |  1250 records  |  50000667/2 through 14320/1
+data Part artifact.00338.server.shipyard.install-skill[7].txt = Ship mechanics / hull-skill-recipe  |  1250 records  |  14320/2 through 299215/0
+data Part artifact.00338.server.shipyard.install-skill[8].txt = Ship mechanics / hull-skill-recipe  |  1250 records  |  299215/1 through 2679006/5
+data Part artifact.00338.server.shipyard.install-skill[9].txt = Ship mechanics / hull-skill-recipe  |  744 records  |  2679006/6 through 3738494/7
+ref [1] artifact.00302.shared.catalog.ship-register[4].txt | Nojoy / ship / ship.id=14168, ship_skills
+ref [2] artifact.00447.server.ship.activate-skill[5].txt | Ship planner / resskills / 74 keyed entries, 00002007 Aide's Cabin, string ID retained
+ref [3] artifact.00447.server.ship.activate-skill[4].txt | Japanese wiki / Ship/FreeStyle/ShipSkill / page.title=Ship/FreeStyle/ShipSkill, #option
+ref [4] artifact.00338.server.shipyard.install-skill.txt | Ship mechanics / hull-skill-recipe / all 74 planner skills, Korean shipskill and Japanese skill rows
+ref [5] artifact.00338.server.shipyard.install-skill[4].txt | Ship mechanics / hull-skill-recipe / planner and Nojoy hull-skill-recipe rows keyed by native hull and occurrence
+ref [6] artifact.00338.server.shipyard.install-skill.txt | Optional skill installations by ship / all ship_id and skill_id combinations with component quantities
+ref [7] artifact.00447.server.ship.activate-skill.txt | Ship skill effects / all skill_id, requirements, installation, vigor and effect
+ref [8] artifact.00304.shared.catalog.yard-materials.txt | Shipyard suppliers and component effects / all component keys, price, availability and gate units
 test InstallSkill_should_install_14099_when_required_parts_and_slot_are_present
 test InstallSkill_should_refuse_install_when_optional_slots_are_full
+test InstallSkill_should_allow_dedicated_slot_when_all_fs_stars_are_used
+test InstallSkill_should_require_200_national_awards_when_exchanging_for_one_permit
+test InstallSkill_should_use_hull_specific_recipe_when_two_variants_share_a_skill_name

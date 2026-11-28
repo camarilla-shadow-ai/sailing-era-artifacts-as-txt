@@ -2,6 +2,45 @@ status undone
 depends server.quest.discovery-report
 fact The journal shows challenge missions, and completing missions opens higher missions on login. [1]
 rule Recompute the captain's next eligible challenge tier on login using committed completions. Show earned awards with a single claim receipt and prevent replay across reconnects.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=CharangeMission, #i195f250
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=CharangeMission, #i195f250
+data Begin = Japanese wiki / CharangeMission  |  Records 3
+data Section = チャレンジミッション [#k9eb5a7b]
+data >航海者養成学校を卒業すると、一人前の航海者となって様々なことに挑戦できますが、何を目指せばよいのか迷う場合もあるでしょう。~
+data そこで新たな試みとして、入門者から中級者を対象とした“チャレンジミッション”を導入します。~
+data チャレンジミッションでは目標が段階的に掲げられており、それを順に達成していくことで、航海者としての経験を積んでいけるようになっています。
+data #Contents
+data Section = 概要 [#i195f250]
+data -さまざまなミッションを達成して報酬をもらいます。
+data -現在の状況は、日誌の「チャレンジミッション」から確認できます。
+data -ミッションを達成すると、新たなミッションが追加されます。
+data --ログイン時に達成ミッションがあれば、それの上位ミッションが開示される。~
+data Section = 一覧 [#s4ae73fe]
+data |CENTER:条件|CENTER:取得物||CENTER:条件|CENTER:取得物||CENTER:条件|CENTER:取得物|h
+data |BGCOLOR(#EEEEEE):||BGCOLOR(#e0d6cf):|BGCOLOR(#EEEEEE):||BGCOLOR(#e0d6cf):|BGCOLOR(#EEEEEE):||c
+data |レベル合計20|ネコの置物 1||合計名声2000|ハンザ同盟印章 5||習得テクニック3|治療薬 10|
+data |レベル合計40|名工の大工道具 10||合計名声5000|アンブローシア 5||習得テクニック10|医神の神薬 10|
+data |レベル合計60|ベルベットのクッション 1||合計名声10000|国家貢献勲記 10||習得テクニック20|メディチ家の秘薬 10|
+data |レベル合計100|緊急造船依頼書 3||合計名声30000|銀のタロット 3||習得テクニック30|名匠の鍛冶道具 10|
+data |レベル合計150|非戦密約の覚書 5||合計名声60000|宝石細工の手鏡 1||習得テクニック50|武器職人の鍛錬具 5|
+data |BGCOLOR(#e0d6cf):CENTER:条件|BGCOLOR(#e0d6cf):CENTER:取得物|BGCOLOR(#e0d6cf):|BGCOLOR(#e0d6cf):CENTER:条件|BGCOLOR(#e0d6cf):CENTER:取得物|BGCOLOR(#e0d6cf):|BGCOLOR(#e0d6cf):CENTER:条件|BGCOLOR(#e0d6cf):CENTER:取得物|
+data |スキル習得数15|回航許可証 10||発見物30|胃薬 5||本拠地100k投資|地方海賊への上納品 3|
+data |スキル習得数25|アスクレピオスの薬湯 3||発見物50|頭痛薬 5||本拠地300k投資|国家貢献勲記 5|
+data |スキル習得数30|雷獣のお守り 3||発見物100|風獣のペンダント 5||本拠地1M投資|投資申請書 3|
+data |スキル習得数35|熟練漁師の釣具 1||発見物300|天馬の羽根 5||本拠地3M投資|力天使のヴェール 5|
+data |スキル習得数40|技能書記録手順書 3||発見物500|銀の手鏡 1||本拠地5M投資|金細工の杖 1|
+data |BGCOLOR(#e0d6cf):CENTER:条件|BGCOLOR(#e0d6cf):CENTER:取得物|BGCOLOR(#e0d6cf):|BGCOLOR(#e0d6cf):CENTER:条件|BGCOLOR(#e0d6cf):CENTER:取得物|BGCOLOR(#e0d6cf):|BGCOLOR(#e0d6cf):CENTER:条件|BGCOLOR(#e0d6cf):CENTER:取得物|
+data |ギルドのクエストを達成|依頼斡旋書 1||副官を1人雇用|帆塗料その3 1||航海者養成学校(冒険・商業・海事)初級修了|回航許可証 5|
+data |交易で1万Dの黒字達成|仕入発注書(カテゴリー1) 1||副官を2人雇用|午後のティーセット 3||航海者養成学校(冒険・商業・海事)中級終了|非戦密約の覚書 1|
+data |生産|神秘の香辛料 1||副官を3人雇用|午後のティーセット 5||航海者養成学校冒険課程卒業|頭痛薬 10|
+data |大海戦に参加|名工の大工道具 10||アパルタメントを購入|ゴールデンイーグルの像 1||航海者養成学校商業課程卒業|主天使のベール(自分用) 5|
+data |船を購入|盟約の美酒 1||アパルタメントランク2に|名工の修復道具 1||航海者養成学校海事課程卒業|巨匠の大工道具 10|
+data |BGCOLOR(#e0d6cf):CENTER:条件|BGCOLOR(#e0d6cf):CENTER:取得物|BGCOLOR(#e0d6cf):|BGCOLOR(#e0d6cf):CENTER:条件|BGCOLOR(#e0d6cf):CENTER:取得物|BGCOLOR(#e0d6cf):|BGCOLOR(#e0d6cf):CENTER:条件|BGCOLOR(#e0d6cf):CENTER:取得物|
+data |大学に入って研究|停戦協定状 5||職業3職経験|アスクレピオスの薬湯 5||入港許可を5つ獲得|回航許可証 10|
+data |大学卒業|改良フルリグドセイル 1||職業5職経験|グリフォンの像 1||入港許可を7つ獲得|地方海賊への上納品 5|
+data |アカデミーに参加|探検船乗船券 1||職業10職経験|雷獣のお守り 1||入港許可を10獲得|風霊のペンダント 1|
+data |爵位を六等勲爵士|投資申請書 5|||||街を(10カ所･20カ所･30カ所)発見|風獣のお守り (1･3･5)|
+data |||||||||
+data End = Japanese wiki / CharangeMission
+ref [1] artifact.00425.server.progression.challenge-journal.txt | Japanese wiki / CharangeMission / page.title=CharangeMission, #i195f250
 test ChallengeJournal_should_show_next_tier_when_previous_challenge_is_complete
 test ChallengeJournal_should_issue_single_award_when_claim_repeats

@@ -2,7 +2,112 @@ status undone
 depends server.encounter.regional-fleet, server.ship.fit-equipment
 fact The Japanese gunnery guide distinguishes charged shots and bow or stern critical hits. [1]
 rule For a ready mounted battery, validate target, range, firing arc and ammunition in the encounter. Spend one configured salvo and start reload. Resolve server damage from its battery profile, including the target aspect. Refusal spends nothing.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Bombardment, #d3501669
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Bombardment, #d3501669
+data Begin = Japanese wiki / Bombardment  |  Records 14
+data Section = 砲撃戦 [#w0352866]
+data #Contents
+data Section = フルファイア計算式 [#fa5df371]
+data 装備した大砲を全弾斉射（与ダメージMAX）できる船員数を求める計算式のこと~
+data その船員数を割り込むと斉射できる弾数が減っていきます（与ダメージの減少）
+data -必要船員数+(全砲門数*0.875)+1＝フルファイアに必要な最低船員数
+data #br
+data -上記の船員数を割リ込むと与ダメージが12.5％減少する
+data -必要船員数+(全砲門数*0.75)+1 を割り込むと25％減少する
+data -必要船員数+(全砲門数*0.625)+1 を割り込むと37.5％減少する~
+data その先も段階的に与ダメージが減少していく
+data -要検証（装甲、戦列、ロイフリで検証済） 2chDOL戦闘スレ:http://jfk.2ch.net/test/read.cgi/mmo/1270812332/643-644より転載
+data #br
+data -必要船員数+装備した全砲門数~
+data 上記計算式が面倒ならばこちらの計算式を頭に入れておけばよい~
+data 「大航海時代 online〜El Oriente〜プレイヤーズバイブル Premium Edition」P.18より
+data Note the Korean result : http://dhoguide.com/?mid=dho_recomm&category=11112&page=2&document_srl=1389884
+data The link (in Korean) shows
+data 必要船員数+(全砲門数*0.89)+1 for 帆船
+data 必要船員数+(全砲門数*0.84)+1 for galley
+data Section = 初級編 [#d3501669]
+data -大砲ゲージが赤く点滅してから撃つと攻撃力が上がる。
+data -旋回中に撃つと攻撃力が（若干）下がる。
+data -敵船の船首か船尾に弾道と垂直に当てるとクリティカル判定となり、大ダメージを与える。船尾の方が痛い。船首は一時停止する。
+data -通常は扇状の射程のうち、中心のやや手前あたりが最も攻撃力が高い。
+data Section = 中級編 [#gf5fdd95]
+data -最適距離より遠くなるほど攻撃力が下がる。近すぎる場合は極端に下がる。
+data -水平射撃のスキルを使うと近いほど攻撃力が高くなる
+data -弾道学のスキルを使うと、最大射程だけでなく中〜遠距離砲撃の攻撃力も上がる。
+data -風上から撃つと攻撃力が高い。
+data -射程内で砲撃合図をし、発射までに対象が射程外に外れた場合（旋回中など）、弾が海に沈んで被害が1しか与えられない。
+data -船首に上手く当ててもクリティカルにならないのは船首へのクリ率が60%の為、大学スキルの「クリティカル率増加」を付ければ100%になる。
+data Section = 上級編 [#cd0742a5]
+data -強い大砲と上記の条件等を上手く整えれば被害500オーバーも可能
+data -敵船に背を向けるとき、船体の腹と垂直にさえならなければクリティカルもらいにくい。逆に、垂直でないとクリティカル与えにくい。
+data -Fキー(ファンクションキー)で大砲の打ち分けができる。かなり重要なテクニック。F1〜F7が割り当てられる。
+data -艦隊で、遠距離砲撃役は帆の上げ下げと旋回で風上とクリティカルを上手く狙う。
+data 近距離砲撃役は常に動いて背後を狙う。両役ともいると、さらに狙いやすくなる。
+data -帆を降ろして船を止めても、攻撃力も被害も特に変わらない。
+data Section = 〜以下チラシの裏〜 [#nf641afd]
+data -攻撃力には命中力と貫通力がある（攻撃力＝命中力×貫通力）
+data -遠いほど命中力も貫通力も下がり、近すぎると命中力は極端に落ちる
+data -大砲の射程が長いと遠距離の命中力も高くなる（弾道学は射程を一時的に上げる）
+data -回避スキル使用や船首像の回避が高いと、砲撃が当たりにくく（弾が手前や周りの海に落ちる）なる
+data -以上、砲撃が当たってるように見えて弱かったり、少し外れてるのに強かったりすることによる考察。
+data -１対１時のメリーゴーランド状態の打破は、敵の充填時間中に一瞬船尾を向けていいので、逃げるように逆回転して射程から逃れる。
+data Section = 仮説 [#v8117eb4]
+data -計算式が簡単。
+data -砲術による速度増加は倍率でなく一定値の足し算。
+data -諸計算においては小数点切捨て。
+data -砲撃可能までのゲージは100。
+data Section = 調査 [#h78fa3f5]
+data -ゲージを満たすまでの時間を小数点以下概ね.0秒、.1秒、.3秒、.5秒、.7秒まで記録（ちなみにゲージが上がる1コマは1秒間隔）
+data -Rank0と1のとき、装填速度1〜6の大砲について調査
+data Section = 実測 [#a380f74e]
+data |砲術ランク＼大砲装填|1|2|3|4|5|6|h
+data |CENTER:|||||||c
+data |0|20.0|16.5|12.4|11.1|9.1|8.3|
+data |1|19.9|14.1|12.1|10.0|9.1|7.5|
+data Section = 真の装填速度(単位はゲージ/秒、ゲージが100になれば砲撃可) [#a8acede9]
+data -100を上の装填時間で割る
+data |砲術ランク＼大砲装填|1|2|3|4|5|6|h
+data |CENTER:|||||||c
+data |0|5.0|6.1|8.1|9.0|11.0|12.0|
+data |1|5.0|7.1|8.3|10.0|11.0|13.3|
+data Section = 装填速度式 [#i978b22f]
+data 上の表に合いそうな式は~
+data 真の装填速度＝[3.5+大砲の装填×1.5+砲術R×0.5]~
+data [ ]→小数点以下切捨て
+data Section = 装填時間（速射なし） [#bb109f5b]
+data -真の装填速度でゲージ100を割った発射可能になるまでの時間を計算しました。
+data -装填時間=Roundup(100/Int(3.5+大砲の装填*1.5+砲術R*0.5),0) (EXCEL使用時にこのように入力したら下の表の小数点以下を切り上げしてくれます)
+data |砲術ランク＼装填速度|1|2|3|4|5|6|7|8|9|10|h
+data |CENTER:|RIGHT:|RIGHT:|RIGHT:|RIGHT:|RIGHT:|RIGHT:|RIGHT:|RIGHT:|RIGHT:|RIGHT:|c
+data | 0|20.0|16.7|12.5|11.1| 9.1| 8.3| 7.1|6.7|5.9|5.6|
+data | 1|20.0|14.3|12.5|10.0| 9.1| 7.7| 7.1|6.3|5.9|5.3|
+data | 2|16.7|14.3|11.1|10.0| 8.3| 7.7| 6.7|6.3|5.6|5.3|
+data | 3|16.7|12.5|11.1| 9.1| 8.3| 7.1| 6.7|5.9|5.6|5.0|
+data | 4|14.3|12.5|10.0| 9.1| 7.7| 7.1| 6.3|5.9|5.3|5.0|
+data | 5|14.3|11.1|10.0| 8.3| 7.7| 6.7| 6.3|5.6|5.3|4.8|
+data | 6|12.5|11.1| 9.1| 8.3| 7.1| 6.7| 5.9|5.6|5.0|4.8|
+data | 7|12.5|10.0| 9.1| 7.7| 7.1| 6.3| 5.9|5.3|5.0|4.5|
+data | 8|11.1|10.0| 8.3| 7.7| 6.7| 6.3| 5.6|5.3|4.8|4.5|
+data | 9|11.1| 9.1| 8.3| 7.1| 6.7| 5.9| 5.6|5.0|4.8|4.3|
+data |10|10.0| 9.1| 7.7| 7.1| 6.3| 5.9| 5.3|5.0|4.5|4.3|
+data |11|10.0| 8.3| 7.7| 6.7| 6.3| 5.6| 5.3|4.8|4.5|4.2|
+data |12| 9.1| 8.3| 7.1| 6.7| 5.9| 5.6| 5.0|4.8|4.3|4.2|
+data |13| 9.1| 7.7| 7.1| 6.3| 5.9| 5.3| 5.0|4.5|4.3|4.0|
+data |14| 8.3| 7.7| 6.7| 6.3| 5.6| 5.3| 4.8|4.5|4.2|4.0|
+data |15| 8.3| 7.1| 6.7| 5.9| 5.6| 5.0| 4.8|4.3|4.2|3.8|
+data |16| 7.7| 7.1| 6.3| 5.9| 5.3| 5.0| 4.5|4.3|4.0|3.8|
+data |17| 7.7| 6.7| 6.3| 5.6| 5.3| 4.8| 4.5|4.2|4.0|3.7|
+data |18| 7.1| 6.7| 5.9| 5.6| 5.0| 4.8| 4.3|4.2|3.8|3.7|
+data |19| 7.1| 6.3| 5.9| 5.3| 5.0| 4.5| 4.3|4.0|3.8|3.6|
+data |20| 6.7| 6.3| 5.6| 5.3| 4.8| 4.5| 4.2|4.0|3.7|3.6|
+data -たとえば6.7秒であれば事実7秒の装填時間がかかります。(この表から切上げしてください)
+data Section = 装填速度（速射あり） [#h4096aa7]
+data >多分~
+data 真の装填速度＝[3.5+大砲の装填×1.5+砲術R×0.5+速射R×0.5]~
+data 装填時間＝100/（上の速度）
+data Section = 考察 [#v0c48715]
+data >装填速度1の大砲（キャノン）に若干の誤差がでる可能性があるので注意を
+data End = Japanese wiki / Bombardment
+ref [1] artifact.00124.server.combat.naval-volley.txt | Japanese wiki / Bombardment / page.title=Bombardment, #d3501669
 test NavalVolley_should_damage_target_when_loaded_battery_has_clear_arc
 test NavalVolley_should_reject_shot_when_target_is_outside_arc
 test NavalVolley_should_reject_shot_when_reload_is_active

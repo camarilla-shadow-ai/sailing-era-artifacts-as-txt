@@ -3,7 +3,9 @@ depends server.travel.passenger-liner
 fact The Japanese railroad guide restricts routes while a timed quest is active. [1]
 fact The English guide names Omaha and Sacramento and permits taking trade goods on the railway. [2]
 rule At a station quote the cataloged route, fare and transportable cargo cap. On boarding validate timed-quest restrictions, funds and cargo before moving the captain to the destination station. Preserve the sailing ship's dock.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=TranscontinentalRailroad, #CompanyandInvestment
-ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 35
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=TranscontinentalRailroad, #CompanyandInvestment
+data Evidence 2 = voyage_guide.jsonl / English block 4, record 35
+ref [1] artifact.00388.server.trade.railway-investment.txt | Japanese wiki / TranscontinentalRailroad / page.title=TranscontinentalRailroad, #CompanyandInvestment
+ref [2] artifact.00316.shared.catalog.activity-guide[3].txt | US client / voyage_guide / English block 4, record 35
 test RailPassage_should_refuse_restricted_route_when_timed_quest_is_active
 test RailPassage_should_keep_ship_docked_when_captain_takes_train

@@ -2,6 +2,133 @@ status undone
 depends server.quest.discovery-report
 fact Four weekday bonus reports unlock the weekend bonus quest and only one bonus report counts per day. [1]
 rule Track the issuer's reward calendar per captain. At report pay the designated daily bonus once. At the weekend boundary read the same week's weekday count and grant the configured extra reward on completion.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Quest, #Bonus
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Quest, #Bonus
+data Begin = Japanese wiki / Quest  |  Records 15
+data Section = Quest
+data トップ>/>クエスト
+data #norelated
+data Section = クエスト [#j3035d05]
+data -冒険クエスト>Quest/Adventure
+data -クロノクエスト>Quest/ChronoQuest
+data -航海者養成学校 講義>Scholar/class
+data -勅命クエスト>ImperialOrder
+data -エピソード>Episode
+data -移民誘致クエスト>Quest/ImmigrationAttract
+data Section = 依頼斡旋書 [#x59db85f]
+data -「依頼斡旋書」は、ギルドの依頼を新たに提示してもらうことができる消費アイテム>Item#Consumerです。
+data -依頼斡旋書を使用すると、ギルドから紹介されるクエストが更新されます。
+data -1枚の使用で冒険者・商人・海事全てが更新されます。
+data --現存するかは分かりませんが、それぞれのクエストのみが更新される○○依頼斡旋書という物もあります。
+data -依頼斡旋書は主に冒険クエストの報酬として入手可能です
+data -同じクエは連続して受けることができません（間に別のクエを挟む必要があります）。
+data --クエ名が同一でも内容が異なる場合（「○○ギルドの苦境」など）は別クエ扱いになるため、連続して受けることが可能です。
+data --期限付きクエを受けたまま期限が切れた場合、「クエストが期限切れになりました」のログが出てクエが自動的に破棄され、次も同じクエを受けることができました。
+data --他キャラから紹介を受ける場合でも間に別のクエを挟めば、1度のクエ出しで最大4回受けることができます。
+data Section = 学問別依頼斡旋 [#j0c8a5bc]
+data -依頼仲介人のクエスト提示画面の下に表示される｢学問別依頼斡旋｣ボタンを使用すると依頼斡旋書10枚を使用して、掲示されるクエストを特定の学問のみに絞れます
+data -修得しており、かつスキルランクがR3以上の学問スキルが対象です
+data Section = 目的地別依頼請負 [#x0e09bfe]
+data -クエストの最終的な行き先となる方面を指定し、依頼斡旋書10枚と引き換えに依頼を提示してもらう機能
+data -依頼仲介人へのコマンドの依頼請負ボタンの横の｢目的地別依頼請負｣ボタンを使用
+data -使用すると世界地図が表示され、特定の%%海域が%%まとまった「地方」ごとにブロックが分かれていて、地方を選択し決定ボタンを押すと依頼斡旋書10枚を使用し該当のクエストが提示されます
+data --指定した地方に該当するクエストが無かった場合、自動的に依頼斡旋書1枚で通常の依頼斡旋が行われます
+data Section = 冒険(発見物クエストを除く) [#ha47772d]
+data -北海 - ロンドン>gvdb:quest_search/obtain_id/1/town_id/23/q/依頼斡旋書/p/4/favorite_id/%2B ・ アムステルダム>gvdb:quest_search/obtain_id/1/town_id/49/q/依頼斡旋書/p/4/favorite_id/%2B ・ ストックホルム>gvdb:quest_search/obtain_id/1/town_id/31/q/依頼斡旋書/p/4/favorite_id/%2B ・ サンクトペテルブルク>gvdb:quest_search/obtain_id/1/town_id/190/q/依頼斡旋書/p/4/favorite_id/%2B
+data -西地中海 - リスボン>gvdb:quest_search/obtain_id/1/town_id/2/q/依頼斡旋書/p/4/favorite_id/%2B ・ サグレス>gvdb:quest_search/obtain_id/1/town_id/214/q/依頼斡旋書/p/4/favorite_id/%2B ・ セビリア>gvdb:quest_search/obtain_id/1/town_id/4/q/依頼斡旋書/p/4/favorite_id/%2B ・ マルセイユ>gvdb:quest_search/obtain_id/1/town_id/10/q/依頼斡旋書/p/4/favorite_id/%2B ・ ジェノヴァ>gvdb:quest_search/obtain_id/1/town_id/11/q/依頼斡旋書/p/4/favorite_id/%2B ・ チュニス>gvdb:quest_search/obtain_id/1/town_id/46/q/依頼斡旋書/p/4/favorite_id/%2B
+data -東地中海 - ナポリ>gvdb:quest_search/obtain_id/1/town_id/60/q/依頼斡旋書/p/4/favorite_id/%2B ・ ヴェネツィア>gvdb:quest_search/obtain_id/1/town_id/30/q/依頼斡旋書/p/4/favorite_id/%2B ・ アテネ>gvdb:quest_search/obtain_id/1/town_id/28/q/依頼斡旋書/p/4/favorite_id/%2B ・ アレクサンドリア>gvdb:quest_search/obtain_id/1/town_id/63/q/依頼斡旋書/p/4/favorite_id/%2B ・ イスタンブール>gvdb:quest_search/obtain_id/1/town_id/78/q/依頼斡旋書/p/4/favorite_id/%2B
+data -アフリカ・インド - サンジョルジュ>gvdb:quest_search/obtain_id/1/town_id/76/q/依頼斡旋書/p/4/favorite_id/%2B ・ ケープ>gvdb:quest_search/obtain_id/1/town_id/37/q/依頼斡旋書/p/4/favorite_id/%2B ・ ザンジバル>gvdb:quest_search/obtain_id/1/town_id/38/q/依頼斡旋書/p/4/favorite_id/%2B ・ アデン>gvdb:quest_search/obtain_id/1/town_id/43/q/依頼斡旋書/p/4/favorite_id/%2B ・ カリカット>gvdb:quest_search/obtain_id/1/town_id/44/q/依頼斡旋書/p/4/favorite_id/%2B
+data -南北アメリカ - サントドミンゴ>gvdb:quest_search/obtain_id/1/town_id/33/q/依頼斡旋書/p/4/favorite_id/%2B ・ ポルトベロ>gvdb:quest_search/obtain_id/1/town_id/110/q/依頼斡旋書/p/4/favorite_id/%2B ・ リオデジャネイロ>gvdb:quest_search/obtain_id/1/town_id/122/q/依頼斡旋書/p/4/favorite_id/%2B・ リマ>gvdb:quest_search/obtain_id/1/town_id/162/q/依頼斡旋書/p/4/favorite_id/%2B ・ サンフランシスコ>gvdb:quest_search/obtain_id/1/town_id/198/q/依頼斡旋書/p/4/favorite_id/%2B
+data -アジア・太平洋 - ジャカルタ>gvdb:quest_search/obtain_id/1/town_id/135/q/依頼斡旋書/p/4/favorite_id/%2B ・ 堺>gvdb:quest_search/obtain_id/1/town_id/179/q/依頼斡旋書/p/4/favorite_id/%2B
+data Section = 商人 [#j6deaf8e]
+data -北海 - ロンドン>gvdb:quest_search/obtain_id/2/town_id/23/q/依頼斡旋書/p/4 ・ アムステルダム>gvdb:quest_search/obtain_id/2/town_id/49/q/依頼斡旋書/p/4 ・ ストックホルム>gvdb:quest_search/obtain_id/2/town_id/31/q/依頼斡旋書/p/4 ・ サンクトペテルブルク>gvdb:quest_search/obtain_id/2/town_id/190/q/依頼斡旋書/p/4
+data -西地中海 - リスボン>gvdb:quest_search/obtain_id/2/town_id/2/q/依頼斡旋書/p/4 ・ サグレス>gvdb:quest_search/obtain_id/2/town_id/214/q/依頼斡旋書/p/4 ・ セビリア>gvdb:quest_search/obtain_id/2/town_id/4/q/依頼斡旋書/p/4 ・ マルセイユ>gvdb:quest_search/obtain_id/2/town_id/10/q/依頼斡旋書/p/4 ・ ジェノヴァ>gvdb:quest_search/obtain_id/2/town_id/11/q/依頼斡旋書/p/4 ・ チュニス>gvdb:quest_search/obtain_id/2/town_id/46/q/依頼斡旋書/p/4
+data -東地中海 - ナポリ>gvdb:quest_search/obtain_id/2/town_id/60/q/依頼斡旋書/p/4 ・ ヴェネツィア>gvdb:quest_search/obtain_id/2/town_id/30/q/依頼斡旋書/p/4 ・ アテネ>gvdb:quest_search/obtain_id/2/town_id/28/q/依頼斡旋書/p/4 ・ アレクサンドリア>gvdb:quest_search/obtain_id/2/town_id/63/q/依頼斡旋書/p/4 ・ イスタンブール>gvdb:quest_search/obtain_id/2/town_id/78/q/依頼斡旋書/p/4
+data -アフリカ・インド - サンジョルジュ>gvdb:quest_search/obtain_id/2/town_id/76/q/依頼斡旋書/p/4 ・ ケープ>gvdb:quest_search/obtain_id/2/town_id/37/q/依頼斡旋書/p/4 ・ ザンジバル>gvdb:quest_search/obtain_id/2/town_id/38/q/依頼斡旋書/p/4 ・ アデン>gvdb:quest_search/obtain_id/2/town_id/43/q/依頼斡旋書/p/4 ・ カリカット>gvdb:quest_search/obtain_id/2/town_id/44/q/依頼斡旋書/p/4
+data -南北アメリカ - サントドミンゴ>gvdb:quest_search/obtain_id/2/town_id/33/q/依頼斡旋書/p/4 ・ ポルトベロ>gvdb:quest_search/obtain_id/2/town_id/110/q/依頼斡旋書/p/4 ・ リオデジャネイロ>gvdb:quest_search/obtain_id/2/town_id/122/q/依頼斡旋書/p/4 ・ リマ>gvdb:quest_search/obtain_id/2/town_id/162/q/依頼斡旋書/p/4 ・ サンフランシスコ>gvdb:quest_search/obtain_id/2/town_id/198/q/依頼斡旋書/p/4
+data -アジア・太平洋 - ジャカルタ>gvdb:quest_search/obtain_id/2/town_id/135/q/依頼斡旋書/p/4 ・ 堺>gvdb:quest_search/obtain_id/2/town_id/179/q/依頼斡旋書/p/4
+data Section = 軍人 [#uc826f42]
+data -北海 - ロンドン>gvdb:quest_search/obtain_id/3/town_id/23/q/依頼斡旋書/p/4 ・ アムステルダム>gvdb:quest_search/obtain_id/3/town_id/49/q/依頼斡旋書/p/4 ・ ストックホルム>gvdb:quest_search/obtain_id/3/town_id/31/q/依頼斡旋書/p/4 ・ サンクトペテルブルク>gvdb:quest_search/obtain_id/3/town_id/190/q/依頼斡旋書/p/4
+data -西地中海 - リスボン>gvdb:quest_search/obtain_id/3/town_id/2/q/依頼斡旋書/p/4 ・ サグレス>gvdb:quest_search/obtain_id/3/town_id/214/q/依頼斡旋書/p/4 ・ セビリア>gvdb:quest_search/obtain_id/3/town_id/4/q/依頼斡旋書/p/4 ・ マルセイユ>gvdb:quest_search/obtain_id/3/town_id/10/q/依頼斡旋書/p/4 ・ ジェノヴァ>gvdb:quest_search/obtain_id/3/town_id/11/q/依頼斡旋書/p/4 ・ チュニス>gvdb:quest_search/obtain_id/3/town_id/46/q/依頼斡旋書/p/4
+data -東地中海 - ナポリ>gvdb:quest_search/obtain_id/3/town_id/60/q/依頼斡旋書/p/4 ・ ヴェネツィア>gvdb:quest_search/obtain_id/3/town_id/30/q/依頼斡旋書/p/4 ・ アテネ>gvdb:quest_search/obtain_id/3/town_id/28/q/依頼斡旋書/p/4 ・ アレクサンドリア>gvdb:quest_search/obtain_id/3/town_id/63/q/依頼斡旋書/p/4 ・ イスタンブール>gvdb:quest_search/obtain_id/3/town_id/78/q/依頼斡旋書/p/4
+data -アフリカ・インド - サンジョルジュ>gvdb:quest_search/obtain_id/3/town_id/76/q/依頼斡旋書/p/4 ・ ケープ>gvdb:quest_search/obtain_id/3/town_id/37/q/依頼斡旋書/p/4 ・ ザンジバル>gvdb:quest_search/obtain_id/3/town_id/38/q/依頼斡旋書/p/4 ・ アデン>gvdb:quest_search/obtain_id/3/town_id/43/q/依頼斡旋書/p/4 ・ カリカット>gvdb:quest_search/obtain_id/3/town_id/44/q/依頼斡旋書/p/4
+data -南北アメリカ - サントドミンゴ>gvdb:quest_search/obtain_id/3/town_id/33/q/依頼斡旋書/p/4 ・ ポルトベロ>gvdb:quest_search/obtain_id/3/town_id/110/q/依頼斡旋書/p/4 ・ リオデジャネイロ>gvdb:quest_search/obtain_id/3/town_id/122/q/依頼斡旋書/p/4・ リマ>gvdb:quest_search/obtain_id/3/town_id/162/q/依頼斡旋書/p/4 ・ サンフランシスコ>gvdb:quest_search/obtain_id/3/town_id/198/q/依頼斡旋書/p/4
+data -アジア・太平洋 - ジャカルタ>gvdb:quest_search/obtain_id/3/town_id/135/q/依頼斡旋書/p/4 ・ 堺>gvdb:quest_search/obtain_id/3/town_id/179/q/依頼斡旋書/p/4
+data Section = クエストの紹介 [#m962241c]
+data -艦隊を組んでいる場合、提督が受けているクエストが他の艦隊メンバーのクエスト一覧の左上に表示されます。これにより、提督が受けているクエストを他の艦隊メンバーも受けることができます。これを「クエストの紹介」と呼びます。~
+data -紹介を受けたクエストは紹介可能数が0になるため、紹介で受けたクエストをさらに別のキャラに紹介することはできません。~
+data -紹介を受けるには、クエストを受注したのと同じ都市の仲介人に話かける必要があります。(例:セビリアで受けたクエストの紹介をヴェネツィア等で受けることはできない)~
+data -紹介を受ける場合、クエ出しに必要なスキル・名声等は足りなくても(なくても)構いませんが、クエ受けに条件(国籍・職業・前提クエスト・前提発見物等)がある場合は紹介を受ける側もその条件を満たしている必要があります。
+data -紹介の場合でも同じクエストを連続で受けることはできません。~
+data Section = ボーナスクエスト [#Bonus]
+data -ギルドでの一部の依頼の報酬金が増額され、ボーナスクエストとして提示される
+data -ボーナスクエストは1日1回のみ達成報告可能
+data -平日ボーナスクエストを月曜〜金曜の間に4回以上報告すれば週末にもボーナスクエストが提示され、達成報告すると追加報酬がもらえる
+data --追加報酬は月の最初の定期メンテナンスにより約1箇月毎に変更される(メンテナンス有無等により例外あり)
+data -週末ボーナスクエストの月間達成回数が5回に達した際は月間達成報酬ももらえる
+data --月間達成報酬は約3〜4箇月毎に変更される(メンテナンス有無等により例外あり)
+data --既知の不具合に関するお知らせ（週末クエスト関連）>https://www.gamecity.ne.jp/dol/news/important/body_3189.htm#3189
+data --ボーナスクエストにおいて、週末クエストの5回目の達成報告時に、週末クエストの分の「追加報酬」を獲得することができない不具合を修正>https://www.gamecity.ne.jp/dol/news/body_3195.htm#3195
+data -ボーナスクエスト達成回数は以下の時点でリセットされ0回になる
+data --平日：毎週月曜0時
+data --週末：毎月第一月曜0時・週末ボーナスクエスト5回達成時
+data Section = 履歴 [#BonusQuest]
+data -過去の履歴>Quest/PastBonus
+data |~期間|~週末追加報酬|~月間達成報酬|~備考|h
+data |~期間|~週末追加報酬|~月間達成報酬|~備考|f
+data |||||c
+data |2018/01/01〜2018/02/04|世界のコース料理5|サンクスロット>Item/Consumer/lot2(NO.2)5||
+data |2018/02/05〜2018/03/04|非戦密約の断簡|~||
+data |2018/03/05〜2018/04/01|船素材発注書(NO.1)|匠の船素材発注書(NO.1)|ボーナスクエストの週末クエスト追加報酬と月間達成報酬もパワーアップ！>https://www.gamecity.ne.jp/dol/topics_cms/campaign/8455.html#present05|
+data |2018/04/02〜2018/05/06|巨匠の大工道具5|スーペリアボックス1 ||
+data |2018/05/07〜2018/06/03|銀のタロット|~||
+data |2018/06/04〜2018/07/01|頭痛薬|~||
+data |2018/07/02〜2018/08/05|航海学小論文|死霊の宝箱||
+data |2018/08/06〜2018/09/02|スイカ100|~||
+data |2018/09/03〜2018/09/30|大型船全体設計図5|~||
+data |2018/10/01〜2018/11/04|特注仕立て道具3|プレミアムロット3|週末ＢＱフル参加で月間ボーナス２回|
+data |2018/11/05〜2018/12/02|船素材発注書(NO.1)2|匠の船素材発注書(NO.1)2||
+data |2018/12/03〜2019/01/06|専用艦建造許可書1|プレミアムロット3|週末ＢＱフル参加で月間ボーナス２回|
+data |2019/01/07〜2019/02/03|世界のコース料理5|造船技師の宝箱||
+data |2019/02/04〜2019/03/03|大型船全体設計図5|~||
+data |2019/03/04〜2019/03/31|特注仕立て道具3|~||
+data |2019/04/01〜2019/05/05|巨匠の大工道具5|スプリングギフトロット5|週末ＢＱフル参加で月間ボーナス２回|
+data |2019/05/06〜2019/06/02|船素材発注書(NO.1)|匠の船素材発注書(NO.1)||
+data |2019/06/03〜2019/06/30|特注記念褒賞|スプリングギフトロット5||
+data |2019/07/01〜2019/08/04|銀のタロット5|プレミアムロット3|週末ＢＱフル参加で月間ボーナス２回|
+data |2019/08/05〜2019/09/01|専用艦建造許可証1|サマーギフトロット5||
+data |2019/09/02〜2019/09/29|船素材発注書(NO.1)2|匠の船素材発注書(NO.1)1||
+data |2019/10/01〜2019/11/03|大型船全体設計図5|死霊の宝箱1||
+data Section = 希少クエスト [#k1b8ea63]
+data -クエストの中には、一度達成してしまうと提示されなくなってしまうクエストがあります。これを「希少クエスト」と呼びます。~
+data -クエスト出現率の高低や貴重アイテム入手の有無は、希少クエストかどうかとは関係ありません。出現率の低くない希少クエストもあれば、アイテムを入手できない希少クエストもあります。~
+data -発見物カードありのクエストの場合、なんらかの理由(オーナメント作成・開拓地納品・アカデミー敗北等)で発見物カードをロストすれば再び提示されるようになります。~
+data -他者からの紹介によっても、達成済の希少クエストを再度受けることが可能です。~
+data -また、書庫の地図から入手した発見物は、酒場娘へ冒険談として話すと、再度、該当の地図を入手できます(それ以外の方法での再入手については、要検証)~
+data Section = クエストによるアイテムの再入手 [#jde51a00]
+data -クエストの中には、達成時や報告時にアイテムを得られるものがあります。~
+data -希少クエストを紹介等で受けて再達成した場合、アイテムを再入手できる確率はごく低く、5%程度とされます。~
+data -希少でない通常のクエストを再達成した場合は、100%アイテムを再入手することができます。~
+data ただし、アイテム枠が上限に達している場合は再入手できません。~
+data 初達成でアイテム枠が上限に達している場合はその旨の警告メッセージが表示されアイテム枠に空きができるまでクエスト進行が止まりますが、再達成での場合はアイテム枠についての事前警告なくクエストが進行してしまいアイテム入手ができません。~
+data Section = 他職クエストについて [#b55aec15]
+data -他職のクエストを、ギルドから直接紹介してもらうには、受けたい職業>Jobの&color(red){名声が30以上必要};です。~
+data 航海者養成学校>Scholarは自職・他職関係無く受講できるので、その初級を進めるだけで、上記の条件を満たせます。~
+data 他のプレイヤーから紹介してもらう場合は、名声値は関係ありません。積極的に紹介してもらいましょう！~
+data --亡命>Government#defectionにより冒険名声０となりましたが、クロノクエスト>Quest/ChronoQuestだけは提示されています。
+data -学校に通わず自力でクエを出したい場合、
+data --冒険クエ>Quest/Adventureを受けるには、冒険名声30以上必要です。~
+data 正装度を上げ(自国人10・他国人20)、「港・集落」がお好みのNPCに報告に行きましょう。~
+data --交易クエ>Quest/Merchantを受けるには、交易名声が30以上必要です。~
+data 街役人に投資しましょう(正装度が最低30（本拠地以外）必要)~
+data --海事クエ>Quest/Soldierを受けるには、戦闘名声30以上必要です。~
+data 港の周りでバルシャなど退治して貯めてください。~
+data --各レベルを５以上にして大学>Universityの研究を行う（でも、学校行かずにそのレベルに到達してるなら、上記の方法で名声たまってるか・・・）。
+data Section = 各職業・国別 [#List]
+data #include(Quest/Adventure/List,notitle)
+data #include(Quest/Merchant/List,notitle)
+data #include(Quest/Merchant/Town,notitle)
+data #include(Quest/Soldier/List,notitle)
+data End = Japanese wiki / Quest
+ref [1] artifact.00394.server.quest.weekly-bonus.txt | Japanese wiki / Quest / page.title=Quest, #Bonus
 test WeeklyBonus_should_unlock_weekend_when_four_distinct_weekdays_count
 test WeeklyBonus_should_exclude_duplicate_when_two_reports_share_a_day

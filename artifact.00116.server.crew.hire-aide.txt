@@ -3,8 +3,11 @@ depends server.world.facility-entry
 fact The Korean aide catalog associates the priest Fiore with hiring locations, a job and skills. [1]
 fact The Japanese guide specifies 100000 ducats for a new hire and at least one career at level 20 for the first aide. [2]
 rule Offer ordinary aides at listed hiring locations. For rescue-gated aides also require the documented rescue flag. Accept a contract only with a free aide slot and sufficient funds. Persist the named aide and initial assignment.
-ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | aide.id=14521, job,hiring_city,skills,rescue_needed
-ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Adjutant, #requirement
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / aide.id=14521, job,hiring_city,skills,rescue_needed
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Adjutant, #requirement
+data Part artifact.00116.server.crew.hire-aide[1].txt = Japanese wiki / Adjutant  |  49 records  |  副官 [#Adjutanttop] through 副官推薦状ボックス(NO.?) [#RecommendationBox99]
+ref [1] artifact.00308.shared.catalog.crew-roster[1].txt | Nojoy / aide / aide.id=14521, job,hiring_city,skills,rescue_needed
+ref [2] artifact.00116.server.crew.hire-aide[1].txt | Japanese wiki / Adjutant / page.title=Adjutant, #requirement
 test HireAide_should_hire_listed_aide_when_berth_is_free
 test HireAide_should_hide_rescue_contract_when_flag_is_missing
 test HireAide_should_refuse_hire_when_roster_is_full

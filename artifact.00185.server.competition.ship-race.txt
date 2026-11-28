@@ -2,7 +2,8 @@ status undone
 depends server.port.arrival
 fact A port official registers a race between the host and destination city ranked by elapsed time. [1]
 rule Start the official timer on a registered departure. Stop on verified arrival at the race destination via an eligible ship. Publish each captain's best valid time for that event. Disqualify transport shortcuts.
-ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 44
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 44
+ref [1] artifact.00316.shared.catalog.activity-guide[3].txt | US client / voyage_guide / English block 4, record 44
 test ShipRace_should_publish_time_when_racer_reaches_destination
 test ShipRace_should_ignore_arrival_when_wrong_port_is_reached
 test ShipRace_should_disqualify_run_when_captain_uses_liner

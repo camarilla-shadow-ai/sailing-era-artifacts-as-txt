@@ -2,9 +2,19 @@ status undone
 depends shared.research.scene-population, shared.research.actor-binding
 fact Distinct Lisbon and Seville Merchants' Guild scenes share area 3019. [1]
 rule Run a coverage check across all indexed ports, interiors, landing sites, dungeons and sea areas. Report missing scene-condition pairs, unresolved actors, population and interaction evidence, independently verified empty scenes and incomplete bindings. Mark world coverage complete only when all required populations, conditions and actor bindings have independent supporting evidence.
-ref [1] resources.uwo-extracted/environment/scene-areas.tsv | records 201457920 and 201392384
-ref [2] resources.uwo-extracted/environment/scene-areas.tsv | full scene index by record_id and scene_key
-ref [3] resources.uwo-extracted/world/npc-evidence.tsv | full merged source observations, including conditional encounters
+data Evidence 1 = scene-areas.tsv / records 201457920 and 201392384
+data Evidence 2 = scene-areas.tsv / full scene index by record_id and scene_key
+data Evidence 3 = npc-evidence.tsv / full merged source observations, including conditional encounters
+data Part artifact.00407.shared.research.population-audit[1].txt = Research index / world/npc-evidence  |  989 records  |  client-en through nojoy-ko
+data Part artifact.00407.shared.research.population-audit[2].txt = Research index / world/npc-evidence  |  986 records  |  nojoy-ko through nojoy-ko
+data Part artifact.00407.shared.research.population-audit[3].txt = Research index / world/npc-evidence  |  907 records  |  nojoy-ko through nojoy-ko
+data Part artifact.00407.shared.research.population-audit[4].txt = Research index / world/npc-evidence  |  922 records  |  nojoy-ko through dhosql-ko
+data Part artifact.00407.shared.research.population-audit[5].txt = Research index / world/npc-evidence  |  961 records  |  dhosql-ko through gvo-jp
+data Part artifact.00407.shared.research.population-audit[6].txt = Research index / world/npc-evidence  |  927 records  |  gvo-jp through gvo-jp
+data Part artifact.00407.shared.research.population-audit[7].txt = Research index / world/npc-evidence  |  813 records  |  gvo-jp through gvo-jp
+ref [1] artifact.00017.shared.research.world-npc-catalog[4].txt | Research index / environment/scene-areas / records 201457920 and 201392384
+ref [2] artifact.00017.shared.research.world-npc-catalog[4].txt | Research index / environment/scene-areas / full scene index by record_id and scene_key
+ref [3] artifact.00407.shared.research.population-audit[1].txt | Research index / world/npc-evidence / full merged source observations, including conditional encounters
 test PopulationAudit_should_remain_incomplete_when_any_scene_condition_is_unverified
 test PopulationAudit_should_remain_incomplete_when_known_actor_lacks_a_binding
 test PopulationAudit_should_accept_empty_scene_when_independent_evidence_confirms_population

@@ -1,0 +1,12 @@
+status undone
+depends server.collection.museum-exhibit, server.estate.redesign, server.estate.room-layout
+fact The exhibition room is a separate rank-five purchase. Ornament points determine available effects and five can be active together. [1] [2]
+rule At the home bank offer the separate exhibition room at rank five for 10000000 ducats. The steward admits occupants. Exchange an eligible discovery card with its listed artisan for an ornament. Place owned ornaments in available room slots and return removed exhibits to the owner. Prevent placing one item simultaneously in the museum and home.
+rule In the exhibition room reject duplicate ornament identities. Sum installed points per effect, require the published rank threshold and explicitly activate at most five effects. Recompute eligibility when an ornament is removed.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Apartment, #p9d884ae
+ref [1] artifact.00471.server.estate.mannequin-display.txt | Japanese wiki / Apartment / page.title=Apartment, #p9d884ae
+ref [2] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | discovery ornaments and exhibition room, figures 08 and 13 through 16
+test ExhibitionRoom_should_refuse_purchase_when_quarters_are_rank_four
+test ExhibitionRoom_should_refuse_second_copy_when_same_ornament_is_displayed
+test ExhibitionRoom_should_refuse_sixth_effect_when_five_are_active
+test ExhibitionRoom_should_disable_effect_when_points_fall_below_threshold

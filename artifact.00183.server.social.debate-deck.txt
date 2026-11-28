@@ -2,7 +2,8 @@ status undone
 depends server.quest.discovery-report
 fact The English guide describes a one-on-one debate with a deck of 30 acquired discovery cards. [1]
 rule Validate a deck of 30 legal owned cards before admitting both players. Each round collect private selections, reveal together and score card points plus documented combos. Keep the submitted deck fixed for the match.
-ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 42
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 42
+ref [1] artifact.00316.shared.catalog.activity-guide[3].txt | US client / voyage_guide / English block 4, record 42
 test DebateDeck_should_admit_match_when_both_decks_have_30_legal_cards
 test DebateDeck_should_reject_deck_when_it_contains_29
 test DebateDeck_should_reveal_choices_when_both_players_commit

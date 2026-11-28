@@ -2,6 +2,107 @@ status undone
 depends server.quest.clue-sequence
 fact The Japanese defection guide describes restarting national story progression after changing nation. [1]
 rule Key national story chapters by nation and captain. Offer only the current nation's opening or next eligible episode. On switching nations reset the playable national chapter as specified, leaving general discoveries and guild receipts intact.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Government, #defection
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Government, #defection
+data Begin = Japanese wiki / Government  |  Records 10
+data Section = Government
+data トップ>/>街関連>街役人・王宮
+data Section = 街役人・王宮 [#ibf11770]
+data >>街役人と話す事や王宮に入る為にはある程度の正装度が必要になります。
+data （イスラム圏の街では変装度）
+data Section = 投資>Investment [#c7f3d122]
+data >自国領地と同盟港では、街役人に話しかけると投資>Investmentができます。
+data Section = 街への効果 [#mdd83449]
+data >発展度が上がる。~
+data 発展度が一定値に達すると、交易所・道具屋・工房に新しい品が現れることがある。
+data 投資プレイヤーの所属国の影響度が上がる。~
+data 影響度が各国の中で最大になると、その国の同盟港となり、自国領地と同等の扱いになる。
+data Section = プレイヤーへの効果 [#n4ddef4f]
+data >交易名声が上がる。~
+data 上位投資者になると特別なアイテムが買える。~
+data 社交>Skill/sociabilityスキルがあがる。
+data Section = 王宮 [#j716394a]
+data >>各国の本拠地などには、国家の中枢機関である王宮・王城や総督府などがあります。~
+data 王宮などでは、投資>Investmentのほか、邸宅と同じようにスキル習得や報告ができます。~
+data 王宮などで投資>Investmentする場合、街役人への投資>Investmentにくらべて必要な正装度や名声、投資額が高くなります。~
+data また、まれに報酬としてレシピ帳やロットがもらえます。
+data Section = 亡命 [#defection]
+data 一定の条件を満たせば、国籍を変更（亡命）することができる。~
+data （ただし、NPC国家の神聖ローマ帝国・ジェノヴァ共和国・スウェーデン王国・ロシア帝国へは亡命できない）~
+data Section = 欧州諸国間での亡命 [#we2c5b00]
+data 自国より勢力の大きな国と小さな国への亡命はそれぞれ条件が微妙に異なる。(各国の領地、同盟港の影響度(%)合計で判定される。)~
+data いずれの場合も元いた国への敵対度が上昇する。~
+data 亡命可能な状態なら亡命アイコンが見えるが条件を満たしていないとアイコンが見えない。~
+data -勢力の小さな国へ亡命する場合（下位亡命）
+data --合計名声20,000以上
+data --賞金首ではない
+data --クエストを受けていない
+data --対象国との関係が&color(#FFBF00){警戒};以上~
+data 亡命後 各名声-5,000となり、前の所属国の敵対度が80増え「険悪」(0→80)になる。
+data -勢力の大きな国へ亡命する場合（上位亡命）
+data --合計名声200,000以上(推定・爵位での減免なし・詳細不明)
+data --賞金首ではない
+data --クエストを受けていない
+data --対象国との関係が&color(#00EA3A){信頼};以上（副官の交信スキルで可能）~
+data 亡命後 各名声-50,000となり、前の所属国の敵対度が100増え「敵対」(0→100)になる（2020.10.31確認）~
+data イベントは、亡命先にて序章からの再スタートとなる。~
+data 亡命し元の国に戻った場合イベントはまた序章からとなる 例：Ａ国(イベント第１９章)→Ｂ国→Ａ国(イベント序章)~
+data 亡命によって爵位は下がらないが、あがることはある。~
+data 亡命後も所有している入港許可証は、そのまま保持される~
+data 亡命前に勅命クエスト報告済み(クエスト完了では駄目)にし、入港許可証を受け取るだけの段階まで進めておけば、亡命先で入港許可証を受け取ることができる。~
+data 亡命前に「爵位が授与されるようです」と言われたまま爵位を授からずに亡命した場合、亡命先で爵位が授与される。~
+data 亡命以前に街への投資をしていた場合、投資額は亡命前の所属国の影響度として反映されたままとなる~
+data （亡命後の投資は、その新所属国の影響度として反映される）~
+data 個人の総投資額や、投資によって新たに購入できるようになった交易品を買う権利については、
+data 亡命後も引き続き保持される~
+data アパルタメントを所有している状態で亡命した場合、亡命先の国の本拠地へとアパルタメント（中身と改装状況も全て）が移転する~
+data 名声は０より下にはならないので、例えば「冒険名声0/交易名声200000/戦闘名声0」の状態で上位の国へ亡命すると、「冒険名声0/交易名声150000/戦闘名声0」となる~
+data 悪名は上昇しない~
+data Section = オスマントルコとの契約 [#Ottoman]
+data -合計レベルが90以上である。
+data -合計名声が200,000以上である。
+data -クエストを受けていない。
+data -現在の爵位が五等勲爵士以上である。
+data -スエズ運河の入港許可を所持している。
+data -人頭税1000万Dを払える事。
+data -オスマン国家との関係が「&color(#00C6FF){親愛};」以上。(現在は必要ないと思われる(要検証)検証しましたが、2020年5月段階でも必要です。)
+data （国家との関係は「人物情報」左下隅の顔をクリック）
+data -賞金首でも亡命可能。
+data (亡命後 各名声-50,000)~
+data 亡命前の所属国との敵対度が100（&color(#cc0000){敵対};）になる。~
+data それ以外の欧州各国は敵対度が80（&color(#FF8000){険悪};）になる。
+data （いずれも亡命前の敵対度によらず固定で変化する。）~
+data オスマン以外の国との関係は「平常」から好転しない。（2013/12/3のアップデートで「敵意」→「平常」まで好転するように変更）~
+data ~
+data 以前と違い、&color(#cc0000){悪名は上昇しない。};~
+data 【参考】~
+data 敵対度は7ヶ国ごとに数値で表され、ふだんは表示されない隠しパラメータなのだが、酒場で交易商や船乗りに一杯おごることで確認できることがある。~
+data 関係は&color(#00C6FF){盟友(90~100)};、&color(#00C6FF){親愛(80~89)};、&color(#00EA3A){信頼(60~79)};、&color(#00EA3A){好意(40~59)};、友好(20~39)、平常(0~19)、&color(#FFBF00){不信(1~19)};、&color(#FFBF00){警戒(20~49)};、&color(#FFBF00){敵意(50~79)};、&color(#FF8000){険悪(80~90)};、&color(#cc0000){敵対(90~100)};の11段階に分類される。 ~
+data &color(#FFBF00){敵意};：賞金首は本拠地＆開拓地に入港する時に賄賂を要求される。~
+data &color(#FF8000){険悪};：上に加え、近づくとNPC防衛艦隊の奇襲を受ける。編成は国籍ごとに数種類あるが、特にネーデルラントにはきわめて強い艦隊がいる。~
+data &color(#cc0000){敵対};：上の条件に加え、その国の領地・同盟港すべてに入港できない（賄賂支払いコマンドも出ず入港拒否）。 フランス不信 カレー側 パリへ陸路移動不可~
+data -悪名値の減少値
+data --悪名8000⇒6000 1日4Pなので8時間20分
+data --悪名6000⇒3999 1日3Pなので11時間07分
+data --悪名3999⇒1999 1日2Pなので16時間40分
+data --悪名1999⇒ 999 1日1Pとして16時間40分
+data ---実際には2000を切ると必ずしも毎日下がるとは限らず、悪名が下がるに従って減りも遅くなる。
+data ---（参考例）1576⇒999で874日（14時間34分）／1100⇒999で230日（3時間50分）
+data ---なお、洋上戦闘中、悪名値は減少しない。
+data ---また、いわゆる青ゾーンでも、悪名値は減少しない。
+data ---悪名が2000以下の時に悪名値が1下がる確率を（悪名値−1）／2000と仮定すると1999⇒999 は1388日（23時間08分）程度になる。上記２つの参考例はこの仮定の期待値とは言えないが十分に想定できる範囲にある。
+data Section = オスマントルコとの契約解除 [#Ottoman_repeal]
+data -合計名声が200,000以上である。
+data -オスマントルコと契約中である。
+data -賞金首でない。（漂白完了している必要がある）
+data -国家貢献勲記が200枚必要。
+data -クエストを受けていない。~
+data 亡命後 各名声-50,000となる。但し名声値はマイナスにはならない。~
+data 交信は不要。~
+data 欧州６ヶ国どこへでも亡命可能~
+data オスマントルコとの関係が悪化する。
+data （敵対度が100となり、関係も「&color(#cc0000){敵対};」となる。亡命前の関係によらない。「&color(#00C6FF){盟友};」からでも「&color(#cc0000){敵対};」に。）~
+data （2013/12/3のアップデートで「平常」まで好転するように変更になったため、そうとも限らなくなった。そもそも&color(#cc0000){悪名がつかなくなったので賞金首にならずに亡命できる};）~
+data End = Japanese wiki / Government
+ref [1] artifact.00351.server.history.national-story.txt | Japanese wiki / Government / page.title=Government, #defection
 test NationalStory_should_offer_new_prologue_when_captain_changes_nation
 test NationalStory_should_preserve_guild_discoveries_when_story_restarts

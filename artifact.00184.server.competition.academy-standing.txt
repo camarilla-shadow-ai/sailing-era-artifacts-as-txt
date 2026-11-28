@@ -2,7 +2,8 @@ status undone
 depends server.social.debate-deck
 fact An Academy tournament ranks victories from debates at a host city. [1]
 rule Register eligible entrants during the host city's event. Add one win for a settled tournament match. Exclude practice debates and repeated result IDs. Freeze standings and award the configured tier at close.
-ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 42
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 42
+ref [1] artifact.00316.shared.catalog.activity-guide[3].txt | US client / voyage_guide / English block 4, record 42
 test AcademyStanding_should_credit_win_when_registered_match_finishes
 test AcademyStanding_should_exclude_result_when_debate_is_practice
 test AcademyStanding_should_freeze_standing_when_tournament_closes

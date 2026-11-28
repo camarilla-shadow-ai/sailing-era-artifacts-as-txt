@@ -2,6 +2,7 @@ status undone
 depends server.voyage.sailing-leg
 fact Northern and southern seasons are opposite and reverse every nine real hours. Biscay has a north wind in northern summer and southwest in winter. [1]
 rule Anchor the world to a persisted project epoch. Use elapsed UTC time across downtime, sea region and hemisphere to select the seasonal wind field. Change at the nine-hour boundary.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Map, #e4adfb56
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Map, #e4adfb56
+ref [1] artifact.00366.server.world.sea-security.txt | Japanese wiki / Map / page.title=Map, #e4adfb56
 test SeasonalWind_should_select_southwest_when_biscay_enters_winter
 test SeasonalWind_should_retain_phase_when_server_restarts

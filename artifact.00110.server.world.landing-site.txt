@@ -2,6 +2,7 @@ status undone
 depends server.voyage.sailing-leg
 fact The Korean field entry records a sea, coordinates and a ranked gathering list. [1]
 rule Inside a verified landing approach accept disembarkation if its entry conditions pass. Place the captain at the field entrance and retain the moored hull for return. Reject an inland field as a direct sea destination.
-ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | field.id=11785, sea,coordinates,gatherable,flag_quest
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / field.id=11785, sea,coordinates,gatherable,flag_quest
+ref [1] artifact.00301.shared.catalog.sea-chart[1].txt | Nojoy / field / field.id=11785, sea,coordinates,gatherable,flag_quest
 test LandingSite_should_retain_hull_when_captain_lands
 test LandingSite_should_refuse_landfall_when_site_has_only_an_inland_link

@@ -2,6 +2,42 @@ status undone
 depends server.encounter.regional-fleet, server.combat.retreat
 fact The wealthy merchants in Lisbon and London list player-pirate tributes by ship size and a separate regional pirate tribute for NPCs. [1]
 rule During a tribute-eligible encounter validate opponent type and the payer's ship size against the offer. Consume one matching item and end hostilities on acceptance, with one receipt for both sides.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Trader, #WealthyMerchant
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Trader, #WealthyMerchant
+data Begin = Japanese wiki / Trader  |  Records 13
+data Section = 道具屋主人 [#y265e684]
+data -消費アイテム>Item/Consumer/Shop
+data -消耗アイテム>Item/Expendables#Shop(楽器>Item/Expendables#Instrument)
+data Section = 工房職人 [#m872ffb4]
+data -消費アイテム>Item/Consumer/Atelier
+data -消耗アイテム>Item/Expendables#Atelier
+data Section = 行商人 [#b117bb6d]
+data -消費アイテム>Pedlar
+data --一部の街の交易所店主の横と広場
+data Section = 販売員 [#i106777b]
+data -料理>DishesSales
+data --一部の街の酒場(休憩所)にて販売
+data Section = 翻訳家 [#xa2e83c6]
+data -翻訳メモ>Translator
+data --一部の街の交易所店主の横
+data Section = 豪商 [#WealthyMerchant]
+data -取り扱い品：高級上納品(大型船用・中型船用・小型船用)(対プレイヤー用)・地方海賊への上納品(対NPC用)
+data --存在する街：リスボン(教会前左手)・ロンドン(銀行横)
+data Section = 交易店店主 [#b1d2c06f]
+data -交易店>TradeItem
+data Section = 造船所親方 [#u86cc239]
+data -船>Ship
+data Section = 武器職人 [#w2b55614]
+data -大砲>ShipItem/Cannon
+data -特殊兵装>ShipItem/Special
+data Section = 製帆職人 [#xd655f26]
+data -補助帆>ShipItem/Sail
+data Section = 製材職人 [#c5b9918d]
+data -追加装甲>ShipItem/Armor
+data Section = 塗装職人 [#be43547d]
+data -紋章>ShipItem/Arms
+data Section = 彫刻家 [#j68009e6]
+data -船首像>ShipItem/Figurehead
+data End = Japanese wiki / Trader
+ref [1] artifact.00403.server.combat.pirate-tribute.txt | Japanese wiki / Trader / page.title=Trader, #WealthyMerchant
 test PirateTribute_should_reject_npc_tribute_when_opponent_is_player
 test PirateTribute_should_end_encounter_when_eligible_tribute_is_accepted

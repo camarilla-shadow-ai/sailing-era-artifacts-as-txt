@@ -2,6 +2,98 @@ status undone
 depends server.competition.ship-race, server.history.world-clock
 fact A historical race runs through logout. A national gift for a race achievement renews emergency return, which cannot be used with trade cargo. [1]
 rule Record start and finish as server instants. On the qualifying gift renew the captain's return use. Check the hold before consuming the use and moving to the event return port.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=WorldClock/Race, #v80156ce
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=WorldClock/Race, #v80156ce
+data Begin = Japanese wiki / WorldClock/Race  |  Records 20
+data Section = ワールドクロック/レース [#b75c157e]
+data #Contents
+data Section = 概要 [#v80156ce]
+data -出発街の出航所役人の「レース情報」から参加できます。~
+data -エントリー後に出発港から洋上に出るとカウントスタートし、目的地の出航所役人と話すと終了（ログアウト中もカウントされる）~
+data -レース>Port/Race
+data -歴史的事件で発生したレースの場合、実績の獲得により国家からの贈り物が届くと、再度「緊急帰還」を実行できます。 ※緊急帰還は交易品を積んでいるときは利用できません
+data Section = レース報酬 [#pd49462e]
+data レース参加記念ロット>Item/Consumer/lot2?〜12枚
+data -&size(6){獲得枚数は距離と自分の記録を上回ったかどうかによって変わる};
+data -実装されている中で一番遠いロンドン〜リオデジャネイロで12枚or6枚(記録更新できなかった場合)
+data Section = 介入報酬 [#vc47edfb]
+data |>|~回数|~報酬|~備考|h
+data |RIGHT:|RIGHT:|||c
+data |1|1|頭痛薬×3||
+data |5|(2)|銀のタロット×3||
+data |9|(5)|探検船行先変更券×3||
+data |19|(10)|風王のお守り×3||
+data |29|(15)|改良ゲルンステイスル||
+data |39|(20)|時代の旅人の帽子|称号獲得 歴史を導く者>Appellation|
+data |50|(25)|過客の宝箱>Item/Consumer/strongbox||
+data Section = 事件による影響 [#gf784495]
+data -発見物報告効果上昇
+data -回航許可証獲得数増加(通常10枚→12枚)
+data Section = 15世紀第2期-アゾレス諸島到達 [#i2aa3e81]
+data >エンリケ航海王子の冒険は、西の海にアゾレス諸島を発見するに至った。~
+data さらなる西方には、金銀が眠る、まだ見ぬ地があるという。~
+data 中継港として大きな発展を期待できる島々に先鞭をつけるべく、各国はこぞってアゾレスを目指すことになった。
+data --リスボンの出航所役人（または案内人）より、リスボン⇒アゾレスのレースに参加することができます。
+data --小型船限定
+data Section = 結末の種類 [#dc3d76ec]
+data +アゾレスの権益、ポルトガルへ
+data +第三国の台頭
+data +イスパニア、権益を奪還
+data Section = 結末による影響 [#j8c377ec]
+data +の結末：1.北大西洋のポルトガルの影響度増加、2.ポルトガルの国威増加、3.大西洋のイスパニアの影響度減少~
+data +の結末：1.北大西洋のイスパニアの影響度減少、2.中南米東岸のポルトガルの影響度減少、3.北大西洋のすべての交易品の相場低迷~
+data +の結末：1.北大西洋のイスパニアの影響度増加、2.イスパニアの国威増加、3.大西洋のポルトガルの影響度減少~
+data Section = 15世紀第3期-西アフリカ到達 [#c3cdfbc2]
+data >セウタへの進出を果たしたポルトガルは、その勢いのままに、アフリカ西海岸にまで航海エリアを広げていた。~
+data 航海王子と称されるエンリケの指示の下、カーボヴェルデへの到達を果たすと、さらに南進し、インド到達を目指す動きが加速した。~
+data 後れを取ってはならないと、各国もアフリカ南進に力を注ぎ始める。 ~
+data --リスボンの出航所役人（または案内人）より、リスボン⇒カーボヴェルデのレースに参加することができます。 ~
+data --小型船限定 ~
+data Section = 結末の種類 [#w2715235]
+data +大航海時代の先駆者 ~
+data +各国航海技術の発達 ~
+data + ~
+data Section = 結末による影響 [#y7028b02]
+data +の結末：1.西アフリカのポルトガルの影響度増加 、2.アフリカ西岸の宝石の陳列量増加 、3.西アフリカの全航海者に対する全交易品の関税減少 ~
+data +の結末：1.西アフリカのポルトガルの影響度減少 、2.イスパニアの国威減少 、3.西アフリカの全交易品の関税減少 ~
+data +の結末：1. 、2. 、3. ~
+data Section = 15世紀第5期-新大陸到達 [#y2aba5c9]
+data --セビリアの出航所役人（または案内人）より、セビリア⇒サンフアンのレースに参加することができます。
+data --中型船限定
+data Section = 結末の種類 [#jddc3a2c]
+data + ポルトガル、海運国として躍進
+data + ~
+data + ~
+data Section = 結末による影響 [#ke03aeda]
+data +の結末：1.カリブ海の同盟港のポルトガルの影響度増加 、2.ポルトガルの国威増加 、3.カリブ海の街の嗜好品の陳列量増加 ~
+data +の結末：1. 、2. 、3. ~
+data +の結末：1. 、2. 、3. ~
+data Section = 16世紀第4期-ドレイクの世界周航 [#m421b0c6]
+data >コロンの新大陸発見・インド航路確立・マゼランの世界周航−人々は未踏地への希望を胸に、競って航海に出るようになった。~
+data その一人がイングランドの海賊フランシス・ドレイクである。~
+data 彼は各地で略奪行為を行いながら航海し、国庫の数倍もの財宝を積んで帰港した。
+data --ロンドンの出航所役人（または案内人）より、ロンドン⇒リオデジャネイロのレースに参加することができます。
+data Section = 結末の種類 [#x4d82f81]
+data +第二の世界周航~
+data +第三の世界周航~
+data +世界周航断念~
+data Section = 結末による影響 [#nf8f9c65]
+data +の結末：1.全街のイングランド影響度増加、2.イングランドに属する街への投資効果増加、3.イングランドに属する街の全交易品の関税減少~
+data +の結末：1.中南米東岸各街の全交易品の関税減少、2.中南米東岸各街の貴金属交易品の陳列量増加、3.中南米東岸各街の貴金属交易品の相場低迷~
+data +の結末：1.中南米東岸の同盟港におけるイングランド影響度減少、2.イングランドの国威減少、3.中南米東岸における貴金属交易品の相場高騰~
+data Section = 16世紀第5期-イングランド東インド会社設立 [#y9f3530a]
+data >ネーデルラントが単独で、インドよりさらに遠くの東南アジアに到達したという情報は、西洋諸国を驚かせた。~
+data それはアルマダの海戦前後に、急激に海運国としての力をつけ始めたイングランドにも、大きな刺激となった。~
+data イングランドは国策として東インド会社を設立し、東南アジア進出の準備を足早に進めていく。
+data --ロンドンの出航所役人（または案内人）より、ロンドン⇒ケープのレースに参加することができます。
+data Section = 結末の種類 [#ge4e507e]
+data + ~
+data + ~
+data + ~
+data Section = 結末による影響 [#rea7baf6]
+data +の結末：1. 、2. 、3. ~
+data +の結末：1. 、2. 、3. ~
+data +の結末：1. 、2. 、3. ~
+data End = Japanese wiki / WorldClock/Race
+ref [1] artifact.00422.server.history.race-return.txt | Japanese wiki / WorldClock/Race / page.title=WorldClock/Race, #v80156ce
 test RaceReturn_should_preserve_elapsed_time_when_racer_logs_out
 test RaceReturn_should_preserve_return_use_when_trade_cargo_is_aboard

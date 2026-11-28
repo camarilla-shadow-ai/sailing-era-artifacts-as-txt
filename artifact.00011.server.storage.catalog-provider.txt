@@ -5,12 +5,18 @@ rule For a catalog such as ShipType, put the entity in Domain, ShipTypeFilter in
 rule Follow ICatalogProvider<TEntity, TFilter>. ListAsync takes a filter and returns a typed list. AddAsync takes one entity. UpdateAsync and RemoveAsync take typed lists. Each accepts a CancellationToken.
 rule DAL.ShipTypeProvider takes DbSession. Bind SQL values as parameters, map selected columns to entity properties and pass the token through. An empty ID filter returns no rows.
 rule Expose IShipTypeProvider as IUnitOfWork.ShipTypes. BLL services use that property. Test services with a fake unit of work and provider SQL against PostgreSQL.
-ref [1] ../golden-ring/GoldenRing.Domain.Interfaces/Providers/ICatalogProvider.cs | generic method signatures and type constraints
-ref [2] ../golden-ring/GoldenRing.Domain.Interfaces/Providers/IBankProvider.cs | typed specialization
-ref [3] ../golden-ring/GoldenRing.Domain.Interfaces/Filters/BankFilter.cs | entity-specific filter
-ref [4] ../golden-ring/GoldenRing.DAL/BankProvider.cs | full provider example including filters, bound parameters, row versions and soft removal
-ref [5] ../golden-ring/GoldenRing.BLL/Banks/BankService.cs | unitOfWork.Banks
-ref [6] ../golden-ring/GoldenRing.Tests.Unit/Bank.ServiceTests.cs | FakeUnitOfWork
+data Evidence 1 = ICatalogProvider.cs / generic method signatures and type constraints
+data Evidence 2 = IBankProvider.cs / typed specialization
+data Evidence 3 = BankFilter.cs / entity-specific filter
+data Evidence 4 = BankProvider.cs / full provider example including filters, bound parameters, row versions and soft removal
+data Evidence 5 = BankService.cs / unitOfWork.Banks
+data Evidence 6 = Bank.ServiceTests.cs / FakeUnitOfWork
+ref [1] map.txt | Source 32 / generic method signatures and type constraints
+ref [2] map.txt | Source 33 / typed specialization
+ref [3] map.txt | Source 34 / entity-specific filter
+ref [4] map.txt | Source 35 / full provider example including filters, bound parameters, row versions and soft removal
+ref [5] map.txt | Source 36 / unitOfWork.Banks
+ref [6] map.txt | Source 37 / FakeUnitOfWork
 test ShipTypeService_should_use_typed_provider_when_unit_of_work_is_fake
 test ShipTypeProvider_should_return_saved_fields_when_filtered_by_id
 test ShipTypeProvider_should_return_no_rows_when_id_filter_is_empty

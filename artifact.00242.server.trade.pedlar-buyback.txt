@@ -2,6 +2,89 @@ status undone
 depends server.trade.settle-cargo
 fact A pedlar buys only goods sold by that city's pedlar and pays two thirds of the sale price. [1]
 rule At a pedlar quote an owned item only if it is on the local list. Round two thirds of listed price down to whole ducats and settle the selected quantity. Other ports' stock cannot authorize a buyback.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Pedlar, #l327c21f
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Pedlar, #l327c21f
+data Begin = Japanese wiki / Pedlar  |  Records 4
+data Section = 行商人・取引商人 [#j48087aa]
+data #include(Item/Contents,notitle)
+data Section = 概要 [#l327c21f]
+data -行商人は航海や陸戦に必要な消費アイテムを売買しているNPC。
+data -存在する街・しない街があり、街によって品揃えが異なる。
+data -買い取ってくれるのは、その街で行商人が販売している品目のみ。
+data -プレイヤーからの買い取り価格は販売価格の2/3。
+data -プレイヤーから大量に売却された品目は価格が下落する。
+data -ほとんどの行商人は8品目を取り扱ってるが、ザンジバルとソファラの行商人だけは7品目しか扱っていない。謎。
+data -大きな街では行商人が複数居ることがあるが、各人は在庫状況を共有している。(多くの場合は交易所と広場)
+data -購入・売却は全プレイヤー可能。
+data -行商人の販売アイテムは道具屋や工房でも売却できる。~
+data ただし、売却価格はアイテムごとに設定されている固定価格（行商人の売値とは異なる）の1/2。
+data -プレイヤー国家本拠地7ヶ所の広場付近には、同じような働きをしている取引商人が居る。~
+data こちら（取引商人）が扱っている品目は「気晴らしの酒樽 / 沈静の旗 / 疫病用特効薬 / 予備舵 / 停戦協定状 / 撤収の鐘」の6種類。
+data --セビリア:出航所案内人そば・リスボン:調教師そば・ヴェネツィア:酒場そば・マルセイユ:出航所案内人そば・アムステルダム:銀行そば・ロンドン:出航所案内人そば・イスタンブール:工房そば
+data Section = 港一覧 [#port]
+data |~海域|~都市名|~取扱品|h
+data |~海域|~都市名|~取扱品|f
+data |BGCOLOR(#EEEEEE):CENTER:|BGCOLOR(#ECE6E1):||c
+data |ヨーロッパ北部|サンクトペテルブルク|手術道具>gvdb:FZg31thZG2 / 沈静の旗>gvdb:bEPqFm9E0s / 予備帆>gvdb:o1MMDQKNyC / 予備舵>gvdb:V642Ggyaf6 / 停戦協定状>gvdb:T2dAtR1kBs / 懲罰のロープ>gvdb:mmGV27pCqL / 安眠のハンモック>gvdb:ybteQ43Ix2 / 目印のリボン>gvdb:ZEA1ejTSe3|
+data |~|ストックホルム / オスロ|予備帆>gvdb:o1MMDQKNyC / 沈静の旗>gvdb:bEPqFm9E0s / 真綿の耳栓>gvdb:U8hegUVXIx / 予備舵>gvdb:V642Ggyaf6 / 停戦協定状>gvdb:T2dAtR1kBs / 撤収の鐘>gvdb:JXPhbkHcNH / 懲罰のロープ>gvdb:mmGV27pCqL / 安眠のハンモック>gvdb:ybteQ43Ix2|
+data |~|アムステルダム / アントワープ / ロンドン / プリマス / ボルドー|救命具>gvdb:UrTA6NSPXm / 消火砂>gvdb:Q74DpEsX71 / 大工道具>gvdb:LSwVqfNZ0T / ライムジュース>gvdb:PCmgbUZ1Tc / ネコイラズ>gvdb:BxArBf67iB / 予備帆>gvdb:o1MMDQKNyC / フランキスカ>gvdb:p5L0FmH9C5 / 清潔のデッキブラシ>gvdb:EB4JyKAV8w|
+data |ヨーロッパ西部|オポルト / リスボン / ザグレス / セビリア / バルセロナ / マルセイユ|救命具>gvdb:UrTA6NSPXm / 消火砂>gvdb:Q74DpEsX71 / 大工道具>gvdb:LSwVqfNZ0T / ライムジュース>gvdb:PCmgbUZ1Tc / ネコイラズ>gvdb:BxArBf67iB / 予備帆>gvdb:o1MMDQKNyC / フランキスカ>gvdb:p5L0FmH9C5 / 清潔のデッキブラシ>gvdb:EB4JyKAV8w|
+data |~|アルジェ / チュニス|消火砂>gvdb:Q74DpEsX71 / 気晴らしの酒樽>gvdb:jJ61J3HxhH / 沈静の旗>gvdb:bEPqFm9E0s / 疫病用特効薬>gvdb:ePMRAgnpxu / 予備帆>gvdb:o1MMDQKNyC / 予備舵>gvdb:V642Ggyaf6 / 停戦協定状>gvdb:T2dAtR1kBs / 撤収の鐘>gvdb:JXPhbkHcNH|
+data |~|ジェノヴァ / ピサ|消火砂>gvdb:Q74DpEsX71 / 予備帆>gvdb:o1MMDQKNyC / 手術道具>gvdb:FZg31thZG2 / 沈静の旗>gvdb:bEPqFm9E0s / 煙玉>gvdb:nY0T7CspbX / 目印のリボン>gvdb:ZEA1ejTSe3 / 手桶>gvdb:IXr2ExjJv6 / ジャベリン>gvdb:HGgGznjfxL|
+data |ヨーロッパ東部|ナポリ / シラクサ|消火砂>gvdb:Q74DpEsX71 / 予備帆>gvdb:o1MMDQKNyC / 手術道具>gvdb:FZg31thZG2 / 沈静の旗>gvdb:bEPqFm9E0s / 煙玉>gvdb:nY0T7CspbX / 爆裂薬>gvdb:fMS9dTfjHV / 目印のリボン>gvdb:ZEA1ejTSe3 / 手桶>gvdb:IXr2ExjJv6|
+data |~|ヴェネツィア / ラグーザ|救命具>gvdb:UrTA6NSPXm / 消火砂>gvdb:Q74DpEsX71 / 大工道具>gvdb:LSwVqfNZ0T / ライムジュース>gvdb:PCmgbUZ1Tc / ネコイラズ>gvdb:BxArBf67iB / 予備帆>gvdb:o1MMDQKNyC / フランキスカ>gvdb:p5L0FmH9C5 / 清潔のデッキブラシ>gvdb:EB4JyKAV8w|
+data |~|アテネ / カンディア|消火砂>gvdb:Q74DpEsX71 / ネコイラズ>gvdb:BxArBf67iB / 予備帆>gvdb:o1MMDQKNyC / 清潔のデッキブラシ>gvdb:EB4JyKAV8w / 煙玉>gvdb:nY0T7CspbX / 目印のリボン>gvdb:ZEA1ejTSe3 / 真綿の耳栓>gvdb:U8hegUVXIx / ジャベリン>gvdb:HGgGznjfxL|
+data |~|アレクサンドリア / カイロ|予備帆>gvdb:o1MMDQKNyC / 煙玉>gvdb:nY0T7CspbX / 目印のリボン>gvdb:ZEA1ejTSe3 / 真綿の耳栓>gvdb:U8hegUVXIx / 懲罰のロープ>gvdb:mmGV27pCqL / 安眠のハンモック>gvdb:ybteQ43Ix2 / アグニの火棒>gvdb:zGZ0cght0T / 予備舵>gvdb:V642Ggyaf6|
+data |~|イスタンブール / セヴァストポリ|消火砂>gvdb:Q74DpEsX71 / 予備帆>gvdb:o1MMDQKNyC / 手術道具>gvdb:FZg31thZG2 / 沈静の旗>gvdb:bEPqFm9E0s / 疫病用特効薬>gvdb:ePMRAgnpxu / 煙玉>gvdb:nY0T7CspbX / 爆裂薬>gvdb:fMS9dTfjHV / 目印のリボン>gvdb:ZEA1ejTSe3|
+data |アフリカ / インド洋|シエラレオネ / サンジョルジュ|沈静の旗>gvdb:bEPqFm9E0s / 疫病用特効薬>gvdb:ePMRAgnpxu / 煙玉>gvdb:nY0T7CspbX / 目印のリボン>gvdb:ZEA1ejTSe3 / 手桶>gvdb:IXr2ExjJv6 / 予備舵>gvdb:V642Ggyaf6 / 停戦協定状>gvdb:T2dAtR1kBs / 撤収の鐘>gvdb:JXPhbkHcNH|
+data |~|ルアンダ / ケープ|予備帆>gvdb:o1MMDQKNyC / 沈静の旗>gvdb:bEPqFm9E0s / 予備舵>gvdb:V642Ggyaf6 / 停戦協定状>gvdb:T2dAtR1kBs / 撤収の鐘>gvdb:JXPhbkHcNH / 懲罰のロープ>gvdb:mmGV27pCqL / 安眠のハンモック>gvdb:ybteQ43Ix2 / アグニの火棒>gvdb:zGZ0cght0T|
+data |~|ソファラ / ザンジバル|消火砂>gvdb:Q74DpEsX71 / 予備帆>gvdb:o1MMDQKNyC / 沈静の旗>gvdb:bEPqFm9E0s / 爆裂薬>gvdb:fMS9dTfjHV / ジャベリン>gvdb:HGgGznjfxL / 予備舵>gvdb:V642Ggyaf6 / 撤収の鐘>gvdb:JXPhbkHcNH|
+data |~|アデン / マスカット|手桶>gvdb:IXr2ExjJv6 / 真綿の耳栓>gvdb:U8hegUVXIx / 予備帆>gvdb:o1MMDQKNyC / 予備舵>gvdb:V642Ggyaf6 / 煙玉>gvdb:nY0T7CspbX / 安眠のハンモック>gvdb:ybteQ43Ix2 / 爆裂薬>gvdb:fMS9dTfjHV / 目印のリボン>gvdb:ZEA1ejTSe3|
+data |~|カリカット / ゴア|消火砂>gvdb:Q74DpEsX71 / ネコイラズ>gvdb:BxArBf67iB / 予備帆>gvdb:o1MMDQKNyC / 清潔のデッキブラシ>gvdb:EB4JyKAV8w / 沈静の旗>gvdb:bEPqFm9E0s / 予備舵>gvdb:V642Ggyaf6 / 停戦協定状>gvdb:T2dAtR1kBs / 撤収の鐘>gvdb:JXPhbkHcNH|
+data |東南アジア / 東アジア|ジャカルタ / マニラ|救命具>gvdb:UrTA6NSPXm / 消火砂>gvdb:Q74DpEsX71 / 手桶>gvdb:IXr2ExjJv6 / 予備帆>gvdb:o1MMDQKNyC / 予備舵>gvdb:V642Ggyaf6 / 煙玉>gvdb:nY0T7CspbX / 撤収の鐘>gvdb:JXPhbkHcNH / 目印のリボン>gvdb:ZEA1ejTSe3|
+data |~|杭州|救命具>gvdb:UrTA6NSPXm / 消火砂>gvdb:Q74DpEsX71 / ネコイラズ>gvdb:BxArBf67iB / 沈静の旗>gvdb:bEPqFm9E0s / 予備帆>gvdb:o1MMDQKNyC / 予備舵>gvdb:V642Ggyaf6 / 懲罰のロープ>gvdb:mmGV27pCqL / 目印のリボン>gvdb:ZEA1ejTSe3|
+data |~|安平|救命具>gvdb:UrTA6NSPXm / 消火砂>gvdb:Q74DpEsX71 / 手術道具>gvdb:FZg31thZG2 / ネコイラズ>gvdb:BxArBf67iB / 真綿の耳栓>gvdb:U8hegUVXIx / 予備帆>gvdb:o1MMDQKNyC / 予備舵>gvdb:V642Ggyaf6 / 目印のリボン>gvdb:ZEA1ejTSe3|
+data |~|漢陽|救命具>gvdb:UrTA6NSPXm / 消火砂>gvdb:Q74DpEsX71 / ネコイラズ>gvdb:BxArBf67iB / 予備帆>gvdb:o1MMDQKNyC / 予備舵>gvdb:V642Ggyaf6 / 撤収の鐘>gvdb:JXPhbkHcNH / 清潔のデッキブラシ>gvdb:EB4JyKAV8w / 目印のリボン>gvdb:ZEA1ejTSe3|
+data |~|堺|救命具>gvdb:UrTA6NSPXm / 消火砂>gvdb:Q74DpEsX71 / 大工道具>gvdb:LSwVqfNZ0T / ネコイラズ>gvdb:BxArBf67iB / 予備帆>gvdb:o1MMDQKNyC / 予備舵>gvdb:V642Ggyaf6 / 安眠のハンモック>gvdb:ybteQ43Ix2 / 目印のリボン>gvdb:ZEA1ejTSe3|
+data |新大陸|サントドミンゴ / ハバナ|消火砂>gvdb:Q74DpEsX71 / ネコイラズ>gvdb:BxArBf67iB / 予備帆>gvdb:o1MMDQKNyC / 清潔のデッキブラシ>gvdb:EB4JyKAV8w / 沈静の旗>gvdb:bEPqFm9E0s / アグニの火棒>gvdb:zGZ0cght0T / スーマボトル>gvdb:nm32rfj9NM / チリペッパーソース>gvdb:ixqfy0qLox|
+data |~|ポルトベロ / ヴェラクルス|消火砂>gvdb:Q74DpEsX71 / 予備帆>gvdb:o1MMDQKNyC / 沈静の旗>gvdb:bEPqFm9E0s / 煙玉>gvdb:nY0T7CspbX / 目印のリボン>gvdb:ZEA1ejTSe3 / 気晴らしの酒樽>gvdb:jJ61J3HxhH / スーマジュース>gvdb:Q3XLXIy40t / チリペッパーソース>gvdb:ixqfy0qLox|
+data |~|テノチティトラン|煙玉>gvdb:nY0T7CspbX / 爆裂薬>gvdb:fMS9dTfjHV / ジャベリン>gvdb:HGgGznjfxL / 目印のリボン>gvdb:ZEA1ejTSe3 / アグニの火棒>gvdb:zGZ0cght0T / マラクジャジュース>gvdb:nT7fwK4ycy / マラクジャボトル>gvdb:fNvUs3vkv2 / スパイスソース>gvdb:u3oK07heoM|
+data |~|リオデジャネイロ / バイーア|予備帆>gvdb:o1MMDQKNyC / 煙玉>gvdb:nY0T7CspbX / 爆裂薬>gvdb:fMS9dTfjHV / 目印のリボン>gvdb:ZEA1ejTSe3 / 予備舵>gvdb:V642Ggyaf6 / 懲罰のロープ>gvdb:mmGV27pCqL / スーマジュース>gvdb:Q3XLXIy40t / スーマボトル>gvdb:nm32rfj9NM|
+data |~|サンフランシスコ|救命具>gvdb:UrTA6NSPXm / 消火砂>gvdb:Q74DpEsX71 / 大工道具>gvdb:LSwVqfNZ0T / ライムジュース>gvdb:PCmgbUZ1Tc / ネコイラズ>gvdb:BxArBf67iB / 予備帆>gvdb:o1MMDQKNyC / フランキスカ>gvdb:p5L0FmH9C5 / 清潔のデッキブラシ>gvdb:EB4JyKAV8w|
+data Section = アイテム一覧 [#item]
+data |~アイテム名|~使用時効果|~ヨーロッパ北部|~ヨーロッパ西部|~ヨーロッパ東部|~アフリカ / インド洋|~東南アジア / 東アジア|~新大陸|~説明|h
+data |~アイテム名|~使用時効果|~ヨーロッパ北部|~ヨーロッパ西部|~ヨーロッパ東部|~アフリカ / インド洋|~東南アジア / 東アジア|~新大陸|~説明|f
+data |BGCOLOR(#EEEEEE):70|BGCOLOR(#EEEEEE):70|||||||BGCOLOR(#ECE6E1):110|c
+data |救命具>gvdb:UrTA6NSPXm|救助|アムステルダム / アントワープ / ロンドン / プリマス / ボルドー / |オポルト / リスボン / セビリア / バルセロナ / マルセイユ / |ヴェネツィア / ラグーザ / ||ジャカルタ / マニラ / 堺 / 安平 / 漢陽 / 杭州 / |サンフランシスコ / |航行不能になった船を救助できる道具。|
+data |消火砂>gvdb:Q74DpEsX71|消火|アムステルダム / アントワープ / ロンドン / プリマス / ボルドー / |オポルト / リスボン / セビリア / バルセロナ / マルセイユ / アルジェ / チュニス / ジェノヴァ / ピサ / |ナポリ / シラクサ / ヴェネツィア / ラグーザ / アテネ / カンディア / イスタンブール / セヴァストポリ / |ソファラ / ザンジバル / カリカット / ゴア / |ジャカルタ / マニラ / 堺 / 安平 / 漢陽 / 杭州 / |サントドミンゴ / ハバナ / ポルトベロ / ヴェラクルス / サンフランシスコ / |非常用の砂袋。 / 使うと船の火災を鎮められる|
+data |大工道具>gvdb:LSwVqfNZ0T|修理|アムステルダム / アントワープ / ロンドン / プリマス / ボルドー / |オポルト / リスボン / セビリア / バルセロナ / マルセイユ / |ヴェネツィア / ラグーザ / ||堺 / |サンフランシスコ / |船の修理に用いる工具箱。 / 使うと船の耐久度が回復する|
+data |ライムジュース>gvdb:PCmgbUZ1Tc|壊血病回復|アムステルダム / アントワープ / ロンドン / プリマス / ボルドー / |オポルト / リスボン / セビリア / バルセロナ / マルセイユ / |ヴェネツィア / ラグーザ / |||サンフランシスコ / |ライムから作った飲み物。 / 壊血病の特効薬。|
+data |ネコイラズ>gvdb:BxArBf67iB|ネズミ駆除|アムステルダム / アントワープ / ロンドン / プリマス / ボルドー / |オポルト / リスボン / セビリア / バルセロナ / マルセイユ / |ヴェネツィア / ラグーザ / アテネ / カンディア / |カリカット / ゴア / |堺 / 安平 / 漢陽 / 杭州 / |サントドミンゴ / ハバナ / サンフランシスコ / |ネズミを退治できる薬。 / 使うとネズミの大量発生が鎮まる|
+data |予備帆>gvdb:o1MMDQKNyC|帆損傷回復|サンクトペテルブルク / ストックホルム / オスロ / アムステルダム / アントワープ / ロンドン / プリマス / ボルドー / |オポルト / リスボン / セビリア / バルセロナ / マルセイユ / アルジェ / チュニス / ジェノヴァ / ピサ / |ナポリ / シラクサ / ヴェネツィア / ラグーザ / アテネ / カンディア / アレクサンドリア / カイロ / イスタンブール / セヴァストポリ / |ルアンダ / ケープ / ソファラ / ザンジバル / アデン / マスカット / カリカット / ゴア / |ジャカルタ / マニラ / 堺 / 安平 / 漢陽 / 杭州 / |サントドミンゴ / ハバナ / ポルトベロ / ヴェラクルス / リオデジャネイロ / バイーア / サンフランシスコ / |予備の帆布。 / 使うと帆の損傷が直る|
+data |予備舵>gvdb:V642Ggyaf6|舵損傷回復|サンクトペテルブルク / ストックホルム / オスロ / |アルジェ / チュニス / |アレクサンドリア / カイロ / |シエラレオネ / サンジョルジュ / ルアンダ / ケープ / ソファラ / ザンジバル / アデン / マスカット / カリカット / ゴア / |ジャカルタ / マニラ / 堺 / 安平 / 漢陽 / 杭州 / |リオデジャネイロ / バイーア / |予備の舵機材。 / 使うと舵の損傷が直る。|
+data |清潔のデッキブラシ>gvdb:EB4JyKAV8w|甲板掃除|アムステルダム / アントワープ / ロンドン / プリマス / ボルドー / |オポルト / リスボン / セビリア / バルセロナ / マルセイユ / |ヴェネツィア / ラグーザ / アテネ / カンディア / |カリカット / ゴア / |漢陽 / |サントドミンゴ / ハバナ / サンフランシスコ / |船を清潔に保つための道具。 / 使うと甲板の汚れが取れる|
+data |沈静の旗>gvdb:bEPqFm9E0s|混乱回復|サンクトペテルブルク / ストックホルム / オスロ / |アルジェ / チュニス / ジェノヴァ / ピサ / |ナポリ / シラクサ / イスタンブール / セヴァストポリ / |シエラレオネ / サンジョルジュ / ルアンダ / ケープ / ソファラ / ザンジバル / カリカット / ゴア / |杭州 / |サントドミンゴ / ハバナ / ポルトベロ / ヴェラクルス / |船員の混乱をおさめることができる旗|
+data |疫病用特効薬>gvdb:ePMRAgnpxu|疫病回復||アルジェ / チュニス / |イスタンブール / セヴァストポリ / |シエラレオネ / サンジョルジュ / |||疫病を鎮める薬|
+data |手桶>gvdb:IXr2ExjJv6|浸水回復||ジェノヴァ / ピサ / |ナポリ / シラクサ / |シエラレオネ / サンジョルジュ / アデン / マスカット / |ジャカルタ / マニラ / ||船員が使うオケ。 / 使うと船の浸水が止まる|
+data |真綿の耳栓>gvdb:U8hegUVXIx|セイレーン撃退|ストックホルム / オスロ / ||アテネ / カンディア / アレクサンドリア / カイロ / |アデン / マスカット / |安平 / ||魔の歌声から船員を守る耳栓。 / 航海中に歌声が聞こえたら使おう。|
+data |気晴らしの酒樽>gvdb:jJ61J3HxhH|欲求不満解消||アルジェ / チュニス / ||||ポルトベロ / ヴェラクルス / |長旅の疲れをいやす酒。 / 使うと船員の不満を解消できる。|
+data |懲罰のロープ>gvdb:mmGV27pCqL|ケンカ解消|サンクトペテルブルク / ストックホルム / オスロ / ||アレクサンドリア / カイロ / |ルアンダ / ケープ / |杭州 / |リオデジャネイロ / バイーア / |使うと船員のケンカを / 静められるロープ|
+data |安眠のハンモック>gvdb:ybteQ43Ix2|不眠解消|サンクトペテルブルク / ストックホルム / オスロ / ||アレクサンドリア / カイロ / |ルアンダ / ケープ / アデン / マスカット / |堺 / ||揺れる船でも安眠できるベッド。 / 使うと船員の不眠が / 解消される|
+data |手術道具>gvdb:FZg31thZG2|外科医術|サンクトペテルブルク / |ジェノヴァ / ピサ / |ナポリ / シラクサ / イスタンブール / セヴァストポリ / ||安平 / ||洋上戦闘中に使う。 / その戦闘で減った近くの味方の船員数が回復する|
+data |撤収の鐘>gvdb:JXPhbkHcNH|白兵戦強制終了|ストックホルム / オスロ / |アルジェ / チュニス / ||シエラレオネ / サンジョルジュ / ルアンダ / ケープ / ソファラ / ザンジバル / カリカット / ゴア / |ジャカルタ / マニラ / 漢陽 / ||白兵戦用アイテム。 / 白兵戦から引き揚げるのに用いる、警鐘。|
+data |停戦協定状>gvdb:T2dAtR1kBs|艦隊戦強制終了|サンクトペテルブルク / ストックホルム / オスロ / |アルジェ / チュニス / ||シエラレオネ / サンジョルジュ / ルアンダ / ケープ / カリカット / ゴア / |||奇襲してきた船との戦闘を終わらせることができる文書。|
+data |目印のリボン>gvdb:ZEA1ejTSe3|陸地からの帰還|サンクトペテルブルク / |ジェノヴァ / ピサ / |ナポリ / シラクサ / アテネ / カンディア / アレクサンドリア / カイロ / イスタンブール / セヴァストポリ / |シエラレオネ / サンジョルジュ / アデン / マスカット / |ジャカルタ / マニラ / 堺 / 安平 / 漢陽 / 杭州 / |ポルトベロ / ヴェラクルス / テノチティトラン / リオデジャネイロ / バイーア / |帰り道のための目印。 / 使うと陸地の入り口まで戻れる。|
+data |&aname(LAND);煙玉>gvdb:nY0T7CspbX|%%陸戦退却%% / 命中率低下 / （陸上戦専用アイテム）||ジェノヴァ / ピサ / |ナポリ / シラクサ / アテネ / カンディア / アレクサンドリア / カイロ / イスタンブール / セヴァストポリ / |シエラレオネ / サンジョルジュ / アデン / マスカット / |ジャカルタ / マニラ / |ポルトベロ / ヴェラクルス / テノチティトラン / リオデジャネイロ / バイーア / |陸上戦闘用アイテム。 / %%煙を出し、戦前に戦闘から退却することができる%%使用時効果：命中率低下 / ランク：5 / 必要ゲージ：50 / ウェイト：30 / 再使用時間：300|
+data |ジャベリン>gvdb:HGgGznjfxL|刺して攻撃||ジェノヴァ / ピサ / |アテネ / カンディア / |ソファラ / ザンジバル / ||テノチティトラン / |ランク：9 / 必要ゲージ：100 / ウェイト：30 / 再使用時間：600|
+data |フランキスカ>gvdb:p5L0FmH9C5|投げて攻撃|アムステルダム / アントワープ / ロンドン / プリマス / ボルドー / |オポルト / リスボン / セビリア / バルセロナ / マルセイユ / |ヴェネツィア / ラグーザ / |||サンフランシスコ / |ランク：9 / 必要ゲージ：100 / ウェイト：30 / 再使用時間：600|
+data |爆裂薬>gvdb:fMS9dTfjHV|爆発攻撃|||ナポリ / シラクサ / イスタンブール / セヴァストポリ / |ソファラ / ザンジバル / アデン / マスカット / ||テノチティトラン / リオデジャネイロ / バイーア / |ランク：9 / 必要ゲージ：100 / ウェイト：50 / 再使用時間：300|
+data |アグニの火棒>gvdb:zGZ0cght0T|炎で攻撃|||アレクサンドリア / カイロ / |ルアンダ / ケープ / ||サントドミンゴ / ハバナ / テノチティトラン / |ランク：9 / 必要ゲージ：100 / ウェイト：40 / 再使用時間：500|
+data |スーマジュース>gvdb:Q3XLXIy40t|漸次回復||||||ポルトベロ / ヴェラクルス / リオデジャネイロ / バイーア / |ランク：6 / 必要ゲージ：75 / ウェイト：30 / 再使用時間：300|
+data |マラクジャジュース>gvdb:nT7fwK4ycy|漸次回復||||||テノチティトラン / |ランク：9 / 必要ゲージ：100 / ウェイト：30 / 再使用時間：300|
+data |スーマボトル>gvdb:nm32rfj9NM|漸次回復（複数）||||||サントドミンゴ / ハバナ / リオデジャネイロ / バイーア / |ランク：6 / 必要ゲージ：75 / ウェイト：30 / 再使用時間：800|
+data |マラクジャボトル>gvdb:fNvUs3vkv2|漸次回復（複数）||||||テノチティトラン / |ランク：9 / 必要ゲージ：100 / ウェイト：30 / 再使用時間：1000|
+data |チリペッパーソース>gvdb:ixqfy0qLox|狂戦士||||||サントドミンゴ / ハバナ / ポルトベロ / ヴェラクルス / |ランク：10 / 必要ゲージ：50 / ウェイト：30 / 再使用時間：1000|
+data |スパイスソース>gvdb:u3oK07heoM|狂戦士||||||テノチティトラン / |ランク：15 / 必要ゲージ：50 / ウェイト：30 / 再使用時間：1000|
+data End = Japanese wiki / Pedlar
+ref [1] artifact.00242.server.trade.pedlar-buyback.txt | Japanese wiki / Pedlar / page.title=Pedlar, #l327c21f
 test PedlarBuyback_should_pay_100_when_local_list_price_is_150
 test PedlarBuyback_should_refuse_item_when_only_another_city_stocks_it

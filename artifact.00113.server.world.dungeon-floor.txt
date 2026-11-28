@@ -1,8 +1,10 @@
 status undone
 depends server.world.dungeon-entry
 fact Tier 34528 spans floors 4 through 8 and distinguishes boss-floor discovery from hidden-room chest discovery. [1]
-rule Clearing a floor unlocks its exit. At the tier endpoint issue the boss-clear discovery once. Opening a hidden chest grants only its own configured result. Key cleared rooms and opened chests by instance.
-ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | dungeon.id=34528, floors,discoveries,acquisition_items
+rule Completing the authored encounter objective unlocks its exit. Killing all ordinary enemies alone cannot bypass an unsolved gate. At the tier endpoint issue the boss-clear discovery once. Opening a hidden chest grants only its own configured result. Key cleared rooms and opened chests by instance.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / dungeon.id=34528, floors,discoveries,acquisition_items
+ref [1] artifact.00310.shared.catalog.dungeon-directory[1].txt | Nojoy / dungeon / dungeon.id=34528, floors,discoveries,acquisition_items
 test DungeonFloor_should_unlock_exit_when_floor_is_cleared
 test DungeonFloor_should_grant_boss_discovery_when_floor_eight_is_cleared
 test DungeonFloor_should_preserve_hidden_reward_when_chest_is_unopened
+test DungeonFloor_should_keep_exit_closed_when_puzzle_is_unsolved_and_enemies_are_defeated

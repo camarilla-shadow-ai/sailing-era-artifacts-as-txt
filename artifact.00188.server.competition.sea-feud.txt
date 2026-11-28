@@ -2,6 +2,7 @@ status undone
 depends server.combat.naval-volley
 fact National fleets fight around a target city selected through voting. [1]
 rule Accept one current vote per eligible captain and tally on schedule. Configure tie resolution before voting opens. Open the feud around the selected target. Credit only opposing enrolled fleets fighting within the event region and window.
-ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/voyage_guide.jsonl | English block 4, record 40
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 40
+ref [1] artifact.00316.shared.catalog.activity-guide[3].txt | US client / voyage_guide / English block 4, record 40
 test SeaFeud_should_open_voted_target_when_ballot_closes
 test SeaFeud_should_exclude_battle_when_outside_contested_waters

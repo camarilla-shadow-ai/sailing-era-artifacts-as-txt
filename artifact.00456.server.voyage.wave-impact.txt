@@ -2,8 +2,11 @@ status undone
 depends server.ship.damaged-rigging, server.voyage.storm-response
 fact A gust can force a change of course and reduce speed. A broadside wave can throw sailors overboard and damage the rudder. [1] [3]
 rule Resolve one impact using the active hazard profile and vessel orientation. Apply the selected displacement, crew loss or part damage once. A reef collision holds the last safe position and applies the charted strike's hull loss. Emit the result for the helm and damage journal.
-ref [1] resources.fandom/pages.sqlite3 | page.title=Disasters, revision 116348, #Gust of winds
-ref [2] resources.fandom/pages.sqlite3 | page.title=Disasters, revision 116348, #Reefs
-ref [3] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Unusual, #m9b571e5
+data Evidence 1 = pages.sqlite3 / page.title=Disasters, revision 116348, #Gust of winds
+data Evidence 2 = pages.sqlite3 / page.title=Disasters, revision 116348, #Reefs
+data Evidence 3 = gvo.2026-11-26.sqlite3 / page.title=Unusual, #m9b571e5
+ref [1] artifact.00217.client.effects.voyage-feedback.txt | English wiki / Disasters / page.title=Disasters, revision 116348, #Gust of winds
+ref [2] artifact.00217.client.effects.voyage-feedback.txt | English wiki / Disasters / page.title=Disasters, revision 116348, #Reefs
+ref [3] artifact.00458.server.combat.temporary-impairment.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5
 test WaveImpact_should_change_course_when_gust_hits_under_sail
 test WaveImpact_should_hold_last_safe_position_when_ship_strikes_reef

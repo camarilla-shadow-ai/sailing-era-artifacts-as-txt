@@ -2,6 +2,153 @@ status undone
 depends server.shipyard.improve-hull, server.voyage.ship-day
 fact The Japanese guide says handling proficiency allows a ship's improved performance to take effect. Sailing, naval combat and production at sea can raise proficiency. [1]
 rule Track handling per vessel. For each eligible activity receipt advance that hull's proficiency up to its cap. Expose effective improvements at its current proficiency without changing the installed upgrades.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=Ship/Custom, #zf655453
+rule Keep earned handling when the ship is traded, improved or FS-initialized. Keep ship handling distinct from captain Navigation, Management and Arms technology progress.
+rule Use the published handling base plus 5 per grade for each owned hull. Sailing Era awards one point per completed sea day under way, one per won naval encounter and one per successful sea production receipt, capped at the current maximum. Apply each signed FS gain in proportion to current points divided by cap, truncating toward zero and respecting its stat cap.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Ship/Custom, #zf655453
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Ship/FreeStyle, #v8878c2a
+data Begin = Japanese wiki / Ship/Custom  |  Records 7
+data Section = カスタム造船 [#e9768d9b]
+data #Contents
+data #include(Ship/Contents,notitle)
+data Section = 概要 [#o2e411d7]
+data -造船所で「カスタム造船」を選ぶと、「新造」か「強化」ができる。
+data :新造|新しい船を造る。新造可能な船はその街の文化圏と発展度、自身の投資額による。 / 船体と装材の造船素材>Ship/Custom/ShipPartsを用意することで、より強力な船を新造できる。
+data :通常強化|造船素材>Ship/Custom/ShipPartsを使って予備船を強化する。 / 帆性能や対波・旋回や耐久などの諸性能を上げることができる。
+data :オプションスキル付与|指定された造船素材>Ship/Custom/ShipPartsを用いてオプションスキル>Ship/Custom/ShipSkillを付与できる。
+data :専用艦スキル付与|『専用艦建造許可証』と造船素材>Ship/Custom/ShipPartsを用いて専用艦スキル>Ship/Custom/ShipSkillを付与できる。
+data -商会開拓街の造船所（RANK2）にて、強化回数上限を増やせる「再強化」を実行できる。
+data Section = 新造 [#ua1776c9]
+data -造船スキルランク1で全ての船を新造可能となった。
+data -体験版は強化不可。
+data -上位の船は指定された『船体』アイテムが必要となる。~
+data また、それなりの額をその街へ投資する必要がある。
+data -『装材』アイテムを所持していれば、新造時にその材質を指定できるようになった。~
+data (新造時に装材を使用しなくとも、強化の途中で装材を投入して材質変更することは可能)
+data -新造後の強化回数は0回となる。
+data -総容量変更による性能変化
+data --新造または通常強化の際、±(造船ランク+5)%の総容量変更が可能だが、この変更によって船の性能に影響が出る。
+data --影響するのは旋回・縦帆・横帆・漕船・対波の5項目。
+data --画面に表示される「適正範囲（現在の造船ランク分の％）」から±1%超過する毎に縦帆・横帆は-5、漕船・対波は-1ずつ減少する。
+data --この4項目のペナルティは通常強化のマイナス値のため、強化によって補う事が可能。
+data --ペナルティは適正範囲以上の総容量の変更を行う度に発生する。~
+data 逆にいえば、一度適正範囲以上の容量変更を行っても次の強化時に容量を変更しなければペナルティは二度と発生しない。
+data --旋回速度は総容量を2%以上増やすと1下がり、24%以上減らすと1上がる（要検証）。
+data --旋回速度の変化は船の素の性能の変化であり、強化値には影響しない。つまり、通常強化で旋回速度の低下を補う事は出来ない。
+data --総容量は船の速度と加速に影響する。詳細は速度について>Ship/ShipSpeedを参照。
+data Section = 通常強化 [#b31ee817]
+data -通常強化は最大4つの造船素材>Ship/Custom/ShipPartsを消費して行う。利用できる造船素材は、主帆・砲門・兵装1・兵装2の4つ。~
+data 上記の内、最低でも2つ必要だが、組み合わせは自由。
+data -強化回数は船種ごとに基本的な強化回数の上限が定められている。~
+data 上限までの強化は造船スキルランク1で行える。
+data -「再強化」はこの基本的な強化回数の上限を拡張するものである。~
+data 再強化にはそれなりの造船スキルランクが必要となる。[小型：5+再強化回数 中型：9+再強化回数 大型：13+再強化回数]~
+data 再強化が可能かどうかはその船のクラスと最大乗船レベルに依存する。[小型：Lv20まで 中型：Lv40まで 大型：Lv60まで]~
+data ~
+data ※再強化するごとに必要操船レベルの冒険・交易・戦闘のうち最も高いものが+5される。~
+data ※強化可能回数を超えた強化を行った船は「再強化」を行えなくなる。
+data -強化回数の上限を超える強化については、強化成功率に応じて失敗することがある。~
+data 成功率は強化を重ねるにつれて下がっていき、最終的に1%となる。~
+data 強化に失敗しても材料と造船費用は消費される。(失敗した時は強化が開始されずその場で素材と費用が消滅する)~
+data |強化回数|CENTER:1|CENTER:2|CENTER:3|CENTER:4|CENTER:5|CENTER:6|CENTER:7|CENTER:8|CENTER:9|CENTER:10|CENTER:11以降|h
+data |BGCOLOR(#FFE9DD):|CENTER:30|CENTER:30|CENTER:30|CENTER:30|CENTER:30|CENTER:30|CENTER:30|CENTER:30|CENTER:30|CENTER:30|CENTER:50|c
+data |成功率|70%|60%|50%|40%|30%|20%|10%|5%|3%|1%|1%|
+data ※ただし、『匠の船素材発注書(NO.1)』や、有償のパッケージにおまけとして付属する素材を使用した強化については、強化成功率が100%となる。~
+data (注意：同名のアイテムでも名誉市長限定販売品・文化投資生産品は100%にはならない。)
+data --特注ストームセイル
+data --特注スカイセイル
+data --特注バミューダセイル
+data --特注縫帆道具一式
+data --特注リギング
+data --特注ロープ
+data --特注マスト
+data --特注砲門
+data --特注兵員室
+data --強化兵員室
+data --舷側水槽
+data --特殊拡張倉庫
+data --船尾部拡張倉庫
+data --神聖ローマ近衛軍装材
+data --デルフィンストームセイル
+data --デルフィンムーンセイル
+data --デルフィンガフセイル
+data -強化に掛かる費用は、強化上限までは基本価格の1/4、強化上限以降は以下の式で算出される。~
+data 強化費用の上限は150M(所持金上限の半額)
+data --小型: 基本価格 * (3*限界突破回数)^2 * 限界突破回数^3 / 100
+data --中型: 基本価格 * (3*限界突破回数)^2 * 限界突破回数 / 100
+data --大型: 基本価格 * (3*限界突破回数)^2 / 100
+data -強化ではオプションスキルを付与できない。~
+data 「オプションスキル付与」で明示的に付与する必要がある。
+data -「性能初期化」を選ぶと強化回数が0回になり、オプションスキルを含む船の性能が初期化される。~
+data 初期化されるのは、オプションスキル、強化性能、超過ペナルティ、変更した総容量。~
+data （船の材質、塗装、操船熟練度、再強化、専用艦スキル、拡張スキル、シップリビルドで獲得した強化性能、グレードボーナスの効果は消えない）~
+data 船体・装材ボーナスが消失する点に注意されたし。
+data Section = 強化性能上限 [#b135a70f]
+data -強化性能には上限値が定められており、この上限値は船のクラスと操船熟練度の最大値に依存する。~
+data 操船熟練度の最大値はシップリビルドによって5づつ増加するため、強化性能の上限もグレードに応じて上がっていく。~
+data 操船熟練度が5上がるごとに、耐久+5、縦帆・横帆+2.5、漕力+0.5、旋回・対波・装甲+0.5、船室・砲室・倉庫+1。~
+data (注意：&color(red){シップリビルドには「操船熟練度を最大値まで上げないと強化上限が正しく表示されない」というバグが存在する};ので、~
+data 原則としてシップリビルド→操船熟練度上げ→強化の手順で行って下さい。)~
+data -クラスごとの強化上限基本値
+data |クラス|操船熟練|耐久|縦･横帆|漕力|旋回|対波|装甲|船室|砲室|倉庫|h
+data |BGCOLOR(#EEEEDD):SIZE(11):CENTER:|BGCOLOR(#EEEEDD):SIZE(11):RIGHT:|SIZE(11):RIGHT:|SIZE(11):RIGHT:|SIZE(11):RIGHT:|BGCOLOR(#FFEEEE):SIZE(11):RIGHT:|BGCOLOR(#FFEEEE):SIZE(11):RIGHT:|BGCOLOR(#FFEEEE):SIZE(11):RIGHT:|SIZE(11):RIGHT:|SIZE(11):RIGHT:|SIZE(11):RIGHT:|c
+data |小型1|40|100|50|-|26|26|7|15|15|15|
+data |小型2|80|150|70|10|24|24|11|20|20|20|
+data |中型|120|180|90|15|24|24|15|30|30|30|
+data |大型1|160|220|110|20|20|20|19|40|40|40|
+data |大型2|200|260|130|25|24|24|23|45|45|45|
+data -上記に加え、乗船レベルが一番高い系統に以下の補正が入る~
+data 乗船レベルが全て同じ場合は補正が入らない(バルシャ、ヴァーサ)
+data |~冒険|縦帆・横帆+20、旋回+2、対波+2|
+data |~交易|倉庫+2|
+data |~海事|耐久+20、装甲+2、船室+2、砲室+2|
+data -一部の船は例外で個別の上限値が設定されている
+data |船種|操船熟練|耐久|縦･横帆|漕力|旋回|対波|装甲|船室|砲室|倉庫|h
+data |BGCOLOR(#EEEEDD):SIZE(11):|BGCOLOR(#EEEEDD):SIZE(11):RIGHT:|SIZE(11):RIGHT:|SIZE(11):RIGHT:|SIZE(11):RIGHT:|BGCOLOR(#FFEEEE):SIZE(11):RIGHT:|BGCOLOR(#FFEEEE):SIZE(11):RIGHT:|BGCOLOR(#FFEEEE):SIZE(11):RIGHT:|SIZE(11):RIGHT:|SIZE(11):RIGHT:|SIZE(11):RIGHT:|c
+data |クラーモント|200|250|110|-|24|24|23|45|45|41|
+data |ドーファンロワイヤル|200|250|130|-|22|21|21|40|40|41|
+data |バウンティ|160|260|150|-|26|24|23|45|45|45|
+data |ラ・ベル|200|280|130|-|25|25|25|47|47|45|
+data |ゼーハーエン|200|280|130|-|25|25|25|47|47|45|
+data |サン・ホセ|200|280|130|-|25|25|25|47|47|45|
+data |カカフエゴ|200|280|130|-|25|25|25|47|47|45|
+data |マルコ・ポーロ|200|280|150|-|24|24|25|15|45|45|
+data |サンサルバドル|200|280|150|-|24|24|25|15|45|45|
+data |マーチャントローヤル|200|260|150|-|25|25|23|45|45|45|
+data |スノースコール|200|260|150|-|25|25|23|45|45|45|
+data |ポトシ|200|260|150|-|25|25|23|45|45|45|
+data |ドン・ド・デュー|200|280|150|-|25|24|23|45|45|45|
+data |フォン・ダンツィヒ|200|280|150|-|25|24|23|45|45|45|
+data |アドベンチャ・ギャリ|200|280|130|-|24|26|25|47|47|45|
+data |クロナン|200|260|130|-|25|25|25|47|47|45|
+data |ヴァンガード|200|260|130|-|25|25|25|47|47|45|
+data |アークロイヤル|200|260|130|-|25|25|25|47|47|45|
+data |レナウン|200|260|130|-|25|25|25|47|47|45|
+data |ウィダー|200|280|150|25|24|24|25|45|45|45|
+data |アガメムノン|200|280|150|-|24|24|25|45|45|45|
+data |月光ティークリッパー|200|260|150|-|24|24|23|45|45|47|
+data |月光商大クリッパー|200|260|150|-|24|24|23|45|45|47|
+data |シティオブアデレード|200|280|150|-|24|24|23|50|50|50|
+data Section = 操船熟練度 [#zf655453]
+data -その船をどれだけ使い慣れているかを表す (オンラインマニュアルより)~
+data 操船熟練度を上げないと強化性能は発揮されない。
+data -航海・洋上戦・洋上での生産により上昇する。(同時に副官船にも熟練度が入る模様)
+data -商会開拓街の「工廠」を利用すると上限1/3ないし上限1/2の熟練度が所持船全てに入る。利用は1日1回のみ。
+data -アイテム『スキーズブラズニルの舵』を使用すると一発で操船熟練度が最大になる。~
+data スキーズブラズニルの舵は、定期的に有料販売されるか、Liveイベントの報酬で入手できる。
+data -航海では、港間の移動で0〜2の熟練度が入る。
+data -戦闘は不明
+data -生産では、洋上で大成功生産時に熟練度が入る。生産物のランクが高いほど熟練度を獲得しやすくなる。
+data -共通事項として、操船熟練度が高くなってくると上がりづらくなる。
+data -「技術スキル」と違い、オプションスキル付与は必須ではない。
+data -船を他人に渡しても操船熟練度はリセットされなくなった。
+data Section = 情報など [#r78b2f3c]
+data -過去ログ
+data --「Order of the Prince」直前まで>Ship/log6
+data End = Japanese wiki / Ship/Custom
+ref [1] artifact.00412.server.ship.handling-proficiency.txt | Japanese wiki / Ship/Custom / page.title=Ship/Custom, #zf655453
+ref [2] artifact.00120.server.shipyard.refit-capacity.txt | Japanese wiki / Ship/FreeStyle / page.title=Ship/FreeStyle, #v8878c2a
+ref [3] artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, riding levels, size, performance, equipment slots and handling
+ref [4] artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, FS caps, verified icon or project visual reference and model target
 test HandlingProficiency_should_apply_full_upgrade_when_hull_reaches_proficiency_cap
 test HandlingProficiency_should_preserve_other_hull_when_active_ship_gains_proficiency
+test HandlingProficiency_should_preserve_earned_points_when_fs_hull_changes_owner
