@@ -1,0 +1,28 @@
+title Buying player quarters
+status undone
+depends server.bank.transfer-funds
+identity 00195 server.estate.quarters
+fact The client guide offers quarters at a bank and lists storage, furniture, a steward and production among their uses. [1]
+fact The English quarters table prices rank one at 5000000 ducats, total level 30, fame 5000 and eighth knight. It lists the home bank. The English client guide says any city bank. [1] [2]
+fact The English furniture guide enables installation at rank two. An installed piece cannot be returned to inventory. [3]
+fact The Japanese rank-one table lists seven slots per item category and no court rank. The English table lists two and eighth knight. [2] [5]
+rule Buy one residence for the captain through the bank. Within it permit installation of owned furnishings into compatible slots. Derive storage and workstation services from installed pieces. Refuse removal when occupied capacity would be lost.
+rule Use the home-capital purchase profile. Carry stored goods across a dormitory upgrade. Reject a second purchase and charge once. A dormitory permits storage only among the furnishing services.
+rule Enable Set Furniture from the bank or home at rank two. Equip one appropriate piece per storage or skill-book category. Project replacement preserves stored contents, requires sufficient new capacity and consumes the installed piece on a successful replacement.
+rule Use the English rank-one purchase gates and five-category capacity table for this profile. Preserve the later Japanese storage figures and different court-rank entry as a separately labeled profile. For the documented beginner-school profile grant the dormitory on first graduation if the captain has no home. Carry its stored items into the purchased residence.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 30
+data Evidence 2 = pages.sqlite3 / page.title=Quarters, revision 123165
+data Evidence 3 = pages.sqlite3 / page.title=Furniture, revision 123084
+data Evidence 5 = gvo.2026-11-26.sqlite3 / page.title=Apartment/class, #c7e85ac2
+ref [1] artifacts.031.sailing/voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 30
+ref [2] artifacts.025.player-quarters/mannequin-display.txt | English wiki / Quarters / page.title=Quarters, revision 123165
+ref [3] artifacts.005.art/quarters-furnishings.txt | English wiki / Furniture / page.title=Furniture, revision 123084
+ref [4] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | buying quarters, transfer from dormitory and placement of furniture
+ref [5] artifacts.025.player-quarters/renovating-quarters.txt | Japanese wiki / Apartment/class / page.title=Apartment/class, #c7e85ac2
+test Quarters_should_unlock_workstation_when_matching_furniture_is_installed
+test Quarters_should_preserve_furniture_when_storage_would_overflow
+test Quarters_should_preserve_dormitory_contents_when_rank_one_is_purchased
+test Quarters_should_refuse_installation_when_residence_is_rank_one
+test Quarters_should_refuse_purchase_when_fame_is_4999
+test Quarters_should_consume_old_piece_when_replacement_commits
+test Quarters_should_preserve_purchased_home_when_captain_finishes_beginner_school

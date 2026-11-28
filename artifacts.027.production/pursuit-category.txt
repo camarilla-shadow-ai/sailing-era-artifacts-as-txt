@@ -1,0 +1,379 @@
+title Pursuit category
+status undone
+depends server.production.execute-recipe, shared.catalog.era-eligibility
+identity 00439 server.production.pursuit-category
+fact Opening the Book of Wisdom after satisfying a category's conditions grants its category and title. Equipping the title enables proficiency gains. [1]
+rule Evaluate only reviewed category definitions when the book is opened. Grant each category once, track its proficiency separately and expose recipes at its current rank. Keep categories with deferred prerequisites unavailable until explicitly enabled.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Skill/Product/Trace, #w49815f1
+data Evidence 2 = pursuit_production.jsonl / English block 4, record 3
+data Evidence 3 = gvo.2026-11-26.sqlite3 / page.title=Skill/Product/Trace, #d8a67230
+data Begin = Japanese wiki / Skill/Product/Trace  |  Records 18
+data Section = Skill/Product/Trace
+data Top of the hour>/>Skills>Skill>Production>Skill/Product>Pursuit Production
+data Section = Pursuit Production [#gfc20b1a]
+data #Contents
+data Section = And we're going to start the production process [#w49815f1]
+data -Let's start with that, You have to decide which field you want to pursue. That's what I do, It's a specific thing“Category”Get knowledge about. ~
+data “Category”as if, There are certain conditions(Discover and skill rank, It's like Sophia Rank)And then we're going to fill it“Book of Wisdom”You can get it if you open it. ~
+data --*“Category”So if you get it,, At the same time“Title>Appellation”And we're going to get it. And I'm going to use this title, “Category”You can get a little bit more skill
+data Section = Let's try to follow-up production! [#d8a67230]
+data -“Pursuit Production”If you use Skill, you'll see a screen of classification choices. I like it“Category”Choose the, So let's go ahead and pick a recipe book that works. ~
+data “Category”By rank per, It's a recipe book that you can use, It depends on the recipe you can produce.
+data Section = To learn the world [#f86edaed]
+data -“Category”And I'm going to try and find out, And it's essential that we do this on the ground. “Category”You have different skills. By performing specific production tasks that meet the proficiency conditions“Proficiency Level”You can get it. ~
+data “Proficiency Level”And then we're going to have a set of values“Category”The rank is raised, We'll be able to produce more advanced tracking.
+data --*To acquire ripeness, That's it“Category”And then I'm going to set the object title, We need to produce in the most sophisticated conditions~
+data --*of my, And that's what we're producing“Category”And that's why we need to have a recipe for skills and skill rankings~
+data --*The ranking of the categories is:, I only get up once a day~
+data --*“Proficiency Level”as if, “Category”And then we're going to set the subject title, And that's what you get for doing the most advanced tracking production at that point
+data |~Category|~Subject title|~The target skills|~The conditions of maturity|~Examples/Notes|h
+data |Armor-piercing Explosive Cannons|The cannonman(Armor-piercing Explosive Shells)|Casting|NPC The recipe>Recipe/Town||
+data |Fracturing Explosive Cannons|The cannonman(Fracturing Explosive Shells)|~|The recipe for the factory of the Industrial Revolution>IndustrialRevolution#furnace||
+data |Bonfires|Bonfire Researcher|Handicrafts|The recipe book>Recipe||
+data |Chairs|Chair Craftsman|~|It's a recipe from Florence>Recipe/Special|It can be done by construction workers in every city|
+data |Phonographs|Sound Inventor|~|NPC The recipe>Recipe/Town|Making Layering tools>gvdb:nxzEHAwwuz / Sculpt St. of Sailors>gvdb:jmnXUEJNg6 And so forth|
+data |Aether|Aether Seeker|Alchemy|NPC The recipe>Recipe/Town|Advancement of Alchemy>gvdb:GvmWsZPUkx And so forth|
+data |Local Cuisines|International Chef|Cooking|It's a recipe from Florence(Great success)>Recipe/Special|Veal and lime dish>gvdb:wXrSHLjxeY And so forth|
+data Section = It's a new cannon [#qadde1ff]
+data -In pursuit of production“Category”We've got a new cannon“The Armour House>ShipItem/Cannon/high_explosive#Armor-piercing”And we can produce.
+data --This cannon, A new type of bullet“Armor-piercing Explosive Shells(It's all over the place)”Use.
+data --“Armor-piercing Explosive Shells”as if, Penetrating the armor of an enemy ship, It explodes inside.
+data --The explosion, It will continue to damage enemy vessels and crews for a certain amount of time.
+data --And more, while the inside is blasted, Shots fired COMBO It's going to happen.
+data -In pursuit of production“Category”We've got a new cannon“Flea House>ShipItem/Cannon/high_explosive#fragmentation”And we can produce.
+data --This cannon, A new type of bullet“Fracturing Explosive Shells(It's a lot of fun)”Use.
+data --“Fracturing Explosive Shells”as if, The shell is shattered by the explosion of explosives when it hits an enemy ship.
+data --And then we're going to have to make sure that the fragments are scattered around, It's damaging the hull and crew of an enemy ship within a certain range.
+data Section = Enclosed bonfires to gain benefits! [#bc97a746]
+data --And then there's the fireworks, It can be used as an item. If you use an item, you burn it on the spot.
+data --Around the fire“Sit”- What?“Kneel”The player character who made the, We can benefit from a variety of benefits.
+data ---*After the fire is set, 60 It's going to lose its effect in minutes, It disappears from the scene.
+data Section = It's actually a chair that you can sit on! [#dc874ae2]
+data --It's just like a chair, It can be used as an item. You can use the items to put a chair in place.
+data --After installation, The player character will be able to sit in that chair.
+data ---*Bonfires, You can put chairs in different places. If you put it in the city,, It's only possible on some flat terrain.
+data ---*So what is the number of units that you can set up?, “Category”Don't ask me that, The player character 1 It's a person, 1 Every time 1 It's just one person. ~
+data If you want to install it again,, We need to get out of there once.
+data Section = And then there's the production of the recorder [#pc9e5095]
+data --By using the phonograph produced BGM And then you can change it.
+data ---*I changed it BGM as if, When you log out, it's back to normal.
+data ---*There are ways to stop without logging out. ~
+data Use one of the speakers and press the shutdown button(If you just stop, The batteries are not consumed)~
+data /[System]through[Shortcuts]I'll set it to a shortcut~
+data Section = The new classification of trace production is related to attributes [#s90a2f7f]
+data --“The discovery of a legend”>Discovery/HandingDown It's not just a matter of knowing how to do it, but also meeting certain conditions, In pursuit of production“Category”You can get ether.
+data --This one“Category”And that's why we're here“The properties”>Combat/Attribute And then you can produce items that you can deliver.
+data Section = Category [#e6cb1750]
+data #br
+data Section = Armor-piercing Explosive Cannons [#Armor-piercing]
+data --Research on Armor-piercing Explosive Shells(Recipes release conditions:Acquire fire medicine skills&Сountry R2?)
+data #br
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |The Armour House 2 gun ports|50|1|Casting 1|Gunpowder x3|Cannon Shot x2|Steel x5|The Armour House 2 gun ports / Master Armour Houther 2 gun ports||
+data |The Armour House 4 gun ports|55|1|Casting 2|Gunpowder x5|Cannon Shot x4|Steel x7|The Armour House 4 gun ports / Master Armour Houther 4 gun ports||
+data |The Armour House 6 gun ports|60|1|Casting 3|Gunpowder x7|Cannon Shot x6|Steel x9|The Armour House 6 gun ports / Master Armour Houther 6 gun ports||
+data |The Armour House 8 gun ports|70|2|Casting 4|Gunpowder x9|Cannon Shot x8|Steel x11|The Armour House 8 gun ports / Master Armour Houther 8 gun ports||
+data |Bow Armour Howitzer|80|2|Casting 5|Gunpowder x10|Cannon Shot x10|Steel x10|Bow Armour Howitzer||
+data |Stern Armour Howitzer|95|2|Casting 5|Gunpowder x10|Cannon Shot x10|Steel x10|Stern Armour Howitzer||
+data #br
+data --Advanced Research on Armor-piercing Explosive Shells
+data #br
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |The Armour House 10 gun ports|110|3|Casting 5|Gunpowder x11|Cannon Shot x10|Steel x13|The Armour House 10 gun ports / Master Armour Houther 10 gun ports||
+data |The Armour House 12 gun ports|140|3|Casting 6|Gunpowder x13|Cannon Shot x12|Steel x15|The Armour House 12 gun ports / Master Armour Houther 12 gun ports||
+data |The Armour House 14 gun ports|170|3|Casting 7|Gunpowder x15|Cannon Shot x14|Steel x17|The Armour House 14 gun ports / Master Armour Houther 14 gun ports||
+data |The Armour House 16 gun ports|230|4|Casting 8|Gunpowder x17|Cannon Shot x16|Steel x19|The Armour House 16 gun ports / Master Armour Houther 16 gun ports||
+data |The Armour House 18 gun ports|290|4|Casting 9|Gunpowder x19|Cannon Shot x18|Steel x21|The Armour House 18 gun ports / Master Armour Houther 18 gun ports||
+data |The Armour House 20 gun ports|410|4|Casting 10|Gunpowder x21|Cannon Shot x20|Steel x23|The Armour House 20 gun ports / Master Armour Houther 20 gun ports||
+data #br
+data --NEXT (repeat) Armor-Piercing Grenade Research
+data #br
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Augmented Bow Armour Howitzer|1260|5|Casting 11|Gunpowder x24|Cannon Shot x32|Steel x48|Prototype Bow Armour Howitzer / Deluxe Bow Armour Howitzer||
+data |Augmented Stern Armour Howitzer|1260|5|Casting 11|Gunpowder x36|Cannon Shot x48|Steel x60|Prototype Stern Armour Howitzer / Deluxe Stern Armour Howitzer||
+data |The next one, Armourhouse 20 gun ports|1640|5|Casting 12|Gunpowder x120|Cannon Shot x160|Steel x200|It's a trial armor 20 gun ports / A custom made armor house 20 gun ports||
+data #br
+data --Innovative Research on Armor-piercing Explosive Shells
+data #br
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Experiments on Cannonball Composition and Penetration|1980|6|Casting 12|It's a trial armor 20 gun ports|Set of Dismantling Tools|General Large Hull|It's a broken armor(The metal)||
+data |Ultimate Bow Armour Howitzer|2460|6|Casting 13|Deluxe Bow Armour Howitzer|It's a broken armor(The metal)|Legendary Craftsman's Carpentry Tools 5|Ultimate Bow Armour Howitzer||
+data |Ultimate Stern Armour Howitzer|2460|6|Casting 13|Deluxe Stern Armour Howitzer|It's a broken armor(The metal)|Legendary Craftsman's Carpentry Tools 5|Ultimate Stern Armour Howitzer||
+data |The new Armour House 20 gun ports|2940|6|Casting 14|A custom made armor house 20 gun ports|It's a broken armor(The metal)|Legendary Craftsman's Carpentry Tools 10|Armour house from the Polar 20 gun ports||
+data Section = Fracturing Explosive Cannons [#Fragmentation]
+data --Research on Fracturing Explosive Shells(Recipes release conditions:Firefighting skills R4 It's a boost&Сountry R3)
+data #br
+data |Flea House 2 gun ports|50|1|Casting 1|Gunpowder x2|Cannon Shot x2|Iron x8|Flea House 2 gun ports / Flared Hauzer 2 gun ports||
+data |Flea House 4 gun ports|55|1|Casting 2|Gunpowder x4|Cannon Shot x4|Iron x10|Flea House 4 gun ports / Flared Hauzer 4 gun ports||
+data |Flea House 6 gun ports|60|1|Casting 3|Gunpowder x6|Cannon Shot x6|Iron x12|Flea House 6 gun ports / Flared Hauzer 6 gun ports||
+data |Flea House 8 gun ports|70|2|Casting 4|Gunpowder x8|Cannon Shot x8|Iron x14|Flea House 8 gun ports / Flared Hauzer 8 gun ports||
+data |Bow Flare Howitzer|80|2|Casting 5|Gunpowder x8|Cannon Shot x10|Iron x13|Bow Flare Howitzer||
+data |Stern Flare Howitzer|95|2|Casting 5|Gunpowder x8|Cannon Shot x10|Iron x13|Stern Flare Howitzer||
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data #br
+data --Advanced Research on Fracturing Explosive Shells
+data #br
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Flea House 10 gun ports|110|3|Casting 5|Gunpowder x10|Cannon Shot x10|Iron x16|Flea House 10 gun ports / Flared Hauzer 10 gun ports||
+data |Flea House 12 gun ports|140|3|Casting 6|Gunpowder x12|Cannon Shot x12|Iron x18|Flea House 12 gun ports / Flared Hauzer 12 gun ports||
+data |Flea House 14 gun ports|170|3|Casting 7|Gunpowder x14|Cannon Shot x14|Iron x20|Flea House 14 gun ports / Flared Hauzer 14 gun ports||
+data |Flea House 16 gun ports|230|4|Casting 8|Gunpowder x16|Cannon Shot x16|Iron x22|Flea House 16 gun ports / Flared Hauzer 16 gun ports||
+data |Flea House 18 gun ports|290|4|Casting 9|Gunpowder x18|Cannon Shot x18|Iron x24|Flea House 18 gun ports / Flared Hauzer 18 gun ports||
+data |Flea House 20 gun ports|410|4|Casting 10|Gunpowder x20|Cannon Shot x20|Iron x26|Flea House 20 gun ports / Flared Hauzer 20 gun ports||
+data #br
+data --NEXT (repeat) - Crushed grenade research
+data #br
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Augmented Bow Flare Howitzer|1260|5|Casting 11|Gunpowder x24|Cannon Shot x32|Iron x48|Prototype Bow Flare Howitzer / Deluxe Bow Flare Howitzer||
+data |Augmented Stern Flare Howitzer|1260|5|Casting 11|Gunpowder x36|Cannon Shot x48|Iron x60|Prototype Stern Flare Howitzer / Deluxe Stern Flare Howitzer||
+data |The next Freerhouser 20 gun ports|1640|5|Casting 12|Gunpowder x120|Cannon Shot x160|Iron x240|Trial Flared Hauzer 20 gun ports / Special Flared Hauzer 20 gun ports||
+data #br
+data --Innovative Research on Fracturing Explosive Shells
+data #br
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Experiments on Flammability and Destructive Power|1980|6|Casting 12|Trial Flared Hauzer 20 gun ports|Set of Dismantling Tools|General Large Hull|It's a broken armor(Lumber)||
+data |Ultimate Bow Flare Howitzer|2460|6|Casting 13|Deluxe Bow Flare Howitzer|It's a broken armor(Lumber)|Legendary Craftsman's Carpentry Tools x5|Ultimate Bow Flare Howitzer||
+data |Ultimate Stern Flare Howitzer|2460|6|Casting 13|Deluxe Stern Flare Howitzer|It's a broken armor(Lumber)|Legendary Craftsman's Carpentry Tools x5|Ultimate Stern Flare Howitzer||
+data |It's the new freerhouse 20 gun ports|2940|6|Casting 14|Special Flared Hauzer 20 gun ports|It's a broken armor(Lumber)|Legendary Craftsman's Carpentry Tools x10|Polar-made frying pan 20 gun ports||
+data Section = Bonfires [#Bonfire]
+data --Record of a Novice Bonfire Maker(Recipes release conditions:The discovery of a giant statue's lantern&Сountry R3?)
+data #br
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Special Item Effects|~Notes|h
+data |First Step|70|1|Handicrafts 1|Lumber x5|Hell Fire Torch x1|-|Primitive Bonfire|Enhance Cartography|1 It's time, The map completeness that can be achieved through research 15%Get up there|
+data |Commitment to Flames|75|1|Handicrafts 1|Lumber x5|Hell Fire Torch x2|-|Simple Bonfire|Pet Intimacy Rate Up|It's a fixed time, Related Parent Density Lift Table 2 Twice as much|
+data |To More Effective Flames|80|1|Handicrafts 2|Lumber x5|Hell Fire Torch x3|-|Plain Bonfire|Enhance Railway Invt. Effects|It's an investment benefit for railroad companies|
+data |How to Use Stones|85|2|Handicrafts 2|Lumber x7|Rocks x30|Hell Fire Torch x1|Rock Circle Bonfire|Treasure Gained Up|He burned the stones effectively. You'll get the benefits of finding treasures in the Great Labyrinth|
+data |Trial and Error|95|2|Handicrafts 3|Lumber x7|Rocks x35|Hell Fire Torch x2|Standard Bonfire|Arctic Waters Auto Navigation|30 I'll take a break, We can start a commissioned voyage through the Arctic sea route|
+data |Stones, Bonfire and Me|105|2|Handicrafts 3|Lumber x7|Rocks x40|Hell Fire Torch x3|Average Bonfire|Enhance Cartography|1 It's time, The map completeness that can be achieved through research 30%Get up there|
+data #br
+data --Record of an Advanced Bonfire Maker
+data #br
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Special Item Effects|~Notes|h
+data |New Challenge|115|3|Handicrafts 5|Iron x10|Lumber x5|Hell Fire Torch x1|Bonfire on Table|Pet Intimacy Rate Up|Burning fire using a bonfire. We'll get a lot more benefits from pets|
+data |Unexpected Discovery|130|3|Handicrafts 5|Iron x12|Lumber x5|Hell Fire Torch x2|Popular Bonfire|Gain Extra Notoriety|Burning fire using a bonfire. You get the benefits of getting a bad name|
+data |The Flow of Air|145|3|Handicrafts 6|Iron x14|Lumber x5|Hell Fire Torch x3|Common Bonfire|Fuel Efficiency Up|Burning fire using a bonfire. Benefits of steamboats|
+data |Commitment to the Platform|160|4|Handicrafts 6|Steel x10|Lumber x7|Hell Fire Torch x1|Hometown's Bonfire|Enhance Cartography|3 It's time, The map completeness that can be achieved through research 30%Get up there|
+data |Ensuring Flammability|180|4|Handicrafts 7|Steel x12|Lumber x7|Hell Fire Torch x2|Nostalgic Bonfire|Mining Assistance|Burning fire using stubborn bonfires. You'll get the gold rush benefits|
+data |Ideal Flames|200|4|Handicrafts 7|Steel x14|Lumber x7|Hell Fire Torch x3|Skilled Voyager's Bonfire|More Gain When Searching|It's a fixed time, The rate of acquisition of items when using exploration skills 2.0%Get up there|
+data #br
+data --Record of an Expert Bonfire Maker
+data #br
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Special Item Effects|~Notes|h
+data |Gorgeousness in Festivals|220|5|Handicrafts 9|Lumber x5|Aluminum Alloy x14|Hell Fire Torch x1|Forbidden Bonfire|Gain Extra Notoriety|Burning fire using stubborn bonfires. You get the benefits of getting a bad name|
+data |Beauty in How It Burns|245|5|Handicrafts 9|Lumber x5|Aluminum Alloy x16|Hell Fire Torch x2|Festive Bonfire|Lawless Waters Auto Navigation|Burning fire using cutting-edge bonfire. The benefits of authorized navigation in illegal waters|
+data |Can a Bonfire be Artwork?|270|5|Handicrafts 10|Lumber x5|Aluminum Alloy x18|Hell Fire Torch x3|Victorious Bonfire|Fuel Efficiency Up|Burning fire using cutting-edge bonfire. You'll get more benefits from steamboats|
+data |Self-pride as a Bonfire Maker|295|6|Handicrafts 10|Lumber x7|Stainless Steel x15|Hell Fire Torch x1|Noble Bonfire|Mining Assistance|Burning fire using the highest grade bonfire. You'll get a lot more from the gold rush|
+data |Amor Cupid|325|6|Handicrafts 11|Lumber x7|Stainless Steel x17|Hell Fire Torch x2|King's Bonfire|More Gain When Searching|Burning fire using the highest grade bonfire. It's a lot more beneficial for exploration skills|
+data |All that we can do now|355|6|Handicrafts 11|Lumber x7|Stainless Steel x19|Hell Fire Torch x3|Royal Bonfire|Tax Reduction|Burning fire using the highest grade bonfire. And that's a lot of money|
+data #br
+data Section = Chairs [#Chair]
+data --Record of a Novice Chair Maker(Recipes release conditions:The discovery of a statue of the goddess Kuber on her throne&Сountry R2)
+data #br
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Making the First Chair|60|1|Handicrafts 1|Lumber x10|Carpentry Tools x1|-|Simple Crate||
+data |More Like a Chair|65|1|Handicrafts 1|Lumber x12|Carpentry Tools x1|-|Simple Low Chair||
+data |Variety of Chairs|70|1|Handicrafts 2|Lumber x14|Carpentry Tools x3|-|Curved Chair||
+data |Longing for the Backrest|75|1|Handicrafts 2|Lumber x16|Carpentry Tools x3|-|Windsor Chair||
+data |Awareness of Stability|80|1|Handicrafts 3|Lumber x18|Carpentry Tools x5|-|Ladder Back Chair||
+data |More Stability|85|1|Handicrafts 3|Lumber x20|Carpentry Tools x5|-|Wide Chair||
+data |Sense of Aesthetic|90|1|Handicrafts 4|Lumber x22|Carpentry Tools x7|-|Hall Stand Chair||
+data |Simple is the Best|95|2|Handicrafts 4|Lumber x24|Carpentry Tools x7|-|Church Chair||
+data #br
+data --Record of an Advanced Chair Maker(Recipes release conditions:Category Rank9 I got it)
+data #br
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |New Direction|100|2|Handicrafts 7|Lumber x30|Master Craftsman's Carpentry Tools x1|-|Single Stand Chair||
+data |What Was Missing|105|2|Handicrafts 7|Lumber x30|Master Craftsman's Carpentry Tools x1|-|Simple Armchair||
+data |Leave Yourself to Your Inspiration|110|2|Handicrafts 8|Lumber x32|Master Craftsman's Carpentry Tools x3|-|Broken Chair||
+data |One Completed Form|115|2|Handicrafts 8|Lumber x32|Master Craftsman's Carpentry Tools x3|-|Armchair||
+data |Fostering a Sense of Beauty|120|2|Handicrafts 9|Lumber x34|Master Craftsman's Carpentry Tools x5|-|Side Chair||
+data |Confusion|125|3|Handicrafts 9|Lumber x34|Master Craftsman's Carpentry Tools x5|Strong Adhesive Oil x1|No More Chair||
+data |Fresh Start|130|3|Handicrafts 10|Lumber x36|Master Craftsman's Carpentry Tools x7|-|Leather Chair||
+data |For Someone Who Needs It|135|3|Handicrafts 10|Lumber x36|Master Craftsman's Carpentry Tools x7|-|Spindle Chair||
+data #br
+data --Record of an Expert Chair Maker(Recipes release conditions:Category Rank17 I got it)
+data #br
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Passion for Materials|140|3|Handicrafts 12|Cotton Fabric x10|Master Craftsman's Carpentry Tools x5|Processed Lumber|Bulbous Legs||
+data |More Passion for Materials|145|3|Handicrafts 12|Cotton Fabric x12|Master Craftsman's Carpentry Tools x8|Processed Lumber|Caquetoire||
+data |Pursuit of Comfort|150|3|Handicrafts 13|Cotton Fabric x14|Master Craftsman's Carpentry Tools x11|Processed Lumber|Cabriole Legs||
+data |Viewpoint of Formality|155|4|Handicrafts 13|Cotton Fabric x16|Master Craftsman's Carpentry Tools x14|Processed Lumber|Tapered Legs||
+data |A Chair for a Loved One|160|4|Handicrafts 14|Cotton Fabric x18|Master Craftsman's Carpentry Tools x17|Processed Lumber|Dining Chair||
+data |Essence of Your Skills|165|4|Handicrafts 14|Cotton Fabric x20|Master Craftsman's Carpentry Tools x20|Processed Lumber|Salon Chair||
+data |Stairs to the Throne|170|4|Handicrafts 15|Silverwork x10|Fine Velvet x10|Processed Lumber|Velvet Chair||
+data |Almost at the Top|175|4|Handicrafts 15|Goldwork x10|Fine Velvet x15|Processed Lumber|Decorative Chair||
+data |Craftsmanship|180|4|Handicrafts 16|Master's Repair Tools x3|Exquisite Velvet x20|Processed Lumber|Royal Chair||
+data #br
+data Section = Phonographs [#Gramophone]
+data --The recording of the sound system 1 volume(Recipes release conditions:Additional research on automated playing devices>Searching the quest:Additional investigation of the autoplay device, Sophia R3 We've accomplished that)
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |The Beginning of Pursuit|50|3|Handicrafts 3 Art 1|Tin Ore x20|Bronze x20|-|Phonographs“Our homeland”||
+data |Trial and Error|50|3|Handicrafts 3 Art 1|Tin Ore x20|Bronze x25|-|Phonographs“It's the usual streets”||
+data |Finally Looking Good|50|3|Handicrafts 3 Art 1|Tin Ore x20|Bronze x40|-|Phonographs“A sea of familiarity”||
+data #br
+data --The recording of the sound system 2 volume(Recipes release conditions:Category Rank4 I got it)
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Struggle|50|3|Handicrafts 4 Art 2|Tin Ore x20|Copper x20|-|Phonographs“It's hard to wait”||
+data |First Stumbling|50|3|Handicrafts 4 Art 2|Tin Ore x20|Copper x25|-|Phonographs“Out of town”||
+data #br
+data --The recording of the sound system 3 volume(Recipes release conditions:Category Rank6 I got it)
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Something's wrong|50|3|Handicrafts 4 Art 2|Tin Ore x20|Copper x40|-|Phonographs“It's an unusual event”||
+data |Where is the Right Path|50|3|Handicrafts 5 Art 2|Tin Ore x20|Brass x40|-|Phonographs“The labyrinth exploration”||
+data #br
+data --The recording of the sound system 4 volume(Recipes release conditions:Category Rank8 I got it)
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Even Harder Struggle|50|3|Handicrafts 5 Art 2|Paper x25|Brass x40|Wax x5|Phonographs“The walls that stand up”||
+data |Signs|50|4|Handicrafts 5 Art 2|Paper x15|Brass x40|Wax x15|Phonographs“It's a flyover”||
+data |Moving Forward Again|50|4|Handicrafts 6 Art 3|Brass x40|Wax x30|-|Phonographs“It's the beginning of our journey”||
+data #br
+data --The recording of the sound system 5 volume(Recipes release conditions:Category Rank11 I got it)
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Reach for Ideal|50|4|Handicrafts 6 Art 3|Brass x40|Steel x5|Wax x30|Phonographs“The land of spices”||
+data |New Discoveries|50|4|Handicrafts 6 Art 3|Brass x40|Steel x10|Wax x30|Phonographs“The New Continent”||
+data |Forerunners' Footsteps|50|4|Handicrafts 8 Art 3|Brass x40|Steel x15|Wax x30|Phonographs“The footprints of Mazeran”||
+data #br
+data --The recording of the sound system 6 volume
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |A New Departure|50|4|Handicrafts 10 Art 5|Bronze x50|Steel x15|Rubber x40|Phonographs“The back of the Earth”||
+data #br
+data --The recording of the sound system 7 volume
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |What is Expected|50|4|Handicrafts 10 Art 3|Bronze x60|Steel x15|Rubber x50|Phonographs“For the country”||
+data |Make it Freely|50|4|Handicrafts 11 Art 3|Bauxite x50|Bronze x60|Steel x15|Phonographs“The land of freedom and creation”||
+data #br
+data --The recording of the sound system 8 volume
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |A Hobby that Gives Profit and Pleasure|50|5|Handicrafts 11 Art 4|Bauxite x50|Copper x60|Steel x15|Phonographs“A thousand gold dreams”||
+data |Change Your Way of Thinking|50|5|Handicrafts 12 Art 4|Cactuses x5|Bauxite x50|Copper x60|Phonographs“Inland cities”||
+data #br
+data --The recording of the sound system 9 volume
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Endure the Pain|50|5|Handicrafts 12 Art 4|Cactuses x10|Bauxite x50|Copper x60|Phonographs“Fighting against the strong”||
+data |To the East|50|5|Handicrafts 13 Art 4|Bauxite x50|Brass x60|Bamboo x10|Phonographs“Far east”||
+data #br
+data --The recording of the sound system 10 volume
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |New Materials|50|5|Handicrafts 14 Art 5|Sapphire x5|Aluminum Alloy x50|Stainless Steel x60|Phonographs“It's a new country (repeat) ”||
+data |Benefits of Technological Development|50|5|Handicrafts 15 Art 5|Sapphire x10|Aluminum Alloy x50|Stainless Steel x60|Phonographs“It's a technological change”||
+data #br
+data --The recording of the sound system 11 volume
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Incredible Achievements|50|5|Handicrafts 16 Art 5|Diamond x5|Aluminum Alloy x50|Stainless Steel x60|Phonographs“The ghost continent”||
+data |Dream World|50|5|Handicrafts 17 Art 5|Diamond x10|Aluminum Alloy x50|Stainless Steel x60|Phonographs“The sea of tradition”||
+data #br
+data --The recording of the sound system 12 volume
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |With All Your Heart|60|6|Handicrafts 18 Art 6|Aluminum Alloy x55|Stainless Steel x70|Rosewood x50|Phonographs“Past and future”||
+data #br
+data Section = Aether [#Ether]
+data --Fire Element (Lightness)(Recipes release conditions:Folklore of the Air Spirit>Searching the quest:Achieving the tradition of wind&Alchemical skills R11&Сountry R4)
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Ball of Fire (Attack)|480|4|Alchemy 11|Gold x200|Seal of Salamander x5|Weaponsmith's Forging Tools x1|The ethergrip of fire(We're on the move)||
+data |Fan the Flames (Defend)|360|4|Alchemy 11|Gold x200|Seal of Salamander x5|Armoursmith's Forging Tools x1|The ethergrip of fire(We'll take care of it)||
+data #br
+data --Water Element (Fluidity)
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Go with the Flow (Attack)|480|4|Alchemy 11|Gold x200|Seal of Undine x5|Weaponsmith's Forging Tools x1|Water etherglyphs(We're on the move)||
+data |Water Under Bridge (Defend)|360|4|Alchemy 11|Gold x200|Seal of Undine x5|Armoursmith's Forging Tools x1|Water etherglyphs(We'll take care of it)||
+data #br
+data --Air Element (Volatility)
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Winds of Change (Attack)|480|4|Alchemy 11|Gold x200|Seal of Sylph x5|Weaponsmith's Forging Tools x1|It's the wind ether(We're on the move)||
+data |As with the Wind (Defend)|360|4|Alchemy 11|Gold x200|Seal of Sylph x5|Armoursmith's Forging Tools x1|It's the wind ether(We'll take care of it)||
+data #br
+data --Earth Element (Heaviness)
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Move Mountains (Attack)|480|4|Alchemy 11|Gold x200|Seal of Gnome x5|Weaponsmith's Forging Tools x1|The earth ether graph(We're on the move)||
+data |Hold Your Ground (Defend)|360|4|Alchemy 11|Gold x200|Seal of Gnome x5|Armoursmith's Forging Tools x1|The earth ether graph(We'll take care of it)||
+data #br
+data Section = Local Cuisines [#Cuisine]
+data --Taste of the West Mediterranean Sea(Recipes release conditions:What's ahead and what's behind>Searching the quest:Achieve what is lost ahead&Cooking R10&Сountry R2)
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |A Recipe for Egg Yolk|50|2|Cooking 10|Eggs x5|Pastry>gvdb:ApQ9IHiFUqx3|Sugar x1|Pastel de Nata|Land Battle Recovery / Production:5|
+data |Small Dish with Garlic|40|2|Cooking 10|Olive Oil x5|Garlic x1|Shrimp x2|Ajillo|Gradual Recovery / Production:5|
+data |Healthy Drink from the New World|60|2|Cooking 10|Sugar x1|Aniseed x1|Cacao Water>gvdb:Gb9u0eQSrsx5|Hot Chocolate|Vigour/Fatigue Recovery(Multiple) / Production:5 / The recovery rate:100|
+data |Cook Round then Fold Square|50|2|Cooking 10|Cheese x1|Eggs x5|Soba x5|Breton Galette|Land Battle Recovery(Multiple) / Production:5|
+data |Authentic Way to Cook|480|2|Cooking 10 / Sociability 2|John Dory x2|Gurnard x2|Bouillabaisse>gvdb:hVUepUPwoTx1|Authentic Bouillabaisse|Temp. Imp. Weapon Attribute / Production:1 / It's up:1|
+data #br
+data --Taste of the British Isles
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Pie to Stargaze with|40|2|Cooking 10 / Recognition 1|Potatoes x5|Pastry>gvdb:ApQ9IHiFUqx5|Herring x10|Stargazy Pie|Berserker / Production:5|
+data |Pancakes Before Fasting|50|2|Cooking 10|Berries x1|Flour>gvdb:zrWbLHhve0x5|Sugar x1|British Pancakes|Land Battle Recovery / Production:5|
+data |My Cup of Tea|40|2|Cooking 10|Milk x2|Jam Scones>gvdb:pfTtnd5WS1x5|-|Cream and Scones|Gradual Recovery(Multiple) / Production:5|
+data |A Very Filling Breakfast|40|2|Cooking 10|Bacon x5|Black Tea x5|Muffins>gvdb:HqK5YTGXsYx5|Full Breakfast|Gradual Recovery / Production:5|
+data #br
+data --Taste of the North Seas
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Spice and Sausage|70|2|Cooking 10|Sausages x5|Tomatoes x2|Curry Powder>gvdb:K4bYyXNxR9x1|Currywurst|Land Battle Status Recovery / Production:5|
+data |Palm-size Snowball|60|2|Cooking 10 / Handicrafts 4|Flour>gvdb:zrWbLHhve0x5|Sugar x1|Vegetable Oil x3|Schneeball|Land Battle Recovery / Production:5|
+data |Giant Stuffed Omelet|50|2|Cooking 10|Potatoes x3|Mushrooms x2|Ham and Cheese Omelet>gvdb:N94imbzcEMx5|Hearty Omelet|Land Battle Recovery(Multiple) / Production:5|
+data |Surprisingly Edible|40|2|Cooking 10 / Unlock 5|Akvavit x2|Surstromming>gvdb:osDySDpmurx5|Rye Bread>gvdb:ZSrJ79QFpox5|Surstromming|Berserker / Production:5|
+data |That's-a Creamy Meatball|40|2|Cooking 10|Milk x3|Flour>gvdb:zrWbLHhve0x1|Scandinavian Meatballs>gvdb:AJqBrDGIBfx5|Swedish Meatballs|Gradual Recovery(Multiple) / Production:5|
+data #br
+data --Taste of the East Mediterranean Sea
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Look at the Meat on that Leg|60|2|Cooking 10 / Storage 6|Pork x5|Salt x1|Lard x1|It's a living thing|Land Battle Recovery(Multiple) / Production:5|
+data |Flatbread Sandwich|60|2|Cooking 10|Bacon x2|Tomatoes x2|Focaccia>gvdb:gXY0gwYSVix5|Focaccia Sandwich|Gradual Recovery / Production:5|
+data |Seafood Tomato Pasta|480|2|Cooking 10|Tomatoes x3|Salt x1|Seafood Pasta>gvdb:vV6ZMkzZicx1|Spaghetti alla Pescatora|Temp. Imp. Protector Attribute / Production:1 / It's up:1|
+data |Perfect to Eat on the Go|60|2|Cooking 10|Tomatoes x2|Beef Kebab>gvdb:kPLeT52FV4x5|Pita>gvdb:KHSTVb8rwyx5|Kebab Sandwich|Vigour/Fatigue Recovery(Multiple) / Production:5 / The recovery rate:100|
+data #br
+data --Taste of the Arabian Sea
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Crunchy Salad|60|3|Cooking 12|Tomatoes x4|Pomegranate x2|Pita>gvdb:KHSTVb8rwyx10|Fattoush|Gradual Recovery(Multiple) / Production:5|
+data |Potato, Portuguese314|60|3|Cooking 12|Cassava x10|Bananas x2|-|Fufu|Land Battle Recovery / Production:5|
+data |Spicy Mutton Soup|60|3|Cooking 12|Chillies x1|Wat>gvdb:vud2sSdiQcx5|Injera>gvdb:zTJ9MFBmSqx5|Mutton Wat|Vigour/Fatigue Recovery(Multiple) / Production:5 / The recovery rate:100|
+data #br
+data --Taste of India
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Rice Dish for Celebrations|60|3|Cooking 12|Wetland Rice x10|Lamb x2|Garam Masala>gvdb:kPtqE0mjs2x1|Biryani|Land Battle Recovery(Multiple) / Production:5|
+data |Liquid Yogurt|60|3|Cooking 12|Milk x3|Salt x1|Cummin x1|Lassi|Gradual Recovery / Production:5|
+data |Aromatic Milk Tea|60|3|Cooking 12|Milk x1|Black Tea x5|Cinnamon x1|Chai|Gradual Recovery(Multiple) / Production:5|
+data |Mild Chicken Curry|600|3|Cooking 12|Milk x1|Butter x1|Chicken Curry>gvdb:hfygFmZA2zx1|Butter Chicken|Temp. Imp. Weapon Attribute / Production:1 / It's up:2|
+data #br
+data --Taste of Latin America
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Secret Ingredient is Love|60|3|Cooking 12 / Persuasion 3|Honey x1|Mate Tea x5|Cinnamon x1|Cup of Mate Tea|Land Battle Status Recovery(Multiple) / Production:5|
+data |Main Dish You Can Eat in One Bite|60|3|Cooking 12|Alpaca Meat>gvdb:rK4tvxSeq5x4|Green Chillies x2|Tlaxcalli>gvdb:AeivPdyvV1x10|Tacos|Vigour/Fatigue Recovery(Multiple) / Production:5 / The recovery rate:100|
+data |How to Reuse Tlaxcalli|600|3|Cooking 12|Vegetable Oil x3|Ceviche>gvdb:oCLa4w3A3nx5|Tlaxcalli>gvdb:AeivPdyvV1x10|Seafood Tostada|Temp. Imp. Protector Attribute / Production:1 / It's up:2|
+data |Minced Meat Cake|80|3|Cooking 12|Beef x3|Poultry x3|Choclo>gvdb:NTm99KNpYQx10|Pastel de Choclo|Gradual Recovery(Multiple) / Production:5|
+data #br
+data --Taste of Southeast Asia
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Threads of Gold|70|3|Cooking 12 / Handicrafts 6|Eggs x10|Sugar x5|Vanilla Beans x1|Foi Thong|Land Battle Recovery / Production:5|
+data |Fried Rice with Mushrooms|70|3|Cooking 12|Mushrooms x2|Nasi Goreng>gvdb:eDa8IzBzx8x5||Mushroom Nasi Goreng|Land Battle Recovery(Multiple) / Production:5|
+data |Thick Sweet & Spicy Soup|720|3|Cooking 12|Coconuts x2|Tom Yum Goong>gvdb:hNVJsU50Rcx1||Tom Yum Goong Nam Khon|Temp. Imp. Weapon Attribute / Production:1 / It's up:3|
+data #br
+data --Taste of East Asia
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Nomad's Milk Porridge|80|4|Cooking 15|Upland Rice x5|Milk x2|Sugar x1|Suutei Budaa|Land Battle Status Recovery / Production:5|
+data |Tofu Sweets|80|4|Cooking 15 / Handicrafts 8|Soya Beans x10|Brine x10|Peanuts x1|Touhua|Gradual Recovery / Production:5|
+data |Vegetable Helper|70|4|Cooking 15|Mushrooms x3|Sesame Seeds x5|Asian Ginseng x3|Namul|Land Battle Recovery / Production:5|
+data |The Shrimp is Where It's At|70|4|Cooking 15|Shrimp x5|Shumai x5||Shumai Dumpling|Land Battle Recovery(Multiple) / Production:5|
+data |Aroma of the Soy Sauce|100|4|Cooking 15|Soya Sauce x1|Onigiri x5||Fried Onigiri|Restore Maximum Stamina / Production:3|
+data #br
+data --Taste of the Pacific Ocean
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Massage Before the Meal|80|4|Cooking 15|Tomatoes x10|Salt x1|Salmon x5|Lomi-lomi Salmon|Land Battle Recovery / Production:5|
+data |Wrapping the Kelaguen|720|4|Cooking 15|Tlaxcalli>gvdb:AeivPdyvV1x3|Kelaguen>gvdb:t2vTR5wgwax1||Kelaguen Wrap|Temp. Imp. Protector Attribute / Production:1 / It's up:3|
+data |Put it back in the oven|80|4|Cooking 15|Cheese x3|Flour x10|Kalua Pork>gvdb:a879VMZNd1x5|Kalua Pork Pizza|Gradual Recovery / Production:5|
+data #br
+data --Taste of the Arctic
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Around a Samovar|80|4|Cooking 15|Vodka x1|Jam x1|Black Tea x5|Russian tea|Land Battle Recovery(Multiple) / Production:5|
+data |After a Party|60|4|Cooking 15|Pork x3|Butter x1|Blini>gvdb:DQZDxczHcjx5|Blini Pirozhki|Vigour/Fatigue Recovery(Multiple) / Production:5 / The recovery rate:100|
+data |Fearless Cavalry|80|4|Cooking 15|Vodka x6|Brandy x6|Lime Juice x3|Cossack Cocktail|Land Battle Status Recovery(Multiple) / Production:5|
+data #br
+data --It's a local flavor in the North American continent
+data |~The recipe|~Consumption of coffee|~I need you, Sophia R|~Skills|~Materials 1|~Materials 2|~Materials 3|~The product|~Notes|h
+data |Minced Meat Dish|80|4|Cooking 15|Beef x3|Flour x5|Pickles x1|Hamburger|Land Battle Recovery / Production:5|
+data |Egg Egg Bread|80|4|Cooking 15|Olive Oil x2|White Vinegar x2|Egg Sandwich>gvdb:Hioqhvq89zx5|Egg Salad Sandwich|Land Battle Recovery(Multiple) / Production:5|
+data |Home Dish Similar to Paella|80|4|Cooking 15|Onions x2|Celery x1|Chicken Paella>gvdb:avnUFhGjcYx5|Jambalaya|Gradual Recovery / Production:5|
+data #br
+data End = Japanese wiki / Skill/Product/Trace
+ref [1] artifacts.027.production/pursuit-category.txt | Japanese wiki / Skill/Product/Trace / page.title=Skill/Product/Trace, #w49815f1
+ref [2] artifacts.027.production/recipes-and-recipe-books.txt | Pursuit production (US client / pursuit_production) / English block 4, record 3
+ref [3] artifacts.027.production/pursuit-category.txt | Japanese wiki / Skill/Product/Trace / page.title=Skill/Product/Trace, #d8a67230
+test PursuitCategory_should_grant_category_once_when_book_is_opened_twice
+test PursuitCategory_should_withhold_proficiency_when_category_title_is_unequipped

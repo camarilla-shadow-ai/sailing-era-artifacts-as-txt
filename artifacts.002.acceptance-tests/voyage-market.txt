@@ -1,0 +1,7 @@
+title Voyage market
+status undone
+depends shared.testing.network-end-to-end, client.voyage.helm-and-dock, server.trade.settle-cargo, client.port.outfit-panel, client.trade.market-panel, server.storage.command-receipt
+identity 00450 shared.testing.voyage-market
+rule Start a server and SDL3 client on loopback with a funded captain docked in Lisbon. Through normal commands hire two sailors, buy food and water, sail the fixture leg into Seville's approach, dock and buy two wheat at 39 each. Reconnect and check port ID 1, wheat +2 and a 78-ducat debit relative to the pre-trade wallet. A second command for the same receipt preserves these balances.
+test VoyageMarket_should_restore_seville_and_two_wheat_when_captain_rejoins
+test VoyageMarket_should_preserve_trade_balance_when_receipt_is_replayed

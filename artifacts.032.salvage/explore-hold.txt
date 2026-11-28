@@ -1,0 +1,13 @@
+title Explore hold
+status undone
+depends server.salvage.raise-and-tow
+identity 00132 server.salvage.explore-hold
+fact The Pinzon expedition wreck records four chests, no intruding NPC, and a western Caribbean position of (12983,3729). [1]
+rule Board the delivered wreck and persist each opened chest by instance. Award only items from the configured wreck pool. Close the exploration after all four chests in the fixture have been searched.
+rule Use the named chest count in the source explanation when present. Sailing Era otherwise gives max(1,ceil(difficulty / 2)) chests. Assemble the per-wreck pool from its typed item-code columns, retaining ordinary rewards eligible in Sailing Era. Sort by source category and numeric item ID. Select one item per chest using the saved wreck seed and chest index, grant one unit, and save the result on first opening. If no eligible candidates remain, award 10000 times difficulty ducats. Discovery and completion are each credited once per entitled explorer.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / shipwreck.id=20019, explanation,discovery_coordinates,trade_goods_code
+data Evidence 2 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, shipwreck, all rows, key=id, 285 records, native IDs 20019 to 3701190
+ref [1] artifacts.015.dungeons/shipwrecks.nojoy[1].txt | Shipwrecks (Nojoy / shipwreck) / shipwreck.id=20019, explanation,discovery_coordinates,trade_goods_code
+ref [2] artifacts.015.dungeons/sites-and-tiers.txt | Shipwrecks (Nojoy / shipwreck) / Korean Nojoy, shipwreck, all rows, key=id, 285 records, native IDs 20019 to 3701190
+test ExploreHold_should_award_chest_once_when_two_members_open_it
+test ExploreHold_should_close_exploration_when_fourth_chest_is_searched

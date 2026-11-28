@@ -1,0 +1,11 @@
+title Weather discovery
+status undone
+depends server.voyage.sailing-leg
+identity 00154 server.adventure.weather-discovery
+fact The guide describes a sailor alert, approaching a rare phenomenon in time, using Recognition and reporting to Robert Boyle in Oxford. [1]
+rule Spawn a configured weather observation in its region and time window. Alert nearby captains. Register the discovery only when Recognition is used in range during that window. At Oxford redeem a first report once.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 5
+ref [1] artifacts.031.sailing/voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 5
+test WeatherDiscovery_should_register_weather_when_recognition_matches_window
+test WeatherDiscovery_should_reject_survey_when_phenomenon_has_expired
+test WeatherDiscovery_should_grant_report_reward_when_boyle_receives_first_report

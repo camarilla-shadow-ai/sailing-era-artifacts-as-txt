@@ -1,0 +1,11 @@
+title Player hosted
+status undone
+depends client.session.join
+identity 00007 client.host.player-hosted
+rule Host Game starts the same SailingEra.Server executable on the player's machine and waits for readiness before joining over loopback.
+rule Remote players join the same session through the host's reachable address and port. All players use the same command validation.
+rule If startup fails, show the error. When the host closes the hosted session, stop the server process it started.
+test HostGame_should_join_over_loopback_when_local_server_is_ready
+test HostGame_should_show_error_when_local_server_fails_to_start
+test HostedSession_should_validate_players_identically_when_local_and_remote_players_join
+test HostGame_should_stop_owned_server_when_host_closes_session

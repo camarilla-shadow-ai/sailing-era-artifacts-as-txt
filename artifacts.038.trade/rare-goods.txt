@@ -1,0 +1,10 @@
+title Rare goods
+status undone
+depends server.trade.market-quote
+identity 00205 server.trade.rare-goods
+fact The guide gives clues to the current rare trade good at markets and reports higher profits when it is sold. [1]
+rule Select a good and eligibility region for each configured market period. Show clues before identification. Apply its rarity bonus only to qualifying sell quotes before expiry and store the period on the receipt.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 33
+ref [1] artifacts.031.sailing/voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 33
+test RareGoods_should_raise_sell_price_when_rare_good_and_period_match
+test RareGoods_should_preserve_base_price_when_period_ends

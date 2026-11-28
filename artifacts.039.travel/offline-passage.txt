@@ -1,0 +1,9 @@
+title Offline passage
+status undone
+depends server.port.arrival
+identity 00237 server.travel.offline-passage
+fact The official web manual requires logout at a port, a passage permit and a discovered reachable destination. [1]
+rule Commit an offline passage only for an offline captain at the originating dock. Reserve the permit and any cargo disposition stated in the accepted offer. At the saved arrival time move to the destination exactly once. Reject concurrent voyage commands.
+ref [1] https://www.gamecity.ne.jp/dol/web/smartphone/html/manual.html | Automatic forwarding, required conditions
+test OfflinePassage_should_move_once_when_offline_passage_matures
+test OfflinePassage_should_refuse_booking_when_captain_is_online

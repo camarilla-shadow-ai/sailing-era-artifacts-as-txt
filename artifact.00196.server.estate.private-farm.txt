@@ -1,9 +1,0 @@
-status undone
-depends server.world.landing-site
-fact The guide describes island-specific facilities producing goods once each day. [1]
-rule Claim an eligible farm and develop one supported facility with the required materials. Each elapsed production day grants its configured island-specific product up to storage capacity. Persist the last credited day and collect only stored units.
-data Evidence 1 = voyage_guide.jsonl / English block 4, record 31
-ref [1] artifact.00316.shared.catalog.activity-guide[3].txt | US client / voyage_guide / English block 4, record 31
-test PrivateFarm_should_produce_once_when_farm_day_advances
-test PrivateFarm_should_preserve_quantity_when_same_day_is_reprocessed
-test PrivateFarm_should_cap_production_when_store_is_full

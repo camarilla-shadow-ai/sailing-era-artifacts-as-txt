@@ -1,0 +1,13 @@
+title Skill book
+status undone
+depends server.estate.quarters, server.progression.rank-training
+identity 00334 server.progression.skill-book
+fact The Japanese skill guide lists a skill book and bookshelf feature. [1]
+rule Store an eligible learned skill and rank in a free bookshelf slot. Disable active use and free its active skill slot after shelving. Restore the stored rank only if an active slot is free. Switching between states cannot duplicate the skill.
+rule Require a skill bookshelf of sufficient capacity. Accept the creation request from the home or the scholar and expose the same stored skill at either access point.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Skill, #skillbook
+ref [1] artifacts.009.characters/rank-training.txt | Japanese wiki / Skill / page.title=Skill, #skillbook
+ref [2] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | skill books, figure 09
+test SkillBook_should_restore_saved_rank_when_book_is_relearned
+test SkillBook_should_keep_book_shelved_when_active_slots_are_full
+test SkillBook_should_refuse_shelving_when_no_bookshelf_is_installed

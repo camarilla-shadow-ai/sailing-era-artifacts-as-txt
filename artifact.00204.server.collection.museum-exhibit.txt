@@ -1,8 +1,0 @@
-status undone
-depends server.estate.quarters
-fact The Japanese exhibition catalog assigns regions to ornaments, including Japan for Azuchi Castle. [1]
-rule Lend an eligible owned exhibit to a free museum slot and retain its owner and cultural region. While displayed it contributes only to its own culture's trend tally. Returning it ends its contribution and restores the item.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Museum, #Exhibition
-ref [1] artifact.00258.server.collection.cultural-trend.txt | Japanese wiki / Museum / page.title=Museum, #Exhibition
-test MuseumExhibit_should_credit_japanese_culture_when_azuchi_is_displayed
-test MuseumExhibit_should_restore_ornament_when_loan_ends

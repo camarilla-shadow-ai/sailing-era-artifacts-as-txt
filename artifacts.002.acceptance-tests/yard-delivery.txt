@@ -1,0 +1,7 @@
+title Yard delivery
+status undone
+depends shared.testing.network-end-to-end, client.shipyard.order-book, client.voyage.helm-and-dock, server.voyage.ship-day
+identity 00451 shared.testing.yard-delivery
+rule Give a funded captain a sailing ship for the sea days and the General Small Hull, main sail and gunport for construction. At Lisbon place the two-sea-day starter order through the SDL3 client. Sail one fixture day, dock and attempt collection. Sail the second day, return and collect. Restart the dedicated server against the same database. Reopen the yard and submit the same collection ID. Verify one delivered hull, one construction debit and the original receipt.
+test YardDelivery_should_keep_order_pending_when_only_one_day_was_sailed
+test YardDelivery_should_restore_single_delivered_hull_when_collection_replays_after_restart

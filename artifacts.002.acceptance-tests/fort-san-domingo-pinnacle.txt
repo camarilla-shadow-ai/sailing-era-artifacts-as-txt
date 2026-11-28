@@ -1,0 +1,8 @@
+title Fort San Domingo pinnacle
+status undone
+depends shared.testing.voyage-market, server.world.fort-deep-expedition, client.world.expedition-view
+identity 00484 shared.testing.fort-pinnacle
+rule At the Tamsui ruins entrance connect five clients to a dedicated host with a qualified leader. Select pinnacle and enter deep Fort San Domingo, solve the signal relay and tide crossing, then fail the first reversed signal on floor 15. Wipe, reconnect and verify that the party restarts at the floor-15 checkpoint.
+rule Read the next call, fill all five assignments and defeat the commander. Assert one dictionary discovery per eligible captain, zero hidden contracts until chest interaction, one contract after opening it and no additional rewards on replay.
+test FortPinnacle_should_resume_at_final_checkpoint_when_party_wipes_and_reconnects
+test FortPinnacle_should_keep_rewards_separate_when_party_clears_then_opens_hidden_chest

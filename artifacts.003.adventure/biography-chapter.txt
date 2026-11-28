@@ -1,0 +1,40 @@
+title Biography chapter
+status undone
+depends server.quest.clue-sequence
+identity 00252 server.adventure.biography-chapter
+fact The Copernicus biography opens with a chapter on studying in Italy. [1]
+rule Unlock a biography chapter only after its documented prior chapter and clue conditions. Store completed chapters by biography and ordinal. Add an original journal entry on completion and retain the old entries when a new chapter opens.
+rule On completing the final chapter, unlock its listed skill-cap extension for that captain.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=TheLivesOfHeros/NicolausCopernicus, #d50d19b1
+data Begin = Japanese wiki / TheLivesOfHeros/NicolausCopernicus  |  Records 8
+data Section = TheLivesOfHeros/NicolausCopernicus
+data Biography Chapter>Quest/Adventure/TheLivesOfHeros > Nicolaus Copernicus
+data Section = Nicolaus Copernicus [#efa4094b]
+data #Contents
+data Section = The Heliocentric Clergy [#tdedaa81]
+data 16 The astronomer of the century. I'm a geophysicist who teaches theories based on observations of celestial objects. It paved the way for modern astronomy. ~
+data &ref(Copernicus.jpg,nolink);
+data Section = 1 The chapter“Study in Italy” [#d50d19b1]
+data Venice→(Number of days sailing 30 days)Rome→(Number of days sailing 30 days)Danzig→(It takes days. 60 days?)Venice~
+data Section = 2 The chapter“Discussions” [#ge7b0c13]
+data Danzig→London→Athens→Island of Sumatra Southwest Coast(Red flowers at the northeast end)→Danzig~
+data Section = 3 The chapter“Observations” [#u2ca19d2]
+data The six-minute rule of wisdom in Danzig>gvdb:GkX2bZWD6F Delivered→(Number of days sailing 60 days?)Rome→Danzig~
+data Recipe>Skill/Product/Alchemy/Sophia/table3~
+data Section = 4 The chapter“Spheres” [#m91aecb7]
+data Rome→Danzig~
+data That's it~
+data Astronomical skill ranking limits 20→21
+data Section = Rewards for achievement [#f5c99fad]
+data |>||~Reward|~Notes|h
+data |1 The chapter|Study in Italy|Pegasus Feather*5||
+data |2 The chapter|Discussions|Commentariolus>gvdb:Z7ZRXuPw5f|Astronomy+3 Surveying+1|
+data |3 The chapter|Observations|Wind King's Pendant(For Yourself)*3||
+data |4 The chapter|Spheres|A lack of wisdom(It's in there)*2||
+data End = Japanese wiki / TheLivesOfHeros/NicolausCopernicus
+ref [1] artifacts.003.adventure/biography-chapter.txt | Japanese wiki / TheLivesOfHeros/NicolausCopernicus / page.title=TheLivesOfHeros/NicolausCopernicus, #d50d19b1
+ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/21001.html | Biography, completion bonus
+test BiographyChapter_should_append_italian_study_when_first_chapter_completes
+test BiographyChapter_should_withhold_later_chapter_when_prerequisite_is_missing
+test BiographyChapter_should_extend_mapped_skill_cap_when_last_chapter_finishes

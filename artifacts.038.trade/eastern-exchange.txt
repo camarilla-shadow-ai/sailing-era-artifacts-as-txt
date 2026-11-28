@@ -1,0 +1,44 @@
+title Eastern exchange
+status undone
+depends server.travel.caravan-leg
+identity 00200 server.trade.eastern-exchange
+fact In Xian the eastern merchant exchanges East Asian goods for selected products and credits land trade contribution. [1]
+rule At Xian quote a stock-sensitive exchange between eligible classes. On confirmation revalidate both stocks and the offered cargo, then post received units, city stocks and contribution together. Refresh an obsolete quote.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=EasternTrade, #e4747883
+data Begin = Japanese wiki / EasternTrade  |  Records 8
+data Section = EasternTrade
+data Top of the hour>/>The Eastern traders
+data Section = The Eastern traders [#g261566f]
+data #Contents
+data -The online manual>http://dol.gamecity.ne.jp/dol/start/manual/chap06-028.htm
+data -Caravanner>Caravan
+data -Nanban Trade>NanbanTrade
+data Section = The summary [#h6d89937]
+data A city in the East Asian interior“Xi'an”The East Side traders appear. ~
+data Talking to the Toho Trader, You can trade in East Asian goods and get Eastern specialty products.
+data Section = Let's get some Eastern specialties! [#e4747883]
+data It's a rare commodity that the eastern traders of Xi'an chose, We can trade goods from the East Asian cultural zone. ~
+data So, what's the point of this?, It's more expensive than the merchandise of East Asian culture. ~
+data of my, Exchange with Toho Traders, Contributions to land trade>Caravan#contribution So you can get it. ~
+data Section = Let's check the inventory [#w931b105]
+data items with low stock in Xi'an, So, if you're going to trade them for a lot of stock in Xi'an,, We can make a profitable exchange. ~
+data The stock, You're an accountant, and you talk to the Eastern merchant, You can check if you're choosing the exchange information. ~
+data The inventory fluctuates as the player delivers merchandise to the city, It can change even in a certain cycle. ~
+data Section = I'll give you an introduction [#a46a85ae]
+data Caravan rank>Caravan#rank And the cultural contributions of East Asia>NanbanTrade#contribution And each of them is more than a certain number~
+data Section = The conditions [#a71cbddf]
+data *I mean, outside of the real world, You can't trade with the Eastern traders. ~
+data *We can't exchange the merchandise that is on display in Bazaar. ~
+data *And you can change it all at once, It's just the same sort of merchandise. ~
+data *Number of Possessions 50 You can't trade less. ~
+data *You can't keep trading eastern commodities. So we're going to have to change it again, Other towns(Except for the mountains)to return to Xi'an, We need to get back to Xi'an. ~
+data *The exchange of eastern specialties, 1 days 5 We can go all the way around.
+data Section = The offensive [#qf4c4b34]
+data Xi'an, the eastern merchant(The left end of the city map)
+data #table_edit(EasternTrade/table1)
+data >Direct editing>EasternTrade/table1 (If you only want to update the price, please click on the edit button at the right end. Never worry about breaking the table. )~
+data End = Japanese wiki / EasternTrade
+ref [1] artifacts.038.trade/eastern-exchange.txt | Japanese wiki / EasternTrade / page.title=EasternTrade, #e4747883
+test EasternExchange_should_grant_contribution_when_exchange_settles
+test EasternExchange_should_preserve_cargo_when_stock_quote_is_stale

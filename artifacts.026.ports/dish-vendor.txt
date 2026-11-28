@@ -1,0 +1,188 @@
+title Dish vendor
+status undone
+depends server.actor.scene-interaction, server.storage.command-receipt
+identity 00389 server.port.dish-vendor
+fact Food sellers stock different dishes by town and buy them back for two thirds of their sale price. [1]
+rule Display the local food seller's eligible dishes and quantities. Quote buyback in whole ducats rounded down, then remove sold portions and credit the quoted amount atomically.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=DishesSales, #p0b3b025
+data Begin = Japanese wiki / DishesSales  |  Records 13
+data Section = Vendor [#pdaff94f]
+data -The official page manual>http://cgi2.gamecity.ne.jp/dol/start/manual/mnl_06_05_01.htm#04
+data Section = The summary [#p0b3b025]
+data -Showgirl>Bar#Barmaids There's a pub>Bar#Barmaids boarding-result, I have a salesman.
+data -The salesman, We're selling food items that can restore your mobility.
+data -There's a city where there are vendors.
+data -It's different depending on the city.
+data -The price you buy from the player, The price of the sale 2/3.
+data -It looks like the same table of salesmen who are dealing with the same dishes is shared.
+data -Stock Index About 5 In minutes 1 degree. precisely 5 It's not a slice of bread, It seems to be moving a little bit.
+data -The link:Cooking>Item/Consumer/dish(Outside>Item/Consumer/dish2)
+data Section = Each region is listed [#port]
+data |~The area|~City names|~I'll take care of it|h
+data |~The area|~City names|~I'll take care of it|f
+data |BGCOLOR(#EEEEEE):||600|c
+data |Europe|Stockholm / Amsterdam&aname(Amsterdam);|Boiled Egg, Roast Chicken, Pork Saute with Apple, Sole Steamed in Wine, Rye Bread, Rye Bread with Raisins, Apple Pie|
+data |~|London&aname(London);|Smoked Herring, Steamed Cod in Wine, Salmon Meuniere, Biscuit, Muffins, Apple Compote, Apricot Tart|
+data |~|Lisbon&aname(Lisbon);|Beans and bacon soup, Garlic Cheese, It's a ham cheese and almond biscuits, Portuguese Bouillabaisse, Galette, Fondant Mille Crepes|
+data |~|Seville&aname(Seville);|The herb, the beans, and the soup|
+data |~|Marseille&aname(Marseilles);|Bouillabaisse, Garlic Cheese, Oatmeal with Salted Meat, Mushroom Butter Saute, Boule, Assorted Fruits, Bush Donoel|
+data |~|Genoa&aname(Genoa); / Naples&aname(Naples); / Pisa&aname(Pisa);|Cheese omelet, meat pie, focaccia beagle purée and brunched pound cake|
+data |~|Venice&aname(Venice); / Athens&aname(Athens);|This is a zucchini-style pasta, chicken steak, pork and cabbage, pasta focaccia, pizza cheesecake|
+data |BGCOLOR(#EEEEEE):The Islamic world|Tunis&aname(Tunis); / Alexandria&aname(Alexandria); / Istanbul&aname(Istanbul);|Cucus lamb, roast lamb and cabbage cooked, watt-meal pancake, icing pie|
+data |Africa|Saint-Georges&aname(Accra); / Cape Town&aname(Cape); / Zanzibar&aname(Zanzibar);|Eggs soup, sheep gourmet subby tai, grilled cheese, brick ingola biscuit and fruit coconut milk|
+data |Arab India |Aden&aname(Aden); / Calicut&aname(Calicut);|I'm going to try some of the other ingredients in this dish|
+data |The Caribbean, Central and South America|Santo Domingo&aname(SantoDomingo); / Portobelo / Rio de Janeiro|It's a little bit like the other one|
+data |Southeast Asia|Jakarta|Che Tomyamkun, Lieser for the Green Curry, Nasigoren, Sinigan and Coconut Rice|
+data |East Asia|Sakai|It's like the seaweed and tofu|
+data |~|Hanyang&aname(kanyou);|Yukgaejang, Bulgogi, Tegdan, Yaksik, Gujeolpan|
+data |~|Anping&aname(anpei);|Pork Thick, Pig's Blood Cake, Sweet Potato Congee, Oyster Omelette, Peanut Cake|
+data |~|Hangzhou&aname(kousyuu);|Shumai, Mooncake, Fried Sesame Balls, Almond Jelly, Baozi|
+data Section = Europe [#la711fb9]
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|h
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|f
+data |BGCOLOR(#EEEEEE):|||150|RIGHT:|150|c
+data |Boiled Egg>gvdb:AL3qhYqkPV|Vigour+5 He's recovering|250|I'm going to Stockholm, Amsterdam and Siberia|1|Sometimes, it's just me 1 Salt 1|
+data |Roast Chicken>gvdb:Em9TYfiTKp|Vigour+25|700|Stockholm-Amsterdam|5||
+data |Pork Saute with Apple>gvdb:nDQzn49ghG|Fatigue recovery-6 The power of action+30|1200|Stockholm-Amsterdam|6||
+data |Sole Steamed in Wine>gvdb:bhi354MIz4|Vigour+35|1200|Stockholm-Amsterdam|5||
+data |Rye Bread>gvdb:ZSrJ79QFpo|Vigour+10|250|Stockholm-Amsterdam|2||
+data |Rye Bread with Raisins>gvdb:CCg0PUbinS|Fatigue recovery-4 The power of action+20|700|Stockholm-Amsterdam|4|Paymaster(It's small), Lieutenant(It's small)The menu of the dishes|
+data |Apple Pie>gvdb:fa6r4tCUhx|Fatigue recovery-24 The power of action+40|1800|Stockholm-Amsterdam|8||
+data |Smoked Herring>gvdb:ew3jLt3FxC|Vigour+25|700|London|4||
+data |Steamed Cod in Wine>gvdb:GDkfjPLIXn|Fatigue recovery-7 The power of action+35|1400|London|5|Cooking Class>Searching the quest:The food needed to feed the soldiers|
+data |Salmon Meuniere>gvdb:IHQi9qVVBT|Fatigue recovery and behavior+50|2500|London|6|Navigator(It's small)The menu of the dishes / Memorial Album“Salmon Dishes”|
+data |Biscuit>gvdb:nXKgx06u6j|Vigour+10|250|London|2||
+data |Muffins>gvdb:HqK5YTGXsY|Vigour+15|500|London|3|Navigator(It's small)The menu of the dishes / Wheat egg, butter|
+data |Apple Compote>gvdb:zyPQub4hPS|Fatigue recovery-15 The power of action+25|950|London|5||
+data |Apricot Tart>gvdb:SoqjytS9Si|It's a blood disorder+30|1400|London|6||
+data |Lentil and Bacon Soup>gvdb:H1UaqWpN29|Vigour+15|450|Lisbon|3|Store Keeper(It's small)The menu of the dishes|
+data |Garlic Cheese>gvdb:ryXP1KFzTn|Fatigue recovery-1 The power of action+5|250|Lisbon|1||
+data |Ham and Cheese Saute>gvdb:VDRMJ0qMu2|Vigour+20|450|Lisbon|4||
+data |Almond Biscuits>gvdb:oQPNHyrMXh|Vigour+20|450|Lisbon|3|Paymaster(It's small)The menu of the dishes|
+data |Portuguese Bouillabaisse>gvdb:tKaIgw8WQ8|Fatigue recovery-12 The power of action+50|3600|Lisbon|10|Surgeon(It's small)The menu of the dishes|
+data |Galette>gvdb:hRaXnV5xaE|Vigour+10|250|Lisbon|4|Memorial Album“Exquisite Sweets of the World”|
+data |Fondant Mille Crepes>gvdb:x1b8x7Pw7A|Fatigue recovery-8 The power of action+40|1800|Lisbon|8|Memorial Album“Exquisite Sweets of the World”|
+data |Shrimp Marinade>gvdb:e3pB5vMAfu|Fatigue recovery-12 The power of action+70|4800|Seville|10|Paymaster(It's small)The menu of the dishes / Memorial Album“Enjoy the Taste of Shrimp”|
+data |Fava Bean Soup>gvdb:TKbjhxYz8J|It's a blood disorder+20|700|Seville|4|Navigator(It's small)The menu of the dishes|
+data |Spaghetti with Basil>gvdb:zgfSqW1adm|Fatigue recovery-6 The power of action+30|1200|Seville|6||
+data |Pretzel>gvdb:VczqJhyV5X|Vigour+15|450|Seville|3||
+data |Scones>gvdb:PUQN8EDinB|Vigour+25|700|Seville|5||
+data |Consomme Soup>gvdb:CI8XNnyZaS|Vigour+15|450|Seville|3|Surgeon(It's small)The menu of the dishes / It's a good thing|
+data |Bouillabaisse>gvdb:hVUepUPwoT|Fatigue recovery-21 The power of action+35|2250|Marseille|10|Lookout(It's small)The menu of the dishes|
+data |Garlic Cheese>gvdb:ryXP1KFzTn|Fatigue recovery-1 The power of action+5|250|Marseille|1||
+data |Oatmeal with Salted Meat>gvdb:LrrecSrBXE|Vigour+20|450|Marseille|4||
+data |Mushroom Butter Saute>gvdb:jtKDxZcnHt|Vigour+10|250|Marseille|2||
+data |Boule>gvdb:hNiCZx5V6m|Vigour+25|700|Marseille|5|Lookout(It's small)The menu of the dishes / Wheat butter|
+data |Assorted Fruits>gvdb:a88mhS6Wny|It's a blood disorder+45|2500|Marseille|7|Store Keeper(It's small)The menu of the dishes|
+data |Buche de Noel>gvdb:LBVVaAfKzz|Fatigue recovery-6 The power of action+30|1150|Marseille|7||
+data |Cheese Omelette>gvdb:UcXM1Hj6I9|Vigour+15|450|Genoa, Naples and Pisa|3||
+data |Meat Pie>gvdb:PpWdqWNRfo|Vigour+25|700|Genoa, Naples and Pisa|5|Store Keeper(It's small)The menu of the dishes|
+data |Bagel>gvdb:ss9e3NHY7t|Vigour+10|250|Genoa, Naples and Pisa|2|Surgeon(It's small)The menu of the dishes / Wheat and eggs|
+data |Prune Brioche>gvdb:EzXMHLCD5N|It's a blood disorder+30|1400|Genoa, Naples and Pisa|6||
+data |Pound Cake>gvdb:Fw80tiSgup|(Multiple)Fatigue recovery-12 The power of action+20|900|Genoa, Naples and Pisa|4||
+data |Fiadone>gvdb:WPbwCPn5Rg|Vigour+20|450|Genoa, Naples and Pisa|5||
+data |Focaccia>gvdb:gXY0gwYSVi|Vigour+5|250|Genoa, Naples, Pisa, Venice and Athens|1||
+data |Mahashi>gvdb:qsvpxLbmGZ|(Multiple)Fatigue recovery-24 The power of action+40|2700|It's the Venice of Athens|10|Lieutenant(It's small)The menu of the dishes / Memorial Album“World Rice Dishes”|
+data |Mushroom Pasta>gvdb:sGgbY5PBIM|Vigour+15|450|It's the Venice of Athens|3||
+data |Herb Roasted Chicken>gvdb:qp7KNNCJqa|Fatigue recovery-8 The power of action+40|1800|It's the Venice of Athens|8||
+data |Pork and Turnip Pasta>gvdb:QMcuh7dCMN|It's a blood disorder+20|700|It's the Venice of Athens|4||
+data |Pita>gvdb:KHSTVb8rwy|Vigour+15|450|It's the Venice of Athens|3||
+data |Cheese Cake>gvdb:X0jxgXYSmN|Fatigue recovery-24 The power of action+40|1800|It's the Venice of Athens|8||
+data Section = The Islamic world [#ef745807]
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|h
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|f
+data |BGCOLOR(#EEEEEE):|||150|RIGHT:|150|c
+data |Couscous>gvdb:Lg5d3g5tHk|(Multiple)Fatigue recovery-27 The power of action+45|3400|I'm going to Tunisia, Alexandria and Istanbul|10||
+data |Roast lamb>gvdb:GYWqw2JU9k|Vigour+35|1200|I'm going to Tunisia, Alexandria and Istanbul|7||
+data |Lamb and Turnip>gvdb:IVZwLqoMkZ|Vigour+50|2300|I'm going to Tunisia, Alexandria and Istanbul|9|Lookout(It's small), Lieutenant(It's small)The menu of the dishes|
+data |Wat>gvdb:vud2sSdiQc|Vigour+35|1200|I'm going to Tunisia, Alexandria and Istanbul|7||
+data |Honey Pancake>gvdb:GJChjBifqo|Fatigue recovery-12 The power of action+20|700|I'm going to Tunisia, Alexandria and Istanbul|4|Memorial Album“Exquisite Sweets of the World”|
+data |Fig Pie>gvdb:HDKSmjFEUu|It's a blood disorder+35|1600|I'm going to Tunisia, Alexandria and Istanbul|7||
+data Section = Africa [#Africa]
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|h
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|f
+data |BGCOLOR(#EEEEEE):||||RIGHT:||c
+data |Egusi Soup>gvdb:NpxLogzVjh|Fatigue recovery-10 The power of action+50|2500|San Giorgio Cape Zanzibar|10||
+data |Ghormeh Sabzi>gvdb:XVG7RwHR8K|Fatigue recovery-10 The power of action+50|2500|San Giorgio Cape Zanzibar|10||
+data |Sea Bream Cheese Roast>gvdb:uV7BA4yjXc|Vigour+20|1150|San Giorgio Cape Zanzibar|4||
+data |Brik>gvdb:ZNXu295r98|Vigour+30|900|San Giorgio Cape Zanzibar|6||
+data |Injera>gvdb:zTJ9MFBmSq|Vigour+15|450|San Giorgio Cape Zanzibar|3||
+data |Bizcocho>gvdb:qhetN4Q0Ju|Fatigue recovery-27 The power of action+45|2300|San Giorgio Cape Zanzibar|9||
+data |Coconut Milk with Fruits>gvdb:CzLiRjGv72|It's a blood disorder+40|2000|San Giorgio Cape Zanzibar|6||
+data Section = Arab India [#ge0e71aa]
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|h
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|f
+data |BGCOLOR(#EEEEEE):||||RIGHT:||c
+data |Samosa>gvdb:SRTY8t6SHY|Fatigue recovery-10 The power of action+50|2500|Kalikat Aden|10||
+data |Majboos>gvdb:e6vdkJgexI|(Multiple)Fatigue recovery-27 The power of action+45|3500|Kalikat Aden|10|Memorial Album“World Rice Dishes”|
+data |Vegetable Curry>gvdb:TMEv6iAzZU|Fatigue recovery-13 The power of action+65|4000|Kalikat Aden|10||
+data |Mutton Curry>gvdb:x7dNuNFsUF|(Multiple)Fatigue recovery-26 The power of action+45|3500|Kalikat Aden|10||
+data |Nan>gvdb:zWAEhAE9yy|Vigour+20|500|Kalikat Aden|4||
+data |Mango Pudding>gvdb:W76D8U1N7H|It's a blood disorder+40|2000|Kalikat Aden|8||
+data |Laddoo>gvdb:ehqZyfu4Bf|Fatigue recovery-21 The power of action+35|1500|Kalikat Aden|7||
+data Section = Southeast Asia [#bb7f874b]
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|h
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|f
+data |BGCOLOR(#EEEEEE):||||RIGHT:||c
+data |Che>gvdb:mJHpsGpg9Y|Fatigue recovery and behavior+25|900|Jakarta|5|Memorial Album“Exquisite Sweets of the World”|
+data |Tom Yum Goong>gvdb:hNVJsU50Rc|(Multiple)Fatigue recovery-51 The power of action+85|11000|Jakarta|15|Memorial Album“Enjoy the Taste of Shrimp”|
+data |Rice Paper>gvdb:s8Cm74akv1|Fatigue recovery-4 The power of action+20|700|Jakarta|4||
+data |Pho>gvdb:aHIdIhxnDB|Fatigue recovery-10 The power of action+50|2500|Jakarta|10|Memorial Album“World Rice Dishes”|
+data |Nasi Goreng>gvdb:eDa8IzBzx8|(Multiple)Fatigue recovery-39 The power of action+65|6800|Jakarta|10|Memorial Album“Enjoy the Taste of Shrimp” / Memorial Album“World Rice Dishes”|
+data |Sinigang>gvdb:K5Ih4hWYDC|Fatigue recovery and behavior+45|2500|Jakarta|7|Memorial Album“Enjoy the Taste of Shrimp”|
+data |Green Curry>gvdb:Uf3cLyAYK2|Fatigue recovery and behavior+65||Jakarta|11||
+data |Coconut Rice Curry>gvdb:j7gSZcUa03|Fatigue recovery and behavior+75|5200|Jakarta|15|Memorial Album“Pacific Speciality Dishes”|
+data Section = The Caribbean, Central and South America [#e0bf225b]
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|h
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|f
+data |BGCOLOR(#EEEEEE):|||150|RIGHT:|150|c
+data |Stuffed Papaya>gvdb:wZ0kz5CuqN|It's the cure, it's action+55|3400|It's the city of Santo Domingo, Portobello and Rio de Janeiro|10||
+data |Cacao Water>gvdb:Gb9u0eQSrs|Fatigue recovery-10 The power of action+50|2500|It's the city of Santo Domingo, Portobello and Rio de Janeiro|6||
+data |Ceviche>gvdb:oCLa4w3A3n|It's a blood disorder+60|4000|It's the city of Santo Domingo, Portobello and Rio de Janeiro|7|Memorial Album“Enjoy the Taste of Shrimp”|
+data |Tlaxcalli>gvdb:AeivPdyvV1|Fatigue recovery-5 The power of action+25|900|It's the city of Santo Domingo, Portobello and Rio de Janeiro|5||
+data |Sopa de Tortilla>gvdb:VHYFdCBMjC|Fatigue recovery-10 The power of action+50|2500|It's the city of Santo Domingo, Portobello and Rio de Janeiro|9||
+data |Mollet>gvdb:RX9oK2bUJx|Fatigue recovery-14 The power of action+70|4500|It's the city of Santo Domingo, Portobello and Rio de Janeiro|12||
+data |Tacaca>gvdb:csFwhUJ4Qb|Fatigue recovery-14 The power of action+70|4500|It's the city of Santo Domingo, Portobello and Rio de Janeiro|10|Memorial Album“Enjoy the Taste of Shrimp”|
+data |Manisoba>gvdb:JSScmGyH7X|(Multiple)Fatigue recovery-33 The power of action+55|5000|It's the city of Santo Domingo, Portobello and Rio de Janeiro|11||
+data Section = Japan [#jbddee35]
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|h
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|f
+data |BGCOLOR(#EEEEEE):||||RIGHT:||c
+data |Onigiri>gvdb:GEvKTqejTq|Fatigue recovery and behavior+30|1130|Sakai|4|Memorial Album“Japanese Cuisine” / Memorial Album“Pacific Speciality Dishes” / Memorial Album“World Rice Dishes”|
+data |Seaweed and Miso Soup>gvdb:gjL5SVGJ2k|Vigour Recovery+65|3600|Sakai||Memorial Album“Japanese Cuisine”|
+data |Potato and Grilled Tofu with Miso>gvdb:Ye8NsD8bKJ|Fatigue recovery and behavior+70|4800|Sakai||Memorial Album“Japanese Cuisine”|
+data |Tofu>gvdb:RZxipx0PdQ|It's a blood disorder+50|3000|Sakai||Memorial Album“Japanese Cuisine”|
+data |Zenzai>gvdb:JyF2jArCwU|Fatigue recovery and behavior+50|2500|Sakai||Memorial Album“Japanese Cuisine” / Memorial Album“Exquisite Sweets of the World”|
+data Section = Taiwan [#hd0c57b2]
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|h
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|f
+data |BGCOLOR(#EEEEEE):||||RIGHT:||c
+data |Pork Thick>gvdb:rv2eHtFZ6w|Vigour+40|1573|Anping||Memorial Album“Taiwan Cuisine”|
+data |Pig's Blood Cake>gvdb:JJqTDbbLuW|It's a blood disorder+55|3373|Anping||Memorial Album“Taiwan Cuisine”|
+data |Sweet Potato Congee>gvdb:nf7BzDfggg|Fatigue recovery and behavior+40|1798|Anping||Memorial Album“Taiwan Cuisine” / Memorial Album“Exquisite Sweets of the World” / Memorial Album“World Rice Dishes”|
+data |Oyster Omelette>gvdb:CEdHeJTehb|(Multiple)Fatigue recovery and behavior+90|12148|Anping||Memorial Album“Taiwan Cuisine” / Memorial Album“Pacific Speciality Dishes”|
+data |Peanut Cake>gvdb:YVEqLfNmIr|Fatigue recovery and behavior+35|1348|Anping||Memorial Album“Taiwan Cuisine”|
+data Section = Korea [#u97bb2f2]
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|h
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|f
+data |BGCOLOR(#EEEEEE):||||RIGHT:||c
+data |Yukgaejang>gvdb:MhksMzHAbK|Fatigue recovery and behavior+60|3600|Hanyang||Memorial Album“Korean Cuisine” / Memorial Album“Pacific Speciality Dishes”|
+data |Bulgogi>gvdb:Fc3CpieyvR|(Multiple)Fatigue recovery and behavior+40|2700|Hanyang||Memorial Album“Korean Cuisine”|
+data |Daegutang>gvdb:y2r1jw1miW|It's a blood disorder+75|6100|Hanyang||Memorial Album“Korean Cuisine”|
+data |Yaksik>gvdb:RRAKf9s416|Vigour+90|6600|Hanyang||Memorial Album“Korean Cuisine” / Memorial Album“Exquisite Sweets of the World”|
+data |Gujeolpan>gvdb:jryecsErqg|Fatigue recovery and behavior+40|1800|Hanyang||Memorial Album“Korean Cuisine”|
+data Section = South China [#v1970a5c]
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|h
+data |~Item name|~Effect on use|~The selling price|~The city|~Production R|~Description|f
+data |BGCOLOR(#EEEEEE):||||RIGHT:||c
+data |Shumai>gvdb:FjA9w8SKns|Fatigue recovery-10 The power of action+50 ||Hangzhou|8|Memorial Album“South China Cuisine” / Memorial Album“Pacific Speciality Dishes”|
+data |Mooncake>gvdb:y8TTMrJ85x|Fatigue recovery-45 The power of action+90 ||Hangzhou|15|Memorial Album“South China Cuisine”|
+data |Fried Sesame Balls>gvdb:RYnoI5fwPY|Fatigue recovery-33 The power of action+55||Hangzhou|11|Memorial Album“South China Cuisine” / Memorial Album“Exquisite Sweets of the World”|
+data |Almond Jelly>gvdb:jy5cjo2jCd|It's a blood disorder+60 ||Hangzhou|10|Memorial Album“South China Cuisine”|
+data |Baozi>gvdb:cNtRfWu1VC|Vigour+40 ||Hangzhou|7|Memorial Album“South China Cuisine”|
+data --The price is staggering. It's cheaper when you have more inventory.
+data End = Japanese wiki / DishesSales
+ref [1] artifacts.026.ports/dish-vendor.txt | Japanese wiki / DishesSales / page.title=DishesSales, #p0b3b025
+test DishVendor_should_credit_twenty_when_portion_sells_at_thirty
+test DishVendor_should_hide_dish_when_local_vendor_does_not_stock_it

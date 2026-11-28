@@ -1,0 +1,10 @@
+title Joining a session
+status undone
+depends server.host.dedicated
+identity 00006 client.session.join
+rule SailingEra.Client uses C# and SDL3 for windowing, input and rendering. Keep the SDL3 binding and native runtime dependencies in the client.
+rule Join the chosen server endpoint as a player. Display session state from the received snapshot.
+rule If joining fails, show the connection error and allow another join attempt.
+test Client_should_render_session_snapshot_when_join_succeeds
+test Client_should_offer_retry_when_join_fails
+test SdlDependencies_should_resolve_only_for_client_when_packaging_executables

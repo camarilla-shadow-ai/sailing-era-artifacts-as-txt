@@ -1,9 +1,0 @@
-status undone
-depends server.quest.guild-offer, server.fleet.membership
-fact A member can accept the admiral's quest at the issuing city's mediator. A referred quest has no further referrals. [1]
-rule Derive the offer from the current admiral's active quest. Waive offer-generation thresholds while retaining acceptance prerequisites. Mark the copy nontransferable and preserve the original quest's issuer.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Quest, #m962241c
-ref [1] artifact.00394.server.quest.weekly-bonus.txt | Japanese wiki / Quest / page.title=Quest, #m962241c
-test AdmiralReferral_should_offer_copy_when_member_visits_issuing_city
-test AdmiralReferral_should_reject_referral_when_copy_was_referred
-test AdmiralReferral_should_refuse_acceptance_when_required_discovery_is_missing

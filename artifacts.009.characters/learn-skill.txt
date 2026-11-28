@@ -1,0 +1,11 @@
+title Learn skill
+status undone
+depends server.progression.change-job
+identity 00146 server.progression.learn-skill
+fact The Korean Portuguese language skill lists a 1000-ducat acquisition fee and enables conversation or reading. [1]
+rule At a teacher offering the skill, validate prerequisite ranks, free skill slot and fee. Learn it once at the starting rank. Resolve later checks from trained rank plus active modifiers. A repeated request cannot charge again.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / skill.id=2365, acquire_cost,description,acquire_requirement
+ref [1] artifacts.009.characters/skill.nojoy.txt | Skills (Nojoy / skill) / skill.id=2365, acquire_cost,description,acquire_requirement
+test LearnSkill_should_charge_1000_when_portuguese_is_learned
+test LearnSkill_should_preserve_wallet_when_skill_is_already_known
+test LearnSkill_should_reject_training_when_prerequisite_rank_is_short

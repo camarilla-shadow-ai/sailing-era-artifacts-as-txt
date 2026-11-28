@@ -1,0 +1,10 @@
+title Divine protection
+status undone
+depends server.competition.ganador-mission
+identity 00353 server.combat.divine-protection
+fact The Athena protection record cites Ganador victory, once-daily access and cannon protection that excludes PvP. [1]
+rule Grant a qualifying day's blessing once. Apply its configured cannon protection at the start of eligible NPC battles while active. Ignore that protection in player-versus-player battles and after expiry.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / protection.id=879375, description,effect
+ref [1] artifacts.017.equipment/personal-effects.txt | Protection (Nojoy / protection) / protection.id=879375, description,effect
+test DivineProtection_should_reduce_eligible_cannon_hits_when_blessing_is_active
+test DivineProtection_should_preserve_pvp_damage_when_blessing_is_equipped

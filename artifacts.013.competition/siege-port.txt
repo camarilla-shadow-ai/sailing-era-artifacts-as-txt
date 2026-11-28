@@ -1,0 +1,9 @@
+title Siege port
+status undone
+depends server.competition.sea-feud, server.port.arrival
+identity 00374 server.competition.siege-port
+fact The Japanese FAQ denies an attacking side landing, resupply and recruitment at the target from one hour before the battle until its end. [1]
+rule Check side, port and event time at every restricted facility, including attackers' allied and mercenary captains. Allow other ports to operate normally. Release the block at the close boundary.
+ref [1] https://www.gamecity.ne.jp/dol/hangame/static/support/faq09.htm | Naval battle FAQ, target port restrictions
+test SiegePort_should_refuse_recruitment_when_attacker_enters_target_in_prebattle_hour
+test SiegePort_should_restore_resupply_when_event_ends

@@ -1,0 +1,13 @@
+title Pose transition
+status undone
+depends client.art.named-captain, server.actor.scene-interaction
+identity 00213 client.actor.pose-transition
+fact The US English emotion table maps Stand and Sit to separate action records. [1]
+rule Map accepted stand, sit and walk states onto original clips for the bound rig. Transition once on a state change. Keep an idle pose when a clip is missing. Returning from a seated state restores the standing root height.
+data Evidence 1 = action_emotion.jsonl / English block 4, record 2
+data Evidence 2 = action_emotion.jsonl / English block 4, record 1
+ref [1] artifacts.017.equipment/personal-effects.txt | Action emotion (US client / action_emotion) / English block 4, record 2
+ref [2] artifacts.017.equipment/personal-effects.txt | Action emotion (US client / action_emotion) / English block 4, record 1
+test PoseTransition_should_restore_standing_height_when_seated_actor_stands
+test PoseTransition_should_keep_current_clip_time_when_duplicate_state_arrives
+test PoseTransition_should_use_idle_when_animation_is_missing

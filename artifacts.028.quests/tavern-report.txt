@@ -1,0 +1,495 @@
+title Tavern report
+status undone
+depends server.quest.discovery-report, server.port.tavern-service
+identity 00246 server.quest.tavern-report
+fact A tavern hostess can report an eligible completed quest taken in another port. Company immigration quests use a different official. [1]
+rule With an eligible hostess, offer remote reporting only for completed eligible quests from another port. Settle through the same quest receipt as the guild. Route company immigration reports to the company office.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Bar, #Barmaids
+data Begin = Japanese wiki / Bar  |  Records 37
+data Section = A pub, a resting place [#Bar]
+data -Course cooking>Bar/Course
+data Section = Tavern Keeper(The owner of the dining room)The owner of the spa [#dc410d77]
+data -when ordering food and drink together, It doubles the recovery rate.
+data -I'll drink some milk and stuff, There's something that you can do to wake up drunk. (It's random)
+data -If you're being asked,, It'll be the key NPC I'll tell you when we're in the same port.
+data --It's an expansion map NPC And then you're going to have a mark on it(And then you click on that mark, You can fly to that place in an instant)
+data -“Treat Sailors”as if, The crew's fatigue%%40%%34 Recover. Loyalty 5 We might be able to climb up.
+data -In many ports of call, such as those with guilds or contracting brokers>Adjutant You can hire him.
+data -In the big city, there's nothing but a pub“The owner of the dining room”It is, “Tavern Keeper”And I'm going to do the same thing, Restaurant PC Recovers the Behavior. ~
+data But.., It's different from a pub, Aides>Adjutant I couldn't get a job, %%I'd like to know more about your quest and all the rumors%%No, I'm not.
+data --→QUEST TIPS“The owner of the dining room”can be received from the innkeeper.
+data -Istanbul, Tunis, It's like Alexandria, We've got some communities and cities, “Tavern”Instead of not having one, “Rest Area”It's been installed, It's right there“The owner of the spa”They're all located. (So what's the function?, “Tavern Keeper”It's the same. )
+data -CDSchap.5 And then the course cooking was implemented, In addition, new drinks and food menus have been added, And what was available in certain regions, it would be added to other local pubs.
+data -It's only in the mall of your own department store, You can also order drinks and food from the Secretary of Commerce.
+data --They're more expensive than bars and cafes 20%I'll take it easy.
+data --But.., You can't eat course food, I can't even act like a drink to the crew.
+data Section = Course cooking(The owner of the barmaster's dining room)*CDSchap.5 It's implemented [#fb2620b5]
+data -Drinks, orbs and main dishes(1 It's the product)The main dish(2 It's the product)dessert 5 I'll order some.
+data -And if you combine them well, they'll make a course, but the ability to act completely recovers, Get drunk and full.
+data -It's not a good combination, “It wasn't very tasty for the course”And the message comes out, 5 Except for the goods (repeat) It's only when you eat it that you regain your mobility.
+data --It's not just food, it's drink, The doubling effect doesn't happen.
+data ---For example,, Milk(The recovery rate 1)×1+Pea Soup(The recovery rate 25)×4 Comment 5 And that's how much you get back when you order 101 It's going to be.
+data -The price of each item when you ordered is normal 100 And that's why we need to double the price(Europe near the sea), 5 The total cost of goods will jump to tens of thousands of ducats, We'll be able to re-employ the crew, Reduces crew fatigue, There are also side effects, such as increased experience of the deputy officer and increased sailing days.
+data -It's the power of action 200 And the characters below them“Ordering the course”So you can't see the button, I can't order them.
+data -Course dishes, etc>Bar/Course to.
+data Section = Sailors and traders(Every bar in the city*Except for the Sagress. ) [#c56e487d]
+data -Employ Sailor/I can fire the crew. To make a cup, We may be able to recruit again. (It's random)
+data -Istanbul, Tunis, It's like Alexandria, We've got some communities and cities, “Sailors and traders”Instead of not being there, NPC“The client”They're all located. (So what's the function?, “Sailors and traders”It's the same. )
+data -It's still there, “Employ Sailor”What about you?, Port of departure>Port The commands“Employ Sailor”And we can do that from here. (Port of departure>Port So, what?, “Dismiss Sailor”I can't. )
+data |~We're recruiting the crew|~The cost of recruitment|~It's a skill|~Loyalty|~Notes|
+data |New American sailor|50D|0|30||
+data |We've got a midshipman|200D|30|40||
+data |They're skilled sailors|1,000D|60|50||
+data *About recruitment fee, PC yet“Supply skills”And if you have a, I'll give you a discount based on your skill rank.
+data Section = Tavern maid(Showgirl) [#Barmaids]
+data -Guild and the Port Bar where the client intermediaries are located or Rest Area
+data -Tavern maid(Showgirl)with drinking, It's the power of action+20 Recover.
+data -I'm a bartender girl when I accomplish my quest at another port(Showgirl)with drinking, I'll let you know instead.
+data --The request for immigration inducement was reported to the Bureau of Commerce.
+data --I get paid.
+data --Not at the ports we ordered.
+data --In each job apprenticeship“The first job of the Guild”Don't tell me you haven't finished.
+data --And if you've been hiring multiple quests,, I'll have a drink with my barmaid, You only report one query at a time. It's not like we're going to report everything.
+data -Tavern maid(Showgirl)If you're asked to report the request,, ★Most quests are not reported unless they're very intimate.
+data --And I'm not going to say that we don't know★3 The limit
+data -If you get a delivery request from the Merchants Guild,, I'll tell you where to buy it.
+data -The parent density is to drink sake together(It's random), I'll give you a gift of equipment and stuff.
+data -My daughter at the bar, “Persuasion”tavern tales, I can talk.
+data -And if you're successful in speaking out,, I'll let you stay, It's full of action.
+data --It's all intimate PC It's in there 3 It's within the range.
+data -The player's home country(It's not like I don't want to be here)Tavern maid(Showgirl)And when you get closer,“Present”I'll give you one, memorial album>MemorialAlbum It's finished“Flower Connoisseur”Title of>Appellation Get.
+data --“Present”Amethyst Earring>gvdb:k7TzjuHUj0 Red flower brush>gvdb:xUR6NizvzU The necklace of a scalpel>gvdb:QPkvpwrinZ.
+data ---I'll give you a random number
+data -And it's a very rare disease, Tavern maid(Showgirl)You have sent us an email.
+data --But.., If you are not able to meet by email, It's not like there's anything.
+data |~The city|~My name|~I like it|~Notes|h
+data |~The city|~My name|~I like it|~Notes|f
+data |St. Petersburg|What's the matter?|Sociability||
+data |Stockholm|English||You know, you're a little bit confused about sugar and salt|
+data |London|ANGELA|Social, rescue and sourcing||
+data |Amsterdam|You know, Johanna|Artillery, operations and command||
+data |Lisbon|You know, Christina|Accounting, cooking and sewing|The original recipe>gvdb:kdVrGT8Qfs I love cooking as much as you do|
+data |Seville|Rosario|Swordplay, sailing and socializing|Oh, I'm scared to see you|
+data |Marseille|Irene|Geography, ecology and art|DOLIt's the first C.V.It's so popular that it's a bit of a catchphrase|
+data |Genoa|Beatrice, please|Art, treasure testing and socialization||
+data |Naples|Joanna, you know what?|Swordsmanship, leadership and confiscation||
+data |Venice|Eleanor, please|Control, Visualization and Measurement|antique collecting|
+data |Tunis|Shajar, please|Observation, procurement and response|I love the blue sky of Tunis|
+data |Alexandria|You know, Julia|Exploration, ecological exploration and collection|I like cat stuff. I love music|
+data |Athens|Mullination|Archaeology, religion and disease|I wanted to be an academic|
+data |Istanbul|Ladder|Leadership, shooting and tactics|Widow, owner of a spa|
+data |Saint-Georges|Rema, please|[Formality]The high man|He's a good fisherman|
+data |Cape Town|Alydes||He says he likes books|
+data |Zanzibar|The guard||I'm a hunter, and because the room is small, we stay outdoors|
+data |Aden|Sahar|[Disguise]The high man||
+data |Calicut|Pearl Lati|Craftsmanship, operation and sewing||
+data |Jakarta|Lautto|Rescue, social and leadership|It's cold when the density is high|
+data |Santo Domingo|Willa, please||The mouth is stretched and the texture|
+data |Portobelo|Raul|We're sailing, we're measuring and we're building ships|From Europe|
+data |Rio de Janeiro|Giselle, please|Epidemiology, collection and trade in spices|It's a thing of the past.  / TEHEPERO|
+data |Lima|Tica|Cooking, food trade and confectionery trade|Just speaking, you will be angry.  / They eat twice as much as the barmaster|
+data |Nagasaki|Kijitsu|Archaeology, religion and swordsmanship|Gifts are a treasure|
+data |Sakai|bookkeeping and treasure appraisal|Accounting, treasury checking and textile trading|He's always carrying his bag|
+data |Anping|It's beautiful||(We can't accept a report of the mission accomplishment)|
+data |Tamsui|The building||(We can't accept a report of the mission accomplishment)|
+data |Hangzhou|The little clouds||(We can't accept a report of the mission accomplishment)|
+data |Chongqing|It's dawn||(We can't accept a report of the mission accomplishment)|
+data |Hanyang|Yongxi||(We can't accept a report of the mission accomplishment)|
+data |Pohang|Philosopher||(We can't accept a report of the mission accomplishment)|
+data |San Francisco|Annie, please|||
+data Section = Vendor [#zd64b816]
+data Vendor>DishesSales as if, Some of the food items that restore your mobility>Item/Consumer/dish food items. ~
+data The details, Vendor>DishesSales See here.
+data Section = The menu [#Menu]
+data -The drinks can be divided into:
+data --Ordinary alcohol with signs of intoxication
+data ---They're expensive, and they're less likely to get drunk(I need to check)
+data --I don't know how much you drink, but it's just a sign that you're drunk, I can't drink after the course(It's like a cognac)
+data ---I get drunk on regular boats and in apartments
+data --No matter how much you drink, there's no sign of getting drunk, I'll have a soft drink after the course
+data --No sign of getting drunk
+data -It's not likely to be full of expensive, low-retrievable foods(I need to check)
+data Section = Russia [#SaintPetersburg]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Vodka|Drink|18|45|Brewing grain, Distilled Russian liquor.  / It's colorless and transparent. ||
+data |Kvass|Drink|8|32|It's made from black bread and yeast.  / It's got a little bit of carbonic acid in it. ||
+data |Mors|Drink|1|12|It's a fermented drink made from berries and syrups. |Soft drinks|
+data |Russian tea|Drink|3|50|Tea in Russia.  / I'll try it with my favorite jam. |Soft drinks|
+data |Shchi|Food|17|68|It's a cabbage-based vegetable soup. ||
+data |Ukha|Food|21|96|Soup stewed with white fish and vegetables. ||
+data |Blini|Food|26|158|Russian pancakes with chowder egg. ||
+data |Pyrosiki|Food|24|103|It's meat and vegetables, dispatch (repeat) It's an oval-shaped loaf of bread. ||
+data |Kasha|Food|34|205|Russian mushrooms with weeds and beans. ||
+data |Shashlik|Food|42|246|Grilled skecks of wine pickled lamb. ||
+data Section = Northern Europe [#Stockholm]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Akvavit|Drink|13|22|“The water of life”It's a northern European distilled drink.  / The main raw material is grain. ||
+data |Vodka|Drink|18|45|Brewing grain, Distilled Russian liquor.  / It's colorless and transparent. ||
+data |Flavoured Vodka|Drink|17|55|Lemon, please, It's a vodka with scented vinegar. ||
+data |Dark Beer|Drink|7|20|It's a black brown beer with roasted noodles. ||
+data |Honey Wine|Drink|9|45|Honey.  / They ferment honey and make it.  / History is older than wine. |I can't get drunk|
+data |Milk|Drink|1|8|Milk, like cows. |Soft drinks|
+data |Shrimp Marinade|Food|38|56|I've got a sauce and oil on the side. ||
+data |Rye Knackebrot|Food|21|16|I've made a loaf of bread with lime flour. |It's hard to be full|
+data |Smoked Herring Saute|Food|32|45|It's a kind of salted nipple in the North Sea and Baltic. ||
+data |Steak Tartare|Food|42|60|It's a mix of chickens and eggs with raw beef. ||
+data Section = Germany [#Hamburg]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Dark Beer|Drink|7|20|It's a black brown beer with roasted noodles. ||
+data |Beer|Drink|6|18|It's a bitter drink that made the oatmeal and hop fermented. ||
+data |Ale|Drink|6|14|Traditional beer that doesn't get ripe in storage.  / Don’t use a hupp. ||
+data |German Wine|Drink|7|25|It's a delicate wine with fruit and sour taste.  / It's low. ||
+data |Gin|Drink|15|25|Barley, It's a drink that smells like goat seed after distillation of lime and other liquors. ||
+data |Milk|Drink|1|8|Milk, like cows. |Soft drinks|
+data |Steak Tartare|Food|42|60|It's a mix of chickens and eggs with raw beef. ||
+data |Liver Sausage|Food|35|50|I'm the one who mixed levers in a pork sausage. ||
+data |Smoked Carp|Food|36|55|It's the stuff that smokes a German cigarette. ||
+data |Pea Soup|Food|25|26|Yeah, well, I'll have a soup with beans and pork. |It's hard to be full|
+data Section = The Netherlands [#Amsterdam]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Rum|Drink|11|20|It's made from sugar and cranberry juice. ||
+data |Gin|Drink|15|25|Barley, It's a drink that smells like goat seed after distillation of lime and other liquors. ||
+data |German Wine|Drink|7|25|It's a delicate wine with fruit and sour taste.  / It's low. ||
+data |Honey Wine|Drink|9|45|Honey.  / They ferment honey and make it.  / History is older than wine. |I can't get drunk|
+data |Dark Beer|Drink|7|20|It's a black brown beer with roasted noodles. ||
+data |Milk|Drink|1|8|Milk, like cows. |Soft drinks|
+data |Edam Gratin|Food|46|65|The meat, I've cooked with white sauce and powdered cheese. ||
+data |Pea Soup|Food|25|26|Yeah, well, I'll have a soup with beans and pork. |It's hard to be full|
+data |Salted Herring|Food|27|33|It's the one that took your internal organs and soaked it in salt. ||
+data Section = The British Isles [#London]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Ale|Drink|6|14|Traditional beer that doesn't get ripe in storage.  / Don’t use a hupp. ||
+data |Irish Whisky|Drink|13|60|It's the oldest whisky.  / It's a very light finish. ||
+data |Scotch Whiskey|Drink|13|60|It's a raw Scotch whiskey, dried with mud. ||
+data |Cider|Drink|6|15|It's a soft, bubbly drink made by fermenting apple juice. ||
+data |Gin|Drink|15|25|Barley, It's a drink that smells like goat seed after distillation of lime and other liquors. ||
+data |Caudle|Drink|5|15|Egg yogurt in warm wine, Sugar, Salt, Drugs and spices. |Soft drinks|
+data |Milk|Drink|1|8|Milk, like cows. |Soft drinks|
+data |Oatmeal Haggis|Food|32|47|It's not my fault−Lulu, Minchi, please, It's a dish that you stuff in sheep's stomach. ||
+data |Fish fryers|Food|40|58|It's a fish that was fried in oil and caught whitefish nearby. ||
+data |Rye Knackebrot|Food|21|16|I've made a loaf of bread with lime flour. |It's hard to be full|
+data Section = Northern France, Paris [#Nantes]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Bordeaux Wine|Drink|8|30|Using multiple grapes, It's a wine that has extracted complex flavors. ||
+data |Burgundy Wine|Drink|8|35|He was called the King of Wine for his brilliant scent and elegant taste. ||
+data |Cognac|Drink|15|90|French brandy from the southwest, with its delicate aroma and aromatic flavor. |I can't get drunk|
+data |Rum with Lime|Drink|7|14|And then I'm going to cut the high-grade rum into lime juice. ||
+data |Fruit Wine|Drink|7|18|It's a type of fermented fruit or distilled wine. ||
+data |Milk|Drink|1|8|Milk, like cows. |Soft drinks|
+data |Rabbit Stew|Food|38|50|I'm a chicken with rabbit and corn in wine. ||
+data |Bouillabaisse|Food|50|105|It's the fish, Garlic, Saffron, It's made with olive oil. ||
+data |Mushroom Quiche|Food|26|28|Cheese in the pie area, Eggs, Grilled with mushrooms. ||
+data |This is the duck of yesterday−Sote|Food|21|25|Cooked mushrooms with butter. |It's hard to be full|
+data Section = Iberia Atlantic Operations Headquarters and Command [#Lisbon]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Rum|Drink|11|20|It's made from sugar and cranberry juice. ||
+data |Port Wine|Drink|7|25|The wine is made from grapes that have been added to the brandy and left with a sweetness that prevents fermentation. ||
+data |Sherry|Drink|12|45|It's a brandy wine from southern Iberia, made with white grapes. ||
+data |Cider|Drink|6|15|It's a soft, bubbly drink made by fermenting apple juice. ||
+data |Liqueur|Drink|9|27|It's made by adding sugar and perfume to refined alcohol. ||
+data |Milk|Drink|1|8|Milk, like cows. |Soft drinks|
+data |Chicken Paella|Food|39|54|It's a little bit of rice, but it's a little bit of saffron and chicken.  / Spanish cuisine. ||
+data |Bacalhau Croquette|Food|28|34|It's a dry, salted taras fried in oil. ||
+data |It's a living thing|Food|22|23|Cured ham aged without heating. |It's hard to be full|
+data |Tortilla|Food|26|32|Spanish dishes, cooked with different ingredients in eggs. ||
+data Section = Italy and Southern France [#Genoa]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Rum|Drink|11|20|It's made from sugar and cranberry juice. ||
+data |Tuscan Wine|Drink|7|20|The wine is characterized by its strong acidic and fruity aroma. ||
+data |Burgundy Wine|Drink|8|35|He was called the King of Wine for his brilliant scent and elegant taste. ||
+data |Grappa|Drink|8|25|It's a colorless brandy made by distilling grape rind. ||
+data |Fruit Wine|Drink|7|18|It's a type of fermented fruit or distilled wine. ||
+data |Milk|Drink|1|8|Milk, like cows. |Soft drinks|
+data |Seafood Pizza|Food|37|49|I'm a dish cooked with fish meal on top of the plates. ||
+data |It's a living thing|Food|22|23|Cured ham aged without heating. |It's hard to be full|
+data |Macaroni with Butter|Food|23|24|And then I'm going to have a piece of pasta that you put in butter. |It's hard to be full|
+data |Bouillabaisse|Food|50|105|It's the fish, Garlic, Saffron, It's made with olive oil. ||
+data Section = The Balkans [#Athens]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Rum|Drink|11|20|It's made from sugar and cranberry juice. ||
+data |Greek Wine|Drink|8|20|It's characterized by a distinctive flavor of grapes from ancient times. ||
+data |Ouzo|Drink|11|35|It's flavored with distilled spirits made from grape stems. ||
+data |Raki|Drink|12|10|It's a colorless, transparent distilled drink that splits into water. ||
+data |Milk|Drink|1|8|Milk, like cows. |Soft drinks|
+data |Seafood Kakavia|Food|38|48|Greek soup boiled in an iron pot with fish meal. ||
+data |Butterfish Souvlaki|Food|35|52|It's a dish made with mangoes in strings. ||
+data |Moussaka|Food|42|55|Meat and eggplant, It's a dish made with cheese on top of it. ||
+data |Taramosalata|Food|24|34|A dish of fish eggs and vegetables. |It's hard to be full|
+data |Yiaourti me Meli|Food|25|40|I mixed honey with water cut yogurt, Greek dessert. |It's hard to be full|
+data Section = The Near East [#Beirut]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Hookah|Drink|10|90|They smoke cigarettes instead of filters. |They're very drunk|
+data |Chai|Drink|1|15|It's a tea made with sugar and milk / India, They're drinking in the Arab neighborhood. |Soft drinks|
+data |Arabic Coffee|Drink|2|8|I'll drink it with a deep-boiled cup of coffee. |Soft drinks|
+data |Doogh|Drink|2|15|It's a sweet-tasting yogurt and a carbonated drink. |Soft drinks|
+data |Salep|Drink|1|18|It's a little bit of sugary milk, and you put nuts and cinnamon in the sauce. |Soft drinks|
+data |Mahashi|Food|34|48|It's a meat-packing dish with zucchini. ||
+data |Fattoush|Food|29|36|There's a loaf of bread in there, It's a salad with pizza bread. ||
+data |Nan|Food|22|20|fermented flour, Bread baked against the inside of the stove. |It's hard to be full|
+data |Hummus|Food|22|32|Boiled beans, It's a paste-like dish, with chickpeas and lemon juice. |It's hard to be full|
+data Section = Turkey [#Istanbul]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Hookah|Drink|10|90|They smoke cigarettes instead of filters. |They're very drunk|
+data |Chai|Drink|1|15|It's a tea made with sugar and milk / India, They're drinking in the Arab neighborhood. |Soft drinks|
+data |Turkish Coffee|Drink|2|8|I'm going to make some coffee with the beans and sugar. |Soft drinks|
+data |Mint Tea|Drink|1|12|Fresh mint and green tea, Moroccan tea made from sugar. |Soft drinks|
+data |Salep|Drink|1|18|It's a little bit of sugary milk, and you put nuts and cinnamon in the sauce. |Soft drinks|
+data |Meat and Cheese Pita|Food|32|42|Meat and cheese, Turkish pizza with eggs. ||
+data |Beef Cholba|Food|46|85|Soup stewed with beef's stomach and vegetables. ||
+data |Beef Kebab|Food|44|64|Grilled large beef mass, Meat skewers sliced with a knife and eaten. ||
+data |Fattoush|Food|29|36|There's a loaf of bread in there, It's a salad with pizza bread. ||
+data |Hummus|Food|22|32|Boiled beans, It's a paste-like dish, with chickpeas and lemon juice. |It's hard to be full|
+data Section = North Africa [#Tunis]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Hookah|Drink|10|90|They smoke cigarettes instead of filters. |They're very drunk|
+data |Mint Tea|Drink|1|12|Fresh mint and green tea, Moroccan tea made from sugar. |Soft drinks|
+data |Arabic Coffee|Drink|2|8|I'll drink it with a deep-boiled cup of coffee. |Soft drinks|
+data |Salep|Drink|1|18|It's a little bit of sugary milk, but it's not like you put nuts or cinnamon in the water. |Soft drinks|
+data |Couscous|Food|25|30|I'm going to cook lamb and vegetables in a grain of pasta. |It's hard to be full|
+data |Kushari|Food|24|25|Pasta, Rice, It's made with a sauce boiled in lentils. |It's hard to be full|
+data |Chicken Stew|Food|33|44|Cooking with fried chicken and olive oil. ||
+data |Brik|Food|22|38|I put strawberries and eggs in it, It's the African curry. |It's hard to be full|
+data Section = West Africa [#StGeorges]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Toddy|Drink|6|12|It's a natural fermented drink made from the flowers of yams. ||
+data |Monkey Wine|Drink|16|35|The fruit and berries of the wild monkeys were naturally fermented. ||
+data |Scorpion Wine|Drink|14|25|Soaking a turkey in alcohol has powerful effects. ||
+data |Dalm|Drink|16|45|It's a beer made by fermenting onions and carrots, boiling them in water. ||
+data |Milk Wine|Drink|8|14|It's a fermented drink made from cow and horse milk. ||
+data |Coconut Juice|Drink|3|50|Coconut juice.  / Cut your skin and drink the juice inside. ||
+data |Egusi Soup|Food|21|15|It's a soup made with meringue seeds. |It's hard to be full|
+data |Bean Stew|Food|23|22|The beans, Cooked with lentils and so forth. |It's hard to be full|
+data |Fufu|Food|22|18|I'm going to eat a sauce made of onion powder and stuff it in soup. |It's hard to be full|
+data |Lamb Skewer|Food|36|54|It's a piece of lamb that was cut into pieces and then baked in strings. ||
+data Section = East Africa [#Zanzibar]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Toddy|Drink|6|12|It's a natural fermented drink made from the flowers of yams. ||
+data |Snake Wine|Drink|20|45|A strong drink, a poisoned snake. ||
+data |Amarula|Drink|6|30|I've been working on a recipe for the African fruit amarula. |I can't get drunk|
+data |Arabic Coffee|Drink|2|8|I'll drink it with a deep-boiled cup of coffee. |Soft drinks|
+data |Rooibos Tea|Drink|1|6|Tea made from plants in southern Africa.  / It's been used as a long-term medicine since ancient times. |Soft drinks|
+data |Lamb Skewer|Food|36|54|It's a piece of lamb that was cut into pieces and then baked in strings. ||
+data |Samosa|Food|24|24|Stirred meat with a sour flavor, Indian dishes wrapped in leather. |It's hard to be full|
+data |Fruits with Taro|Food|23|22|The tarot and the colorful fruit, It's made from banana leaves. |It's hard to be full|
+data |Bean Stew|Food|23|22|The beans, Cooked with lentils and so forth. |It's hard to be full|
+data |Octopus Curry|Food|33|47|I used a curry to make a big-cut turkey.  / Rich in vegetables. ||
+data Section = Arabia [#Aden]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Hookah|Drink|10|90|They smoke cigarettes instead of filters. |They're very drunk|
+data |Arabic Coffee|Drink|2|8|I'll drink it with a deep-boiled cup of coffee. |Soft drinks|
+data |Chai|Drink|1|15|It's a tea made with sugar and milk / India, They're drinking in the Arab neighborhood. |Soft drinks|
+data |Doogh|Drink|2|15|It's a sweet-tasting yogurt and a carbonated drink. |Soft drinks|
+data |Couscous|Food|25|30|I'm going to cook lamb and vegetables in a grain of pasta. |It's hard to be full|
+data |Majboos|Food|33|44|Cooked with fish and meat in the rice. ||
+data |Fattoush|Food|29|36|There's a loaf of bread in there, It's a salad with pizza bread. ||
+data |Ghormeh Sabzi|Food|49|100|Dried strawberries and lamb in soup. ||
+data Section = Persia [#Basra]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Hookah|Drink|10|90|They smoke cigarettes instead of filters. |They're very drunk|
+data |Chai|Drink|1|15|It's a tea made with sugar and milk / India, They're drinking in the Arab neighborhood. |Soft drinks|
+data |Doogh|Drink|2|15|It's a sweet-tasting yogurt and a carbonated drink. |Soft drinks|
+data |Pomegranate Juice|Drink|2|9|It's the juice of the zucchini.  / It's very acidic. ||
+data |Lamb Kebab|Food|35|50|It's a bunch of lamb and vegetables. ||
+data |Supejou|Food|34|48|Add flour and cook it well, Soap with a spoon. ||
+data |Ghormeh Sabzi|Food|49|100|Dried strawberries and lamb in soup. ||
+data |Daal|Food|22|20|It's a soup with lentils and spices. |It's hard to be full|
+data |Zabuji|Food|30|39|Cooking vegetables.  / It's often eaten with curry. ||
+data Section = India [#Calicut]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Rum|Drink|11|20|It's made from sugar and cranberry juice. ||
+data |Chai|Drink|1|15|It's a tea made with sugar and milk / India, They're drinking in the Arab neighborhood. |Soft drinks|
+data |Doogh|Drink|2|15|It's a sweet-tasting yogurt and a carbonated drink. |Soft drinks|
+data |Milk Wine|Drink|8|14|It's a fermented drink made from cow and horse milk. ||
+data |Vegetable Curry|Food|32|42|It's a South Indian dish that cooks beans and vegetables in colorful spices. ||
+data |Mutton Curry|Food|34|48|Sheep's meat and curry boiled.  / It's very painful. ||
+data |Daal|Food|22|20|It's a soup with lentils and spices. |It's hard to be full|
+data |Samosa|Food|24|24|Stirred meat with a sour flavor, Indian dishes wrapped in leather. |It's hard to be full|
+data |Zabuji|Food|30|39|Cooking vegetables.  / It's often eaten with curry. ||
+data |Rosogolla|Food|23|22|Soaked in a syrup of Indian cheese.  / It's really sweet. ||
+data Section = It's the Caribbean [#SantoDomingo]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Rum|Drink|11|20|It's made from sugar and cranberry juice. ||
+data |Rum with Lime|Drink|7|14|And then I'm going to cut the high-grade rum into lime juice. ||
+data |Tequila|Drink|14|25|It's the same as the roots, Distilled colorless liquor. ||
+data |Pineapple Juice|Drink|4|45|A drink that sucks fresh pineapples. |Soft drinks|
+data |Stuffed Papaya|Food|32|40|It's like a roasted chicken and corn in a papaya. ||
+data |Congri|Food|24|24|I added black beans and cucumbers to the rice, It's the Caribbean. |It's hard to be full|
+data |Black Bean Potage|Food|25|28|It's a black bean soup. ||
+data Section = E Coast of Latin America [#Portobello]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Pulque|Drink|8|98|It's a low-alcohol drink made of fermented cranberry juice. ||
+data |Mexicale|Drink|19|154|It's a strong drink that only fermented and distilled the kernel of lucetran. ||
+data |Cacao Water|Drink|5|150|It's a cocktail that only the Aztec emperors and nobles could eat. |Soft drinks|
+data |Atole|Drink|3|45|Heated corn powder and milk, flavored with cinnamon. |Soft drinks|
+data |Acai Juice|Drink|2|37|It's the juice from a tree called Asai. |Soft drinks|
+data |Ceviche|Food|32|165|Marinated with seafood. ||
+data |Sopa de Tortilla|Food|28|145|It's the one that cooks trash curry in tomato soup. ||
+data |Mollet|Food|40|196|Cacao, Chillies, I'm going to eat a sauce with spices and chicken. ||
+data |Tacaca|Food|22|95|Amazon soup with fish in it.  / I'll have a tongue when I drink it. |It's hard to be full|
+data |Grilled Salted Pirarucu|Food|38|168|It's a piece of salted spiral that comes back in water and grills with spices. ||
+data Section = Indo-China [#Manila]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Rice Whisky|Drink|12|120|Whiskey made from rice instead of wheat. ||
+data |Rice Vodka|Drink|16|135|It's a vodka made with rice. |I can't get drunk|
+data |Tamarind Juice|Drink|4|68|It's called tamarind.  / It's very sweet and sour. |Soft drinks|
+data |Coconut Juice|Drink|3|50|Coconut juice.  / Cut your skin and drink the juice inside. |Soft drinks|
+data |Hin|Food|34|158|It's a Myanmar-style cooking dish.  / It's a very common fish. ||
+data |Tom Yum Goong|Food|38|188|It's a tough Thai soup.  / It's not only bitter, it's also sour. ||
+data |Som Tam|Food|30|122|It's a papaya salad.  / It's bitter and sour. ||
+data |Goi Cuon|Food|24|97|It's stuffed with raspberries and pork, beef and vegetables. ||
+data |Pho|Food|27|106|Rice noodles boiled in chicken broth.  / There's plenty of equipment. ||
+data |Green Curry|Food|42|202|It's a very tough curry with blue cinnamon. ||
+data Section = Southeast Asia [#Jakarta]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Banaba Tea|Drink|5|120|It's a healthy tea that has been around since ancient times. |Soft drinks|
+data |Banana Juice|Drink|3|54|It's like crushing a banana and mixing it with milk. |Soft drinks|
+data |Mango Juice|Drink|4|75|It's a very fine cut of mangoes. |Soft drinks|
+data |Bajigur|Drink|6|125|I put bread on the hot coconut milk, A coffee drink. |Soft drinks|
+data |Nasi Goreng|Food|34|166|They're full of stuff.  / “Nashigoren”Gohan, “Goren”fried. ||
+data |Satay|Food|28|128|It's like a roasted steak made of corundum. ||
+data |Mackerel Fry|Food|43|270|It's just a simple food, you can fry it and sprinkle salt. ||
+data |Sinigang|Food|25|102|It's a very sour soup. ||
+data |Tempeh|Food|30|152|I cooked the soybeans and crushed them, It's what dries it.  / Eat with sauce. ||
+data |Coconut Rice Curry|Food|36|214|I put a strong curry on rice cooked with coconut juice. ||
+data Section = Oceania [#Kakadu]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Eureka Tea|Drink|5|80|It's made from eucalyptus leaves.  / It's medicinal and healthy. |Soft drinks|
+data |Nectar|Drink|8|95|And then they gathered the flower honey and diluted it with water. |Soft drinks|
+data |Plum Juice|Drink|3|60|The juice of the plum.  / It's sweet and sour. |Soft drinks|
+data |Noni Tea|Drink|7|90|Tea made from the leaves of a pine tree.  / It's good for you. |Soft drinks|
+data |Spit Roasted Crocodile|Food|45|270|It's a stew with chicken.  / It tastes like chicken. ||
+data |Kangaroo Tail Soup|Food|42|215|It's a dish made with kangaroo tail meat.  / It's hard to cook for long hours. ||
+data |Roasted Gusano|Food|20|102|It's a simple dish, and it's easy to eat bugs. ||
+data |Roast Salted Bass|Food|38|180|It's a simple fish dish with salted sausage. ||
+data |Steamed Taro|Food|35|202|It's a steamed dish, like taraymo and cassava. ||
+data Section = W Coast of Latin America [#Lima]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Chicha|Drink|8|132|It's made by fermenting corn. ||
+data |Chicha Molada|Drink|10|156|It's a juice made of purple corn. |Soft drinks|
+data |Mate Tea|Drink|4|80|Mate tea. |Soft drinks|
+data |Potato & Quinoa Porridge|Food|32|256|I've cooked some jaguar meat and quinoa with you. ||
+data |Maca Porridge|Food|42|282|Maca porridge. ||
+data |Parihuela|Food|26|270|I've cooked fish snails and made them sour. ||
+data |Choclo|Food|11|95|It's like a cornstarch.  / You add heat, you make sugar. ||
+data |Papa a la Huancaina|Food|37|264|The one that put cheese sauce on the strawberries. ||
+data |Pachamanca|Food|41|280|Put some meat and potatoes in the pan, Cooking with scallops. ||
+data Section = South China [#Hangzhou]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Laojiu|Drink|12|120|What's the matter?.  / Sticky Rice, It's made from cornstarch.  / It's as precious as the old ones. |I can't get drunk|
+data |Chinese Tea|Drink|5|85|The overall name of Chinese tea.  / It's a kind of medicine. |Soft drinks|
+data |High Quality Chinese Tea|Drink|7|95|It's a processed tea that only collects good tea leaves. |Soft drinks|
+data |Chinese Kumis|Drink|3|65|It's a milk drink in the Han.  / It's low in alcohol. ||
+data |Meat Baozi|Food|26|142|I'm going to steam the pork in a wheat flour sauce. ||
+data |Shumai|Food|22|126|It's made of wheat flour, Pork and vegetables, Steamed food. ||
+data |Fried Sesame Balls|Food|18|108|I'm going to put rubber in a frying pan and fried candy with oil. ||
+data |Tangcurou|Food|41|232|It's a dish made of fried pork and vegetables. ||
+data |Xi Hu Cu Yu|Food|34|275|Open fish, Sweet and sour bean paste.  / He's a celebrity in Hangzhou. ||
+data |Fried Rice|Food|25|130|The white rice, Fried rice with meat and vegetables. ||
+data Section = Taiwan [#Anping]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Laojiu|Drink|12|120|What's the matter?.  / Sticky Rice, It's made from cornstarch.  / It's as precious as the old ones. |I can't get drunk|
+data |Xiaomizhou|Drink|6|70|It's a sweet wine made from avocado.  / In indigenous festivals, they also make offerings. |I can't get drunk|
+data |Dou Jiang|Drink|2|60|Soybean stewed with water, A drink with added sugar.  / It's just a little sweet. |Soft drinks|
+data |Touhua|Food|12|75|Softly solidify the euchan, Sweet syrup and dessert. ||
+data |Pork Thick|Food|36|235|Tasted pork and vegetables, Cooked with a steamed soup. ||
+data |Taiwan Clams Soup|Food|16|134|Soup with clams.  / It's a quick one, It's easy to drink. ||
+data |Sweet Potato Congee|Food|21|127|Cooking rice and lettuce with plenty of water.  / It's soft and easy to eat. ||
+data |Oyster Omelette|Food|32|202|oyster and vegetables, Oachen. ||
+data |Peanut Cakes|Food|16|105|It's a little bit of sugar mixed up, It's a powdered, peanut-flavored candy. ||
+data |Pig's Blood Cake|Food|29|190|A dish that solidifies rice with the blood of pigs.  / Eat Peanut Powder. ||
+data Section = Japan [#Sakai]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Sake|Drink|10|95|It's steamed rice, koji, fermented sake with water. ||
+data |Awamori|Drink|12|150|Abalone.  / The rice is fermented and distilled by adding black pepper. ||
+data |Shochu|Drink|11|105|shochu.  / Rice, Wheat, Sweet potatoes, It's a fermented, distilled liquor. ||
+data |Matcha|Drink|4|75|maccha.  / It's the kind of thing that blocks sunlight and makes tea powdered. |Soft drinks|
+data |Onigiri|Food|38|125|Put some stuff in the white rice, It's a triangle.  / It's very conservative. ||
+data |Seaweed and Miso Soup|Food|18|170|Cook the seaweed, It's a dish that smells like salt and melts.  / He likes to eat side dishes. ||
+data |Sashimi|Food|30|290|Raw seafood, It's easy to eat.  / It was popular in Edo. ||
+data |Potato and Grilled Tofu with Miso|Food|29|136|A few liters, It's a baked dish with a string of spices. ||
+data |Udon|Food|23|208|I'm going to eat a meal with wheat flour in it. ||
+data |3-colored Dango|Food|20|102|And then they're going to cut the processed rice into small, round pieces and color it in pasta or red. ||
+data Section = Korea [#Hanyang]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Makgeolli|Drink|10|115|turbid sake made by fermenting rice.  / It's sour and easy to drink. ||
+data |Shochu|Drink|11|105|shochu.  / Rice, Wheat, Sweet potatoes, It's a fermented, distilled liquor. ||
+data |Baekseju|Drink|8|80|It's a drink made from rice, and it's made by adding various herbal remedies to it.  / It's good for you. ||
+data |Kimchi|Food|17|120|Vegetables soaked in salt.  / It's a very tasty taste, It's eaten as a startery. ||
+data |Namul|Food|15|135|Salted vegetables, It's made with rubber oil.  / There are many types of furniture. ||
+data |Bulgogi|Food|33|198|I'm going to make a meal with some sweet-smelling beef. ||
+data |Bibimbap|Food|37|245|It's on white rice, Bibimbap.  / Mix and eat. ||
+data |Yaksik|Food|22|106|It's like a rice steamed candy.  / It's sweet, I have a feeling of eating the fish. ||
+data |Chuotang|Food|29|280|Soup with Dojo.  / It's very nutritious, It's good for recovery. ||
+data |Daegutang|Food|24|193|I cooked a pot of taras and vegetables.  / Lightly cooked fish and vegetable stew, It's very stomach-friendly. ||
+data Section = E Coast of North America [#Boston]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Rum|Drink|11|20|It's made from sugar and cranberry juice. ||
+data |Beer|Drink|6|18|It's a bitter drink that made the oatmeal and hop fermented. ||
+data |Gin|Drink|15|25|Barley, It's a drink that smells like goat seed after distillation of lime and other liquors. ||
+data |Cider|Drink|6|15|It's a soft, bubbly drink made by fermenting apple juice. ||
+data |Bourbon|Drink|17|80|A whiskey with a distinctive scent, cooked in burning barrels. ||
+data |Cranberry Juice|Drink|3|70|It's a strong, acidic drink made of cranberry. |Soft drinks|
+data |Pot-au Feu|Food|37|242|I've been cooking meat and vegetables for a long time. ||
+data |Baked Beans|Food|23|156|I've cooked a bunch of roasted beans and grilled vegetables together. ||
+data |Clam Chowder|Food|19|121|Two shells and a lightly fried vegetable, cream-shaped soup with milk. ||
+data |Grilled Lobster|Food|41|267|I grilled the lobster and cooked it with great delight. ||
+data Section = Mongolia [#Xanadu]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Milk Wine|Drink|8|14|It's a fermented drink made from cow and horse milk. ||
+data |Arkhi|Drink|14|75|Distilled liquor that's popular in Mongolia.  / It's made from milk and goat's milk. ||
+data |Suutei Tsai|Drink|1|16|Butter-flavored milk tea.  / Put some salt in it and drink. |Soft drinks|
+data |Tarag|Drink|3|60|Yogurt made by fermenting milk from horses and goats. |Soft drinks|
+data |Airag|Food|16|98|Dry cheese made from milk, like horses and goats. ||
+data |Borts|Food|20|114|It's a Mongolian preservative.  / It's just a little bit of dry meat. ||
+data |Khuushuur|Food|27|132|I'm going to make a dish of chicken and beef fried in wheat flour. ||
+data |Guriltai Shul|Food|36|169|Cooked with wheat flour in sheep and vegetable soup. ||
+data |Chanasan Mah|Food|38|189|A dish made with salty lamb. ||
+data |Khorkhog|Food|43|270|Put some lamb and vegetables in the oven, It's a steamed dish with salt and spices. ||
+data Section = W Coast of North America [#SanFrancisco]
+data |~It's a name|~Type|~The recovery rate|~The price|~Description|~Notes|h
+data |BGCOLOR(#EEEEEE):||RIGHT:|RIGHT:|||c
+data |Tequila|Drink|14|25|It's the same as the roots, Distilled colorless liquor. ||
+data |Mexicale|Drink|19|154|It's a strong drink that only fermented and distilled the kernel of lucetran. ||
+data |Pulque|Drink|8|98|It's a low-alcohol drink made of fermented cranberry juice. ||
+data |Ice Wine|Drink|7|38|A strong, sweet wine drawn from frozen grapes. ||
+data |Acerola Juice|Drink|3|62|It's the juice of a cherry blossom.  / It's sour, but it's clear. |Soft drinks|
+data |Pemmican|Food|17|108|I'm going to break up the dried meat and fruit. ||
+data |Bannock|Food|24|176|It's a North American fried bread flavored with dried fruit. ||
+data |Succotash|Food|28|190|It's a dish made of vegetables, like corn and tomatoes, cooked with butter. ||
+data |Buffalo Steak|Food|42|285|It's a simple dish that tastes like American Bison meat and salt. ||
+data |Salmon Chowder|Food|37|250|I've been using salmon instead of shellfish. ||
+data End = Japanese wiki / Bar
+ref [1] artifacts.028.quests/tavern-report.txt | Japanese wiki / Bar / page.title=Bar, #Barmaids
+test TavernReport_should_accept_report_when_quest_origin_is_another_port
+test TavernReport_should_refuse_report_when_in_origin_port
+test TavernReport_should_prevent_second_reward_when_guild_was_paid

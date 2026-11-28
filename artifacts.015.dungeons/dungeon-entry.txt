@@ -1,0 +1,12 @@
+title Dungeon entry
+status undone
+depends server.world.overland-passage
+identity 00112 server.world.dungeon-entry
+fact The English guide requires discovery of the Pyramids of Giza before exploring their dungeon. [1]
+rule At the authored ruins entrance check discovery and tier prerequisites. Allocate a fresh floor instance for the admitted party. Preserve the party outside when a required leader flag is absent.
+rule Retain the source entrance and tier identity for every site. Use its travel mode and discovery, quest or equipped-item requirements. Allocate the project expedition for the admitted party and persist its site, tier and roster before moving anyone.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 9
+ref [1] artifacts.031.sailing/voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 9
+test DungeonEntry_should_allocate_first_floor_when_pyramid_is_discovered
+test DungeonEntry_should_reject_entry_when_discovery_is_missing
+test DungeonEntry_should_leave_party_outside_when_required_equipped_item_is_missing

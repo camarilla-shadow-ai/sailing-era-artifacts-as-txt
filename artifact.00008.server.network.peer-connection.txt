@@ -1,9 +1,0 @@
-status undone
-depends server.host.dedicated
-rule One server can connect to another as a server peer. Accept the connection only when the receiving server has authorized and authenticated that peer.
-rule On a status request, return the receiving session's connected player count to the admitted peer.
-rule Reject player commands from peer connections. Each server retains authority over its own session.
-test PeerConnection_should_return_player_count_when_admitted_peer_requests_status
-test PeerConnection_should_refuse_admission_when_peer_is_unauthenticated
-test PeerConnection_should_refuse_admission_when_peer_is_unauthorized
-test PeerConnection_should_preserve_session_state_when_peer_sends_player_command

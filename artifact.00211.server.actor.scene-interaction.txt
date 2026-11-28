@@ -1,9 +1,0 @@
-status undone
-depends shared.research.scene-population, server.world.facility-entry
-fact The Japanese Nagasaki residences table places William Adams opposite the gatekeeper. [1]
-rule At scene entry instantiate approved bindings whose quest, period and encounter conditions match. Keep fixed actors at their verified transform and roaming actors on their authored route. For a request check scene, active instance and range before offering that actor's services. Record the trigger and result per service. Revalidate at selection.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Town/Nagasaki
-ref [1] artifact.00017.shared.research.world-npc-catalog.txt | Japanese wiki / Town/Nagasaki / page.title=Town/Nagasaki
-test SceneInteraction_should_return_merchant_services_when_captain_is_near_active_merchant
-test SceneInteraction_should_reject_service_when_roaming_actor_has_left_range
-test SceneInteraction_should_hide_actor_when_event_condition_expires

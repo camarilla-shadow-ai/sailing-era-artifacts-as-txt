@@ -1,0 +1,10 @@
+title Guild journal
+status undone
+depends client.session.join, server.quest.discovery-report
+identity 00363 client.quest.guild-journal
+fact English command 72 is Take Quest. [1]
+rule At the guild show offered brief, prerequisites, advance and reporting reward separately. After acceptance show the next known clue, preserve unrevealed clues and mark completed steps from the server. Offer report when the objective receipt exists.
+data Evidence 1 = command.jsonl / English block 4, record 72
+ref [1] artifacts.031.sailing/voyage-activities.txt | Command (US client / command) / English block 4, record 72
+test GuildJournal_should_show_only_known_clue_when_quest_is_in_progress
+test GuildJournal_should_show_report_when_final_objective_is_verified

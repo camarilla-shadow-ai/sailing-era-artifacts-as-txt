@@ -1,9 +1,0 @@
-status undone
-depends server.combat.boarding-result
-fact The Japanese guide distinguishes capture loot in dangerous waters from mock battles with no plunder. [1]
-rule Resolve capture using the encounter's loot profile. For a plunder-enabled encounter transfer only eligible owned stacks up to free hold space. Exclude protected storage. Mock battle settles zero plunder. Record one settlement per encounter.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Boarding, #t5798ea6
-ref [1] artifact.00125.server.combat.boarding-result.txt | Japanese wiki / Boarding / page.title=Boarding, #t5798ea6
-test LootSettlement_should_transfer_eligible_goods_when_capture_allows_plunder
-test LootSettlement_should_leave_hold_unchanged_when_battle_is_mock
-test LootSettlement_should_return_original_receipt_when_settlement_repeats

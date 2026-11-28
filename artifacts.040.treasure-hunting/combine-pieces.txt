@@ -1,0 +1,513 @@
+title Combine pieces
+status undone
+depends server.treasure.collect-piece
+identity 00158 server.treasure.combine-pieces
+fact At the tavern the base must belong to the current theme and differ from the added piece. Failure loses the added piece. [1]
+rule Validate both holdings and select a configured result on the server. Success consumes the selected pieces and grants the higher ranked piece. Failure removes the added piece and retains the base. Reject identical piece IDs before rolling.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=TreasureHunt, #r9705e3a
+data Evidence 2 = pages.sqlite3 / page.title=Treasure Hunt, revision 122499, #Assemble Clues
+data Begin = Japanese wiki / TreasureHunt  |  Records 23
+data Section = Treasure Hunt [#gf258ec8]
+data >Treasure Hunt is the name of the game, It's the navigator himself who decides the theme, Investigate legends passed down around the world, ~
+data The legacy that the legend indicates(Relic)It's a new style of adventure that aims to discover.
+data #Contents
+data -Transmission routes>Tradition
+data -The Age of Sailing DB(Treasure Hunt)>gvdb:quest_search/obtain_id/81
+data -The official manual>http://cgi2.gamecity.ne.jp/dol/start/manual/chap16-003.htm
+data Section = Start a Treasure Hunt [#vcefab23]
+data +Talk to the bartender, Click on the beginning of Treasure Hunt.
+data +I'm going to pick a Treasure Hunt theme from the list, The Treasure Hunt started, ~
+data You'll only get a lyrical piece of the theme you choose. ~
+data of my, Relic Piece 2 If you have more than one type, And then you can synthesize the relic pieces.
+data +Treasure Hunt, It's a newspaper“Book of Wisdom”→On the right“Chapter of the Treasure”You can see it from here.
+data Section = Collect Relic Piece [#r472c402]
+data -At Treasure Hunt, I'm going to pick up the rick pieces, which are her hints, Let’s go to Lelice.
+data -Relic Piece, You can get it through a lot of different things. Let's try a few things.
+data Section = Synthesize Relic Piece [#r9705e3a]
+data -When the Rickey Pieces get together,, Let's synthesize it in a bar. ~
+data And we're going to synthesize the rhetoric, Normally, they don't, You can get high-ranking relic pieces.
+data +Talk to the bartender, Click on the synthesis of relic pieces.
+data +And then there's the rhetorical piece, which is the basis for synthesis, Select a relic piece to add.
+data --And the basic synthesis is that there's a little bit of relic, You can only choose what's currently underway. ~
+data of my, And then there's the rhetorical piece, which is the basis for synthesis, You can't pick the same number of relics you add.
+data +Synthesizing a relic piece.
+data --If we succeed,, You can get a higher-ranking relic piece.
+data --If you fail,, 2 And then you lose the rick pieces that you added to the string.
+data ---You can add a handheld discovery card to the synthesis. ~
+data And if you add a discovery card, it's deeply connected to the rick piece, It'll make synthesis more successful. ~
+data If the connection is thin, you're more likely to fail.
+data ---And then I added the discovery card to the synthesis, If it succeeds in synthesis, it could be lost.
+data ---Even if you pour in a large number of high-rank pieces, there seems to be no promotion to the second tier of pieces, It doesn't look like Pierce has a second-class degree.
+data ---5 And we've been able to create more than just pieces of synthesis and make cultural contributions. 5 It's about a piece 1. (2013/4/2 It's more of an update)
+data Section = Adventurer's Book [#ra54a6e8]
+data -And if you synthesize it, you can get a high-ranking relic piece, It's going to be more progressive.
+data -And if you're going to go up a little bit,, And sometimes we're going to open up an adventure book that tells the story of Treasure Hunt.
+data -When the adventure books are opened,, Experience and reputation(And the Royal Navy's accomplishments)And then you can get that.
+data Section = Use a lelic piece [#dd73dcf7]
+data -Some of the rhetorical pieces can be used. And if you use it,, You can hire a quest.
+data -How to use a lelic piece[Journal]The icon“Book of Wisdom”On the right[Chapter of the Treasure]if only[It's not like that]Choose, Select a relic piece to use.
+data -So I'm going to use the highest-ranked lyrical pieces, You can undertake Relic Discovery Quests.
+data --If the language is a query contractor,, If the quest requires that language skill, you cannot use the relic piece without it (substitution via memo is possible), You can't use a relic piece(Replaceable by memory). ~
+data ---You can get hired even if you don't have enough academic skills. (And sometimes we don't, We've set up the necessary skills?I need to check)
+data ---We can't help the fleet. ~
+data -QUEST, And then you lose all the rhetoric pieces that you used.
+data --So I'm going to use the recalcitrant piece to hire a query 1 days 1 It's the turn. ~
+data All over the city(We could also build a trading post)So I'm going to hire you. In the sea, You can't rent out in the suburbs.
+data --You can't accept a request from the rhetoric piece that is a prerequisite for your discovery unless you finish the prerequisite. (Examples:Learn about Paraquels)~
+data Section = The discovery of Rick [#q3fb023f]
+data -By completing Relic Discovery Quests, you can discover relics, You can find Reiki.
+data --And when I found Rick,, The contract will be mandatory.
+data --It's different from the Guild's contract quests, The Relic discovery quests are followed by the same queries.
+data --On the other hand,, %%You don't get the skills%%(2013/7/2 It's up to date, And then we're going to have to change it). It doesn't even add up to the number of pages on discoveries in university research.
+data -And sometimes the theme has multiple lyrics, ~
+data So, if you're going to do this, you can try another Relic, ~
+data So let's get rid of the theme and move on to something else.
+data Section = The offensive [#tfd07daa]
+data -Once we were able to synthesize★10 So the pieces up there are:, It's also available in bars and libraries.
+data -And when you start a new topic,, Discard the theme in progress, I'll pick a theme at the barmaster.
+data --And when you start over, you're going to have to reboot the destroyed theme, The adventure book, We're going back to the highest level of progress we have at that time. (And that's what you get for experiencing the process, It's the first half)
+data Section = I got the Rickey Piece [#r8e2afc2]
+data I'd recommend that you get a lot of them.
+data -Archives:Read it(★15[Education R20 We need it]Check it out) *2013.01.08 Fix underlying the probability of getting in Mente, We're getting more and more of the pieces that we can get, Maximum rate of progress-5
+data -Dungeon : After the victory(Or a land battle?I need to make sure←I was in the land war. ), Treasure Chest(Deep down★13 Check it out)
+data It's also available in other places
+data -The pub, the dining room : Restaurant(★5 Check it out) *2012.09.25 Fix underlying the probability of getting in Mente
+data -Market : Buy
+data -Departure Office Official/Guide : Buying Permits
+data -Item Shop : I bought a mailbox
+data -He's a businessman and a guildmaster : The purchase of supporting permits
+data -The quest is complete, Reporting the findings(And I'm going to tell you about it, ★14 Check it out)
+data -When you put the finds in the exhibition room(★11 Check it out)
+data -Searching for a sinking ship(★13 Check it out)
+data -Research report
+data -Town Official : Invest
+data -Collection, procurement and fishing(Frequency:It's small)
+data -Private Farm : The development
+data -Dolphin, Pet
+data -It's a storm
+data Section = Getting a Lelic Piece Tips [#u7025277]
+data -I've been trying to find the pieces that are available since the beginning of the Treasure Hunt 3 It's up to you
+data -High Rank They've been synthesized in the bar, We'll be able to get it through the above methods. And if it's not synthetic,, So the rank of the pieces you get is equal to that of the piece MAX RANK 5 It's up to you. (Examples:MAX★20 through“Treasure Legends”Relic 1 In the case of★15 It's up to you, MAX★14 through“Created Destiny”In the case of★9 It's up to you)
+data -And then we're going to have a little bit of this 15 It's kind of like that.
+data -Each of these lines is the largest 200 Up to one.
+data -The ranking of the pieces available in the library is reached by the readers themselves(It's a boost)It depends on your academic skill rank, Education R20 nor★15 It's the best. Fleet support is not reflected.
+data Section = The synthesis of the rick pieces [#p990c817]
+data -And then you pick the rhetorical pieces and the number of pieces that will be the basis, And then you pick the number of pieces that you're going to add, Pick the card and synthesize it. (You can also synthesize it without using a card)
+data -And I've got a set of cards that you can use every time 0 It's updated every minute
+data -The result of the synthesis is 3 The pattern.
+data --Failure?:“You don't have enough information?, I couldn't get a new piece. I lost the extra recitative piece”
+data --Successful?:I can get you a new piece of music. The cards are missing.
+data --Great success?:I can get you a new piece of music. The card's not lost.
+data -And then, when you synthesize it, you add the pieces later, Different theme pieces, It's synthetic
+data -And then we're going to do the final synthesis, “And we got the rhetoric piece that led to his discovery! And if you use the relic piece screen, you can hire a relic discovery query”The message is:.
+data -So we're going to have a rhetorical synthesis equation that looks like it's almost gonna work
+data --2 So, if we're going to have the same number of bits,
+data ---(★n+1)=(★n)×2+(★Don't ask me that)×1
+data ---(★n+1)=(★n)×1+(★n-1)×3
+data ---(★n+1)=(★n)×1+(★n-2)×5
+data ---(★n+2)=(★n)×1+(★n-2)×11
+data ---(★n+1)=(★n)×1+(★n-3)×11.
+data ---(★n+1)=(★n)×1+(★n-4)×19
+data --2 So, what's the difference between the two?
+data ---(★n+1)=(★n)2+(☆n)×1
+data ---(★n+1)=(★n)1+(☆n)×3
+data ---(★n+1)=(★n)1+(☆n+3)×1
+data ---(★n+1)=(★n)1+(☆n+1)×2
+data ---(★max)=(★1)×1+(★1)+Rank 9–10 The discovery card……Rank 10 So, if you're going to be able to see the cards in this game, it's a good idea, Rank 8 But it's like, you know, success
+data -If you do multiple synthesizing, It looks like the number of particles needed for synthesis is decreasing(I need to make sure)
+data Section = List of themes [#Thema]
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Items received|~Notes|h
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Items received|~Notes|f
+data ||RIGHT:|RIGHT:||||c
+data |Prosperous Ancient Capital>TreasureHunt/Prosperous Ancient Capital|10|1|17 century|Topography of the Ancient Capital|Quest“It's a prosperous city”And that's what we need to do, It'll be possible to move from Mount Taipei to Xi'an|
+data |Between Myth and Reality>TreasureHunt/Between Myth and Reality|10|1|The Acropolis has been discovered|Coat of the Nemean Lion|A special passageway to the Poseidon Temple / Only when the continent of Atlantis emerged, Start and Relic discovery|
+data |Legend Regarding an Old Map>TreasureHunt/Legend Regarding an Old Map|10|2|Use the item:Legendary Key Staff||The key to the message is:, Transmission routes(It's the Candy)It's available now / If you destroy the theme, you'll need another item when it reopens|
+data Section = Historical Event [#j6115480]
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Items received|~Notes|h
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Items received|~Notes|f
+data ||RIGHT:|RIGHT:||||c
+data |Shining Hill>TreasureHunt/Shining Hill|9|2|16 century, period 3 The development of the Potosi Silver Mountain period|Silver Horseshoes / Golden Heart||
+data |Prester John>TreasureHunt/Prester John|10|1|15 century, period 5 The peak of expectations|Armour of Ong Khan||
+data Section = Memorial Album No.1 [#d0285907]
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Quest|~Items received|~Notes|h
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Quest|~Items received|~Notes|f
+data ||RIGHT:|RIGHT:|||||c
+data |Fairy Tales>TreasureHunt/Fairy Tales|7|2|It's the time of arrival:16 century, period 2 Since the period?|Where is the wise man?(Search 10 Theology 12 Turkish) / The legend that never came back(Search 7 Theology 9 Archaeology 5)|Uncle Hoca(Persuasion+2 Frugality+1) / Ancient Flute(Leadership+1 Lookout+1 Useful effect elimination)||
+data |Hidden Hero>TreasureHunt/Hidden Hero|8|1|%%Use the item:Fragment of Ancient Epic%%|There's a hero behind the hero(Search 7 Archaeology 9 French)|Jack of Spades(Swordplay+2 Tactics+1||
+data |Grimoire>TreasureHunt/Grimoire|8|3||It's a small key(Search 11 Theology 13 Turkish) / The Trishmegist(Search 9 Theology 11 Appraisal 7) / The greatest of the wise(Search 5 Theology 7 Art 3)|Lemegeton(Persuasion+2 Recognition+1) / Emerald Tablet(Theology+1 Alchemy+1) / Picatrix(Surveying+2 Fishing+1)||
+data |Treasure Legends>TreasureHunt/Treasure Legends|10|2||The legendary golden city(Appraisal 14 Search 12 Recognition 10) / The Holy Land, the Knights and Treasures(Search 10 Theology 12 Appraisal 8)|Golden Clip(Dye Trading+2 Unlock+1) / Ancient Glass Fragment(Theology+2 Sundries Trading+1)||
+data Section = Memorial Album No.2 [#w09c234b]
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Items received|~Notes|h
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Items received|~Notes|f
+data ||RIGHT:|RIGHT:||||c
+data |Created Destiny>TreasureHunt/Created Destiny|7|1|15 century|Necklace of Dido||
+data |Those who Fought Rome>TreasureHunt/Those who Fought Rome|8|3|15 century, period 1 period, No. 5 period|Pirate Queen's Necklace / Helmet of Spartacus / Scrolls of Pyrrhus||
+data |Model Statesmen>TreasureHunt/Model Statesmen|8|2|15 century, period 3 period, No. 4 period|Numa's Memorandum / Spear of the First Consul||
+data |Avalon>TreasureHunt/Avalon|9|3|Use the item:Ancient Glass Fragment>TreasureHunt/Treasure Legends#gb7fed39|Golden Apple / Sword of du Lac / Axe of the Green Knight|If you destroy the theme, you'll need another item when it reopens|
+data Section = Memorial Album No.3 [#ea0590cc]
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Items received|~Notes|h
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Items received|~Notes|f
+data ||RIGHT:|RIGHT:||||c
+data |Sun God of Ancient Egypt>TreasureHunt/Sun God of Ancient Egypt|7|1||The Great Aten's Necklace||
+data |War of France>TreasureHunt/War of France|8|2||Earl of Richemont's Warhammer / Jeanne Hachette's Axe||
+data |Arabian Tales>TreasureHunt/Arabian Tales|8|2||Aladdin's Lamp / Ali Baba's Turban|The lamp:The Sindh region / Turban:It's not just me, it's Koh Rahmat|
+data |Rise and Fall of East/West Rome>TreasureHunt/Rise and Fall of East/West Rome|9|2|15 century, period 1 period|Dancer's Shoes / Stilicho's Caligae|All the items available are equipped with feet|
+data |Dawn of France>TreasureHunt/Dawn of France|9|2||Vercingetorix's Helmet / It's the shield of Carl Martel||
+data Section = Memorial Album No.4 [#s9c9642f]
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Items received|~Notes|h
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Items received|~Notes|f
+data ||RIGHT:|RIGHT:||||c
+data |Legendary Lady Pirate>TreasureHunt/Legendary Lady Pirate|8|1||Awilda's Helmet||
+data |Legend of Northern Europe>TreasureHunt/Legend of Northern Europe|8|1||Beowulf's Helmet||
+data |A Mysterious Land of the East>TreasureHunt/A Mysterious Land of the East|9|1||Utopian Peach||
+data |Shield and Sword of Italy>TreasureHunt/Shield and Sword of Italy|10|2||Cunctator's Strategies / Great General's Signet||
+data Section = Memorial Album No.5 [#r38c48ef]
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Items received|~Notes|h
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Items received|~Notes|f
+data ||RIGHT:|RIGHT:||||c
+data |Legendary honorable thief and pirate>TreasureHunt/Legendary honorable thief and pirate|9|2|Title:Who knows the time(17 century-4)|Honorable Thief's Longbow / Sword of the Lioness of Brittany||
+data |Bizarre Rumours>TreasureHunt/Bizarre Rumours|9|2|Title:Who knows the time(19 century)|The Surprising Adventures of the Bragging Baron / The secretary of the Earl of San Angelman||
+data |The Lost City>TreasureHunt/The Lost City|10|2|Title:Who knows the time(B.C.)|Cylinder of Nebuchadnezzar II / Mul Apin Tablet||
+data Section = Memorial Album No.6 [#nbecab76]
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Items received|~Notes|h
+data |~The theme|~Rank|~Number of discoveries|~Conditions of appearance|~Items received|~Notes|f
+data ||RIGHT:|RIGHT:||||c
+data |Ancient High Technology>TreasureHunt/Ancient High Technology|10|2|Quest:The land of the legendary king>Searching the quest:The land of the legendary king|Seal with Cretan Hieroglyphs / Bronze Gear|Labyrinth / No. 16?District–The special passage of|
+data |The Fall of Atlantis>TreasureHunt/The Fall of Atlantis|10|3|~|Ariadne's Thread Ball / Icarus Wings / Daedalus's Tool Box|~|
+data Section = Monthly Treasure Hunt [#Monthly]
+data >Monthly Treasure Hunt is, In the meantime, It's decided2It's a new element of the treasure hunt that gets rewarded by achieving a treasure hunt theme.
+data >Various benefits, It's designated2And I'm going to try and get a better idea of the theme than any other.
+data Section = Let's take advantage of this and move on to the treasure hunt [#ve34a470]
+data -“It's the Mansley theme”The following benefits are derived from the Treasure Hunt theme designated in.
+data --If you fail to synthesize the rhetoric, you don't lose the rhetoric. But.., The synthesis with members of the fleet is not unusual, Lose Relic Piece.
+data --“It's the Mansley theme”The skill rank required for the Relic discovery quest5It's going to lower the ranking.
+data --“It's the Mansley theme”I'm not going to say that it's the same thing2It's going to double.
+data --“It's the Mansley theme”The quest to discover the legend of the adventure2It's going to double
+data --It's decided2One“It's the Mansley theme”You can get rewarded for doing that.
+data -*“It's the Mansley theme”It doesn't happen every month.
+data -*And I'm going to tell you a lot of themes“It's the Mansley theme”And if that happens,, It's a setup1At the time of discovering one lelic“It's the Mansley theme”And that's the only way we can achieve this.
+data -*We need to reduce the skills ranking and gain experience, And that's the only way to get a reputation bonus“It's the Mansley theme”It's just a quest to find the rhetoric.
+data -*“It's the Mansley theme”The reward for achieving this is, You'll get it at the right time, along with your query reward.
+data Section = His resume [#history]
+data >*“Monthly Treasure Hunt”It's an irregular event. I'll let you know on the official website.
+data |~The schedule|>|~Subject matter|~Additional compensation|h
+data |2019 year 9 The Moon 1 days(days)00:00 – 2019 year 9 The Moon 30 days(The Moon)23:59:59>https://www.gamecity.ne.jp/dol/topics_cms/event/13286.html|Treasure Legends>TreasureHunt/Treasure Legends|Hidden Hero>TreasureHunt/Hidden Hero|Superior Mini Ticket>http://www.gamecity.ne.jp/dol/topics_cms/campaign/6613.html#minirot|
+data |2020 year 1 The Moon 1 days(Water)00:00 – 2020 year 1 The Moon 31 days(Gold)23:59:59>https://www.gamecity.ne.jp/dol/topics_cms/event/14321.html|Dawn of France>TreasureHunt/Dawn of France|Sun God of Ancient Egypt>TreasureHunt/Sun God of Ancient Egypt|Reminiscence Crest>LiveEvent/1stAgeMemorialCup#a8692412|
+data |2020 year 5 The Moon 1 days(Gold)00:00 – 2020 year 5 The Moon 31 days(days)23:59:59>https://www.gamecity.ne.jp/dol/topics_cms/event/15600.html|Grimoire>TreasureHunt/Grimoire|The Lost City>TreasureHunt/The Lost City|Mead of Poetry|
+data |2020 year 7 The Moon 1 days(Water)00:00 – 2020 year 7 The Moon 31 days(Gold)23:59:59>https://www.gamecity.ne.jp/dol/topics_cms/event/15830.html|Legendary Lady Pirate>TreasureHunt/Legendary Lady Pirate|Legendary honorable thief and pirate>TreasureHunt/Legendary honorable thief and pirate|Viking Logbook>LiveEvent/Viking|
+data |2020 year 9 The Moon 1 days(Fire)00:00 – 2020 year 9 The Moon 30 days(Water)23:59:59>https://www.gamecity.ne.jp/dol/topics_cms/event/16289.html|Model Statesmen>TreasureHunt/Model Statesmen|Rise and Fall of East/West Rome>TreasureHunt/Rise and Fall of East/West Rome|Treasure Chest of Ancient Rome|
+data |2020 year 11 The Moon 1 days(Fire)00:00 – 2020 year 11 The Moon 30 days(Water)23:59:59>https://www.gamecity.ne.jp/dol/topics_cms/event/16793.html|Fairy Tales>TreasureHunt/Fairy Tales|Bizarre Rumours>TreasureHunt/Bizarre Rumours|Mead of Poetry×5|
+data |2021 year 1 The Moon 1 days(Gold)00:00 – 2021 year 1 The Moon 31 days(days)23:59:59>http://www.gamecity.ne.jp/dol/topics_cms/event/17107.html|Legend of Northern Europe>TreasureHunt/Legend of Northern Europe|A Mysterious Land of the East>TreasureHunt/A Mysterious Land of the East|Alsatian Clothes Trunk×2|
+data |2021 year 3 The Moon 1 days(The Moon)00:00 – 2021 year 3 The Moon 31 days(Water)23:59:59>https://www.gamecity.ne.jp/dol/topics_cms/event/17667.html|Those who Fought Rome>TreasureHunt/Those who Fought Rome|War of France>TreasureHunt/War of France|Mead of Poetry×5|
+data |2021 year 5 The Moon 1 days(Earth)00:00 – 2021 year 5 The Moon 31 days(The Moon)23:59:59>https://www.gamecity.ne.jp/dol/topics_cms/event/17980.html|Arabian Tales>TreasureHunt/Arabian Tales|Shield and Sword of Italy>TreasureHunt/Shield and Sword of Italy|Silver Tarot×3|
+data Section = It's all about information [#o3b05c73]
+data -Past logs
+data --“2nd Age”It's up to you>TreasureHunt/log1
+data End = Japanese wiki / TreasureHunt
+data Begin = English wiki / Treasure Hunt  |  Records 6
+data Section = Treasure Hunt
+data =Treasure Hunt=
+data Treasure hunts (TH) are special adventures where you gather clues, combine these clues into better clues, and finally use the highest rank clue to start a treasure hunt quest. Treasure hunt quests always reward an item. You can only complete one treasure hunt each day.
+data Section = Begin Hunt
+data You start a treasure hunt at the barkeep in any city by talking to the barkeep. You can order a drink, treat your sailors to a drink and hire an aide buttons. Below these three options are the TH options.
+data Here the theme Sun God of Ancient Egypt is selected. The image on the right shows the representative relic. This will be blank when no relic has been discovered. Next to it, is the description of the theme is, which gives some initial back story. The No. Discovered indicates the total number of relics (between 1 and 3) are in the theme and how many you have already discovered. /
+data /
+data When you select Begin Hunt, you start a treasure hunt theme. The various options related to treasure hunts can be found in a menu under Journal-> Treasure Hunt. Current Theme Info provides a log, which shows the relics in the current theme, the progress (rank indicates the highest clue that you have for that relic), required skills for the TH quest, and the story that you are piecing together.
+data After starting a treasure hunt, you can begin to gather clues. Clues are received as a by-product for doing certain activities.
+data Activities that yield a lot of clues:
+data *Reading in the archives (clue rank depends on skill level)
+data *Dungeons and Land Battle
+data Activities that sometimes provide clues:
+data *Buying trade goods, tow permits, support permits or ships
+data *Shipwrecks
+data *Collection, procurement and fishing
+data *Storms, dolphins, pet
+data *Questing and reporting discoveries
+data *Place an exhibition in the Louvre
+data *Port investment
+data *Report research
+data *Develop private farm
+data *Ordering food at a barkeep
+data *Others
+data Section = Assemble Clues
+data After starting a treasure hunt, you can begin to gather clues. At the start, you will only get rank 1-3 clues. Clues are received as a by-product for doing certain activities. At the start, you will only get 1 to 3-star clues. For the TH quest of the relic from the example (Sun God Aten) a rank 13 clue is required. Different treasure hunts require a higher star clue, up to 20-star for the most difficult ones. To get a higher star clue you will need to combine your clues at a barkeep (option 2 in the Barkeep menu) in the Assemble Clues menu: /
+data *Take the highest clue for the desired relic, then add support clues and a support discovery card.
+data **You will always lose the support clues, and possibly the discovery card (It is recommended to Not Set a card).
+data *If the support clues and support card are sufficient, then the first clue will be promoted.
+data **You can use a stack of clues in the first clue slot. This decreases the number of support clues required.
+data **The highest clue can only be promoted by one rank per Assemble Clues round. Lower clues can be promoted multiple ranks if there are enough support clues used.
+data *The promoted clue can now be promoted again.
+data *The activities, like reading in the archive or dungeoning, now yield clues up to the new rank.
+data *As the rank of your highest clue increases, you will sometimes get story pieces. These can be reviewed in the Treasure Hunt menu -> Current Theme Info
+data /
+data An example of the combining of clues is provided below.
+data /
+data You can have 15 different clues, from different relics and themes. The maximum stack of clues is 200.
+data *If your highest clue is rank n, then to promote it succesfully, 3 support clues of rank n-1 are required:
+data **(★ n +1) = (★ n) × 1 + (★ n-1) × 3
+data **(★ n +1) = (★ n) × 1 + (★ n-2) × 5
+data **(★ n +1) = (★ n) × 1 + (★ n-3) × 11
+data *When your clue passes rank 10, this changes. Three support clues of rank 10 are always enough to promote your first clue:
+data **(★ n +1) = (★ n) × 1 + (★ 10) × 3
+data *You can use clues from previous themes, but a higher number of support clues from other themes is required.
+data *You can use the Assemble Relic Clues Fleet option to assemble clues together with your fleet members. This means you can help someone with less clues and it more advantageous in terms of support clues used.
+data {| class=biotable width=100%
+data ! rowspan = "2" | Final Clue ★
+data ! rowspan = "2" | Current Clue ★
+data ! colspan = "3" | Combine current clue with
+data |-
+data | Level ★, need 3
+data | Level ★, need 5
+data | Level ★, need 11
+data |-
+data | 4★
+data | 3★
+data | 2★
+data | 1★
+data | 1★
+data |-
+data | 5★
+data | 4★
+data | 3★
+data | 2★
+data | 1★
+data |-
+data | 6★
+data | 5★
+data | 4★
+data | 3★
+data | 2★
+data |-
+data | 7★
+data | 6★
+data | 5★
+data | 4★
+data | 3★
+data |-
+data | 8★
+data | 7★
+data | 6★
+data | 5★
+data | 4★
+data |-
+data | 9★
+data | 8★
+data | 7★
+data | 6★
+data | 5★
+data |-
+data | 10★
+data | 9★
+data | 8★
+data | 7★
+data | 6★
+data |-
+data ! colspan = "5" | 10★ upwards
+data |-
+data | 11★
+data | 10★
+data | 10+★
+data | N/A
+data | N/A
+data |-
+data | 12★
+data | 11★
+data | 10+★
+data | N/A
+data | N/A
+data |-
+data | 13★
+data | 12★
+data | 10+★
+data | N/A
+data | N/A
+data |}
+data Section = Treasure Hunt Quests
+data When you receive the final clue, the following message will appear:
+data "You have obtained a Clue, vital in the discovery of Relics! By using it via the Clue screen, you can undertake a Relic Discovery Quest."
+data That clue is now unavailable for promotion. In the Treasure Hunt -> Clue menu, you can select the final clue and click the quest button for the quest to appear. If you accept the quest then the quest will appear in the regular Quest menu. The clue will remain if you do not accept the quest. The quest will not require you to get additional pieces of information, and directs the player straight to the treasure location. In the example, the location is the Central Nile landing point (Table Boulder in the northeast). You will need the required skills in order to find the treasure, but you can use items that give a bonus and for Ancient Egyptian you can also use a translation note (Hamito-Semetic translation notes in this case). When you have all the requirements fulfilled, click the table boulder and a chest will appear, that opens and you find the treasure!
+data Section = Additional notes
+data *If you are doing a TH quest in a fleet, then the leader needs all the skills required, but the other members can suffice with just have the third required skill at the right rank.
+data *Once you start the quest, the clue is lost.
+data *Only one treasure hunt quest can be performed each day.
+data *Not only the final clue, but earlier clues too can lead to quests. These quests are regular quests that are also available at quest mediator.
+data *The same treasure hunt can be done each day, and it is not necessary to do different quest or treasure hunt quests inbetween.
+data *Treasure hunt quests do not count towards completion of related Oxford thesis research.
+data *To start a new treasure hunt theme, you must first discard the previous theme.
+data Section = TH Themes
+data These are the themes that are currently available in the game. Several have requirements; they only appear only in certain time periods (available via World Clock or Chrono title), or having a specific item in your inventory. Some required the passing of certain historical periods or historical events and are since available for everyone.
+data {| class=biotable width=100%
+data ! colspan="5" |Themes
+data |-
+data |Name
+data |
+data |Rank
+data |Relics
+data |Requirements
+data |-
+data |Fairy Tales
+data |
+data |7
+data |Nasreddin Hoca / Pied Piper of Hamelin
+data |
+data |-
+data |Created Destiny
+data |
+data |7
+data |Dido
+data |
+data |-
+data |Sun God of Ancient Egypt
+data |
+data |7
+data |Sun God Aten
+data |
+data |-
+data |Hidden Hero
+data |
+data |8
+data |Ogier the Dane
+data |
+data |-
+data |Grimoire
+data |
+data |8
+data |Lemegeton / Hermeticism / Picatrix
+data |
+data |-
+data |Those who Fought Rome
+data |
+data |8
+data |Teuta, the Pirate Queen / Spartacus / Pyrrhus
+data |
+data |-
+data |Model Statesmen
+data |
+data |8
+data |Numa Pompilius / Lucius Brutus
+data |
+data |-
+data |War of France
+data |
+data |8
+data |Inheritor of Jan / Another Jan
+data |
+data |-
+data |Arabian Tales
+data |
+data |8
+data |Aladdin and Magic Lamp / Ali-Baba and Thieves
+data |
+data |-
+data |Legendary Lady Pirate
+data |
+data |8
+data |Awilda
+data |
+data |-
+data |Legend of Northern Europe
+data |
+data |8
+data |Beowulf
+data |
+data |-
+data |Shining Hill
+data |
+data |9
+data |Potosi Silver Mine / El Dorado
+data |
+data |-
+data |Dawn of France
+data |
+data |9
+data |Hero of Gallia / Karl Martell
+data |
+data |-
+data |Rise and Fall of East/West Rome
+data |
+data |9
+data |Heroine of Byzantine Empire / Last Roman
+data |
+data |-
+data |A Mysterious Land of the East
+data |
+data |9
+data |The Peach Blossom Spring
+data |
+data |-
+data |Avalon
+data |
+data |9
+data |Arthur / Lancelot / Gawain
+data |Item: Ancient Glass Fragment
+data |-
+data |Legendary honorable thief and pirate
+data |
+data |9
+data |Honorable thief of Sherwood forest / Lioness of Brittany
+data |C.17th - P4
+data |-
+data |Bizarre Rumours
+data |
+data |9
+data |The Bragging Baron / The Count of St. Germain
+data |C.19th
+data |-
+data |Treasure Legends
+data |
+data |10
+data |El Dorado / Knights Templar
+data |C.16th-P.1
+data |-
+data |Prester John
+data |
+data |10
+data |Prester John
+data |
+data |-
+data |Shield and Sword of Italy
+data |
+data |10
+data |Shield of Italy / Sword of Italy
+data |
+data |-
+data |The Fall of Atlantis
+data |
+data |10
+data |Poseidon's Anger / The Sun Sets on Atlantis / A Story about the Vanishing Nation
+data |Quest: Land of the Legendary King
+data |-
+data |Ancient High Technology
+data |
+data |10
+data |Deep-sea Gears / Seal with Cretan Hieroglyphs
+data |Quest: Land of the Legendary King
+data |-
+data |The Lost City
+data |
+data |10
+data |The Hanging Gardens / The Records of the Stars
+data |B.C.
+data |-
+data |Between Myth and Reality
+data |
+data |10
+data |The Treasure in the Temple of Poseidon
+data |Discovery: Acropolis of Atlantis
+data |-
+data |Prosperous Ancient Capital
+data |
+data |10
+data |Access to Xi'an
+data |
+data |}
+data Category:Treasure Hunt
+data End = English wiki / Treasure Hunt
+ref [1] artifacts.040.treasure-hunting/combine-pieces.txt | Japanese wiki / TreasureHunt / page.title=TreasureHunt, #r9705e3a
+ref [2] artifacts.040.treasure-hunting/combine-pieces.txt | English wiki / Treasure Hunt / page.title=Treasure Hunt, revision 122499, #Assemble Clues
+ref [3] https://www.gamecity.ne.jp/dol/hangame/static/2nd_age/han_chapter1_2.htm | relic piece synthesis and success
+test CombinePieces_should_grant_higher_piece_when_combination_succeeds
+test CombinePieces_should_keep_base_when_combination_fails
+test CombinePieces_should_reject_attempt_when_base_and_added_piece_match
+open What success probability applies to each rank and piece combination?

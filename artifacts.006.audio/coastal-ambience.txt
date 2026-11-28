@@ -1,0 +1,8 @@
+title Coastal ambience
+status undone
+depends client.session.join
+identity 00219 client.audio.coastal-ambience
+rule Create original wind and water ambience for the sailing view. Mix the loop independently of music volume. Fade it on entering an interior and restart at the saved level on sea entry. Inspect the transition in the running client.
+output assets/audio/ambient/wind-and-water.ogg
+test CoastalAmbience_should_keep_wind_audible_when_music_is_muted
+test CoastalAmbience_should_fade_water_when_captain_enters_an_interior

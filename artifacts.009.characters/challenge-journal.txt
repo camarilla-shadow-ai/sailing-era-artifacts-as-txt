@@ -1,0 +1,49 @@
+title Challenge journal
+status undone
+depends server.quest.discovery-report
+identity 00425 server.progression.challenge-journal
+fact The journal shows challenge missions, and completing missions opens higher missions on login. [1]
+rule Recompute the captain's next eligible challenge tier on login using committed completions. Show earned awards with a single claim receipt and prevent replay across reconnects.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=CharangeMission, #i195f250
+data Begin = Japanese wiki / CharangeMission  |  Records 3
+data Section = The challenge mission [#k9eb5a7b]
+data >Graduated from the School of Voyage, Becoming a sailor (repeat) I can challenge you, And sometimes you're lost in what you want to do. ~
+data So I started a new experiment, For beginners to intermediate“The challenge mission”So we're going to introduce it. ~
+data The challenge mission is to set goals in stages, And that's what we do, It's a great way to gain experience as a sailor.
+data #Contents
+data Section = The summary [#i195f250]
+data -We're rewarded for accomplishing a variety of missions.
+data -The current situation, It's a newspaper“The challenge mission”You can see it from here.
+data -Achieve mission, A new mission will be added.
+data --If you're logged in, you can accomplish a mission, That's where the top mission will be revealed. ~
+data Section = A list [#s4ae73fe]
+data |CENTER:The conditions|CENTER:The acquisition||CENTER:The conditions|CENTER:The acquisition||CENTER:The conditions|CENTER:The acquisition|h
+data |BGCOLOR(#EEEEEE):||BGCOLOR(#e0d6cf):|BGCOLOR(#EEEEEE):||BGCOLOR(#e0d6cf):|BGCOLOR(#EEEEEE):||c
+data |Levels total 20|Cat Ornament 1||The total number of celebrities 2000|Hanseatic League Seal 5||Learning Techniques 3|Medication 10|
+data |Levels total 40|Master Craftsman's Carpentry Tools 10||The total number of celebrities 5000|Ambrosia 5||Learning Techniques 10|Asclepius' Elixir 10|
+data |Levels total 60|Velvet Cushion 1||The total number of celebrities 10000|Patriot Award 10||Learning Techniques 20|Medicine of the Medici 10|
+data |Levels total 100|Emergency Shipbuilding Request 3||The total number of celebrities 30000|Silver Tarot 3||Learning Techniques 30|Master's Smithy Tools 10|
+data |Levels total 150|Memorandum of Secret No-war Pact 5||The total number of celebrities 60000|Jeweller's Hand Mirror 1||Learning Techniques 50|Weaponsmith's Forging Tools 5|
+data |BGCOLOR(#e0d6cf):CENTER:The conditions|BGCOLOR(#e0d6cf):CENTER:The acquisition|BGCOLOR(#e0d6cf):|BGCOLOR(#e0d6cf):CENTER:The conditions|BGCOLOR(#e0d6cf):CENTER:The acquisition|BGCOLOR(#e0d6cf):|BGCOLOR(#e0d6cf):CENTER:The conditions|BGCOLOR(#e0d6cf):CENTER:The acquisition|
+data |The number of skills learned 15|Tow Permit 10||Discoveries 30|Stomach Medicine 5||Major City 100k Invest|Tribute Goods for Brigands 3|
+data |The number of skills learned 25|Asclepius' Medicated Bath 3||Discoveries 50|Headache Medication 5||Major City 300k Invest|Patriot Award 5|
+data |The number of skills learned 30|Thunder Beast's Charm 3||Discoveries 100|Wind Beast's Pendant 5||Major City 1M Invest|Request Investment Book 3|
+data |The number of skills learned 35|Expert Fisherman's Gear 1||Discoveries 300|Pegasus Feather 5||Major City 3M Invest|Veil of Virtue 5|
+data |The number of skills learned 40|Skill Book Recording Guide 3||Discoveries 500|Silver Hand Mirror 1||Major City 5M Invest|Goldwork Staff 1|
+data |BGCOLOR(#e0d6cf):CENTER:The conditions|BGCOLOR(#e0d6cf):CENTER:The acquisition|BGCOLOR(#e0d6cf):|BGCOLOR(#e0d6cf):CENTER:The conditions|BGCOLOR(#e0d6cf):CENTER:The acquisition|BGCOLOR(#e0d6cf):|BGCOLOR(#e0d6cf):CENTER:The conditions|BGCOLOR(#e0d6cf):CENTER:The acquisition|
+data |The Guild's quest has been fulfilled|Quest Mediation Permit 1||The Deputy 1 Employment|It's a sail paint 3 1||A school for seafarers(The adventure, the trade and the sea)Completion|Tow Permit 5|
+data |It's a trade 1 It's a million D The deficit achieved|Purchase order(Category 1) 1||The Deputy 2 Employment|Afternoon Tea Set 3||A school for seafarers(The adventure, the trade and the sea)Middle school is over|Memorandum of Secret No-war Pact 1|
+data |Production|Mysterious Spices 1||The Deputy 3 Employment|Afternoon Tea Set 5||I graduated from the Sailor Training School, Adventure Course|Headache Medication 10|
+data |I was in the Great War|Master Craftsman's Carpentry Tools 10||I bought an apartment|Golden Eagle 1||Graduated from the Sailor Training School, Commercial Course|The bell of the chief angel(For Yourself) 5|
+data |Buy a ship|Vintage of The Covenant 1||Apartment rank 2 after|Master's Repair Tools 1||I graduated from the Sailor Training School|Legendary Craftsman's Carpentry Tools 10|
+data |BGCOLOR(#e0d6cf):CENTER:The conditions|BGCOLOR(#e0d6cf):CENTER:The acquisition|BGCOLOR(#e0d6cf):|BGCOLOR(#e0d6cf):CENTER:The conditions|BGCOLOR(#e0d6cf):CENTER:The acquisition|BGCOLOR(#e0d6cf):|BGCOLOR(#e0d6cf):CENTER:The conditions|BGCOLOR(#e0d6cf):CENTER:The acquisition|
+data |I went to college and studied|Ceasefire Agreement 5||It's my job 3 Job Experience|Asclepius' Medicated Bath 5||I'll give you permission to enter the port 5 I got it|Tow Permit 10|
+data |Graduated from college|Modified Full Rigged Sail 1||It's my job 5 Job Experience|Gryphin 1||I'll give you permission to enter the port 7 I got it|Tribute Goods for Brigands 5|
+data |Join the Academy|Expedition Ship Boarding Ticket 1||It's my job 10 Job Experience|Thunder Beast's Charm 1||I'll give you permission to enter the port 10 I got it|Wind Spirit's Pendant 1|
+data |The rank of sergeant, sixth degree|Request Investment Book 5|||||City(10 The office･20 The office･30 The office)The discovery|Wind Beast's Charm (1･3･5)|
+data |||||||||
+data End = Japanese wiki / CharangeMission
+ref [1] artifacts.009.characters/challenge-journal.txt | Japanese wiki / CharangeMission / page.title=CharangeMission, #i195f250
+test ChallengeJournal_should_show_next_tier_when_previous_challenge_is_complete
+test ChallengeJournal_should_issue_single_award_when_claim_repeats

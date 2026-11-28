@@ -1,0 +1,10 @@
+title Notoriety
+status undone
+depends server.world.sea-security
+identity 00367 server.progression.notoriety
+fact The Japanese status guide distinguishes national hostility from criminal notoriety. [1]
+rule Resolve each eligible hostile action once. Update the victim nation's relation independently from the captain's notoriety and bounty. Exempt sanctioned combat according to the active encounter rules. Check current diplomatic access at harbor entry.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Status, #hostile
+ref [1] artifacts.036.social/mentor-effect.txt | Japanese wiki / Status / page.title=Status, #hostile
+test Notoriety_should_increase_victim_nation_hostility_when_illicit_attack_settles
+test Notoriety_should_preserve_notoriety_when_combat_is_sanctioned

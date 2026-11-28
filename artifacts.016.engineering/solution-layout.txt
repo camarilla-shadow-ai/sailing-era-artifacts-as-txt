@@ -1,0 +1,22 @@
+title Solution layout
+status undone
+depends none
+identity 00001 shared.project.solution-layout
+rule Create SailingEra.sln with ten sibling C# project folders. Each folder matches its .csproj name.
+rule SailingEra.Domain holds gameplay rules. SailingEra.Protocol holds wire contracts. Both are standalone libraries.
+rule SailingEra.Domain.Interfaces references Domain. SailingEra.BLL and SailingEra.DAL each reference Domain and Domain.Interfaces.
+rule SailingEra.Server composes BLL and DAL and uses Domain, Domain.Interfaces and Protocol. SailingEra.Client references only Protocol.
+rule SailingEra.Migrations.PostgreSQL is a separate executable for versioned SQL migrations. Server and Client are the game hosts.
+rule SailingEra.Tests.Unit tests rules and services in process. SailingEra.Tests.EndToEnd exercises running hosts. Production projects never reference test projects.
+data Evidence 1 = GoldenRing.sln / sibling projects, domain library and named hosts
+data Evidence 2 = GoldenRing.Devices.Protocol.csproj / separate protocol project
+data Evidence 3 = GameServiceTests.cs / game rules and services exercised in process
+data Evidence 4 = GoldenRing.DAL.csproj / domain references, Dapper and Npgsql
+data Evidence 5 = GoldenRing.Migrations.PostgreSQL.csproj / migration executable and SQL files
+ref [1] map.txt | Source 1 / sibling projects, domain library and named hosts
+ref [2] map.txt | Source 2 / separate protocol project
+ref [3] map.txt | Source 3 / game rules and services exercised in process
+ref [4] map.txt | Source 4 / domain references, Dapper and Npgsql
+ref [5] map.txt | Source 5 / migration executable and SQL files
+test Solution_should_contain_ten_named_projects_when_loaded
+test ProjectReferences_should_match_allowed_edges_when_inspecting_production_projects

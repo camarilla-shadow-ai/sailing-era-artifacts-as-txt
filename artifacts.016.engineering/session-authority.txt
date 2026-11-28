@@ -1,0 +1,12 @@
+title Session authority
+status undone
+depends shared.network.session-handshake
+identity 00004 server.session.authority
+term session owner = the one server that validates commands and commits state for a game session
+rule Admit a player with a server-assigned player ID. Publish the updated roster in a session snapshot to all connected players.
+rule Validate player commands against the sending connection and current state. Apply an accepted command once per dispatch and publish the resulting state.
+rule Reject a command for another player or one invalid in the current state. Preserve the previous state.
+test Session_should_assign_id_and_publish_roster_when_player_joins
+test Session_should_commit_and_publish_state_when_player_command_is_valid
+test Session_should_preserve_state_when_command_targets_another_player
+test Session_should_preserve_state_when_command_is_invalid_for_current_state

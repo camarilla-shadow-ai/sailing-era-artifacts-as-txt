@@ -1,0 +1,11 @@
+title Insurance claim
+status undone
+depends server.combat.wreck-recovery, server.bank.transfer-funds
+identity 00142 server.bank.insurance-claim
+fact The Japanese guide pays 90 percent of eligible wreck losses up to the policy cap at the bank after the wreck. [1]
+rule Record policy grade and covered loss at wreck time. On claim credit the lesser of its cap and 90 percent of lost base value rounded down. Settle each wreck once and show its itemized valuation.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Bank, #u9fbc552
+ref [1] artifacts.011.combat/wreck-recovery.txt | Japanese wiki / Bank / page.title=Bank, #u9fbc552
+test InsuranceClaim_should_pay_90_when_eligible_loss_is_100
+test InsuranceClaim_should_cap_payment_when_grade_limit_is_lower
+test InsuranceClaim_should_refuse_second_claim_when_receipt_exists

@@ -1,9 +1,0 @@
-status undone
-depends server.progression.port-permit
-fact Court rank 2021 records level 10 and fame 10000, with an Ottoman title variant. [1]
-rule Offer an eligible promotion at the capital official when the configured service and fame conditions hold. Use the nation's rank title. Record rank once and consume only the pending promotion.
-data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / courtrank.id=2021, level,ottoman,royal_fleet_rank,fame
-ref [1] artifact.00306.shared.catalog.profession-skills.txt | Nojoy / courtrank / courtrank.id=2021, level,ottoman,royal_fleet_rank,fame
-test CourtRank_should_award_rank_when_service_and_fame_match
-test CourtRank_should_withhold_rank_when_fame_is_9999
-test CourtRank_should_show_national_title_when_ottoman_captain_is_promoted

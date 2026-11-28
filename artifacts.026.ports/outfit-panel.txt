@@ -1,0 +1,10 @@
+title Outfit panel
+status undone
+depends client.session.join, server.port.provision-hold, server.port.recruit-crew
+identity 00360 client.port.outfit-panel
+fact The English command list includes Recruit. [1]
+rule At dock show crew, berths, cargo spaces, money and separate price lines for sailors and supplies. Permit editing quantity and show projected occupancy before confirmation. On a refusal keep the draft and display its reason. Refresh totals from the receipt.
+data Evidence 1 = command.jsonl / English block 4, record 9
+ref [1] artifacts.031.sailing/voyage-activities.txt | Command (US client / command) / English block 4, record 9
+test OutfitPanel_should_show_projected_occupancy_when_quantity_changes
+test OutfitPanel_should_keep_draft_when_server_refuses_hire

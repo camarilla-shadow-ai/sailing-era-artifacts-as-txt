@@ -1,0 +1,11 @@
+title Render capture
+status undone
+depends client.session.join, client.art.starter-ship, client.art.sea-surface
+identity 00015 client.testing.render-capture
+rule command.test.visual.sh starts the actual client from the terminal with a fixed viewport, seed, camera and scripted input.
+rule For the first fixture, render a hull on water. Capture the scene before and after a scripted camera turn at fixed simulation ticks.
+rule Save both rendered frames as PNG files and print their paths. Use the normal client renderer. Exit with failure if rendering or capture fails.
+rule Run the fixture headlessly with a graphics context or on a display. Inspect both frames for a visible hull, waterline and changed view before marking the fixture done.
+test RenderCapture_should_save_both_frames_when_script_reaches_capture_ticks
+test RenderCapture_should_change_view_when_script_turns_camera
+test RenderCapture_should_exit_with_failure_when_renderer_cannot_produce_a_frame

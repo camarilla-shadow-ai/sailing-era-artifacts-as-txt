@@ -1,9 +1,0 @@
-status undone
-depends server.treasure.choose-theme
-fact Relic 40024 belongs to theme 40053 and lists rank-one pieces including 39535 and 39534. [1]
-rule On a qualifying activity award a piece from its configured source pool. Store theme, piece ID, rank and quantity. Keep distinct pieces of equal rank. Retry of one activity receipt adds no extra piece.
-data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / relic.id=40024, theme,relic_pieces
-ref [1] artifact.00312.shared.catalog.treasure-journal[1].txt | Nojoy / relic / relic.id=40024, theme,relic_pieces
-ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/12738.html | investigating relics in mysterious waters for relic pieces
-test CollectPiece_should_keep_two_distinct_pieces_when_both_are_rank_one
-test CollectPiece_should_ignore_repeat_award_when_activity_receipt_matches

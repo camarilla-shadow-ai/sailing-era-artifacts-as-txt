@@ -1,0 +1,11 @@
+title Company membership
+status undone
+depends server.session.authority, server.storage.unit-of-work
+identity 00175 server.company.admission
+fact The Japanese guide has the company representative or deputy approve a membership application. [1]
+rule Submit one pending application to a named company. Only its leader or deputy may approve it while a vacancy exists. Add the captain to the persistent roster and notify that captain. A fleet invitation grants no company rights.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Company, #f5163b6e
+ref [1] artifacts.012.companies/delivery-competition.txt | Japanese wiki / Company / page.title=Company, #f5163b6e
+test Admission_should_add_member_when_deputy_approves
+test Admission_should_preserve_application_when_ordinary_member_attempts_approval
+test Admission_should_reject_admission_when_company_is_full

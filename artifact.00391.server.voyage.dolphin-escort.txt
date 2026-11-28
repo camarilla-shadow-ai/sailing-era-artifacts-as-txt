@@ -1,8 +1,0 @@
-status undone
-depends server.voyage.storm-response, server.encounter.regional-fleet
-fact Dolphins can accompany a voyage and leave on combat entry. Their ordinary protection does not prevent storms. [1]
-rule For a configured escort, suppress only hazards listed for that escort. Let storms proceed and clear the escort on the first authoritative combat entry.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Unusual, #dolphin
-ref [1] artifact.00458.server.combat.temporary-impairment.txt | Japanese wiki / Unusual / page.title=Unusual, #dolphin
-test DolphinEscort_should_allow_storm_when_ordinary_dolphin_is_present
-test DolphinEscort_should_clear_escort_when_encounter_enters_combat

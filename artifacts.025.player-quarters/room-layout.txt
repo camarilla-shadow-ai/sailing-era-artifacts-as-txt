@@ -1,0 +1,15 @@
+title Room layout
+status undone
+depends server.estate.quarters, server.estate.pet-care, server.estate.visit-quarters, server.estate.station-aide
+identity 00465 server.estate.room-layout
+fact Objects and aides have adjustable positions and facing. The steward and installed room fittings are fixed. [1] [2]
+rule Store room-local position and horizontal facing per placed furnishing, mannequin, ornament, pet or standby aide. Permit owner preview, cancel, confirm and reset. On confirmation validate room bounds and keep the entrance usable. Bank reset restores the default positions. The steward and built-in fittings stay fixed.
+rule Replicate each committed transform to occupants and restore it on reentry. Rotating an aide changes the displayed facing and preserves standby duties. An aide has no mannequin pose selector.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Apartment, #ed912d96
+ref [1] artifacts.025.player-quarters/mannequin-display.txt | Japanese wiki / Apartment / page.title=Apartment, #ed912d96
+ref [2] https://www.gamecity.ne.jp/dol/cruzdelsur/ottoman3.htm | Chapter 5, adjustable residence layout
+ref [3] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | layout editor and bank reset, figure 10
+test RoomLayout_should_restore_position_and_facing_when_owner_reenters
+test RoomLayout_should_preserve_layout_when_visitor_moves_aide
+test RoomLayout_should_restore_defaults_when_owner_resets_at_bank
+test RoomLayout_should_refuse_move_when_target_is_fixed_steward

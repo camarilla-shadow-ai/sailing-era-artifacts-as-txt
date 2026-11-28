@@ -1,0 +1,11 @@
+title Interest payment
+status undone
+depends server.bank.transfer-funds, server.voyage.ship-day
+identity 00141 server.bank.interest-payment
+fact The Japanese guide pays 0.5 percent of deposits to the wallet every 30 sailing days with a normal ceiling of 50000 ducats. [1]
+rule At each completed 30-day interval credit the lesser of 50000 and the integer floor of balance divided by 200. Record the interval with its payment. Use the normal ceiling for all project captains.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Bank, #tdc593d5
+ref [1] artifacts.011.combat/wreck-recovery.txt | Japanese wiki / Bank / page.title=Bank, #tdc593d5
+test InterestPayment_should_credit_five_when_balance_is_1000_on_day_30
+test InterestPayment_should_cap_interest_when_balance_exceeds_ten_million
+test InterestPayment_should_skip_duplicate_when_interval_was_paid

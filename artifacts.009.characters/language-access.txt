@@ -1,0 +1,196 @@
+title Language access
+status undone
+depends server.progression.learn-skill
+identity 00247 server.progression.language-access
+fact Body language supports conversation but does not allow book reading. Aides and translation materials can supply language access. [1]
+fact The Germanic memo lists English, Dutch, German and Norwegian. [2]
+rule Resolve language separately for speech, reading and quest acceptance. A qualifying aide or listed dictionary grants the permitted mode. Reject library use when the captain has only body language. Consume a translation item only on accepted use.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Language, #m3dbcae5
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Translator, #memo
+data Begin = Japanese wiki / Language  |  Records 14
+data Section = The summary [#m3dbcae5]
+data -Skills“Body Language”It's just a conversation, I can't see the books.
+data -Item“The dictionary>Item/Expendables#Dictionary”“The translation note>Translator#memo”as if, It's just a conversation in the city, Archives>Library #memo is used for conversations in town, as well as Library>Library or Quest>Quest>Quest I can also use it on my headset. The language recipe>gvdb:recipe_gengo.
+data -Aides>Adjutant And that's the language skills they have, It's treated the same way as a character has. ~
+data But.., Some languages don't work in some places, Please assign them to the right person.
+data -And if you're close to someone who speaks the language of that city, and you have a fleet,, Talk to you, Looking through the books, We can translate together. ~
+data But.., You can't translate that they don't have a common language in the fleet.
+data -2 In the city where you can use more languages, Any language skills>Skill/List#s1d0d480 If you have one, Archives>Library You can view the documents, Quest>Quest We need a specific language.
+data -Easing language-based transformation(For disguise+10)There is. See also:The Islamic world is changing>Town#disguise
+data --Istanbul, Kaffa, TREVISOND:Turkish
+data --Alexandria, Algiers:Arabic
+data -This is a stage special>Privilege#Stageprivilege It's in the Saffron, European languages(The language of the country to which it belongs)yet, Even if you do not have the corresponding language skill, As if you had the language skill, Archives>Library Looking through books and treasure hunts>TreasureHunt quest contracts including, NPC I'll be able to talk with you.
+data Section = List of languages in each city [#r5a41037]
+data -Every city>Town The language used in this study is:, List of cities>Town See also.
+data #include(Map/Contents,notitle)
+data Section = Public language/Preliminary List [#pf210a24]
+data -The font is the library>Library It's the location.
+data Section = German languages(English/Dutch/German/Nordic) [#i21e0d95]
+data -Translate notes handled:Stockholm, Amsterdam, London
+data |~Language|~Public cities|~Cost|~The city of skill|~ENGLISH NPC|~Languages|h
+data |BGCOLOR(#FFD6C8):|BGCOLOR(#FFE9DD):|||||c
+data |English|London / Dover / Dublin / Plymouth / Edinburgh / Helder / Grand Cayman|1,000|Amsterdam|Erasmus|Dutch|
+data |~|~|~|Seville|Duke Farnese|Spanish|
+data |~|~|~|Marseille|Francois Rabelais|French|
+data |~|~|~|Genoa|The Sea Guild Master|Italian|
+data |Dutch|Amsterdam / Groningen / Helder / Antwerp / Dover / Willemstad / Ambon / Ternate|1,000|London|Shakespeare|English|
+data |~|~|~|Seville|The Sea Guild Master|Spanish|
+data |~|~|~|Marseille|Francois Rabelais|French|
+data |~|~|~|Venice|Banker Shylock|Italian, Arabic and Turkish|
+data |German|Hamburg / Lubeck / Danzig / Bremen|1,000|Amsterdam|The Sea Guild Master|Dutch|
+data |Nordic|Stockholm / Bergen / Oslo / Copenhagen / Visby / Kokkola / St. Petersburg|1,000|London|The Sea Guild Master|English|
+data |~|~|~|St. Petersburg|He's a businessman and a guildmaster|Nordic and Northern languages|
+data Section = Celtic [#n34befb1]
+data -Translate notes handled:None
+data |~Language|~Public cities|~Cost|~The city of skill|~ENGLISH NPC|~Languages|h
+data |BGCOLOR(#FFD6C8):|BGCOLOR(#FFE9DD):|||||c
+data |Celtic|Edinburgh / Dublin|10,000|London|Shakespeare|English|
+data Section = Romance languages(Portuguese/Spanish/French/Italian/Latin) [#b6f86307]
+data -Translate notes handled:Lisbon, Seville, Marseille, Genoa, Pisa, Naples, Venice, Athens
+data |~Language|~Public cities|~Cost|~The city of skill|~ENGLISH NPC|~Languages|h
+data |BGCOLOR(#FFD6C8):|BGCOLOR(#FFE9DD):|||||c
+data |Portuguese|Lisbon / Faro / Porto / Gijon / Ceuta / Madeira / Casablanca / Arguin / Saint-Georges / Cabo Verde / Abidjan / Sao Tome / Pernambuco / Bahia / Rio de Janeiro|1,000|Seville|Tome Pires|Spanish|
+data |~|~|~|Nantes|Queen Margret|French|
+data |~|~|~|Amsterdam|Mercator|Dutch|
+data |Spanish|Faro / Gijon / Seville / Malaga / Valencia / Barcelona / Palma / Las Palmas / Sassari / Cagliari / San Juan / Santo Domingo / Jamaica / It's San Diego / Havana / Nassau / Veracruz / Merida / Trujillo / Portobelo / Acapulco / Panama / Buenos Aires / San Antonio / Lima|1,000|London|Shakespeare|English|
+data |~|~|~|Lisbon|Admiral Dias|Portuguese|
+data |~|~|~|Venice|Paracelsus|Italian, Arabic and Turkish|
+data |French|Marseille / Montpellier / Calais / Bordeaux / Nantes / Calvi / Cayenne|1,000|Amsterdam|Rubens(Governor's Mansion)|Dutch|
+data |~|~|~|Venice|Michelangelo|Italian, Arabic and Turkish|
+data |Italian|Genoa / Pisa / Sassari / Cagliari / Calvi / Naples / Syracuse / Ancona / Venice / Trieste / Ragusa / Zadar / Candia / Caracas|1,000|Lisbon|Banker Bardi|Portuguese|
+data |~|~|~|Seville|El Greco|Spanish|
+data |~|~|~|Marseille|Leonardo da Vinci|French|
+data |Latin|-|10,000|Syracuse|Prince Cem|Italian|
+data Section = The languages of Eastern Europe(Slavic/Greek) [#y168d6e3]
+data -Translate notes handled:Stockholm, Amsterdam, Venice, Athens
+data |~Language|~Public cities|~Cost|~The city of skill|~ENGLISH NPC|~Languages|h
+data |BGCOLOR(#FFD6C8):|BGCOLOR(#FFE9DD):|||||c
+data |Slavic|Kokkola / Riga / Ragusa / Zadar / Kaffa|4,000|Antwerp|Queen Maria|Dutch|
+data |~|~|~|Ragusa|Veronica Franco|Italian and Slavic languages|
+data |~|~|~|Athens|The engineer, Martínez|Greek and Turkish|
+data |~|~|~|St. Petersburg|The Sea Guild Master|Nordic and Northern languages|
+data |Greek|Athens / Salonika / Famagusta / Candia|6,000|Naples|He's a businessman and a guildmaster|It's Italian and Arabic|
+data |~|~|~|Venice|The Sea Guild Master|Italian, Arabic and Turkish|
+data Section = The Sem-Ham languages(Arabic/Ancient Egyptian/Hebrew) [#u1cb85cc]
+data -Translate notes handled:Tunis, Alexandria, Istanbul, Aden, Calicut
+data |~Language|~Public cities|~Cost|~The city of skill|~ENGLISH NPC|~Languages|h
+data |BGCOLOR(#FFD6C8):|BGCOLOR(#FFE9DD):|||||c
+data |Arabic|Algiers / Tunis / Tripoli / Casablanca / Istanbul / Alexandria / Cairo / Beirut / Jaffa / Trebizond / Naples / Venice / Aden / Massawa / Suez / Muscat / Basra / Jofra / Socotra|10,000|Seville|Tome Pires|Spanish|
+data |~|~|~|Genoa|He's a businessman and a guildmaster|Italian|
+data |~|~|~|Athens|The Sea Guild Master|Greek and Turkish|
+data |Ancient Egyptian|Alexandria / Cairo|30,000|Tripoli|Brighton･Pash|Arabic|
+data |~|~|~|Beirut|Khayr Bey|Turkish and Arabic|
+data |Hebrew|-|30,000|Naples|Tommaso Campanella|It's Italian and Arabic|
+data Section = The Altai languages(Turkish/Korean) [#i9e25555]
+data -Translate notes handled:Tunis, Alexandria, Istanbul
+data |Language|Public cities|Cost|The city of skill|ENGLISH NPC|Languages|h
+data |BGCOLOR(#FFD6C8):|BGCOLOR(#FFE9DD):|||||c
+data |Turkish|Istanbul / Salonika / Athens / Famagusta / Beirut / Jaffa / Trebizond / Kaffa / Odessa / The city of Zephaspoli|10,000|Tunis|He's a businessman and a guildmaster|Arabic|
+data |~|~|~|Syracuse|Prince Cem|Italian|
+data |Korean|Busan / Hanyang / Pohang|600,000|Hanyang|Ryu Seong-ryong|Korean|
+data Section = African languages(West African Languages/Swahili) [#se711cb4]
+data -Translate notes handled:Saint-Georges, Cape Town, Zanzibar
+data |~Language|~Public cities|~Cost|~The city of skill|~ENGLISH NPC|~Languages|h
+data |BGCOLOR(#FFD6C8):|BGCOLOR(#FFE9DD):|||||c
+data |West African Languages|Sierra Leone / Abidjan / Saint-Georges / Sao Tome / Benin / Douala / Luanda / Benguela / Karibib / Cape Town|10,000|Porto|Duarte Lopes|Portuguese|
+data |Swahili|Natal / Sofala / Mozambique / Tamatave / Kilwa / Zanzibar / Mombasa / Malindi / Mogadishu|10,000|Lisbon|Nzinga Mbemba|Portuguese|
+data Section = Indian languages(Persian/Indian Languages) [#ma083108]
+data -Translate notes handled:Aden, Calicut
+data |~Language|~Public cities|~Cost|~The city of skill|~ENGLISH NPC|~Languages|h
+data |BGCOLOR(#FFD6C8):|BGCOLOR(#FFE9DD):|||||c
+data |Persian|Hormuz / Basra / |25,000|Mozambique / |Koritan|Swahili|
+data |~|~|~|Zanzibar|Elder Majid|Swahili|
+data |Indian Languages|Calicut / Diu / Goa / Cochin / Ceylon / Pondicherry / Machilipatnam / Calcutta|30,000|Muscat|Al-Ghawri|Arabic|
+data |~|~|~|Hormuz|Ali Reis|Persian|
+data |~|~|~|Manila|Lopez de Legazpi|Malay/Tagalog|
+data Section = American languages(Mayan Languages/Nahuatl/Quechuan/North American Languages) [#i086a64b]
+data -Translate notes handled:Santo Domingo, Portobelo, Rio de Janeiro
+data |~Language|~Public cities|~Cost|~The city of skill|~ENGLISH NPC|~Languages|h
+data |BGCOLOR(#FFD6C8):|BGCOLOR(#FFE9DD):|||||c
+data |Mayan Languages|San Juan / Santo Domingo / Jamaica / Santiago / Havana / Veracruz / Merida / Portobelo / Maracaibo / Bahia / Rio de Janeiro / Guatemala / Panama|600,000|Havana|Chief Uareo|Spanish and Mayan|
+data |Nahuatl|Tenochtitlan|800,000|Veracruz|Las Casas|Spanish and Mayan|
+data |Quechuan|Valparaiso / Copiapo / Lima / Cusco / Machu Picchu / Lambayeque / Tumbes / Acapulco|800,000|Portobelo|Balboa|Spanish and Mayan|
+data |North American Languages|San Francisco / Tacoma / Great Plains / Boston / Omaha / Sacramento|1,000,000|San Francisco|He's a businessman and a guildmaster|North American Languages|
+data |~|~|~|Company Colony|Government Offices and Adventurous Gilldo|―|
+data Section = Southern languages(Malay/Tagalog/Mon-Khmer Languages/Oceanic Languages) [#if6fbd9c]
+data -Translate notes handled:Jakarta
+data |~Language|~Public cities|~Cost|~The city of skill|~ENGLISH NPC|~Languages|h
+data |BGCOLOR(#FFD6C8):|BGCOLOR(#FFE9DD):|||||c
+data |Malay/Tagalog|Banda Aceh / Jambi / Palembang / Malacca / Jakarta / Surabaya / Banjarmasin / Kuching / Brunei / Makassar / Dili / Run / Ambon / Ternate / Manila / Davao City / Jolo|600,000|Calicut|Merchant Kujarat|Indian Languages|
+data |Mon-Khmer Languages|Gia Dinh|500,000|Calicut|The adventurer guildmaster|Indian Languages|
+data |Oceanic Languages|Wanganui / Kakadu / Hobart / Pinjarra / K'gari / Guam / Samarai / Hawaii / Hiva Oa|1,000,000|Buenos Aires|Diaz de Solis|Spanish|
+data |~|~|~|Manila|Lopez de Legazpi|Malay/Tagalog|
+data Section = Others(Thai/Burmese/Japanese/Chinese/Far North Languages) [#oa7ec895]
+data -Translate notes handled:None
+data |~Language|~Public cities|~Cost|~The city of skill|~ENGLISH NPC|~Languages|h
+data |BGCOLOR(#FFD6C8):|BGCOLOR(#FFE9DD):|||||c
+data |Thai/Burmese|Pegu / Pattani / Lop Buri|600,000|Calicut|Marakkar|Indian Languages|
+data |Japanese|Nagasaki / Sakai / Edo|600,000|Nagasaki|William Adams|Japanese|
+data |~|~|~|St. Petersburg|Daikokuya Kodayu|Nordic and Northern languages|
+data |Chinese|Tamsui / Anping / Macau / Quanzhou / Hangzhou / Chongqing / Yuntaishan|500,000|Anping|He Bin|Chinese|
+data |~|~|~|Macau|Matteo Ricci|Chinese|
+data |Far North Languages|St. Petersburg|1,000,000|St. Petersburg|Daikokuya Kodayu|Nordic and Northern languages|
+data >*Korean is the language of Altai
+data End = Japanese wiki / Language
+data Begin = Japanese wiki / Translator  |  Records 3
+data Section = Interpreter [#sf816ea4]
+data -There are cities that exist, and there aren't.
+data -It's different depending on the city.
+data -%%Now, only East Asia has language notes. %%
+data --“The Age of Sailing Online”Interview with the developers:Chapter2“Angkor”More,I asked him about his future long-term plans>https://www.4gamer.net/games/013/G001372/20061122215919/%E3%82%88%E3%82%8A
+data So what's going on in Southeast Asia?,Chapter2 At the time of implementation,,There is no dictionary.
+data The Europeans,They're from the east of India (repeat) Because I just met,The dictionary doesn't come out(laughs).
+data And eventually, you'll be able to make a dictionary,That's it again,In the future.
+data -“Language>Language”The relevant information is here
+data Section = The city, the deal with the translators [#l2b04de1]
+data |CENTER:The city|CENTER:I'll take care of it|h
+data |LEFT:||c
+data |Stockholm|German and Eastern European languages|
+data |Amsterdam|German and Eastern European languages|
+data |London|German languages|
+data |Lisbon|Romance languages|
+data |Seville|Romance languages|
+data |Marseille|Romance languages|
+data |Genoa|Romance languages|
+data |Pisa|Romance languages|
+data |Naples|Romance languages|
+data |Venice|Romance languages, Eastern European languages|
+data |Athens|Romance languages, Eastern European languages|
+data |Tunis|The Sem-Ham languages, the Altai|
+data |Alexandria|The Sem-Ham languages, the Altai|
+data |Istanbul|The Sem-Ham languages, the Altai|
+data |Saint-Georges|African languages|
+data |Cape Town|African languages|
+data |Zanzibar|African languages|
+data |Aden|The Sem-Ham languages, the Indian Ocean languages|
+data |Calicut|The Sem-Ham languages, the Indian Ocean languages|
+data |Santo Domingo|American languages|
+data |Portobelo|American languages|
+data |Rio de Janeiro|American languages|
+data |Jakarta|Southern languages|
+data *NPC“Interpreter”If there is,, NPC“Trade Shop”It's nearby. And sometimes they're not in the marketplace.
+data Section = The translation note [#memo]
+data “Linguistics”I have skills, The language recipe>gvdb:recipe_gengo And if we have the materials for production,, We can produce.
+data |~Item name|~The price|~The corresponding language|~Description|~How to get it|h
+data |~Item name|~The price|~The corresponding language|~Description|~How to get it|f
+data |BGCOLOR(#EEEEEE):|RIGHT:|200|200|200|c
+data |Germanic Translation Note|-|English, Dutch, German, Norse|Notes for translating Northern European languages. |Translators are sold>Translator|
+data |Romance Translation Note|-|Portuguese, Spanish, French, Italian, Latin|Notes for translating languages in South Europe. |Translators are sold>Translator|
+data |East European Translation Note|-|Greek and Slavic|A note for translating Greek and Slavic languages. |Translators are sold>Translator|
+data |Celtic Translation Note|-|Celtic|Notes for Translating Celtic. |Making Celtic Dictionary(Linguistics 4)>gvdb:fhz3g9iw7d|
+data |African Languages Translation Note|-|West African languages, Swahili|Memo to translate African languages. |Translators are sold>Translator|
+data |Hamito-Semetic Translation Note|-|Arabic, Hebrew and Ancient Egyptian|Arabic, I'm going to write a note for you. |Translators are sold>Translator|
+data |Altaic Languages Translation Note|-|Turkish and Korean|Notes to translate into Turkish, etc. |Translators are sold>Translator|
+data |Indian Ocean Translation Note|-|Persian and Indian languages|And I'm going to have a note for translations into Indian and Persian. |Translators are sold>Translator|
+data |American Translation Note|-|Maya, Nahuatl, and Quechua|And I'm going to write a note for translating the languages of the Americas. |Translators are sold>Translator|
+data |Austronesian Translation Note|-|Malay, Tagalog, Mon Khmer and Oceanian|Notes for translating southern languages like Malayalam Tagalog. |Translators are sold>Translator|
+data |Sino-Tibetan Translation Note|-|Thai, Burmese and Chinese|Chinese, A note to translate Thai into Burmese. |Production in industrial revolution cities|
+data |Isolate Language Translation Note|-|Japanese, Korean|Japanese, Notes for translating Korean. |Production in industrial revolution cities|
+data |Arctic Lang. Translation Note||Far North Languages|Notes for translating northern languages. |Production in industrial revolution cities|
+data End = Japanese wiki / Translator
+ref [1] artifacts.009.characters/language-access.txt | Japanese wiki / Language / page.title=Language, #m3dbcae5
+ref [2] artifacts.009.characters/language-access.txt | Japanese wiki / Translator / page.title=Translator, #memo
+test LanguageAccess_should_allow_conversation_when_using_body_language
+test LanguageAccess_should_refuse_reading_when_only_body_language_is_available
+test LanguageAccess_should_allow_german_when_using_germanic_memo

@@ -1,8 +1,0 @@
-status undone
-depends server.combat.loot-settlement
-fact The campaign guide describes a designated battlefield with special rules for hostility, notoriety and durability. [1]
-rule Tag admitted ships with the campaign instance. Within it settle simulated combat without a notoriety increase or ordinary durability wear. Preserve explicitly consumed charges and sailor losses. Remove the exemption on exit.
-data Evidence 1 = voyage_guide.jsonl / English block 4, record 45
-ref [1] artifact.00316.shared.catalog.activity-guide[3].txt | US client / voyage_guide / English block 4, record 45
-test BattleCampaign_should_preserve_notoriety_when_campaign_opponent_is_defeated
-test BattleCampaign_should_restore_normal_rules_when_ship_leaves_battlefield

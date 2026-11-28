@@ -22,26 +22,34 @@ The client uses C# and SDL3. The authoritative server uses headless C#.
 All implementation waves use this stack.
 
 FILENAME
-artifact.<priority>.<side>.<group>.<name>.txt
-Example: artifact.00001.shared.project.solution-layout.txt
-Priority is a unique five-digit sequence from 00001 to 99999 across all artifacts.
-Give each prerequisite a lower number than every artifact that depends on it.
-server owns state and validation, client owns display and input, shared defines contracts.
-Use lowercase ASCII, dots between fields, hyphens within words. ID = <side>.<group>.<name>.
-Split large data collections at record boundaries. Keep the parent name and append
-[1], [2], [3], etc. immediately before .txt. For example,
-artifact.00306.shared.catalog.profession-skills[1].txt is part of
-artifact.00306.shared.catalog.profession-skills.txt. Number from one without gaps.
-The parent lists each filename, subject and record range. Parts share its priority,
-status, dependencies and acceptance tests. Each part starts with data Parent,
-data Section and data Part lines and contains data lines only.
+Store each specification in artifacts.<three-digit-group-number>.<topic>/<subject>.txt.
+Each group is a top-level folder containing text files directly. Reuse its assigned number.
+Give a new group the next available number.
+Use words a player or implementer would search for, e.g. artifacts.034.shipbuilding/shipyards-by-port.txt.
+Keep priority and implementation ownership in the identity line. Its five-digit priority is unique.
+The stable ID retains the owner (client, server or shared), group and requirement name.
+List each specification by subject in artifacts.index.txt. Its dependencies have lower priorities.
+
+Give each data collection a descriptive filename in its group. For historical sources
+append the edition or guide name before the part number, e.g. port-market-prices.gvdb[1].txt.
+For a single data file use <subject>.txt. Split large collections at record boundaries into
+<subject>[1].txt, <subject>[2].txt and so on without gaps. Keep <subject>.txt as their directory.
+For example, artifacts.038.trade/port-market-prices.gvdb.txt lists the numbered market price files.
+The owning specification lists each part, subject, count and range. For example, the market price
+directory lists the exact text file for each city. Parts share its identity
+and acceptance tests. Each data file starts with data Section, data Parent and data Part.
+Use repo-relative paths for all artifact and data links.
 
 BODY
 UTF-8, LF, final newline. Lowercase labels below are literal. Replace angle brackets with values.
-Write instructions and field labels in English. Use printable UTF-8 for original names, quotations and source-language data. Use plain punctuation.
-Translate source names and headings into English. Keep numeric IDs or section anchors for lookup.
+Write the review text in English, including names, headers, descriptions, and quotations.
+Use English client names where they match. Label provisional translations. Retain source IDs,
+edition, dates, and recorded numbers so reviewers can identify an original observation.
+Record unresolved terms explicitly. Original scripts belong in the optional research sources.
+title <English subject>
 status <undone|processing|done|rejected>
 depends <comma-separated stable IDs or none>
+identity <five-digit priority> <stable ID>
 term <term> = <meaning or unit>
 fact <one scoped UWO observation> [<source number>]
 rule <one Sailing Era condition and observable result>
@@ -52,7 +60,7 @@ ref [<source number>] <URL or project path> | <exact record, field, row or secti
 test <WhatWeTest>_should_<expected_fact>_when_<condition>
 open <specific unresolved question>
 
-Keep this order. Write status and depends once. Repeat other lines only as needed.
+Keep this order. Write title, status, depends and identity once. Repeat other lines only as needed.
 For each UWO fact, cite a numbered ref. Name an NUnit test for each distinct outcome.
 Use unit tests for rules and services. Use end-to-end tests for behavior across running hosts.
 Use PascalCase for the subject and lowercase snake_case for the outcome and condition.
@@ -62,10 +70,14 @@ Rejected means the project declined the artifact. Record test results separately
 
 EVIDENCE
 Research each system from local resources.*/ first. Architecture rules are project choices.
-Start with resources.uwo-extracted/artifact-sources.txt for system scope, verified lookup examples and outstanding gaps.
+Start with the owning artifact and its numbered text parts. The optional research inventory
+in resources.uwo-extracted/artifact-sources.txt gives collection scope and lookup examples.
 Keep additional research maps and indexes in the relevant resources.*/ directory.
-resources.uwo-extracted/map.txt locates assets; artifact-source-index.tsv beside it locates source tables and pages.
+For a community review start at artifacts.index.txt. Use the root map.txt for shared source asset and code locators. The local research
+workspace also indexes extracted assets, source tables and pages.
 Put every factual value and gameplay record in the owning artifact's data section.
+For an inline catalog use data Begin = <subject>  |  Records <count>, one or more
+data lines per entry, then data End = <subject>. Count entries, excluding reading guides.
 Include all entries in a stated catalog. For jobs and skills this includes levels,
 prerequisites, costs, effects and exceptions. For ports include individual offers and
 gates. Name fields, units, edition and stable IDs. Distinguish project decisions

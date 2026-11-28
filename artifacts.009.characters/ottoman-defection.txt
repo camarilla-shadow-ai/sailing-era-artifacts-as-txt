@@ -1,0 +1,10 @@
+title Ottoman defection
+status undone
+depends server.progression.court-rank
+identity 00192 server.progression.ottoman-defection
+fact The English guide describes a close Ottoman relation plus other gates, fame loss and worsened relations with six Western nations. [1]
+rule Present the complete authored eligibility and loss preview. On confirmation replace the captain's nation, apply the listed fame and relation changes once, and recompute nation-specific access. Reject if the relationship has fallen since preview.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 46
+ref [1] artifacts.031.sailing/voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 46
+test OttomanDefection_should_change_nation_when_all_defection_gates_pass
+test OttomanDefection_should_preserve_fame_when_relations_fall_before_confirmation

@@ -1,9 +1,0 @@
-status undone
-depends server.wonders.water-instance
-fact The August 2020 patch changed ordinary route reentry to one hour. [1]
-fact The original route guide specified a three-hour lockout after exit. [2]
-rule At exit write the ordinary route's next-entry time for the captain. Report the remaining time at Ibn. Permit reentry at exactly one hour, including after reconnect.
-ref [1] https://www.gamecity.ne.jp/dol/news_cms/update/2219.html | Japanese Windows 12.003 patch, August 18 2020, reentry time
-ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/9787.html | exit and reentry after leaving mysterious waters
-test ReturnWindow_should_reject_reentry_when_3599_seconds_have_elapsed
-test ReturnWindow_should_allow_entry_when_3600_seconds_have_elapsed

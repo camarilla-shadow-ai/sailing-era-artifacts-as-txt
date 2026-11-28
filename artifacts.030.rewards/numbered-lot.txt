@@ -1,0 +1,104 @@
+title Numbered lot
+status undone
+depends shared.catalog.item-awards, server.storage.command-receipt
+identity 00401 server.reward.numbered-lot
+fact A numbered lot requires free inventory space and has a common award pool plus awards specific to its number. [1]
+rule Resolve one configured draw for one held lot. Record the chosen award in its receipt before granting it and removing the lot. Retain the lot if space is unavailable.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Item/Consumer/lot, #we95159f
+data Begin = Japanese wiki / Item/Consumer/lot  |  Records 16
+data Section = Item/Consumer/lot
+data Top of the hour>/>Item>Item>Consumption items>Item#Consumer>No.Ticket
+data Section = No.Ticket [#ra7df461]
+data #include(Item/Contents,notitle)
+data Section = Basic Info [#we95159f]
+data -When using, We need a free frame of what we have.
+data -The trade amount per lot is, Ticket No.It's different.
+data -It's a common item:Purchase order(Category 1–4),Request Investment Book,Quest Mediation Permit
+data -And then there's Lot No.And then there's the next item.
+data -And that's what we have to do 1 It's about a turn 50 It seems to be the limit.
+data -&color(#CC0000){Unidentified information:2006SpringUpdate>Update/060412update I'll take it from here, It looks like there's been a change in the frequency of objects that you can see when you open the lot. };
+data -&color(#CC0000){Unidentified information:2006SpringUpdate>Update/060412update I'll take it from here, I'm looking at a lottery for every investment in the new port. Ticket No.The amount of investment required is unverified};
+data Section = It's an intrinsic item [#u1960526]
+data |Ticket No.|No.1|No.2|No.3|No.4|No.5|No.6|No.7|No.8|No.9|No.10|h
+data |BGCOLOR(#Edffff):|||||||||||c
+data ||Ceasefire Agreement|Ceasefire Agreement|Couscous|Couscous|Master Craftsman's Carpentry Tools|Mysterious Spices|Master's Tailoring Tools|Master's Tailoring Tools|Hanseatic League Seal|Ceasefire Agreement|
+data |06/04/12 After that|-|-|-|-|Card RANK4|Card RANK4|Card RANK5|Card RANK5|-|CENTER:-|
+data |06/08/30 After that|Lifesavers / Fire Buckets 2 / Landmark Ribbon 2|Rodent Killer 2 / Spare Sail / Landmark Ribbon 2|Cotton Earplugs / Fire Buckets 2 / Deck Brush|Landmark Ribbon 2 / Calming Flag 2 / Smoke Bomb 2|Spare Sail / Smoke Bomb 2|Rodent Killer / Landmark Ribbon 2|Spare Sail 2 / Pail 2|Smoke Bomb 2 / Pail 2|Rodent Killer / Deck Brush / Pail 2|Deck Brush / Fire Buckets 2 / Cotton Earplugs|
+data |BGCOLOR(#E0D6CF):Ticket No.|BGCOLOR(#E0D6CF):No.11|BGCOLOR(#E0D6CF):No.12|BGCOLOR(#E0D6CF):No.13|BGCOLOR(#E0D6CF):No.14|BGCOLOR(#E0D6CF):No.15|BGCOLOR(#E0D6CF):No.16|BGCOLOR(#E0D6CF):No.17|BGCOLOR(#E0D6CF):No.18|BGCOLOR(#E0D6CF):No.19|BGCOLOR(#E0D6CF):No.20|
+data |BGCOLOR(#Edffff):|||||||||||c
+data |06/08/30 After that|Spare Sail / Smoke Bomb 2 / Calming Flag 2 / Landmark Ribbon 2|Master's Tailoring Tools / Card RANK5 / Fire Buckets 2 / Landmark Ribbon 2|Ceasefire Agreement 2 / Mysterious Spices / Spare Sail / Pail 2|Salvage Rope / Ceasefire Agreement / Rodent Killer / Spit Roasted Crocodile|Spare Sail / Lifesavers / Ceasefire Agreement / Master Craftsman's Carpentry Tools|Landmark Ribbon 2 / Mysterious Spices / Master's Tailoring Tools / Master's Smithy Tools|||||
+data Section = The probability of obtaining it [#n84cad92]
+data -I'd like to be a lotus-sley 174 It's up to you>https://jbbs.shitaraba.net/bbs/read.cgi/game/26423/1134834170/1-174%E3%81%AE%E5%A0%B1%E5%91%8A%E3%82%92%E9%9B%86%E8%A8%88%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82
+data -“Local”That's a rough trend. For more details, see city-by-city data
+data -“The money”That's the benchmark for getting a lottery
+data -“n”So, we're going to do this, The other numbers%It is.
+data -“It's inherent”as if“It's an intrinsic item”So, what's the probability of this happening?. “It's an intrinsic item”It seems to be a lot.
+data -2006/8/30 The data up to now>Item/Consumer/lot/old
+data Section = 2006/08/30(La Frontera Update)And then the data [#v9a10bda]
+data |CENTER:No.|CENTER:Local|CENTER:The money|CENTER:kate 1|CENTER:kate 2|CENTER:kate 3|CENTER:kate 4|CENTER:Invest|CENTER:It's a whirlwind|CENTER:It's inherent 1|CENTER:It's inherent 2|CENTER:n|CENTER:It's an intrinsic item 1|CENTER:It's an intrinsic item 2|h
+data |CENTER:No.|CENTER:Local|CENTER:The money|CENTER:kate 1|CENTER:kate 2|CENTER:kate 3|CENTER:kate 4|CENTER:Invest|CENTER:It's a whirlwind|CENTER:It's inherent 1|CENTER:It's inherent 2|CENTER:n|CENTER:It's an intrinsic item 1|CENTER:It's an intrinsic item 2|f
+data |BGCOLOR(#Edffff):RIGHT:|LEFT:|RIGHT:|BGCOLOR(#FFE7FF):RIGHT:|BGCOLOR(#FFE7FF):RIGHT:|BGCOLOR(#FFE7FF):RIGHT:|BGCOLOR(#FFE7FF):RIGHT:|BGCOLOR(#FFF1FF):RIGHT:|BGCOLOR(#FFF1FF):RIGHT:|BGCOLOR(#FFFFEA):RIGHT:|BGCOLOR(#FFFFEA):RIGHT:|RIGHT:|BGCOLOR(#FFFFEA):LEFT:|BGCOLOR(#FFFFEA):LEFT:|c
+data |1|It's the capital|150k|15.07|9.87|4.74|5.07|10.90|17.47|27.19|9.70|6080|Lifesavers / Fire Buckets 2 / Ribbon 2|Ceasefire Agreement|
+data |2|East Mediterranean Sea / West coast of South America|150k / 250k|15.28|13.34|10.30|5.12|8.06|13.03|24.85|10.02|10000|Spare Sail / Cat 2 / Ribbon 2|Ceasefire Agreement|
+data |3|North West Africa|200k|13.43|12.69|11.19|8.21|9.70|17.16|17.16|10.45|134|The earplugs / Fire Buckets 2 / It's clean 2|Couscous|
+data |4|East Africa|200k|9.22|9.03|18.44|12.89|8.37|10.38|23.44|8.22|4816|Ribbon 2 / The flag 2 / Smoke Bomb 2|Couscous|
+data |5|Caribbean/Central America|250k|11.7|15.9|10.8|6.4|9.8|14.4|24.6|6.4|1000|Card(RANK4) / Spare Sail 2 / Smoke Bomb 2|Master Craftsman's Carpentry Tools|
+data |6|The Red Sea / Southeast Asia|250k|6.53|13.33|19.68|9.36|10.50|9.97|24.62|6.00|1133|Card(RANK4) / Cat / Ribbon 2|Mysterious Spices|
+data |7|West Indies|300k|10.13|11.00|14.56|19.50|8.06|9.56|24.88|2.31|1600|Card(RANK5) / Spare Sail 2 / Pail 2|Master's Tailoring Tools|
+data |8|East India / Indo-China|250k|8.84|9.36|20.24|23.55|7.22|6.89|20.13|3.80|20000|Card(RANK5) / Smoke Bomb 2 / Pail 2|Master's Tailoring Tools|
+data |9|Northern Europe|150k|14.88|14.75|10.17|9.43|9.87|10.35|20.31|10.24|6725|Cat / It's clean / Pail 2|Hanseatic League Seal|
+data |10|Ottoman / Investments on the West Coast of South America|150k / 500k|11.69|13.97|10.70|10.54|7.11|11.90|24.75|9.34|2420|Fire Buckets 2 / It's clean / The earplugs 2|Ceasefire Agreement|
+data |11|Investments on the East Coast of South America|500k|13.29|11.56|13.87|6.94|8.67|8.67|33.97|-|56|Spare Sail / Smoke Bomb 2 / The flag 2 / Ribbon 2||
+data |12|Investments in India and China|500k|10.97|8.39|19.57|18.28|9.89|10.97|15.48|6.45|465|Spare Sail / Pail 2 / Ceasefire Agreement 2|Mysterious Spices / Master's Tailoring Tools|
+data |13|Southeast Asian investment|500k|-|-|-|-|-|-|-|-|-|- / -|-|
+data |14|Investments in Oceania|500k|-|-|-|-|-|-|-|-|-|- / -|-|
+data |15|East Asia|250k|7.63|10.93|10.52|10.31|7.22|14.85|24.95|13.61|485|Spare Sail / Lifesavers|Master Craftsman's Carpentry Tools / Ceasefire Agreement|
+data ~
+data |CENTER:No.|CENTER:Local|CENTER:The money|CENTER:kate 1|CENTER:kate 2|CENTER:kate 3|CENTER:kate 4|CENTER:White Smoke Bomb 2|CENTER:A covenant of goodwill 2|CENTER:Company Profile|CENTER:Loud Bomb 2|CENTER:The looting|CENTER:n||h
+data |BGCOLOR(#Edffff):RIGHT:|LEFT:|RIGHT:|BGCOLOR(#FFE7FF):RIGHT:|BGCOLOR(#FFE7FF):RIGHT:|BGCOLOR(#FFE7FF):RIGHT:|BGCOLOR(#FFE7FF):RIGHT:|BGCOLOR(#FFF1FF):RIGHT:|BGCOLOR(#FFF1FF):RIGHT:|BGCOLOR(#FFFFEA):RIGHT:|BGCOLOR(#FFFFEA):RIGHT:|RIGHT:|||c
+data |1|The pirate lot(Jolo)|250k|9.7|8.1|10.9|5.6|15.0|16.9|9.6|15.0|9.2|1000||
+data |1|The pirate lot(Nassau)|250k|10.9|8.2|9.8|4.7|15.7|13.7|9.9|16.4|10.8|1000||
+data Section = North Sea [#qf11c6bc]
+data |CENTER:City names|CENTER:Lot number||CENTER:City names|CENTER:Lot number||CENTER:City names|CENTER:Lot number|h
+data |Riga / Stockholm / Copenhagen / Oslo / Bergen / Edinburgh / |9:ENGLISH||Visby / Danzig / Lubeck / Hamburg / Bremen|1:The ceasefire||Groningen / Amsterdam / Helder / Antwerp / |1:The ceasefire|
+data |~|~||Dublin / London / Dover / Plymouth|~||Calais / Nantes / Bordeaux / |~|
+data -2010.11 Edinburgh No.9 Check it out.
+data -St. Petersburg:NO.1
+data Section = West Mediterranean Sea [#kd3ce85c]
+data |CENTER:City names|CENTER:Lot number||CENTER:City names|CENTER:Lot number||CENTER:City names|CENTER:Lot number||CENTER:City names|CENTER:Lot number|h
+data |Gijon / Porto / Lisbon / Faro / Casablanca / Madeira / Las Palmas / Seville / Ceuta / Malaga / |1:The ceasefire||Valencia / Palma / Barcelona / Montpellier / Marseille / Genoa / Pisa / Calvi / Sassari / Cagliari / |1:The ceasefire||Algiers / Tunis / Tripoli / |10:The ceasefire||Viana do Castelo / Sagres / |5:Company Profile|
+data Section = East Mediterranean Sea [#o31b7b9b]
+data |CENTER:City names|CENTER:Lot number||CENTER:City names|CENTER:Lot number||CENTER:City names|CENTER:Lot number|h
+data |Naples / Syracuse / Venice / Trieste / Ancona / Zadar / Famagusta / |1:The ceasefire||Salonika / Athens / Candia / Alexandria / Cairo / Istanbul / Kaffa / Trebizond / Odessa / |2:The ceasefire||Ragusa|9:ENGLISH|
+data |Benghazi|10:The ceasefire||Sevastopol|2:The ceasefire||Jaffa / Beirut / |10:The ceasefire|
+data Section = West Africa and South Africa [#ncd86164]
+data |CENTER:City names|CENTER:Lot number||CENTER:City names|CENTER:Lot number|h
+data |Arguin / Cabo Verde / Sierra Leone / Abidjan / Saint-Georges / Sao Tome / Luanda / Benguela / Karibib / Cape Town / |3:Couscous||Benin / Douala / |Not confirmed|
+data Section = East coast of Africa, Red Sea [#p3eb45ff]
+data |CENTER:City names|CENTER:Lot number||CENTER:City names|CENTER:Lot number|h
+data |Sofala / Tamatave / Mozambique / Zanzibar / Mombasa / Mogadishu / |4:Couscous||Suez / Massawa / Aden / Basra / Hormuz / Muscat / |6:Mysterious Spices|
+data |Natal / Kilwa / Malindi / |4:Couscous||Jeddah / Saylac / Socotra / Jofra / |Not confirmed|
+data Section = India [#j1601d5b]
+data |CENTER:City names|CENTER:Lot number||CENTER:City names|CENTER:Lot number|h
+data |DIVE / Goa / Calicut / Cochin / Ceylon / |7:Make a name for yourself||Pondicherry / Machilipatnam / Calcutta / |8:Make a name for yourself|
+data Section = Southeast Asia [#a96254a3]
+data |CENTER:City names|CENTER:Lot number||CENTER:City names|CENTER:Lot number|h
+data |Banda Aceh / Malacca / Palembang / Kuching / Banjarmasin / Brunei / Makassar / Surabaya / Jakarta / Jambi / Pattani / |6:Mysterious Spices||Pegu / Lop Buri / Gia Dinh / Manila / Ambon / Ternate / Davao City / Dili / Run|8:Make a name for yourself|
+data |Jolo|The pirate lot(No1)||||
+data Section = South and North America [#a5a01f20]
+data |CENTER:City names|CENTER:Lot number||CENTER:City names|CENTER:Lot number||CENTER:City names|CENTER:Lot number||CENTER:City names|CENTER:Lot number|h
+data |San Juan / Santo Domingo / Jamaica / Santiago / Havana / |5:Company Profile||Cayenne / Caracas / Willemstad / |5:Company Profile||Maracaibo / Bahia / Buenos Aires / San Antonio / |Not confirmed||Acapulco / Guatemala / Tumbes / Lambayeque / Copiapo / |Not confirmed|
+data |Nassau|The pirate lot(No1)||Grand Cayman / Trujillo / Pernambuco / |5:Company Profile||Merida / Portobelo / Veracruz / Rio de Janeiro / |5:Company Profile||Lima / Panama / Valparaiso / |2:The ceasefire|
+data |Company Colony|5:Company Profile||Boston / San Francisco|5:Company Profile||Tenochtitlan|5:Company Profile||Ushuaia|Supply Port|
+data Section = Oceania [#dd381d3d]
+data |CENTER:City names|CENTER:Lot number|h
+data |Kakadu / Pinjarra / Hobart / K'gari / Wanganui / |2:The ceasefire|
+data |Guam / Samarai / Hiva Oa||
+data Section = East Asia [#p1907fc7]
+data |CENTER:City names|CENTER:Lot number|h
+data |Nagasaki / Sakai / Edo / Busan|15|
+data End = Japanese wiki / Item/Consumer/lot
+ref [1] artifacts.030.rewards/numbered-lot.txt | Japanese wiki / Item/Consumer/lot / page.title=Item/Consumer/lot, #we95159f
+test NumberedLot_should_award_number_specific_item_when_selected
+test NumberedLot_should_preserve_lot_when_inventory_is_full

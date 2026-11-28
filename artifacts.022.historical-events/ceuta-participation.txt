@@ -1,0 +1,11 @@
+title Ceuta participation
+status undone
+depends server.history.world-clock, server.combat.loot-settlement
+identity 00165 server.history.ceuta-participation
+fact Ceuta pits Spain against Portugal. Other nations may participate as mercenaries. Earning battle merit locks the chosen side. [1]
+rule Enroll eligible captains during the event. Credit each validated battle result once to its side and participant. Allow a mercenary to change sides before earning merit. Lock allegiance on first merit and reject late results after close.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=WorldClock/Battle of Ceuta, #i71ccdf3
+ref [1] artifacts.022.historical-events/world-effects.txt | Japanese wiki / WorldClock/Battle of Ceuta / page.title=WorldClock/Battle of Ceuta, #i71ccdf3
+test CeutaParticipation_should_lock_side_when_first_merit_is_earned
+test CeutaParticipation_should_count_battle_once_when_result_is_replayed
+test CeutaParticipation_should_reject_merit_when_participation_has_closed

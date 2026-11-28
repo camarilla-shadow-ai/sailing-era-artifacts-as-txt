@@ -1,0 +1,78 @@
+title Performance profile
+status undone
+depends server.voyage.sailing-leg, server.ship.fit-equipment
+identity 00373 server.ship.performance-profile
+fact The official FAQ names load, crew, wave resistance, wind, wave height, region and current magnitude and direction as sailing-speed factors. [1]
+rule Evaluate all hulls from their resolved sail, rowing and wave statistics. Use the following Sailing Era curve for normal play and publish its intermediate values for voyage tests.
+rule For effective fore-and-aft F and square S, headwind drive is (0.65F + 0.10S), beam drive (0.85F + 0.75S) and tail drive (0.60F + 1.10S). Linearly interpolate at the absolute wind-from angle to the bow from 0 to 90 to 180 degrees. Multiply by sail deployment (0 to 1) and wind strength (0 to 1). Add 0.5 times rowing when rowing is active.
+rule Through-water chart units per second equal drive / 100 times (1 - 0.25 times occupied cargo fraction) times min(1, crew / required crew) times max(0.5, 1 - 0.04 times max(0, wave height - wave resistance)). Clamp cargo fraction to [0,1], use max(1, capacity) as denominator. Add the current vector in chart units per second and integrate once per server tick. Anchoring and collision use the sailing-leg rules.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Ship/ShipSpeed, #h5871872 provisional estimates for three relative wind directions
+data Begin = Japanese wiki / Ship/ShipSpeed  |  Records 8
+data Section = Ship/ShipSpeed
+data Top of the hour>/>Ship>Ship>About Speed
+data Section = About Speed [#sdba8f63]
+data Data the speed of a ship, It's about making them useful when choosing ships. ~
+data So what's the speed?, We're limited to the maximum speed of a ship, Stop it→Up to maximum speed(Accelerated)It's not going to be taken into account. ~
+data of my, It's going up(%)So let's take another example. ~
+data #include(Ship/Contents,notitle)
+data Section = How to calculate the speed [#h5871872]
+data This is a cheap number. ~
+data I'm asking you to provide us with some information on how we can calculate. ~
+data :(Almost)When the wind blows|
+data (Fore-and-aft sail*2+Square sail*4)/Total capacity*The rate of acceleration (It's temporary, I need to check)
+data :(Almost)When the wind blows|
+data (Fore-and-aft sail*2+Square sail*2)/Total capacity*The rate of acceleration (It's temporary, I need to check)
+data :(Almost)When the wind blows|
+data (Fore-and-aft sail*3+Square sail*3)/Total capacity*The rate of acceleration (It's temporary, I need to check)
+data Section = And that's the thing about speed [#d952532e]
+data It affects the maximum speed of a ship
+data -Fore-and-aft sail:The winds are against us, The angle of deceleration is narrow
+data -Square sail:The winds are against us, The angle of deceleration is wide
+data -Rowing power:The strength of the wind, It doesn't affect the direction. It's influenced by the tide?(It's temporary, I need to check)
+data -The shape of the ship:Cargo Ship<Battle Ship<It's a general purpose ship<High Speed Cargo Ship≦High Speed Battle Ship<Expedition Ship (It's temporary, I need to check)
+data -Total capacity:Cargo hold+The ship's room+There's only a handful of artillery, The maximum speed of the vessel
+data -The materials of the ship:The coefficient multiplied by the number of sails(Subject of material>Ship/Shipbuilding#t012452d See also)
+data -The rate of acceleration:It's set up separately for each sea area. Cargo Ratio and Wave Resistance Value
+data It affects the rate of acceleration
+data -Cargo:Food+Water+And that's a lot more than the amount of trade, It's slowing down
+data -Wave resistance:The higher the numbers, It reduces the rate of acceleration due to loads
+data It affects the acceleration
+data -Total capacity:It's just a little bit, The acceleration will be higher
+data -The shape of the ship:Cargo Ship<Battle Ship<It's a general purpose ship<High Speed Cargo Ship≦High Speed Battle Ship<Expedition Ship (It's temporary, I need to check)
+data -It's a skill:It's the higher, The acceleration will be higher
+data Section = And the water color bar at the bottom right of the screen [#ibe22dac]
+data -He said he was being chased by the wind (repeat) Store
+data -The number of sails(The number of Mast books)The more you do, the better, It's gonna take a while to save the bar
+data -The bar's storage capacity increases the speed of ships
+data -Save up to AutoSailing becomes 'Great Cooperation Success' and contributes significantly when supported optimally, And we're going faster, The sails are automatically oriented and optimized
+data Section = The method of verification and the results [#ebc90468]
+data The basic environment for testing
+data -The sea:Windward, stable seas
+data -Number of crew:We need a crew
+data -Loyalty:100%
+data -Cargo:There's no trade, Water and food 1 Day by day
+data -Studding Sail:None
+data Please comment on the ideas for how to verify and the results of the verification.
+data Section = The predictions, the speculations, the rumors [#r65d8680]
+data Roughly, The difference in the speed of the ship is here.
+data Section = About speed rise [#d8d04908]
+data Below the left side of the ship's information, It's going up(%)It's information about you.
+data -And that's what we do(2008 year 7 The moon, rather than the official Inca announcement)
+data :Load and load|
+data And the less we do, the faster it gets. And I'm not going to worry about that, It's reflected in real-time motion.
+data :The wave resistance|
+data The higher the speed, the faster it goes.
+data :The sea|
+data It affects the rate of acceleration due to load and wave performance. It's going to increase faster than the oceans.
+data -We've got a detailed analysis from outside sites (http://loc.to/dol/speedup.html )
+data --It's going up(%)=Maximum rate of increase * ( 1 - The current load / ( The storage capacity + Wave resistance * 50 ) )
+data --The maximum rate of increase is set by sea level
+data --It's less cargo than the storage capacity, The higher the wave resistance, the greater the benefits of rising sea speed
+data --On the other hand,, And increasing the total capacity will cause a decrease in basic speed performance
+data End = Japanese wiki / Ship/ShipSpeed
+ref [1] https://www.gamecity.ne.jp/dol/hangame/static/support/faq09.htm | Voyage FAQ, sail performance and ship speed
+ref [2] artifacts.035.ships/performance-profile.txt | Japanese wiki / Ship/ShipSpeed / page.title=Ship/ShipSpeed, #h5871872 provisional estimates for three relative wind directions
+ref [3] artifacts.035.ships/ships-and-build-ports.txt | Playable ship profiles / all ship_id, riding levels, size, performance, equipment slots and handling
+test PerformanceProfile_should_reduce_speed_when_same_hull_has_heavier_load
+test PerformanceProfile_should_change_ground_track_when_cross_current_strength_changes

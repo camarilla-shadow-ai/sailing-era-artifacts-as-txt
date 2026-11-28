@@ -1,0 +1,303 @@
+title Home production
+status undone
+depends server.estate.quarters, server.production.execute-recipe
+identity 00240 server.crew.home-production
+fact An aide waiting at home can produce an assigned recipe when real time crosses midnight. [1]
+fact Home production takes ingredients from farm storage, then home storage, then the product store. Completed items go to the product store. Its limits are ten kinds and 5000 per stack of consumables or trade goods. [2] [3]
+rule Reserve an available home aide and choose an eligible home recipe and daily quantity. At the world's configured midnight settle up to the ordered quantity, the aide daily limit and available materials in source order. Stop on cancellation, shortage or full store. If a final successful yield overflows a stack, discard only its excess. Use one settlement per aide and date.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Adjutant/Sidejob, #c149811a
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Adjutant/Sidejob, #tff01843
+data Evidence 3 = gvo.2026-11-26.sqlite3 / page.title=Adjutant/Sidejob, #fe308de4
+data Evidence 4 = gvo.2026-11-26.sqlite3 / page.title=Adjutant/Sidejob, #y5f3136a
+data Begin = Japanese wiki / Adjutant/Sidejob  |  Records 15
+data Section = Adjutant/Sidejob
+data Top of the hour>/>Aides>Adjutant>Home production
+data Section = Home production [#gd02a6c2]
+data #include(Adjutant/Contents,notitle)
+data Section = The summary [#c149811a]
+data -Quarters>Apartment apartment production“Home production”So we're going to add this. ~
+data I'm going to tell the deputy director how to make it, In real time 0 The product will be finished at a time-out stage.
+data Section = Production [#tff01843]
+data -Unless one of the following is met:, And the same thing happens to our home production.
+data --“We're not producing at home”Run
+data --The maximum amount of items that can be stored in the production inventory is reached
+data --We're running out of materials for production
+data -And then the next day, we're going to have a lot of stuff 0 It's going to slow down over time, If you're missing something,, And we're going to see a decrease in production, We can't produce it.
+data -The materials used to make it, And we're going to use it in the following order.
+data ++Private farm storage
+data ++Home Storage
+data ++Production inventory
+data -Same as home production, And it's very successful.
+data Section = 1 Maximum production times per day [#y5f3136a]
+data -1 The maximum number of production times per day, The base values are set according to the total value of the properties(It's the biggest 6 times).
+data -But.., If we have a production subsidy,, And that's the number of times they do it 2 It's going to double.
+data --%%The number of times a person is given the production skills he or she has 2 It doesn't work twice as well. %%Item“Captain's Secret Log”In addition to production assistance skills, It's not a problem 2 It's going to have double effect.
+data ---For example,, So, what is the total value of a property? 600 nor, If we can get some sort of casting aid, It's a cast 1 The maximum number of production times per day, 10 times per day.
+data Section = Production inventory [#fe308de4]
+data -The product that you produce in your own home, All of this goes into the production warehouse.
+data -We've got a production inventory, 10 It's a great way to store items.
+data -And that's what we do 1 It's sort of like that 5,000 It can hold up to one.
+data -1 If the maximum capacity for storage in a production stage is reached,, And if you exceed the limit, it's destroyed.
+data Section = The rank of the deputy's production skills [#n7fc9706]
+data -And that's what I want to do, The base values are set according to the total value of the properties(It's the biggest R12).
+data -But.., Productive skills+1 If you have one, Rank for that skill+5 naval-volley.
+data -Calculation of the production skills of deputy officers:The total value of the property/6=Skill level
+data |~The total value of the property|~Rank|h
+data |RIGHT:||c
+data |0~119|R1|
+data |120~179|R2|
+data |180~239|R3|
+data |240~299|R4|
+data |300~359|R5|
+data |360~419|R6|
+data |420~479|R7|
+data |480~539|R8|
+data |540~599|R9|
+data |600~659|R10|
+data |660~719|R11|
+data |720|R12|
+data -For example,, So, what is the total value of a property? 600 nor, Casting+1 So you're casting it R15 It's going to be.
+data Section = Recommended Deputy [#x1c28f51]
+data R15 This is the most common type of home production~
+data |~The production system|~Aides|h
+data |Cooking|Claudia, Silvia|
+data |Sewing|Hans|
+data |Casting|Valery, Giulio, Igor, Viktor|
+data |Storage|Fernando, Cardina|
+data |Handicrafts|Uriel, Urbain, Bernhard|
+data Section = The recipe shown [#Recipe]
+data There's a condition for the recipe.
+data -The characters of today, I'm not sure if this is the best way to do it.
+data -The characters of today, I'm not sure if you have the production skills that are required for a recipe.
+data -Or a deputy who's trying to produce at home, production commission skill.
+data (If you have the production skills,, Not all recipes are listed. %%But.., If you've ever had a character who has achieved the production skills that they need in the past,%%, No current skills, %%Production is going on0At the time, you can change your job in a preferential position, And that's not the same thing as a boost, even if you don't have a production skills ranking%%, It'll make it possible to produce. )
+data -The world clock is a specific time(The name of the Chrono Quest OK)There are recipes that require it.
+data Section = It's a recipe that can be produced [#r853c639]
+data +The ingredients that are prescribed in the recipe, Private Farm>Privatefarm Storage cabinet, Home Storage, It's in one of our production inventory.
+data +The rank of relevant production skills that the deputy has meets the rank needed for production.
+data Section = The recipe for the cooking system [#cooking]
+data |~The recipe|~Manufacturing|~Rank|~The number|~Materials|~Notes|h
+data |~The recipe|~Manufacturing|~Rank|~The number|~Materials|~Notes|f
+data ||CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|c
+data |Mass produce flour|Flour|1|50|Wheat 25||
+data |Mass produce cheese|Cheese|2|45|Milk 15 / Salt 15||
+data |Mass produce milk|Milk|2|50|Cattle 25||
+data |Mass produce chicken|Poultry|3|50|Chicken 50||
+data |Mass produce beef|Beef|3|50|Cattle 50||
+data |Mass produce pork|Pork|3|50|Pigs 50||
+data |Mass mutton production|Lamb|3|50|Sheep 50||
+data |Dried cheese&COLOR(red){new!};|Airag|3|100|Milk 50|Required:Who knows the time(14 century)|
+data |Beef preservation&COLOR(red){new!};|Borts|3|100|Beef 50|Required:Who knows the time(14 century)|
+data |Chopping up fresh veg|Cut Vegetables|4|12|Turnips 5 / Sweet Potatoes 2 / Carrots 3||
+data |Steamed pork dumpling&COLOR(red){new!};|Buuz|4|100|Flour 50 / Pork 50|Required:Who knows the time(14 century)|
+data |Carving up meat|Meat Chunks|5|12|Chicken 2 / Wild Rabbits 1||
+data |Fresh cut fruit|Cut Fruits|5|12|Mangoes 2 / Bananas 2 / Papayas 1||
+data |Blood sausage&COLOR(red){new!};|Blood Sausage|5|60|Sheep 30 / Garlic 30 / Thyme 30|Required:Who knows the time(14 century)|
+data |Mongolian fried food&COLOR(red){new!};|Khuushuur|6|100|Beef 50 / Vegetable Oil 50 / Flour 50|Required:Who knows the time(14 century)|
+data |Dried Beef Soup&COLOR(red){new!};|Dried Beef Soup|6|100|Beef 50 / Onions 50 / Salt 50|Required:Who knows the time(14 century)|
+data |Mongolian fried bread&COLOR(red){new!};|Mongolian Fried Bread|6|80|Milk 40 / Sugar 80 / Flour 40|Required:Who knows the time(14 century)|
+data |Shelled feed recipe|Peeled Seeds|7|12|Barley 3 / Wild Oats 3 / Wheat 3||
+data |Mongolian noodle dish&COLOR(red){new!};|Tsuivan|7|100|Flour 50 / Beef 50 / Potatoes 50|Required:Who knows the time(14 century)|
+data |Lamb noodles&COLOR(red){new!};|Guriltai Shul|8|90|Lamb 60 / Flour 60 / Onions 30|Required:Who knows the time(14 century)|
+data |Lamb soup&COLOR(red){new!};|Goulash|8|90|Lard 30 / Lamb 30 / Oregano 30|Required:Who knows the time(14 century)|
+data |Mixed food recipe|Mixed Food|9|8|Peeled Seeds 3 / Berries 5 / Peanuts 5||
+data |Tropical food recipe|Tropical Food|9|8|Cut Fruits 2 / Berries 5 / Peanuts 5||
+data |Salt boiled lamb&COLOR(red){new!};|Chanasan Mah|9|80|Lamb 40 / Salt 80 / Oregano 40|Required:Who knows the time(14 century)|
+data |Liquid food recipe|Liquid Food|10|8|Meat Chunks 2 / Cut Fruits 2 / Eggs 5||
+data |Cooked lamb and veggies&COLOR(red){new!};|Khorkhog|10|75|Lamb 25 / Onions 50 / Carrots 50|Required:Who knows the time(14 century)|
+data |Salt marinated lamb&COLOR(red){new!};|Boodog|10|90|Goats 30 / Salt 60|Required:Who knows the time(14 century)|
+data |Making Afternoon Tea Set|Afternoon Tea Set|10|8|Fondant Mille Crepes 10 / Macaron 10 / Black Tea 10|Required:Who knows the time(18 century-3)|
+data |Mass produce food for Navigator&COLOR(red){new!};|Fisherman's Snacks|10|50|Fava Bean Soup 50 / Muffins 50 / Salmon Meuniere 50||
+data |Mass produce food for Lookout&COLOR(red){new!};|Country Stew Set|10|50|Bouillabaisse 50 / Boule 50 / Lamb and Turnip 50||
+data |Mass produce food for Paymaster&COLOR(red){new!};|with seafood marinade 2 Bread of sorts|10|50|Almond Biscuits / Rye Bread with Raisins 50 / Shrimp Marinade 50||
+data |Mass produce food for Store Keeper&COLOR(red){new!};|Pie and Fruit Tray Set|10|50|Lentil and Bacon Soup 50 / Meat Pie 50 / Assorted Fruits 50||
+data |Mass produce food for Lieutenant&COLOR(red){new!};|Chunky Stew|10|50|Rye Bread with Raisins 50 / Mahashi 50 / Lamb and Turnip 50||
+data |Mass produce food for Surgeon&COLOR(red){new!};|Healthy Cooking Set|10|50|Consomme Soup 50 / Bagel 50 / Portuguese Bouillabaisse 50||
+data |Fruit & veg mixed feed|Mixed feed(The vegetables)|12|8|Cut Vegetables 5 / Cut Fruits 2||
+data |Meat & seafood feed|Mixed feed(The meat)|12|8|Meat Chunks 2 / Fresh Fish 4||
+data |Fresh horse meat cuisine&COLOR(red){new!};|Horse Steak Tartar|12|90|Horses 30 / Eggs 60 / Salt 30|Required:Who knows the time(14 century)|
+data |Mass produce Tuna Steak&COLOR(red){new!};|Tuna Olive Steak|12|100|Tuna 50 / Olive Oil 50 / Salt 50||
+data |Livestock meat paste|Meat Balls|13|8|Meat Chunks 5||
+data |Cactus steak|Cactus Steak|14|3|Cactuses 2||
+data |Mass produce Salted Fish with Nuts&COLOR(red){new!};|Salted Fish with Nuts|14|150|Fish 150 / Berries 50||
+data |Bulk Production of Roasted Chicken with Garlic&COLOR(red){new!};|Roasted Chicken with Garlic|15|100|Poultry 100 / Garlic 100 / Brandy 100||
+data Section = The recipe for the sewing system [#p86fefe9]
+data |~The recipe|~Manufacturing|~Rank|~The number|~Materials|~Notes|h
+data |~The recipe|~Manufacturing|~Rank|~The number|~Materials|~Notes|f
+data ||CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|c
+data |Mass produce feathers|Feathers|1|50|Chicken 150||
+data |Mass produce wool|Wool|1|50|Sheep 150||
+data |Mass produce hemp cloth|Hemp Fabric|1|50|Hemp 150||
+data |Mass produce rawhide|Leather Cord|2|50|Leather 50||
+data |Mass produce woollen cloth|Woollen Fabric|3|50|Wool 100||
+data |Mass produce leather|Leather|4|50|Cattle 50||
+data |Mass produce cotton cloth|Cotton Fabric|5|50|Cotton 150||
+data |Mass produce Corduroy|Corduroy|5|50|Cotton 50 / Wool 50||
+data |Collect peacock feathers|Peacock Feathers|5|10|Peacock 10||
+data |Mass produce Embroidery Thread|Embroidery Thread|6|250|Silk Thread 200 / Sewing Set 50||
+data |Making an Escape Rope for Ruins|Escape Rope|6|30|Rope / Ariadne's Thread Ball 1|Required:Who knows the time(Myth)|
+data |Gold thread mass production|Gold Thread|7|250|Silk Thread 150 / Gold Dust 100||
+data |Mass production of peacock feathers|Peacock Feathers|7|100|Peacock 100||
+data |Mass produce fur|Fur|8|50|Goats 50||
+data |Mass produce silk cloth|Silk Cloth|8|50|Silk Thread 100||
+data |The sewing of ancient Cretan women's clothing|Cretan Pantaloni|9|1|Fine Dye 10 / Cotton Fabric 10 / Gold Thread 5|Required:Who knows the time(Myth)|
+data |Make fine velvet|Fine Velvet|10|1|Silk Thread 30 / Embroidery Thread 10||
+data |Make fine fur|Fine Fur|10|1|Goats 30 / Vegetable Oil 30||
+data |Fine feather craftsmanship|The finer of the peacock feathers(High school)|10|1|Peacock Feathers 30||
+data |Sewing Mycenaean Soldier's Clothes|Mycenaean Soldier's Clothes|10|1|Cotton Fabric 12 / Gold Thread 15 / Bronze 5|Required:Who knows the time(Myth)|
+data |Yuan Dynasty fur hat sewing recipe|Malgai|10|1|Fine Dye 5 / Fur 15 / Suede 3|Required:Who knows the time(14 century)|
+data |||||||
+data |Yuan Dynasty decorated hat sewing recipe|Janjin Malgai|11|1|Fine Dye 5 / Corduroy 30 / Embroidery Thread 20|Required:Who knows the time(14 century)|
+data |Make finest velvet|Exquisite Velvet|12|1|Silk Thread 45 / Embroidery Thread 15||
+data |Make finest fur|Exquisite Fur|12|1|Wild Rabbits 50 / Vegetable Oil 30||
+data |Finest feather craftsmanship|The finer of the peacock feathers(It's the best)|12|1|Peacock Feathers 50||
+data |Yuan Dynasty noblemen's attire sewing recipe|Ustei Deel|13|1|Exquisite Dye 10 / Silk Cloth 50 / Embroidery Thread 30|Required:Who knows the time(14 century)|
+data |Yuan Dynasty noblewomen's attire sewing recipe|Ustei Deel|13|1|Exquisite Dye 10 / Silk Cloth 50 / Jewellery 15|Required:Who knows the time(14 century)|
+data |Pirate's garish costume sewing recipe|Tortuga Pirates|13|1|Gold Thread 20 / Cotton Fabric 60 / Suede 20|Required:Who knows the time(17 century-4)|
+data |The production of high-end belbetes is massive|Fine Velvet|13|5|Silk Thread 150 / Embroidery Thread 50||
+data |Mass production of fine fur|Fine Fur|13|5|Goats 150 / Vegetable Oil 150||
+data |Mass production method of fine feather work|The finer of the peacock feathers(High school)|13|5|Peacock Feathers 150||
+data |Sewing Cowboy Clothes|Cowboy Clothes|13|1|Suede 15 / Fine Dye 10 / Leather Cord 25|Required:Who knows the time(19 century)|
+data |Making Babylonian Noble's Clothes&COLOR(red){new!};|Noble Tunic|13|1|Velvet 30 / Fine Dye 15 / Gold Thread 10|Required:Who knows the time(B.C.)|
+data |Russian noblemen's luxurious ensemble sewing|FERREZ&Half the caftan|14|1|Fine Fur 20 / Felt 50 / Goldwork 15|Required:Who knows the time(18 century-3)|
+data |Russian noblewomen's luxurious ensemble sewing|Sarafan|14|1|Fine Fur 20 / Felt 40 / Gold Thread 20|Required:Who knows the time(18 century-3)|
+data |Sewing Mexican Folk Clothes|Traditional Cowboy Clothes|14|1|Exquisite Dye 15 / Suede 15 / Embroidery Thread 15|Required:Who knows the time(19 century)|
+data |Sewing Male Gunslinger Clothes|Gunslinger's Wear|14|1|Suede 10 / Leather 25 / Shot 25|Required:Who knows the time(19 century)|
+data |Sewing Female Gunslinger Clothes|Gunslinger's Blouse|14|1|Suede 10 / Leather 35 / Shot 15|Required:Who knows the time(19 century)|
+data |Pirate dress sewing recipe|Buccaneer's Dress|15|1|Lace 30 / Satin 40 / Suede 20|Required:Who knows the time(17 century-4)|
+data |The largest production of Belbet|Exquisite Velvet|15|5|Silk Thread 225 / Embroidery Thread 75||
+data |Mass production of exquisite fur|Exquisite Fur|15|5|Wild Rabbits 250 / Vegetable Oil 150||
+data |Mass production method of exquisite feather work|The finer of the peacock feathers(It's the best)|15|5|Peacock Feathers 250||
+data Section = The recipe for casting [#q623261b]
+data |~The recipe|~Manufacturing|~Rank|~The number|~Materials|~Notes|h
+data |~The recipe|~Manufacturing|~Rank|~The number|~Materials|~Notes|f
+data ||CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|c
+data |Make carpentry tools|Carpentry Tools|1|2|Lumber 1||
+data |Mass produce iron|Iron|5|50|Iron Ore 50||
+data |Mass produce cannonballs|Cannon Shot|5|50|Iron 100 / Coal 100||
+data |Mass produce Copper|Copper|5|50|Copper Ore 50||
+data |Mass produce steel|Steel|6|50|Iron Ore 50 / Graphite 50||
+data |Mass produce bronze|Bronze|7|50|Copper Ore 25 / Tin Ore 25||
+data |Making an Ancient Cretan Helmet|Round Crest|8|1|Copper 15 / Felt 10 / Leather 5|Required:Who knows the time(Myth)|
+data |Making Babylonian Helmet&COLOR(red){new!};|Babylonian Soldier's Helmet|8|1|Pure Iron Sheet 5 / Iron 25|Required:Who knows the time(B.C.)|
+data |Mass produce Muskets|Muskets|9|100|Coal 100 / Iron 150 / Steel 50||
+data |Making an Ancient Greek Sword| Harpe|9|1|Bronze 20 / Iron 15|Required:Who knows the time(Myth)|
+data |Making Babylonian Foot-soldier's Weapon&COLOR(red){new!};|Babylonian Foot Soldier's Spear|9|1|Pure Iron Sheet 10 / Iron 20|Required:Who knows the time(B.C.)|
+data |Make pure sheet iron|Pure Iron Sheet|10|1|Iron Ore 50 / Coal 25||
+data |Making Babylonian Soldier's Costume&COLOR(red){new!};|Babylonian Soldier's Outfit|10|1|Pure Iron Sheet 10 / Cotton Fabric 30 / Leather 15|Required:Who knows the time(B.C.)|
+data |Mass produce cannons|Cannon|11|20|Iron 80 / Coal 80||
+data |Make reinforced steel|Improved Steel Sheet|12|1|Iron Ore 30 / Green Ore 30||
+data |Mass production method of master's smithy tools|Master's Smithy Tools|12|5|Boulders 100 / Blue Ore 100 / Spring Water 150||
+data |Yuan Dynasty helmet casting recipe|Mongolian Helmet|12|1|Steel 20 / Woollen Fabric 10 / Suede 5|Required:Who knows the time(14 century)|
+data |Mass production of pure iron sheets|Pure Iron Sheet|13|5|Iron Ore 250 / Coal 125||
+data |Making Pioneer Rifles|Western Rifle|13|1|Pure Iron Sheet 5 / Shot 15 / Steel 5|Required:Who knows the time(19 century)|
+data |Mass produce Master Craftsman's Carpentry Tools|Master Craftsman's Carpentry Tools|14|50|Lumber 50 / Iron 50 / White Ore 50||
+data |Yuan Dynasty Armor casting recipe|Mongolian Armour|14|1|Steel 40 / Fur, Woollen Fabric 10 / Suede 20|Required:Who knows the time(14 century)|
+data |The hyperbaric cannon 16 gun ports|The hyperbaric cannon 16 gun ports|15|1|Bronze 83 / Steel 83 / Cannon Shot 43||
+data |The cannon 16 gun ports|The cannon 16 gun ports|15|1|Cannon 48 / Steel 48 / Cannon Shot 54||
+data |Method for master craftsman's carpentry tools|Legendary Craftsman's Carpentry Tools|15|1|Lumber 10 / Steel 10 / Master Craftsman's Carpentry Tools 5||
+data |Mass production of improved steel sheets|Improved Steel Sheet|15|5|Iron Ore 150 / Green Ore 150 / ||
+data |NP legendary craftsman's carpentry tools|Legendary Craftsman's Carpentry Tools|15|20|Lumber 200 / Steel 200 / Master Craftsman's Carpentry Tools 100|Required:Who knows the time(17 century-1)|
+data Section = The recipe for the maintenance system [#l1af5b28]
+data |~The recipe|~Manufacturing|~Rank|~The number|~Materials|~Notes|h
+data |~The recipe|~Manufacturing|~Rank|~The number|~Materials|~Notes|f
+data ||CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|c
+data |Mass produce fish meat|Fish|1|50|Sardine 50||
+data |Mass produce raisins|Raisins|1|50|Berries 100||
+data |Process hay|Hay|4|12|Common Grass 20||
+data |Preserving seafood|Fresh Fish|5|8|Horse Mackerel 3 / Spear Squid 3||
+data |How to keep it bright(Mice)|They're a live feed(Mice)|7|8|Mice 2||
+data |How to keep it bright(Crickets)|They're a live feed(Crickets)|7|8|Crickets 2||
+data |How to keep it bright(Ants)|They're a live feed(Ants)|7|8|Ants 2||
+data |How to keep it bright(Earthworms)|They're a live feed(Earthworms)|7|8|Earthworms 2||
+data |Fodder recipe|Provender|8|8|Hay 1 / Wild Oats 5 / Carrots 2||
+data |Make tanned leather|Suede|8|1|Leather 20 / Resin 20||
+data |The selection of good leaves(Eucalyptus)|Eucalyptus Leaves|9|8|Eucalyptus 3||
+data |Raising seafood|Live Fish|10|3|Sardine 3 / Octopus 2 / Shrimp 1||
+data |Raising feed insects|Mixed feed(Insects)|10|3|They're a live feed(Crickets)1 / They're a live feed(Ants)1 / They're a live feed(Earthworms)1||
+data |Make fine dye|Fine Dye|10|1|Large Leaves 30||
+data |||||||
+data |Luxury bait recipe|Luxury Fishing Bait|11|1|Bait 1 / Earthworms 1 / Crickets 1||
+data |Mass production of suede|Suede|11|10|Leather 200 / Resin 200||
+data |Make finest dye|Exquisite Dye|12|1|Large Leaves 50||
+data |Mass production of fine dye|Fine Dye|13|5|Large Leaves 150||
+data |The selection of good leaves(Bamboo)|Bamboo Leaf|14|15|Bamboo 1||
+data |Mass production of exquisite dye|Exquisite Dye|15|5|Large Leaves 250||
+data Section = The recipe for the craftsmanship system [#fca1ca1a]
+data |~The recipe|~Manufacturing|~Rank|~The number|~Materials|~Notes|h
+data |~The recipe|~Manufacturing|~Rank|~The number|~Materials|~Notes|f
+data ||CENTER:|CENTER:|CENTER:|CENTER:|CENTER:|c
+data |Small Ship Blueprint: Part|Small Ship Blueprint: Part|1|1|Small Ship Blueprint: Piece 100||
+data |Small Ship Blueprint|Small Ship Blueprint|1|1|Small Ship Blueprint: Part 100||
+data |Medium Ship Blueprint: Part|Medium Ship Blueprint: Part|1|1|Medium Ship Blueprint: Piece 100||
+data |Medium Ship Blueprint|Medium Ship Blueprint|1|1|Medium Ship Blueprint: Part 100||
+data |Large Ship Blueprint: Part|Large Ship Blueprint: Part|1|1|Large Ship Blueprint: Piece 100||
+data |Large Ship Blueprint|Large Ship Blueprint|1|1|Large Ship Blueprint: Part 100||
+data |Mass produce olive oil|Olive Oil|1|50|Olives 50||
+data |Mass produce lumber|Lumber|1|50|Logs 150||
+data |Mass produce sugar|Sugar|2|50|Sugar Cane 150||
+data |Mass produce wine|Wine|3|50|Raisins 50||
+data |Mass produce brandy|Brandy|4|50|Wine 100||
+data |Mass production of paper(Hemp)|Paper|4|50|Hemp 150||
+data |Mass produce veg oil|Vegetable Oil|5|10|Common Grass 100||
+data |Mass produce Western Books|Western Books|5|50|Paper 100||
+data |Mass production of paper(Sisal)|Paper|6|50|Sisal 200||
+data |Mass produce Rum|Rum|7|100|Sugar Cane 200||
+data |Making Aide Adventure Logbook|The Deputy's navigation log(Adventure)|7|1|The Deputy's navigation records(Adventure)3||
+data |Making Aide Trade Logbook|The Deputy's navigation log(Trade)|7|1|The Deputy's navigation records(Trade)3||
+data |Making Aide Battle Logbook|The Deputy's navigation log(Battle)|7|1|The Deputy's navigation records(Battle)3||
+data |Making Babylonian Military Boots|Babylonian Soldier's Boots|7|1|Suede 10 / Cotton Fabric 10 / Leather Cord 5|Required:Who knows the time(B.C.)|
+data |Making a Mycenaean Soldier's Shin Guard|Mycenaean Soldier's Shin Guard|7|1|Suede 12 / Leather Cord 7 / Bronze 5|Required:Who knows the time(Myth)|
+data |Mass produce Sherry|Sherry|8|150|Brandy 50 / Raisins 50||
+data |Making Aide Adventure Secrets|The Deputy's navigation is excellent(Adventure)|10|10|The Deputy's navigation log(Adventure)20||
+data |Making Aide Trade Secrets|The Deputy's navigation is excellent(Trade)|10|10|The Deputy's navigation log(Trade)20||
+data |Making Aide Battle Secrets|The Deputy's navigation is excellent(Battle)|10|10|The Deputy's navigation log(Battle)20||
+data |Producing ploughs|Reserve Spade|10|1|Suede 5 / Iron 30 / Lumber 30|Required:Who knows the time(18 century-3)?|
+data |Make digging mittens|Reserve Mining Mittens|10|1|Suede 5 / Leather 30 / Fur 30|Required:Who knows the time(18 century-3)?|
+data |Producing fishing gear|Reserve Fishing Rod|10|1|Suede 5 / Logs 30 / Bait 30|Required:Who knows the time(18 century-3)?|
+data |Producing brushes|Reserve Brush|10|1|Suede 5 / Logs 30 / Goats 10|Required:Who knows the time(18 century-3)?|
+data |Crafting Hunting Horns|Hunting Horn|10|1|Brass 35 / Suede 10 / Lead 40|Required:Who knows the time(16 century-5)?|
+data |Making Bagpipes|Bagpipes|10|1|Suede 10 / Lumber 6 / Ivory 5|Required:Who knows the time(16 century-5)?|
+data |Crafting hand turned Violins|Hurdy Gurdy|10|1|Ebony 40 / Sheep 1 / Resin 30|Required:Who knows the time(16 century-5)?|
+data |Making Large Lutes|Theorbo|10|1|Logs 50 / Sheep 1 / Resin 30|Required:Who knows the time(16 century-5)?|
+data |Make fine rubies|Fine Ruby|10|1|Red Ore 30||
+data |Smoke producing agent|Smoke Ball|10|4|Saltpetre 200 / Sugar 200 / Mortar 5||
+data |Russian leather boots recipe|Russian Boots|10|1|Suede 10 / Leather Cord 20|Required:Who knows the time(18 century-3)|
+data |Making Work Boots|Work Boots|10|1|Suede 5 / Cotton Fabric 10 / Leather Cord 10|Required:Who knows the time(19 century)|
+data |Making Amethyst Brooch|High-grade Amethyst Brooch / (Durability 30 Formality 40 Jewellry Trading+1 Sociability+1 Total fame required 5000)|10|1|High-grade Amethyst 50 / Highest-grade Amethyst 10 / Gold 3||
+data |Making Amethyst Ring|High-grade Amethyst Ring / Appraisal+1 Sociability+1|10|1|High-grade Amethyst 50 / Highest-grade Amethyst 5 / Gold 3||
+data |Making Emerald Brooch|High-grade Sapphire Brooch / (Durability 30 Formality 40 Jewellry Trading+1 Persuasion+1 Total fame required 5000)|10|1|High-grade Emerald 50 / Highest-grade Emerald 10 / Gold 3||
+data |Making Emerald Ring|High-grade Emerald Ring / Appraisal+1 Persuasion+1|10|1|High-grade Emerald 50 / Highest-grade Emerald 5 / Gold 3||
+data |Making Garnet Brooch|High-grade Garnet Brooch / (Durability 30 Formality 40 Jewellry Trading+1 Caution+1 Total fame required 5000)|10|1|High-grade Garnet 50 / Highest-grade Garnet 10 / Gold 3||
+data |Making Garnet Ring|High-grade Garnet Ring / Appraisal+1 Caution+1|10|1|High-grade Garnet 50 / Highest-grade Garnet 5 / Gold 3||
+data |Making Sapphire Brooch|High-grade Sapphire Brooch / (Durability 30 Formality 40 Jewellry Trading+1 Provisions+1 Total fame required 5000)|10|1|High-grade Sapphire 50 / Highest-grade Sapphire 10 / Gold 3||
+data |Making Sapphire Ring|A high-class sapphire ring / |10|1|High-grade Sapphire 50 / Highest-grade Sapphire 5 / Gold 3||
+data |Making Diamond Brooch|It's a high-end diamond brush / (Durability 30 Formality 40 Jewellry Trading+1 Accounts+1 Total fame required 5000)|10|1|High-grade Diamond 50 / Highest-grade Diamond 10 / Gold 3||
+data |Making Diamond Ring|High-grade Diamond Ring / (Durability 30 Formality 40 Appraisal+1 Accounts+1 Total fame required 5000)|10|1|High-grade Diamond 50 / Highest-grade Diamond 5 / Gold 3||
+data |Making Babylonian Noble's Hat|Diadem|11|1|Silver 20 / Jewellery 5|Required:Who knows the time(B.C.)|
+data |Making an Ancient Cretan Crown|Peacock Feather Crown|11|1|Woollen Fabric 15 / Goldwork 5 / Peacock Feathers 5|Required:Who knows the time(Myth)|
+data |Yuan Dynasty leather boots sewing recipe|Gutal Boots|11|1|Fine Dye 10 / Cotton Fabric 15 / Suede 15|Required:Who knows the time(14 century)|
+data |How to make fancy pirate boots|Pirate's Boots|11|1|Suede 10 / Gold Thread 15 / Fine Dye 5|Required:Who knows the time(17 century-4)|
+data |Making Boots with Spurs|Cowboy Boots|11|1|Suede 10 / Leather Cord 15 / Steel 5|Required:Who knows the time(19 century) / It's possible to change colors(3 It's colorful)|
+data |Making Mexican Folk Boots|Mexican Boots|11|1|Fine Dye 10 / Suede 5 / Embroidery Thread 5|Required:Who knows the time(19 century) / It's possible to change colors(3 It's colorful)|
+data |Make finest rubies|Exquisite Ruby|12|1|Red Ore 50||
+data |Making a Sacred Tree|Athena's Tree|12|1|Greek Goddess Amulet 1 / Daedalus's Tool Box 2|Required:Who knows the time(Myth)|
+data |Sewing Mexican Folk Hats|Mexican Sombrero|12|1|Fine Dye 15 / Suede 5 / Embroidery Thread 5|Required:Who knows the time(19 century) / It's possible to change colors(3 It's colorful)|
+data |Mass production method of fine ruby|Fine Ruby|13|5|Red Ore 150||
+data |Making Babylonian King's Crown|Babylonian Crown|13|1|Gold 20 / Goldwork 10|Required:Who knows the time(B.C.)|
+data |Making a Mysterious Feather|Pegasus Feather|13|1|Athena's Tree 1 / Icarus' feathers 2|Required:Who knows the time(Myth)|
+data |It's a skillful bookshelf 5 Expansion of paragraphs|Skill Bookshelf 5 It's a point|14|1|Processed Lumber 1 / Metal Work 1 / Skill Bookshelf 4 It's a point 1||
+data |Sculpting the Sea Gods|Poseidon|15|1|Lumber 30 / Marble 8 / Coral 10||
+data |Mass production method of exquisite ruby|Exquisite Ruby|15|5|Red Ore 250||
+data |Production of smoke bomb of retreat|Smoke Bomb of Retreat|15|1|Smoke Ball 10 / Gunpowder 10 / Steel 30||
+data End = Japanese wiki / Adjutant/Sidejob
+ref [1] artifacts.014.crew/home-production.txt | Japanese wiki / Adjutant/Sidejob / page.title=Adjutant/Sidejob, #c149811a
+ref [2] artifacts.014.crew/home-production.txt | Japanese wiki / Adjutant/Sidejob / page.title=Adjutant/Sidejob, #tff01843
+ref [3] artifacts.014.crew/home-production.txt | Japanese wiki / Adjutant/Sidejob / page.title=Adjutant/Sidejob, #fe308de4
+ref [4] artifacts.014.crew/home-production.txt | Japanese wiki / Adjutant/Sidejob / page.title=Adjutant/Sidejob, #y5f3136a
+test HomeProduction_should_complete_batch_when_midnight_passes
+test HomeProduction_should_stop_without_consumption_when_storage_is_full
+test HomeProduction_should_use_farm_first_when_multiple_stores_have_inputs
+test HomeProduction_should_discard_only_final_excess_when_stack_reaches_5000
+test HomeProduction_should_deliver_once_when_midnight_settlement_retries

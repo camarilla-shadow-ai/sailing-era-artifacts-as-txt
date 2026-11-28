@@ -1,0 +1,14 @@
+title Follow course
+status undone
+depends server.fleet.membership, server.voyage.sailing-leg
+identity 00118 server.fleet.follow-course
+fact The English guide identifies a player fleet as a party. [1]
+fact The English party guide allows following the admiral when visible on the member map. [2]
+rule A member may follow the leader while both are afloat in the same sea and within the configured range. Advance using the follower's sailing limits. Manual steering, port entry or loss of leader cancels following.
+data Evidence 1 = pages.sqlite3 / page.title=Fleets and Companies, revision 117326
+data Evidence 2 = pages.sqlite3 / page.title=Party System, revision 99957
+ref [1] artifacts.020.fleets/membership.txt | English wiki / Fleets and Companies / page.title=Fleets and Companies, revision 117326
+ref [2] artifacts.020.fleets/membership.txt | English wiki / Party System / page.title=Party System, revision 99957
+test FollowCourse_should_track_leader_when_follow_is_active
+test FollowCourse_should_cancel_follow_when_member_steers
+test FollowCourse_should_cancel_follow_when_leader_docks

@@ -1,0 +1,11 @@
+title Sea boundary
+status undone
+depends shared.world.port-position
+identity 00108 server.world.sea-boundary
+fact Hudson Strait has north 1536, west 12800, south 2048 and east 13312, with wave and current ratings of 7. [1]
+rule Resolve a ship position against verified sea rectangles. Include north and west edges and exclude south and east. Split a longitude interval at the chart seam if it wraps. Expose the ratings separately from current direction and speed.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / sea.id=242653, boundary,wave,seacurrent
+ref [1] artifacts.024.navigation/sea.nojoy.txt | Sea regions (Nojoy / sea) / sea.id=242653, boundary,wave,seacurrent
+test SeaBoundary_should_assign_hudson_strait_when_on_northwest_corner
+test SeaBoundary_should_exclude_hudson_strait_when_on_east_edge
+test SeaBoundary_should_match_wrapped_area_when_longitude_crosses_seam

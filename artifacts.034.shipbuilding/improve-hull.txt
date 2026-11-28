@@ -1,0 +1,314 @@
+title Improve hull
+status undone
+depends server.ship.fit-equipment, server.shipyard.place-order
+identity 00121 server.shipyard.improve-hull
+fact The processed rope record lists a durability improvement range of 10 to 30. [1]
+rule Check an owned hull, allowed improvement count and compatible selected material at the yard. Consume the material and apply a server-selected value within its configured range, capped by hull limit. Reject a hull already at its improvement limit.
+rule At a qualifying yard fit two to four compatible parts across main sail, gunport and two armament slots. Check the ship-specific investment, rank and remaining count. Increase the required rank by one per subsequent star using the hull start row. Apply the signed per-part stat ranges and discrete increments, recognize matching optional skills, and retain the result for replay. The planner averages describe previews. Negative part tradeoffs remain possible during FS improvement.
+rule Calculate effective signed gains against installed value, current handling allowance and size cap. Preserve installed excess for later handling growth. Check sailing versus rowing, panel multipliers and size restrictions. Reject cash-only performance inputs before a debit or an improvement roll.
+rule Quote 15 percent of the ship base price times the current material and capacity adjustment coefficients. A replacement panel affects the price of the following improvement. Restore lost maximum durability upon improvement.
+rule Read the ten signed ranges in durability, fore-and-aft sail, square sail, rowing, turn, wave, armour, cabin, guns and hold order. A source recipe naming a particular structural hull explicitly permits it on that vessel even where the planner generic size mask disagrees. For authored parts with zero ranges the component performs its recipe function without a random stat bonus.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / shipmaterial.id=8768, durability,material_type
+data Evidence 2 = source.03.04-resarmaments.f59b526dfcb8.js / 85 keyed entries, 022000560 Admiral's Cabin, string ID retained
+data Evidence 3 = gvo.2026-11-26.sqlite3 / page.title=Ship/Custom, #b31ee817
+data Evidence 4 = gvo.2026-11-26.sqlite3 / page.title=Ship/FreeStyle, #TuneUp
+data Evidence 5 = gvo.2026-11-26.sqlite3 / page.title=Ship/FreeStyle/ShipParts/Performance
+data Evidence 6 = source.03.01-ship-building.4049be87892b.zip / src/StoreResolve.js, get_iranges, get_iaverages, get_paneling and resolve
+data Begin = Japanese wiki / Ship/FreeStyle/ShipParts/Performance  |  Records 15
+data Section = Ship/FreeStyle/ShipParts/Performance
+data #freeze
+data Top of the hour>/>Ship>Ship>Special Shipbuilding(Free style)>Ship/FreeStyle>It's a performance enhancing material
+data Section = It's a performance enhancing material [#c36c2aa7]
+data #Contents
+data -Ship>Ship - Port of ship handling(Europe>Ship/Shop/Outside of Europe>Ship/Shop2) - Shipbuilding and repair>Ship/Shipbuilding Dock>Colony#dock - About the speed>Ship/ShipSpeed
+data -Data from the ship>Ship#data - A ship for adventure>Ship/Adventure Trade ships>Ship/Merchant Sea vessels>Ship/Soldier It's only data NPC It's a private boat>Ship#npc
+data -Ship Rebuild>Ship/Rebuild
+data -Special Shipbuilding(Free style)>Ship/FreeStyle - It's a performance enhancing material>Ship/FreeStyle/ShipParts/Performance The material items>Ship/FreeStyle/ShipParts • List of related cities>Ship/FreeStyle/Town Optional skills, ship-specific skills>Ship/FreeStyle/ShipSkill
+data --FS New and enhanced response tables
+data ---It's for adventure(Small>Ship/FreeStyle/AdventureS Medium size>Ship/FreeStyle/AdventureM - It's big>Ship/FreeStyle/AdventureL1(Clipper scooter>Ship/FreeStyle/AdventureL3)(East Asia>Ship/FreeStyle/AdventureL2))
+data ---It's for trade(Small>Ship/FreeStyle/MerchantS Medium size>Ship/FreeStyle/MerchantM - It's big>Ship/FreeStyle/MerchantL1(Clipper scooter>Ship/FreeStyle/MerchantL3)(East Asia>Ship/FreeStyle/MerchantL2))
+data ---For the Navy(Small>Ship/FreeStyle/SoldierS Medium size>Ship/FreeStyle/SoldierM - It's big>Ship/FreeStyle/SoldierL1(Jebec Kebec>Ship/FreeStyle/SoldierL3)(The boat>Ship/FreeStyle/SoldierL2))
+data -Ship Parts - Cannon>ShipItem/Cannon (Ordinary rounds, two rounds>ShipItem/Cannon/normal_double_shot Special warhead>ShipItem/Cannon/special_shot - Captain and tail gun>ShipItem/Cannon#SternCanon The world's greatest artists>ShipItem/Cannon2) Additional armour>ShipItem/Armor - The auxiliary sails>ShipItem/Sail Special Forces>ShipItem/Special The statue of the ship's captain>ShipItem/Figurehead The coat of arms>ShipItem/Arms
+data -The Age of Sailing DB Shipbuilding DB>https://gvdb.mydns.jp/db/module/ShipBuild/action/DefaultIndex - It's a shipbuilding simulator>gvdb:shipbuild_sim / FS It's a shipbuilding simulator>gvdb:ship_freestyle
+data -It's an old specialty ship(Joint building)>JointBuild
+data Section = The summary [#j6e26c3c]
+data -This page is a transcript.
+data -FS And we're going to use the materials that are used in shipbuilding, And we've put it together separately for enhancement.
+data --We're looking for corrections and suggestions.
+data -And the way we make all sorts of materials is material items>Ship/FreeStyle/ShipParts It's there.
+data --The current format is:, Material type>Ship size>Ship type>So, what's the probability of a decrease?.
+data Section = Durability [#f80c5c23]
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|h
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|f
+data |BGCOLOR(#EEEEDD):SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|c
+data |Small Flush Deck Style Hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Small|+10~+30||||||||||
+data ||||||||||||||||
+data |Medium Flush Deck Style Hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Medium|+20~+40||||||||||
+data |E. Asian Standard Hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Medium|+40~+60||||0~+1||||||
+data |Commander's Medium Flush Deck Style Hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Medium|+40~+60||||||0~+2||||
+data |For the officers 2 Scale deck-type medium hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Medium|+50~+70||||||0~+2||||
+data |2 Scale deck-type medium hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Medium|+40~+60||||&color(#cc0000){-1~0};||||||
+data |3 Scale deck-type medium hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Medium|+40~+60||||&color(#cc0000){-1~0};||0~+1||||
+data |Medium Row Boat|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Medium|+20~+40||||||||||
+data |Commander's Medium Row Boat|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Medium|+40~+60|||+1~+3|||0~+2||||
+data ||||||||||||||||
+data |Large Flush Deck Style Hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+40~+60||||||||||
+data |Public use 2 deck large hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||||0~+2||||
+data |It's custom made 2 deck large hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||0~+2||0~+2||||
+data |Public use 3 deck large hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||||+1~+3||||
+data |E. Asian Heavy Hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||0~+2||||||
+data |Modified E. Asian Heavy Hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||+1~+3||||||
+data |Improved E. Asian Heavy Hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||+1~+3||||||
+data |2 deck large hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||&color(#cc0000){-2~0};||||||
+data |3 deck large hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||&color(#cc0000){-2~0};||+1~+3||||
+data |Large Row Boat|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+40~+60||||||||||
+data |Official Large Row Boat|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+40~+60|||+1~+3|||0~+1||||
+data |It's a big one 2 A ship of the line|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+60~+80|||+5~+7|||0~+2||||
+data |It's a big one 3 A ship of the line|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+60~+80|||+7~+9|||+1~+2||||
+data |Modified E. Asian Large Row Boat|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+60~+80|||+3~+5|||||||
+data |Large 2 A ship of the line|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+60~+80|||+5~+7|&color(#cc0000){-1~0};||||||
+data |Large 3 A ship of the line|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+60~+80|||+7~+9|&color(#cc0000){-2~0};||||||
+data ||||||||||||||||
+data |General Small Enhanced Plating|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Small|+10~+30||||||||||
+data |General Medium Enhanced Plating|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Medium|+10~+30||||||||||
+data |General Large Enhanced Plating|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Large|+10~+30||||||||||
+data |Hull Bulkhead Plating|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|Large|+10~+30|||||||||&color(#cc0000){-4~-0};|
+data |Rope|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|+10~+30||||||||||
+data |Improved Rope|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|+20~+40||||||||||
+data |Special All-purpose Ram|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|+10~+30||||||||||
+data |Tangle Net|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|+10~+30||||||||||
+data |Caustic Lime|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|+10~+30||||||||||
+data |Lifeboat|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|+20~+40||||||||||
+data |Set of Repair Tools|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|+10~+30||||||||||
+data |Stern Deck|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|+10~+30||||&color(#cc0000){-2~0};||0~+2||||
+data |Special Ship Hold|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|+10~+30||||||0~+2|||&color(#cc0000){-6~-2};|
+data |Ceremonial wear|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|0~+20||||||||||
+data |Festival Wooden Paneling|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|0~+20||||||||||
+data |Festival Metal Paneling|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|0~+20||||||||||
+data |Ceremonial Wooden Paneling|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|0~+20||||||||||
+data |Ceremonial Metal Paneling|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|0~+20||||||||||
+data |Noble Wooden Paneling|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|0~+20||||||||||
+data |Noble Metal Paneling|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|0~+20||||||||||
+data |Celebratory Wooden Paneling|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|0~+20||||||||||
+data |Celebratory Metal Paneling|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|0~+20||||||||||
+data |Nocturnal Wooden Paneling|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|0~+20||||||||||
+data |Nocturnal Metal Paneling|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|0~+20||||||||||
+data |Holy Roman Imperial Paneling|Armament>Ship/FreeStyle/ShipParts#p422a09d||All|All|0~+20||||||||||
+data |Swedish Military Paneling|Armament>Ship/FreeStyle/ShipParts#p422a09d||All|All|0~+20||||||||||
+data |Holy Roman Imperial Guard Paneling|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|+10~+30||||0~+2||||||
+data Section = Performance of vertical sailing [#s09b8ba9]
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|h
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|f
+data |BGCOLOR(#EEEEDD):SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|c
+data |Small Gaff Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3|Production|All|Small||+5~+15|||||||||
+data |Small Junk Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3|Production|All|Small||+5~+15|||||||||
+data |General Small Latin Sail|The main sail(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Small||+5~+15|||||||||
+data |Small Latin Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3|Production|All|Small||+10~+20|&color(#cc0000){-10~0};||||||||
+data ||||||||||||||||
+data |Medium Gaff Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3|Production|All|Medium||+15~+25|||||||||
+data |Middle Junk Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3|Production|All|Medium||+15~+25|||||||||
+data |General Medium Latin Sail|The main sail(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Medium||+5~+15|||||||||
+data |Medium Latin Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3|Production|All|Medium||+25~+35|&color(#cc0000){-10~0};||||||||
+data ||||||||||||||||
+data |Large Gaff Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3|Production|All|Large||+25~+35|||||||||
+data |Large Junk Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3|Production|All|Large||+25~+35|||||||||
+data |General Large Latin Sail|The main sail(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Large||+5~+15|||||||||
+data |Large Latin Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3|Production|All|Large||+40~+50|&color(#cc0000){-10~0};||||||||
+data |Delphin Gaff Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3||All|All||+35~+45|||+1~+3||||||
+data ||||||||||||||||
+data |Small Mast|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|Small||+5~+15|+5~+15||||||||
+data |Middle Mast|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|Medium||+10~+20|+10~+20||||||||
+data |Large Mast|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|Large||+15~+25|+15~+25||||||||
+data |High Quality Rigging|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||+5~+15|+5~+15||||||||
+data |Mast Top|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||+5~+15|+5~+15||||||||
+data |Set of Sail Sewing Tools|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||+5~+15|0~+10||||||||
+data |Antifouling Paint|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||+5~+15|0~+10||||&color(#cc0000){-2~0};||||
+data ||||||||||||||||
+data |Double-acting Cylinder|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|The sailboat|Large||+5~+15|+5~+15||+1~+3||||||
+data |Separate Condenser|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|The sailboat|Large||+5~+15|+5~+15||+1~+3||||||
+data |Planetary Gear Mechanism|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|The sailboat|Large||+5~+15|+5~+15||+1~+3||||||
+data Section = It's a very good sail [#v572bfd1]
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|h
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|f
+data |BGCOLOR(#EEEEDD):SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|c
+data |General Small Square Sail|The main sail(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Small|||+5~+15||||||||
+data |Small Square Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3|Production|All|Small||&color(#cc0000){-10~0};|+10~+20||||||||
+data |Small Storm Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3| |All|Small|||+5~+15|||+1~+3|||||
+data ||||||||||||||||
+data |General Medium Square Sail|The main sail(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Medium|||+5~+15||||||||
+data |Medium Storm Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3| |All|Medium|||+10~+20|||+2~+4|||||
+data |Medium Square Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3|Production|All|Medium||&color(#cc0000){-10~0};|+25~+35||||||||
+data ||||||||||||||||
+data |General Large Square Sail|The main sail(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Large|||+5~+15||||||||
+data |Large Square Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3|Production|All|Large||&color(#cc0000){-10~0};|+40~+50||||||||
+data |Large Storm Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3||All|Large|||+15~+25|||+3~+5|||||
+data |Delphin Storm Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3||All|All|||+20~+30|||+3~+5|||||
+data |Special Storm Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3||All|All|||+25~+35|||+2~+4|||||
+data ||||||||||||||||
+data |Small Mast|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|Small||+5~+15|+5~+15||||||||
+data |Middle Mast|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|Medium||+10~+20|+10~+20||||||||
+data |Large Mast|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|Large||+15~+25|+15~+25||||||||
+data |High Quality Rigging|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||+5~+15|+5~+15||||||||
+data |Mast Top|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||+5~+15|+5~+15||||||||
+data |Set of Sail Sewing Tools|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||+5~+15|0~+10||||||||
+data |Antifouling Paint|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||+5~+15|0~+10||||&color(#cc0000){-2~0};||||
+data ||||||||||||||||
+data |Double-acting Cylinder|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|The sailboat|Large||+5~+15|+5~+15||+1~+3||||||
+data |Separate Condenser|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|The sailboat|Large||+5~+15|+5~+15||+1~+3||||||
+data |Planetary Gear Mechanism|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|The sailboat|Large||+5~+15|+5~+15||+1~+3||||||
+data Section = Rowing power [#s7f03492]
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|h
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|f
+data |BGCOLOR(#EEEEDD):SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|c
+data |Commander's Medium Row Boat|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Medium|+40~+60|||+1~+3|||0~+2||||
+data |It's a big one 2 A ship of the line|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+60~+80|||+5~+7|||0~+1||||
+data |It's a big one 3 A ship of the line|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+60~+80|||+7~+9|||+1~+2||||
+data |Modified E. Asian Large Row Boat|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+60~+80|||+3~+5|||||||
+data |Large 2 A ship of the line|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+60~+80|||+5~+7|&color(#cc0000){-1~0};||||||
+data |Large 3 A ship of the line|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+60~+80|||+7~+9|&color(#cc0000){-1~0};||||||
+data ||||||||||||||||
+data |General Small Oar|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|It's a compound ship|Small||||+1~+3|||||||
+data |General Medium Oar|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|It's a compound ship|Medium||||+1~+3|||||||
+data |General Large Oar|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|It's a compound ship|Large||||+1~+3|||||||
+data |Special Order Large Oar|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|It's a compound ship|Large||||+3~+5|&color(#cc0000){-2~0};||||||
+data Section = The rotation performance [#n9cd08c0]
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|h
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|f
+data |BGCOLOR(#EEEEDD):SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|c
+data |Delphin Gaff Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3||All|All||+35~+45|||+1~+3||||||
+data ||||||||||||||||
+data |E. Asian Standard Hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Medium|+40~+60||||0~+1||||||
+data |E. Asian Heavy Hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||0~+2||||||
+data |Modified E. Asian Heavy Hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||+1~+3||||||
+data |Improved E. Asian Heavy Hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||+1~+3||||||
+data |It's custom made 2 deck large hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||0~+2||0~+2||||
+data ||||||||||||||||
+data |General Small Rudder|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Small|||||+1~+3||||||
+data |General Medium Rudder|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Medium|||||+1~+3||||||
+data |General Large Rudder|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Large|||||+1~+3||||||
+data |Casting Net|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||+1~+3||||||
+data |Painter Rope|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||+2~+4||||||
+data |Marine Sweeper|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||+1~+3||||||
+data |Command Post|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||+1~+3||||||
+data |Aide's Cabin|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||+1~+3||0~+2|||&color(#cc0000){-4~0};|
+data |Special Order Light Oar|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|It's a compound ship|All||||&color(#cc0000){-3~-1};|+2~+4||||||
+data |Admiral's Cabin|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||+1~+3|0~+2||||&color(#cc0000){-4~0};|
+data |Holy Roman Imperial Guard Paneling|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|+10~+30||||0~+2||||||
+data ||||||||||||||||
+data |Double-acting Cylinder|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|The sailboat|Large||+5~+15|+5~+15||+1~+3||||||
+data |Separate Condenser|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|The sailboat|Large||+5~+15|+5~+15||+1~+3||||||
+data |Planetary Gear Mechanism|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|The sailboat|Large||+5~+15|+5~+15||+1~+3||||||
+data Section = The wave resistance [#h02336d6]
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|h
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|f
+data |BGCOLOR(#EEEEDD):SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|c
+data |Small Storm Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3| |All|Small|||+5~+15|||+1~+3|||||
+data |Large Storm Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3||All|Large|||+15~+25|||+3~+5|||||
+data |Delphin Storm Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3||All|All|||+20~+30|||+3~+5|||||
+data |Special Storm Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3||All|All|||+25~+35|||+2~+4|||||
+data |Delphin Moon Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3||All|All||+5~+15|+25~+35|||+1~+3|||||
+data ||||||||||||||||
+data |Traverse Rope|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||||||+1~+3|||||
+data |Admiral's Cabin|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||+1~+3|0~+2||||&color(#cc0000){-4~0};|
+data |Shipwright's Quarters|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||||||+1~+3||||&color(#cc0000){-4~0};|
+data |General Small Anti-rolling Tank|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Small||||||+1~+3|||||
+data |General Medium Anti-rolling Tank|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Medium||||||+1~+3|||||
+data |General Large Anti-rolling Tank|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Large||||||+1~+3|||||
+data Section = Armour value [#w60a1407]
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|h
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|f
+data |BGCOLOR(#EEEEDD):SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|c
+data |Commander's Medium Flush Deck Style Hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Medium|+40~+60||||||0~+2||||
+data |For the officers 2 Scale deck-type medium hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Medium|+50~+70||||||0~+2||||
+data |3 Scale deck-type medium hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Medium|+40~+60||||&color(#cc0000){-1~0};||0~+1||||
+data ||||||||||||||||
+data |Official Large Row Boat|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+40~+60|||+1~+3|||0~+1||||
+data |It's a big one 2 A ship of the line|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+60~+80|||+5~+7|||0~+1||||
+data |It's a big one 3 A ship of the line|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|+60~+80|||+7~+9|||+1~+2||||
+data |Public use 2 deck large hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||||0~+1||||
+data |It's custom made 2 deck large hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||0~+2||0~+2||||
+data |Public use 3 deck large hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||||+1~+2||||
+data |3 deck large hull|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|The sailboat|Large|+60~+80||||&color(#cc0000){-1~0};||0~+1||||
+data ||||||||||||||||
+data |Set of Dismantling Tools|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||||+1~+3||||
+data |Anti-skid Rope|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||||+1~+3||||
+data |General Small Armour Plating|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Small|||||||+1~+3||||
+data |General Medium Armour Plating|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Medium|||||||+1~+3||||
+data |General Large Armour Plating|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Large|||||||+1~+3||||
+data |Reinforced Iron Deck Plating|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||||+1~+3||||
+data |Processed Lumber|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||&color(#cc0000){-10~0};|&color(#cc0000){-10~0};||||+1~+3||||
+data |Metal Work|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||&color(#cc0000){-15~-5};|&color(#cc0000){-15~-5};||||+2~+4||||
+data |Thunderous mines|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||||+1~+3||&color(#cc0000){-4~0};||
+data |Special mines|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||||+1~+3||&color(#cc0000){-4~0};||
+data |Aide's Cabin|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||+1~+3||0~+2|||&color(#cc0000){-4~0};|
+data |Stern Deck|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|+10~+30||||&color(#cc0000){-2~0};||0~+2||||
+data |Special Ship Hold|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|+10~+30||||||0~+2|||&color(#cc0000){-6~-2};|
+data Section = The capacity of the vessel [#p34bfdcf]
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|h
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|f
+data |BGCOLOR(#EEEEDD):SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|c
+data |General Small Expanded Chamber|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Small||||||||+2~+6|||
+data |General Medium Expanded Chamber|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Medium||||||||+2~+6|||
+data |General Large Expanded Chamber|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Large||||||||+2~+6|||
+data |Recreation Room|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||||||||+2~+6||&color(#cc0000){-4~0};|
+data |Infirmary|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||||||||+2~+6||&color(#cc0000){-4~0};|
+data Section = We've got the cannon chamber capacity [#k127d63d]
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|h
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|f
+data |BGCOLOR(#EEEEDD):SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|c
+data |Modified Light Gun Port|The cannon>Ship/FreeStyle/ShipParts#hc689900|Production|All|Small|||||||||+2~+6||
+data |General Small Gun port|The cannon(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Small|||||||||+2~+6||
+data ||||||||||||||||
+data |Modified Standard Gun Port|The cannon>Ship/FreeStyle/ShipParts#hc689900|Production|All|Medium|||||||||+4~+8||
+data |General Medium Gun port|The cannon(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Medium|||||||||+2~+6||
+data ||||||||||||||||
+data |Modified Heavy Gun Port|The cannon>Ship/FreeStyle/ShipParts#hc689900|Production|All|Large|||||||||+6~+10||
+data |General Large Gun port|The cannon(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Large|||||||||+2~+6||
+data ||||||||||||||||
+data |Special High Explosives|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||||||+2~+6||
+data |Munitions Chambers|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||||||+4~+8|&color(#cc0000){-4~0};|
+data |Lead Shell|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All|||||&color(#cc0000){-1~0};||||+2~+6||
+data Section = The storage capacity [#p4470038]
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|h
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|f
+data |BGCOLOR(#EEEEDD):SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|c
+data |General Small Expanded Ship Hold|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Small||||||||||+2~+6|
+data |General Medium Expanded Ship Hold|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Medium||||||||||+2~+6|
+data |E. Asia Nanban Trade Ship Hold|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|Medium/Large||||||||||+2~+6|
+data |General Large Expanded Ship Hold|Armament(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|All|Large||||||||||+2~+6|
+data |Workshop|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||||||||&color(#cc0000){-4~0};||+2~+6|
+data |Warehouse|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||||||||&color(#cc0000){-4~0};||+4~+8|
+data |Money Chest|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||||||||&color(#cc0000){-4~0};||+4~+8|
+data |Galley|Armament>Ship/FreeStyle/ShipParts#p422a09d|Production|All|All||||||||&color(#cc0000){-4~0};||+2~+6|
+data Section = It doesn't affect me [#mcff27b2]
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|h
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|f
+data |BGCOLOR(#EEEEDD):SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|c
+data Section = Unknown [#ieb16e0d]
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|h
+data |Item name|Material type|Production/It's a sale|Ship type|Ship size|Durability|Fore-and-aft sail|Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|f
+data |BGCOLOR(#EEEEDD):SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|SIZE(11):|c
+data |Small Junk Sail|The main sail>Ship/FreeStyle/ShipParts#zc8737a3|Production|All|Small|||||||||||
+data |E. Asian Large Row Boat|Hull>Ship/FreeStyle/ShipParts#yd73959f|Production|It's a compound ship|Large|||||||||||
+data |General Small Hull|Hull(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|The sailboat|Small|||||||||||
+data |General Small Row Boat|Hull(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|It's a compound ship|Small|||||||||||
+data |General Medium Hull|Hull(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|The sailboat|Medium|||||||||||
+data |General Medium Row Boat|Hull(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|It's a compound ship|Medium|||||||||||
+data |General Large Hull|Hull(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|The sailboat|Large|||||||||||
+data |General Large Row Boat|Hull(It's all over the place)>Ship/FreeStyle/ShipParts#ec7d4f67|It's a sale|It's a compound ship|Large|||||||||||
+data End = Japanese wiki / Ship/FreeStyle/ShipParts/Performance
+ref [1] artifacts.034.shipbuilding/shipmaterial.nojoy.txt | Shipmaterial (Nojoy / shipmaterial) / shipmaterial.id=8768, durability,material_type
+ref [2] artifacts.034.shipbuilding/ship-armaments.ship-planner.txt | Ship armaments (Ship planner / resarmaments) / 85 keyed entries, 022000560 Admiral's Cabin, string ID retained
+ref [3] artifacts.035.ships/handling-proficiency.txt | Japanese wiki / Ship/Custom / page.title=Ship/Custom, #b31ee817
+ref [4] artifacts.034.shipbuilding/refit-capacity.txt | Japanese wiki / Ship/FreeStyle / page.title=Ship/FreeStyle, #TuneUp
+ref [5] artifacts.034.shipbuilding/improve-hull.txt | Japanese wiki / Ship/FreeStyle/ShipParts/Performance / page.title=Ship/FreeStyle/ShipParts/Performance
+ref [6] map.txt | Source 31 / src/StoreResolve.js, get_iranges, get_iaverages, get_paneling and resolve
+ref [7] artifacts.035.ships/ships-and-build-ports.txt | Playable ship profiles / all ship_id, FS caps, verified icon or project visual reference and model target
+ref [8] artifacts.034.shipbuilding/materials-and-suppliers.txt | Shipyard suppliers and component effects / all components, compatibility, stat ranges and panel factors
+ref [9] artifacts.034.shipbuilding/install-skill.txt | Optional skill installations by ship / all ship_id and skill_id combinations with component quantities
+test ImproveHull_should_apply_capped_gain_when_material_roll_exceeds_limit
+test ImproveHull_should_reject_work_when_no_improvements_remain
+test ImproveHull_should_reject_single_part_when_fs_improvement_needs_two
+test ImproveHull_should_preserve_signed_tradeoff_when_part_lowers_turning
+test ImproveHull_should_use_prework_material_and_restore_maximum_durability_when_panel_is_replaced

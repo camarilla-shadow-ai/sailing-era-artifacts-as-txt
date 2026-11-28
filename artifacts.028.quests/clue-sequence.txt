@@ -1,0 +1,11 @@
+title Clue sequence
+status undone
+depends server.quest.guild-offer
+identity 00151 server.quest.clue-sequence
+fact After quest 18700, the northern voyage uses two conversations with the Bergen tavern keeper, four with Olga, then observation near (14350,1550). [1]
+rule For the northern quest let the captain ask the keeper about an old crossing. Use two original replies in order. "The winter cargo book lists a second landfall." Then, "Find the witness who signed it." Unlock Olga's four ordered clues, then the survey target. Verify speaker, scene and current step. Persist each advance and ignore repeated delivery of the same command.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / quest.id=18704, guide,progress,destination_coordinates,previous_continuous_quest_id
+ref [1] artifacts.028.quests/quest.nojoy[22].txt | Quests (Nojoy / quest) / quest.id=18704, guide,progress,destination_coordinates,previous_continuous_quest_id
+test ClueSequence_should_unlock_witness_when_second_keeper_clue_is_heard
+test ClueSequence_should_keep_survey_locked_when_one_witness_clue_is_missing
+test ClueSequence_should_preserve_step_when_wrong_actor_is_questioned

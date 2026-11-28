@@ -1,8 +1,0 @@
-status undone
-depends server.combat.boarding-result, server.combat.land-technique
-fact The Japanese combat guide distinguishes boarding melee and deck battles. [1]
-rule For an eligible boarded pair accept the deck challenge under the encounter's consent rules. Suspend naval exchanges for that pair while the linked deck encounter runs. Apply the deck result back to the ships once and close the child encounter.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Boarding, #sb209141
-ref [1] artifact.00125.server.combat.boarding-result.txt | Japanese wiki / Boarding / page.title=Boarding, #sb209141
-test DeckTransition_should_suspend_ship_melee_when_deck_challenge_is_accepted
-test DeckTransition_should_settle_parent_once_when_deck_encounter_ends

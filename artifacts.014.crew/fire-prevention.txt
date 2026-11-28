@@ -1,0 +1,9 @@
+title Fire prevention
+status undone
+depends server.crew.aide-post, server.voyage.shipboard-fire
+identity 00371 server.crew.fire-prevention
+fact The reported storekeeper check excludes fires caused by combat or onboard production and requires provisions. [1]
+rule On a qualifying voyage fire with a staffed storekeeper post and adequate supplies, resolve one configured prevention roll before damage. Success spends no remedy and deals no fire damage. Bypass this roll for ineligible causes.
+ref [1] https://w.atwiki.jp/wiki11_dol/pages/135.html | Effects, exceptions 1-3
+test FirePrevention_should_prevent_first_damage_when_qualified_aide_succeeds
+test FirePrevention_should_retain_combat_fire_when_storekeeper_is_present

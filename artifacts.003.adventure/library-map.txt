@@ -1,0 +1,10 @@
+title Library map
+status undone
+depends server.quest.discovery-report
+identity 00153 server.adventure.library-map
+fact Map 946175 lists Lima library, prerequisite 946045, two rank-four skills, destination 873927 and discovery 946666. [1]
+rule Search an eligible library with prerequisite discoveries. Retain the awarded map until the captain uses its required skills at the target. Both ranks must qualify. On success consume the map and record its discovery together.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / treasuremap.id=946175, library,required_skill,preceding,destination,discovery
+ref [1] artifacts.028.quests/treasure-maps.nojoy[2].txt | Treasure maps (Nojoy / treasuremap) / treasuremap.id=946175, library,required_skill,preceding,destination,discovery
+test LibraryMap_should_record_946666_when_map_location_and_ranks_match
+test LibraryMap_should_preserve_map_when_one_skill_is_rank_three

@@ -1,0 +1,48 @@
+title Source record ids
+status undone
+depends server.storage.catalog-provider
+identity 00027 shared.catalog.source-identity
+fact English ship record 1 identifies a Barca. [1]
+fact Korean ship record 14167 describes a one-masted small sailing vessel. [2]
+rule Store each imported source row under snapshot, collection, table and native key. An explicit reviewed mapping associates it with a project catalog ID. Preserve the source row and field offsets or column names. Equal names or integers in different catalogs cannot create mappings. Surface unresolved links to the content reviewer.
+rule For relations with repeated IDs retain each original row locator inside its immutable snapshot. Store the grouping ID separately. A database rowid or export line is not a stable cross-version entity key.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Empty source table = Nojoy / dhoSQL contains zero records in this snapshot.
+data Evidence 1 = ship.jsonl / English block 4, record 1
+data Evidence 2 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / ship.id=14167, description,category
+data Evidence 3 = tinyurl.csv / CP932, discovery ID 1421, type plus ID and short URL
+data Directory artifacts.029.research/record-id-index.nojoy.txt = Record ID index (Nojoy / allData)
+data Part artifacts.029.research/record-id-index.nojoy[1].txt = Record ID index (Nojoy / allData)  |  1250 records  |  1357 Healing from the Gastroenteritis through 3141 The Canary Sea
+data Part artifacts.029.research/record-id-index.nojoy[2].txt = Record ID index (Nojoy / allData)  |  1250 records  |  3142 The Strait of Gibraltar through 4391 The sword of King Anoyata
+data Part artifacts.029.research/record-id-index.nojoy[3].txt = Record ID index (Nojoy / allData)  |  1250 records  |  4392 The cup of King Shanchita through 5642 It's a clean order
+data Part artifacts.029.research/record-id-index.nojoy[4].txt = Record ID index (Nojoy / allData)  |  1250 records  |  5643 Cheese omelet through 6943 Feathered flatcap
+data Part artifacts.029.research/record-id-index.nojoy[5].txt = Record ID index (Nojoy / allData)  |  1250 records  |  6944 It's not like that through 8202 Letters to Sarwar
+data Part artifacts.029.research/record-id-index.nojoy[6].txt = Record ID index (Nojoy / allData)  |  1250 records  |  8203 A red water shirt from the Arabian Sea through 9457 How to make steel
+data Part artifacts.029.research/record-id-index.nojoy[7].txt = Record ID index (Nojoy / allData)  |  1250 records  |  9458 Manufacture of the same plate through 10776 Mass production of chicken
+data Part artifacts.029.research/record-id-index.nojoy[8].txt = Record ID index (Nojoy / allData)  |  1250 records  |  10777 Mass production of milk through 12284 The thief Lv5
+data Part artifacts.029.research/record-id-index.nojoy[9].txt = Record ID index (Nojoy / allData)  |  1250 records  |  12285 The Agulhas Mountains through 13555 Portuguese honorary ship
+data Part artifacts.029.research/record-id-index.nojoy[10].txt = Record ID index (Nojoy / allData)  |  1250 records  |  13556 The Moor's Boat through 14819 The whale's habitat
+data Part artifacts.029.research/record-id-index.nojoy[11].txt = Record ID index (Nojoy / allData)  |  1250 records  |  14820 The record of the incident through 16078 Taste of the Yazar
+data Part artifacts.029.research/record-id-index.nojoy[12].txt = Record ID index (Nojoy / allData)  |  1250 records  |  16079 Delivery of copper ore through 17328 Surabaya special goods information
+data Part artifacts.029.research/record-id-index.nojoy[13].txt = Record ID index (Nojoy / allData)  |  1250 records  |  17329 Information on the specialties of Malacca through 18578 An animal that eats only bananas
+data Part artifacts.029.research/record-id-index.nojoy[14].txt = Record ID index (Nojoy / allData)  |  1250 records  |  18579 The debate surrounding the bones of large creatures through 30380 The ancient bed
+data Part artifacts.029.research/record-id-index.nojoy[15].txt = Record ID index (Nojoy / allData)  |  1250 records  |  30383 The leg of language through 40443 Increase in item effectiveness(The cow)
+data Part artifacts.029.research/record-id-index.nojoy[16].txt = Record ID index (Nojoy / allData)  |  1250 records  |  40445 Reduced item usage time(The cow) through 115554 Combination of the antibodies
+data Part artifacts.029.research/record-id-index.nojoy[17].txt = Record ID index (Nojoy / allData)  |  1250 records  |  115556 It's the cannonball of the retreat through 203841 Happy Birthday to you
+data Part artifacts.029.research/record-id-index.nojoy[18].txt = Record ID index (Nojoy / allData)  |  1250 records  |  203845 Happy Birthday to you through 377249 The Crown of Babylon(Production)
+data Part artifacts.029.research/record-id-index.nojoy[19].txt = Record ID index (Nojoy / allData)  |  1250 records  |  377260 The windows of the Babylonian infantry(Production) through 873225 It's the Royal
+data Part artifacts.029.research/record-id-index.nojoy[20].txt = Record ID index (Nojoy / allData)  |  1250 records  |  873243 A spring kit for exploring the Arctic through 1244015 Pedlar
+data Part artifacts.029.research/record-id-index.nojoy[21].txt = Record ID index (Nojoy / allData)  |  1250 records  |  1252023 An experiment with blue minerals through 1705508 Ship exchange voucher(NO.67)
+data Part artifacts.029.research/record-id-index.nojoy[22].txt = Record ID index (Nojoy / allData)  |  1250 records  |  1705545 The Temple of Pendants (The land) through 2213258 The shining tarot(The train)
+data Part artifacts.029.research/record-id-index.nojoy[23].txt = Record ID index (Nojoy / allData)  |  1250 records  |  2213265 And they will celebrate the glory of God.. through 2726445 The cranberry leaves are a sophisticated
+data Part artifacts.029.research/record-id-index.nojoy[24].txt = Record ID index (Nojoy / allData)  |  1250 records  |  2727250 Yeoji's sixth of through 3020322 The book of history
+data Part artifacts.029.research/record-id-index.nojoy[25].txt = Record ID index (Nojoy / allData)  |  1250 records  |  3020328 Ship exchange voucher(NO.336) through 3449578 Lader anchor
+data Part artifacts.029.research/record-id-index.nojoy[26].txt = Record ID index (Nojoy / allData)  |  1037 records  |  3454156 Calf cooking with Rhimes through 3935063 Concentrated firing
+data Part artifacts.029.research/record-type-index.nojoy.txt = Item references and descriptions (Nojoy / d0)  |  643 records  |  34488 through 2283205
+ref [1] artifacts.035.ships/ship.english-client.txt | Ships (US client / ship) / English block 4, record 1
+ref [2] artifacts.035.ships/ship.nojoy[1].txt | Ships (Nojoy / ship) / ship.id=14167, description,category
+ref [3] artifacts.029.research/historical-market-and-adventure-records.txt | Historical reference links (GVDB) / CP932, discovery ID 1421, type plus ID and short URL
+test SourceIdentity_should_keep_native_ids_separate_when_names_match
+test SourceIdentity_should_reject_ambiguous_mapping_when_two_candidates_share_a_name
+test SourceIdentity_should_resolve_row_when_snapshot_table_and_key_match
+test SourceIdentity_should_preserve_each_occurrence_when_native_group_key_repeats

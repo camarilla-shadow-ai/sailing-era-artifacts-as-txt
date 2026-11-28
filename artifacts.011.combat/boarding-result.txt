@@ -1,0 +1,80 @@
+title Boarding result
+status undone
+depends server.combat.naval-volley
+identity 00125 server.combat.boarding-result
+fact Reducing enemy sailors to zero in melee captures the ship. External cannon fire can instead sink a boarded vessel. [1]
+rule Enter boarding on eligible contact. Resolve a crew exchange against the engaged pair. When the last defender falls to melee, record capture. If external gunfire first disables the ship, record sinking. Publish only the first terminal result.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Boarding, #j1551b69
+data Begin = Japanese wiki / Boarding  |  Records 10
+data Section = The Battle of White Troops and the Deck War [#sb209141]
+data This is a summary of the White Army battle during the Civil War.
+data There are some things that haven't been changed. ~
+data The current situation, The White Army has been heavily bombarded, If you're looking for a simple fighting force,, The gunfight>Bombardment I recommend that you do this.
+data Section = Caught the enemy ship [#j1551b69]
+data -Husband of the other party during Shirabei 0 If you do,, We can catch them.
+data -boarding-result 0 If you do,, They're not going down, they're going to be captured→Arrest and sentencing.
+data --The enemy ships are underwater, And it's not going to work 0 If they do, I'll be arrested.
+data --The white man's fleet was misfired, The enemy fleet's bombardment has made it more durable 0 And if that happens,, Caught. (They're going down)
+data --The white man's fleet was misfired, The enemy fleet's bombardment of the ships 0(It's like grape balls and big shakes)And if that happens,, Caught. (They're going down)
+data Section = When they get caught,... [#t5798ea6]
+data *I mean, right here“Plunder”It's a part of what I own, Trade goods, Supplies(Water, Food, Munitions, Timber), %%Equipment%%, %%The ship's equipment%%, %%Recipe Book%%It means being taken away from the one who takes it.
+data -They're just going to sink in the Great War. (They won't take it away. Trade goods, Don’t lose your money)
+data -In simulated combat, they're simply sunk. (They won't take it away. Trade goods, Don’t lose your money)
+data -In the most dangerous seas&color(red){There will be a seizure};.
+data -It's safe at sea, Attack on the opposite fleet, In safe waters NPC boarding-result&color(red){There will be a seizure};. (Captured by the attackers, Any seizure on the defensive)
+data -The effect of the seizure is storage skills and consumer items“The iron chain of greedy craftsmen(Temporary storage rank+5)”We can reduce the damage.
+data -The seizure effect is to prevent damage by the ship's fake skills warehouse and reinforced storage(It doesn't necessarily prevent it).
+data -Items of interest, Binder, please, Captain's purse, Items stored in the ship's vault, Crest, boarding-result, Stackable items and ships will not be taken.
+data -Items of interest, Crest, boarding-result, It's stackable, Ship, Package and package attachment items, and, Items stored in the binder or captain's purse or on-board vault will not be taken.
+data -Now the specifications have been changed, The ship's equipment, Items such as recipe books(In the face of adversity)They won't take it away.
+data Section = We're on our way/The effects of the retreat [#j710d478]
+data -When we get into the White Army,, “It's a skill”I'll take the lead/We'll decide what to do next. It affects the number of crew?(I need a crew 1/3 If you have less,, We'll be the first?)
+data --The sword's coming first, The shields are behind us. There are fewer crew members, The more skilled the crew, the better. (The official online manual>http://dol.gamecity.ne.jp/dol/start/manual/chap09-003.htm%E3%82%88%E3%82%8A%EF%BC%89
+data -You can tell whether you're going to attack first or second by the white man command before you enter it. If it's a sword drawing, attack first, If it's a shield painting, backfire.
+data -They're backfiring“Get out of here”If you select a command,, Before the attack of the front, the retreat of the rear is determined. (If the retreat succeeds, we will not be attacked by our predecessors)
+data -They're backfiring“The retreat bell”If you choose, After determining the attack of the front, the retreat of the rear is determined. (The attack from the front lines will always be carried out)
+data Section = Calculation of the white man's offensive [#v51b733e]
+data The white man's offensive=(Number of crew/2)+(Special Forces and White Guards support×5)~
+data +(The level of combat/2)+(Swordplay R×3)+(We've got a human-equipped offensive/4)~
+data +{(It's a skill-2)/10}-{(Fatigue+5-α)/10}
+data *αWe don't know yet
+data Section = Calculation of the white man's defense [#b3509ca6]
+data The white man's defense=(Number of crew/4)~
+data +(The level of combat/2)+(First Aid R×3)+(Human-equipped defense/3)~
+data +{(Loyalty-1)/10}
+data -The white man's attack/Examples of defensive power
+data --I was naked, Galleass 225 It's a passenger, Battle Lv60, Swordplay R10, First Aid R10, It's a skill 100, Loyalty 100, Fatigue 0, The main dock×2 I thought so...
+data >(225/2)+(6×5×2)+(60/2)+(10×3)+(9-0)
+data > =241(Attack)
+data >(225/4)+(60/2)+(10×3)+9
+data > =125(Guard)
+data Section = Corvus(Special Equipment)The effect of [#e53ad060]
+data Corvus(Special Equipment>ShipItem/Special)boarding-result, It's a very effective linkage that makes it easier for White soldiers to fight. (A little further away from the enemy ship, we'll start a white man's war. )~
+data White warrior war, We can reduce the success rate of enemy retreats. ~
+data But.., PvPIn war, it's an item“Bell of Withdrawal”We're using it a lot, In this case, it's not usually retreat, There's no corvas effect. ~
+data Section = Porting skills [#kf70ca2e]
+data I was in battle at sea, It'll make it easier to fight white soldiers. (A little further away from the enemy ship, we'll start a white man's war)~
+data “Rowing”And if you combine them together, they'll make it easier to ride. (It's the feeling of being so close)~
+data It's effective without coves, and it can replicate with coves~
+data Section = Bell of Withdrawal [#a9abda01]
+data “They're running away”Instead of pushing it, They're more likely to retreat~
+data And the defense calculations for retreating“They're running away”Work more professionally(The same value as in the second half)~
+data It doesn't mean you can run away.
+data “Casting”You can create it.
+data Pedlar NPC There are other ports that they handle.
+data Higher withdrawal success rate“Strategist's Conch”“Smoke Bomb of Retreat”There is
+data The military's shell is a pet(There's a limit to where you can get it)~
+data The smoke balls of withdrawal are the drop-off and takeover@You can buy them at points
+data The performance, Bell of Withdrawal<Strategist's Conch<Smoke Bomb of Retreat
+data Section = It's the Defensive [#combat]
+data -The land war>Combat
+data --I'm going to link you up here for a little bit about what we have in common
+data -2010.06.08 Updates<It's not working> /
+data --NPC At the end of the Defensive Battle, /
+data Ability to navigate ships, acquire knowledge of weapons and skills in weapon technology, To gain the merits necessary to be made a baronet, The target of the quest NPC Count of, The impact on the safety of marine life /
+data --When we won the Defensive, The ship's endurance and strength were not recovered /
+data End = Japanese wiki / Boarding
+ref [1] artifacts.011.combat/boarding-result.txt | Japanese wiki / Boarding / page.title=Boarding, #j1551b69
+test BoardingResult_should_capture_target_when_last_defender_falls_in_melee
+test BoardingResult_should_sink_target_when_external_fire_disables_it

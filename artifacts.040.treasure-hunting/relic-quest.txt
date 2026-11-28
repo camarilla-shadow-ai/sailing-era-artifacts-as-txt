@@ -1,0 +1,11 @@
+title Relic quest
+status undone
+depends server.treasure.combine-pieces, server.quest.guild-offer
+identity 00159 server.treasure.relic-quest
+fact Piece 876700 at rank 12 links theme 876632 to quest 507310. [1]
+rule Use an owned quest-bearing piece of the active theme to offer its linked quest. Only on acceptance reserve the piece and start the objectives. At the verified destination complete the relic journal entry and settle the quest once.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / relicpiece.id=876700, theme,piece_rank,quest
+ref [1] artifacts.040.treasure-hunting/relicpiece.nojoy.txt | Relicpiece (Nojoy / relicpiece) / relicpiece.id=876700, theme,piece_rank,quest
+test RelicQuest_should_offer_507310_when_piece_876700_is_used
+test RelicQuest_should_reject_use_when_piece_has_no_quest_link
+test RelicQuest_should_record_relic_when_last_objective_is_verified

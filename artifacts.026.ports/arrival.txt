@@ -1,0 +1,13 @@
+title Arrival
+status undone
+depends server.voyage.sailing-leg
+identity 00025 server.port.arrival
+fact English city IDs 1 and 2 identify Seville and Lisbon respectively. [1] [2]
+rule Dock at a requested port only when the current position is inside its authored approach radius and the captain has entry rights there. Set the dock location and stop sailing. Refusal returns the failed distance or permit check and preserves position.
+data Evidence 1 = city.jsonl / English block 4, record 1
+data Evidence 2 = city.jsonl / English block 4, record 2
+ref [1] artifacts.026.ports/cities-and-facilities.txt | Cities (US client / city) / English block 4, record 1
+ref [2] artifacts.026.ports/cities-and-facilities.txt | Cities (US client / city) / English block 4, record 2
+test Arrival_should_dock_in_seville_when_inside_permitted_approach
+test Arrival_should_reject_remote_dock_when_outside_radius
+test Arrival_should_refuse_entry_when_permission_is_missing

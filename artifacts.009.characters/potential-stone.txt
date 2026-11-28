@@ -1,0 +1,72 @@
+title Potential stone
+status undone
+depends server.quest.discovery-report
+identity 00386 server.progression.potential-stone
+fact The Legendary Giant Tree prerequisite quest grants the Stone of Life. Later dated updates add different stones. [1]
+rule Unlock the stone for the captain on the mapped quest completion. Allow selection only among unlocked stones and persist the choice with the quest receipt.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Status/PotentialGem, #j190cdfb
+data Begin = Japanese wiki / Status/PotentialGem  |  Records 13
+data Section = Status/PotentialGem
+data Top of the hour>/>The status>Status>Hidden Forces
+data Section = Hidden Forces [#b90995bc]
+data The official online manual>http://dol.gamecity.ne.jp/dol/start/manual/chap03-005.htm
+data According to the mythology of the North,, The nine worlds supported by the Yugdrasil are coming to an end, They say there are nine mysterious stones left behind. ~
+data Through polishing these stones, dispatch (repeat) Get a good deal. ~
+data -“Hidden Forces”Let's see!~
+data So we're going to clear the pre-requisites, It's a new item on the personality menu“Hidden Forces”And that's what we're adding. ~
+data So you can look at the potential capability screen to see what gems are available and what potential is in operation. ~
+data -“Hidden Forces”Let's change it!~
+data And I'm going to look at the potential change screen“Gemstone Processing Kit”- What?“Master's Gemstone Processing Kit”Use it, We can change our potential. ~
+data By changing the potential, dispatch (repeat) And that's what you get. ~
+data *“Gemstone Processing Kit”When you use it,, The higher the ranking of potential, It's more likely to downgrade. ~
+data -“Gemstone Processing Kit”Let's get it!~
+data through some content in-game, “Gemstone Processing Kit”You can get it. ~
+data Section = And I'm not going to be able to do that [#j190cdfb]
+data *It's an event-type query. It's going to take time. ~
+data Prerequisite quest“The legendary giant tree>Searching the quest:The legendary giant tree”~
+data I'll clean it up“Stone of Life”I'll get it. ~
+data Section = Adding new potential(2024/03/19) [#e428d4ea]
+data Quest“The fairy paradise>Searching the quest:The fairy paradise”~
+data I'll clean it up“Stone of Energy”I'll get it. ~
+data Section = Adding new potential(2024/06/25) [#q8754456]
+data Quest“The study of the giant gods>Searching the quest:The study of the giant gods”~
+data I'll clean it up“Stone of Wisdom”I'll get it. ~
+data Section = Adding new potential(2025/06/17) [#m4e3e9f8]
+data Quest“The land of human habitation>Searching the quest:The land of human habitation”~
+data I'll clean it up“Stone of Courage”I'll get it. ~
+data Section = Adding new potential(2026/06/16) [#w3e38fec]
+data Quest“The little supporters>Searching the quest:The little supporters”~
+data I'll clean it up“Stone of Technology”I'll get it. ~
+data Section = Changes in potential [#sbdc8740]
+data So, if you're going to open the potential change screen and use the following items,, We can change our potential. ~
+data -Gemstone Processing Kit>gvdb:EEtSEjiUGs We're using it to change our potential.
+data -Master's Gemstone Processing Kit>gvdb:V3sFm5G8nA We're using it to change our potential. rank will not drop when changing.
+data -Master's Gemstone Processing Memo>gvdb:msr3HQqmIS And if you use it,, This is the first time we've seen a change in ranking.
+data --The jewelry toolbox is the one that I'm looking for, It's available at random in the library, through browsing, query reports, discovery reports, sea battles, land battles, triggers, and horse-drawn carriages. There seems to be a limit on the number of individuals available in one medium. ~
+data *So we're going to use a grinding toolbox, The effect changes and the ranking declines randomly. ~
+data *When the rank rises, It's not like we have multiple effects at once, And sometimes the same effect is duplicated. ~
+data Section = Stone of Life [#r3a1d654]
+data In the mythology of the North,, It's a stone left behind by the end of nine worlds. It is said to have the mysterious power of Yugdrasil, If we can grind it, we could use the hidden power. ~
+data #table_edit(Status/PotentialGem/table)~
+data Directly edit the table>Status/PotentialGem/table~
+data Section = Stone of Energy [#g716b758]
+data There are nine worlds that have the world tree, Yugdrasil, A stone believed to belong to the Alphheimers of Fairyland. If we can grind it, we could use the hidden power. ~
+data #table_edit(Status/PotentialGem/table2)~
+data Directly edit the table>Status/PotentialGem/table2~
+data Section = Stone of Wisdom [#d08d2983]
+data It's at the foot of roots that stretch from Yugdrasil to the giant kingdom of Jotunheim, The stone is believed to be the source of a wise giant named Meemil. They might be possessing the power of wisdom. ~
+data #table_edit(Status/PotentialGem/table3)~
+data Directly edit the table>Status/PotentialGem/table3~
+data Section = Stone of Courage [#t9949233]
+data It's a legendary stone from the world of Midgard, one of the nine worlds of trees. It's a symbol of courage, He may have mysterious powers comparable to gods or giants. ~
+data #table_edit(Status/PotentialGem/table4)~
+data Directly edit the table>Status/PotentialGem/table4~
+data Section = Stone of Technology [#cc8079cc]
+data It's a stone from Nizhviril, one of the nine worlds of trees. It's the source of the technology, Maybe there's a hidden power to the technique.
+data #table_edit(Status/PotentialGem/table5)~
+data Directly edit the table>Status/PotentialGem/table5~
+data End = Japanese wiki / Status/PotentialGem
+ref [1] artifacts.009.characters/potential-stone.txt | Japanese wiki / Status/PotentialGem / page.title=Status/PotentialGem, #j190cdfb
+test PotentialStone_should_grant_life_stone_when_tree_quest_finishes
+test PotentialStone_should_refuse_unearned_stone_when_selecting_potential

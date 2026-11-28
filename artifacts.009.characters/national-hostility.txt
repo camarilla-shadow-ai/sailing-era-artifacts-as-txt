@@ -1,0 +1,10 @@
+title National hostility
+status undone
+depends server.combat.loot-settlement
+identity 00420 server.progression.national-hostility
+fact Attacking and sinking or capturing a flagged ship raises hostility with its nation. Defeating an aggressor in self-defense is exempt. [1]
+rule Record the initiating side and target flag on the encounter. At settlement update only the offended nation's standing once. Return its new standing band to port officials.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Status, #ge9527a8
+ref [1] artifacts.036.social/mentor-effect.txt | Japanese wiki / Status / page.title=Status, #ge9527a8
+test NationalHostility_should_increase_target_nation_hostility_when_aggressor_captures_flagged_ship
+test NationalHostility_should_preserve_standing_when_defender_wins

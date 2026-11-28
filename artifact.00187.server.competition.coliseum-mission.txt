@@ -1,8 +1,0 @@
-status undone
-depends server.combat.land-technique
-fact Rome Coliseum offers land battle missions with rewards and the Naples carriage gives access to Rome. [1]
-rule Enroll at the Coliseum in a mission whose difficulty is unlocked. Track only the listed opponents and objectives in its arena instance. Pay the mission reward once when all required objectives hold.
-data Evidence 1 = voyage_guide.jsonl / English block 4, record 21
-ref [1] artifact.00316.shared.catalog.activity-guide[3].txt | US client / voyage_guide / English block 4, record 21
-test ColiseumMission_should_award_mission_when_arena_objectives_are_complete
-test ColiseumMission_should_exclude_victory_when_opponent_is_outside_instance

@@ -1,9 +1,0 @@
-status undone
-depends server.bank.transfer-funds, server.progression.court-rank
-fact The rank-three award grants three vault slots. The bank accepts held belongings and excludes trade goods. [1]
-rule For a deposit reserve a free slot, show the applicable fee, then atomically move the item from the captain's inventory. Returning it requires inventory space. Track rank and permit expansions independently.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Bank, #kinko
-ref [1] artifact.00129.server.combat.wreck-recovery.txt | Japanese wiki / Bank / page.title=Bank, #kinko
-test PersonalVault_should_grant_three_slots_when_rank_three_is_awarded
-test PersonalVault_should_refuse_wheat_when_depositing_trade_goods
-test PersonalVault_should_retain_item_when_return_inventory_is_full

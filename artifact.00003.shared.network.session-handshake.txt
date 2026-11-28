@@ -1,8 +1,0 @@
-status undone
-depends shared.project.build-and-test
-term connection role = player or server peer
-rule Define a shared hello message with a protocol version and connection role.
-rule A matching version and known role proceeds to role admission. Reject an unsupported version or unknown role before admitting the connection.
-test Handshake_should_route_to_role_admission_when_version_and_role_are_supported
-test Handshake_should_reject_connection_when_version_is_unsupported
-test Handshake_should_reject_connection_when_role_is_unknown

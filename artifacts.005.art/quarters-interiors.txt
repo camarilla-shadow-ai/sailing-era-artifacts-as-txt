@@ -1,0 +1,124 @@
+title Quarters interiors
+status undone
+depends client.testing.render-capture, server.estate.redesign, server.estate.exhibition-room
+identity 00472 client.art.quarters-interiors
+fact The two exported base rooms have 13 and 17 object records and 39 and 34 texture slots respectively. The repeated scene IDs reference the two source areas. [1] [2]
+rule Build original playable room geometry for both evidenced base layouts. Keep the guard arrival, steward, walkable floor, editable space and exit independently addressable. Derive scale and footprints from room geometry and object bounds. Compare the finished client views to the two distinct source rooms.
+rule Bind higher-rank styles and exhibition rooms by reviewed design and layout, preserving their capacity and placement coordinates. Use the rank tables and manual illustrations for the variants. Separate the shared base mesh from changeable household contents.
+data Evidence 1 = scene-areas.tsv / scene_name Quarters, 2500 records each for areas 3088 and 3089
+data Evidence 2 = areas.tsv / areas 3088 and 3089, archives 0002/00134160.bin and 0002/00134161.bin
+data Evidence 3 = static.glb / static room geometry from 0002/00134160.bin
+data Evidence 4 = static.glb / static room geometry from 0002/00134161.bin
+data Evidence 5 = textures.tsv / texture slots 0 through 38 and archive offsets
+data Evidence 6 = textures.tsv / texture slots 0 through 33 and archive offsets
+data Evidence 7 = 0682d11b5b4efcdaeaa27a28e8ba7625541be47d4f2e8396542ea5061224ff09.png / 3088 texture 1, 128 by 256
+data Evidence 8 = 2c2065d0d77a0c39f95a0d04fdacd71246f3062e0f7e8a72f4703cde90dc217f.png / 3089 texture 0, 64 by 64
+data Evidence 9 = quarters-visual-sources.tsv / all room geometry, manifest and room texture rows, file or URL with evidence and SHA-256
+data Evidence 11 = pages.sqlite3 / page.title=Quarters, revision 123165
+data Evidence 12 = index.html / original source 0002/00134160.bin, links to all texture and object outputs
+data Evidence 13 = index.html / original source 0002/00134161.bin, links to all texture and object outputs
+data Evidence 14 = gvo.2026-11-26.sqlite3 / page.title=Apartment/class, regional plans and room ranks
+data Begin = Areas 3088 textures (Research index / areas/3088/textures)  |  Records 39
+data Index row 1 = texture id 0  |  source offset 110552  |  bytes 1548  |  d3d format 20  |  width 16  |  height 32  |  png from areas textures/98/98529cf77204265057473380707bc420c8b11385c84bec0712152188471d98f0.png
+data Index row 2 = texture id 1  |  source offset 112100  |  bytes 98316  |  d3d format 20  |  width 128  |  height 256  |  png from areas textures/06/0682d11b5b4efcdaeaa27a28e8ba7625541be47d4f2e8396542ea5061224ff09.png
+data Index row 3 = texture id 2  |  source offset 210416  |  bytes 12300  |  d3d format 20  |  width 128  |  height 32  |  png from areas textures/d3/d3f4c5fb9719308691cda6cc073f97726ff8bb0c6b62aa57d419f4fd13ec4b86.png
+data Index row 4 = texture id 3  |  source offset 222716  |  bytes 98316  |  d3d format 20  |  width 128  |  height 256  |  png from areas textures/9b/9be98ba559f7a79736eeb9f7c8cce9ddba80d0458241d8caaa5a5ce18c181af9.png
+data Index row 5 = texture id 4  |  source offset 321032  |  bytes 12300  |  d3d format 20  |  width 32  |  height 128  |  png from areas textures/a2/a244f422026f54150718b676ed345fddec2b75f9e7e5c8a26b9f1cb82734c123.png
+data Index row 6 = texture id 5  |  source offset 333332  |  bytes 6156  |  d3d format 20  |  width 128  |  height 16  |  png from areas textures/f7/f7d8076b46f37d1d95c6c670b4f0747b6f38854641f5de8bd135fa56b95626b7.png
+data Index row 7 = texture id 6  |  source offset 339488  |  bytes 6156  |  d3d format 20  |  width 16  |  height 128  |  png from areas textures/3c/3c3554d55223298d7177c442daa81f5e5e7446b867617b6ef7ebdd8ee97b8a76.png
+data Index row 8 = texture id 7  |  source offset 345644  |  bytes 6156  |  d3d format 20  |  width 16  |  height 128  |  png from areas textures/cb/cbd7cdea67384e61e648c7e90d8e6220eecd110450c84e392b89e424b7ea4c61.png
+data Index row 9 = texture id 8  |  source offset 351800  |  bytes 12300  |  d3d format 20  |  width 128  |  height 32  |  png from areas textures/cd/cd37d1f8bc5e8e9f95fe522919abd61222eadf79e35d23e8941f7432fbe92fe4.png
+data Index row 10 = texture id 9  |  source offset 364100  |  bytes 49164  |  d3d format 20  |  width 128  |  height 128  |  png from areas textures/70/7056170382a7c6d5e3ed69d9d41097c17c6c38f5a2dc749a1ce0a8b71ce8d5d7.png
+data Index row 11 = texture id 10  |  source offset 413264  |  bytes 12300  |  d3d format 20  |  width 128  |  height 32  |  png from areas textures/60/609b96be27f53f8a41820acd73b241ad0669bd64e9a7b9d75267b66d80cc837e.png
+data Index row 12 = texture id 11  |  source offset 425564  |  bytes 3084  |  d3d format 20  |  width 32  |  height 32  |  png from areas textures/bb/bbc9e3f8d15fd93ce24d1650f8372be86c8ab7a12c784259b643d3aceb06fddd.png
+data Index row 13 = texture id 12  |  source offset 428648  |  bytes 12300  |  d3d format 20  |  width 128  |  height 32  |  png from areas textures/2f/2f4420dccfe10e94cbab3f3e71d495ec23c26ded5313b169810b2c7401cb30b8.png
+data Index row 14 = texture id 13  |  source offset 440948  |  bytes 49164  |  d3d format 20  |  width 128  |  height 128  |  png from areas textures/96/96e0a204dfb39302f4d0fa559b8c95042b48ae7ce9b2c7229d5c088b164ce64b.png
+data Index row 15 = texture id 14  |  source offset 490112  |  bytes 49164  |  d3d format 20  |  width 128  |  height 128  |  png from areas textures/88/88f7a278a3dbbe95f6f3cb89b1d5404310b0b8c9236a14cf6da2d3b762354970.png
+data Index row 16 = texture id 15  |  source offset 539276  |  bytes 49164  |  d3d format 20  |  width 128  |  height 128  |  png from areas textures/9f/9fea3109e7d325357ee0f78ec38e923c6057545f3a9e21d459e18c1162f6dcb9.png
+data Index row 17 = texture id 16  |  source offset 588440  |  bytes 12300  |  d3d format 20  |  width 128  |  height 32  |  png from areas textures/4b/4b28b438b2eba8390995bac3eeba2ee94581d41beaf2c846e465a3a4d0ba9704.png
+data Index row 18 = texture id 17  |  source offset 600740  |  bytes 24588  |  d3d format 20  |  width 128  |  height 64  |  png from areas textures/54/540d8693f2474e5e61b4505e0f88cf7d4d0c7494f239693a53c68ffd52c7929c.png
+data Index row 19 = texture id 18  |  source offset 625328  |  bytes 3084  |  d3d format 20  |  width 32  |  height 32  |  png from areas textures/73/73e5439c8acbfec82381864f6637765a95768f9d073c89dea3e5ad82c2e81ba4.png
+data Index row 20 = texture id 19  |  source offset 628412  |  bytes 98316  |  d3d format 20  |  width 256  |  height 128  |  png from areas textures/5a/5aeebb30a5d70960bab9c10d5c5d85e3ee7e511ff862dd72ffc2899ecab532a2.png
+data Index row 21 = texture id 20  |  source offset 726728  |  bytes 24588  |  d3d format 20  |  width 128  |  height 64  |  png from areas textures/f2/f203664f6cb225cede32ad802604467e03db826a0fa56d0fee1d77425e2bb2f7.png
+data Index row 22 = texture id 21  |  source offset 751316  |  bytes 6156  |  d3d format 20  |  width 32  |  height 64  |  png from areas textures/b6/b6063a534b3c94696bc7b93aa9bf5e2636338e887192ddecdd6d631e8fad1915.png
+data Index row 23 = texture id 22  |  source offset 757472  |  bytes 24588  |  d3d format 20  |  width 128  |  height 64  |  png from areas textures/60/60a0ad40487eb3933d21d547fb9b3b21547afc4dcf673a35b88e7bfd5b952cef.png
+data Index row 24 = texture id 23  |  source offset 782060  |  bytes 6156  |  d3d format 20  |  width 32  |  height 64  |  png from areas textures/75/751cf10e50e675887c449ff7c70b1fa6cc05010e96c02ddb64d2888934b92b36.png
+data Index row 25 = texture id 24  |  source offset 788216  |  bytes 6156  |  d3d format 20  |  width 32  |  height 64  |  png from areas textures/cb/cb420142f9f2d72e6cf96f4ec833e880f9314f0dc4328f00f72ec2ee3d50e55e.png
+data Index row 26 = texture id 25  |  source offset 794372  |  bytes 6156  |  d3d format 20  |  width 32  |  height 64  |  png from areas textures/b7/b7bf35889d74e1a990691d12330988c9ee62b3b8d19a5e92bb0570f18d21eaab.png
+data Index row 27 = texture id 26  |  source offset 800528  |  bytes 4108  |  d3d format 21  |  width 32  |  height 32  |  png from areas textures/d9/d9008ba1d1cd0cd21b218ce9903c618efe28a4c960eed2a5430bfb1fa2c0df73.png
+data Index row 28 = texture id 27  |  source offset 804636  |  bytes 24588  |  d3d format 20  |  width 64  |  height 128  |  png from areas textures/2c/2c571b3a62d03385fb7c640e0d37676dc8efb70b9b4598342deb9a796ccb583b.png
+data Index row 29 = texture id 28  |  source offset 829224  |  bytes 49164  |  d3d format 20  |  width 128  |  height 128  |  png from areas textures/cc/cca54b47ea6ba6c293e74c63c636d1971a0bd563a27a43a9bcb9676b7b000c45.png
+data Index row 30 = texture id 29  |  source offset 878388  |  bytes 49164  |  d3d format 20  |  width 128  |  height 128  |  png from areas textures/69/69c4a74ef8c942be0f0ada384ee72b4ba7efbfa8c2d7ef575ba413fa3ecb38cf.png
+data Index row 31 = texture id 30  |  source offset 927552  |  bytes 49164  |  d3d format 20  |  width 128  |  height 128  |  png from areas textures/7d/7dee9c269ddd4edc6116147259a78eebf30970f534729726a88067c428902464.png
+data Index row 32 = texture id 31  |  source offset 976716  |  bytes 49164  |  d3d format 20  |  width 128  |  height 128  |  png from areas textures/ce/cea7abd98b2744ded2b3e36e5ffe84a5ac7b0c75429ea8fddc24902205c00cc5.png
+data Index row 33 = texture id 32  |  source offset 1025880  |  bytes 49164  |  d3d format 20  |  width 128  |  height 128  |  png from areas textures/d5/d5bdfb73ffd9c212cdedddc0d66f83aee90d0c84e648762490da2bf83ac4d684.png
+data Index row 34 = texture id 33  |  source offset 1075044  |  bytes 12300  |  d3d format 20  |  width 64  |  height 64  |  png from areas textures/16/16a0fbf05a520c16463d346cea463d58f5f7e8902ff2ff56242c9f73d0b13ae5.png
+data Index row 35 = texture id 34  |  source offset 1087344  |  bytes 32780  |  d3d format 21  |  width 128  |  height 64  |  png from areas textures/f5/f5c22b4fd1cdbf24f3d405ca149e8e606da46c978e37b0c68fbde6224859dd58.png
+data Index row 36 = texture id 35  |  source offset 1120124  |  bytes 3084  |  d3d format 20  |  width 32  |  height 32  |  png from areas textures/91/91d54dc5f0e08f3645f7cac32c29b840e8da39a601299b7e3006c07d00ab27db.png
+data Index row 37 = texture id 36  |  source offset 1123208  |  bytes 8204  |  d3d format 21  |  width 64  |  height 32  |  png from areas textures/48/484e82e11f507ea284b6ca7e4155633d6c79977439c850accab029178cc7394e.png
+data Index row 38 = texture id 37  |  source offset 1131412  |  bytes 24588  |  d3d format 20  |  width 128  |  height 64  |  png from areas textures/fd/fd4885f86dbaea2d38b9add8d79ec6f03b2f5498b39fffd3a4bc5b62472656c9.png
+data Index row 39 = texture id 38  |  source offset 1156000  |  bytes 4108  |  d3d format 21  |  width 32  |  height 32  |  png from areas textures/13/13b9c920e34861c20afa5287141d92d167261ab56bb67c5434bd14c097ba4bab.png
+data End = Areas 3088 textures (Research index / areas/3088/textures)
+data Begin = Areas 3089 textures (Research index / areas/3089/textures)  |  Records 34
+data Index row 1 = texture id 0  |  source offset 173204  |  bytes 16396  |  d3d format 21  |  width 64  |  height 64  |  png from areas textures/2c/2c2065d0d77a0c39f95a0d04fdacd71246f3062e0f7e8a72f4703cde90dc217f.png
+data Index row 2 = texture id 1  |  source offset 189600  |  bytes 1548  |  d3d format 20  |  width 16  |  height 32  |  png from areas textures/98/98529cf77204265057473380707bc420c8b11385c84bec0712152188471d98f0.png
+data Index row 3 = texture id 2  |  source offset 191148  |  bytes 98316  |  d3d format 20  |  width 128  |  height 256  |  png from areas textures/57/57448f54eb785dd6cebc5745554432a5d4f669d7630d85625587077b8f1c588c.png
+data Index row 4 = texture id 3  |  source offset 289464  |  bytes 6156  |  d3d format 20  |  width 16  |  height 128  |  png from areas textures/71/71a8ba0593c455f138a1d4fafa1326646248e01292235df5baf2868c30f541d0.png
+data Index row 5 = texture id 4  |  source offset 295620  |  bytes 24588  |  d3d format 20  |  width 128  |  height 64  |  png from areas textures/60/60a0ad40487eb3933d21d547fb9b3b21547afc4dcf673a35b88e7bfd5b952cef.png
+data Index row 6 = texture id 5  |  source offset 320208  |  bytes 24588  |  d3d format 20  |  width 64  |  height 128  |  png from areas textures/2c/2c571b3a62d03385fb7c640e0d37676dc8efb70b9b4598342deb9a796ccb583b.png
+data Index row 7 = texture id 6  |  source offset 344796  |  bytes 12300  |  d3d format 20  |  width 64  |  height 64  |  png from areas textures/16/16a0fbf05a520c16463d346cea463d58f5f7e8902ff2ff56242c9f73d0b13ae5.png
+data Index row 8 = texture id 7  |  source offset 357096  |  bytes 32780  |  d3d format 21  |  width 128  |  height 64  |  png from areas textures/f5/f5c22b4fd1cdbf24f3d405ca149e8e606da46c978e37b0c68fbde6224859dd58.png
+data Index row 9 = texture id 8  |  source offset 389876  |  bytes 3084  |  d3d format 20  |  width 32  |  height 32  |  png from areas textures/91/91d54dc5f0e08f3645f7cac32c29b840e8da39a601299b7e3006c07d00ab27db.png
+data Index row 10 = texture id 9  |  source offset 392960  |  bytes 8204  |  d3d format 21  |  width 64  |  height 32  |  png from areas textures/48/484e82e11f507ea284b6ca7e4155633d6c79977439c850accab029178cc7394e.png
+data Index row 11 = texture id 10  |  source offset 401164  |  bytes 24588  |  d3d format 20  |  width 128  |  height 64  |  png from areas textures/fd/fd4885f86dbaea2d38b9add8d79ec6f03b2f5498b39fffd3a4bc5b62472656c9.png
+data Index row 12 = texture id 11  |  source offset 425752  |  bytes 24588  |  d3d format 20  |  width 32  |  height 256  |  png from areas textures/54/54740bc0cca81ab95e0dd2fcead32812ce72d653d510be2ad5a0efe6bd2a6237.png
+data Index row 13 = texture id 12  |  source offset 450340  |  bytes 12300  |  d3d format 20  |  width 64  |  height 64  |  png from areas textures/50/505bda48ba5dae65c63129bf0e56a31430c3d523b3170e742f8fd75e102bd166.png
+data Index row 14 = texture id 13  |  source offset 462640  |  bytes 49164  |  d3d format 20  |  width 128  |  height 128  |  png from areas textures/28/28ddeb4d768a2dedfd15b9d0616f5b568f09976aaa5da54a967d29070995629e.png
+data Index row 15 = texture id 14  |  source offset 511804  |  bytes 24588  |  d3d format 20  |  width 128  |  height 64  |  png from areas textures/5f/5fa578b2b124a3c078fdda78a0359538e20763716e1ed835af57e9ced80e54e5.png
+data Index row 16 = texture id 15  |  source offset 536392  |  bytes 49164  |  d3d format 20  |  width 128  |  height 128  |  png from areas textures/cc/cca54b47ea6ba6c293e74c63c636d1971a0bd563a27a43a9bcb9676b7b000c45.png
+data Index row 17 = texture id 16  |  source offset 585556  |  bytes 32780  |  d3d format 21  |  width 128  |  height 64  |  png from areas textures/39/390cf0ed8503e5f5ce9f91f428cc5dced7bc9bb972bd1d56571b63035b4297e1.png
+data Index row 18 = texture id 17  |  source offset 618336  |  bytes 49164  |  d3d format 20  |  width 128  |  height 128  |  png from areas textures/20/206319e986db40cfe3733082c0fe72cff1fd27b996a9c2fc6e17c607477a992e.png
+data Index row 19 = texture id 18  |  source offset 667500  |  bytes 24588  |  d3d format 20  |  width 64  |  height 128  |  png from areas textures/72/72e179e701193c63fa99eea0dd7098b9066f48002f5c7aa350be9b89542f08dd.png
+data Index row 20 = texture id 19  |  source offset 692088  |  bytes 12300  |  d3d format 20  |  width 64  |  height 64  |  png from areas textures/cd/cd480dd742b86f8908f96a2f570e0dea1bcd6a4a1b6b4b2fc615744a9cb483e1.png
+data Index row 21 = texture id 20  |  source offset 704388  |  bytes 12300  |  d3d format 20  |  width 128  |  height 32  |  png from areas textures/91/91ecea127ea1a4233957001925ce6f5d4efb9020cad61eb678f07d95157b7e04.png
+data Index row 22 = texture id 21  |  source offset 716688  |  bytes 12300  |  d3d format 20  |  width 128  |  height 32  |  png from areas textures/f1/f129a05bdbc5067f1abb7c535ee5760e1fd1ce4912b07ac172d7a0ee7e487f0a.png
+data Index row 23 = texture id 22  |  source offset 728988  |  bytes 12300  |  d3d format 20  |  width 128  |  height 32  |  png from areas textures/61/61302e56a5e9bd349f7637c46fffd011c9ac06c2007125e3194d1511649c9a4e.png
+data Index row 24 = texture id 23  |  source offset 741288  |  bytes 12300  |  d3d format 20  |  width 64  |  height 64  |  png from areas textures/b5/b54e5de5f31365505fd2a053a270253f50e5197a71b5b7056596ab340cebb2e4.png
+data Index row 25 = texture id 24  |  source offset 753588  |  bytes 49164  |  d3d format 20  |  width 128  |  height 128  |  png from areas textures/ea/eadbe2bc508c0fd31fa3d8e8ec2b053301415b3668b5083c30e048a5aad9837a.png
+data Index row 26 = texture id 25  |  source offset 802752  |  bytes 12300  |  d3d format 20  |  width 64  |  height 64  |  png from areas textures/13/13d517b376554b414840fcc1fff065c5d23c71a83e5796d9f9c48424dab82714.png
+data Index row 27 = texture id 26  |  source offset 815052  |  bytes 12300  |  d3d format 20  |  width 64  |  height 64  |  png from areas textures/17/17ae6360989f94ebd409ffcbbbc32609ace239e193514f1b1b3de6f41b35d9d2.png
+data Index row 28 = texture id 27  |  source offset 827352  |  bytes 12300  |  d3d format 20  |  width 64  |  height 64  |  png from areas textures/a1/a1422f8d0fdd83fcacd980d57744e130c07a9bb8b2134efad3e3589e60e03195.png
+data Index row 29 = texture id 28  |  source offset 839652  |  bytes 24588  |  d3d format 20  |  width 128  |  height 64  |  png from areas textures/9c/9c399507cc7aa73190712dfd046e989a9cacb132d3bf68c2a13baf1166b18441.png
+data Index row 30 = texture id 29  |  source offset 864240  |  bytes 12300  |  d3d format 20  |  width 64  |  height 64  |  png from areas textures/3a/3afbdc5c71eb56041fca62a73bef59e0f42cf920b3fb2e6ea361e4f42880d144.png
+data Index row 31 = texture id 30  |  source offset 876540  |  bytes 6156  |  d3d format 20  |  width 32  |  height 64  |  png from areas textures/75/751cf10e50e675887c449ff7c70b1fa6cc05010e96c02ddb64d2888934b92b36.png
+data Index row 32 = texture id 31  |  source offset 882696  |  bytes 12300  |  d3d format 20  |  width 32  |  height 128  |  png from areas textures/0b/0b015483e15dec109b2bbabdc58e8074f0ea8eca40722ae2e53b0a75f467230d.png
+data Index row 33 = texture id 32  |  source offset 894996  |  bytes 24588  |  d3d format 20  |  width 128  |  height 64  |  png from areas textures/ab/ab250e14d80e7b421151a41c8847bbde99f5947bd4a3cc67469a246aba21f70d.png
+data Index row 34 = texture id 33  |  source offset 919584  |  bytes 4108  |  d3d format 21  |  width 32  |  height 32  |  png from areas textures/e8/e87479a308e5ecde24361c90073a90d804a4bb9b8849da27ec2542c595e0a322.png
+data End = Areas 3089 textures (Research index / areas/3089/textures)
+data Part artifacts.005.art/area-models.asset-records.txt = Area models (Research index / areas/areas)  |  668 records  |  2001 through 9068
+data Directory artifacts.005.art/quarters-scene-geometry.source-notes.txt = Quarters scene geometry (Source notes / index.html)
+data Part artifacts.005.art/quarters-scene-geometry.source-notes[1].txt = Quarters scene geometry (Source notes / index.html)  |  3 records  |  1 through 3
+data Part artifacts.005.art/quarters-scene-geometry.source-notes[2].txt = Quarters scene geometry (Source notes / index.html)  |  3 records  |  1 through 3
+output assets/interiors/quarters-3088.glb
+output assets/interiors/quarters-3089.glb
+output assets/interiors/quarters-style-variants.glb
+output assets/interiors/quarters-exhibition.glb
+ref [1] artifacts.029.research/world-npc-catalog.txt | Scenery and interiors (Research index / environment/scene-areas) / scene_name Quarters, 2500 records each for areas 3088 and 3089
+ref [2] artifacts.005.art/area-models.asset-records.txt | Area models (Research index / areas/areas) / areas 3088 and 3089, archives 0002/00134160.bin and 0002/00134161.bin
+ref [3] map.txt | Source 25 / static room geometry from 0002/00134160.bin
+ref [4] map.txt | Source 26 / static room geometry from 0002/00134161.bin
+ref [5] artifacts.005.art/quarters-interiors.txt | Areas 3088 textures (Research index / areas/3088/textures) / texture slots 0 through 38 and archive offsets
+ref [6] artifacts.005.art/quarters-interiors.txt | Areas 3089 textures (Research index / areas/3089/textures) / texture slots 0 through 33 and archive offsets
+ref [7] map.txt | Source 27 / 3088 texture 1, 128 by 256
+ref [8] map.txt | Source 28 / 3089 texture 0, 64 by 64
+ref [9] artifacts.005.art/household-characters.txt | Quarters visual sources (Research index / quarters-visual-sources) / all room geometry, manifest and room texture rows, file or URL with evidence and SHA-256
+ref [10] https://www.gamecity.ne.jp/dol/start/manual/images/chap06/chap06-17-apartment-01.jpg | Official housing manual, figure 1
+ref [11] artifacts.025.player-quarters/mannequin-display.txt | English wiki / Quarters / page.title=Quarters, revision 123165
+ref [12] artifacts.005.art/quarters-interiors.txt | Quarters scene geometry (Source notes / index.html) / original source 0002/00134160.bin, links to all texture and object outputs
+ref [13] artifacts.005.art/quarters-interiors.txt | Quarters scene geometry (Source notes / index.html) / original source 0002/00134161.bin, links to all texture and object outputs
+ref [14] artifacts.025.player-quarters/renovating-quarters.txt | Japanese wiki / Apartment/class / page.title=Apartment/class, regional plans and room ranks
+ref [15] https://www.gamecity.ne.jp/dol/start/manual/images/chap06/chap06-17-apartment-13.jpg | Official housing manual, exhibition room illustration
+test QuartersInteriors_should_show_distinct_base_rooms_when_scene_profile_changes
+test QuartersInteriors_should_keep_exit_reachable_when_default_layout_loads
+test QuartersInteriors_should_show_same_regional_dressing_when_owner_and_guest_load_saved_plan
+test QuartersInteriors_should_render_installed_ornaments_when_steward_admits_owner_to_exhibition_room

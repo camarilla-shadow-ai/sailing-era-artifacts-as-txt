@@ -1,0 +1,10 @@
+title Cultural investment
+status undone
+depends server.trade.port-investment
+identity 00349 server.history.cultural-investment
+fact The guide selects one cultural area and up to five cities for a shipbuilding investment event. [1]
+rule Publish the selected area, city set and window before taking contributions. Credit funds only in announced cities during investment. At the reward phase compute each participant's tier once from that event's contributions.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 47
+ref [1] artifacts.031.sailing/voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 47
+test CulturalInvestment_should_credit_event_when_announced_city_receives_investment
+test CulturalInvestment_should_exclude_normal_investment_when_city_is_outside_event

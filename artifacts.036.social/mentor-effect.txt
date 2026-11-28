@@ -1,0 +1,324 @@
+title Mentor effect
+status undone
+depends server.fleet.membership, server.progression.rank-training
+identity 00347 server.social.mentor-effect
+fact The status guide documents a mentor system with mentor effects and disadvantages. [1]
+rule With both captains' consent bind an eligible senior and junior in the same fleet. Apply the configured effective-level and reward adjustments only during the mentoring session. On leaving restore base levels and skills.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Status, #mentor
+data Begin = Japanese wiki / Status  |  Records 18
+data Section = Status
+data Top of the hour>/>Related to occupational status>Each state
+data Section = Each state [#c7119afc]
+data --Hidden Forces>Status/PotentialGem
+data Section = Character [#o6a937e7]
+data -Lv:The number of skill frames, Conditions of the ship, The conditions for acquiring non-privileged skills, It affects the number of quests /
+data --Right now(2025.03.18)The adventures of, Trade, The maximum level of combat levels, Each one of them 97. Lv60 This is the level cap lifting event>Event/Limitbreak When you clear it, it'll open.
+data --The value of adventure:Distance of navigation, Collection, procurement and search, Landing on an adventure, achieved through the World Atlas report
+data --Trade experience value:Sales gains at trade fairs, Production, It's all about achieving the quest
+data --The combat experience:Land and sea victories, It's all about achieving the quest
+data --If you have a job outside of each lineage,, You'll get half the experience. (Examples:We're not going to sell shipping or merchandise in combat)
+data --The next level of experience
+data ---Lv49 It's up to you=The next level×The next level×10
+data ---Lv50 if only 74 It's up to you=The next level×The next level×(The current level-30)=The next level×The next level×(The next level-31)
+data ---LV75 if only 79 It's up to you=The next level×The next level×(The current level-20)=The next level×The next level×(The next level-21)
+data ---LV80 if only 90 It's up to you=The next level×The next level×(The current level-10)=The next level×The next level×(The next level-11)
+data ---Lv91 if only=The next level×The next level×The current level=The next level×The next level×(The next level-1)
+data --So, you know what?, Lv0 if only Lvn And I'm not going to be able to do that~
+data n<=50 When n(n+1)(2n+1)/6*10~
+data 50<n<=74 When n(n+1)(3n^2-121n-62)/12+134300~
+data 75<n<=79 When n(n+1)(n^2-27n-14)/4-1300200~
+data |CENTER:Lv|CENTER:What experience is needed?|CENTER:The cumulative value||CENTER:Lv|CENTER:What experience is needed?|CENTER:The cumulative value||CENTER:Lv|CENTER:What experience is needed?|CENTER:The cumulative value||CENTER:Lv|CENTER:What experience is needed?|CENTER:The cumulative value|h
+data |BGCOLOR(#FFE9DD):RIGHT:|RIGHT:|RIGHT:|BGCOLOR(#D0D8E0):|BGCOLOR(#FFE9DD):RIGHT:|RIGHT:|RIGHT:|BGCOLOR(#D0D8E0):|BGCOLOR(#FFE9DD):RIGHT:|RIGHT:|RIGHT:|BGCOLOR(#D0D8E0):|BGCOLOR(#FFE9DD):RIGHT:|RIGHT:|RIGHT:|c
+data |0→1|10|10||25→26|6,760|62,010||50→51|52,020|481,270||75→76|317,680|4,127,530|
+data |1→2|40|50||26→27|7,290|69,300||51→52|56,784|538,054||76→77|332,024|4,459,554|
+data |2→3|90|140||27→28|7,840|77,140||52→53|61,798|599,852||77→78|346,788|4,806,342|
+data |3→4|160|300||28→29|8,410|85,550||53→54|67,068|666,920||78→79|361,978|5,168,320|
+data |4→5|250|550||29→30|9,000|94,550||54→55|72,600|739,520||79→80|377,600|5,545,920|
+data |5→6|360|910||30→31|9,610|104,160||55→56|78,400|817,920||80→81|459,270|6,005,190|
+data |6→7|490|1,400||31→32|10,240|114,400||56→57|84,474|902,394||81→82|477,404|6,482,594|
+data |7→8|640|2,040||32→33|10,890|125,290||57→58|90,828|993,222||82→83|496,008|6,978,602|
+data |8→9|810|2,850||33→34|11,560|136,850||58→59|97,468|1,090,690||83→84|515,088|7,493,690|
+data |9→10|1000|3,850||34→35|12,250|149,100||59→60|104,400|1,195,090||84→85|534,650|8,028,340|
+data |10→11|1210|5,060||35→36|12,960|162,060||60→61|111,630|1,306,720||85→86|554,700|8,583,040|
+data |11→12|1440|6,500||36→37|13,690|175,750||61→62|119,164|1,425,884||86→87|575.244|9,158,284|
+data |12→13|1690|8,190||37→38|14,440|190,190||62→63|127,008|1,552,892||87→88|596,288|9,754,572|
+data |13→14|1960|10,150||38→39|15,210|205,400||63→64|135,168|1,688,060||88→89|617,838|10,372,410|
+data |14→15|2250|12,400||39→40|16,000|221,400||64→65|143,650|1,831,710||89→90|639,900|11,012,310|
+data |15→16|2560|14,960||40→41|16,810|238,210||65→66|152,460|1,984,170||90→91|745,290|11,757,600|
+data |16→17|2890|17,850||41→42|17,640|255,850||66→67|161,604|2,145,774||91→92|770,224|12,527,824|
+data |17→18|3240|21,090||42→43|18,490|274,340||67→68|171,088|2,316,862||92→93|795,708|13,323,532|
+data |18→19|3610|24,700||43→44|19,360|293,700||68→69|180,918|2,497,780||93→94|821,748|14,145,280|
+data |19→20|4000|28,700||44→45|20,250|313,950||69→70|191,100|2,688,880||94→95|848,350|14,993,630|
+data |20→21|4410|33,110||45→46|21,160|335,110||70→71|201,640|2,890,520||95→96|875,520|15,869,150|
+data |21→22|4840|37,950||46→47|22,090|357,200||71→72|212,544|3,103,064||96→97|903,264|16,772,414|
+data |22→23|5290|43,240||47→48|23,040|380,240||72→73|223,818|3,326,882|||||
+data |23→24|5760|49,000||48→49|24,010|404,250||73→74|235,468|3,562,350|||||
+data |24→25|6250|55,250||49→50|25,000|429,250||74→75|247,500|3,809,850|||||
+data -Fame:The event>Event Conditions of occurrence(Conditions for obtaining port entry), Quest>Quest Conditions of presentation, Sir, please>Peerage, It affects the condition of the equipment. Every profession(He's a famous adventurer, The name of the business, Combat Fame 3 I have one. ).  /
+data The adventures, the trade, the fighting 3 And that's the total value of your reputation 2 If you're over a million, you'll be half as popular with quests(1/2)Yes.  /
+data of my, reputation from catching enemies of a different profession class is 1/2 naval-volley. ~
+data It's still there, So the query that you're going to be presented with is in the beginning 1 Every time 5 It's only one of them, It's more important to have a certain reputation.  /
+data (He's a famous adventurer 1 It's a million, The name of the business 1 It's a million, The Navy's reputation 2 In a million cases:No change in the number of adventurous trading quests, The number of presentations from the Maritime Guild+1) /
+data The upper limit is the level 50 nor 10 It's a million. The lower level 1 Every time I go up 1 It's going up, The current limit is, The level 97 through 57 It's a million.
+data ---And the characters in this experience account, The sum total of adventure, trading and fighting fame 20,000 And that's the limit.
+data --He's a famous adventurer:Adventure quest>Quest/Adventure, Or report the discovery>Discovery#report Go Up
+data --The name of the business:Trade quest>Quest/Merchant, Sale of specialty products>TradeItem/TradingEP#SPItem, Or investing>Investment#je183239 Go Up
+data --Famous for fighting:Maritime quest>Quest/Soldier, Or go up to sea
+data -The skill set>Skill#capacity:It's the biggest 62 The frame(2026.3.24 Right now)
+data --The level increases with the total
+data ---The total level 29 So here's the thing:12+(Levels total)/2
+data ---The total level 30–49:21+(Levels total)/5
+data ---The total level 50 That's it:26+(Levels total)/10
+data --Arriving at the New World(Achieving the life)I'll see you later +Deputy Repairman:Aides 1 And if you hire people, they're going to have a framework+1 is applied. It's the biggest 6(2026.03.24>Update/260324update Changes)
+data ---But the maximum level combined with the sum of 50 All the way to the frame. So, we're going to do this as a separate frame
+data --%%By seafarer's privilege:+3%%Abolished
+data --Item“Skill Training Request”(I can't trade)By using:+3
+data ---Delfin In the store, It's a shipping coin 980 I'll buy it for you(It's free to buy in shipping coins)
+data --talk to the scholar in the library of St. Petersburg:+1 (2014/4/1 It's more of an update)
+data --This is a stage special: It's Emerald+1, Emerald Plus nor+1, It's the opal+1, Opal Plus nor+1
+data --Skill Bestowing: When you receive the first skill+1
+data --Combat level limits open: The level of combat 85 And that's the way it is, The maximum level of combat 95 Extend to, The level of combat 91 And that's what I want to do“Prince Henrique's Crest”Talk to us+1
+data --Combat level limits open: The level of combat 93 And that's the way it is, The maximum level of combat 97 Extend to, The level of combat 96 And that's what I want to do“Prince Henrique's Crest”Talk to us+1
+data --6 And I'm going to hire a deputy+1(2026.03.24 Updates)
+data -Country of origin:2005.03.16 I'm going to start the service in Spain, Portugal and England3Countries. 2005.08.03 Updates>https://www.gamecity.ne.jp/dol/news/body_0265.htm#265%E3%81%A7%E3%83%B4%E3%82%A7%E3%83%8D%E3%83%84%E3%82%A3%E3%82%A2%E3%83%BB%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9%E3%83%BB%E3%83%8D%E3%83%BC%E3%83%87%E3%83%AB%E3%83%A9%E3%83%B3%E3%83%89%E3%81%8C%E8%BF%BD%E5%8A%A0%E3%80%822009.02.17%E3%81%AE%E3%82%A2%E3%83%83%E3%83%97%E3%83%87%E3%83%BC%E3%83%88>https://www.gamecity.ne.jp/dol/news/update/body.htm#1089%E3%81%A7%E3%82%AA%E3%82%B9%E3%83%9E%E3%83%B3%E3%83%88%E3%83%AB%E3%82%B3%E3%81%A8%E3%81%AE%E5%A5%91%E7%B4%84%E3%81%8C%E8%BF%BD%E5%8A%A0%E3%80%82 ~
+data Defect>Government#defection We can change it by doing this. But.., The Holy Roman Empire, the Republic of Genoa, Sweden and Russia cannot grant you asylum
+data -My name:%%I can't change it. %%2013 year 12 The Moon 3 More than the sun, Item“Change Name Application”(I can't trade)It's more likely to change. It's all corner 11 You can enter up to the letters. “Change Name Application”as if Delfin voyage coins in the shop 3000 You can buy it in one piece(You can buy them for free).
+data -It's my job>Job:
+data -The union>Association:The union he's a member of now, One of the cultural and industrial contributions, one of the acquisitions of Roman coins
+data -Companies>Company:
+data -Sir, please>Peerage:When his reputation and merit are more than certain, he is summoned to the palace. ~
+data The Medal of Honor=Increase in reporting, investment and combat. There's no direct connection, because it's a calculation of experience or fame. It's a hidden parameter, so you can't see it on the screen.
+data -Title>Appellation:And that's what we're doing R15 In some cases, Master>Meister I can name it(It's easier to use than the change button)←Ver2.010 if only
+data -Vigour:Use for skill activation(It's what you consume when you use your skills). Tavern>Bar Restaurant, Cooking>DishesSales(The vendor of the pub, production items)Use it to heal. Each of them Lv yet 1 And as you go up, the ceiling increases 5 Get up there. ~
+data So, what's the formula?(Adventure Lv+Trade Lv+Battle Lv)×5+30 It's going to be. ~
+data (References:When the game starts[Total Lv1]The power of action 35, Total Lv10 nor 80, Total Lv20 nor 130, Total Lv30 nor 180, Total Lv50 nor 280, Total Lv90 nor 480, Total Lv150 nor 780 It's going to be. )~
+data The maximum amount of action, Right now, 1485(It's the biggest Lv yet 97 In the case of. It's the largest ever 1000 But I did, 2nd Age It's been removed).
+data -Deposits:The money I have now. It's a lot worse when you break down and get depressed(Lv Total 21 That's it). High insurance>Bank#u9fbc552 Entered greek, The damage 90%It's the only thing that can be guaranteed. 10%So, if you're carrying a lot of it, be careful. It's the biggest%%100,000,000 Dockart(1 A billion ducats)%% 300,000,000 Dockart(3 A billion ducats).
+data -Roman coins:Coliseum>Colosseum When I clear my mission,, And they're distributed according to their scores, You can trade it for a reward. of my, In the land war, at sea(It's the Defensive)And the landing site NPC You can beat it, but you've got something. It's the highest 50,000. In a nutshell, it's the combat contribution.
+data -The deposit:Bank>Bank The money you put in. It's not going to stop me from breaking down. Bank>Bank When you leave it, the interest is on the ocean 30 Daytime, 0.5%is added. But.., The maximum payment is 50,000D So, you know what? 1,000,000(100 It's a million)I don't care how much money you put in there, it doesn't change. Maximum amount of deposits 1,000,000,000 Dockart(10 A billion ducats)
+data -Insurance>Bank#u9fbc552:It's a different level of security, and it changes the amount you pay each day. The return is the cost of the loss 90%. ~
+data Insurance policy:It's a mess NPC The loss of gold items due to the seizure~
+data It's a war of attrition, Food, water, supplies and ammunition are not covered~
+data -Formality:become more likely to receive help from celebrities(Sir, please>Peerage And social skills>Skill/sociability So the necessary correction will be relaxed)
+data -Disguise>Town#disguise:We need to enter the city of Ottoman Turkey(There's only one way to determine when you enter)
+data -Attack:The land war, It'll affect the White Army
+data -Defence:The land war, It'll affect the White Army
+data -National commercial license>CommerceLicense#contribution:
+data -It's the size of a big gold bullet>GoldRush:
+data -The number of large quarries>GoldRush#Kimberley:
+data -Mentor point>Status#mentor:
+data -Cultural contributions>Museum:It's on display at the museum, And that's what you get for selling certain trades or reporting on findings. I'll save you money if we debate in Paris. I'm not going to be able to get multiple requests at the same time, We'll be able to produce special items.
+data -The Royal Fleet>GrandNavalBattle#RoyalFleet:More than a knight, They can belong if they're not at all against their own country. We can increase our power by belonging and acting. You can also earn a knighthood by saving your merits.
+data -Disciplinary>Appellation#j378ceaf:Only those who are registered as friends can be enrolled.
+data -They're part of the Pirate Wars>GrandPiratesBattle:
+data -It's a bad name:It's a bad name 1000 Less than that PC Or the same nationality NPC fighting, If you win, we'll go up(Quest, Not up in the Great Sea War). %%Or a contract with Ottoman Turkey(Defect)When I escaped from the Ottomans, They'll climb up the ladder when they're in exile(2nd Age It's more eliminated)%%. ~
+data 0 not displayed when. ~
+data It's a bad name 1000 If you have more than normal relationships with your country,(JAPANESE PC If you've never attacked it,%%And when they were exiled, When I was in exile to Ottoman Turkey%%)as if, &color(orange){PIRATES};It's the prize money. ~
+data It's a bad name too 1000 If you're not confident about your relationship with your country,(JAPANESE PC If you've ever been attacked,%%- What?, When I escaped the Ottoman Turks%%)as if, &color(red){WANTED!};It's going to be:. ~
+data --It's a bad name 8000⇒6000 nor 1 days 4P The decline 8 It's time 20 minutes
+data --It's a bad name 6000⇒4000 nor 1 days 3P The decline 11 It's time 7 minutes
+data --It's a bad name 4000⇒2000 nor 1 days 2P The decline 16 It's time 39 minutes
+data --It's a bad name 2000⇒ 999 as if 1 days 1P So, if you're going to see a decline 16 It's time 41 minutes
+data ---In fact, 2000 And it's not necessarily going down every day, As your reputation decreases, it slows down. of my, It's a bad name1remains unchanged even if items are not used1Stay.
+data -The name of courage:It's the opposite of a bad name PC They've been ordered to fight or be ordered, If you win, we'll go up(does not increase in naval battles, simulations, or duels). When you reach a certain amount, your name turns blue. So, to put it simply, PKKor The blue one. ~
+data It's a brave name 1000 If less than one player is attacked by a player pirate,, If you win, your courage will not rise. (2024/06/25 Updates>https://www.gamecity.ne.jp/dol/news_cms/list/updatelist.html#3305%E4%BB%A5%E9%99%8D)
+data --
+data -The hostility>#hostile:With flags NPC - What? PC And when you attack and win, it increases. The number of refugees will increase. The details are as follows:.
+data Section = What is hostility? [#mb852130]
+data -The hostilities are set by country, 11 It's shown in stages.
+data -The hostility 100–-100?And then we're going to be able to control it by the numbers up, The hostility 60 If it's less than that, it'll be a hidden parameter. 60 If there's more than one,, VISA, Master Card%%Boating%%I'll tell you what, if I get a drink. I've learned that we can only teach the values of one of the most hostile nations, even if it is more than a few countries.
+data Section = Increased hostilities due to fighting [#ge9527a8]
+data -The enemy is the flagship(PC and NPC)increases by sinking or capturing enemy ships.
+data -They're gonna fight you, If you retaliate, the hostility will not change. (With a flag in academic research N So let's use this when we sink it)
+data -With flags NPC And then we're going to see the upper end of that 50 So, we're going to do the same thing 10 One by one. ~
+data The hostility 51 When you're more than that,(100-The hostilities before the battle)/5 nor, It looks like it's going to be a little bit higher(Seeking further validation). ~
+data e.g.)The hostility 70 I mean, sometimes NPC And then I'm going to knock it down, (100-70)/5=6 And then there's the hostility 6 Climb, 76 naval-volley. ~
+data -If you were a fleet,, Except for the Admiral, the rise in hostilities will be halved.
+data Section = An increase in hostilities due to exile [#c3d85db2]
+data -A contract with the Ottomans(Defect)The rise in hostilities, And I'm not sure if that's true 100 becomes 'Great Cooperation Success' and contributes significantly when supported optimally, It's not related&color(#cc0000){Enmity};It's going to be. Other than that 5 We've been hostile to each other 80 It's going up&color(gray){(Unknown number, Probably not 80 It looks like it's going to be a degree)←After exile1And that's the first time we've been able to do this 80 And I think that's a good thing};
+data -We're breaking our contract with the Ottomans(Escape from exile)as if, The Ottomans were hostile to us 100 becomes 'Great Cooperation Success' and contributes significantly when supported optimally, The relationship&color(#cc0000){Enmity};It's going to be.
+data -And that's what I want to do, Enmity with the former colonies 80 Get up there.
+data -The number of asylum seekers in Europe is higher, Not verified.
+data Section = Reduced hostilities [#vd63e876]
+data -We're trying to reduce our hostility, Deputy Officers“(Countries)Correspondence”How to use, I'd like to use a petition, It's only natural decline due to the number of days we sailed.
+data -But.., Forgive-free petition and natural refugees 0 But it's limited, 0 cannot be made less than zero (to be verified)(I need to check). 0 So we're going to make it less than that=You can only use communication to improve your relationship. So we need to communicate with the Ottomans.
+data -The natural decline due to the number of days sailing, The closer we get to normal, the slower it gets. That's what I mean, Rather than descending from the enemy, It takes longer to get out of the rat race. ~
+data It's still there, I'm not going to say that it's a good idea, It's a natural decline that brings it back to normal.
+data -National forces(Or the overall impact?)And it's not going to be as hard as the hostilities with larger nations. But the degree and timing of decreases are random, And even in big countries, hostilities tend to decrease faster than smaller ones.
+data -%%Only in the case of Ottoman nationality, Other than the Ottomans 6 Country relations&color(#FFBF00){Enmity};More Than Not Like. %%(2013.12.3 Removed)
+data -%%The national bribery during the pirate war will reduce hostilities. We don't know the details.
+data Section = The effects of hostilities [#m18ef1c8]
+data -And if there's a high level of hostility, NPC We may be attacked by the defence fleet.
+data --&color(#FFBF00){Confidence and alertness};:In our own country, I can't join the Royal Navy.
+data --&color(#FFBF00){Enmity};:The prize money is from the home&When you enter the settlement, you're asked to pay a bribe. They're not safe.
+data --&color(#FF8000){It's rough};:Add it up, And as we get closer, NPC Defending Fleet. There's a lot of different ways to do this, depending on your nationality, The Netherlands, in particular, has a strong fleet.
+data --&color(#cc0000){Enmity};:In addition to the above conditions,(Even if it's not a prize), We can't get into the base, territory, allied ports or settlements.
+data -The more hostile you become, the more hostile you will be, The tariffs will be higher in the countries of origin, territories and settlements. And we're going to reduce our hostility, Customs relief in the settlements and territories(Other than your country. No customs duty in your country)There's a lot of incentive measures, like increasing the amount of merchandise purchased. Allied ports have not increased due to tariff hostilities.
+data -If the hostilities are low,, It'll be possible for them to escape. ~
+data --How to get lost&color(#FFBF00){Caution};That's it, Top Deaths&color(#00EA3A){Trust me};That's it, To escape the Ottomans&color(#00C6FF){Oh, my dear};You need to do more. ~
+data |CENTER:It's related|CENTER:&color(#00C6FF){Ally};|CENTER:&color(#00C6FF){Oh, my dear};|CENTER:&color(#00EA3A){Trust me};|CENTER:&color(#00EA3A){I'd like that};|CENTER:My friend|CENTER:It's normal|CENTER:&color(#FFBF00){distrust};|CENTER:&color(#FFBF00){Caution};|CENTER:&color(#FFBF00){Enmity};|CENTER:&color(#FF8000){It's rough};|CENTER:&color(#cc0000){Enmity};|h
+data |The hostility|-100|–-80|–-50|–-30|–-20|–0|5 Before and after|30 Before and after(20?–49?)|50?–60 Before and after–79|80–89|90–100|
+data |Taxes|-5%|-4%|-3%|-2%|-1%|+-0%|+1%|+2%|+3%|+4%|+5%|
+data -When I was in exile, We had a relationship right before we went into exile&color(#FFBF00){distrust};It's what it was, The hostility of the exile 85 So the relationship&color(#FF8000){It's rough};And that's what happened. In the lower exile, hostilities are more common 80 becomes hostile, Right before they went into exile&color(#FFBF00){distrust};Time is hostile 5 And we can assume that it was.
+data -From normal to hostile 10 increases to distrust, And more 10 We didn't know if we were going up there, And more 9 I was alert when we got up.
+data Section = Deputy Chief of Police [#xae50c44]
+data -If you make a deputy official, you can reduce hostilities between your country of origin and the country where you are from.
+data -The decreasing width is the total level and reliability of the deputy, It's different depending on the characteristics.
+data -And even if you're not in the Royal Navy, 30–40 to improve.
+data -So, what we're trying to do is reduce hostility with the country of origin, A relatively high total level and reliability of deputy officers, So what's this?.
+data Section = The mentoring system [#mentor]
+data -The mentoring system is the, It's a system where the senior helps the junior.
+data -I'm going to lower my level for a while 1 Playing with people, It has a variety of effects on mentored undergraduates.
+data -The online manual>http://dol.gamecity.ne.jp/dol/start/manual/chap19-003.htm
+data +Configure mentor targets and fleets.
+data +“Fleet”if only“Fleet Management”Select.
+data +From the members of the fleet, Select mentor target.
+data +I'll mentor the players you choose. You'll be at the same level as your mentor.
+data --Mentor requirements
+data ---Fleet members in the same zone
+data ---“Adventure”“Trade”“Battle”Some of them are lower than themselves, in order that, 40 They're in the city, inside buildings and out
+data +mentored, It's a great way to get your mentors involved.
+data Section = Mentor effect [#q12f7787]
+data -QUEST Report, You'll gain more experience and fame when you win battles(Experience and fame at report 15%UP)
+data -When you're trading, The tariffs will be reduced. And you get more experience
+data -Even the rare cows we've found can be kicked out. (mentor opponent, It's the genre Lv yet 40 It's the following:)
+data -And if you're going to be a mentor,, You can get mentoring points. You get the item every time a point reaches a certain value.
+data Section = The disadvantages of mentoring [#udfa453e]
+data -The skill rank is corrected downward. ~
+data Top of the rank=(mentor-targeted charactersLv)÷5+1(Cut it down to the smallest number)I think it is.
+data -Part of the ship's artillery will be disabled. ~
+data But.., If you can get on a boat at the level of your mentor, all your cannons will work.
+data Section = Examples [#p7c467b1]
+data -LV39 When mentoring to the character of LV39 all skills in the profession section are at maximum R8 It takes a negative correction to make it happen
+data -Restricted skills(Lv18 That's the highest skill rank 4)
+data -The number of cannon fired is limited(Lv18 He's a mentor to me 2 It's only a battalion)
+data -There's no limit to cannon if you can get on a boat at the level of your mentor. And if you're going to teach a single digit at sea level, it might be like a big character3It's going to work.
+data -The beneficiaries Lv35 The time5It's a ship that can build bases, Cannon3base-3It's a ship that can build up cannons1It was a group.
+data Lv It doesn't matter-2?
+data The skill limit is the skill rank 8 nor, We've got control, navigation and weapons 8 It was.
+data -The sea Lv1 mentored, We've got cannons in the alley1It's just a bunch of things that work.
+data Section = Equipment>Item#Equipment Items>Item [#k94cf4f1]
+data -The number of items available
+data --Product Categories:50
+data ---“Inventory Expansion Bag”It's more than that, It's the biggest 60
+data ---“Red Inventory Expansion Bag”It's more than that, It's the biggest 65
+data ---“Blue Inventory Expansion Bag”It's more than that, It's the biggest 70
+data ---“Purple Inventory Expansion Bag”It's more than that, It's the biggest 75
+data ---“A green toolbox”It's more than that, It's the biggest??
+data --The storage (Captain's purse, Binder, please) The items here were confiscated and burned, Except for the duration reduction~
+data Captain's purse:It's the biggest 23(In the early days 2+Deputy Repairman 6(It's the biggest)+Voyager Services 10+Reach Saint Petersburg 1+San Francisco Reach 1+arrival at Sagres 1+arrival at Sagres 1+arrival at Sagres 1)(2026.03.24>Update/260324update Changes) *It's only consumer goods~
+data Binder, please:It's the biggest 26(In the early days 16+Voyager Services 5+Reach Saint Petersburg 1+San Francisco Reach 1+arrival at Sagres 1+arrival at Sagres 1+arrival at Sagres 1) *It's only paperwork
+data ---It's the anniversary>Update/060222update~
+data Binder integrated and Captain Bag implementation
+data ---“Tierra Americana”Extra Chapter“7th Anniversary”(2012/02/21)>Update/127thAnniversary#Privilege from~
+data Voyager Services>Privilege It's expanding~
+data Bag Expansion Request(2I'll see you around), Binder Expansion Request(It's only once)so%%Each of them 30p Exchange with%%, And then you use it+5 is applied.  And now I'm here Delfin The shop>Privilege/Coin#Expansion I'll take it from here, It's a shipping coin 980 I'll buy it for you(It's free to buy in shipping coins)~
+data ---“Gran Atlas”Chapter1“Gran Altas”(2013/12/3)>Update/13GranAtlas I'll take it from here~
+data Adventure LvV76 We've been to St. Petersburg for a while now, Talking to the city manager, Captain's purse+1, Binder, please+1 is applied.
+data ---“Age of Revolution” Chapter1 “Industrial Revolution”(2016/4)>Update/16IndustrialRevolution I'll take it from here~
+data Adventure Lv81 I'm going to talk to the adventure guild master in San Francisco, Captain's purse+1, Binder, please+1 is applied~
+data *The report 2017 year 5 The monthly update(2017/5/16)>Update/170516update I'll take it from here
+data ---“Lost Memories” Chapter3 “Cetus”I'll take it from here~
+data Adventure LvV88 After reaching the sagres above, Talk to Enrique, Captain's purse+1, Binder, please+1 is applied.
+data ---“Seven Wonders” Chapter3 “Pharos”I'll take it from here~
+data Adventure LvV91 After reaching the sagres above, Talk to Enrique, Captain's purse+1, Binder, please+1 is applied.
+data ---“Seven Wonders” ExChapter “Two Decades”I'll take it from here~
+data Adventure LvV96 After reaching the sagres above, Talk to Enrique, Captain's purse+1, Binder, please+1 is applied.
+data --The ship's safe>ChargedOption#shipstorage(Payment options):Each of them 30~
+data “Tierra Americana” Chapter3 “Thanksgiving”2011 year 11 The Moon 8 days>Update/11Thanksgiving#option The ship's safe(No.1)It's working
+data “Age of Revolution” Chapter1 “Industrial Revolution”2011 year 11 The Moon 8 days>Update/16IndustrialRevolution By ship(No.2), The ship's safe(It's special)It's working
+data ---The ship's safe No1 for No2 as if 540 The circle[The tax]/30 During the day, The specials are free to use, The ship's safe No.1 for No.2 They're not available if they're both unusable.
+data ---I can't use the items in the vault. And we're going to use it.
+data ---The ship's safe(It's special)can also be stored. It'll also restore the durability of our equipment.
+data -The ship's license does not count in the holdings.
+data -It's all about equipment, ship parts, Durable 0 It'll break when it does(It's gone)
+data -equipment carried on board gradually loses durability (repeat) It's going to take a long time.
+data --However, the equipment that is set to be effective in use will not lose its durability if it's taken out to sea
+data --The longevity decreases, and the number of days sailed increases 30 days(Real time 30 minutes)after 1 degree, The same time the bank pays interest
+data --It's not going to go down(If you have a high level of custodial skills, it's hard to lose?)
+data -Even if the parts of a ship are taken to sea, their durability will not decrease unless they're fitted
+data Section = The ship>Ship [#n394ad4c]
+data The value of the sail does not represent absolute speed. ~
+data Even at the same value, speed and acceleration vary depending on the ship's shape. ~
+data It's basically a smaller boat, “Accelerated”It's high. ~
+data -Endurance:0 And when it does,%%Action%%It'll be unable to navigate. In navigation“It's a storm”or encounter, Battle(Sea Battles)We're under attack from the enemy(Shots fired)If you take it, your resistance will decrease. “Timber”If you have one, Navigation, Recovers a little by little.
+data --The maximum durability is the same type of ship>Ship/Shipbuilding#t012452d Changes by.
+data --The maximum resistance, Battle(Sea Battles)In the Critical(Critical)and hits, It drops to half its initial value(But.., The increase in strength does not decrease).
+data --Maximum durability, Item“Master Craftsman's Carpentry Tools(+1)”, “Legendary Craftsman's Carpentry Tools(+5)”We can restore it.
+data --of my, Dock, please>Colony#dock The ships that were housed in the, And with real-time, the maximum durability is gradually recovering.
+data -Fore-and-aft sail:It's hard to slow down in the wind
+data -Square sail:If you're chasing the wind, it speeds up a lot.
+data -Rowing power:There's a force, regardless of the wind.
+data -Turning:The speed of rotation(The speed of the ship decreases during rotation)
+data -Wave resistance:11 It's more like a storm. It affects the frequency of high waves, It reduces the rate of acceleration due to load
+data -Armour:Reduced damage from shelling
+data -The number of sails:The sails are in good condition AutoSailing It affects the time it takes. The less time, the shorter
+data -The ship's room:Maximum number of crew. The number of crew members is more than what you need, It affects the artillery and the White Army
+data -We need a crew:And if the number of people is less than that, the speed of the ship will drop dramatically, It'll make it easy for the crew to get tired
+data -The cannon room:Maximum number of cannons to be loaded on a ship. The cannon barrel 2 There's a gun chamber 10 Well, then, 4 gun ports+6 gun ports, 2 gun ports+8 gun ports, 10 gun ports+None, It's not just a machine. We don't know the names of the gunners, but we have a set number. (→The item description has a gate number)
+data -Cargo hold:The number of loads. Water,Food,Timber,Cannon Shot, Trade goods
+data -Number of crew:The number of sailors employed. The salary(1 people 1 days 1D), Water, We need food.
+data -Fatigue:The number of days in the sea is increasing, Encounter storms while sailing, After the battle at sea, I'll explore the land outside of town, We're using our operational skills during navigation, Water during navigation, The more you run out of food, the more fatigue you get.
+data --If you're feeling a little tired,, They're more likely to get breakdowns and epidemics. Maximum value(100)When we got there, the crew fell, Xu (repeat) The crew decreases.
+data --It's a bar and spa in the city>Bar Talk to the bartender or restroom owner, etc“Treat Sailors”And if you treat the crew with a drink, you can restore their fatigue.
+data --of my, Cooking>Item/Consumer/dish Item, There are some that have the effect of reducing the fatigue rate of sailors.
+data -It's a skill:High and fast. The rotation will be better. The higher the fatigue, the more difficult it is, It'll be good for the White Army.
+data -Loyalty:If you go down, there's a riot and cargo theft. 0 And when they do, there will be a rebellion. The higher the price, the better it'll be for white supremacy.
+data -You know, you're good at navigating ships:1Every time we sail 0-2(It's random)Climb. And it's not just the sea, it's the ocean.
+data -The rate of acceleration(It's only in the ocean):It's set by sea. And then the load decreases, And then we're going to use the counter wave
+data --It's time added by items like the windshield *It's not working when you follow it.
+data --Mentors and skills R And if the bottom is corrected, it's going to drop significantly. Specific skills R(Sail Handling?)It looks like it's going up.
+data Section = The navigation [#k20d6c3f]
+data -Food:1 people 1 days 0.1 Consumption, Food 10 crew members at 20 If you're a man, 5 Day by day(0.1 So the number of units, I'll cut it off at the port). We can control consumption with operational skills(It's the first thing that happens when you start your operational skills 1 days 0.1 Cut off the lower end).
+data -Water:1 people 1 days 0.1 Consumption, Water 10 crew members at 20 If you're a man, 5 Day by day. We can control consumption with operational skills. In the warmer regions, consumption increases, It's less in the cold.
+data --Examples)It's the west coast of India+40%,
+data -Timber:Automatically repaired(Timber 1 It's consumption 10 He's recovering), Repair Skill or So we're going to use a lot of tools 1 They're going to consume it
+data -Cannon Shot:Cannon Shot 1 nor?shots' worth, Cannon 4 It's the door 1 It's the left and right 2 So I'm going to go through each of the doors 2 one-shot reversal, We can use minefields 1 They're going to consume it
+data -The height of the wave:If the counter wave is low, the high waves will break the ship. It's a storm(In the shots)It's also going to affect the damage from a major earthquake.
+data -Follow:It's only fleet time. If you follow, we'll move at the same speed as Admiral. You can pull it out if you break it.
+data -Measurement chart:It's not just about measurement skills or the use of measurement effects, It's a very large map and coordinates, The name of the city you've found.
+data Section = The Battle of the Seaboard [#de628fb9]
+data -There's a fight:Once the impulse is there, 0 Let's get started
+data -The sea:When the flagship leaves the yellow line, it retreats. When you leave the flagship, only that ship is excluded from combat.
+data -The range of fire:It's glowing in the fan. If you're too close, if you're too far, if you're too far away, your power will decline. ~
+data -Critical:It's a lot of damage, Maximum shrinkage of the ship's life span. It occurs on the bow, stern or while escaping. The propulsion of the ship will be temporarily suspended. (6 They won't stop under the door?)
+data -The angle:We're firing right now<The slope<The damage is greater than the first. of my, It's more likely to be damaged if you have an enemy on your ship. ~
+data We're losing power in the rotation.
+data -It's windy:We've seen an increase in the rate of gunfire from the wind, It's coming down from the wind(Damage to the building 40%The difference)
+data -Loading gauge:When it's red, they can attack, And then, after a while, the death rate was just blinking 15%The higher you go, the higher you go
+data -The cannon:The number of ships, the number of cannons+Less than the number of crew we need, less launches.
+data -If it floods, the damage from shelling increases, We're slowing down.
+data -The combo:If you hit the same enemy at the same time, your strength will increase.
+data -The white man's war
+data --You can't use the item skills of recovery or repair during combat.
+data --If you're shot in the trenches, both sides will be damaged.
+data --The targetage:0 And that's when both of them start to act, and the skills get started, Less crew.
+data --Number of crew:0 When we're defeated, If you lose a white man's battle, they take it away.
+data ---In the midst of turmoil, when white soldiers fight, their offensive and defensive forces are cut in half, They're going to double~
+data of my, The success rate of the withdrawal decreases. (The confusion of the White Army had little effect)~
+data --Retreat:We'll be able to withdraw at the end of the turn, with a certain probability. The higher the degree of refinement, the more successful the retreat(We've seen more damage from failure to retreat)
+data --White support:The white man's assault on the dock UP
+data --The binding effect:If we get a little further away, it'll be white supremacist war. Reduced white troop withdrawal rate in special forces corps.
+data --The white man's offensive=(Number of crew/2)+(Special Forces and White Guards support*5)+(The level of combat/2)+(Swordplay R*3)+(We've got a human-equipped offensive/4)+{(It's a skill-2)/10}-{(Fatigue+5-α)/10}
+data --The white man's defense=(Number of crew/4)+(Human-equipped defense/4)+(First Aid R*3)+(The level of combat/2)+{(Loyalty-1)/10}
+data --(According to Player's Bible, it also affects White men's loyalty)
+data -It's a skill item
+data --They're also effective in combat
+data --Surgery, Surgical tools to recover the crew from White Army battles and grape bullets, Rescue, Rescue equipment recovered the crew in shock. The damage 10 More than 1 People are unhealthy.
+data --The tactical and firing effects of the white man's skills lasted several turns, Duplicate
+data --White soldier skills are a very good structure~
+data ---Tactics:Increase Attack/Defense, Effect Duration. Disabling and increasing effects of guns. ~
+data ---Gunfire:Decrease Enemy Attack/Defense, Effect Duration. Deactivate the defense, increase its effectiveness. ~
+data ---Guard:Disables Striker when Turning Used, It's the first time we've ever seen a gunshot wound~
+data ---Assault:We're only using the turn. Deactivate the tactics. Increased effectiveness
+data --&color(#cc0000){It's powerful NPC Backing(The white man's skills are down)There are people who have it, As the name implies, you're a white soldier and you lose. If you don't use white-collar skills, I'm going to use tactics. };
+data Section = The land war>Combat [#c2f25a64]
+data -Fatigue:The difference between maximum strength and end-of-fight strength increases
+data -Physical strength:The maximum is combat LV By, Your strength at the start of battle depends on your fatigue
+data -The ground force:We're equipped to attack+Swordplay R*5+Battle Lv/2
+data -Land defense:The defensive equipment+First Aid?R*?+Battle Lv/2
+data End = Japanese wiki / Status
+ref [1] artifacts.036.social/mentor-effect.txt | Japanese wiki / Status / page.title=Status, #mentor
+test MentorEffect_should_apply_mentor_profile_when_both_captains_accept
+test MentorEffect_should_restore_base_level_when_mentoring_ends

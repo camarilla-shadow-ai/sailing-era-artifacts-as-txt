@@ -1,0 +1,11 @@
+title Sea surface
+status undone
+depends none
+identity 00013 client.art.sea-surface
+rule Create a seamless sea texture with muted blue-green tones and broad wave shapes that read at ship scale.
+data Evidence 1 = Scene1_Ocean.png / separate ocean layer in intro scene
+data Evidence 2 = sources.txt / intro bundle, Scene1_Ocean path ID 38
+output assets/water/sea-surface.png
+ref [1] map.txt | Source 47 / separate ocean layer in intro scene
+ref [2] artifacts.005.art/shore-foam.txt | Sources txt (Source notes / sources.txt) / intro bundle, Scene1_Ocean path ID 38
+test SeaSurface_should_show_continuous_waves_when_tiled_at_ship_scale
