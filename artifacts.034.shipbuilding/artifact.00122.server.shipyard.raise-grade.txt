@@ -1,0 +1,34 @@
+title Raise grade
+status undone
+depends server.shipyard.improve-hull, server.shipyard.grade-bonus
+identity 00122 server.shipyard.raise-grade
+fact The small general-purpose grade-three record includes accumulated durability and sail bonuses. [1]
+rule At the shipwright require distinct owned eligible FS ships of the same battle size class, sufficient effective Shipbuilding rank and ducats, an available donor and a target below G8. Validate the bonus selection and reserve inventory for returned donor fittings. Preview the donor, the resulting type, stat changes, caps, bonus and fee. Every valid confirmed rebuild advances exactly one grade, even with zero grade experience or a lower-grade donor. No success roll, paid shortcut, downgrade or grade reset.
+rule Use the target base price times size coefficient 1, 2, 3, 4 or 5 divided by four, reducing the fee by 20 percent at a qualifying rank-three colony yard. In one transaction return donor fittings, consume the donor, charge the fee, reset target grade experience and persist the new grade and receipt. Replay returns the receipt. Invalid, stale or concurrent competing requests spend nothing. Protect an active, locked or protected donor.
+rule Use the asm-jaime G0-G8 progression. Choose one permitted bonus before confirmation at G1, G3 and G6. Keep native grade, chosen bonuses, skill history, FS stars and proficiency. Replace the cumulative ship-type stat row when type or grade changes. Recalculate caps and add five handling capacity per grade. Never sum historical cumulative rows. Japanese Hexa G6 is retained as a separate edition.
+rule Accept qualifying fleet-shared Shipbuilding at the shipwright without a city investment. Compare the three battle classes (small, medium, large) for donor compatibility; use the five fee bands only for pricing. Complete grading immediately on confirmation.
+rule A captain may apply earned blueprints to grade experience. One whole blueprint equals 100 partial or 10,000 detail blueprints. The reported caps are five whole at G0, 20 at G1 and 46 at small G2, with 10 additional partials for medium or large G2. Reject use on a full meter. Filling it cannot raise grade or improve the guaranteed outcome.
+rule For Sailing Era the minimum effective Shipbuilding rank is the target grade plus one, before the grade advances. Round each discounted final fee down to whole ducats. G0 accepts up to 50000 detail blueprint units. Use the published size and grade cap thereafter.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / gradeperformance.id=38419, ship_size,ship_type,grade,accumulated_stats
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Ship/Rebuild, #u962902d
+data Evidence 3 = gvo.2026-11-26.sqlite3 / page.title=Ship/Rebuild, #c94344e1
+data Evidence 4 = gvo.2026-11-26.sqlite3 / page.title=Ship/Rebuild, #nfbd9c3b
+data Evidence 5 = source.03.01-ship-building.4049be87892b.zip / src/constants.js GRADE_LIMIT, GRADE_STAGES, GRADE_LIMITS and GRADE_BONUS; src/StoreResolve.js get_grading
+data Evidence 7 = gvo.2026-11-26.sqlite3 / page.title=Ship/Rebuild, #e9a4728c
+ref [1] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.gradeperformance.txt | Gradeperformance (Nojoy / gradeperformance) / gradeperformance.id=38419, ship_size,ship_type,grade,accumulated_stats
+ref [2] artifacts.002.acceptance-tests/artifact.00485.shared.testing.fs-shipyard.ship-rebuild-source-notes.txt | Japanese wiki / Ship/Rebuild / page.title=Ship/Rebuild, #u962902d
+ref [3] artifacts.002.acceptance-tests/artifact.00485.shared.testing.fs-shipyard.ship-rebuild-source-notes.txt | Japanese wiki / Ship/Rebuild / page.title=Ship/Rebuild, #c94344e1
+ref [4] artifacts.002.acceptance-tests/artifact.00485.shared.testing.fs-shipyard.ship-rebuild-source-notes.txt | Japanese wiki / Ship/Rebuild / page.title=Ship/Rebuild, #nfbd9c3b
+ref [5] map.txt | Source 31 / src/constants.js GRADE_LIMIT, GRADE_STAGES, GRADE_LIMITS and GRADE_BONUS; src/StoreResolve.js get_grading
+ref [6] https://www.gamecity.ne.jp/dol/topics_cms/update/30134.html | Hexa, Japanese G6 cap and bonus at grades 1, 3 and 6
+ref [7] artifacts.002.acceptance-tests/artifact.00485.shared.testing.fs-shipyard.ship-rebuild-source-notes.txt | Japanese wiki / Ship/Rebuild / page.title=Ship/Rebuild, #e9a4728c
+ref [8] artifacts.034.shipbuilding/artifact.00339.server.shipyard.dismantle-grade.txt | Dismantling returns by grade and size / all grade and battle_size endpoints in detail blueprint units
+test RaiseGrade_should_replace_bonus_when_grade_advances
+test RaiseGrade_should_guarantee_one_grade_when_valid_rebuild_has_zero_grade_experience
+test RaiseGrade_should_reject_rebuild_when_donor_is_target
+test RaiseGrade_should_charge_1275_when_battle_barca_base_price_is_5100
+test RaiseGrade_should_consume_one_donor_when_confirmations_race
+test RaiseGrade_should_reject_grade_nine_without_debit_when_target_is_grade_eight
+test RaiseGrade_should_preserve_existing_grade_when_reset_is_requested
+test RaiseGrade_should_allow_two_small_fee_bands_when_donor_and_target_share_battle_class
+test RaiseGrade_should_keep_grade_at_zero_when_five_whole_blueprints_fill_experience

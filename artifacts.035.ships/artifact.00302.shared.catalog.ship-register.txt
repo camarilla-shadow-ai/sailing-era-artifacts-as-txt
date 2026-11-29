@@ -1,0 +1,97 @@
+title Ships and build ports
+status undone
+depends shared.catalog.fs-yard-profile, shared.catalog.localized-record
+identity 00302 shared.catalog.ship-register
+fact The US English client ship table contains 1202 records. [1]
+fact Korean hull 14167 has cargo 43. The ship table distinguishes 572 sailing ships, 109 galleys and eight steamships. [6]
+rule For a selected hull and grade, return verified capacities, base material and grade modifiers. Keep ordinary, custom and rebuilt variants separately keyed.
+rule Stage the sailing ships and galleys for sailing-era review and retain the eight steam rows only in the source inventory.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule For every edition preserve the native key and acquisition evidence in the FS inventory. An FS improvement alone cannot qualify a new hull. A listed yard requires locality, build hull, parts, rank and an earnable acquisition chain. Check the exact variant against premium flags and exclusions before publishing a playable profile. Require verified mappings across editions and preserve disagreements. The research inventory is larger than the playable fleet.
+rule Publish the complete FS hull register with its indexed orders and source dispositions. An excluded, reserved or source-only client ID cannot silently appear in a menu. A published hull must have at least one complete order. Japanese-only entries use stable project IDs outside the client range.
+rule Large Atakebune, Large Fu Ship and Taiwanese Ship use the Japanese earned hull records corresponding to client IDs 226, 228 and 229. Source name matches also flagged 221, 223 and 224, respectively. Keep those premium IDs excluded. Evaluate exact variant identity when the displayed name is shared.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Start here = Playable ship profiles lists each ship, all its build ports and its fittings. Ship eligibility states the decision for each variant ID. Use artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt for local terms.
+data Evidence 1 = ship.jsonl / English block 4, ship, all rows, native key at array offset 0, 1202 records, native IDs 1 to 1221
+data Evidence 2 = armor_texture.jsonl / English block 4, armor_texture, all rows, native key at array offset 0, 117 records, native IDs 1 to 117
+data Evidence 3 = sail_rig.jsonl / English block 4, sail_rig, all rows, native key at array offset 0, 43 records, native IDs 0 to 42
+data Evidence 4 = ship_grade_skill.jsonl / English block 4, ship_grade_skill, all rows, native key at array offset 0, 32 records, native IDs 1 to 32
+data Evidence 5 = ship_grade_type.jsonl / English block 4, ship_grade_type, all rows, native key at array offset 0, 7 records, native IDs 1 to 7
+data Evidence 6 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, ship, all rows, key=id, 689 records, native IDs 14167 to 3738494
+data Evidence 7 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, shipbasematerial, all rows, key=id, 95 records, native IDs 33792 to 3631772
+data Evidence 8 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, gradeperformance, all rows, key=id, 117 records, native IDs 38417 to 3889514
+data Evidence 9 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, gradebonus, all rows, key=id, 23 records, native IDs 38617 to 38668
+data Evidence 10 = source.03.02-resships.83947ee9ee10.js / 618 keyed entries, 50000003 2-mast Cog, string ID retained
+data Evidence 11 = source.05.01-edit.4bad7ec1e4aa.xlsx / Ships, A1:D1, named hull, size, type and cost
+data Evidence 12 = source.07.01-edit.adf778715e4a.xlsx / Ships, A1:D1, alternate community copy
+data Evidence 13 = source.20.02-uwo-ship-stats.10b9fb7f0ac0.xlsx / Ships, A1:D1, older shared layout
+data Evidence 14 = fs-ship-inventory.tsv / all US, planner and Nojoy ship records, native keys, premium exclusions and build evidence
+data Evidence 15 = pages.sqlite3 / page.title=Special Shipbuilding, revision 120468
+data Evidence 16 = pages.sqlite3 / page.title=Cruise Light Clipper, revision 122346
+data Evidence 17 = gvo.2026-11-26.sqlite3 / page.title=Ship/FreeStyle, #y200cc23
+data Evidence 21 = fs-japanese-yard-crosswalk.tsv / Sakai, Hangzhou and Anping for IDs 226, 228 and 229
+data Begin = Ship grade type (US client / ship_grade_type)  |  Records 7
+data ship_grade_type 1 = Expedition Ship
+data Text = A ship designed for high navigation performance.
+data ship_grade_type 2 = High Speed Cargo Ship
+data Text = A ship designed for high-speed transportation.
+data ship_grade_type 3 = Cargo Ship
+data Text = A form suitable for bulk transport.
+data ship_grade_type 4 = Armed Merchant Ship
+data Text = An armoured ship designed to deal with possible risks during transport.
+data ship_grade_type 5 = Battle Ship
+data Text = A ship designed for sea battle .
+data ship_grade_type 6 = High Speed Battle Ship
+data Text = A battle ship designed for speed.
+data ship_grade_type 7 = Generic Ship
+data Text = A ship designed for a wide range of applications.
+data End = Ship grade type (US client / ship_grade_type)
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.playable-and-excluded-ships.txt = Ship eligibility by native ID  |  1205 records  |  Barca [1] through Friendship [20003]
+data Directory artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy.txt = Ships (Nojoy / ship)
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[1].txt = Ships (Nojoy / ship)  |  157 records  |  14167 Bars through 14323 Famous battleships
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[2].txt = Ships (Nojoy / ship)  |  181 records  |  14324 The new turtle ship through 35363 It's a cargo ship
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[3].txt = Ships (Nojoy / ship)  |  174 records  |  37801 The Ottoman Gallions through 2033393 Improved Royal Tender
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[4].txt = Ships (Nojoy / ship)  |  158 records  |  2033395 Skills through 3620205 Cumberland
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[5].txt = Ships (Nojoy / ship)  |  19 records  |  3620229 This is Alabama through 3738494 The Golden Hand 2
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.hull-materials.nojoy.txt = Hull materials (Nojoy / shipbasematerial)  |  95 records  |  33792 The tree trunk through 3631772 White moon special embroidery toxic materials
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.armor-texture.english-client.txt = Armor texture (US client / armor_texture)  |  117 records  |  1 Cedar through 117 Marshal's Sunfire Metal
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ship.english-client.txt = Ships (US client / ship)  |  1202 records  |  1 Barca through 1221 Prototype L'Astrolabe
+data Directory artifacts.035.ships/artifact.00302.shared.catalog.ship-register.fs-ship-inventory.source-comparisons.txt = Fs ship inventory (Research / fs-ship-inventory)
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.fs-ship-inventory.source-comparisons[1].txt = Fs ship inventory (Research / fs-ship-inventory)  |  1250 records  |  US / 1 through planner / 1250
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.fs-ship-inventory.source-comparisons[2].txt = Fs ship inventory (Research / fs-ship-inventory)  |  1250 records  |  planner / 1251 through Nojoy / 2500
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.fs-ship-inventory.source-comparisons[3].txt = Fs ship inventory (Research / fs-ship-inventory)  |  235 records  |  Nojoy / 2501 through JP / 2735
+data Directory artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ships.ship-planner.txt = Ships (Ship planner / resships)
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ships.ship-planner[1].txt = Ships (Ship planner / resships)  |  146 records  |  50000003 through 50000151
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ships.ship-planner[2].txt = Ships (Ship planner / resships)  |  143 records  |  50000152 through 50000310
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ships.ship-planner[3].txt = Ships (Ship planner / resships)  |  141 records  |  50000311 through 50000568
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ships.ship-planner[4].txt = Ships (Ship planner / resships)  |  139 records  |  50000569 through 50000716
+data Part artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ships.ship-planner[5].txt = Ships (Ship planner / resships)  |  49 records  |  50000717 through 50000768
+data Reading a ship = Search by English name or ship ID. Build ports is the complete reverse index. Use the city order book to find the kit, commission and unlocks for a particular port.
+data Size bands = 1 small I, 2 small II, 3 medium, 4 large I, 5 large II. Model paths below reserve future artwork. Stock icon paths identify research references.
+data Resource index artifacts.035.ships/artifact.00302.shared.catalog.ship-register.resource-index.txt = 555 named files in alphabetical order
+ref [1] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ship.english-client.txt | Ships (US client / ship) / English block 4, ship, all rows, native key at array offset 0, 1202 records, native IDs 1 to 1221
+ref [2] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.armor-texture.english-client.txt | Armor texture (US client / armor_texture) / English block 4, armor_texture, all rows, native key at array offset 0, 117 records, native IDs 1 to 117
+ref [3] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.sail-rig.txt | Sail rig (US client / sail_rig) / English block 4, sail_rig, all rows, native key at array offset 0, 43 records, native IDs 0 to 42
+ref [4] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ship-grade-skill.txt | Ship grade skill (US client / ship_grade_skill) / English block 4, ship_grade_skill, all rows, native key at array offset 0, 32 records, native IDs 1 to 32
+ref [5] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt | Ship grade type (US client / ship_grade_type) / English block 4, ship_grade_type, all rows, native key at array offset 0, 7 records, native IDs 1 to 7
+ref [6] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt | Ships (Nojoy / ship) / Korean Nojoy, ship, all rows, key=id, 689 records, native IDs 14167 to 3738494
+ref [7] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.hull-materials.nojoy.txt | Hull materials (Nojoy / shipbasematerial) / Korean Nojoy, shipbasematerial, all rows, key=id, 95 records, native IDs 33792 to 3631772
+ref [8] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.gradeperformance.txt | Gradeperformance (Nojoy / gradeperformance) / Korean Nojoy, gradeperformance, all rows, key=id, 117 records, native IDs 38417 to 3889514
+ref [9] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.gradebonus.txt | Gradebonus (Nojoy / gradebonus) / Korean Nojoy, gradebonus, all rows, key=id, 23 records, native IDs 38617 to 38668
+ref [10] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt | Ships (Ship planner / resships) / 618 keyed entries, 50000003 2-mast Cog, string ID retained
+ref [11] artifacts.019.field-guides/artifact.00486.shared.research.historical-field-guides.ships.world-guide.txt | Ships (source.05.01 worksheet / Ships) / Ships, A1:D1, named hull, size, type and cost
+ref [12] artifacts.019.field-guides/artifact.00486.shared.research.historical-field-guides.ships.voyager-guide.txt | Ships (source.07.01 worksheet / Ships) / Ships, A1:D1, alternate community copy
+ref [13] artifacts.019.field-guides/artifact.00486.shared.research.historical-field-guides.ships.ship-statistics-guide.txt | Ships (source.20.02 worksheet / Ships) / Ships, A1:D1, older shared layout
+ref [14] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt | Fs ship inventory (Research / fs-ship-inventory) / all US, planner and Nojoy ship records, native keys, premium exclusions and build evidence
+ref [15] artifacts.038.trade/artifact.00143.server.trade.port-investment.special-shipbuilding-source-notes.txt | English wiki / Special Shipbuilding / page.title=Special Shipbuilding, revision 120468
+ref [16] artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt | English wiki / Cruise Light Clipper / page.title=Cruise Light Clipper, revision 122346
+ref [17] artifacts.034.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-freestyle-source-notes.txt | Japanese wiki / Ship/FreeStyle / page.title=Ship/FreeStyle, #y200cc23
+ref [18] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, riding levels, size, performance, equipment slots and handling
+ref [19] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt | Ship eligibility by native ID / all US source rows and the three JP-only project ship IDs
+ref [20] artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt | Shipyard orders A-D, E-K, L-R and S-Z / all port_id, ship_id and structural_hull keys with order terms and provenance
+ref [21] artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.shipyard-offer-matches.source-comparisons.txt | Shipyard offer matches (Research / fs-japanese-yard-crosswalk) / Sakai, Hangzhou and Anping for IDs 226, 228 and 229
+test ShipRegister_should_return_43_cargo_when_querying_hull_14167
+test ShipRegister_should_exclude_eight_steam_hulls_when_filtering_by_propulsion
+test ShipRegister_should_exclude_premium_planner_variant_when_it_lists_a_build_hull
+test ShipRegister_should_keep_standard_only_barca_in_source_catalog_when_assembling_playable_list
+test ShipRegister_should_keep_earnable_japanese_hull_when_premium_variant_shares_english_name

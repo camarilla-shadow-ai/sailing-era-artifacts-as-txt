@@ -1,0 +1,39 @@
+title Battle Campaign scoring, defeat and match completion
+status undone
+depends server.bc.mission-options, shared.bc.battlefields, server.combat.naval-volley, server.competition.battle-campaign
+identity 00504 server.bc.match
+fact The official guide gives zone-dependent defeat points, a 50-point victory threshold, repeated sorties after defeat and restoration of pre-sortie maximum hull durability at completion. [1]
+fact Client messages expose a 20-second start countdown, a parameterized return-to-attack delay and friendly, neutral and enemy zone transitions. They do not reveal the delay value. [2]
+rule After roster lock run the 20-second countdown with attacks disabled. At zero deploy both camps and start a Sailing Era 600-second match clock. Reject damage commands during countdown or after completion. Clamp battle movement to the selected chart.
+rule Accept only authoritative enemy defeat events. Award PC points by the victim's zone from the killer camp's perspective: 2 friendly, 4 neutral, 6 enemy. A defeat event has a unique match/life ID and can score once. Friendly damage is disabled. Environmental defeat records a death but grants no team points and no personal conceded points. No NPCs are spawned in the supported preset.
+rule Process defeat events by server simulation tick then event sequence. Complete immediately when a camp reaches at least 50; ignore later events. At elapsed 600 seconds settle the higher score, or a draw if equal. Events at or beyond the deadline do not score. These ordering and tie decisions are Sailing Era choices.
+rule On defeat return the captain to their HQ port. Set a 20-second respawn delay as a project choice, restore current hull HP to the operation-entry maximum and allow Sortie when the delay expires, provided sailors satisfy the ordinary ship departure requirement. Retain sailor losses and consumed charges; use HQ recruitment and supplies. Spawn in the same assigned slot, with a new life ID. Return does not reset match time or scores.
+rule Disconnect leaves the ship attackable, disables new player inputs and clears active navigation orders. The ship follows ordinary physics and accepted actions. After 60 seconds disconnected, remove it and mark abandoned; this removal grants no sink points. Reconnect within grace resumes the same entity or HQ respawn state. Explicit withdrawal abandons immediately. These are project choices; remaining players continue until the clock or score ends the match.
+rule On terminal result or abandonment restore that ship's maximum durability to its captured operation-entry maximum and current hull HP to that maximum, clear temporary battle impairments and remove skill overlays. Keep equipment protection, no plunder and no fame loss. Do not restore sailors or consumed charges. Produce one immutable result with roster, outcomes, score events, participation intervals and restoration receipt; replay returns the same receipt.
+rule The BC-only High-speed Sailing command is reserved in the UI but unavailable in the initial preset until its authoritative speed and activation contract is specified. Do not alter normal sailing skills or silently invent the historical effect.
+data Timing = countdown 20 seconds, client text | match 600 seconds, project choice | respawn delay 20 seconds, project choice | disconnect grace 60 seconds, project choice
+data Begin = Historical defeat score table  |  Records 2
+data Player target = friendly 2 | neutral 4 | enemy 6
+data NPC target = friendly 1 | neutral 1 | enemy 2 | retained evidence only; no NPC consorts enabled
+data End = Historical defeat score table
+data Example = west score 48; enemy player defeated at x=1200 gives 4 -> final west score 52 and immediate victory. The victim's own personal score deduction uses the same 4, not a reversed-zone recomputation.
+data Hull example = operation-entry maximum 800, current 700; temporary maximum 760 and HP 0 at defeat; return restores 800/800. Part durability 40 remains 40 throughout.
+ref [1] https://www.gamecity.ne.jp/dol/btlcamp/index.htm | Japanese official BC guide, retrieved 2026-11-29; saved resources.bc/official-guide.html | battlefield, victory, defeat, operation end and High-speed Sailing FAQ
+ref [2] resources.uwo-extracted/texts/english/interface.txt | US client dt000002.bin, English block 4 | entries 20702..20717
+test BcMatch_should_disable_attacks_for_20_seconds_when_countdown_begins
+test BcMatch_should_award_2_4_6_when_enemy_player_is_defeated_in_each_zone
+test BcMatch_should_score_defeat_once_when_same_life_event_is_replayed
+test BcMatch_should_reject_friendly_damage_and_unverified_kills_when_client_submits_events
+test BcMatch_should_complete_at_52_when_neutral_kill_is_added_to_48
+test BcMatch_should_continue_at_49_when_time_remains
+test BcMatch_should_choose_higher_score_or_draw_when_600_seconds_elapse
+test BcMatch_should_ignore_late_event_when_event_time_equals_deadline
+test BcMatch_should_reject_sortie_at_19_and_allow_at_20_seconds_when_sailors_are_sufficient
+test BcMatch_should_require_recruitment_when_respawn_delay_ends_with_insufficient_sailors
+test BcMatch_should_resume_same_ship_when_reconnect_occurs_before_60_seconds
+test BcMatch_should_abandon_without_extra_score_when_disconnect_reaches_60_seconds
+test BcMatch_should_restore_hull_once_and_keep_consumption_when_result_is_replayed
+test BcMatch_should_keep_running_match_when_campaign_entry_window_closes
+test BcMatch_should_record_death_without_points_when_environment_causes_defeat
+open Historical match duration, respawn delay, disconnected-ship behavior and simultaneous-event ordering are not established by inspected sources. Current values are explicitly project choices.
+open BC High-speed Sailing availability is documented, but its rank, speed multiplier, costs, duration and cooldown remain unverified; source guide manual links failed on 2026-11-29.

@@ -1,0 +1,38 @@
+title Regional fleet
+status undone
+depends server.voyage.sailing-leg
+identity 00105 server.encounter.regional-fleet
+fact The Korean buccaneer entry has four ships and five listed sea areas including 3174. [1]
+fact The North Sea list distinguishes ordinary encounters from ambushes. [2]
+rule At an authored encounter point in an eligible sea area instantiate the selected roster once. Ordinary fleets can be approached or avoided. A scheduled ambush initiates an encounter for a ship in its trigger area. Retain the encounter ID and member IDs across updates. Omit templates without verified eligibility from the spawn pool.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / marinenpc.id=12949, fleet_count,sea_areas,description
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=EnemyShip/SeaArea/Europe, #NorthSea
+data Resource artifacts.045.npc-fleets/artifact.00105.server.encounter.regional-fleet.enemyship-seaarea-europe-source-notes.txt = Japanese wiki / EnemyShip/SeaArea/Europe
+data Fleet lookup = artifacts.045.npc-fleets/artifact.00493.shared.catalog.npc-fleets.resource-index.txt | Named encounters, listed sea areas and documented loot types. Fleet-wide waters may include several sightings. Eligibility still requires a reviewed spawn mapping.
+ref [1] artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.enemy-fleets.nojoy[1].txt | Enemy fleets (Nojoy / marinenpc) / marinenpc.id=12949, fleet_count,sea_areas,description
+ref [2] artifacts.045.npc-fleets/artifact.00105.server.encounter.regional-fleet.enemyship-seaarea-europe-source-notes.txt | Japanese wiki / EnemyShip/SeaArea/Europe / page.title=EnemyShip/SeaArea/Europe, #NorthSea
+ref [3] https://w.atwiki.jp/dolbesp/pages/42.html | player observations, fixed ambush areas and visible fleets
+test RegionalFleet_should_create_four_members_when_buccaneers_spawn_in_area_3174
+test RegionalFleet_should_reject_spawn_when_area_is_unlisted
+test RegionalFleet_should_keep_sailing_when_ordinary_fleet_is_avoided
+test RegionalFleet_should_start_encounter_when_ambush_trigger_is_crossed
+fact The English Caution skill describes reduced ambush chances. The Boreas guide distinguishes hidden ambushes from visible fleets that can initiate an assault. [3] [4]
+rule Keep a hidden ambush off the sea view until its trigger fires. For a visible aggressive fleet, retain its existing sea identity when it attacks. Apply reviewed encounter-specific eligibility such as a quest, hostility tier, timed announcement or cleared predecessor before selecting the formation.
+rule Use a documented player-party roster when available. Keep the catalog count as its own source field. A single observed total level, approximate range or recommended player ship supplies a sighting hint until an eligibility condition is verified.
+data Encounter conditions = artifacts.045.npc-fleets/artifact.00493.shared.catalog.npc-fleets.encounter-index.txt
+ref [4] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.caution.txt | US client and English skill reference
+test RegionalFleet_should_hide_an_ambush_until_trigger_and_retain_existing_visible_attacker
+test RegionalFleet_should_allow_the_Ghost_Ship_encounter_to_scale_with_party_size
+test RegionalFleet_should_show_Bermuda_level_66_as_observed_without_inventing_endpoints
+test RegionalFleet_should_keep_recommended_Corvette_out_of_Scandinavian_spawn_eligibility
+data Chart placement = artifacts.045.npc-fleets/artifact.00493.shared.catalog.npc-fleets.position-index.txt
+rule Resolve each site against its listed sea and the sailing collision map. On this chart X increases east, Y increases south and X wraps at 16384. Reject an out-of-range source sighting pending review. Keep a rectangular sea listing as search coverage until a navigable site is authored.
+rule Use one site for mutually exclusive formations. Evaluate a reviewed hidden trigger on entry and resolve its level or ship gates from that formation. Preserve the shared site when a predecessor clears. Confirm patrol segments are navigable and retain event-instance requirements.
+test RegionalFleet_should_offer_the_Benin_Privateers_ambush_near_446_5041_when_its_reviewed_trigger_fires
+test RegionalFleet_should_keep_the_unreviewed_Rifstangi_X_16391_out_of_spawn_selection
+test RegionalFleet_should_use_one_Benin_Transport_site_when_two_loot_types_share_the_sighting
+test RegionalFleet_should_require_a_navigable_trigger_footprint_within_the_Circumnavigation_Privateer_extent
+data Route and ambush owners = artifacts.046.fleets-underway/artifact.00496.server.encounter.fleet-passage.txt | artifacts.046.fleets-underway/artifact.00497.server.encounter.hidden-ambush.txt
+open Which reported sightings identify trigger centers or patrol waypoints, and which remaining sites can be verified on the playable chart?
+open Which timers and weights select ordinary and ambush encounters in the original game?

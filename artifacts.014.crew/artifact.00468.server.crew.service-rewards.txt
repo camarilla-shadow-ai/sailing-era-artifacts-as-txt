@@ -1,0 +1,13 @@
+title Service rewards
+status undone
+depends server.crew.national-service, server.crew.royal-fleet-service
+identity 00468 server.crew.service-rewards
+fact The Japanese service guide lists commissioning reward bands and a monthly royal award collected through quarters information. [1] [2]
+rule Record the dated commissioning reward according to the aide career levels. For royal service, consult the current national service record and its rank-specific monthly award on opening quarters information at home or a bank. Multiple royal aides share a single monthly award for the captain. Settle a period once, including across both access points.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Adjutant/Succeed, #i44541ee
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Adjutant/Succeed, #p5ce7e64
+ref [1] artifacts.014.crew/artifact.00467.server.crew.royal-fleet-service.adjutant-succeed-source-notes.txt | Japanese wiki / Adjutant/Succeed / page.title=Adjutant/Succeed, #i44541ee
+ref [2] artifacts.014.crew/artifact.00467.server.crew.royal-fleet-service.adjutant-succeed-source-notes.txt | Japanese wiki / Adjutant/Succeed / page.title=Adjutant/Succeed, #p5ce7e64
+ref [3] https://www.gamecity.ne.jp/dol/gran_atlas/chapter2_2.htm | commissioning and monthly rewards
+test ServiceRewards_should_grant_one_monthly_award_when_two_royal_aides_qualify
+test ServiceRewards_should_keep_award_count_when_bank_and_home_open_same_month

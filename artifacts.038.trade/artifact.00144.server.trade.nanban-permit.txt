@@ -1,0 +1,11 @@
+title Nanban permit
+status undone
+depends server.trade.settle-cargo
+identity 00144 server.trade.nanban-permit
+fact The English guide describes gifts to an East Asian city official to obtain a trade permit before exchange with a Nanban merchant. [1]
+rule At an eligible official offer an owned gift bundle meeting that city's requirement. Consume the bundle and issue that city's permit once. At its merchant trade eligible foreign specialty cargo for the offered local bundle only with a current quote and that permit.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 22
+ref [1] artifacts.031.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 22
+test NanbanPermit_should_grant_local_permit_when_qualifying_gift_is_present
+test NanbanPermit_should_reject_exchange_when_permit_is_for_another_city
+test NanbanPermit_should_exchange_goods_when_local_permit_and_quote_match

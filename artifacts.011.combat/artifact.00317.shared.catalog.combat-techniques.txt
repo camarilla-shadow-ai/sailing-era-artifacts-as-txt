@@ -1,0 +1,22 @@
+title Combat techniques
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00317 shared.catalog.combat-techniques
+fact The US English client technique table contains 221 records. [1]
+rule Show learned weapon techniques with their required weapon, gauge and valid targets. Keep composable display names independent of combat stats.
+rule For technique 1018972 show a cost of 50, even when its display name is customized.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = technique.jsonl / English block 4, technique, all rows, native key at array offset 0, 221 records, native IDs 1 to 221
+data Evidence 2 = original_ougi_prefix.jsonl / English block 4, original_ougi_prefix, all rows, native key at array offset 0, 199 records, native IDs 1 to 199
+data Evidence 3 = original_ougi_suffix.jsonl / English block 4, original_ougi_suffix, all rows, native key at array offset 0, 81 records, native IDs 1 to 81
+data Evidence 4 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, technique, all rows, key=id, 188 records, native IDs 40282 to 3323854
+data Part artifacts.011.combat/artifact.00317.shared.catalog.combat-techniques.technique.nojoy.txt = Technique (Nojoy / technique)  |  188 records  |  40282 Cut it down through 3323854 The explosion
+data Part artifacts.011.combat/artifact.00317.shared.catalog.combat-techniques.technique.english-client.txt = Technique (US client / technique)  |  221 records  |  1 Sweeping Slash through 221 Spark
+data Resource artifacts.011.combat/artifact.00317.shared.catalog.combat-techniques.original-ougi-prefix.txt = Original ougi prefix (US client / original_ougi_prefix)
+data Resource artifacts.011.combat/artifact.00317.shared.catalog.combat-techniques.original-ougi-suffix.txt = Original ougi suffix (US client / original_ougi_suffix)
+ref [1] artifacts.011.combat/artifact.00317.shared.catalog.combat-techniques.technique.english-client.txt | Technique (US client / technique) / English block 4, technique, all rows, native key at array offset 0, 221 records, native IDs 1 to 221
+ref [2] artifacts.011.combat/artifact.00317.shared.catalog.combat-techniques.original-ougi-prefix.txt | Original ougi prefix (US client / original_ougi_prefix) / English block 4, original_ougi_prefix, all rows, native key at array offset 0, 199 records, native IDs 1 to 199
+ref [3] artifacts.011.combat/artifact.00317.shared.catalog.combat-techniques.original-ougi-suffix.txt | Original ougi suffix (US client / original_ougi_suffix) / English block 4, original_ougi_suffix, all rows, native key at array offset 0, 81 records, native IDs 1 to 81
+ref [4] artifacts.011.combat/artifact.00317.shared.catalog.combat-techniques.technique.nojoy.txt | Technique (Nojoy / technique) / Korean Nojoy, technique, all rows, key=id, 188 records, native IDs 40282 to 3323854
+test CombatTechniques_should_preserve_gauge_cost_when_technique_name_changes

@@ -1,0 +1,19 @@
+title Battle Campaign complete player journey acceptance
+status undone
+depends client.bc.operation-board, server.bc.campaign-results, shared.testing.voyage-market
+identity 00509 shared.testing.battle-campaign
+rule On a dedicated C# host connect four captains, two per side, with large hulls, combat level 20, 100 sailors, hull maximum 800, hull HP 700, part durability 40 and character equipment durability 25. Open the fixture campaign and transport all four from recorded origin ports. Assert five-second arrival, side isolation, cargo preservation and no ordinary fleet admission.
+rule Plan a private Open Sea mission with levels 20..60, key 00123456, cap 20 and both effect families enabled. Attempt wrong key and a fifth captain at level 19, then join the four valid captains. Verify Ready controls and planner-only start. Change one option and assert all readiness clears. Ready again and start; all clients must display the same locked roster, map and 20-second countdown.
+rule In authoritative test fixtures supply ordered enemy defeats in neutral waters, cycling distinct life IDs and valid respawns, until west score moves from 48 to 52. Replay one defeat and verify no extra points. Defeat a captain and assert immediate HQ return, rejection at 19 seconds, sortie at 20 with sufficient crew, and normal charge/sailor consumption. Verify every worn item remains at its original durability despite special-effect activation.
+rule Reconnect one captain within 60 seconds and verify the same life or respawn state. Complete the match, restore hull to 800/800 and replay settlement and reward claims. Assert exactly one result, one lifetime win for each eligible west member, one payout per eligible claimant, no plunder and no fame/notoriety/hostility changes.
+rule Use a separate result fixture for three neutral PC kills, one neutral PC death and 600 connected seconds. Assert earned 12, conceded 4, net 8 and rate 8.00. Extend connected time to 1200 with no new events and assert net remains 8 and rate becomes 4.00. Verify four matches/1800 seconds and five matches/1799 seconds remain provisional, while five matches/1800 seconds qualify.
+rule Run the same transport-to-sortie journey on Shallows, Lone Island, Archipelago and Island Chain. Verify all twenty spawn slots clear obstacles and a navigable route exists between bases, chart boundaries hold, island shots are blocked and shallow speed applies only in declared regions.
+rule Close the campaign during a live match. Reject new starts, allow the match to finish, finalize campaign once, keep claims and return travel available, and preserve lifetime wins in the next campaign. Confirm every port's influence remains unchanged under the initial ruleset.
+data Execution status = planned NUnit service tests and multi-client end-to-end scenarios only; no runtime implementation or passing game-test result exists in this documentation change
+test BcJourney_should_complete_transport_private_lobby_match_claim_and_return_when_four_clients_participate
+test BcJourney_should_preserve_equipment_and_restore_hull_when_defeat_and_effect_activation_occur
+test BcJourney_should_keep_one_result_and_reward_when_events_and_claims_are_replayed
+test BcJourney_should_resume_same_state_when_client_reconnects_within_grace
+test BcJourney_should_separate_accumulated_points_from_time_rate_when_identical_combat_uses_different_time
+test BcJourney_should_load_all_five_playable_charts_when_map_selection_changes
+test BcJourney_should_drain_matches_and_preserve_claims_when_campaign_closes

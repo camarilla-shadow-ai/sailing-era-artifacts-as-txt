@@ -1,0 +1,41 @@
+title Urgent operation
+status undone
+depends server.competition.ganador-mission
+identity 00398 server.competition.urgent-operation
+fact Urgent Ganador operations impose restrictions such as unavailable skills or items and weaker cannon fire. [1]
+rule Apply the selected operation modifiers during validation of every participant's command. Credit the encounter's coin reward once on victory and clear modifiers on departure.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Ganador/Urgent, #n5de26ca
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Ganador/Urgent, #Urgent
+data Begin = Japanese wiki / Ganador/Urgent  |  Records 5
+data Section = Ganador/Urgent
+data Top of the hour>FrontPage>Ganadors>Ganador>Emergency Ganador Mission
+data Section = Emergency Ganador Mission [#Urgent]
+data >The emergency strike is a new form of Ganador. ~
+data dispatch (repeat) We're fighting the Ganadors under some kind of constraint, You win and you get“Canadorian coin”And we can exchange the rewards.
+data #Contents
+data #include(Ganador/Contents,notitle)
+data Section = The summary [#n5de26ca]
+data -It's just like the usual Battle of Guadalupe, Headquarters“spy”You can join us. ~
+data [Emergency Ganador Mission]Operation plan from the command, Or we could join a planned operation.
+data -Emergency Deforestation, certain skills and items become unusable, Can be weakened, etc, dispatch (repeat) and obstructive work, It's going to be one of our supporting forces against the Ganadors.
+data Section = Let's get started [#zc149123]
+data -It's just like the usual Battle of Guadalupe, When you start the operation and get out into the sea, an emergency strike is launched. ~
+data During the battle with the Gnadors and their fleet,, And then we're going to have restrictions.
+data --*How to start an emergency deforestation, And that's the number of times it's difficult“Patriot Award”We need it
+data --The color of the name of the canado represents its difficulty.
+data |CENTER:It's colorful|CENTER:Difficulty|CENTER:The number you need|h
+data |Red|It's very high|20|
+data |Orange, please|It's high|10|
+data |It's yellow|It's normal|5|
+data |White|It's low|2|
+data Section = Reward Trading [#reward]
+data We're going to take out the Gnador and his fleet in an emergency strike“Canadorian coin”We can get it, And if you collect them, they can be exchanged for rewards. ~
+data “spy”through[Reward Trading]You can exchange it from the command.
+data #table_edit(Ganador/Urgent/table)
+data >Direct editing>Ganador/Urgent/table
+data End = Japanese wiki / Ganador/Urgent
+ref [1] artifacts.043.ganador/artifact.00398.server.competition.urgent-operation.txt | Japanese wiki / Ganador/Urgent / page.title=Ganador/Urgent, #n5de26ca
+ref [2] artifacts.043.ganador/artifact.00398.server.competition.urgent-operation.txt | Japanese wiki / Ganador/Urgent / page.title=Ganador/Urgent, #Urgent
+test UrgentOperation_should_refuse_listed_skill_when_operation_disables_it
+test UrgentOperation_should_restore_skill_when_captain_leaves_operation

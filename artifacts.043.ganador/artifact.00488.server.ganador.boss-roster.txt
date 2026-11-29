@@ -1,0 +1,52 @@
+title Ganador flagships and Sea of Wonders challenges
+status undone
+depends server.competition.ganador-mission, server.wonders.beast-encounter, shared.catalog.ship-register, shared.ganador.battle-maps
+identity 00488 server.ganador.boss-roster
+fact The Japanese Ganador list identifies Santa Cruz's Spanish Galleon and armour reinforcement, Hayreddin's Heavy Galleass and boarding strength, and Drake's Golden Hind and increased gunnery range and reload speed. The field guide records all three captains and their difficulty colours. [1] [2]
+fact Leviathan attacks approaching ships in Sea of Wonders. Its attacks have readable patterns and cannon fire can damage it. [3]
+fact The English client ship register names three Leviathans and two Cetuses. All five point to the same ship icon. [4] [5]
+fact Frozen Leviathan rewards close flagship positioning with cannon combo opportunities. Cetus briefly exposes itself to counterattack. The Azure encounter adds lightning and whirlpools. [6] [7] [8]
+rule Offer the three named flagships in their listed era periods. The server accepts one to five ready player captains with their selected optional support and takes the listed entry cost from the leader on launch. The escorts, counts, opening positions and combat patterns below are Sailing Era choices.
+rule In a flagship fight, the escorts follow the tactics in the selected row. Sinking or capturing the flagship wins immediately and removes its escorts. Losing the last active player ship ends the fight in defeat.
+rule Offer each of the five Sea of Wonders variants independently at headquarters in every era. Bind the selected variant to the operation. Spawn exactly that beast in Beast Basin with zero enemy escorts. Use its cannon vulnerability, immunities and warning pattern. The compact patterns below are Sailing Era choices. Record a Ganador board result only. Wonder route discovery, route clear and first-victory rewards belong to the expedition.
+data Begin = Sailing Era battle offers  |  Records 8
+data Santa Cruz | 16th century periods 3-5, yellow, 5 Certificates of National Merit | Island Pass | Spanish Galleon [121] with two Battle Galleons [41] | escorts hold the island gaps. The flagship braces its exposed broadside, giving captains a reason to round the nearer island for a stern shot.
+data Hayreddin | 16th century periods 1-3, red, 20 certificates | Strait | Heavy Galleass [135] with two Light Galleys [28] | galleys close from opposite flanks. The flagship rows to board the nearest player. Keeping the channel open gives the fleet room to turn away.
+data Francis Drake | 16th century periods 4-5, red, 20 certificates | Spiral Reach | Golden Hind [319] with two Light Galleons [14] | escorts pursue through the inner lane. Drake holds range outside the islets and signals his next broadside by turning beam-on.
+data Leviathan | client ship 388 | every era, free entry | Beast Basin | a roar marks the water around the beast. Sail beyond the marked circle before impact.
+data Burning Leviathan | client ship 392 | every era, free entry | Beast Basin | its breath scorches the marked lane. After impact the lane burns for one extra volley. Turn across clear water to keep firing.
+data Frozen Leviathan | client ship 409 | every era, free entry | Beast Basin | a frost strike locks onto the flagship's bearing. Evade it, then close within cannon range to expose a weak point for the next friendly hit. A solo captain can take that shot.
+data Cetus | client ship 396 | every era, free entry | Beast Basin | a bright wake marks the path of its charge. Cross the wake before the charge, then fire while Cetus turns.
+data Azure Cetus | client ship 400 | every era, free entry | Beast Basin | a whirlpool blocks the inside turn and lightning marks the targeted ship's position. Steer around the whirlpool and leave the lightning mark before impact.
+data End = Sailing Era battle offers
+data Santa Cruz combat rule = During a brace, halve incoming port and starboard hull damage, rounded down. Bow and stern hits deal their usual damage.
+data Hayreddin combat rule = Both escorts target the flagship's chosen opponent from their respective flanks. If that ship leaves combat, select the closest active player ship, breaking distance ties by roster order.
+data Drake combat rule = Display a broadside warning for 3 seconds before firing along the indicated bearing. Commit the bearing when the warning appears so a captain can turn out of the firing lane.
+data Historical roster lookup = artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.ganador.nojoy.txt contains 95 source records including difficulty variants. The eight offers above define the compact board selection.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | Ganador/List, 16th century, Santa Cruz yellow, Hayreddin red and Francis Drake red, ship type and special ability columns
+ref [2] artifacts.019.field-guides/artifact.00486.shared.research.historical-field-guides.ganador.world-guide.txt | worksheet rows 183-193, 219-228 and 239-244
+ref [3] https://www.gamecity.ne.jp/dol/topics_cms/update/11236.html | Colossus world guide 2, new sea battle and victory rewards, 15 January 2019
+ref [4] resources.uwo-extracted/browse/ships-by-id.tsv | English client ship rows 388, 392, 409, 396 and 400, display names and shared icon path
+ref [5] resources.uwo-extracted/groups/images/sc/4035df64cf565f203ca8/block-00817.png | common ship thumbnail for the five beast records, depicts a sailing ship
+ref [6] https://www.gamecity.ne.jp/dol/topics_cms/update/16150.html | Frozen Leviathan, Combo Up and flagship positioning
+ref [7] https://uwo.papayaplay.com/uwo.do?tp=lost_memories_ch3 | Cetus, opportunity to counterattack
+ref [8] https://www.gamecity.ne.jp/dol/topics_cms/update/13490.html | Azure Cetus, lightning and whirlpool warnings
+test GanadorRoster_should_admit_five_ready_captains_when_santa_cruz_is_available
+test GanadorRoster_should_reject_six_captains_when_launch_is_requested
+test GanadorRoster_should_reject_drake_when_era_is_sixteenth_century_period_three
+test GanadorRoster_should_spawn_golden_hind_and_two_light_galleons_when_drake_launches_in_period_four
+test GanadorRoster_should_reject_19_certificates_when_hayreddin_costs_20
+test GanadorRoster_should_launch_strait_when_leader_pays_20_certificates
+test GanadorRoster_should_end_battle_when_flagship_is_captured_with_two_escorts_afloat
+test GanadorRoster_should_apply_50_damage_when_braced_santa_cruz_takes_100_side_damage
+test GanadorRoster_should_apply_100_damage_when_braced_santa_cruz_takes_100_stern_damage
+test GanadorRoster_should_select_next_closest_ship_when_hayreddins_target_withdraws
+test GanadorRoster_should_fire_on_warned_bearing_when_drakes_target_turns_away
+test GanadorRoster_should_record_defeat_when_last_player_ship_is_lost
+test GanadorRoster_should_avoid_marked_strike_when_ship_leaves_warned_water
+test GanadorRoster_should_leave_lane_burning_for_one_volley_when_burning_breath_lands
+test GanadorRoster_should_expose_weak_point_when_solo_flagship_closes_after_frost_strike
+test GanadorRoster_should_open_counterattack_when_cetus_finishes_charge
+test GanadorRoster_should_resolve_lightning_at_mark_when_ship_sails_around_azure_whirlpool
+test GanadorRoster_should_preserve_wonder_progress_when_leviathan_falls_in_basin
+open Which model, animation and texture entries render each beast in battle? The five verified client ship rows share one generic sailing-ship thumbnail.

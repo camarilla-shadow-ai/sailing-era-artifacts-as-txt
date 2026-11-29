@@ -1,0 +1,33 @@
+title Resolve quest actors and locations
+status undone
+depends shared.research.scene-population, shared.quest.authored-content
+identity 00511 server.quest.world-bindings
+term binding = an authored quest reference resolved to a concrete scene, actor, object, trigger volume or encounter
+term visibility scope = personal, explicit participant party or shared world; the definition must choose one
+rule Resolve every required quest binding before making the quest offerable. A place name, facility minimap marker, portrait or narrative direction is not an executable actor placement.
+rule An existing actor binding references one stable actor ID and scene population entry. Add a conditional dialogue topic when the captain's quest predicate passes; preserve the actor's ordinary services and unrelated dialogue.
+rule A temporary actor binding specifies appearance, scene key, position or route, units, facing, activation predicate and visibility scope. Instantiate at most one actor for each binding and owner scope while its predicate holds.
+rule Personal narrative actors and topics are the default project choice for newly authored story content. Shared fights or party encounters require an explicit participant and credit policy; never inherit sharing from proximity alone.
+rule A scene entry or reconnect rebuilds quest actor availability from persisted progress. Evaluate availability on the server; a client cannot create an authoritative NPC or advance an objective by sending its own spawn claim.
+rule When a quest stage changes, reconcile its actors and topics. Remove expired temporary actors and obsolete topics without deleting shared residents. Record explicit cleanup on abandonment, settlement and encounter termination.
+rule Require interaction with the bound actor in the correct scene and within its configured interaction range. Check availability at the time of the command; an actor visible in a stale client snapshot cannot authorize a completed or unavailable step.
+rule Validate point and route anchors against the scene's walkable or navigable surface and accessible approach. A blocked route, wrong coordinate frame or missing return path fails publication with the affected quest, step and anchor IDs.
+rule Location objectives specify a point with radius or an explicit volume, allowed actions and entry conditions. Presence inside a region advances only an objective explicitly authored as arrival; a search, observation or delivery still requires its own server-verified action.
+rule Bind combat objectives to an encounter instance and declared eligible participants. Spawn the configured roster at its anchors once; ordinary enemies with the same display name do not satisfy that encounter by accident.
+rule If a required actor or encounter cannot be instantiated at runtime, retain progress, avoid resource consumption and expose a recoverable unavailability result. Do not silently substitute a different NPC, location or battle.
+data Actor lifecycle = Inactive; active; interaction eligible; retired. Persist quest progress and ownership; reconstruct presentation instances without granting progress.
+data Placement evidence = Historical locator when known; separate authored anchor with numeric transform or volume; scene coordinate convention; reachability review; actor appearance binding
+data Interaction boundary = At distance r the configured inclusive range passes; at distance greater than r it fails. Use server position in the binding's scene frame.
+data Combat lifecycle = Activation predicate; instance identity; participants; roster and anchors; victory evidence; defeat/retreat; retry policy; cleanup. All fields are required before publishing a combat step.
+test QuestWorldBindings_should_reject_publication_when_only_facility_marker_is_known
+test QuestWorldBindings_should_preserve_shop_service_when_quest_topic_is_added
+test QuestWorldBindings_should_create_one_actor_when_scene_entry_is_replayed
+test QuestWorldBindings_should_restore_actor_when_captain_reconnects_during_active_step
+test QuestWorldBindings_should_hide_personal_actor_when_viewer_is_not_owner
+test QuestWorldBindings_should_preserve_resident_when_temporary_topic_expires
+test QuestWorldBindings_should_accept_interaction_when_distance_equals_configured_radius
+test QuestWorldBindings_should_reject_interaction_when_distance_exceeds_configured_radius
+test QuestWorldBindings_should_reject_interaction_when_actor_is_in_another_scene
+test QuestWorldBindings_should_keep_search_pending_when_captain_only_enters_region
+test QuestWorldBindings_should_ignore_unrelated_kill_when_enemy_name_matches
+test QuestWorldBindings_should_preserve_resources_when_required_actor_cannot_spawn

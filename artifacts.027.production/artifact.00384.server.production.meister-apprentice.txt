@@ -1,0 +1,12 @@
+title Meister apprentice
+status undone
+depends server.production.execute-recipe, server.progression.equip-title
+identity 00384 server.production.meister-apprentice
+fact Rank 15 in a listed production skill allows its Meister title. A Meister can form an exclusive apprenticeship with a registered friend. [1]
+rule On mutual acceptance bind the friend pair and skill while the title qualifies. Reject an occupied partner and release both on dissolution.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Meister, #j378ceaf
+data Resource artifacts.027.production/artifact.00384.server.production.meister-apprentice.meister-source-notes.txt = Japanese wiki / Meister
+ref [1] artifacts.027.production/artifact.00384.server.production.meister-apprentice.meister-source-notes.txt | Japanese wiki / Meister / page.title=Meister, #j378ceaf
+test MeisterApprentice_should_reject_rank_fourteen_when_claiming_meister
+test MeisterApprentice_should_reject_second_mentor_when_apprenticeship_is_active

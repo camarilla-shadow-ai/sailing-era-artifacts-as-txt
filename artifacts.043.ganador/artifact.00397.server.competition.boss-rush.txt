@@ -1,0 +1,12 @@
+title Boss rush
+status undone
+depends server.competition.ganador-mission
+identity 00397 server.competition.boss-rush
+fact Certain Grande Ganador operations release the final enemy after all preceding strong enemies fall. Only the temporary headquarters allows docking. [1]
+rule Store the ordered opponents on the operation instance. Advance once for each distinct defeat. Enable the final encounter after the last required victory and enforce the operation's dock restriction until exit.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Ganador, #y5cf0d2f
+data Resource artifacts.043.ganador/artifact.00397.server.competition.boss-rush.ganador-source-notes.txt = Japanese wiki / Ganador
+ref [1] artifacts.043.ganador/artifact.00397.server.competition.boss-rush.ganador-source-notes.txt | Japanese wiki / Ganador / page.title=Ganador, #y5cf0d2f
+test BossRush_should_spawn_final_enemy_when_last_required_opponent_falls
+test BossRush_should_refuse_town_entry_when_operation_is_active

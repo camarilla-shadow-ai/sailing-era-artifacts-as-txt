@@ -1,0 +1,12 @@
+title Elemental match
+status undone
+depends server.combat.land-technique, server.equipment.personal-loadout
+identity 00441 server.combat.elemental-match
+fact Water weapons deal increased damage against fire armor. The reverse matchup decreases damage. [1]
+rule Resolve the attacker's weapon attribute against the struck armor slot and its rating for the current land hit. Apply the configured matchup multiplier once. Leave naval cannon damage independent of land gear.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Combat/Attribute, #v018d10a
+data Resource artifacts.011.combat/artifact.00441.server.combat.elemental-match.combat-attribute-source-notes.txt = Japanese wiki / Combat/Attribute
+ref [1] artifacts.011.combat/artifact.00441.server.combat.elemental-match.combat-attribute-source-notes.txt | Japanese wiki / Combat/Attribute / page.title=Combat/Attribute, #v018d10a
+test ElementalMatch_should_increase_land_damage_when_water_hits_fire
+test ElementalMatch_should_reduce_land_damage_when_fire_hits_water

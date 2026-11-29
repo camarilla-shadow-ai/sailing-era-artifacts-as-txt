@@ -1,0 +1,23 @@
+title Guild offer
+status undone
+depends server.progression.learn-skill
+identity 00150 server.quest.guild-offer
+fact The Athens trade quest 5230 lists Chinese, chain position five, three predecessor references and successor 5375. [1]
+rule Present eligible guild offers by city, profession, chain and documented access alternatives. Keep independent prerequisite groups separate. Accepting stores the quest version and any advance once. Use this Athens brief. A factor has missed two sailings. Ask at the Athens tavern before following his account east.
+rule For authored narrative quests retain known leads and show learned unmet requirements. Eligibility is determined by the authored gates and reviewed world bindings; repeatedly refreshing a guild board is not a hidden entry requirement.
+rule Accept only published authored quest versions. A source dossier with missing actors, locations or completion predicates is historical evidence and cannot be offered for play.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = quests.csv / CP932, ID 5230, columns 5-7 and 13-16 (one-based), updated 2018-10-08
+data Evidence 2 = source.06.01-edit.40b37fbb1062.xlsx / The Expedition, A1:E1, Istanbul quest, skill, fame and discovery gates
+data Resource artifacts.028.quests/artifact.00150.server.quest.guild-offer.1-161-historic-sites-161.txt = 1.  161 historic sites 161 (source.06.01 worksheet / 1.  161 historic sites 161)
+data Resource artifacts.028.quests/artifact.00150.server.quest.guild-offer.19-31folklores31.txt = 19.  31folklores31 (source.06.01 worksheet / 19.  31folklores31)
+data Resource artifacts.028.quests/artifact.00150.server.quest.guild-offer.2-94religious-architecture94.txt = 2. 94Religious Architecture94 (source.06.01 worksheet / 2. 94Religious Architecture94)
+data Resource artifacts.028.quests/artifact.00150.server.quest.guild-offer.7-65-fossil-66.txt = 7.  65 fossil 66 (source.06.01 worksheet / 7.  65 fossil 66)
+data Resource artifacts.028.quests/artifact.00150.server.quest.guild-offer.the-expedition.txt = The Expedition (source.06.01 worksheet / The Expedition)
+ref [1] artifacts.029.research/artifact.00436.shared.catalog.annex-record.txt | Quests, maps and prerequisites (GVDB) / CP932, ID 5230, columns 5-7 and 13-16 (one-based), updated 2018-10-08
+ref [2] artifacts.028.quests/artifact.00150.server.quest.guild-offer.txt | The Expedition (source.06.01 worksheet / The Expedition) / The Expedition, A1:E1, Istanbul quest, skill, fame and discovery gates
+test GuildOffer_should_offer_athens_trade_brief_when_chain_gate_is_met
+test GuildOffer_should_withhold_offer_when_required_language_is_missing
+test GuildOffer_should_credit_advance_once_when_acceptance_repeats
+test GuildOffer_should_retain_known_lead_when_board_is_refreshed
+test GuildOffer_should_withhold_unpublished_quest_when_required_world_binding_is_missing

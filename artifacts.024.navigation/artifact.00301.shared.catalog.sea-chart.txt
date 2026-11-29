@@ -1,0 +1,150 @@
+title Seas and landing sites
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00301 shared.catalog.sea-chart
+fact The US English client ocean table contains 130 records. [1]
+rule Return an area and its survey goals from an explicit chart selection. Preserve the source coordinate frame and keep sea ratings separate from velocities.
+rule A field can list a sea without specifying a navigable approach. Mark that passage unresolved.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = ocean.jsonl / English block 4, ocean, all rows, native key at array offset 0, 130 records, native IDs 1 to 130
+data Evidence 2 = ocean_group.jsonl / English block 4, ocean_group, all rows, native key at array offset 0, 26 records, native IDs 1 to 26
+data Evidence 3 = region.jsonl / English block 4, region, all rows, native key at array offset 0, 32 records, native IDs 1 to 32
+data Evidence 4 = region_detail.jsonl / English block 4, region_detail, all rows, native key at array offset 0, 18 records, native IDs 1 to 18
+data Evidence 5 = sea_survey_guide.jsonl / English block 4, sea_survey_guide, all rows, native key at array offset 0, 20 records, native IDs 1 to 20
+data Evidence 6 = land_survey_goal.jsonl / English block 4, land_survey_goal, all rows, native key at array offset 0, 16 records, native IDs 1 to 16
+data Evidence 7 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, sea, all rows, key=id, 127 records, native IDs 3131 to 3100759
+data Evidence 8 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, field, all rows, key=id, 556 records, native IDs 11785 to 3621013
+data Begin = Land survey goal (US client / land_survey_goal)  |  Records 16
+data land_survey_goal 1 = Create 10 land region maps
+data land_survey_goal 2 = Create 30 land region maps
+data land_survey_goal 3 = Create 50 land region maps
+data land_survey_goal 4 = Create 70 land region maps
+data land_survey_goal 5 = Create 90 land region maps
+data land_survey_goal 6 = Create 110 land region maps
+data land_survey_goal 7 = Create 130 land region maps
+data land_survey_goal 8 = Create 150 land region maps
+data land_survey_goal 9 = Create 170 land region maps
+data land_survey_goal 10 = *
+data land_survey_goal 11 = *
+data land_survey_goal 12 = *
+data land_survey_goal 13 = *
+data land_survey_goal 14 = *
+data land_survey_goal 15 = *
+data land_survey_goal 16 = *
+data End = Land survey goal (US client / land_survey_goal)
+data Begin = Ocean group (US client / ocean_group)  |  Records 26
+data ocean_group 1 = North Atlantic Ocean
+data ocean_group 2 = Caribbean Sea
+data ocean_group 3 = Africa West Coast
+data ocean_group 4 = South Atlantic Ocean
+data ocean_group 5 = West Mediterranean Sea
+data ocean_group 6 = East Mediterranean Sea
+data ocean_group 7 = North Sea
+data ocean_group 8 = Africa East Coast
+data ocean_group 9 = The Red Sea
+data ocean_group 10 = The Indian Ocean
+data ocean_group 11 = E Coast of Latin America
+data ocean_group 12 = Southeast Asia
+data ocean_group 13 = South Pacific Ocean
+data ocean_group 14 = W Coast of Latin America
+data ocean_group 15 = Pacific Ocean
+data ocean_group 16 = Panama Canal
+data ocean_group 17 = Suez Canal
+data ocean_group 18 = East Asia
+data ocean_group 19 = Far North Atlantic Ocean
+data ocean_group 20 = Far North of Europe
+data ocean_group 21 = North Eurasia
+data ocean_group 22 = Far East of Eurasia
+data ocean_group 23 = Bering Sea
+data ocean_group 24 = W Coast of North America
+data ocean_group 25 = Eastern Canada
+data ocean_group 26 = Western Canada
+data End = Ocean group (US client / ocean_group)
+data Begin = Region (US client / region)  |  Records 32
+data region 1 = Northern Europe
+data region 2 = Germany
+data region 3 = The Netherlands
+data region 4 = The British Isles
+data region 5 = Northern France
+data region 6 = Iberia
+data region 7 = Italy and Southern France
+data region 8 = The Balkans
+data region 9 = Turkey
+data region 10 = The Near East
+data region 11 = North Africa
+data region 12 = West Africa
+data region 13 = East Africa
+data region 14 = Arabia
+data region 15 = Persia
+data region 16 = India
+data region 17 = Indo-China
+data region 18 = Southeast Asia
+data region 19 = Oceania
+data region 20 = South China
+data region 21 = Korea
+data region 22 = Japan
+data region 23 = Russia
+data region 24 = Caribbean Sea
+data region 25 = E Coast of North America
+data region 26 = E Coast of Latin America
+data region 27 = W Coast of Latin America
+data region 28 = Atlantic Ocean
+data region 29 = Taiwan
+data region 30 = Mongolia
+data region 31 = W Coast of North America
+data region 32 = South China (Inland)
+data End = Region (US client / region)
+data Begin = Region detail (US client / region_detail)  |  Records 18
+data region_detail 1 = Northern Europe
+data Remaining source fields, in order = 13  |  2  |  12  |  0  |  17  |  14  |  7  |  3
+data region_detail 2 = Western Europe
+data Remaining source fields, in order = 1  |  4  |  7  |  3  |  12  |  0  |  0  |  0
+data region_detail 3 = Eastern Europe
+data Remaining source fields, in order = 0  |  0  |  2  |  0  |  1  |  0  |  4  |  6
+data region_detail 4 = Western Africa
+data Remaining source fields, in order = 2  |  0  |  0  |  6  |  7  |  3  |  8  |  5
+data region_detail 5 = Southern Africa
+data Remaining source fields, in order = 0  |  0  |  8  |  10  |  4  |  6  |  0  |  0
+data region_detail 6 = Eastern Africa/India
+data Remaining source fields, in order = 14  |  0  |  4  |  9  |  3  |  11  |  5  |  10
+data region_detail 7 = Caribbean/Central America
+data Remaining source fields, in order = 12  |  8  |  9  |  2  |  16  |  1  |  10  |  4
+data region_detail 8 = South America
+data Remaining source fields, in order = 7  |  0  |  10  |  5  |  0  |  4  |  0  |  0
+data region_detail 9 = Southeast Asia
+data Remaining source fields, in order = 11  |  10  |  6  |  7  |  0  |  16  |  0  |  0
+data region_detail 10 = Oceania
+data Remaining source fields, in order = 9  |  0  |  5  |  8  |  6  |  7  |  0  |  0
+data region_detail 11 = East Asia
+data Remaining source fields, in order = 15  |  9  |  0  |  16  |  14  |  18  |  6  |  7
+data region_detail 12 = E Coast of North America
+data Remaining source fields, in order = 17  |  7  |  16  |  1  |  18  |  13  |  9  |  2
+data region_detail 13 = Northern Region of Europe
+data Remaining source fields, in order = 0  |  1  |  17  |  14  |  0  |  0  |  12  |  0
+data region_detail 14 = Northern Region of Eurasia
+data Remaining source fields, in order = 0  |  6  |  13  |  15  |  0  |  0  |  1  |  11
+data region_detail 15 = Eastern Region of Eurasia
+data Remaining source fields, in order = 0  |  11  |  14  |  18  |  0  |  0  |  0  |  16
+data region_detail 16 = W Coast of North America
+data Remaining source fields, in order = 18  |  0  |  11  |  12  |  15  |  17  |  9  |  7
+data region_detail 17 = Canada
+data Remaining source fields, in order = 0  |  12  |  18  |  13  |  0  |  0  |  16  |  1
+data region_detail 18 = Alaska
+data Remaining source fields, in order = 0  |  16  |  15  |  17  |  0  |  0  |  11  |  12
+data End = Region detail (US client / region_detail)
+data Directory artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy.txt = Landing sites (Nojoy / field)
+data Part artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[1].txt = Landing sites (Nojoy / field)  |  161 records  |  11785 The south coast of Britain through 12068 It's also the Jezzard House
+data Part artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[2].txt = Landing sites (Nojoy / field)  |  378 records  |  12069 The north coast of Java Island through 3351816 The house of Erasmus
+data Part artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[3].txt = Landing sites (Nojoy / field)  |  17 records  |  3377332 It's an empty house in Naples through 3621013 It's the main point
+data Part artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.sea.nojoy.txt = Sea regions (Nojoy / sea)  |  127 records  |  3131 Let's get out of here through 3100759 A strange sea
+data Resource index artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.resource-index.txt = 272 named files in alphabetical order
+ref [1] artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.ocean.txt | Ocean (US client / ocean) / English block 4, ocean, all rows, native key at array offset 0, 130 records, native IDs 1 to 130
+ref [2] artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.txt | Ocean group (US client / ocean_group) / English block 4, ocean_group, all rows, native key at array offset 0, 26 records, native IDs 1 to 26
+ref [3] artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.txt | Region (US client / region) / English block 4, region, all rows, native key at array offset 0, 32 records, native IDs 1 to 32
+ref [4] artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.txt | Region detail (US client / region_detail) / English block 4, region_detail, all rows, native key at array offset 0, 18 records, native IDs 1 to 18
+ref [5] artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.sea-survey-guide.txt | Sea survey guide (US client / sea_survey_guide) / English block 4, sea_survey_guide, all rows, native key at array offset 0, 20 records, native IDs 1 to 20
+ref [6] artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.txt | Land survey goal (US client / land_survey_goal) / English block 4, land_survey_goal, all rows, native key at array offset 0, 16 records, native IDs 1 to 16
+ref [7] artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.sea.nojoy.txt | Sea regions (Nojoy / sea) / Korean Nojoy, sea, all rows, key=id, 127 records, native IDs 3131 to 3100759
+ref [8] artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.txt | Landing sites (Nojoy / field) / Korean Nojoy, field, all rows, key=id, 556 records, native IDs 11785 to 3621013
+test SeaChart_should_keep_approach_unknown_when_only_sea_membership_is_recorded

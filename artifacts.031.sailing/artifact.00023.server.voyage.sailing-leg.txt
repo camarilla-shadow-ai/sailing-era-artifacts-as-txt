@@ -1,0 +1,13 @@
+title Sailing leg
+status undone
+depends server.voyage.departure
+identity 00023 server.voyage.sailing-leg
+fact The rig guide compares a square rig's greater speed in a tailwind with its poorer performance in a headwind. [1]
+rule Accept a heading and sail setting for the active ship. For each server tick use the route fixture's chart-units-per-tick values for the rig and relative wind, then add its current displacement. Accumulate traveled distance from accepted positions. Anchoring holds position. Reject steps crossing a charted land segment.
+rule In normal play use the shared Sailing Era speed calculation from the resolved hull and weather. For a fixed voyage fixture keep its explicit chart-units-per-tick inputs. Integrate the current only once.
+data Evidence 1 = sail_rig.jsonl / English block 4, record 1
+ref [1] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt | Sail rig (US client / sail_rig) / English block 4, record 1
+test SailingLeg_should_travel_farther_when_square_rig_has_tailwind
+test SailingLeg_should_drift_with_current_when_sailing_across_stream
+test SailingLeg_should_hold_position_when_at_anchor
+test SailingLeg_should_stay_on_water_when_step_crosses_coast

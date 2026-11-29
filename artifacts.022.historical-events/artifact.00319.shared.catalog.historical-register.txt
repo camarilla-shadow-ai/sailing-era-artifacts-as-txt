@@ -1,0 +1,98 @@
+title Events and outcomes
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00319 shared.catalog.historical-register
+fact The US English client historical_period table contains 37 records. [1]
+fact Historical person 1 identifies Hayreddin and historical NPC 1 identifies Kemal Reis. [2] [3]
+rule Look up a period, participant or biography chapter in its own catalog and expose only verified cross-links. A portrait is a historical identity reference until a dated scene binding is available.
+rule Return the identity from the requested table when historical actor IDs overlap.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+data Evidence 1 = historical_period.jsonl / English block 4, historical_period, all rows, native key at array offset 0, 37 records, native IDs 1 to 180
+data Evidence 2 = historical_npc.jsonl / English block 4, historical_npc, all rows, native key at array offset 0, 12 records, native IDs 1 to 12
+data Evidence 3 = historical_person.jsonl / English block 4, historical_person, all rows, native key at array offset 0, 161 records, native IDs 1 to 161
+data Evidence 4 = biography.jsonl / English block 4, biography, all rows, native key at array offset 0, 11 records, native IDs 1 to 11
+data Evidence 5 = biography_chapter.jsonl / English block 4, biography_chapter, all rows, native key at array offset 0, 44 records, native IDs 1 to 44
+data Evidence 6 = biography_intro.jsonl / English block 4, biography_intro, all rows, native key at array offset 0, 11 records, native IDs 1 to 11
+data Begin = Biography chapter (US client / biography_chapter)  |  Records 44
+data biography_chapter 1 = Study in Italy
+data biography_chapter 2 = Discussions
+data biography_chapter 3 = Observations
+data biography_chapter 4 = Spheres
+data biography_chapter 5 = Cows & Fish
+data biography_chapter 6 = Blue Food
+data biography_chapter 7 = Will of Cooking
+data biography_chapter 8 = Opera
+data biography_chapter 9 = Dark Clouds
+data biography_chapter 10 = Cold Region
+data biography_chapter 11 = Last Fight
+data biography_chapter 12 = Hero's Return
+data biography_chapter 13 = Telescope
+data biography_chapter 14 = Lunar Mare
+data biography_chapter 15 = Justice
+data biography_chapter 16 = House Arrest
+data biography_chapter 17 = To Rome
+data biography_chapter 18 = Colossus
+data biography_chapter 19 = The Book of Genesis
+data biography_chapter 20 = The Last Judgement
+data biography_chapter 21 = Mercenary Captain
+data biography_chapter 22 = Bold Decisions
+data biography_chapter 23 = One Win, One Loss
+data biography_chapter 24 = The Last Glory
+data biography_chapter 25 = Beyond the Cape
+data biography_chapter 26 = Deadly Disease
+data biography_chapter 27 = City of Prosperity
+data biography_chapter 28 = Heartbreak Return
+data biography_chapter 29 = Oddball
+data biography_chapter 30 = Going North
+data biography_chapter 31 = Going South
+data biography_chapter 32 = Going West
+data biography_chapter 33 = Roman Holy Year
+data biography_chapter 34 = Aspirations
+data biography_chapter 35 = Futile Resolve
+data biography_chapter 36 = False Accusation
+data biography_chapter 37 = First Battle
+data biography_chapter 38 = Malta Rescue
+data biography_chapter 39 = Battle of Lepanto
+data biography_chapter 40 = Future Fears
+data biography_chapter 41 = Moths & Larvae
+data biography_chapter 42 = Flower Book
+data biography_chapter 43 = Transformation
+data biography_chapter 44 = To New World
+data End = Biography chapter (US client / biography_chapter)
+data Begin = Historical npc (US client / historical_npc)  |  Records 12
+data historical_npc 1 = Kemal Reis
+data Remaining source fields, in order = 1
+data historical_npc 2 = Mehmed II
+data Remaining source fields, in order = 2
+data historical_npc 3 = Hayreddin
+data Remaining source fields, in order = 3
+data historical_npc 4 = John Hawkins
+data Remaining source fields, in order = 4
+data historical_npc 5 = Francis Drake
+data Remaining source fields, in order = 5
+data historical_npc 6 = Francois le Clerc
+data Remaining source fields, in order = 6
+data historical_npc 7 = Charles Vane
+data Remaining source fields, in order = 7
+data historical_npc 8 = Bartholomew Roberts
+data Remaining source fields, in order = 8
+data historical_npc 9 = William Kidd
+data Remaining source fields, in order = 9
+data historical_npc 10 = Samuel Bellamy
+data Remaining source fields, in order = 10
+data historical_npc 11 = Maymay
+data Remaining source fields, in order = 11
+data historical_npc 12 = Lisa
+data Remaining source fields, in order = 12
+data End = Historical npc (US client / historical_npc)
+data Resource artifacts.022.historical-events/artifact.00319.shared.catalog.historical-register.biography.txt = Biography (US client / biography)
+data Resource artifacts.022.historical-events/artifact.00319.shared.catalog.historical-register.biography-intro.txt = Biography intro (US client / biography_intro)
+data Resource artifacts.022.historical-events/artifact.00319.shared.catalog.historical-register.historical-period.txt = Historical period (US client / historical_period)
+data Resource artifacts.022.historical-events/artifact.00319.shared.catalog.historical-register.historical-person.txt = Historical person (US client / historical_person)
+ref [1] artifacts.022.historical-events/artifact.00319.shared.catalog.historical-register.historical-period.txt | Historical period (US client / historical_period) / English block 4, historical_period, all rows, native key at array offset 0, 37 records, native IDs 1 to 180
+ref [2] artifacts.022.historical-events/artifact.00319.shared.catalog.historical-register.txt | Historical npc (US client / historical_npc) / English block 4, historical_npc, all rows, native key at array offset 0, 12 records, native IDs 1 to 12
+ref [3] artifacts.022.historical-events/artifact.00319.shared.catalog.historical-register.historical-person.txt | Historical person (US client / historical_person) / English block 4, historical_person, all rows, native key at array offset 0, 161 records, native IDs 1 to 161
+ref [4] artifacts.022.historical-events/artifact.00319.shared.catalog.historical-register.biography.txt | Biography (US client / biography) / English block 4, biography, all rows, native key at array offset 0, 11 records, native IDs 1 to 11
+ref [5] artifacts.022.historical-events/artifact.00319.shared.catalog.historical-register.txt | Biography chapter (US client / biography_chapter) / English block 4, biography_chapter, all rows, native key at array offset 0, 44 records, native IDs 1 to 44
+ref [6] artifacts.022.historical-events/artifact.00319.shared.catalog.historical-register.biography-intro.txt | Biography intro (US client / biography_intro) / English block 4, biography_intro, all rows, native key at array offset 0, 11 records, native IDs 1 to 11
+test HistoricalRegister_should_keep_actors_distinct_when_period_catalogs_reuse_key_one

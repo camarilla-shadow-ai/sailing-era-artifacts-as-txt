@@ -1,0 +1,14 @@
+title Guild room
+status undone
+depends client.testing.render-capture
+identity 00206 client.art.guild-room
+fact Area 3019 includes a static room mesh and object 0 starting at offset 544. [1]
+rule Model an original merchants' guild room in meters using weathered timber, a doorway and an unobstructed approach to the desk. Name the door and desk anchors. Load the model in the client and verify the camera can see the doorway from the desk.
+data Evidence 1 = objects.tsv / record 0, source_offset 544
+data Evidence 2 = static.glb / interior reference geometry
+data Resource artifacts.005.art/artifact.00206.client.art.guild-room.areas-3019-objects.txt = Areas 3019 objects (Research index / areas/3019/objects)
+output assets/interiors/merchants-guild.glb
+ref [1] artifacts.005.art/artifact.00206.client.art.guild-room.txt | Areas 3019 objects (Research index / areas/3019/objects) / record 0, source_offset 544
+ref [2] map.txt | Source 12 / interior reference geometry
+test GuildRoom_should_expose_door_and_desk_when_room_loads
+test GuildRoom_should_show_exit_when_viewed_from_desk

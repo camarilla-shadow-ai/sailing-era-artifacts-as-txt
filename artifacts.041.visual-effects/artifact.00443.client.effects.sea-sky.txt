@@ -1,0 +1,13 @@
+title Sea sky
+status undone
+depends client.testing.render-capture, server.world.seasonal-wind
+identity 00443 client.effects.sea-sky
+fact The US sky archive indexes separate sun, moon, cloud and snow textures. [1]
+rule Draw an original sky gradient and sun or moon from the replicated ship time and weather. Shift illumination smoothly across the local horizon. Inspect noon, night and snow at fixed simulation ticks with the same camera.
+data Evidence 1 = sky-and-shore.tsv / names 00sun_1, 02moon, cloudplane and snow, client_source and png
+data Evidence 2 = 0000000144-000.png / archive 0003/wt000000.bin, first indexed 00sun_1 texture
+ref [1] artifacts.005.art/artifact.00216.client.art.shore-foam.txt | Environment sky and shore (Research index / environment/sky-and-shore) / names 00sun_1, 02moon, cloudplane and snow, client_source and png
+ref [2] map.txt | Source 41 / archive 0003/wt000000.bin, first indexed 00sun_1 texture
+test SeaSky_should_show_sun_above_horizon_when_scene_is_at_noon
+test SeaSky_should_show_moon_when_scene_enters_clear_night
+test SeaSky_should_reproduce_frame_when_server_time_and_weather_match

@@ -1,0 +1,12 @@
+title Island Pass battle map
+status undone
+depends server.competition.ganador-mission
+identity 00377 shared.ganador.island-pass-map
+fact The yellow Santa Cruz minimap marks the gap at the northern island. The workbook pairs this map with his portrait. [1] [2]
+rule Place Santa Cruz 135 m east of the leader. Station one escort in each island approach. Keep the east-west firing lane between the islands clear at entry.
+data Island Pass = 320 x 230 m | P (65,115) | B (200,115) | E1 (175,90) | E2 (175,140) | islands at (150,50) and (150,180), radius 30 m each
+ref [1] resources.fandom/cdn-images/Santa.JPG | pages.sqlite3, 16thCentury/Maps revision 120003, yellow Santa Cruz, 90 x 92 annotated minimap
+ref [2] resources.general/source.05.01-edit.4bad7ec1e4aa.xlsx | Ganador, xl/drawings/drawing42.xml, row 239, portrait A239 (xl/media/image123.jpg) and map G239 (xl/media/image117.jpg)
+test GanadorIslandPass_should_place_santa_cruz_135_metres_east_when_chart_loads
+test GanadorChart_should_leave_direct_fire_lane_open_when_island_pass_loads
+test GanadorIslandPass_should_place_one_escort_on_each_side_of_firing_lane_when_fleet_spawns

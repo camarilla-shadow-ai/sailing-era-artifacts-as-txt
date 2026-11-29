@@ -1,0 +1,35 @@
+title Shore foam
+status undone
+depends client.testing.render-capture
+identity 00216 client.art.shore-foam
+fact The shore texture index locates BeachWave in bank 0003/bt000000.bin. [1]
+rule Paint a tileable translucent foam strip for shallow coastline and ship wakes using a muted palette. In the SDL3 capture place adjacent copies across dark water and inspect seams and alpha edges.
+data Evidence 1 = sky-and-shore.tsv / BeachWave, texture ending in 0000000052-000.png
+data Evidence 2 = 0000000052-000.png / first indexed BeachWave texture
+data Evidence 3 = WaveMask.png / game assets environment mask preview
+data Evidence 4 = sources.txt / WaveMask Texture2D path ID -1044810058708785654
+data Begin = Sources txt (Source notes / sources.txt)  |  Records 16
+data Line 1 = DREDGE visual reference. Local research previews only.
+data Line 2 = Catalog: DREDGE_Data/StreamingAssets/aa/catalog.json | 2327 internal IDs | build c0e7721253b8cb79d3ba29ca061e7fd5
+data Line 3 = Container: UnityFS. Serialized files report Unity 2021.3.5f1.
+data Line 4 = StandaloneWindows/introscene_scenes_all_12c25793427b21b3f5d55f2e394df623.bundle | sha256 9dec9a178ef62675ea024a1d1a18189c9307785333d5f319e3c121fe72845f3b
+data Line 5 = Serialized file: CAB-b41224fd6d6298a49c6714547dd64d1c.sharedAssets
+data Line 6 = Scene1_Boat | Texture2D path ID 22 | 292x204 | preview Scene1_Boat.png 292x204
+data Line 7 = Scene1_Sky | Texture2D path ID 36 | 2145x660 | preview Scene1_Sky.png 480x148
+data Line 8 = Scene1_Ocean | Texture2D path ID 38 | 4096x645 | preview Scene1_Ocean.png 480x76
+data Line 9 = Scene1_BoatWave | Texture2D path ID 44 | 57x23 | preview Scene1_BoatWave.png 57x23
+data Line 10 = StandaloneWindows/game_assets_all_3163522803b12f35045acf94a704a65f.bundle | sha256 4a8508f0e2d46dca11a7c0e840d1a3b1d463122f88ffca2ec0d25670bfea0272
+data Line 11 = Serialized file: CAB-3af0ea354f8f4657e00b014f9ff61c28
+data Line 12 = GaleCliffs_RGB | Texture2D path ID -7703869405910292049 | 2048x2048 | preview GaleCliffs_RGB.png 320x320
+data Line 13 = WaveMask | Texture2D path ID -1044810058708785654 | 2048x2048 | preview WaveMask.png 320x320
+data Line 14 = Sky_RGB | Texture2D path ID 8733379729752018945 | 1024x1024 | preview Sky_RGB.png 320x320
+data Line 15 = Intro images are separate painted cutscene layers. Their raw colors can differ from the rendered composition.
+data Line 16 = WaveMask is an environment mask. It cannot establish final in-game water color or shader behavior.
+data End = Sources txt (Source notes / sources.txt)
+data Resource artifacts.005.art/artifact.00216.client.art.shore-foam.environment-sky-and-shore.txt = Environment sky and shore (Research index / environment/sky-and-shore)
+output assets/water/shore-foam.png
+ref [1] artifacts.005.art/artifact.00216.client.art.shore-foam.txt | Environment sky and shore (Research index / environment/sky-and-shore) / BeachWave, texture ending in 0000000052-000.png
+ref [2] map.txt | Source 39 / first indexed BeachWave texture
+ref [3] map.txt | Source 40 / game assets environment mask preview
+ref [4] artifacts.005.art/artifact.00216.client.art.shore-foam.txt | Sources txt (Source notes / sources.txt) / WaveMask Texture2D path ID -1044810058708785654
+test ShoreFoam_should_blend_cleanly_when_tiled_over_dark_water

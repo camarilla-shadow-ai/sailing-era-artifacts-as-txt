@@ -1,0 +1,11 @@
+title Storm response
+status undone
+depends server.voyage.sailing-leg
+identity 00233 server.voyage.storm-response
+fact The sailing conditions table lists both storms and blizzards. [1]
+rule Apply the region's server weather window to ships within it. A captain can shorten sail to reduce the configured storm damage. Disable ordinary route assistance during severe weather. On leaving the window remove only weather modifiers.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Unusual, #m9b571e5 storms and blizzards
+ref [1] artifacts.011.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5 storms and blizzards
+test StormResponse_should_reduce_damage_when_sails_are_furled
+test StormResponse_should_restore_route_controls_when_storm_passes
+test StormResponse_should_leave_remote_region_clear_when_storm_is_local

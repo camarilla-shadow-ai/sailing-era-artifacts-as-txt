@@ -1,0 +1,32 @@
+title Improve hull
+status undone
+depends server.ship.fit-equipment, server.shipyard.place-order
+identity 00121 server.shipyard.improve-hull
+fact The processed rope record lists a durability improvement range of 10 to 30. [1]
+rule Check an owned hull, allowed improvement count and compatible selected material at the yard. Consume the material and apply a server-selected value within its configured range, capped by hull limit. Reject a hull already at its improvement limit.
+rule At a qualifying yard fit two to four compatible parts across main sail, gunport and two armament slots. Check the ship-specific investment, rank and remaining count. Increase the required rank by one per subsequent star using the hull start row. Apply the signed per-part stat ranges and discrete increments, recognize matching optional skills, and retain the result for replay. The planner averages describe previews. Negative part tradeoffs remain possible during FS improvement.
+rule Calculate effective signed gains against installed value, current handling allowance and size cap. Preserve installed excess for later handling growth. Check sailing versus rowing, panel multipliers and size restrictions. Reject cash-only performance inputs before a debit or an improvement roll.
+rule Quote 15 percent of the ship base price times the current material and capacity adjustment coefficients. A replacement panel affects the price of the following improvement. Restore lost maximum durability upon improvement.
+rule Read the ten signed ranges in durability, fore-and-aft sail, square sail, rowing, turn, wave, armour, cabin, guns and hold order. A source recipe naming a particular structural hull explicitly permits it on that vessel even where the planner generic size mask disagrees. For authored parts with zero ranges the component performs its recipe function without a random stat bonus.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / shipmaterial.id=8768, durability,material_type
+data Evidence 2 = source.03.04-resarmaments.f59b526dfcb8.js / 85 keyed entries, 022000560 Admiral's Cabin, string ID retained
+data Evidence 3 = gvo.2026-11-26.sqlite3 / page.title=Ship/Custom, #b31ee817
+data Evidence 4 = gvo.2026-11-26.sqlite3 / page.title=Ship/FreeStyle, #TuneUp
+data Evidence 5 = gvo.2026-11-26.sqlite3 / page.title=Ship/FreeStyle/ShipParts/Performance
+data Evidence 6 = source.03.01-ship-building.4049be87892b.zip / src/StoreResolve.js, get_iranges, get_iaverages, get_paneling and resolve
+data Resource artifacts.034.shipbuilding/artifact.00121.server.shipyard.improve-hull.ship-freestyle-shipparts-performance-source-notes.txt = Japanese wiki / Ship/FreeStyle/ShipParts/Performance
+ref [1] artifacts.034.shipbuilding/artifact.00304.shared.catalog.yard-materials.shipmaterial.nojoy.txt | Shipmaterial (Nojoy / shipmaterial) / shipmaterial.id=8768, durability,material_type
+ref [2] artifacts.034.shipbuilding/artifact.00304.shared.catalog.yard-materials.ship-armaments.ship-planner.txt | Ship armaments (Ship planner / resarmaments) / 85 keyed entries, 022000560 Admiral's Cabin, string ID retained
+ref [3] artifacts.035.ships/artifact.00412.server.ship.handling-proficiency.ship-custom-source-notes.txt | Japanese wiki / Ship/Custom / page.title=Ship/Custom, #b31ee817
+ref [4] artifacts.034.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-freestyle-source-notes.txt | Japanese wiki / Ship/FreeStyle / page.title=Ship/FreeStyle, #TuneUp
+ref [5] artifacts.034.shipbuilding/artifact.00121.server.shipyard.improve-hull.ship-freestyle-shipparts-performance-source-notes.txt | Japanese wiki / Ship/FreeStyle/ShipParts/Performance / page.title=Ship/FreeStyle/ShipParts/Performance
+ref [6] map.txt | Source 31 / src/StoreResolve.js, get_iranges, get_iaverages, get_paneling and resolve
+ref [7] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, FS caps, verified icon or project visual reference and model target
+ref [8] artifacts.034.shipbuilding/artifact.00304.shared.catalog.yard-materials.txt | Shipyard suppliers and component effects / all components, compatibility, stat ranges and panel factors
+ref [9] artifacts.034.shipbuilding/artifact.00338.server.shipyard.install-skill.txt | Optional skill installations by ship / all ship_id and skill_id combinations with component quantities
+test ImproveHull_should_apply_capped_gain_when_material_roll_exceeds_limit
+test ImproveHull_should_reject_work_when_no_improvements_remain
+test ImproveHull_should_reject_single_part_when_fs_improvement_needs_two
+test ImproveHull_should_preserve_signed_tradeoff_when_part_lowers_turning
+test ImproveHull_should_use_prework_material_and_restore_maximum_durability_when_panel_is_replaced

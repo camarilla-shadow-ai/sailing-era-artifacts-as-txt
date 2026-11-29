@@ -1,0 +1,13 @@
+title Market quote
+status undone
+depends server.port.arrival, server.storage.catalog-provider
+identity 00026 server.trade.market-quote
+fact The Japanese Seville market lists wheat at a tax-exclusive base price of 39. [1]
+rule Request a buy or sell quote by port, good and direction at the local market. Return an expiring versioned unit price in ducats and maximum units. For the baseline use an authored sell price and zero tax. A missing listing gives no buy quote.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Town/Seville, #q01e3da0 Wheat
+data Resource artifacts.038.trade/artifact.00026.server.trade.market-quote.town-seville-source-notes.txt = Japanese wiki / Town/Seville
+ref [1] artifacts.038.trade/artifact.00026.server.trade.market-quote.town-seville-source-notes.txt | Japanese wiki / Town/Seville / page.title=Town/Seville, #q01e3da0 Wheat
+test MarketQuote_should_quote_39_ducats_when_baseline_seville_lists_wheat
+test MarketQuote_should_withhold_buy_quote_when_good_is_unlisted
+test MarketQuote_should_distinguish_buy_and_sell_when_prices_differ

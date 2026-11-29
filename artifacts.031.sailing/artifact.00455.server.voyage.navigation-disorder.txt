@@ -1,0 +1,10 @@
+title Navigation disorder
+status undone
+depends server.ship.performance-profile, server.voyage.sailing-leg
+identity 00455 server.voyage.navigation-disorder
+fact Algae impairs movement while a magnetic disturbance disrupts the compass. The guide gives different remedies. [1]
+rule Track fouling and compass disruption separately. Apply fouling to speed and turning. Mark compass bearings unreliable for the affected client while preserving the server's chart position and real heading. Clear only the condition matched by a valid remedy.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Unusual, #m9b571e5
+ref [1] artifacts.011.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5
+test NavigationDisorder_should_preserve_true_heading_when_compass_is_disrupted
+test NavigationDisorder_should_restore_speed_when_algae_is_cleared

@@ -1,0 +1,30 @@
+title Album claim
+status undone
+depends server.world.facility-entry
+identity 00179 server.collection.album-claim
+fact Album 2547631 lists reward NPC 18940 and reward item 2555912. [1]
+fact The Japanese album guide excludes bazaar, company shop and player-traded items from acquisition credit. [2]
+rule Mark each qualifying acquisition once in the captain's album. Enable the named NPC's claim only when all distinct required entries have been logged. Issue and mark the prize claimed in the same transaction.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / memorialalbum.id=2547631, reward_npc,reward_item,items
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=MemorialAlbum, #t389a182
+data Begin = Japanese wiki / MemorialAlbum  |  Records 3
+data Section = Memorial Album [#t1bb7229]
+data #include(MemorialAlbum/Index,notitle)
+data Section = The summary [#t389a182]
+data +It's a specific item, And if you get a trade,, “Journal”through“Memorial Album”after“Collecting themes”It's just that, We'll keep a record of the items.
+data +So, every time you get something that's relevant to your collection,, It's automatically recorded in the memory album.
+data --&color(Red){And that's what we're going to record in our memorial albums, It's only if you get the item yourself after the update. };~
+data I used to keep it in the bank, I picked it up in the city and at sea, The other one PC I took it from you, The bazaar and the department store, If you get it from a trade or something, it's not going to be recorded in the memory album.
+data --(So what we're getting out of this is a private farm OK)
+data +And then we're going to collect all the items in our collection and report them, You'll be rewarded.
+data --Reward NPC And becomes a reporting destination for multiple collection themes, If you've already completed multiple topics,, You can't just pick and choose a specific theme
+data Section = The information [#Log]
+data #include(MemorialAlbum/LogIndex,notitle)
+data End = Japanese wiki / MemorialAlbum
+ref [1] artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt | Memorial albums (Nojoy / memorialalbum) / memorialalbum.id=2547631, reward_npc,reward_item,items
+ref [2] artifacts.010.collections/artifact.00179.server.collection.album-claim.txt | Japanese wiki / MemorialAlbum / page.title=MemorialAlbum, #t389a182
+test AlbumClaim_should_grant_2555912_when_completed_album_is_presented_to_18940
+test AlbumClaim_should_reject_claim_when_one_entry_is_missing
+test AlbumClaim_should_reject_duplicate_when_reward_was_claimed
+test AlbumClaim_should_leave_entry_empty_when_item_came_from_player_trade

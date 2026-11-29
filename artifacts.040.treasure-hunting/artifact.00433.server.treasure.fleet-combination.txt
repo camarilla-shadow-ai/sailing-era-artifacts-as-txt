@@ -1,0 +1,21 @@
+title Fleet combination
+status undone
+depends server.treasure.combine-pieces, server.fleet.membership
+identity 00433 server.treasure.fleet-combination
+fact The chapter adds synthesis using relic pieces contributed by fleet members. [1]
+rule Reserve each willing member's selected pieces by owner and attempt. Confirm all contributors before resolving one recipe and awarding the named recipient. Release every reservation if a member cancels before confirmation.
+rule Before confirmation show every contributor the exact pieces, costs, recipe result and named recipient. All contributors and the recipient must be in the same fleet, outside combat and within the configured shared interaction area. Changing membership, recipient, recipe or quantities invalidates all confirmations. Reject a reservation that would spend copies already reserved by another attempt.
+rule Use the same deterministic recipes as solo synthesis. Commit all owners' deductions and the recipient's result in one transaction. Cancelling, disconnecting, leaving the shared area or reaching the displayed 120-second proposal deadline before commit cancels the proposal and releases reservations. A reconnect after commit shows the stored result without another deduction. A server restart cancels uncommitted proposals and preserves committed ones.
+rule After synthesis any participant may explicitly share the resulting clue information with an eligible fleet member. Record a non-consumable knowledge copy with provenance, not an extra spendable piece. Sharing preserves theme entry gates and causal prerequisites and grants no money, experience, discovery or quest completion by itself. Repeated sharing is idempotent. A shared final clue may reveal an expedition lead once its entry gates pass.
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=TreasureHunt, #r9705e3a
+data Proposal definition = Proposal ID; recipe and version; owner quantities; recipient; shared scene and numeric interaction area; confirmations; server deadline; reservation rows; terminal receipt. Missing shared-area geometry prevents enabling fleet synthesis at that interaction site.
+ref [1] https://www.gamecity.ne.jp/dol/hangame/static/2nd_age/han_chapter2_2.htm | chapter 2, fleet combination of relic pieces
+ref [2] artifacts.040.treasure-hunting/artifact.00158.server.treasure.combine-pieces.treasurehunt-source-notes.txt | Japanese wiki / TreasureHunt / page.title=TreasureHunt, #r9705e3a
+test FleetCombination_should_release_pieces_when_contributor_withdraws
+test FleetCombination_should_settle_each_contribution_once_when_fleet_combines
+test FleetCombination_should_clear_confirmations_when_recipient_changes
+test FleetCombination_should_reject_second_reservation_when_copies_are_already_reserved
+test FleetCombination_should_release_all_copies_when_proposal_reaches_120_seconds
+test FleetCombination_should_restore_result_without_extra_cost_when_recipient_reconnects_after_commit
+test FleetCombination_should_share_knowledge_without_piece_or_reward_when_eligible_member_accepts
+test FleetCombination_should_preserve_entry_gate_when_member_receives_final_clue

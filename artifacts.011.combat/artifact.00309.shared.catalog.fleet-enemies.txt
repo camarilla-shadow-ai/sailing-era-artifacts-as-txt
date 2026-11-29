@@ -1,0 +1,81 @@
+title Enemy fleets
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00309 shared.catalog.fleet-enemies
+fact The US English client fleet_obstruction table contains 16 records. [1]
+fact The Korean snapshot records 1,192 maritime NPC entries. The reward rows identify a loot type within each entry and distinguish plunder, deck battle, letters of appreciation and unspecified methods. Twenty-two distinct recipe books appear on 24 plunder rows. [2]
+fact Venetian Merchant Fleet 12901 has three loot types. Only type 2 lists recipe book 9788. Its reported 960 ducats and marble statues distinguish it from two fleets with the same ships. [2] [5]
+fact The English client describes Seize Cargo as an aide skill for hand-to-hand combat. Akasan observed it taking plunder from an NPC during melee while the target still had crew. [6] [7]
+rule Select encounter templates by environment, conditions, composition and documented drops. Preserve separate outcome pools for deck, plunder and land battles.
+rule An authored fixed four-ship formation creates four member slots in one encounter. For a variable roster use the encounter’s documented scaling.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule Look up a sea fleet by its Nojoy ID and loot type. Display each item's acquisition method. A recipe-book lookup returns every matching fleet and type recorded for plunder. An empty reward list displays “unrecorded”.
+rule For a successful Seize Cargo action in eligible NPC melee, look up plunder candidates on the engaged variant. Exclude deck rewards, letters and items with unspecified methods from this lookup.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = fleet_obstruction.jsonl / English block 4, fleet_obstruction, all rows, native key at array offset 0, 16 records, native IDs 1 to 16
+data Evidence 2 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, marinenpc, all rows, key=id, 1192 records, native IDs 12345 to 3738256
+data Evidence 3 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, landnpc, all rows, key=id, 554 records, native IDs 12258 to 3694174
+data Evidence 4 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, ganador, all rows, key=id, 95 records, native IDs 36113 to 3376523
+data NPC fleet lookup = artifacts.045.npc-fleets/artifact.00493.shared.catalog.npc-fleets.resource-index.txt | NPC fleets by English name and direct plunder by recipe book. Covers all 1,192 marinenpc IDs in the cited edition, including its test entry. The 1,280 fleet files cover 1,242 recorded loot types plus 38 entries with unknown rewards.
+data Active melee plunder = artifacts.045.npc-fleets/artifact.00494.server.encounter.seize-cargo.txt
+data Sea reward coverage = 3,925 plunder rows, 147 deck-battle rows, 1,295 letter-of-appreciation rows and 46 with unspecified method. A row records a possible acquisition. Rates and quantities require separate evidence.
+data Identification = Use the formation, waters and observed goods together. Akasan's observations were mainly at Plunder rank 10 and report that money and quantities vary with rank. [7]
+data English field guides = MarcoS, August 2014, https://uwomarcos.blogspot.com/2014/08/ (recipe books, crests, mannequins and Viking armour, consumables and map). MarcoS credits Akasan and describes the world map as a work in progress.
+data Begin = Fleet obstruction (US client / fleet_obstruction)  |  Records 16
+data fleet_obstruction 1 = Cannon dmg. dealt down
+data Text = Cannon attack damage dealt by your Fleet decreases.
+data fleet_obstruction 2 = Melee Btl def. pwr. down
+data Text = Your Fleet's defense power during Melee Battle decreases.
+data fleet_obstruction 3 = Cannon dmg. received up
+data Text = Cannon attack damage dealt by Enemy increases.
+data fleet_obstruction 4 = No recovery Items
+data Text = Cannot use the Items with the following effects: Restore All Fleet Sailors, Full Recovery and Restore All States (multiple)
+data fleet_obstruction 5 = No attack-all Items 1
+data Text = Cannot use the Items, targeting all Enemies, with the attack effects of: Scorching, Whirlwind, Lightning, Tsunami and Cloudburst
+data fleet_obstruction 6 = No attack-all Items 2
+data Text = Cannot use the Items, targeting all Enemies, with the attack effects of: Special, Chaos, Instant Death, Sorcery and Exhaustion
+data fleet_obstruction 7 = No Repair Skill
+data Text = Your Fleet cannot use the Repair Skill.
+data fleet_obstruction 8 = No Surgery Skill
+data Text = Your Fleet cannot use the Surgery Skill.
+data fleet_obstruction 9 = No Cannon Skills
+data Text = Your Fleet cannot use the following Skills: Ballistics, Accuracy, Reloading and Penetration
+data fleet_obstruction 10 = No Melee Skills
+data Text = Your Fleet cannot use the following Skills: Guard, Assault, Gunfire and Tactics
+data fleet_obstruction 11 = No Melee Battle
+data Text = Cannot enter Melee Battle.
+data fleet_obstruction 12 = No. of Skills used down
+data Text = The number of Skills used at the same time decreases. A Skill slot increased by using a specific Item will remain valid.
+data fleet_obstruction 13 = Cannon dmg. dealt up
+data Text = Cannon attack damage dealt by your Fleet increases.
+data fleet_obstruction 14 = Melee Battle atk. pwr. up
+data Text = Your Fleet's attack power during Melee Battle increases.
+data fleet_obstruction 15 = Repair Skill boost
+data Text = The effect of the Repair Skill used by your Fleet increases.
+data fleet_obstruction 16 = Enemy's Repair down
+data Text = The effect of the Repair Skill used by Enemy decreases.
+data End = Fleet obstruction (US client / fleet_obstruction)
+data Part artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.ganador.nojoy.txt = Ganador battles (Nojoy / ganador)  |  95 records  |  36113 Trevisan through 3376523 B Roberts
+data Directory artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.land-enemies.nojoy.txt = Land enemies (Nojoy / landnpc)
+data Part artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.land-enemies.nojoy[1].txt = Land enemies (Nojoy / landnpc)  |  458 records  |  12258 Tortuga is a mountainous country Lv18 through 1265671 Enemy soldiers
+data Part artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.land-enemies.nojoy[2].txt = Land enemies (Nojoy / landnpc)  |  96 records  |  1265673 Enemy soldiers through 3694174 A skilled digger Lv43
+data Directory artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.enemy-fleets.nojoy.txt = Enemy fleets (Nojoy / marinenpc)
+data Part artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.enemy-fleets.nojoy[1].txt = Enemy fleets (Nojoy / marinenpc)  |  433 records  |  12345 At sea NPC The test through 13067 The pirate Adria
+data Part artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.enemy-fleets.nojoy[2].txt = Enemy fleets (Nojoy / marinenpc)  |  442 records  |  13069 The Calicut Chief of Arms through 13569 Pedro de Ciro, who was born
+data Part artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.enemy-fleets.nojoy[3].txt = Enemy fleets (Nojoy / marinenpc)  |  317 records  |  13570 French armoury through 3738256 Gardner's defense
+ref [1] artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.txt | Fleet obstruction (US client / fleet_obstruction) / English block 4, fleet_obstruction, all rows, native key at array offset 0, 16 records, native IDs 1 to 16
+ref [2] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy marinenpc, all 1,192 IDs. Fleet count, sea areas, notes and acquired_items. Each reward has an item ID, loot type, acquisition method and item category.
+ref [3] artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.txt | Land enemies (Nojoy / landnpc) / Korean Nojoy, landnpc, all rows, key=id, 554 records, native IDs 12258 to 3694174
+ref [4] artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.ganador.nojoy.txt | Ganador battles (Nojoy / ganador) / Korean Nojoy, ganador, all rows, key=id, 95 records, native IDs 36113 to 3376523
+ref [5] https://uwomarcos.blogspot.com/2014/08/plundering-rare-items-recipe-books.html | MarcoS, 21 August 2014, Mode design collection v5, three Venetian Merchant Fleet observations. Individual fleet files identify other matched entries.
+ref [6] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.seize-cargo.txt | US English client skill 1503 and English wiki revision 115607, Lieutenant
+ref [7] https://akasan-uwo.blogspot.com/2011/08/how-can-you-plunder-rare-items-from.html | Akasan, How can you plunder rare items from NPCs on the sea, methods A to C and the 2012 university-skills addendum
+test FleetEnemies_should_return_four_slots_when_fleet_count_is_four
+test FleetEnemies_should_list_9788_only_on_type_2_when_looking_up_12901
+test FleetEnemies_should_display_unrecorded_rewards_when_looking_up_12695
+test FleetEnemies_should_return_12900_and_13689_when_searching_plunder_for_book_9781
+test FleetEnemies_should_return_salt_and_exclude_deck_battle_sesame_when_seize_cargo_queries_13058_type_1
+test FleetEnemies_should_exclude_perrier_8861_when_12949_type_1_has_no_method_for_that_item
+test FleetEnemies_should_exclude_endorsement_1900_when_querying_plunder_for_source_fixture_12345
+open Which English client labels correspond to the remaining provisional fleet and item names? Which uncatalogued fleets or additional reward subtypes occur in other editions?
+open What are the historical Seize Cargo activation rates and reward weights for each variant? Spanish Fleet 755405 type 1 combines a sword-book and an armour encounter that MarcoS distinguished by cargo quantities. The Korean table does not assign separate native keys.

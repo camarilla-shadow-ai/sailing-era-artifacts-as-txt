@@ -1,0 +1,58 @@
+title Discoveries and collections
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00321 shared.catalog.discovery-collections
+fact The US English client memorial_album table contains 171 records. [1]
+rule Resolve the membership of a selected album, star chart reward or debate combination. Each collection owns its own completion and payout criteria.
+rule A card used in a debate retains its discovery identity. Album rewards come from the named album issuer.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = memorial_album.jsonl / English block 4, memorial_album, all rows, native key at array offset 0, 171 records, native IDs 1 to 171
+data Evidence 2 = constellation.jsonl / English block 4, constellation, all rows, native key at array offset 0, 138 records, native IDs 11 to 454
+data Evidence 3 = constellation_intro.jsonl / English block 4, constellation_intro, all rows, native key at array offset 0, 244 records, native IDs 101 to 4509
+data Evidence 4 = constellation_reward.jsonl / English block 4, constellation_reward, all rows, native key at array offset 0, 14 records, native IDs 1 to 14
+data Evidence 5 = card_attribute.jsonl / English block 4, card_attribute, all rows, native key at array offset 0, 5 records, native IDs 1 to 5
+data Evidence 6 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, memorialalbum, all rows, key=id, 169 records, native IDs 24754 to 3835297
+data Evidence 7 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, debatecombo, all rows, key=id, 559 records, native IDs 25501 to 3470716
+data Begin = Card attribute (US client / card_attribute)  |  Records 5
+data card_attribute 1 = Relic
+data card_attribute 2 = Treasure
+data card_attribute 3 = Creature
+data card_attribute 4 = Geo/Astronomy
+data card_attribute 5 = Weather/Folklore
+data End = Card attribute (US client / card_attribute)
+data Begin = Constellation reward (US client / constellation_reward)  |  Records 14
+data constellation_reward 1 = 5 constellations, including Carina
+data constellation_reward 2 = 10 constellations, including Vela
+data constellation_reward 3 = 15 constellations, including Puppis
+data constellation_reward 4 = 20 constellations, including Pyxis
+data constellation_reward 5 = 25 constellations, including Leo
+data constellation_reward 6 = 25 constellations, including Cancer
+data constellation_reward 7 = 30 constellations, including Gemini
+data constellation_reward 8 = 30 constellations, including Taurus
+data constellation_reward 9 = 35 constellations, including Lyra
+data constellation_reward 10 = 35 constellations, including Aquila
+data constellation_reward 11 = 40 constellations, including Virgo
+data constellation_reward 12 = 40 constellations, including Libra
+data constellation_reward 13 = 45 constellations, including Aries
+data constellation_reward 14 = 45 constellations, including Pisces
+data End = Constellation reward (US client / constellation_reward)
+data Part artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.debatecombo.nojoy.txt = Debatecombo (Nojoy / debatecombo)  |  559 records  |  25501 You've got a fine flower head through 3470716 A snake like a god
+data Part artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt = Memorial albums (Nojoy / memorialalbum)  |  169 records  |  24754 The Mediterranean Sea through 3835297 Flowery furniture
+data Part artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.constellation-intro.english-client.txt = Constellation intro (US client / constellation_intro)  |  244 records  |  101 The constellation that represents a small bear. At the through 4509 Located adjacent to Andromeda and Pisces, Pegasus repre
+data Directory artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.discovery-records.gvdb.txt = Discoveries and related quests (GVDB)
+data Part artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.discovery-records.gvdb[1].txt = Discoveries and related quests (GVDB)  |  725 records  |  2 through 726
+data Part artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.discovery-records.gvdb[2].txt = Discoveries and related quests (GVDB)  |  721 records  |  727 through 1447
+data Part artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.discovery-records.gvdb[3].txt = Discoveries and related quests (GVDB)  |  763 records  |  1448 through 2210
+data Part artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.discovery-records.gvdb[4].txt = Discoveries and related quests (GVDB)  |  767 records  |  2211 through 2977
+data Part artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.discovery-records.gvdb[5].txt = Discoveries and related quests (GVDB)  |  748 records  |  2978 through 3725
+data Part artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.discovery-records.gvdb[6].txt = Discoveries and related quests (GVDB)  |  70 records  |  3726 through 3795
+data Resource index artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.resource-index.txt = 2236 named files in alphabetical order
+ref [1] artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-album.txt | Memorial album (US client / memorial_album) / English block 4, memorial_album, all rows, native key at array offset 0, 171 records, native IDs 1 to 171
+ref [2] artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.constellation.txt | Constellation (US client / constellation) / English block 4, constellation, all rows, native key at array offset 0, 138 records, native IDs 11 to 454
+ref [3] artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.constellation-intro.english-client.txt | Constellation intro (US client / constellation_intro) / English block 4, constellation_intro, all rows, native key at array offset 0, 244 records, native IDs 101 to 4509
+ref [4] artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.txt | Constellation reward (US client / constellation_reward) / English block 4, constellation_reward, all rows, native key at array offset 0, 14 records, native IDs 1 to 14
+ref [5] artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.txt | Card attribute (US client / card_attribute) / English block 4, card_attribute, all rows, native key at array offset 0, 5 records, native IDs 1 to 5
+ref [6] artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt | Memorial albums (Nojoy / memorialalbum) / Korean Nojoy, memorialalbum, all rows, key=id, 169 records, native IDs 24754 to 3835297
+ref [7] artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.debatecombo.nojoy.txt | Debatecombo (Nojoy / debatecombo) / Korean Nojoy, debatecombo, all rows, key=id, 559 records, native IDs 25501 to 3470716
+test DiscoveryCollections_should_return_named_issuer_when_album_is_complete

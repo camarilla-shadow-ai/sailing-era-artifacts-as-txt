@@ -1,0 +1,15 @@
+title Battle Campaign closing and nation results
+status undone
+depends server.bc.personal-records
+identity 00508 server.bc.campaign-results
+fact The official guide describes regional allied-port influence changes from national results, with weighting related to worldwide allied-port influence. [1]
+rule At closing reject new lobbies and freeze the admitted match set. Finalize the campaign only after each admitted match has a terminal result. Aggregate each captain's credited wins by nationality at match start and each winning camp once per match. Draws add no wins. Persist one campaign summary and preserve it as Previous Campaign when the next campaign opens.
+rule Sailing Era initial BC releases personal records, camp results and nation totals, but applies no port-influence transfer. Clearly show Influence settlement unavailable before admission and on results. Do not invent percentages from incomplete historical evidence or mutate the trade economy using the personal net-point formula.
+data Summary fields = campaign ID, UTC entry close, actual finalization instant, region, participating nations, admitted matches, completed matches, canceled matches, camp match wins, per-nationality captain wins, draws, ruleset version
+data Historical distinction = personal ranking points, camp match victories and national influence contributions are separate quantities
+ref [1] https://www.gamecity.ne.jp/dol/btlcamp/index.htm | Japanese official BC guide, retrieved 2026-11-29; saved resources.bc/official-guide.html | effect on influence, including 2007-12-05 weighting change
+test BcCampaign_should_wait_for_last_admitted_match_when_entry_window_closes
+test BcCampaign_should_finalize_once_when_terminal_results_are_replayed
+test BcCampaign_should_keep_camp_and_nation_totals_distinct_when_mercenaries_win
+test BcCampaign_should_preserve_all_port_influence_when_initial_ruleset_settles
+open Historical per-player national contribution weighting, full target-port mapping, redistribution rounding and exceptional countries require a separate economy integration before influence settlement can be enabled.

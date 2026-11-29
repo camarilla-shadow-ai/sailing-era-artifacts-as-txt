@@ -1,0 +1,15 @@
+title Battle Campaign side
+status undone
+depends server.competition.battle-campaign
+identity 00375 server.competition.campaign-side
+fact The official FAQ permits a mercenary to change sides after returning to port and boarding the transport again. [1]
+rule Bind campaign side at the transport. Reject a mid-battle side switch. After returning to port issue a new ticket for the other eligible side and clear old side chat access.
+rule A captain belonging to either main nation may enter only that nation's camp; a captain of any other nation may choose either camp. Preserve personal campaign totals across a permitted side change. Do not allow a nationality change while assigned to a BC lobby or match; return to ordinary port first.
+data Side fixture = main nations England and France | English captain -> England only | French captain -> France only | Portuguese captain -> either | side change requires completed return trip
+ref [1] https://www.gamecity.ne.jp/dol/hangame/static/support/faq09.htm | Battle Campaign, mercenary side change
+test CampaignSide_should_replace_side_when_mercenary_reboards_at_port
+test CampaignSide_should_refuse_side_change_when_at_battlefield
+test CampaignSide_should_reject_french_camp_when_captain_is_english_and_england_is_main_nation
+test CampaignSide_should_offer_both_camps_when_captain_is_portuguese_and_main_nations_are_england_and_france
+test CampaignSide_should_clear_old_chat_and_keep_personal_total_when_mercenary_changes_side
+test CampaignSide_should_reject_nationality_change_when_captain_has_lobby_or_match_assignment

@@ -1,0 +1,34 @@
+title Transmute item
+status undone
+depends server.production.alchemy-experiment
+identity 00182 server.production.transmute-item
+fact Policy 2726445 lists base 9209, 1400 Sophia and a successful product of one 2726433. [1]
+rule At a transmutation installation choose an owned base and unlocked policy. Confirm the exact skill and point costs. Consume these and replace the base according to the server-selected result. Reject an incompatible base or insufficient points before rolling.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / transmutation.id=2726445, base_material,policy,requirements,products
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Skill/Product/Alchemy/Sophia, #i3b60f60
+data Begin = Japanese wiki / Skill/Product/Alchemy/Sophia  |  Records 7
+data Section = Skill/Product/Alchemy/Sophia
+data Top of the hour>/>Skills>Skill>Production>Skill/Product>Alchemy>Skill/Product/Alchemy>Sophia Awakening
+data Section = Sophia Awakening [#ee5e4acd]
+data #Contents
+data Section = We'll keep an eye on the item [#i3b60f60]
+data -It's a variation of alchemy, The policy of variability“Sophia Awakening”And that's what we're adding.
+data “Book of Wisdom”So, we're going to have a lot of sophistication, Let's change different items into different shapes. ~
+data If you meet the conditions,“Book of Wisdom”Remarks by, It's a variation of alchemy[Sophia Awakening]And we'll be able to use the commands, ~
+data We can change a few unique items into different shapes.
+data --*It's time to wake up, Sophia, Consuming Sofia a certain value
+data Section = Sofia Earnings [#pa553a4c]
+data --Legacy>Quest/Adventure/Legacy#List Consumption items>Item/Consumer/alllist#gca04c50
+data Section = And then there's the other stuff [#j02e03eb]
+data --Pursuit Production>Skill/Product/Trace A search warrant>Quest/Adventure/Trace
+data Section = Sofia Arousal Recipes List [#gf40dcdc]
+data -1 There's a limit to how many pages you can include, so we only link to other pages besides the latest ones
+data Section = 2025/12/16 Updates“It's a symbol of the wisdom of law and justice”from>Skill/Product/Alchemy/Sophia/table14 [#f03d1743]
+data #table_edit(Skill/Product/Alchemy/Sophia/table14)
+data Direct editing>Skill/Product/Alchemy/Sophia/table14
+data End = Japanese wiki / Skill/Product/Alchemy/Sophia
+ref [1] artifacts.027.production/artifact.00313.shared.catalog.production-book.transmutation.nojoy.txt | Transmutation (Nojoy / transmutation) / transmutation.id=2726445, base_material,policy,requirements,products
+ref [2] artifacts.027.production/artifact.00182.server.production.transmute-item.txt | Japanese wiki / Skill/Product/Alchemy/Sophia / page.title=Skill/Product/Alchemy/Sophia, #i3b60f60
+test TransmuteItem_should_grant_one_2726433_when_policy_succeeds
+test TransmuteItem_should_refuse_attempt_when_sophia_is_1399

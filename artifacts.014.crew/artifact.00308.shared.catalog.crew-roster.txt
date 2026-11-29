@@ -1,0 +1,96 @@
+title Aides and specialties
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00308 shared.catalog.crew-roster
+fact The US English client aide_post table contains 6 records. [1]
+rule List hiring or rescue candidates by verified port or region and retain role, availability and reward relationships. Treat scene appearance and hiring eligibility independently.
+rule A rescue portrait with no location cannot add a candidate to every port.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = aide_post.jsonl / English block 4, aide_post, all rows, native key at array offset 0, 6 records, native IDs 0 to 5
+data Evidence 2 = rescue_npc.jsonl / English block 4, rescue_npc, all rows, native key at array offset 0, 32 records, native IDs 1 to 32
+data Evidence 3 = thank_you_letter.jsonl / English block 4, thank_you_letter, all rows, native key at array offset 0, 7 records, native IDs 1 to 7
+data Evidence 4 = caravan_person.jsonl / English block 4, caravan_person, all rows, native key at array offset 0, 10 records, native IDs 1 to 10
+data Evidence 5 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, aide, all rows, key=id, 126 records, native IDs 14488 to 3227697
+data Begin = Aide post (US client / aide_post)  |  Records 6
+data aide_post 0 = Navigator
+data aide_post 1 = Lookout
+data aide_post 2 = Paymaster
+data aide_post 3 = Store Keeper
+data aide_post 4 = Lieutenant
+data aide_post 5 = Surgeon
+data End = Aide post (US client / aide_post)
+data Begin = Rescue npc (US client / rescue_npc)  |  Records 32
+data rescue_npc 1 = Pamela
+data Remaining source fields, in order = 7  |  1
+data rescue_npc 2 = Jolanda
+data Remaining source fields, in order = 6  |  2
+data rescue_npc 3 = Liberato
+data Remaining source fields, in order = 3  |  3
+data rescue_npc 4 = Marceline
+data Remaining source fields, in order = 5  |  4
+data rescue_npc 5 = Elvin
+data Remaining source fields, in order = 1  |  5
+data rescue_npc 6 = Rona
+data Remaining source fields, in order = 7  |  6
+data rescue_npc 7 = Hamit
+data Remaining source fields, in order = 0  |  7
+data rescue_npc 8 = Gisela
+data Remaining source fields, in order = 5  |  8
+data rescue_npc 9 = Euphemia
+data Remaining source fields, in order = 4  |  9
+data rescue_npc 10 = Arnaldo
+data Remaining source fields, in order = 0  |  10
+data rescue_npc 11 = Leopold
+data Remaining source fields, in order = 0  |  11
+data rescue_npc 12 = Philomena
+data Remaining source fields, in order = 4  |  12
+data rescue_npc 13 = Kenneth
+data Remaining source fields, in order = 2  |  13
+data rescue_npc 14 = Murat
+data Remaining source fields, in order = 3  |  14
+data rescue_npc 15 = Leandro
+data Remaining source fields, in order = 0  |  15
+data rescue_npc 16 = Elpidio
+data Remaining source fields, in order = 3  |  16
+data rescue_npc 17 = Aleena
+data Remaining source fields, in order = 7  |  17
+data rescue_npc 18 = Martin
+data Remaining source fields, in order = 0  |  18
+data rescue_npc 19 = Tuna
+data Remaining source fields, in order = 4  |  19
+data rescue_npc 20 = Selma
+data Remaining source fields, in order = 6  |  20
+data rescue_npc 21 = Phillis
+data Remaining source fields, in order = 4  |  21
+data rescue_npc 22 = Edwin
+data Remaining source fields, in order = 0  |  22
+data rescue_npc 23 = Hande
+data Remaining source fields, in order = 4  |  23
+data rescue_npc 24 = Chiara
+data Remaining source fields, in order = 4  |  24
+data rescue_npc 25 = Bernard
+data Remaining source fields, in order = 0  |  25
+data rescue_npc 26 = Arthur
+data Remaining source fields, in order = 0  |  26
+data rescue_npc 27 = Alejandro
+data Remaining source fields, in order = 2  |  27
+data rescue_npc 28 = Guido
+data Remaining source fields, in order = 1  |  28
+data rescue_npc 29 = Melissa
+data Remaining source fields, in order = 6  |  29
+data rescue_npc 30 = Muriel
+data Remaining source fields, in order = 7  |  30
+data rescue_npc 31 = Ezrin
+data Remaining source fields, in order = 4  |  31
+data rescue_npc 32 = Mei
+data Remaining source fields, in order = 6  |  32
+data End = Rescue npc (US client / rescue_npc)
+data Part artifacts.014.crew/artifact.00308.shared.catalog.crew-roster.aide.nojoy.txt = Aides (Nojoy / aide)  |  126 records  |  14488 Vincent, please through 3227697 Donnie, you know what?
+data Resource index artifacts.014.crew/artifact.00308.shared.catalog.crew-roster.resource-index.txt = 126 named files in alphabetical order
+ref [1] artifacts.014.crew/artifact.00308.shared.catalog.crew-roster.txt | Aide post (US client / aide_post) / English block 4, aide_post, all rows, native key at array offset 0, 6 records, native IDs 0 to 5
+ref [2] artifacts.014.crew/artifact.00308.shared.catalog.crew-roster.txt | Rescue npc (US client / rescue_npc) / English block 4, rescue_npc, all rows, native key at array offset 0, 32 records, native IDs 1 to 32
+ref [3] artifacts.014.crew/artifact.00308.shared.catalog.crew-roster.thank-you-letter.txt | Thank you letter (US client / thank_you_letter) / English block 4, thank_you_letter, all rows, native key at array offset 0, 7 records, native IDs 1 to 7
+ref [4] artifacts.014.crew/artifact.00308.shared.catalog.crew-roster.caravan-person.txt | Caravan person (US client / caravan_person) / English block 4, caravan_person, all rows, native key at array offset 0, 10 records, native IDs 1 to 10
+ref [5] artifacts.014.crew/artifact.00308.shared.catalog.crew-roster.aide.nojoy.txt | Aides (Nojoy / aide) / Korean Nojoy, aide, all rows, key=id, 126 records, native IDs 14488 to 3227697
+test CrewRoster_should_withhold_location_when_rescue_record_contains_only_identity

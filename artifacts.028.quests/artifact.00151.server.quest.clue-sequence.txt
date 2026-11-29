@@ -1,0 +1,13 @@
+title Clue sequence
+status undone
+depends server.quest.guild-offer
+identity 00151 server.quest.clue-sequence
+fact After quest 18700, the northern voyage uses two conversations with the Bergen tavern keeper, four with Olga, then observation near (14350,1550). [1]
+rule For the northern quest let the captain ask the keeper about an old crossing. Deliver two original replies in one coherent conversation: "The winter cargo book lists a second landfall." Then, "Find the witness who signed it." Offer Olga's four ordered clue topics in one conversation and reveal the survey guidance as the captain learns it. These informational conversations guide the voyage; they do not prevent a captain who independently reaches the correct site from making a valid survey. Verify speaker and scene for actual dialogue, persist each advance and ignore repeated commands.
+rule Preserve a valid independent survey and offer missed historical context in the journal. Never mark an unheard conversation as spoken. A causal requirement in another quest requires an explicit reason and actionable failure result.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / quest.id=18704, guide,progress,destination_coordinates,previous_continuous_quest_id
+ref [1] artifacts.028.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[22].txt | Quests (Nojoy / quest) / quest.id=18704, guide,progress,destination_coordinates,previous_continuous_quest_id
+test ClueSequence_should_unlock_witness_when_second_keeper_clue_is_heard
+test ClueSequence_should_preserve_survey_when_one_informational_witness_clue_is_missing
+test ClueSequence_should_preserve_step_when_wrong_actor_is_questioned
+test ClueSequence_should_deliver_ordered_topics_when_captain_uses_one_conversation

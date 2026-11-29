@@ -1,0 +1,21 @@
+title Battle Campaign skill and reinforcement options
+status undone
+depends server.bc.mission-lobby
+identity 00503 server.bc.mission-options
+fact The client exposes battlefield selection, NPC consorts, skill rank limit, rout points by zone and extra-effect switches for refinement and College/Association battle skills. [1]
+rule Store immutable options with the locked match. Sailing Era supported preset uses no NPC consorts, skill cap 20, all extra effects on and fixed player rout points 2/4/6. The UI also permits no skill cap or an integer cap 1..20, and independent disable flags for battle refinement and College/Association battle effects. Reject other cap values. These supported ranges are project choices.
+rule Compute effective rank as min(normal effective rank, cap) after equipment and other bonuses, without modifying learned rank or equipment. Disable battle refinement bonuses before applying the cap when its switch is off; disable only battle-tagged College/Association effects for that switch. Apply to all members on both sides and remove overlays on match exit.
+rule Require the host skill catalog to declare complete battle-effect tags for a family before permitting its disable switch. If coverage is incomplete, show that switch as unavailable and reject a crafted request to disable it. Enabled-by-default effects continue using the ordinary skill service; never silently ignore an accepted disable request.
+rule Display NPC consorts as unavailable until an authoritative BC NPC roster and spawn contract exist. Reject crafted requests enabling consorts. Display fixed rout points as read-only; the source exposes controls but its permitted ranges have not been recovered. No NPCs are silently added to fill empty human slots.
+data Supported preset = bc-standard-v1 | consorts false | cap 20 or none or integer 1..20 | refinement effects enabled by default | College/Association battle effects enabled by default | PC points friendly 2, neutral 4, enemy 6
+data Client controls = 7930 Mission Options; 7931 Battlefield List; 7932 Consorts Y/N; 7935 Skill Rank Limit; 7936 No Limit; 7940 Rout Points; 7944 NPC reinforcements; 7945 cap applies to all; 7946 zone points; 7952 and 7958..7960 battle-effect switches
+ref [1] resources.uwo-extracted/texts/english/interface.txt | US client dt000002.bin, English block 4 | entries 7930..7960
+test BcOptions_should_cap_effective_25_at_20_when_rank_limit_is_20
+test BcOptions_should_keep_effective_25_when_rank_limit_is_none
+test BcOptions_should_accept_1_and_20_but_reject_0_and_21_when_limit_is_submitted
+test BcOptions_should_suppress_only_selected_battle_effect_families_when_switches_are_off
+test BcOptions_should_restore_normal_rank_and_effects_when_match_ends
+test BcOptions_should_reject_consorts_and_custom_rout_points_when_standard_preset_is_used
+test BcOptions_should_apply_same_overlay_to_both_sides_when_roster_locks
+test BcOptions_should_reject_unimplemented_effect_filter_when_host_catalog_lacks_complete_tags
+open Historical NPC consort compositions, spawn and replacement timers, configurable rout-point ranges and exact effect-family membership need source-to-skill ID mapping before those variants can be enabled.

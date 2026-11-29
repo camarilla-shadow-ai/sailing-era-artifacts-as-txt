@@ -1,0 +1,16 @@
+title Provision hold
+status undone
+depends server.ship.active-hull
+identity 00021 server.port.provision-hold
+fact Ports sell water, food, repair material and ammunition. The Japanese guide gives water a standard price of 8 and says supply prices vary by location. [1]
+fact The Japanese first-departure lecture introduces provisioning. [2]
+rule At the current dock quote integer ducats per unit. Confirming a supply order debits quoted total and reserves one cargo space per unit. Supplies and merchandise share capacity. Reject stale quotes, nonpositive amounts, insufficient money and an overfull hold before any transfer.
+rule Sailing Era default dock prices per unit are 8 ducats for water, 59 for food, 86 for repair timber and 162 for ammunition. Use these at every dock without a published local override.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Port, #ne18b81e
+ref [1] artifacts.031.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt | Japanese wiki / Port / page.title=Port, #ne18b81e
+ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/6414.html | Order of the Prince, tutorial improvements, lecture example
+test ProvisionHold_should_fill_final_space_when_one_unit_fits
+test ProvisionHold_should_reject_whole_order_when_cost_exceeds_balance
+test ProvisionHold_should_reject_stale_price_when_quote_changes
+test ProvisionHold_should_reject_order_when_amount_is_zero
+test ProvisionHold_should_preserve_hold_when_order_exceeds_capacity

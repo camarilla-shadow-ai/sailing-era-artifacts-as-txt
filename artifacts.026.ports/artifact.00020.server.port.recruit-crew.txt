@@ -1,0 +1,11 @@
+title Recruit crew
+status undone
+depends server.ship.active-hull
+identity 00020 server.port.recruit-crew
+fact The Japanese port lists three grades of crew. A new recruit costs 50 ducats and starts with training 0 and loyalty 30. [1]
+rule At a dock, hire the requested positive number of sailors at the displayed grade and price. Debit the wallet and fill berths together. Reject the entire hire if money or berths run out.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Port, #ne18b81e
+ref [1] artifacts.031.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt | Japanese wiki / Port / page.title=Port, #ne18b81e
+test RecruitCrew_should_add_two_recruits_when_two_berths_and_100_ducats_are_available
+test RecruitCrew_should_preserve_roster_when_six_sailors_would_occupy_five_berths
+test RecruitCrew_should_reject_hire_when_wallet_is_short

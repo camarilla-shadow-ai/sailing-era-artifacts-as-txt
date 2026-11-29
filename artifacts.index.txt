@@ -1,440 +1,513 @@
 SAILING ERA | ARTIFACTS
 
-Find a game system by subject. Each specification describes the project rules and lists its data files. Historical source files carry the edition in their filename. Their records use English names and retain the edition, ID and figures of the historical source. Historical descriptions include provisional translations made locally, including a translation pass with Ollama. The affected files identify them for editorial review.
+Choose a topic below and open its owning artifact for the explanation, facts, rules and NUnit test cases. Files beside it with the same filename stem hold its data. The final suffix names the port, ship, skill or other resource. Large sets have an alphabetical resource-index.txt. Historical records identify their source edition and native IDs. Provisional translations are marked for review.
 
-Historical source text for this migration is retained in repository revision 6f38c7831bd30845ae890f07b505ddef1073c004. Use the edition and row ID when checking an English rendering.
+Historical artifact text from before the English catalog migration is retained in repository revision 309a3d5b43c67ec7d4538b32d72759374758ecfa. Use the edition and row ID when checking an English rendering.
 
 FREQUENT LOOKUPS
-Ships offered by city — artifacts.034.shipbuilding/shipyards-by-port.txt
-Build ports by ship — artifacts.035.ships/ships-and-build-ports.txt
-Jobs, skills and requirements — artifacts.009.characters/jobs-and-skills.txt
-Dungeon sites and tiers — artifacts.015.dungeons/sites-and-tiers.txt
-Historical market prices — artifacts.038.trade/port-market-prices.gvdb.txt
+Battle Campaign maps and layouts — artifacts.047.battle-campaign/artifact.00500.shared.bc.battlefields.txt
+Battle Campaign menus and player journey — artifacts.047.battle-campaign/artifact.00507.client.bc.operation-board.txt
+Battle Campaign personal points, time rate and rankings — artifacts.047.battle-campaign/artifact.00505.server.bc.personal-records.txt
+Battle Campaign (BC), equipment protection and outstanding content — artifacts.047.battle-campaign/artifact.00190.server.competition.battle-campaign.txt
+Battle Campaign transport and side selection — artifacts.047.battle-campaign/artifact.00375.server.competition.campaign-side.txt
+NPC fleet locations, cargo and plunderable recipe books — artifacts.045.npc-fleets/artifact.00493.shared.catalog.npc-fleets.resource-index.txt
+Hidden, ambush-only and conditional NPC fleets — artifacts.045.npc-fleets/artifact.00493.shared.catalog.npc-fleets.encounter-index.txt
+Moving NPC fleets by NPC name, nationality or port — artifacts.046.fleets-underway/artifact.00495.shared.catalog.fleet-routes.resource-index.txt
+Ordinary fleet ship types, speeds, routes and sailing times — artifacts.046.fleets-underway/artifact.00496.server.encounter.fleet-passage.sailing-schedules.txt
+Dispatched aide NPC names and personal nationalities — artifacts.046.fleets-underway/artifact.00498.server.encounter.aide-fleet-at-sea.aide-nationalities.txt
+Company aide fleets by region, hull, speed and sailing time — artifacts.046.fleets-underway/artifact.00498.server.encounter.aide-fleet-at-sea.regional-routes.txt
+Incoming ambush sightings by waters and player level — artifacts.046.fleets-underway/artifact.00497.server.encounter.hidden-ambush.waters.txt
+NPC plunder sources by cargo or item — artifacts.045.npc-fleets/artifact.00493.shared.catalog.npc-fleets.plunder-index.txt
+Scheduled passenger liners, fares and boarding rules — artifacts.044.passenger-liners/artifact.00235.server.travel.passenger-liner.txt
+Ganador modes, offer variants and outstanding content — artifacts.043.ganador/artifact.00448.shared.ganador.operation-types.txt
+Ganador battles, flagship fleets and five Sea of Wonders bosses — artifacts.043.ganador/artifact.00488.server.ganador.boss-roster.txt
+Ships offered by city — artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt
+Build ports by ship — artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt
+Jobs, skills and requirements — artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.txt
+Shipwrecks by name — artifacts.032.shipwrecks/artifact.00103.shared.catalog.shipwrecks.resource-index.txt
+Dungeon sites and tiers — artifacts.015.dungeons/artifact.00310.shared.catalog.dungeon-directory.txt
+Historical market prices (Cape Town) — artifacts.038.trade/artifact.00305.shared.catalog.market-stock.cape-town.txt
+
+EXAMPLE RESOURCE FILES
+Named passenger liners and onboard scenes — artifacts.044.passenger-liners/artifact.00235.server.travel.passenger-liner.resource-index.txt
+Lisbon facilities — artifacts.026.ports/artifact.00300.shared.catalog.port-directory.lisbon.txt
+Lisbon shipyard offers and unlocks — artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.lisbon.txt
+Xebec profile and build ports — artifacts.035.ships/artifact.00302.shared.catalog.ship-register.xebec.txt
+Salvage skill — artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.salvage.txt
+Shipwreck History 1 requirements and theses — artifacts.001.academy/artifact.00322.shared.catalog.academic-subjects.shipwreck-history-1.txt
 
 artifacts.001.academy
-artifacts.001.academy/aide-topic.txt
-artifacts.001.academy/job-research.txt
-artifacts.001.academy/research-subjects.txt
-artifacts.001.academy/training-mission.txt
-artifacts.001.academy/university-thesis.txt
+artifacts.001.academy/artifact.00194.server.academy.aide-topic.txt
+artifacts.001.academy/artifact.00193.server.academy.job-research.txt
+artifacts.001.academy/artifact.00322.shared.catalog.academic-subjects.txt
+artifacts.001.academy/artifact.00250.server.academy.training-mission.txt
+artifacts.001.academy/artifact.00249.server.academy.university-thesis.txt
 
 artifacts.002.acceptance-tests
-artifacts.002.acceptance-tests/expedition-roster.txt
-artifacts.002.acceptance-tests/fire-remedy.txt
-artifacts.002.acceptance-tests/fort-san-domingo-pinnacle.txt
-artifacts.002.acceptance-tests/history-effect.txt
-artifacts.002.acceptance-tests/network-end-to-end.txt
-artifacts.002.acceptance-tests/quarters-visit.txt
-artifacts.002.acceptance-tests/render-capture.txt
-artifacts.002.acceptance-tests/shipyard-coverage.txt
-artifacts.002.acceptance-tests/voyage-market.txt
-artifacts.002.acceptance-tests/yard-delivery.txt
+artifacts.002.acceptance-tests/artifact.00509.shared.testing.battle-campaign.txt
+artifacts.002.acceptance-tests/artifact.00492.shared.testing.ganador-sortie.txt
+artifacts.002.acceptance-tests/artifact.00483.shared.testing.expedition-roster.txt
+artifacts.002.acceptance-tests/artifact.00453.shared.testing.fire-remedy.txt
+artifacts.002.acceptance-tests/artifact.00484.shared.testing.fort-pinnacle.txt
+artifacts.002.acceptance-tests/artifact.00452.shared.testing.history-effect.txt
+artifacts.002.acceptance-tests/artifact.00009.shared.testing.network-end-to-end.txt
+artifacts.002.acceptance-tests/artifact.00477.shared.testing.quarters-visit.txt
+artifacts.002.acceptance-tests/artifact.00015.client.testing.render-capture.txt
+artifacts.002.acceptance-tests/artifact.00485.shared.testing.fs-shipyard.txt
+artifacts.002.acceptance-tests/artifact.00450.shared.testing.voyage-market.txt
+artifacts.002.acceptance-tests/artifact.00451.shared.testing.yard-delivery.txt
+artifacts.002.acceptance-tests/artifact.00513.shared.testing.quest-playability.txt
+artifacts.002.acceptance-tests/artifact.00516.shared.testing.treasure-hunting.txt
 
 artifacts.003.adventure
-artifacts.003.adventure/biography-chapter.txt
-artifacts.003.adventure/celestial-observation.txt
-artifacts.003.adventure/discoveries-and-collections.txt
-artifacts.003.adventure/folklore.txt
-artifacts.003.adventure/library-map.txt
-artifacts.003.adventure/weather-discovery.txt
+artifacts.003.adventure/artifact.00252.server.adventure.biography-chapter.txt
+artifacts.003.adventure/artifact.00155.server.adventure.celestial-observation.txt
+artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.txt
+artifacts.003.adventure/artifact.00251.server.adventure.folklore.txt
+artifacts.003.adventure/artifact.00153.server.adventure.library-map.txt
+artifacts.003.adventure/artifact.00154.server.adventure.weather-discovery.txt
 
 artifacts.004.animals
-artifacts.004.animals/pet-care.txt
+artifacts.004.animals/artifact.00197.server.estate.pet-care.txt
 
 artifacts.005.art
-artifacts.005.art/guild-room.txt
-artifacts.005.art/household-characters.txt
-artifacts.005.art/named-captain.txt
-artifacts.005.art/quarters-furnishings.txt
-artifacts.005.art/quarters-interiors.txt
-artifacts.005.art/sea-surface.txt
-artifacts.005.art/shore-foam.txt
-artifacts.005.art/starter-ship.txt
-artifacts.005.art/wheat-icon.txt
+artifacts.005.art/artifact.00206.client.art.guild-room.txt
+artifacts.005.art/artifact.00474.client.art.household-characters.txt
+artifacts.005.art/artifact.00212.client.art.named-captain.txt
+artifacts.005.art/artifact.00473.client.art.quarters-furnishings.txt
+artifacts.005.art/artifact.00472.client.art.quarters-interiors.txt
+artifacts.005.art/artifact.00013.client.art.sea-surface.txt
+artifacts.005.art/artifact.00216.client.art.shore-foam.txt
+artifacts.005.art/artifact.00012.client.art.starter-ship.txt
+artifacts.005.art/artifact.00014.client.art.wheat-icon.txt
 
 artifacts.006.audio
-artifacts.006.audio/battle-score.txt
-artifacts.006.audio/coastal-ambience.txt
-artifacts.006.audio/cue-transition.txt
-artifacts.006.audio/event-score.txt
-artifacts.006.audio/sea-score.txt
+artifacts.006.audio/artifact.00207.client.audio.battle-score.txt
+artifacts.006.audio/artifact.00219.client.audio.coastal-ambience.txt
+artifacts.006.audio/artifact.00220.client.audio.cue-transition.txt
+artifacts.006.audio/artifact.00208.client.audio.event-score.txt
+artifacts.006.audio/artifact.00218.client.audio.sea-score.txt
 
 artifacts.007.banking
-artifacts.007.banking/insurance-claim.txt
-artifacts.007.banking/interest-payment.txt
-artifacts.007.banking/issue-cheque.txt
-artifacts.007.banking/personal-vault.txt
-artifacts.007.banking/transfer-funds.txt
+artifacts.007.banking/artifact.00142.server.bank.insurance-claim.txt
+artifacts.007.banking/artifact.00141.server.bank.interest-payment.txt
+artifacts.007.banking/artifact.00382.server.bank.issue-cheque.txt
+artifacts.007.banking/artifact.00383.server.bank.personal-vault.txt
+artifacts.007.banking/artifact.00140.server.bank.transfer-funds.txt
 
 artifacts.008.catalog
-artifacts.008.catalog/voyage-conditions.txt
+artifacts.008.catalog/artifact.00460.shared.catalog.voyage-conditions.txt
 
 artifacts.009.characters
-artifacts.009.characters/challenge-journal.txt
-artifacts.009.characters/change-job.txt
-artifacts.009.characters/court-rank.txt
-artifacts.009.characters/epithet.txt
-artifacts.009.characters/equip-title.txt
-artifacts.009.characters/jobs-and-skills.txt
-artifacts.009.characters/language-access.txt
-artifacts.009.characters/learn-skill.txt
-artifacts.009.characters/level-cap-unlocks.txt
-artifacts.009.characters/national-hostility.txt
-artifacts.009.characters/notoriety.txt
-artifacts.009.characters/ottoman-defection.txt
-artifacts.009.characters/port-permit.txt
-artifacts.009.characters/pose-transition.txt
-artifacts.009.characters/potential-stone.txt
-artifacts.009.characters/rank-training.txt
-artifacts.009.characters/scene-interaction.txt
-artifacts.009.characters/service-menu.txt
-artifacts.009.characters/skill-book.txt
-artifacts.009.characters/skill-refinement.txt
+artifacts.009.characters/artifact.00425.server.progression.challenge-journal.txt
+artifacts.009.characters/artifact.00145.server.progression.change-job.txt
+artifacts.009.characters/artifact.00148.server.progression.court-rank.txt
+artifacts.009.characters/artifact.00427.server.progression.epithet.txt
+artifacts.009.characters/artifact.00248.server.progression.equip-title.txt
+artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.txt
+artifacts.009.characters/artifact.00247.server.progression.language-access.txt
+artifacts.009.characters/artifact.00146.server.progression.learn-skill.txt
+artifacts.009.characters/artifact.00333.server.progression.level-cap.txt
+artifacts.009.characters/artifact.00420.server.progression.national-hostility.txt
+artifacts.009.characters/artifact.00367.server.progression.notoriety.txt
+artifacts.009.characters/artifact.00192.server.progression.ottoman-defection.txt
+artifacts.009.characters/artifact.00147.server.progression.port-permit.txt
+artifacts.009.characters/artifact.00213.client.actor.pose-transition.txt
+artifacts.009.characters/artifact.00386.server.progression.potential-stone.txt
+artifacts.009.characters/artifact.00332.server.progression.rank-training.txt
+artifacts.009.characters/artifact.00211.server.actor.scene-interaction.txt
+artifacts.009.characters/artifact.00362.client.actor.service-menu.txt
+artifacts.009.characters/artifact.00334.server.progression.skill-book.txt
+artifacts.009.characters/artifact.00335.server.progression.skill-refinement.txt
 
 artifacts.010.collections
-artifacts.010.collections/album-claim.txt
-artifacts.010.collections/cultural-trend.txt
-artifacts.010.collections/museum-exhibit.txt
+artifacts.010.collections/artifact.00179.server.collection.album-claim.txt
+artifacts.010.collections/artifact.00258.server.collection.cultural-trend.txt
+artifacts.010.collections/artifact.00204.server.collection.museum-exhibit.txt
 
 artifacts.011.combat
-artifacts.011.combat/boarding-result.txt
-artifacts.011.combat/combat-techniques.txt
-artifacts.011.combat/custom-technique.txt
-artifacts.011.combat/deck-transition.txt
-artifacts.011.combat/divine-protection.txt
-artifacts.011.combat/elemental-match.txt
-artifacts.011.combat/encounter-view.txt
-artifacts.011.combat/enemy-fleets.txt
-artifacts.011.combat/land-revival.txt
-artifacts.011.combat/land-technique.txt
-artifacts.011.combat/learn-technique.txt
-artifacts.011.combat/loot-settlement.txt
-artifacts.011.combat/naval-volley.txt
-artifacts.011.combat/pirate-tribute.txt
-artifacts.011.combat/regional-fleet.txt
-artifacts.011.combat/retreat.txt
-artifacts.011.combat/temporary-impairment.txt
-artifacts.011.combat/wreck-recovery.txt
+artifacts.011.combat/artifact.00125.server.combat.boarding-result.txt
+artifacts.011.combat/artifact.00317.shared.catalog.combat-techniques.txt
+artifacts.011.combat/artifact.00444.server.combat.custom-technique.txt
+artifacts.011.combat/artifact.00369.server.combat.deck-transition.txt
+artifacts.011.combat/artifact.00353.server.combat.divine-protection.txt
+artifacts.011.combat/artifact.00441.server.combat.elemental-match.txt
+artifacts.011.combat/artifact.00365.client.combat.encounter-view.txt
+artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.txt
+artifacts.011.combat/artifact.00368.server.combat.land-revival.txt
+artifacts.011.combat/artifact.00126.server.combat.land-technique.txt
+artifacts.011.combat/artifact.00442.server.combat.learn-technique.txt
+artifacts.011.combat/artifact.00128.server.combat.loot-settlement.txt
+artifacts.011.combat/artifact.00124.server.combat.naval-volley.txt
+artifacts.011.combat/artifact.00403.server.combat.pirate-tribute.txt
+artifacts.011.combat/artifact.00127.server.combat.retreat.txt
+artifacts.011.combat/artifact.00458.server.combat.temporary-impairment.txt
+artifacts.011.combat/artifact.00129.server.combat.wreck-recovery.txt
 
 artifacts.012.companies
-artifacts.012.companies/aide-dispatch-missions.txt
-artifacts.012.companies/aide-dispatch.txt
-artifacts.012.companies/colony-building.txt
-artifacts.012.companies/colony-buildings.txt
-artifacts.012.companies/company-membership.txt
-artifacts.012.companies/delivery-competition.txt
-artifacts.012.companies/shared-store.txt
-artifacts.012.companies/shop-consignment.txt
+artifacts.012.companies/artifact.00318.shared.catalog.company-dispatch.txt
+artifacts.012.companies/artifact.00178.server.company.aide-dispatch.txt
+artifacts.012.companies/artifact.00177.server.company.colony-building.txt
+artifacts.012.companies/artifact.00315.shared.catalog.settlement-plan.txt
+artifacts.012.companies/artifact.00175.server.company.admission.txt
+artifacts.012.companies/artifact.00176.server.company.delivery-competition.txt
+artifacts.012.companies/artifact.00343.server.company.shared-store.txt
+artifacts.012.companies/artifact.00342.server.company.shop-consignment.txt
 
 artifacts.013.competition
-artifacts.013.competition/academy-standing.txt
-artifacts.013.competition/battle-campaign.txt
-artifacts.013.competition/boss-rush.txt
-artifacts.013.competition/campaign-side.txt
-artifacts.013.competition/coliseum-mission.txt
-artifacts.013.competition/ganador-mission.txt
-artifacts.013.competition/investment-battle.txt
-artifacts.013.competition/pirate-faction.txt
-artifacts.013.competition/sea-feud.txt
-artifacts.013.competition/ship-race.txt
-artifacts.013.competition/siege-port.txt
-artifacts.013.competition/urgent-operation.txt
+artifacts.013.competition/artifact.00184.server.competition.academy-standing.txt
+artifacts.013.competition/artifact.00187.server.competition.coliseum-mission.txt
+artifacts.013.competition/artifact.00191.server.competition.investment-battle.txt
+artifacts.013.competition/artifact.00189.server.competition.pirate-faction.txt
+artifacts.013.competition/artifact.00188.server.competition.sea-feud.txt
+artifacts.013.competition/artifact.00185.server.competition.ship-race.txt
+artifacts.013.competition/artifact.00374.server.competition.siege-port.txt
 
 artifacts.014.crew
-artifacts.014.crew/aide-captain.txt
-artifacts.014.crew/aide-post.txt
-artifacts.014.crew/aide-trait-cap.txt
-artifacts.014.crew/aides-and-specialties.txt
-artifacts.014.crew/assigning-aides-to-the-royal-fleet.txt
-artifacts.014.crew/fire-prevention.txt
-artifacts.014.crew/hire-aide.txt
-artifacts.014.crew/home-production.txt
-artifacts.014.crew/national-service.txt
-artifacts.014.crew/rescue-at-sea.txt
-artifacts.014.crew/rescue-benefit.txt
-artifacts.014.crew/service-rewards.txt
+artifacts.014.crew/artifact.00239.server.crew.aide-captain.txt
+artifacts.014.crew/artifact.00238.server.crew.aide-post.txt
+artifacts.014.crew/artifact.00399.server.crew.aide-trait-cap.txt
+artifacts.014.crew/artifact.00308.shared.catalog.crew-roster.txt
+artifacts.014.crew/artifact.00467.server.crew.royal-fleet-service.txt
+artifacts.014.crew/artifact.00371.server.crew.fire-prevention.txt
+artifacts.014.crew/artifact.00116.server.crew.hire-aide.txt
+artifacts.014.crew/artifact.00240.server.crew.home-production.txt
+artifacts.014.crew/artifact.00241.server.crew.national-service.txt
+artifacts.014.crew/artifact.00115.server.crew.rescue-at-sea.txt
+artifacts.014.crew/artifact.00352.server.crew.rescue-benefit.txt
+artifacts.014.crew/artifact.00468.server.crew.service-rewards.txt
 
 artifacts.015.dungeons
-artifacts.015.dungeons/dungeon-entry.txt
-artifacts.015.dungeons/dungeon-floor.txt
-artifacts.015.dungeons/expedition-objectives.txt
-artifacts.015.dungeons/expedition-party.txt
-artifacts.015.dungeons/expedition-recovery.txt
-artifacts.015.dungeons/expedition-sidequest.txt
-artifacts.015.dungeons/expedition-variation.txt
-artifacts.015.dungeons/expedition-view.txt
-artifacts.015.dungeons/fort-san-domingo-deep-floors.txt
-artifacts.015.dungeons/labyrinth-layout.txt
-artifacts.015.dungeons/sites-and-tiers.txt
+artifacts.015.dungeons/artifact.00112.server.world.dungeon-entry.txt
+artifacts.015.dungeons/artifact.00113.server.world.dungeon-floor.txt
+artifacts.015.dungeons/artifact.00479.server.world.expedition-objectives.txt
+artifacts.015.dungeons/artifact.00478.server.world.expedition-party.txt
+artifacts.015.dungeons/artifact.00480.server.world.expedition-recovery.txt
+artifacts.015.dungeons/artifact.00445.server.world.expedition-sidequest.txt
+artifacts.015.dungeons/artifact.00446.server.world.expedition-variation.txt
+artifacts.015.dungeons/artifact.00482.client.world.expedition-view.txt
+artifacts.015.dungeons/artifact.00481.server.world.fort-deep-expedition.txt
+artifacts.015.dungeons/artifact.00253.server.world.labyrinth-layout.txt
+artifacts.015.dungeons/artifact.00310.shared.catalog.dungeon-directory.txt
 
 artifacts.016.engineering
-artifacts.016.engineering/build-and-test.txt
-artifacts.016.engineering/catalog-provider.txt
-artifacts.016.engineering/command-receipt.txt
-artifacts.016.engineering/create-captain.txt
-artifacts.016.engineering/dedicated-server.txt
-artifacts.016.engineering/joining-a-session.txt
-artifacts.016.engineering/peer-connection.txt
-artifacts.016.engineering/player-hosted.txt
-artifacts.016.engineering/session-authority.txt
-artifacts.016.engineering/session-handshake.txt
-artifacts.016.engineering/snapshot-order.txt
-artifacts.016.engineering/solution-layout.txt
-artifacts.016.engineering/unit-of-work.txt
+artifacts.016.engineering/artifact.00002.shared.project.build-and-test.txt
+artifacts.016.engineering/artifact.00011.server.storage.catalog-provider.txt
+artifacts.016.engineering/artifact.00030.server.storage.command-receipt.txt
+artifacts.016.engineering/artifact.00434.server.session.create-captain.txt
+artifacts.016.engineering/artifact.00005.server.host.dedicated.txt
+artifacts.016.engineering/artifact.00006.client.session.join.txt
+artifacts.016.engineering/artifact.00008.server.network.peer-connection.txt
+artifacts.016.engineering/artifact.00007.client.host.player-hosted.txt
+artifacts.016.engineering/artifact.00004.server.session.authority.txt
+artifacts.016.engineering/artifact.00003.shared.network.session-handshake.txt
+artifacts.016.engineering/artifact.00222.shared.network.snapshot-order.txt
+artifacts.016.engineering/artifact.00001.shared.project.solution-layout.txt
+artifacts.016.engineering/artifact.00010.server.storage.unit-of-work.txt
 
 artifacts.017.equipment
-artifacts.017.equipment/items-and-equipment.txt
-artifacts.017.equipment/layered-clothes.txt
-artifacts.017.equipment/personal-effects.txt
-artifacts.017.equipment/personal-loadout.txt
+artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.txt
+artifacts.017.equipment/artifact.00414.server.equipment.layered-clothes.txt
+artifacts.017.equipment/artifact.00323.shared.catalog.personal-effects.txt
+artifacts.017.equipment/artifact.00404.server.equipment.personal-loadout.txt
 
 artifacts.018.farming
-artifacts.018.farming/farm-technician.txt
-artifacts.018.farming/private-farm.txt
+artifacts.018.farming/artifact.00413.server.production.farm-technician.txt
+artifacts.018.farming/artifact.00196.server.estate.private-farm.txt
 
 artifacts.019.field-guides
+artifacts.019.field-guides/artifact.00486.shared.research.historical-field-guides.txt
 Reference worksheets, grouped by guide name in the filenames.
 
 artifacts.020.fleets
-artifacts.020.fleets/follow-course.txt
-artifacts.020.fleets/membership.txt
-artifacts.020.fleets/shared-skill.txt
+artifacts.020.fleets/artifact.00118.server.fleet.follow-course.txt
+artifacts.020.fleets/artifact.00117.server.fleet.membership.txt
+artifacts.020.fleets/artifact.00406.server.fleet.shared-skill.txt
 
 artifacts.021.gathering
-artifacts.021.gathering/field-harvest.txt
-artifacts.021.gathering/fishing.txt
+artifacts.021.gathering/artifact.00337.server.gathering.field-harvest.txt
+artifacts.021.gathering/artifact.00336.server.gathering.fishing.txt
 
 artifacts.022.historical-events
-artifacts.022.historical-events/ceuta-participation.txt
-artifacts.022.historical-events/ceuta-resolution.txt
-artifacts.022.historical-events/chrono-quest.txt
-artifacts.022.historical-events/circumnavigation.txt
-artifacts.022.historical-events/clock-stance.txt
-artifacts.022.historical-events/commerce-license.txt
-artifacts.022.historical-events/cultural-investment.txt
-artifacts.022.historical-events/escort-intervention.txt
-artifacts.022.historical-events/event-program.txt
-artifacts.022.historical-events/events-and-outcomes.txt
-artifacts.022.historical-events/imperial-election-candidates.txt
-artifacts.022.historical-events/imperial-election.txt
-artifacts.022.historical-events/land-intervention.txt
-artifacts.022.historical-events/limited-event.txt
-artifacts.022.historical-events/national-story.txt
-artifacts.022.historical-events/race-return.txt
-artifacts.022.historical-events/trade-intervention.txt
-artifacts.022.historical-events/world-clock-events.txt
-artifacts.022.historical-events/world-clock.txt
-artifacts.022.historical-events/world-effects.txt
+artifacts.022.historical-events/artifact.00165.server.history.ceuta-participation.txt
+artifacts.022.historical-events/artifact.00166.server.history.ceuta-resolution.txt
+artifacts.022.historical-events/artifact.00350.server.history.chrono-quest.txt
+artifacts.022.historical-events/artifact.00396.server.history.circumnavigation.txt
+artifacts.022.historical-events/artifact.00380.server.history.clock-stance.txt
+artifacts.022.historical-events/artifact.00255.server.history.commerce-license.txt
+artifacts.022.historical-events/artifact.00349.server.history.cultural-investment.txt
+artifacts.022.historical-events/artifact.00432.server.history.escort-intervention.txt
+artifacts.022.historical-events/artifact.00423.server.history.event-program.txt
+artifacts.022.historical-events/artifact.00319.shared.catalog.historical-register.txt
+artifacts.022.historical-events/artifact.00320.shared.catalog.electoral-ballot.txt
+artifacts.022.historical-events/artifact.00203.server.history.imperial-election.txt
+artifacts.022.historical-events/artifact.00431.server.history.land-intervention.txt
+artifacts.022.historical-events/artifact.00424.server.history.limited-event.txt
+artifacts.022.historical-events/artifact.00351.server.history.national-story.txt
+artifacts.022.historical-events/artifact.00422.server.history.race-return.txt
+artifacts.022.historical-events/artifact.00421.server.history.trade-intervention.txt
+artifacts.022.historical-events/artifact.00326.shared.catalog.clock-event-register.txt
+artifacts.022.historical-events/artifact.00164.server.history.world-clock.txt
+artifacts.022.historical-events/artifact.00167.server.history.world-effects.txt
 
 artifacts.023.interface
-artifacts.023.interface/quarters-actions.txt
-artifacts.023.interface/voyage-journal.txt
+artifacts.023.interface/artifact.00475.client.ui.quarters-actions.txt
+artifacts.023.interface/artifact.00221.client.ui.voyage-journal.txt
 
 artifacts.024.navigation
-artifacts.024.navigation/land-survey.txt
-artifacts.024.navigation/port-and-facilities.txt
-artifacts.024.navigation/seas-and-landing-sites.txt
-artifacts.024.navigation/sky-survey.txt
-artifacts.024.navigation/survey.txt
+artifacts.024.navigation/artifact.00430.server.chart.land-survey.txt
+artifacts.024.navigation/artifact.00214.client.chart.port-and-facilities.txt
+artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.txt
+artifacts.024.navigation/artifact.00426.server.chart.sky-survey.txt
+artifacts.024.navigation/artifact.00114.server.chart.survey.txt
 
 artifacts.025.player-quarters
-artifacts.025.player-quarters/buying-player-quarters.txt
-artifacts.025.player-quarters/crafting-at-furniture.txt
-artifacts.025.player-quarters/exhibition-room.txt
-artifacts.025.player-quarters/furniture-and-decorations.txt
-artifacts.025.player-quarters/household-storage.txt
-artifacts.025.player-quarters/mannequin-display.txt
-artifacts.025.player-quarters/renovating-quarters.txt
-artifacts.025.player-quarters/room-layout.txt
-artifacts.025.player-quarters/station-aide.txt
-artifacts.025.player-quarters/steward-service.txt
-artifacts.025.player-quarters/visit-quarters.txt
+artifacts.025.player-quarters/artifact.00195.server.estate.quarters.txt
+artifacts.025.player-quarters/artifact.00466.server.estate.workstation-menu.txt
+artifacts.025.player-quarters/artifact.00470.server.estate.exhibition-room.txt
+artifacts.025.player-quarters/artifact.00314.shared.catalog.estate-inventory.txt
+artifacts.025.player-quarters/artifact.00469.server.estate.household-storage.txt
+artifacts.025.player-quarters/artifact.00471.server.estate.mannequin-display.txt
+artifacts.025.player-quarters/artifact.00462.server.estate.redesign.txt
+artifacts.025.player-quarters/artifact.00465.server.estate.room-layout.txt
+artifacts.025.player-quarters/artifact.00464.server.estate.station-aide.txt
+artifacts.025.player-quarters/artifact.00341.server.estate.steward-service.txt
+artifacts.025.player-quarters/artifact.00463.server.estate.visit-quarters.txt
 
 artifacts.026.ports
-artifacts.026.ports/arrival.txt
-artifacts.026.ports/cities-and-facilities.txt
-artifacts.026.ports/disguise-requirements.txt
-artifacts.026.ports/dish-vendor.txt
-artifacts.026.ports/outfit-panel.txt
-artifacts.026.ports/provision-hold.txt
-artifacts.026.ports/recruit-crew.txt
-artifacts.026.ports/tavern-service.txt
+artifacts.026.ports/artifact.00025.server.port.arrival.txt
+artifacts.026.ports/artifact.00300.shared.catalog.port-directory.txt
+artifacts.026.ports/artifact.00400.server.port.disguise-check.txt
+artifacts.026.ports/artifact.00389.server.port.dish-vendor.txt
+artifacts.026.ports/artifact.00360.client.port.outfit-panel.txt
+artifacts.026.ports/artifact.00021.server.port.provision-hold.txt
+artifacts.026.ports/artifact.00020.server.port.recruit-crew.txt
+artifacts.026.ports/artifact.00245.server.port.tavern-service.txt
 
 artifacts.027.production
-artifacts.027.production/alchemy-experiment.txt
-artifacts.027.production/execute-recipe.txt
-artifacts.027.production/historical-recipe-books.txt
-artifacts.027.production/meister-apprentice.txt
-artifacts.027.production/pursuit-category.txt
-artifacts.027.production/recipes-and-recipe-books.txt
-artifacts.027.production/transmute-item.txt
+artifacts.027.production/artifact.00181.server.production.alchemy-experiment.txt
+artifacts.027.production/artifact.00149.server.production.execute-recipe.txt
+artifacts.027.production/artifact.00438.shared.catalog.recipe-source.txt
+artifacts.027.production/artifact.00384.server.production.meister-apprentice.txt
+artifacts.027.production/artifact.00439.server.production.pursuit-category.txt
+artifacts.027.production/artifact.00313.shared.catalog.production-book.txt
+artifacts.027.production/artifact.00182.server.production.transmute-item.txt
 
 artifacts.028.quests
-artifacts.028.quests/admiral-referral.txt
-artifacts.028.quests/cargo-objective.txt
-artifacts.028.quests/clue-sequence.txt
-artifacts.028.quests/combat-objective.txt
-artifacts.028.quests/decipher-clue.txt
-artifacts.028.quests/discovery-report.txt
-artifacts.028.quests/guild-journal.txt
-artifacts.028.quests/guild-offer.txt
-artifacts.028.quests/imperial-order.txt
-artifacts.028.quests/quests-and-objectives.txt
-artifacts.028.quests/refresh-offers.txt
-artifacts.028.quests/tavern-report.txt
-artifacts.028.quests/weekly-bonus.txt
+artifacts.028.quests/artifact.00393.server.quest.admiral-referral.txt
+artifacts.028.quests/artifact.00330.server.quest.cargo-objective.txt
+artifacts.028.quests/artifact.00151.server.quest.clue-sequence.txt
+artifacts.028.quests/artifact.00331.server.quest.combat-objective.txt
+artifacts.028.quests/artifact.00405.server.quest.decipher-clue.txt
+artifacts.028.quests/artifact.00152.server.quest.discovery-report.txt
+artifacts.028.quests/artifact.00363.client.quest.guild-journal.txt
+artifacts.028.quests/artifact.00150.server.quest.guild-offer.txt
+artifacts.028.quests/artifact.00372.server.quest.imperial-order.txt
+artifacts.028.quests/artifact.00311.shared.catalog.quest-register.txt
+artifacts.028.quests/artifact.00395.server.quest.refresh-offers.txt
+artifacts.028.quests/artifact.00246.server.quest.tavern-report.txt
+artifacts.028.quests/artifact.00394.server.quest.weekly-bonus.txt
+artifacts.028.quests/artifact.00510.shared.quest.authored-content.txt
+artifacts.028.quests/artifact.00511.server.quest.world-bindings.txt
+artifacts.028.quests/artifact.00512.server.quest.step-transition.txt
 
 artifacts.029.research
-artifacts.029.research/actor-binding.txt
-artifacts.029.research/ancient-technology.txt
-artifacts.029.research/client-asset-lookup.txt
-artifacts.029.research/comparing-historical-editions.txt
-artifacts.029.research/historical-market-and-adventure-records.txt
-artifacts.029.research/matching-records-across-editions.txt
-artifacts.029.research/population-audit.txt
-artifacts.029.research/quarters-bindings.txt
-artifacts.029.research/sailing-era-content.txt
-artifacts.029.research/scene-population.txt
-artifacts.029.research/source-record-ids.txt
-artifacts.029.research/world-npc-catalog.txt
+artifacts.029.research/artifact.00209.shared.research.actor-binding.txt
+artifacts.029.research/artifact.00257.server.research.ancient-technology.txt
+artifacts.029.research/artifact.00016.shared.research.client-asset-lookup.txt
+artifacts.029.research/artifact.00435.shared.catalog.snapshot-comparison.txt
+artifacts.029.research/artifact.00436.shared.catalog.annex-record.txt
+artifacts.029.research/artifact.00029.shared.catalog.localized-record.txt
+artifacts.029.research/artifact.00407.shared.research.population-audit.txt
+artifacts.029.research/artifact.00476.shared.research.quarters-bindings.txt
+artifacts.029.research/artifact.00028.shared.catalog.era-eligibility.txt
+artifacts.029.research/artifact.00210.shared.research.scene-population.txt
+artifacts.029.research/artifact.00027.shared.catalog.source-identity.txt
+artifacts.029.research/artifact.00017.shared.research.world-npc-catalog.txt
 
 artifacts.030.rewards
-artifacts.030.rewards/items-and-treasure-chests.txt
-artifacts.030.rewards/login-stamp.txt
-artifacts.030.rewards/numbered-lot.txt
+artifacts.030.rewards/artifact.00325.shared.catalog.item-awards.txt
+artifacts.030.rewards/artifact.00402.server.reward.login-stamp.txt
+artifacts.030.rewards/artifact.00401.server.reward.numbered-lot.txt
 
 artifacts.031.sailing
-artifacts.031.sailing/convert-cargo.txt
-artifacts.031.sailing/crew-disorder.txt
-artifacts.031.sailing/crew-health.txt
-artifacts.031.sailing/daily-ship-upkeep.txt
-artifacts.031.sailing/departure.txt
-artifacts.031.sailing/dolphin-escort.txt
-artifacts.031.sailing/exposure-damage.txt
-artifacts.031.sailing/flooding.txt
-artifacts.031.sailing/helm-and-dock.txt
-artifacts.031.sailing/hold-infestation.txt
-artifacts.031.sailing/navigation-disorder.txt
-artifacts.031.sailing/sailing-leg.txt
-artifacts.031.sailing/sea-creature.txt
-artifacts.031.sailing/shipboard-fire.txt
-artifacts.031.sailing/storm-response.txt
-artifacts.031.sailing/voyage-activities.txt
-artifacts.031.sailing/wave-impact.txt
+artifacts.031.sailing/artifact.00416.server.voyage.convert-cargo.txt
+artifacts.031.sailing/artifact.00230.server.voyage.crew-disorder.txt
+artifacts.031.sailing/artifact.00231.server.voyage.crew-health.txt
+artifacts.031.sailing/artifact.00024.server.voyage.ship-day.txt
+artifacts.031.sailing/artifact.00022.server.voyage.departure.txt
+artifacts.031.sailing/artifact.00391.server.voyage.dolphin-escort.txt
+artifacts.031.sailing/artifact.00459.server.voyage.exposure-damage.txt
+artifacts.031.sailing/artifact.00234.server.voyage.flooding.txt
+artifacts.031.sailing/artifact.00102.client.voyage.helm-and-dock.txt
+artifacts.031.sailing/artifact.00232.server.voyage.hold-infestation.txt
+artifacts.031.sailing/artifact.00455.server.voyage.navigation-disorder.txt
+artifacts.031.sailing/artifact.00023.server.voyage.sailing-leg.txt
+artifacts.031.sailing/artifact.00457.server.voyage.sea-creature.txt
+artifacts.031.sailing/artifact.00104.server.voyage.shipboard-fire.txt
+artifacts.031.sailing/artifact.00233.server.voyage.storm-response.txt
+artifacts.031.sailing/artifact.00316.shared.catalog.activity-guide.txt
+artifacts.031.sailing/artifact.00456.server.voyage.wave-impact.txt
 
-artifacts.032.salvage
-artifacts.032.salvage/assemble-map.txt
-artifacts.032.salvage/explore-hold.txt
-artifacts.032.salvage/raise-and-tow.txt
+artifacts.032.shipwrecks
+artifacts.032.shipwrecks/artifact.00103.shared.catalog.shipwrecks.txt
+artifacts.032.shipwrecks/artifact.00130.server.salvage.assemble-map.txt
+artifacts.032.shipwrecks/artifact.00132.server.salvage.explore-hold.txt
+artifacts.032.shipwrecks/artifact.00131.server.salvage.raise-and-tow.txt
 
 artifacts.033.sea-of-wonders
-artifacts.033.sea-of-wonders/beast-encounter.txt
-artifacts.033.sea-of-wonders/lighthouse-route.txt
-artifacts.033.sea-of-wonders/lion-relics.txt
-artifacts.033.sea-of-wonders/report-to-ibn.txt
-artifacts.033.sea-of-wonders/return-window.txt
-artifacts.033.sea-of-wonders/rhodes-route.txt
-artifacts.033.sea-of-wonders/water-instance.txt
+artifacts.033.sea-of-wonders/artifact.00163.server.wonders.beast-encounter.txt
+artifacts.033.sea-of-wonders/artifact.00160.server.wonders.lighthouse-route.txt
+artifacts.033.sea-of-wonders/artifact.00410.server.wonders.lion-relics.txt
+artifacts.033.sea-of-wonders/artifact.00411.server.wonders.report-to-ibn.txt
+artifacts.033.sea-of-wonders/artifact.00409.server.wonders.return-window.txt
+artifacts.033.sea-of-wonders/artifact.00161.server.wonders.rhodes-route.txt
+artifacts.033.sea-of-wonders/artifact.00162.server.wonders.water-instance.txt
 
 artifacts.034.shipbuilding
-artifacts.034.shipbuilding/dismantle-grade.txt
-artifacts.034.shipbuilding/dock-storage.txt
-artifacts.034.shipbuilding/extend-improvements.txt
-artifacts.034.shipbuilding/florentine-workshop.txt
-artifacts.034.shipbuilding/grade-bonus.txt
-artifacts.034.shipbuilding/improve-hull.txt
-artifacts.034.shipbuilding/initialize-improvements.txt
-artifacts.034.shipbuilding/install-skill.txt
-artifacts.034.shipbuilding/materials-and-suppliers.txt
-artifacts.034.shipbuilding/order-book.txt
-artifacts.034.shipbuilding/place-order.txt
-artifacts.034.shipbuilding/raise-grade.txt
-artifacts.034.shipbuilding/refit-capacity.txt
-artifacts.034.shipbuilding/shipyards-by-port.txt
-artifacts.034.shipbuilding/take-delivery.txt
+artifacts.034.shipbuilding/artifact.00339.server.shipyard.dismantle-grade.txt
+artifacts.034.shipbuilding/artifact.00340.server.shipyard.dock-storage.txt
+artifacts.034.shipbuilding/artifact.00133.server.shipyard.extend-improvements.txt
+artifacts.034.shipbuilding/artifact.00354.server.shipyard.florentine-workshop.txt
+artifacts.034.shipbuilding/artifact.00033.server.shipyard.grade-bonus.txt
+artifacts.034.shipbuilding/artifact.00121.server.shipyard.improve-hull.txt
+artifacts.034.shipbuilding/artifact.00134.server.shipyard.initialize-improvements.txt
+artifacts.034.shipbuilding/artifact.00338.server.shipyard.install-skill.txt
+artifacts.034.shipbuilding/artifact.00304.shared.catalog.yard-materials.txt
+artifacts.034.shipbuilding/artifact.00364.client.shipyard.order-book.txt
+artifacts.034.shipbuilding/artifact.00106.server.shipyard.place-order.txt
+artifacts.034.shipbuilding/artifact.00122.server.shipyard.raise-grade.txt
+artifacts.034.shipbuilding/artifact.00120.server.shipyard.refit-capacity.txt
+artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt
+artifacts.034.shipbuilding/artifact.00107.server.shipyard.take-delivery.txt
 
 artifacts.035.ships
-artifacts.035.ships/activate-skill.txt
-artifacts.035.ships/active-hull.txt
-artifacts.035.ships/damaged-rigging.txt
-artifacts.035.ships/decoration-slot.txt
-artifacts.035.ships/fit-equipment.txt
-artifacts.035.ships/handling-proficiency.txt
-artifacts.035.ships/performance-profile.txt
-artifacts.035.ships/repair-damage.txt
-artifacts.035.ships/ship-equipment.txt
-artifacts.035.ships/ship-grades.txt
-artifacts.035.ships/ships-and-build-ports.txt
+artifacts.035.ships/artifact.00447.server.ship.activate-skill.txt
+artifacts.035.ships/artifact.00019.server.ship.active-hull.txt
+artifacts.035.ships/artifact.00454.server.ship.damaged-rigging.txt
+artifacts.035.ships/artifact.00440.server.ship.decoration-slot.txt
+artifacts.035.ships/artifact.00119.server.ship.fit-equipment.txt
+artifacts.035.ships/artifact.00412.server.ship.handling-proficiency.txt
+artifacts.035.ships/artifact.00373.server.ship.performance-profile.txt
+artifacts.035.ships/artifact.00123.server.ship.repair-damage.txt
+artifacts.035.ships/artifact.00303.shared.catalog.fitting-list.txt
+artifacts.035.ships/artifact.00032.shared.ship.grade-profile.txt
+artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt
 
 artifacts.036.social
-artifacts.036.social/aide-bazaar.txt
-artifacts.036.social/channel-message.txt
-artifacts.036.social/debate-deck.txt
-artifacts.036.social/friendship.txt
-artifacts.036.social/guild-association.txt
-artifacts.036.social/mentor-effect.txt
-artifacts.036.social/offline-mail.txt
-artifacts.036.social/visiting-world.txt
+artifacts.036.social/artifact.00344.server.social.aide-bazaar.txt
+artifacts.036.social/artifact.00345.server.social.channel-message.txt
+artifacts.036.social/artifact.00183.server.social.debate-deck.txt
+artifacts.036.social/artifact.00461.server.social.friendship.txt
+artifacts.036.social/artifact.00254.server.social.guild-association.txt
+artifacts.036.social/artifact.00347.server.social.mentor-effect.txt
+artifacts.036.social/artifact.00346.server.social.offline-mail.txt
+artifacts.036.social/artifact.00392.server.social.visiting-world.txt
 
 artifacts.037.specialist
-artifacts.037.specialist/corsair-advice.txt
-artifacts.037.specialist/gem-appraisal.txt
-artifacts.037.specialist/gold-appraisal.txt
-artifacts.037.specialist/tarot-draw.txt
-artifacts.037.specialist/treasure-appraisal.txt
+artifacts.037.specialist/artifact.00385.server.specialist.corsair-advice.txt
+artifacts.037.specialist/artifact.00202.server.specialist.gem-appraisal.txt
+artifacts.037.specialist/artifact.00201.server.specialist.gold-appraisal.txt
+artifacts.037.specialist/artifact.00180.server.specialist.tarot-draw.txt
+artifacts.037.specialist/artifact.00256.server.specialist.treasure-appraisal.txt
 
 artifacts.038.trade
-artifacts.038.trade/cultural-restriction.txt
-artifacts.038.trade/eastern-exchange.txt
-artifacts.038.trade/goods-and-market-stock.txt
-artifacts.038.trade/market-panel.txt
-artifacts.038.trade/market-quote.txt
-artifacts.038.trade/mayor-election.txt
-artifacts.038.trade/nanban-permit.txt
-artifacts.038.trade/nearby-prices.txt
-artifacts.038.trade/negotiate-quote.txt
-artifacts.038.trade/pedlar-buyback.txt
-artifacts.038.trade/personal-investment-and-city-development.txt
-artifacts.038.trade/port-tariff.txt
-artifacts.038.trade/price-fluctuation.txt
-artifacts.038.trade/purchase-orders.txt
-artifacts.038.trade/purchase-skill-match.txt
-artifacts.038.trade/railway-investment.txt
-artifacts.038.trade/rare-goods.txt
-artifacts.038.trade/settle-cargo.txt
-artifacts.038.trade/specialty-sale.txt
+artifacts.038.trade/artifact.00244.server.trade.cultural-restriction.txt
+artifacts.038.trade/artifact.00200.server.trade.eastern-exchange.txt
+artifacts.038.trade/artifact.00305.shared.catalog.market-stock.txt
+artifacts.038.trade/artifact.00361.client.trade.market-panel.txt
+artifacts.038.trade/artifact.00026.server.trade.market-quote.txt
+artifacts.038.trade/artifact.00370.server.trade.mayor-election.txt
+artifacts.038.trade/artifact.00144.server.trade.nanban-permit.txt
+artifacts.038.trade/artifact.00419.server.trade.nearby-prices.txt
+artifacts.038.trade/artifact.00428.server.trade.negotiate-quote.txt
+artifacts.038.trade/artifact.00242.server.trade.pedlar-buyback.txt
+artifacts.038.trade/artifact.00143.server.trade.port-investment.txt
+artifacts.038.trade/artifact.00417.server.trade.port-tariff.txt
+artifacts.038.trade/artifact.00243.server.trade.price-fluctuation.txt
+artifacts.038.trade/artifact.00429.server.trade.purchase-orders.txt
+artifacts.038.trade/artifact.00100.server.trade.purchase-skill-match.txt
+artifacts.038.trade/artifact.00388.server.trade.railway-investment.txt
+artifacts.038.trade/artifact.00205.server.trade.rare-goods.txt
+artifacts.038.trade/artifact.00101.server.trade.settle-cargo.txt
+artifacts.038.trade/artifact.00418.server.trade.specialty-sale.txt
 
 artifacts.039.travel
-artifacts.039.travel/canal-transit.txt
-artifacts.039.travel/caravan-formation.txt
-artifacts.039.travel/caravan-leg.txt
-artifacts.039.travel/delegated-navigation.txt
-artifacts.039.travel/offline-passage.txt
-artifacts.039.travel/passenger-liner.txt
-artifacts.039.travel/passenger-services.txt
-artifacts.039.travel/rail-passage.txt
-artifacts.039.travel/register-base.txt
+artifacts.039.travel/artifact.00348.server.travel.canal-transit.txt
+artifacts.039.travel/artifact.00198.server.travel.caravan-formation.txt
+artifacts.039.travel/artifact.00199.server.travel.caravan-leg.txt
+artifacts.039.travel/artifact.00236.server.travel.delegated-navigation.txt
+artifacts.039.travel/artifact.00237.server.travel.offline-passage.txt
+artifacts.039.travel/artifact.00324.shared.catalog.passage-services.txt
+artifacts.039.travel/artifact.00387.server.travel.rail-passage.txt
+artifacts.039.travel/artifact.00415.server.travel.register-base.txt
 
 artifacts.040.treasure-hunting
-artifacts.040.treasure-hunting/choose-theme.txt
-artifacts.040.treasure-hunting/collect-piece.txt
-artifacts.040.treasure-hunting/combine-pieces.txt
-artifacts.040.treasure-hunting/fleet-combination.txt
-artifacts.040.treasure-hunting/maps-and-relics.txt
-artifacts.040.treasure-hunting/relic-quest.txt
+artifacts.040.treasure-hunting/artifact.00156.server.treasure.choose-theme.txt
+artifacts.040.treasure-hunting/artifact.00157.server.treasure.collect-piece.txt
+artifacts.040.treasure-hunting/artifact.00158.server.treasure.combine-pieces.txt
+artifacts.040.treasure-hunting/artifact.00433.server.treasure.fleet-combination.txt
+artifacts.040.treasure-hunting/artifact.00312.shared.catalog.treasure-journal.txt
+artifacts.040.treasure-hunting/artifact.00159.server.treasure.relic-quest.txt
+artifacts.040.treasure-hunting/artifact.00514.shared.treasure.authored-hunts.txt
+artifacts.040.treasure-hunting/artifact.00515.client.treasure.research-journal.txt
 
 artifacts.041.visual-effects
-artifacts.041.visual-effects/sea-sky.txt
-artifacts.041.visual-effects/voyage-feedback.txt
+artifacts.041.visual-effects/artifact.00443.client.effects.sea-sky.txt
+artifacts.041.visual-effects/artifact.00217.client.effects.voyage-feedback.txt
 
 artifacts.042.world
-artifacts.042.world/coast-tile.txt
-artifacts.042.world/colonial-development.txt
-artifacts.042.world/facility-entry.txt
-artifacts.042.world/interior-scene.txt
-artifacts.042.world/landing-site.txt
-artifacts.042.world/overland-passage.txt
-artifacts.042.world/port-position.txt
-artifacts.042.world/sea-boundary.txt
-artifacts.042.world/sea-security.txt
-artifacts.042.world/seasonal-wind.txt
+artifacts.042.world/artifact.00408.client.world.coast-tile.txt
+artifacts.042.world/artifact.00390.server.world.colonial-development.txt
+artifacts.042.world/artifact.00109.server.world.facility-entry.txt
+artifacts.042.world/artifact.00215.client.world.interior-scene.txt
+artifacts.042.world/artifact.00110.server.world.landing-site.txt
+artifacts.042.world/artifact.00111.server.world.overland-passage.txt
+artifacts.042.world/artifact.00018.shared.world.port-position.txt
+artifacts.042.world/artifact.00108.server.world.sea-boundary.txt
+artifacts.042.world/artifact.00366.server.world.sea-security.txt
+artifacts.042.world/artifact.00381.server.world.seasonal-wind.txt
+
+artifacts.043.ganador
+artifacts.043.ganador/artifact.00186.server.competition.ganador-mission.txt
+artifacts.043.ganador/artifact.00376.shared.ganador.strait-map.txt
+artifacts.043.ganador/artifact.00377.shared.ganador.island-pass-map.txt
+artifacts.043.ganador/artifact.00378.shared.ganador.spiral-reach-map.txt
+artifacts.043.ganador/artifact.00379.shared.ganador.beast-basin-map.txt
+artifacts.043.ganador/artifact.00397.server.competition.boss-rush.txt
+artifacts.043.ganador/artifact.00398.server.competition.urgent-operation.txt
+artifacts.043.ganador/artifact.00448.shared.ganador.operation-types.txt
+artifacts.043.ganador/artifact.00449.server.ganador.support-roster.txt
+artifacts.043.ganador/artifact.00487.shared.ganador.battle-maps.txt
+artifacts.043.ganador/artifact.00488.server.ganador.boss-roster.txt
+artifacts.043.ganador/artifact.00489.server.ganador.battle-rewards.txt
+artifacts.043.ganador/artifact.00490.server.ganador.workshop.txt
+artifacts.043.ganador/artifact.00491.client.ganador.operation-board.txt
+
+artifacts.044.passenger-liners
+artifacts.044.passenger-liners/artifact.00235.server.travel.passenger-liner.txt
+
+artifacts.045.npc-fleets
+artifacts.045.npc-fleets/artifact.00105.server.encounter.regional-fleet.txt
+artifacts.045.npc-fleets/artifact.00493.shared.catalog.npc-fleets.txt
+artifacts.045.npc-fleets/artifact.00494.server.encounter.seize-cargo.txt
+
+artifacts.046.fleets-underway
+artifacts.046.fleets-underway/artifact.00495.shared.catalog.fleet-routes.txt
+artifacts.046.fleets-underway/artifact.00496.server.encounter.fleet-passage.txt
+artifacts.046.fleets-underway/artifact.00497.server.encounter.hidden-ambush.txt
+artifacts.046.fleets-underway/artifact.00498.server.encounter.aide-fleet-at-sea.txt
+artifacts.046.fleets-underway/artifact.00499.server.encounter.aide-ambush.txt
+
+artifacts.047.battle-campaign
+artifacts.047.battle-campaign/artifact.00190.server.competition.battle-campaign.txt
+artifacts.047.battle-campaign/artifact.00375.server.competition.campaign-side.txt
+artifacts.047.battle-campaign/artifact.00500.shared.bc.battlefields.txt
+artifacts.047.battle-campaign/artifact.00501.server.bc.transport.txt
+artifacts.047.battle-campaign/artifact.00502.server.bc.mission-lobby.txt
+artifacts.047.battle-campaign/artifact.00503.server.bc.mission-options.txt
+artifacts.047.battle-campaign/artifact.00504.server.bc.match.txt
+artifacts.047.battle-campaign/artifact.00505.server.bc.personal-records.txt
+artifacts.047.battle-campaign/artifact.00506.server.bc.rewards.txt
+artifacts.047.battle-campaign/artifact.00507.client.bc.operation-board.txt
+artifacts.047.battle-campaign/artifact.00508.server.bc.campaign-results.txt

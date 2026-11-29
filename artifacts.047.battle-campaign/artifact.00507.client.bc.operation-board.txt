@@ -1,0 +1,28 @@
+title Battle Campaign menus, battlefield HUD and records screen
+status undone
+depends server.bc.rewards
+identity 00507 client.bc.operation-board
+fact English interface records expose mission list, planning, current mission, records, confirmation actions, battlefield and mission-option controls. [1]
+rule At port show Battle Campaign Transport with campaign nations, region and UTC closing time. If closed, show the next configured opening or No campaign scheduled. Confirmation shows five seconds, selected side and stored return port. On arrival offer Disembark, then Enter Headquarters. HQ menu offers Mission List, Plan Mission, Current Mission, Battle Records, Receive Rewards and Return Transport.
+rule Mission List shows layout, planner, sides with counts out of ten, class, level interval, locked/public status and waiting/running state. Details shows full options, comment and participants; Join prompts for key only when needed. Preserve selection after rejected admission and show the server's reason. Running missions remain inspectable but cannot be joined.
+rule Plan Mission exposes the five maps and class/level/key/comment fields. Mission Options exposes cap and the two effect switches from server.bc.mission-options, with consorts unavailable and fixed zone values visible. Publish validates server-side. Current Mission shows both rosters and per-member Ready indicators; offer Ready, Cancel Ready, Leave, and planner-only Start. Explain missing player or readiness conditions beside disabled Start.
+rule Show a diagram preview from the exact chosen chart data, with obstacles, shallows, scoring zones and base exits. Do not substitute six geographical region names for the five battlefield choices. All labels and values come from the authoritative mission revision; refresh clears stale ready indicators.
+rule During countdown show seconds to battle. During play show both scores, seconds remaining, camp, current zone, minimap, and kill events with awarded points. In HQ after defeat show seconds to Sortie, current crew and recruitment shortcut. At end show outcome, score breakdown, restoration, personal record changes and exact claim eligibility. High-speed Sailing is visible as unavailable in this preset with a short explanation.
+rule Battle Records offers Current Campaign, Previous Campaign and Lifetime Wins. Show ranked and provisional players separately; columns include net points, kills/deaths, completed matches, wins, win percentage, connected time and points per ten minutes. A help panel states the project formulas, provisional gates and that time alone earns nothing. Do not label the score Elo, skill rating or recovered UWO points. Show own row even outside the visible ranking page.
+rule Reconnect rebuilds screen from server state: transit, lobby, countdown, active, respawn, abandoned or completed. Return/claim actions remain usable after campaign closure. Hide private keys from all returned UI models. Use original SDL3 presentation; existing client strings are naming evidence, not a pixel-accurate screenshot specification.
+data Menu name crosswalk = 7901 Mission List; 7902 and 25274 Plan Mission; 7903 Current Mission; 7904 Battle Records; 7905 Mission Details; 7907 Join; 7910 Leave; 7911 Start; 7926 Ready; 7929 Cancel Ready; 7930 Mission Options; 7931 Battlefield List; 25277 Ship Size; 25278 Battle Level; 25279 Key Number; 25281 Select Battlefield
+data Walkthrough = Port -> side and transport confirmation -> five-second transit -> Disembark -> Headquarters -> Mission List or Plan Mission -> options and roster -> Ready -> planner Start -> 20-second countdown -> battle -> repeated HQ sorties after defeat -> result -> Receive Rewards -> next mission or Return Transport
+data Layout evidence = Mission HQ scene keys in server.bc.transport; battlefield companions in shared.bc.battlefields; no reviewed BC runtime artwork or exact original panel coordinates claimed
+ref [1] resources.uwo-extracted/texts/english/interface.txt | US client dt000002.bin, English block 4 | entries 7901..7960, 20701..20717 and 25274..25281
+test BcBoard_should_show_five_layout_previews_when_planner_opens_battlefield_list
+test BcBoard_should_show_missing_second_member_when_side_has_one_player
+test BcBoard_should_show_password_prompt_and_preserve_selection_when_private_join_fails
+test BcBoard_should_clear_ready_icons_when_server_revision_changes
+test BcBoard_should_show_zone_points_and_countdown_when_match_state_advances
+test BcBoard_should_show_respawn_timer_and_recruitment_when_defeated_captain_lacks_crew
+test BcBoard_should_show_net_8_rate_4_and_provisional_when_example_has_1200_seconds
+test BcBoard_should_show_current_previous_and_lifetime_separately_when_records_are_opened
+test BcBoard_should_restore_correct_screen_when_client_reconnects_in_each_state
+test BcBoard_should_allow_claim_and_return_when_campaign_is_closed
+test BcBoard_should_never_return_secret_key_when_list_details_or_records_are_requested
+open Original screen coordinates, icons, fonts, HQ NPC interaction positions and runtime scene-to-panel transitions remain unverified. Reproduce the documented actions using original UI artwork.

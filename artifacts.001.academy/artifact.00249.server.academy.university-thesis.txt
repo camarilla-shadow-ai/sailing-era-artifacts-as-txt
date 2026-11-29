@@ -1,0 +1,12 @@
+title University thesis
+status undone
+depends server.quest.discovery-report
+identity 00249 server.academy.university-thesis
+fact The university guide describes research themes and progress separately from special skills. [1]
+rule Enroll in an available Oxford topic. Accept verified activities matching its discipline and grant their configured pages. Submit the finished thesis for credits and eligibility to equip its academic effect. Duplicate submissions cannot add credit.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=University, #o52ffc8e
+data Resource artifacts.001.academy/artifact.00249.server.academy.university-thesis.university-source-notes.txt = Japanese wiki / University
+ref [1] artifacts.001.academy/artifact.00249.server.academy.university-thesis.university-source-notes.txt | Japanese wiki / University / page.title=University, #o52ffc8e
+test UniversityThesis_should_credit_pages_when_subject_action_matches
+test UniversityThesis_should_unlock_effect_when_completed_thesis_is_submitted

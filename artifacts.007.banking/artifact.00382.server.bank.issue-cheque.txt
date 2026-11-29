@@ -1,0 +1,11 @@
+title Issue cheque
+status undone
+depends server.bank.transfer-funds, server.storage.command-receipt
+identity 00382 server.bank.issue-cheque
+fact A cheque represents one million ducats. Issue costs two percent, redemption credits face value and both operations require 10000 total fame. [1]
+rule At a bank atomically exchange the eligible captain's deposit for numbered cheques or redeem held cheques. A redeemed serial cannot be used again.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Bank, #a83cb073
+ref [1] artifacts.011.combat/artifact.00129.server.combat.wreck-recovery.bank-source-notes.txt | Japanese wiki / Bank / page.title=Bank, #a83cb073
+test IssueCheque_should_debit_1020000_when_one_cheque_is_issued
+test IssueCheque_should_reject_9999_fame_when_issuing
+test IssueCheque_should_credit_face_value_once_when_redeeming

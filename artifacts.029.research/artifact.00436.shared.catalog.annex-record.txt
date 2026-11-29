@@ -1,0 +1,48 @@
+title Historical market and adventure records
+status undone
+depends shared.catalog.localized-record
+identity 00436 shared.catalog.annex-record
+fact The annex distinguishes CSV exports with individual hashes and header information. [1]
+rule Resolve a record in any of the seven CP932 tab-separated exports by export, source row and native key. Read only declared headers; preserve repeated IDs across types and submitted builds. Return original evidence and allow reviewed links to existing catalogs. A short URL is a locator and confers no gameplay eligibility.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / gvdb_export, all seven records, file, sha256, header_json and data_rows
+data Evidence 2 = gvdb.exports.jsonl / all seven published exports, encoding and header declarations
+data Begin = Archived editions and tables (GVDB)  |  Records 7
+data Export = file discovery_items.csv  |  archived_url https://web.archive.org/web/20230705205856id_/https://gvdb.mydns.jp/csv/discovery_items.csv  |  sha256 41f997648cb9aa9e24ab87b53187fef090693b7894f0fe31d51a9b9d779eb2fa  |  encoding cp932  |  header_json ["ID", "Category", "Discovery", "Rank", "Description", "Era", "Points", "Difficulty", "Experience", "Notes", "Last updated", "Related quest"]  |  data_rows 3794
+data Export = file fs_build.csv  |  archived_url https://web.archive.org/web/20230621080333id_/https://gvdb.mydns.jp/csv/fs_build.csv  |  sha256 7ff3c8a402c826178e9117a0053540c0586da96fe802367a33d232fc6b033837  |  encoding cp932  |  header_json [not recorded]  |  data_rows 1842
+data Export = file items.csv  |  archived_url https://web.archive.org/web/20230621074746id_/https://gvdb.mydns.jp/csv/items.csv  |  sha256 a877c74ad69fb78c50f0032eca51971fc3ac8611c104a1ee0ae4a76c90bac265  |  encoding cp932  |  header_json [not recorded]  |  data_rows 5884
+data Export = file quests.csv  |  archived_url https://web.archive.org/web/20230621100330id_/https://gvdb.mydns.jp/csv/quests.csv  |  sha256 f5e96b70b9f41f4136766b100cf0df20e63a1a405abef4be5f18d99c5d18f806  |  encoding cp932  |  header_json ["ID", "Quest or map", "Difficulty", "Chrono quest", "How to obtain", "Offering city", "Required skills", "Discovery type", "Discoveries", "Items received", "Notes", "Last updated", "Quest chain", "Sequence", "Prerequisite quest", "Next quest"]  |  data_rows 6491
+data Export = file tinyurl.csv  |  archived_url https://web.archive.org/web/20230621065415id_/https://gvdb.mydns.jp/csv/tinyurl.csv  |  sha256 a948332e6c9a38f73eceb069227894ec7ca070a35c287f941892a2e6c44172a3  |  encoding cp932  |  header_json ["Record type", "ID", "Name", "Category", "Short URL", "Short URL(Reference guide wiki for)", "Notes", "Notes 2", "Updated"]  |  data_rows 19252
+data Export = file towns.csv  |  archived_url https://web.archive.org/web/20230703225919id_/https://gvdb.mydns.jp/csv/towns.csv  |  sha256 5f75af1e1502778b958f8c827c495c7c9dbef9f1d060281030763a0f0c4b4e31  |  encoding cp932  |  header_json [not recorded]  |  data_rows 219
+data Export = file tradeinfo.csv  |  archived_url https://web.archive.org/web/20230621064229id_/https://gvdb.mydns.jp/csv/tradeinfo.csv  |  sha256 34e0c06d380b44b22e50b4a44f903dddc75ae0aae44cbb0c55afaf4cb03b1f1d  |  encoding cp932  |  header_json [not recorded]  |  data_rows 30908
+data End = Archived editions and tables (GVDB)
+data Collection = Discoveries and related quests (GVDB)  |  artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.discovery-records.gvdb.txt
+data Collection = Submitted ship builds (GVDB)  |  artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.ship-construction-records.gvdb.txt
+data Collection = Item names, categories and vendors (GVDB)  |  artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.items.gvdb.txt
+data Collection = Quests, maps and prerequisites (GVDB)  |  artifacts.028.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb.txt
+data Directory artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb.txt = Historical reference links (GVDB)
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[1].txt = Historical reference links (GVDB)  |  1250 records  |  2 through 1251
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[2].txt = Historical reference links (GVDB)  |  1250 records  |  1252 through 2501
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[3].txt = Historical reference links (GVDB)  |  1250 records  |  2502 through 3751
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[4].txt = Historical reference links (GVDB)  |  1213 records  |  3752 through 4964
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[5].txt = Historical reference links (GVDB)  |  1215 records  |  4965 through 6179
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[6].txt = Historical reference links (GVDB)  |  1219 records  |  6180 through 7398
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[7].txt = Historical reference links (GVDB)  |  1230 records  |  7399 through 8628
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[8].txt = Historical reference links (GVDB)  |  1237 records  |  8629 through 9865
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[9].txt = Historical reference links (GVDB)  |  1155 records  |  9866 through 11020
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[10].txt = Historical reference links (GVDB)  |  1156 records  |  11021 through 12176
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[11].txt = Historical reference links (GVDB)  |  1166 records  |  12177 through 13342
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[12].txt = Historical reference links (GVDB)  |  1179 records  |  13343 through 14521
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[13].txt = Historical reference links (GVDB)  |  1188 records  |  14522 through 15709
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[14].txt = Historical reference links (GVDB)  |  1151 records  |  15710 through 16860
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[15].txt = Historical reference links (GVDB)  |  1099 records  |  16861 through 17959
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[16].txt = Historical reference links (GVDB)  |  1122 records  |  17960 through 19081
+data Part artifacts.029.research/artifact.00436.shared.catalog.annex-record.historical-reference-links.gvdb[17].txt = Historical reference links (GVDB)  |  172 records  |  19082 through 19253
+data Collection = Town locations and coordinates (GVDB)  |  artifacts.026.ports/artifact.00300.shared.catalog.port-directory.towns-and-coordinates.gvdb.txt
+data Collection = Historical port market prices (GVDB)  |  artifacts.038.trade/artifact.00305.shared.catalog.market-stock.txt
+data Resource artifacts.029.research/artifact.00436.shared.catalog.annex-record.source-records-gvdb-exports-jsonl.txt = Source records / gvdb.exports.jsonl
+ref [1] artifacts.029.research/artifact.00436.shared.catalog.annex-record.txt | Archived editions and tables (GVDB) / gvdb_export, all seven records, file, sha256, header_json and data_rows
+ref [2] artifacts.029.research/artifact.00436.shared.catalog.annex-record.txt | Source records / gvdb.exports.jsonl / all seven published exports, encoding and header declarations
+test AnnexRecord_should_retain_first_town_when_export_has_no_header
+test AnnexRecord_should_skip_header_when_reading_quests
+test AnnexRecord_should_distinguish_discovery_when_another_type_uses_same_key

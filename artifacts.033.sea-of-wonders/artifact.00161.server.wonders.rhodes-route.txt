@@ -1,0 +1,30 @@
+title Rhodes route
+status undone
+depends server.wonders.lighthouse-route
+identity 00161 server.wonders.rhodes-route
+fact The Rhodes account starts after the Lighthouse discovery report and directs the captain to Candia. [1]
+fact The Colossus chapter introduces a second map investigation with a contact in Candia. [2]
+fact US slots 3 to 7 read Not Set and slot 8 reads Mysterious Kingdom with discovery ID zero. [4]
+rule After the Lighthouse report, introduce the Candia contact. Collect the Benghazi, Athens and Famagusta accounts, then unlock the Candia approach. Only an authored route with a nonzero discovery ID can complete the wonder journal.
+rule Keep records 3 through 7 inactive as unset slots. Keep named record 8 out of the route selector until a discovery and entrance have independent evidence.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Tradition, #Rhodes
+data Evidence 3 = sea-of-wonders.tsv / records 1 and 2, discovery_id 3312 and 3361
+data Evidence 4 = sea-of-wonders.tsv / records 3 through 8, name and discovery_id
+data Begin = Environment sea of wonders (Research index / environment/sea-of-wonders)  |  Records 8
+data Index row 1 = record 1  |  name Lighthouse of Alexandria  |  discovery id 3312  |  discovery name Lighthouse of Alexandria  |  png groups/images/sc/4035df64cf565f203ca8/block-03931.png  |  native fields hex 01f00001d409654a00f4be47502a394a448b624a00f4be477458304a884b684a0006f94798f02d4a448b624a00f4be477458304a000020416f00e8030000581b000064000000e803000000000000
+data Index row 2 = record 2  |  name The Colossus of Rhodes  |  discovery id 3361  |  discovery name The Colossus of Rhodes  |  png groups/images/sc/4035df64cf565f203ca8/block-03969.png  |  native fields hex 010d0101c8f2c14a00504347a8d58b4a9094bc4a00c8af47088d884af8fcbe4a005043472838864a9094bc4a00c8af47088d884a00f827486400e8030000b80b000064000000e803000000000000
+data Index row 3 = record 3  |  name Not Set  |  discovery id 0  |  discovery name [empty]  |  png [empty]  |  native fields hex 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+data Index row 4 = record 4  |  name Not Set  |  discovery id 0  |  discovery name [empty]  |  png [empty]  |  native fields hex 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+data Index row 5 = record 5  |  name Not Set  |  discovery id 0  |  discovery name [empty]  |  png [empty]  |  native fields hex 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+data Index row 6 = record 6  |  name Not Set  |  discovery id 0  |  discovery name [empty]  |  png [empty]  |  native fields hex 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+data Index row 7 = record 7  |  name Not Set  |  discovery id 0  |  discovery name [empty]  |  png [empty]  |  native fields hex 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+data Index row 8 = record 8  |  name Mysterious Kingdom  |  discovery id 0  |  discovery name [empty]  |  png [empty]  |  native fields hex 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+data End = Environment sea of wonders (Research index / environment/sea-of-wonders)
+ref [1] artifacts.033.sea-of-wonders/artifact.00160.server.wonders.lighthouse-route.tradition-source-notes.txt | Japanese wiki / Tradition / page.title=Tradition, #Rhodes
+ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/11099.html | Colossus guide 1, new map
+ref [3] artifacts.033.sea-of-wonders/artifact.00161.server.wonders.rhodes-route.txt | Environment sea of wonders (Research index / environment/sea-of-wonders) / records 1 and 2, discovery_id 3312 and 3361
+ref [4] artifacts.033.sea-of-wonders/artifact.00161.server.wonders.rhodes-route.txt | Environment sea of wonders (Research index / environment/sea-of-wonders) / records 3 through 8, name and discovery_id
+test RhodesRoute_should_unlock_rhodes_when_candia_contact_receives_three_accounts
+test RhodesRoute_should_refuse_rhodes_when_lighthouse_was_never_reported
+test RhodesRoute_should_hide_slot_eight_when_discovery_id_is_zero
+open Which entrance and discovery, if any, belong to US route slot 8, Mysterious Kingdom?

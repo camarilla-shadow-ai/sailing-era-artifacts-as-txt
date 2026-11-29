@@ -1,0 +1,26 @@
+title Refit capacity
+status undone
+depends server.shipyard.take-delivery
+identity 00120 server.shipyard.refit-capacity
+fact The shipwright can change rigging and the allocation between cabin, guns and hold for a fee. [1]
+rule Accept a quoted reallocation only if the compartment total is conserved, dimensions remain within hull limits and existing load, guns and crew still fit. Debit the fee and persist new capacities together.
+rule Use the source hull ranges for cabin, guns and total capacity. At FS construction or improvement, allow the documented five percentage points beyond the effective shipbuilding-rank range. For each excess point preview the two sail penalties of five and the applicable rowing and wave penalties of one. Keep refit redistribution and net total-volume change separate.
+rule Accumulate a new penalty only when the FS operation changes total volume to a value outside the safe range. Returning to the safe range keeps the prior penalties until FS initialization.
+rule Apply the planner bounds to all published hulls. Cabin minimum is max(floor(1.2 times required crew), floor(0.5 times base cabin)). Cabin maximum is floor(1.5 times base cabin). Gun bounds are floor(0.5 times base guns) to floor(1.5 times base guns). Cargo is the conserved remainder. Reject a negative compartment. The ordinary redistribution fee is max(1,floor(base price times 0.01)).
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Ship/Shipbuilding, #b95ad5ac
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Ship/FreeStyle, #TuneUp
+data Evidence 3 = gvo.2026-11-26.sqlite3 / page.title=Ship/Shipbuilding, #f031c368
+data Evidence 5 = source.03.08-storeresolve.899ef88d6d07.js / get_cabin_ranges, get_cannon_ranges and get_hold_ranges
+data Resource artifacts.034.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-freestyle-source-notes.txt = Japanese wiki / Ship/FreeStyle
+data Resource artifacts.034.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-shipbuilding-source-notes.txt = Japanese wiki / Ship/Shipbuilding
+ref [1] artifacts.034.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-shipbuilding-source-notes.txt | Japanese wiki / Ship/Shipbuilding / page.title=Ship/Shipbuilding, #b95ad5ac
+ref [2] artifacts.034.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-freestyle-source-notes.txt | Japanese wiki / Ship/FreeStyle / page.title=Ship/FreeStyle, #TuneUp
+ref [3] artifacts.034.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-shipbuilding-source-notes.txt | Japanese wiki / Ship/Shipbuilding / page.title=Ship/Shipbuilding, #f031c368
+ref [4] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, riding levels, size, performance, equipment slots and handling
+ref [5] map.txt | Source 22 / get_cabin_ranges, get_cannon_ranges and get_hold_ranges
+test RefitCapacity_should_increase_hold_when_other_compartment_releases_equal_space
+test RefitCapacity_should_reject_refit_when_loaded_goods_would_overflow
+test RefitCapacity_should_preserve_fee_when_total_changes
+test RefitCapacity_should_show_five_sail_penalty_when_one_point_beyond_safe_volume
+test RefitCapacity_should_avoid_repeat_penalty_when_oversize_volume_is_unchanged

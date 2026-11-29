@@ -1,0 +1,12 @@
+title Pedlar buyback
+status undone
+depends server.trade.settle-cargo
+identity 00242 server.trade.pedlar-buyback
+fact A pedlar buys only goods sold by that city's pedlar and pays two thirds of the sale price. [1]
+rule At a pedlar quote an owned item only if it is on the local list. Round two thirds of listed price down to whole ducats and settle the selected quantity. Other ports' stock cannot authorize a buyback.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Pedlar, #l327c21f
+data Resource artifacts.038.trade/artifact.00242.server.trade.pedlar-buyback.pedlar-source-notes.txt = Japanese wiki / Pedlar
+ref [1] artifacts.038.trade/artifact.00242.server.trade.pedlar-buyback.pedlar-source-notes.txt | Japanese wiki / Pedlar / page.title=Pedlar, #l327c21f
+test PedlarBuyback_should_pay_100_when_local_list_price_is_150
+test PedlarBuyback_should_refuse_item_when_only_another_city_stocks_it

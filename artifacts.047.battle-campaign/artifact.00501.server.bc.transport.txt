@@ -1,0 +1,28 @@
+title Battle Campaign availability and transport
+status undone
+depends server.competition.campaign-side, shared.bc.battlefields
+identity 00501 server.bc.transport
+fact The client offers Battle Campaign Transport and describes a five-second trip to headquarters or the starting city. [1] [2]
+fact The Japanese guide prohibits transport from an Investment Battle target port and while grouped in a normal fleet. Main nations have fixed sides; other nations can choose a side. [3]
+rule Sailing Era hosts configure campaign ID, start and end UTC instants, two distinct participating nations and a region from the battlefield catalog. Admit at start<=now<end; preserve active matches past end, cancel unstarted lobbies, and keep return transport and result claims available. Do not infer a recurring calendar from another edition.
+rule A captain at an accessible port chooses Battle Campaign Transport. Reject if in an ordinary fleet, at an active Investment Battle target port, already in transit or already assigned to a BC match. Otherwise bind side, retain origin port and begin a five-second transit. Cargo remains aboard and incurs no fare; these last two details are Sailing Era choices.
+rule At elapsed time below five seconds, reject disembarkation. At five seconds, permit the transport officer's Disembark command and enter the faction HQ port. If the event closed during transit, permit entry for services and return but reject joining or creating a match.
+rule Return transport takes five seconds to the stored origin. Side changes require a completed return and a new outward trip. Leaving an active match first invokes its abandonment handling. Retry or reconnect resumes the same trip and origin, never a new purchase or duplicate entity.
+rule HQ faction instances isolate visibility and chat between camps. Disable trade, bazaar and ordinary fleet formation. Provide services through existing shop, tavern, shipyard and recruitment contracts; BC protection remains active in HQ and transit.
+data Availability = explicit UTC interval per host | Fixture 2030-01-01T00:00:00Z to 2030-01-02T00:00:00Z | Transport duration 5 seconds | Fare 0 ducats, project choice
+data Scene evidence = HEAD_OFFICE01_HO_000 record 1140916224 -> area 2601; HEAD_OFFICE02_HO_000 record 1140981760 -> area 2602; both HQ port variants -> area 7035; TRANSPORT_SHIP01_TS_000 through TRANSPORT_SHIP04_TS_000 -> area 3087. These are source locators, not approved runtime assets. [4]
+data Service coverage = Information Officer: missions, records, claim; shipwright: normal repair/refit outside a locked roster; peddler: maritime consumables; tavern attendant: vigor; recruiter: normal ship capacity; port official: sortie or return. Specific shop stock reuses owning catalogs and is not recovered here.
+ref [1] artifacts.031.sailing/artifact.00316.shared.catalog.activity-guide.command.txt | command 200
+ref [2] resources.uwo-extracted/texts/english/interface.txt | US client dt000002.bin, English block 4 | entries 7906, 7915, 7916, 7919
+ref [3] https://www.gamecity.ne.jp/dol/btlcamp/index.htm | Japanese official BC guide, retrieved 2026-11-29; saved resources.bc/official-guide.html | boarding, headquarters services and restriction FAQ
+ref [4] resources.uwo-extracted/environment/scene-areas.tsv | US client dt000000 block 4, record_id and scene_key | HEAD_OFFICE01/02 and TRANSPORT_SHIP01..04 records
+test BcTransport_should_reject_before_start_and_admit_at_start_when_schedule_boundary_is_reached
+test BcTransport_should_reject_new_entry_at_end_when_campaign_closes
+test BcTransport_should_reject_boarding_when_fleet_member_or_investment_target_port
+test BcTransport_should_reject_duplicate_trip_when_captain_is_already_in_transit
+test BcTransport_should_reject_disembark_at_four_and_allow_at_five_seconds_when_trip_is_running
+test BcTransport_should_preserve_cargo_and_return_origin_when_round_trip_finishes
+test BcTransport_should_resume_same_trip_when_captain_reconnects
+test BcTransport_should_allow_return_but_reject_join_when_event_ends_in_transit
+test BcHeadquarters_should_hide_opposing_camp_and_reject_trade_when_captain_enters
+open Exact historical HQ NPC coordinates and per-NPC stock bindings remain unverified. Captured geometry IDs do not establish live service placement.

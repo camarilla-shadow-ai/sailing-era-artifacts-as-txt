@@ -1,0 +1,16 @@
+title Pursuit category
+status undone
+depends server.production.execute-recipe, shared.catalog.era-eligibility
+identity 00439 server.production.pursuit-category
+fact Opening the Book of Wisdom after satisfying a category's conditions grants its category and title. Equipping the title enables proficiency gains. [1]
+rule Evaluate only reviewed category definitions when the book is opened. Grant each category once, track its proficiency separately and expose recipes at its current rank. Keep categories with deferred prerequisites unavailable until explicitly enabled.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Skill/Product/Trace, #w49815f1
+data Evidence 2 = pursuit_production.jsonl / English block 4, record 3
+data Evidence 3 = gvo.2026-11-26.sqlite3 / page.title=Skill/Product/Trace, #d8a67230
+data Resource artifacts.027.production/artifact.00439.server.production.pursuit-category.skill-product-trace-source-notes.txt = Japanese wiki / Skill/Product/Trace
+ref [1] artifacts.027.production/artifact.00439.server.production.pursuit-category.skill-product-trace-source-notes.txt | Japanese wiki / Skill/Product/Trace / page.title=Skill/Product/Trace, #w49815f1
+ref [2] artifacts.027.production/artifact.00313.shared.catalog.production-book.txt | Pursuit production (US client / pursuit_production) / English block 4, record 3
+ref [3] artifacts.027.production/artifact.00439.server.production.pursuit-category.skill-product-trace-source-notes.txt | Japanese wiki / Skill/Product/Trace / page.title=Skill/Product/Trace, #d8a67230
+test PursuitCategory_should_grant_category_once_when_book_is_opened_twice
+test PursuitCategory_should_withhold_proficiency_when_category_title_is_unequipped

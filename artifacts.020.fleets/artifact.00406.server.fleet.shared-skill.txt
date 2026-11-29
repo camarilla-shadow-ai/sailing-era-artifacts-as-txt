@@ -1,0 +1,10 @@
+title Shared skill
+status undone
+depends server.fleet.membership, server.progression.language-access, server.trade.purchase-skill-match
+identity 00406 server.fleet.shared-skill
+fact The English party guide describes nearby members sharing trading and language skills. [1]
+rule Resolve borrowed trading rank or language for the current interaction from eligible nearby members. Recheck at settlement. Keep base character training unchanged after departure.
+data Evidence 1 = pages.sqlite3 / page.title=Party System, revision 99957
+ref [1] artifacts.020.fleets/artifact.00117.server.fleet.membership.txt | English wiki / Party System / page.title=Party System, revision 99957
+test SharedSkill_should_allow_conversation_when_nearby_member_knows_language
+test SharedSkill_should_remove_trade_bonus_when_lender_leaves_range

@@ -1,0 +1,34 @@
+title Escort intervention
+status undone
+depends server.history.world-clock, server.combat.naval-volley
+identity 00432 server.history.escort-intervention
+fact The historical naval commission requires defeating the enemy while avoiding destruction of the entire allied fleet. [1]
+rule Track allied hulls independently of the player fleet. At the terminal encounter snapshot require enemy defeat and at least one allied survivor for a reportable victory.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=WorldClock/Quest/NavalBattle, #q926613e
+data Begin = Japanese wiki / WorldClock/Quest/NavalBattle  |  Records 3
+data Section = Historical events, naval war quests [#pc598220]
+data #Contents
+data Section = How to intervene [#q926613e]
+data +The city commissioner asked me to(Quest)Get Involved
+data +
+data +I'll report to the city
+data -It's about defeating the enemy so that our friendly fleet doesn't perish, Our friendly forces will quickly sink, as if they had little difficulty.
+data -And that's what makes it so difficult, because our friends are surrounded.
+data Section = Reward [#wc67e097]
+data -When I report it, I'll get the reward you gave me.
+data -The number of accomplishments and the reward
+data --1,?,?,?,?,?,?Every time(I'll take it from here 1,?,?,?,?,?,?It's the second round)The reward item>WorldClock#f8efee7a I'll send it to the bank. &br();(The frequency seems to vary depending on the difficulty of the query. )
+data |CENTER:The number of times / (It's just a little difficult)|CENTER:The number of times / (It's just difficult)|CENTER:The reward item|CENTER:Notes|h
+data |CENTER:The number of times / (It's just a little difficult)|CENTER:The number of times / (It's just difficult)|CENTER:The reward item|CENTER:Notes|f
+data |1|1|Master Craftsman's Carpentry Tools 20||
+data |5|4|Master's Smithy Tools 20||
+data |10|6|Master Caronade 16 gun ports||
+data |20|12|Emergency shipbuilding paper 5||
+data |30|19|Heavily Armoured Sterncastle||
+data |40|25|Conqueror of the Ages Hat|He won the title, and he broke history>Appellation|
+data |50|32|Treasure Box of Courage>Item/Consumer/strongbox||
+data End = Japanese wiki / WorldClock/Quest/NavalBattle
+ref [1] artifacts.022.historical-events/artifact.00432.server.history.escort-intervention.txt | Japanese wiki / WorldClock/Quest/NavalBattle / page.title=WorldClock/Quest/NavalBattle, #q926613e
+test EscortIntervention_should_allow_report_when_one_allied_ship_survives
+test EscortIntervention_should_fail_objective_when_all_allies_sink

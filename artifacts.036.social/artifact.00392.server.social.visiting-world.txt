@@ -1,0 +1,12 @@
+title Visiting world
+status undone
+depends shared.network.session-handshake, server.session.authority
+identity 00392 server.social.visiting-world
+fact The Japanese guide lists facilities unavailable outside the captain's home world. [1]
+rule Bind the authenticated captain to a home-world ID and one active host. On a visit resume a permitted location and evaluate home-only commands against the saved ID before mutation. On return release the visit lease.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=CrossWorld, #vcf72a99
+data Resource artifacts.036.social/artifact.00392.server.social.visiting-world.crossworld-source-notes.txt = Japanese wiki / CrossWorld
+ref [1] artifacts.036.social/artifact.00392.server.social.visiting-world.crossworld-source-notes.txt | Japanese wiki / CrossWorld / page.title=CrossWorld, #vcf72a99
+test VisitingWorld_should_refuse_home_only_service_when_visiting
+test VisitingWorld_should_resume_home_identity_when_captain_returns

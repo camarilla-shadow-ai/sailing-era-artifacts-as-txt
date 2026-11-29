@@ -1,0 +1,20 @@
+title Order book
+status undone
+depends client.session.join, server.shipyard.take-delivery, server.shipyard.raise-grade
+identity 00364 client.shipyard.order-book
+fact The English command table lists Build Ship. [1]
+rule Show available hull and material choices, rank, cost and required sea days at the ordering yard. Confirm once and retain the returned order ID. On ready status offer collection at an eligible yard. A rejected order shows the missing requirement.
+rule Present FS-only hulls, gameplay parts and the quoted capacity, material, star and skill result. At the shipwright preview both ships, returned fittings, the exact fee, resulting grade and milestone choice. Show guaranteed advancement. A duplicate confirmation displays the saved receipt.
+rule Show the captain's personal investment and the shared city development in separate fields, each with its current value, required value and unit. Refresh the yard listing after a published development change, including when another captain funded it.
+rule The port list includes locked local designs and their precise unmet thresholds. The ship directory can be searched by name and links to all ports and structural hull choices, even for a ship unavailable at the current port. Display the local supplier price for each necessary part and keep the commission separate.
+data Evidence 1 = command.jsonl / English block 4, record 80
+ref [1] artifacts.031.sailing/artifact.00316.shared.catalog.activity-guide.txt | Command (US client / command) / English block 4, record 80
+ref [2] artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt | City directory / all city IDs, site, order_count and ship_count
+ref [3] artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt | Shipyard orders A-D, E-K, L-R and S-Z / all port_id, ship_id and structural_hull keys with order terms and provenance
+ref [4] artifacts.034.shipbuilding/artifact.00304.shared.catalog.yard-materials.txt | Shipyard suppliers and component effects / all component keys, price, availability and gate units
+test OrderBook_should_show_two_days_when_starter_order_is_quoted
+test OrderBook_should_enable_collection_when_order_is_ready
+test OrderBook_should_preserve_material_selection_when_quote_is_rejected
+test OrderBook_should_show_guaranteed_grade_and_donor_when_rebuild_preview_opens
+test OrderBook_should_update_city_points_and_keep_personal_ducats_when_another_captain_invests
+test OrderBook_should_list_every_build_port_when_ship_name_is_selected

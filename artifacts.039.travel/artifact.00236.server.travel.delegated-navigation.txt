@@ -1,0 +1,11 @@
+title Delegated navigation
+status undone
+depends server.voyage.sailing-leg
+identity 00236 server.travel.delegated-navigation
+fact The Japanese guide charges route permits by distance and exempts captains with all levels below twenty. [1]
+rule Choose a known permitted port at departure. Quote the route's permit count and waive it only for the beginner profile. Follow verified waypoints under ordinary voyage hazards. Cancellation restores manual helm at the current position.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Port, #AutoPilot
+ref [1] artifacts.031.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt | Japanese wiki / Port / page.title=Port, #AutoPilot
+test DelegatedNavigation_should_waive_permits_when_all_levels_are_under_twenty
+test DelegatedNavigation_should_debit_permits_when_one_level_reaches_twenty
+test DelegatedNavigation_should_restore_manual_course_when_route_is_cancelled

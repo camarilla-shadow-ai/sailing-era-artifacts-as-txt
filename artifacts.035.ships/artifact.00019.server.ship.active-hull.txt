@@ -1,0 +1,17 @@
+title Active hull
+status undone
+depends server.session.authority, server.storage.catalog-provider
+identity 00019 server.ship.active-hull
+fact Korean Explorer Barca has five berths, two required sailors, two gunports, 53 cargo and 32 durability. [1]
+fact English ship 48 is Explorer Barca. [2]
+rule Give a new captain one owned starter hull of the approved FS Explorer Barca type with those capacities and current durability 32. Provide Adventure level 1 at creation to meet its handling requirement in every starting profession. Persist the active hull instance separately from its catalog type. Restore the same instance on the next join.
+rule Validate transfer, activation, starter grants and restored hulls against FS eligibility. Preserve excluded pre-policy instances as inactive records. For an existing captain whose only usable starter was the standard Barca, offer the same free eligible starter once, preserve other property and stage excess fittings or cargo for retrieval before switching.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / ship.id=14168, capacity,base_performance,required_levels
+data Evidence 2 = ship.jsonl / English block 4, record 48
+data Evidence 3 = pages.sqlite3 / page.title=Explorer Barca, revision 108852
+ref [1] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[1].txt | Ships (Nojoy / ship) / ship.id=14168, capacity,base_performance,required_levels
+ref [2] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ship.english-client.txt | Ships (US client / ship) / English block 4, record 48
+ref [3] artifacts.029.research/artifact.00028.shared.catalog.era-eligibility.txt | English wiki / Explorer Barca / page.title=Explorer Barca, revision 108852
+test ActiveHull_should_assign_one_hull_when_captain_is_new
+test ActiveHull_should_restore_same_instance_when_captain_rejoins
+test ActiveHull_should_replace_ineligible_starter_once_when_existing_captain_has_no_eligible_hull

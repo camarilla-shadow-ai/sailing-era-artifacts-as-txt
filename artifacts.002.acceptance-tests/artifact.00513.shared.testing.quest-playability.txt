@@ -1,0 +1,37 @@
+title Verify authored quest journeys
+status undone
+depends client.quest.guild-journal, server.quest.world-bindings, server.quest.step-transition
+identity 00513 shared.testing.quest-playability
+rule Before publishing an authored quest, check all required bindings and objective paths in its versioned content. A catalog row count or successful text extraction cannot satisfy this gate.
+rule Require an executable NUnit case manifest for every authored quest ID and content version, including declarative definitions and custom scripts. Test the actual production quest evaluator with deterministic time, randomness and world fixtures. A script must pass through the same validated commands and receipts; it cannot bypass progression or reward accounting.
+rule Enumerate each quest's reachable steps and transitions, declared alternatives, causal gates, completion outcomes, rewards, unlocks and repeat policies. Parameterized NUnit cases may share infrastructure, but each quest must supply reviewed inputs and expected state independent of the implementation. Assert observable results rather than merely parsing the definition without error.
+rule Apply the required pipeline case matrix to every published quest. Mark a case not applicable only with a concrete content reason; missing fixtures or unimplemented scripting are failures, not exclusions. Report skipped, unmapped, unadapted, untestable and failed quests separately from passing quests.
+rule Run the missing-conversation regression for each objective that can be completed independently: omit each informational conversation in turn, perform the valid world action and assert preserved evidence, objective reconciliation, no fabricated dialogue and once-only rewards. For genuine causal gates assert a named blocker, recovery instruction and unchanged resources instead.
+rule Cover every supported branch and transition, numeric threshold boundaries, independent-step reordering and early evidence policy. Use graph traversal and deterministic event-sequence tests to detect dead ends and duplicate effects; do not claim every possible event interleaving has been exhaustively tested.
+rule Maintain a source adaptation ledger covering every distinct source quest. A source row may map to a reviewed equivalent or a rewritten quest; unclassified and pending records stay visible in the denominator. The whole-catalog adaptation cannot be declared complete while any distinct quest lacks its mapping, authored definition or passing required cases.
+rule Exercise a complete journey on the authoritative C# server and SDL3 client: discover the lead, inspect entry requirements, accept, reach each required place, interact with each required actor or trigger, verify objectives, settle and observe each promised unlock.
+rule Cover every distinct objective mechanism with an executable fixture: existing actor with conditional dialogue, temporary actor, location action, resource delivery and quest-specific fight. A narrative quest need only use the mechanisms its story requires.
+rule Run two captains at different stages in the same scene. Verify personal actors and dialogue, explicit party credit where configured, ordinary NPC services and cleanup without cross-player progress leakage.
+rule Reconnect between milestones, restart the server after committed progress, replay objective and settlement commands, and exercise defeat, retreat and abandonment where applicable. Record actual observed outcomes before changing this artifact to done.
+rule Verify that all-of and any-of prerequisite paths are reachable. Test a captain who lacks the last required gate and one who meets it. Detect a destination that requires the unlock awarded by its own unfinished quest.
+rule Evaluate readability with the journal alone: the captain can identify the next known action, its location precision, missing preparation, expected reward and consequence without an external wiki. Hints reveal no unearned future story.
+data First narrative candidate = artifacts.028.quests/artifact.00510.shared.quest.authored-content.the-road-to-vinland.txt; currently blocked on explicit placements, settlement configuration and successor mapping
+data Runtime evidence required = Build and content version; host and client configuration; captain fixtures; scene and actor IDs; objective receipts; settlement receipt; before/after balances and flags; recovery observations
+data Execution status = No runtime quest tests were executed by this text-authoring task. Named tests below are planned acceptance work.
+data Resource artifacts.002.acceptance-tests/artifact.00513.shared.testing.quest-playability.pipeline-cases.txt = Required per-quest NUnit pipeline case matrix
+data Per-quest case manifest = Quest ID; content version; source mappings; case ID; authored setup; command/event sequence; expected objective and history state; resource deltas; reward deltas; unlocks; offer availability; recovery response; execution result and build
+test QuestPlayability_should_complete_expedition_when_all_bindings_and_gates_are_valid
+test QuestPlayability_should_explain_missing_gate_when_captain_is_ineligible
+test QuestPlayability_should_keep_resident_services_when_quest_dialogue_is_active
+test QuestPlayability_should_isolate_personal_progress_when_two_captains_share_scene
+test QuestPlayability_should_restore_temporary_actor_when_owner_reconnects
+test QuestPlayability_should_credit_only_eligible_participants_when_encounter_is_won
+test QuestPlayability_should_preserve_milestones_when_server_restarts
+test QuestPlayability_should_award_rewards_once_when_settlement_is_retried
+test QuestPlayability_should_show_new_access_when_promised_unlock_is_committed
+test QuestPlayability_should_reject_publication_when_quest_route_is_circularly_locked
+test QuestPlayability_should_fail_publication_when_scripted_quest_has_no_executable_cases
+test QuestPlayability_should_retain_survey_when_informational_npc_is_skipped
+test QuestPlayability_should_explain_recovery_when_causal_requirement_is_missing
+test QuestPlayability_should_keep_successor_available_when_once_only_predecessor_is_completed
+test QuestPlayability_should_report_incomplete_coverage_when_source_quest_has_no_adaptation

@@ -1,0 +1,12 @@
+title Land intervention
+status undone
+depends server.history.world-clock, server.combat.land-technique
+identity 00431 server.history.land-intervention
+fact The historical land commission scores items obtained by defeating specified enemy soldiers. A full inventory prevents obtaining the item. [1]
+rule On victory reserve room for the event token. Allow a single merit receipt for the token on the active commission. A full bag gives no token credit.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=WorldClock/Quest/Combat, #q926bdc0
+data Resource artifacts.022.historical-events/artifact.00431.server.history.land-intervention.worldclock-quest-combat-source-notes.txt = Japanese wiki / WorldClock/Quest/Combat
+ref [1] artifacts.022.historical-events/artifact.00431.server.history.land-intervention.worldclock-quest-combat-source-notes.txt | Japanese wiki / WorldClock/Quest/Combat / page.title=WorldClock/Quest/Combat, #q926bdc0
+test LandIntervention_should_credit_merit_when_matching_soldier_drops_token
+test LandIntervention_should_refuse_token_when_bag_is_full

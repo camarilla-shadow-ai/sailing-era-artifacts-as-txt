@@ -1,0 +1,20 @@
+title Household storage
+status undone
+depends server.estate.quarters, server.estate.redesign
+identity 00469 server.estate.household-storage
+fact Housing storage has five inventory categories. The bank excludes trade goods. Moving goods entirely inside base capacity avoids furniture wear. [1] [2] [3]
+rule Maintain equipment, ship parts, consumables, documents and trade goods as separate stores. Resolve limits by plan and furnishing and use base slots before furniture overflow. The owner can transfer goods at home and use the bank for eligible non-trade categories. Apply the bank fee before transfer.
+rule For an occupied furniture extension, apply one durability charge for a single combined store/withdraw operation in that category. Retain access to deposited items when furniture wears out and block new deposits beyond available capacity.
+rule Start ordinary furniture at durability 100 and restore five per master repair tool up to that cap. Validate the selected owned piece and debit one tool per successful repair.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Apartment, #e20649ab
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Apartment, #h6679054
+data Evidence 3 = pages.sqlite3 / page.title=Quarters, revision 123165
+data Evidence 4 = pages.sqlite3 / page.title=Furniture, revision 123084
+ref [1] artifacts.025.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / page.title=Apartment, #e20649ab
+ref [2] artifacts.025.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / page.title=Apartment, #h6679054
+ref [3] artifacts.025.player-quarters/artifact.00471.server.estate.mannequin-display.quarters-source-notes.txt | English wiki / Quarters / page.title=Quarters, revision 123165
+ref [4] artifacts.005.art/artifact.00473.client.art.quarters-furnishings.furniture-source-notes.txt | English wiki / Furniture / page.title=Furniture, revision 123084
+test HouseholdStorage_should_refuse_trade_goods_when_accessed_from_bank
+test HouseholdStorage_should_preserve_durability_when_transfer_uses_only_base_capacity
+test HouseholdStorage_should_charge_one_use_when_swapping_in_extended_slot
+test HouseholdStorage_should_restore_five_durability_when_owner_uses_one_repair_tool

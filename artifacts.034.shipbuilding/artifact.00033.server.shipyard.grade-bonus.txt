@@ -1,0 +1,19 @@
+title Grade bonus
+status undone
+depends shared.ship.grade-profile
+identity 00033 server.shipyard.grade-bonus
+rule At G1, G3 and G6 require one legal bonus before consuming the donor. Resolve the size-specific stat bonus, acceleration stage, additional cannon fitting, optional skill slot, inheritance or ship conversion from the grade menu. Apply size and propulsion restrictions and prohibit duplicate selections. Stage II requires its matching stage I. Bow and stern remain capped at one each. Broadsides cap at three, four and five for light, medium and heavy.
+rule Optional slot I raises capacity to three and II to four. Inherit an eligible optional or previously inherited skill actually present on the donor. Keep the inherited slot separate from ordinary optional slots. Reject an already installed skill, dedicated or grade-conversion skill, Direct Hit Prevention, Melee Battle Evasion and a rowing-only skill on a sailing hull. Apply eligible special conversion benefits and their drawbacks together; these consume an optional slot. Preserve selection and original donor skill identity across reconnect.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Ship/Rebuild, #GradeBonus
+data Evidence 2 = source.03.01-ship-building.4049be87892b.zip / src/resSkillsGrade.js and constants.js GRADE_IMPROVE and GRADE_STAGES
+data Evidence 3 = fs-ship-mechanics.tsv / 23 planner grade choices and 23 Korean gradebonus definitions
+data Resource artifacts.034.shipbuilding/artifact.00033.server.shipyard.grade-bonus.gradebonus.txt = Gradebonus (Ship mechanics / gradebonus)
+data Resource artifacts.034.shipbuilding/artifact.00033.server.shipyard.grade-bonus.res-skills-grade.txt = Res skills grade (Ship mechanics / resSkillsGrade)
+ref [1] artifacts.002.acceptance-tests/artifact.00485.shared.testing.fs-shipyard.ship-rebuild-source-notes.txt | Japanese wiki / Ship/Rebuild / page.title=Ship/Rebuild, #GradeBonus
+ref [2] map.txt | Source 31 / src/resSkillsGrade.js and constants.js GRADE_IMPROVE and GRADE_STAGES
+ref [3] artifacts.034.shipbuilding/artifact.00033.server.shipyard.grade-bonus.txt | Gradebonus (Ship mechanics / gradebonus) / 23 planner grade choices and 23 Korean gradebonus definitions
+test GradeBonus_should_require_slot_one_when_choosing_slot_two
+test GradeBonus_should_reject_dedicated_donor_skill_when_selecting_inheritance
+test GradeBonus_should_preserve_ordinary_slot_count_when_inheriting_eligible_skill
+test GradeBonus_should_cap_light_broadsides_at_three_when_selecting_another_mount

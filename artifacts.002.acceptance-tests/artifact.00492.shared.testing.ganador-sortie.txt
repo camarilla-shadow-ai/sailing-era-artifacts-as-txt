@@ -1,0 +1,13 @@
+title Ganador sortie from headquarters
+status undone
+depends client.ganador.operation-board, shared.testing.voyage-market
+identity 00492 shared.testing.ganador-sortie
+rule On a dedicated host in 16th century period 4, connect two captains to headquarters. Give the leader 20 certificates, a 4-gun Carronade, one Set of Repair Tools and Casting 15. Launch Drake from the ready fleet briefing. Verify the entry charge on the leader only, two Light Galleons and an immediately targetable Golden Hind on Spiral Reach.
+rule Keep both players afloat and defeat Drake while both escorts survive. Reconnect one client and replay the result. Assert five Broken Cannon per inventory. From the leader's result open Workshop, craft the Grand Carronade and replay the confirmation. Assert one 16-gun fitting, zero Broken Cannon and consumption of the base fitting and tools once.
+rule Run a solo sortie for each board offer in turn: Leviathan (388), Burning Leviathan (392), Frozen Leviathan (409), Cetus (396) and Azure Cetus (400). Match the previewed variant to the single target at spawn and in the result. After each victory assert an inventory increase of one Ripped Sails and preserved expedition discovery and first-victory eligibility.
+rule Seed a solo captain with 100000 ducats, two available shipboard aides and one dispatched aide. Buy the Escort Captain, replay the purchase, select Bring all and sail against Cetus. Assert zero remaining ducats, one player, two embarked aides and one friendly escort. Fire a broadside, reconnect at the second watch and have the escort land the last hit. Assert one Ripped Sails for the player and the dispatched aide still away. Reopen the briefing and select the owned companion for free.
+test GanadorSortie_should_keep_owned_escort_and_aide_watch_when_solo_captain_reconnects
+test GanadorSortie_should_charge_leader_once_when_ready_fleet_launches_drake
+test GanadorSortie_should_settle_salvage_and_one_upgrade_when_result_and_craft_are_replayed
+test GanadorSortie_should_match_preview_spawn_and_result_when_each_beast_variant_is_selected
+test GanadorSortie_should_grant_one_sail_and_preserve_route_rewards_when_basin_boss_falls

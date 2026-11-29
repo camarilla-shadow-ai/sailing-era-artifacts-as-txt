@@ -1,0 +1,18 @@
+title Explain Treasure Hunt research and expedition readiness
+status undone
+depends client.quest.guild-journal, shared.treasure.authored-hunts
+identity 00515 client.treasure.research-journal
+rule Show each introduced theme with its premise, learned evidence, current lead, first-discovery history and resumable expedition. Identify the focused theme without suggesting other progress is lost. Show theme gates before starting and preserve the server's distinction between research knowledge and spendable copies.
+rule Present a short explanation of how clues support the next deduction. Let the captain inspect original project clue text and select available recipes. Before confirmation show exact consumed copies, guaranteed result and who receives it. Reject stale previews with an updated explanation, retaining the selected research view.
+rule Provide a preparation view grouped by destination: known next action, broad region or revealed anchor, equipment or skill requirement, causal key, entry permit, party requirement and known reward. Show how to remedy blockers. Internal source IDs, recipe implementation and missing research mappings are authoring concerns and never player instructions.
+rule Let the captain request a recap, a directional hint and finally available exact guidance without charging currency or lowering rewards. Preserve spoiler boundaries. Successful evidence immediately updates the journal even if an optional conversation was skipped; explain remaining genuine gates instead of saying only that nothing happened.
+rule For shared synthesis and expeditions display each participant's contribution, recipient, eligibility, readiness and personal progression status. Explain helper-only participation before commitment. Show proposal expiry and cancellation. Do not allow a leader's click to appear as another member's consent.
+rule After settlement show the relic's story conclusion, rewards and a usable destination or service for each new unlock. Distinguish first discovery, pending reward claim, non-rewarding replay and separately authored repeat contracts. On reconnect restore the same known research and expedition state from the server.
+data Player language = Examples: You know this clue; 2 copies available for research; This deduction reveals the northern inlet; You can help, but need the coastal permit for your own expedition; Discovery recorded, reward awaiting space.
+test TreasureView_should_preserve_other_themes_when_focus_changes
+test TreasureView_should_show_cost_result_and_recipient_when_recipe_is_previewed
+test TreasureView_should_explain_recovery_when_known_entry_permit_is_missing
+test TreasureView_should_hide_future_revelation_when_hint_is_requested_early
+test TreasureView_should_show_helper_status_when_friend_lacks_personal_gate
+test TreasureView_should_offer_pending_claim_when_reward_storage_was_full
+test TreasureView_should_restore_known_deductions_when_client_reconnects

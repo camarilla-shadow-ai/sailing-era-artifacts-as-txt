@@ -1,0 +1,15 @@
+title Expedition sidequest
+status undone
+depends shared.catalog.dungeon-directory, server.world.dungeon-floor
+identity 00445 server.world.expedition-sidequest
+rule Place the tier's optional quest at a visible fork before the final encounter. Present its title, the local request, an inspectable clue and the bonus before accepting. Any participant can accept for the party, leave the fork, and return while the instance is open. Declining the detour leaves the boss route open under its ordinary puzzle rules.
+rule Verify the actions in optional_solution on the authoritative host. Make the clue available throughout the activity. On error, show the physical mismatch and allow another attempt without spending an item. Preserve solved steps across a reconnect. For labyrinths place the detour before the first checkpoint boss. For water routes keep all interactions aboard ship under the existing route timer.
+rule On the last correct action, record completion once for the instance and grant each participating eligible captain the quest's named journal entry on first completion. A support player present at the activity shares credit. Store a separate per-run bonus entitlement for each credited captain, including on repeat visits. Settle the bonus with the clear reward. Preserve earned credit through a wipe. Omit source discoveries and hidden chest claims from sidequest settlement.
+data Evidence 1 = expedition-roster.tsv / all 35 selections, optional_quest, optional_solution and clear_ducats
+ref [1] artifacts.015.dungeons/artifact.00310.shared.catalog.dungeon-directory.txt | Playable expeditions by site and tier / all 35 selections, optional_quest, optional_solution and clear_ducats
+test ExpeditionSidequest_should_leave_boss_route_available_when_party_skips_detour
+test ExpeditionSidequest_should_reveal_mismatch_and_allow_retry_when_solution_is_wrong
+test ExpeditionSidequest_should_retain_solved_steps_when_party_member_reconnects
+test ExpeditionSidequest_should_credit_present_support_when_teammate_finishes_detour
+test ExpeditionSidequest_should_keep_one_journal_entry_when_same_quest_is_solved_on_later_run
+test ExpeditionSidequest_should_keep_existing_bonus_when_party_wipes_after_completion

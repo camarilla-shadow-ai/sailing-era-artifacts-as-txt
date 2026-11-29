@@ -1,0 +1,46 @@
+title Pirate tribute
+status undone
+depends server.encounter.regional-fleet, server.combat.retreat
+identity 00403 server.combat.pirate-tribute
+fact The wealthy merchants in Lisbon and London list player-pirate tributes by ship size and a separate regional pirate tribute for NPCs. [1]
+rule During a tribute-eligible encounter validate opponent type and the payer's ship size against the offer. Consume one matching item and end hostilities on acceptance, with one receipt for both sides.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Trader, #WealthyMerchant
+data Begin = Japanese wiki / Trader  |  Records 13
+data Section = Item Shopkeeper [#y265e684]
+data -Consumption items>Item/Consumer/Shop
+data -It's a consumable item>Item/Expendables#Shop(The instrument>Item/Expendables#Instrument)
+data Section = Craftsman [#m872ffb4]
+data -Consumption items>Item/Consumer/Atelier
+data -It's a consumable item>Item/Expendables#Atelier
+data Section = Pedlar [#b117bb6d]
+data -Consumption items>Pedlar
+data --It's a great place to be
+data Section = Vendor [#i106777b]
+data -Cooking>DishesSales
+data --Some pubs in the city(Rest Area)It's for sale
+data Section = Interpreter [#xa2e83c6]
+data -The translation note>Translator
+data --Next to some of the main building trade shop owners
+data Section = Business Tycoon [#WealthyMerchant]
+data -I'll take care of it:High-end delivery(For large ships, medium-sized ships and small vessels)(It's for players)- Delivery to local pirates(} else NPC for)
+data --The city that exists:Lisbon(Left hand in front of church)London(Right across the bank)
+data Section = He's a shopkeeper [#b1d2c06f]
+data -It's a department store>TradeItem
+data Section = Shipyard Master [#u86cc239]
+data -Ship>Ship
+data Section = Weaponsmith [#w2b55614]
+data -Cannon>ShipItem/Cannon
+data -Special Equipment>ShipItem/Special
+data Section = Sailmaker [#xd655f26]
+data -Studding Sail>ShipItem/Sail
+data Section = Carpenter [#c5b9918d]
+data -Extra Armouring>ShipItem/Armor
+data Section = Painter [#be43547d]
+data -Crest>ShipItem/Arms
+data Section = Sculptor [#j68009e6]
+data -Figurehead>ShipItem/Figurehead
+data End = Japanese wiki / Trader
+ref [1] artifacts.011.combat/artifact.00403.server.combat.pirate-tribute.txt | Japanese wiki / Trader / page.title=Trader, #WealthyMerchant
+test PirateTribute_should_reject_npc_tribute_when_opponent_is_player
+test PirateTribute_should_end_encounter_when_eligible_tribute_is_accepted

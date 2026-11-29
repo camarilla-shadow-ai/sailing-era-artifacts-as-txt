@@ -1,0 +1,34 @@
+title Battle Campaign personal records, ranking and time-based statistics
+status undone
+depends server.bc.match, server.storage.unit-of-work
+identity 00505 server.bc.personal-records
+term Net combat points = project measure: player defeat points earned minus points conceded through player-caused defeats
+term Points per ten minutes = project display statistic, not an established historical UWO rating or passive reward
+fact Client entry 7904 names personal records, camp records and victories by nation. The official web manual offers current and previous campaign personal rankings. Neither inspected source defines the personal ranking formula. [1] [2]
+rule Consume immutable match results once per match ID and captain ID. Store campaign ID, ruleset version, captain, camp and nationality at start, matches completed, wins, draws, losses, abandons, player kills, player-caused deaths, environmental deaths, points earned, points conceded, connected match seconds and lifetime wins. Abandons retain combat events but do not count as completed matches or wins.
+rule Sailing Era ranking v1 orders eligible captains by cumulative net combat points descending. Give equal net points equal competition rank (1,1,3); order tied rows by captain ID only for stable paging. This is a transparent project scoring rule, not the recovered UWO Battle Records formula. Keep score and label versioned and never mix ruleset versions.
+rule Count connected participation only during live match time, including HQ respawn/recruitment time. Exclude lobby, countdown, transit, disconnect and time after abandonment or completion. Merge overlapping intervals from retries. Cap each interval to match bounds. A captain still receives a win if present in the locked roster, not abandoned, and their camp wins, including during reconnect grace.
+rule Display net points, wins, losses, draws, abandons, completed matches, connected minutes, win percentage and points per ten minutes separately. Win percentage is 100*wins/completed matches with draws in the denominator. Rate is 600*net points/connected seconds. Zero denominator displays a dash. Round display half away from zero to two decimal places; store exact integers and rational values. Elapsed time alone never adds points.
+rule Mark a captain provisional until five completed matches AND 1800 connected seconds in the same campaign/ruleset. Show their statistics but exclude them from the ranked list until both pass. These are project sample-size gates, not source observations. NPC kills never improve this player ranking.
+rule Opening a new campaign starts new campaign totals while preserving previous-campaign snapshots and lifetime wins. Rejoining or changing sides within one campaign retains the same personal total. Aggregate nation wins by each captain's nationality at match start; aggregate camp match wins once per match, not once per player. Only the same server realm is supported; cross-world transfer is not implemented.
+data Formula version = bc-records-v1 | Rank key sum(PC zone points earned)-sum(PC zone points conceded) | Minimum completed matches 5 | Minimum connected time 1800 seconds | Rate period 600 seconds | Win percent denominator completed matches
+data Example = three neutral PC kills yield 12 earned; one neutral PC death yields 4 conceded; net 8; 600 connected seconds -> 8.00 points per ten minutes; 1200 seconds -> 4.00. No combat during another 600 seconds adds zero points.
+data Reward separation = net score, rate and ranking position do not mint currency or titles. Reward claims use server.bc.rewards; lifetime match wins unlock titles.
+data Evidence gap = No personal formula or time multiplier found in JP BattleCampaign FAQ, English interface entries 7901..7960 and 20701..20717, official BC walkthrough or official web manual. Papaya article 1526 returned an application shell. Searches in English and Japanese on 2026-11-29 did not establish it.
+ref [1] resources.uwo-extracted/texts/english/interface.txt | US client dt000002.bin, English block 4 | entry 7904
+ref [2] https://www.gamecity.ne.jp/dol/web/smartphone/html/manual.html | BC information: current and previous records; saved resources.bc/web-manual.html
+test BcRecords_should_store_one_result_when_settlement_is_replayed
+test BcRecords_should_show_net_8_and_rate_8_when_three_neutral_kills_and_one_death_take_600_seconds
+test BcRecords_should_show_rate_4_without_new_points_when_same_record_takes_1200_seconds
+test BcRecords_should_display_dash_when_time_or_match_denominator_is_zero
+test BcRecords_should_exclude_lobby_disconnect_and_countdown_when_connected_time_is_aggregated
+test BcRecords_should_include_respawn_time_when_captain_stays_connected
+test BcRecords_should_stay_provisional_at_four_and_qualify_at_five_matches_when_time_is_1800_seconds
+test BcRecords_should_stay_provisional_at_1799_and_qualify_at_1800_seconds_when_five_matches_are_complete
+test BcRecords_should_rank_equal_scores_1_1_3_when_two_leaders_tie
+test BcRecords_should_keep_negative_net_score_when_death_points_exceed_kill_points
+test BcRecords_should_keep_abandon_events_without_win_when_captain_withdraws
+test BcRecords_should_preserve_lifetime_wins_and_previous_snapshot_when_new_campaign_opens
+test BcRecords_should_preserve_personal_total_when_mercenary_changes_sides
+test BcRecords_should_count_one_camp_win_when_ten_captains_win_one_match
+open Original Battle Records formula, time normalization, kill-credit attribution, support-action contribution, update cadence, tie rules and reset rules still need a traceable client/server observation or a primary guide. Project ranking is not evidence that UWO measured skill this way.

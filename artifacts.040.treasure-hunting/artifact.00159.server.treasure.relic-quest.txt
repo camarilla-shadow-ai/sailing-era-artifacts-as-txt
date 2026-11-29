@@ -1,0 +1,19 @@
+title Relic quest
+status undone
+depends server.treasure.combine-pieces, server.quest.guild-offer
+identity 00159 server.treasure.relic-quest
+fact Piece 876700 at rank 12 links theme 876632 to quest 507310. [1]
+rule A learned quest-bearing clue exposes its reviewed linked quest as a persistent journal lead. Classify that link as an ordinary quest or a relic expedition; an intermediate ordinary quest does not mark a relic discovered. The raw source example remains piece 876700 to quest 507310; authored IDs require reviewed mapping.
+rule Sailing Era does not consume the final research clue on expedition acceptance. Validate the learned clue, entry gates and absence of another active run of the same quest, then persist one run. Cancelled previews cost nothing. Abandonment terminates the run but preserves learned research and permanent discoveries; reacceptance creates a new run without reconstructing clues. Ordinary expedition costs already incurred, such as used supplies, are not refunded.
+rule First-discovery expeditions have no daily acceptance or completion quota. Defeat and retreat allow retry from the last committed objective under the authored recovery policy. At a verified destination settle the configured relic rewards and unlocks once; show a missing causal requirement without consuming items or requiring repeated informational conversations.
+rule Keep completed relic expeditions in history. The initial Sailing Era design permits non-rewarding replay and helping friends, with no repeat money, items, experience or progression rewards from that replay. Repeat economic work requires a separately authored contract with explicit inputs, rewards and repeat policy; it cannot reset a first-discovery reward.
+data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / relicpiece.id=876700, theme,piece_rank,quest
+ref [1] artifacts.040.treasure-hunting/artifact.00312.shared.catalog.treasure-journal.relicpiece.nojoy.txt | Relicpiece (Nojoy / relicpiece) / relicpiece.id=876700, theme,piece_rank,quest
+test RelicQuest_should_offer_507310_when_piece_876700_is_used
+test RelicQuest_should_reject_use_when_piece_has_no_quest_link
+test RelicQuest_should_record_relic_when_last_objective_is_verified
+test RelicQuest_should_preserve_final_clue_when_expedition_is_accepted
+test RelicQuest_should_start_new_run_without_research_grind_when_abandoned_hunt_is_reaccepted
+test RelicQuest_should_accept_second_distinct_discovery_when_first_was_completed_same_day
+test RelicQuest_should_keep_relic_undiscovered_when_intermediate_ordinary_quest_is_completed
+test RelicQuest_should_pay_no_repeat_reward_when_completed_hunt_is_replayed

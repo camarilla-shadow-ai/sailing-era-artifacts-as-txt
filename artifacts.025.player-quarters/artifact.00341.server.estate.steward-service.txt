@@ -1,0 +1,17 @@
+title Steward service
+status undone
+depends server.estate.quarters
+identity 00341 server.estate.steward-service
+fact The quarters guide includes stationing a steward in the residence. [1]
+fact The Japanese guide lists a fee of 30000 ducats to change stewards. Home food and drink orders restore vigor. [2] [3]
+rule Choose an unlocked steward and assign that character to the captain's residence. Return its authored household service menu only to permitted visitors. Replacing a steward retains stored items and furniture.
+rule Only the owner can change the steward. Charge the replacement fee once. Serve the assigned steward menu in the residence and charge the owner zero for a home meal.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 30
+data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Apartment, #butler
+ref [1] artifacts.031.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 30
+ref [2] artifacts.025.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / page.title=Apartment, #butler
+ref [3] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | inside the apartment, orders and steward changes
+test StewardService_should_replace_attendant_when_new_steward_is_assigned
+test StewardService_should_preserve_storage_when_attendant_changes
+test StewardService_should_refuse_change_when_visitor_requests_it
+test StewardService_should_restore_vigor_without_charge_when_owner_orders_home_meal

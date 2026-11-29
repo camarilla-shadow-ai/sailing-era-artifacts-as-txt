@@ -1,0 +1,58 @@
+title Advance and settle authored quest objectives
+status undone
+depends server.storage.unit-of-work, server.storage.command-receipt, server.quest.discovery-report, server.quest.cargo-objective, server.quest.combat-objective, server.quest.world-bindings
+identity 00512 server.quest.step-transition
+term completion predicate = explicit condition that finishes one authored objective
+term settlement predicate = explicit condition permitting final quest rewards and unlocks
+term run ID = one accepted attempt of a repeatable quest; settlement and objective receipts are scoped to this run
+term completion history = durable successful chapter receipts retained independently of active quests, repeat runs and current nationality
+rule Persist quest ID, accepted content version, owner, completed step IDs, branch choices, objective evidence and settlement receipt on the authoritative C# server using the established PostgreSQL unit of work.
+rule On an objective command validate ownership, version compatibility, causal prerequisites, current scene and binding, required capabilities, available resources and the exact completion action before changing state. Informational dialogue flags are not causal prerequisites. Independently valid durable world evidence may be recorded before quest acceptance or step activation, then reconciled under the authored prior-evidence policy.
+rule Commit resource consumption, objective receipt, step completion and resulting durable flags in one transaction. Failed validation changes none of them. Replay of the same command returns its recorded result without consuming resources again.
+rule A completed objective rejects a new command that attempts to repeat its costs or rewards, even when the new command has a different command ID. Idempotence is keyed to objective completion as well as transport receipt.
+rule Evaluate explicit all-of and any-of groups over completed objectives and authenticated evidence. Completing one independent branch must not reset another branch. A mutually exclusive choice is recorded once and changes only its declared alternatives.
+rule For talk objectives consume a server dialogue outcome tied to the bound speaker, topic and accepted quest version. Opening a dialogue window, skipping text or selecting an unavailable client option does not by itself prove the required outcome.
+rule For delivery objectives validate recipient or deposit anchor and causal prior payment predicates, then consume the declared item quantities once. For survey objectives validate location, capabilities and genuinely enabling prerequisites without requiring informational clue flags. For fights validate encounter receipt and participant eligibility.
+rule Retain server-authenticated durable evidence with subject ID, owner, location, action, provenance and time. When a matching quest is accepted or its state changes, reconcile eligible evidence once without granting duplicate rewards or marking unheard dialogue completed. A client assertion or mere presence is not evidence of a survey, fight or delivery.
+rule Every blocked action returns a stable reason and an authored, actionable recovery instruction. A missing physical key may block opening a door; a forgotten informational conversation may not invalidate an independently completed survey. Failed causal actions consume nothing and preserve other progress.
+rule Finishing objectives marks the quest ready for settlement only when its settlement predicate passes. Automatic settlement and physical reporting are explicit alternatives chosen by the quest definition; do not fabricate a guild turn-in from a final-clue paragraph.
+rule Settlement atomically commits the configured money calculation, items, experience categories, reputation, titles, unlock flags and settlement receipt. A repeated report cannot award any component twice. An inventory-capacity failure preserves the pending settlement unless an explicit overflow destination is configured.
+rule An unlock is a durable typed flag with a known consumer. Immediately reevaluate dependent offers, passages or services for that captain after commit. Do not unlock a service merely because its name occurs in source notes.
+rule Persist successful milestones across reconnect and server restart. Abandonment, defeat, retreat, repeatability and resumption each use the quest's declared recovery policy; no default behavior may delete permanent discoveries or duplicate a paid advance.
+rule On acceptance enforce the authored repeat policy and its scope. Reject a one-time quest whose successful completion receipt already exists. An active or ready-to-settle run also prevents duplicate acceptance; pending settlement remains available through the journal rather than becoming a fresh quest.
+rule After one-time settlement remove that chapter from available offers, retain its completed history and evaluate successors against the durable receipt. Completing or abandoning a successor never removes the predecessor's completion or makes it offerable again.
+rule For repeatable work create a new run ID only after the previous run is settled or terminated under its recovery policy and its explicit reset condition passes. Credit repeat rewards per run while granting permanent discoveries, first-completion rewards and unlocks at most once per declared scope.
+rule Scope once-per-campaign work to a stable campaign identity, not a mutable nationality or a new catalog version. Changing nation, relogging or migrating content cannot erase once-per-captain history. Non-rewarding replay cannot issue money, items, experience, contribution or new progression flags.
+rule Treat historical one_time_only=1 as positive one-time evidence. Historical zero means the source does not flag the quest as one-time; it is insufficient to infer unlimited or immediate repetition. Do not infer repeatability from chain membership, expiry, disappearance from a menu or another edition's unmapped record.
+data Required objective outcomes = Accepted; evidence retained for reconciliation; already completed; named causal prerequisite missing with recovery; wrong scene or actor; insufficient capability; insufficient resources; unavailable binding; invalid encounter receipt; incompatible version
+data Required settlement outcomes = Settled; already settled; objectives incomplete; wrong reporting interaction; insufficient reward capacity; recoverable storage failure
+data Money decision = Every authored reward specifies total-versus-additional semantics for advances, payout on settlement, and abandonment behavior. Historic rewCash and rewAdv are evidence values only.
+data Repeat policy fields = Historical one-time evidence with edition and native ID; authored once-per-captain/once-per-campaign/repeatable/non-rewarding-replay policy; scope ID; reset predicate; failed or abandoned attempt policy; first-completion rewards; repeat-run rewards; replay presentation; permanent unlock lifetime
+test QuestTransition_should_preserve_29_units_when_delivery_requires_30
+test QuestTransition_should_consume_30_once_when_valid_delivery_is_replayed
+test QuestTransition_should_preserve_resources_when_prior_payment_step_is_missing
+test QuestTransition_should_keep_other_branch_when_independent_objective_completes
+test QuestTransition_should_reject_forged_outcome_when_dialogue_topic_was_unavailable
+test QuestTransition_should_keep_settlement_pending_when_objective_predicate_is_false
+test QuestTransition_should_award_all_components_once_when_report_is_replayed
+test QuestTransition_should_award_nothing_when_settlement_transaction_rolls_back
+test QuestTransition_should_preserve_pending_reward_when_inventory_is_full
+test QuestTransition_should_open_bound_passage_when_unlock_transaction_commits
+test QuestTransition_should_restore_completed_steps_when_server_restarts
+test QuestTransition_should_preserve_permanent_discovery_when_quest_is_abandoned
+test QuestTransition_should_credit_survey_when_only_informational_conversation_is_missing
+test QuestTransition_should_reconcile_existing_discovery_when_matching_quest_is_accepted
+test QuestTransition_should_keep_dialogue_unheard_when_independent_evidence_satisfies_objective
+test QuestTransition_should_explain_key_location_when_causal_key_requirement_is_unmet
+test QuestTransition_should_preserve_cargo_when_prior_evidence_does_not_authorize_delivery
+test QuestTransition_should_ignore_forged_discovery_when_client_supplies_no_server_evidence
+test QuestTransition_should_reject_reacceptance_when_one_time_chapter_is_settled
+test QuestTransition_should_keep_report_available_when_objectives_complete_before_settlement
+test QuestTransition_should_keep_successor_eligible_when_completed_predecessor_is_no_longer_offered
+test QuestTransition_should_keep_predecessor_complete_when_successor_is_abandoned
+test QuestTransition_should_keep_once_history_when_captain_changes_nation
+test QuestTransition_should_reject_second_run_when_repeat_reset_condition_is_unmet
+test QuestTransition_should_create_new_run_when_repeat_reset_condition_passes
+test QuestTransition_should_grant_first_completion_reward_once_when_repeat_run_is_settled
+test QuestTransition_should_grant_no_rewards_when_completed_story_is_replayed
+test QuestTransition_should_preserve_once_history_when_content_version_changes

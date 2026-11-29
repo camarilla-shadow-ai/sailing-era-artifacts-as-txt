@@ -1,0 +1,60 @@
+title Membership
+status undone
+depends server.session.authority
+identity 00117 server.fleet.membership
+fact The English guide describes a fleet as a player party and company membership as a separate association. [1]
+fact The English party guide limits fleets to five including the admiral and transfers leadership to the first invitee on an admiral disconnect. [2]
+rule An admitted captain invites another online captain. Acceptance joins the fleet under its leader. Ignore expired invitations and refuse membership in two fleets. On leader departure transfer leadership to the earliest remaining member, or close an empty fleet.
+rule Require nearby captains for invitations and reserve no slot until acceptance. At five members refuse the sixth.
+data Evidence 1 = pages.sqlite3 / page.title=Fleets and Companies, revision 117326
+data Evidence 2 = pages.sqlite3 / page.title=Party System, revision 99957
+data Begin = English wiki / Fleets and Companies  |  Records 1
+data Section = Fleets and Companies
+data [Work In Progress]
+data In Uncharted Waters there is the option to form fleets (party-system) or create/join a company (guild-system). There is also the option to add others to your friend list, send mail to offline characters, talk in various world chat channels, and to block people.
+data *School Chat
+data *World Chat
+data *Fleet
+data *Company Guide
+data **Company Colony
+data **[http://unchartedwaters.wikia.com/wiki/Company_Contribution Company Contribution]
+data **Aide Fleet
+data *Friends
+data *Mail
+data *Block Function
+data Category:Guides
+data End = English wiki / Fleets and Companies
+data Begin = English wiki / Party System  |  Records 1
+data Section = Party System
+data In uncharted waters online you can form a fleet / party. The maximum members a fleet can have are five.
+data There are two roles in a fleet.
+data Admiral:
+data *The fleet leader.
+data *The one who manages the fleet.
+data *The one who created the fleet.
+data Member:
+data *Member of the fleet.
+data Forming a fleet:
+data First you need to have at least two members. Double click the target player who you wish to invite.
+data Then a new mini window will pop up under the player. Simply click “Invite to party “then that
+data player will receive a confirmation asking for a party. (The notice is located in the upper right. It's a bell icon)
+data The invited player will just have to click the bell icon to accept the invitation. Congratulations! you
+data formed a fleet! To invite another player...do the same thing you did when you first invite the first member.
+data You can invite four members. That makes it five including you, The admiral.
+data Important Fleet Notes:
+data You can pass the Admiral position to one of your members if you wish to.
+data On the event that the Admiral gets disconnected the Admiral position is automatically passed on the first fleet member you invited.
+data Members can auto follow the admiral while at sea. Click on the admiral's logo on your map (lower right).You can only use this command if you are a member and if your admiral is visible on your map.
+data Sea battle quests can only easily be finished if you team up to defeat the enemy with your fleet
+data You can invite party members in sea, landing points or town.
+data You can not invite a player who's not around you.
+data Members share trading skill and language skills if he stick around you
+data You can get bonus fame when another member report completed quest if they are near you. Bonus fame is 40% of what the member recieves. However bonus fame decreases in incraments if your total level difference between him is more than five.
+data Category:Guides
+data End = English wiki / Party System
+ref [1] artifacts.020.fleets/artifact.00117.server.fleet.membership.txt | English wiki / Fleets and Companies / page.title=Fleets and Companies, revision 117326
+ref [2] artifacts.020.fleets/artifact.00117.server.fleet.membership.txt | English wiki / Party System / page.title=Party System, revision 99957
+test Membership_should_join_fleet_when_invitation_is_accepted
+test Membership_should_refuse_second_fleet_when_already_enrolled
+test Membership_should_transfer_leadership_when_leader_leaves
+test Membership_should_refuse_sixth_member_when_fleet_is_full

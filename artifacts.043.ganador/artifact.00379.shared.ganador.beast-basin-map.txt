@@ -1,0 +1,9 @@
+title Beast Basin battle map
+status undone
+depends server.competition.ganador-mission
+identity 00379 shared.ganador.beast-basin-map
+rule Use this Sailing Era open-water chart for Leviathan, Burning Leviathan, Frozen Leviathan, Cetus and Azure Cetus. For each offer place its beast 80 m east of the leader. Leave both flanks open for evasive turns.
+data Beast Basin = 180 x 150 m | P (42.5,75) | B (122.5,75) | open water with room to turn on either side of the beast | one target for all three Leviathan and both Cetus offers
+test GanadorChart_should_spawn_one_target_without_escorts_when_any_beast_basin_offer_opens
+test GanadorBeastBasin_should_place_selected_beast_80_metres_east_when_chart_loads
+test GanadorBeastBasin_should_leave_both_flanks_open_when_fleet_enters

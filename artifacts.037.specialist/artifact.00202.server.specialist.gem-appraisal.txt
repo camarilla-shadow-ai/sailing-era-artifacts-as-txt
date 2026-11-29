@@ -1,0 +1,10 @@
+title Gem appraisal
+status undone
+depends server.specialist.gold-appraisal
+identity 00202 server.specialist.gem-appraisal
+fact After unlocking gold excavation the guide opens Kimberley gemstone excavation and appraisal in Luanda. [1]
+rule At Kimberley require the prior gold access flag to excavate a gemstone. Bind its size and identity to the find. At Luanda redeem that find under the gem appraisal table only.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 29
+ref [1] artifacts.031.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 29
+test GemAppraisal_should_unlock_gem_dig_when_gold_access_exists
+test GemAppraisal_should_refuse_redemption_when_presented_to_gold_appraiser

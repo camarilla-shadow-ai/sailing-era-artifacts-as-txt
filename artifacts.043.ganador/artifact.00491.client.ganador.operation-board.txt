@@ -1,0 +1,34 @@
+title Ganador command board
+status undone
+depends server.ganador.workshop, client.combat.encounter-view, server.competition.boss-rush, server.competition.urgent-operation, shared.ganador.operation-types, server.ganador.support-roster
+identity 00491 client.ganador.operation-board
+fact The original command center officer handles opponent selection and operation planning. [1]
+fact The extracted historical-person index gives portraits for Hayreddin, Drake and Santa Cruz. The port reference shows the Ganador Transport control. [2] [3]
+fact The ship index supplies menu icons for each featured flagship. Hayreddin also has an extracted character model. [4] [5]
+rule Ganador Transport opens headquarters on the Battles tab. One board lists available battles first and shows the era or preparation missing for locked rows. Selecting an offer keeps the list in place and previews its chart, flagship or beast, escort hulls and counts, target behaviour, entry cost and exact per-captain payout. Group the five named beast offers under Sea of Wonders. Show each variant's attack cue, salvage and expedition credit exclusion. Carry the selected variant through the briefing, launch and result.
+rule From the preview choose Sail solo or Form fleet. Show joinable operations alongside the battle list. Join opens the same briefing with the leader, open berths and each captain's ready state. The fleet leader can launch when all members are ready and the server accepts preparations. Sail solo marks the leader ready and submits the same launch with one participant. Preserve the briefing and show the server's reason if launch fails.
+rule From either solo or fleet briefing open Companions. Show the contract price or ownership, equipped support ships, every owned aide and its duty. Let each captain bring all available aides or select names, preview watch order, then return to the same offer. Show human berths and supporting ships separately.
+rule Keep Workshop accessible beside Battles. From a result show what was earned. Open Workshop on the matching material, or Return to battles on the last selected offer. For a defeat or withdrawal display the result and zero salvage. Use shared.ganador.operation-types for historical operation briefings and any guest, recommended or event conditions. Urgent and Boss Rush briefings display their configured modifiers or ordered enemies when those operations are offered.
+data Flagship art references = Spanish Galleon (121) uses block-00773.png, Heavy Galleass (135) uses block-00779.png and Golden Hind (319) uses block-00819.png under resources.uwo-extracted/groups/images/sc/4035df64cf565f203ca8/.
+data Battles preview example = Francis Drake | Golden Hind + 2 Light Galleons | Spiral Reach | turns beam-on before firing | leader pays 20 certificates | victory gives each surviving participant 5 Broken Cannon
+data Battles preview example = Leviathan | Sea of Wonders | Beast Basin | evade the marked water | free entry | victory gives each surviving participant 1 Ripped Sails | expedition progress and first-victory prizes require the wonder route
+ref [1] https://www.gamecity.ne.jp/dol/2nd_age/chapter1_4.htm | Ganador, planning an operation at headquarters
+ref [2] resources.uwo-extracted/environment/named-portraits.tsv | historical_person rows 1, 3 and 42, PNG blocks 04963, 04965 and 05000 in groups/images/sc/4035df64cf565f203ca8
+ref [3] resources.fandom/originals/Going_to_Ganador.png | pages.sqlite3, Ganador revision 113627, port transport control highlighted
+ref [4] resources.uwo-extracted/browse/ships-by-id.tsv | ship IDs 121, 135 and 319, extracted image paths
+ref [5] resources.uwo-extracted/models/named-characters/108_hayreddin.glb | named-characters/parts.tsv, rig 108_hayreddin, rig entry 8
+test GanadorBoard_should_show_escorts_cost_and_salvage_when_drake_is_selected
+test GanadorBoard_should_show_one_sail_and_route_credit_exclusion_when_leviathan_is_selected
+test GanadorBoard_should_show_three_leviathans_and_two_cetuses_when_battles_open
+test GanadorBoard_should_keep_azure_variant_when_captain_launches_from_its_briefing
+test GanadorBoard_should_show_missing_era_when_locked_offer_is_selected
+test GanadorBoard_should_request_one_captain_launch_when_sail_solo_is_selected
+test GanadorBoard_should_disable_fleet_launch_when_one_member_is_unready
+test GanadorBoard_should_preserve_briefing_when_server_refuses_launch
+test GanadorBoard_should_focus_sailmaker_when_workshop_opens_from_leviathan_result
+test GanadorBoard_should_restore_selected_offer_when_returning_to_battles
+test GanadorBoard_should_show_zero_salvage_when_fleet_withdraws
+test GanadorBoard_should_show_modifiers_when_urgent_offer_is_selected
+test GanadorBoard_should_show_ordered_enemies_when_boss_rush_is_selected
+test GanadorBoard_should_offer_companions_when_solo_or_fleet_briefing_opens
+test GanadorBoard_should_show_busy_duty_when_owned_aide_is_unavailable
