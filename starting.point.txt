@@ -2,46 +2,46 @@ SAILING ERA | ARTIFACT AUTHORING AND REVIEW
 
 Use this guide for every run that creates, edits, extends or checks Sailing Era artifacts.
 The request in the current thread sets the research scope. Start at artifacts.index.txt.
-It lists the owning specifications for 47 numbered topic groups. Each owner explains a
+It lists the owning specifications for 55 numbered topic groups. Each owner explains a
 behavior, its facts, its rules and its tests. Its named companion files supply the records. For a port's ship offers, start
 with artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt. For a hull's build locations, start
 with artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt.
 For scheduled passenger liners, timetables and boarding rules, start with
-artifacts.044.passenger-liners/artifact.00235.server.travel.passenger-liner.txt.
+artifacts.047.passenger-liners/artifact.00235.server.travel.passenger-liner.txt.
 For NPC fleets at sea, start with
-artifacts.045.npc-fleets/artifact.00493.shared.catalog.npc-fleets.resource-index.txt.
-Group 045 owns sea NPC fleet records, regional spawning and Seize Cargo. Find a fleet
+artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.resource-index.txt.
+Group 048 owns sea NPC fleet records, regional spawning and Seize Cargo. Find a fleet
 by name or a recipe book by title. Each source variant has its own file with its waters,
 ship count, known hull sizes, conditions and rewards. Read the two lines below the fleet name
 for NPC combat level and player level for ambush. The Appearance area line below the levels names the waters to search, even when coordinates
 are unknown. Each fleet entry in the resource index also gives its area. Chart X/Y, sea boundaries
 and the Sailing Era placement follow in each fleet file. Find the chart convention and reported sightings at
-artifacts.045.npc-fleets/artifact.00493.shared.catalog.npc-fleets.position-index.txt.
+artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.position-index.txt.
 Look up hidden and rare fleets at
-artifacts.045.npc-fleets/artifact.00493.shared.catalog.npc-fleets.encounter-index.txt.
+artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.encounter-index.txt.
 To find every recorded direct plunder source for an item, open
-artifacts.045.npc-fleets/artifact.00493.shared.catalog.npc-fleets.plunder-index.txt.
+artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.plunder-index.txt.
 For fleets moving between ports, start with
-artifacts.046.fleets-underway/artifact.00495.shared.catalog.fleet-routes.resource-index.txt.
-Group 046 lists NPC names, fleet nationalities, reported calls, passages, loops and uncertain destinations by captain.
+artifacts.049.fleets-underway/artifact.00495.shared.catalog.fleet-routes.resource-index.txt.
+Group 049 lists NPC names, fleet nationalities, reported calls, passages, loops and uncertain destinations by captain.
 For the ship types, speeds, departure and arrival ports, sailing times and repeat intervals of all 483 named Nojoy fleets, open
-artifacts.046.fleets-underway/artifact.00496.server.encounter.fleet-passage.sailing-schedules.txt.
+artifacts.049.fleets-underway/artifact.00496.server.encounter.fleet-passage.sailing-schedules.txt.
 For the eight company aide fleets, their ship types, speeds and port-by-port timetables, open
-artifacts.046.fleets-underway/artifact.00498.server.encounter.aide-fleet-at-sea.regional-routes.txt.
+artifacts.049.fleets-underway/artifact.00498.server.encounter.aide-fleet-at-sea.regional-routes.txt.
 For dispatched aide NPC names and personal nationalities, open
-artifacts.046.fleets-underway/artifact.00498.server.encounter.aide-fleet-at-sea.aide-nationalities.txt.
+artifacts.049.fleets-underway/artifact.00498.server.encounter.aide-fleet-at-sea.aide-nationalities.txt.
 For aide greeting conditions, open
-artifacts.046.fleets-underway/artifact.00498.server.encounter.aide-fleet-at-sea.txt.
+artifacts.049.fleets-underway/artifact.00498.server.encounter.aide-fleet-at-sea.txt.
 For incoming hidden fleets by waters and player level, open
-artifacts.046.fleets-underway/artifact.00497.server.encounter.hidden-ambush.waters.txt.
+artifacts.049.fleets-underway/artifact.00497.server.encounter.hidden-ambush.waters.txt.
 For the Lookout aide command against a visible NPC, open
-artifacts.046.fleets-underway/artifact.00499.server.encounter.aide-ambush.txt.
-For Ganador start in artifacts.043.ganador/. Open artifact.00448.shared.ganador.operation-types.txt
+artifacts.049.fleets-underway/artifact.00499.server.encounter.aide-ambush.txt.
+For Ganador start in artifacts.046.ganador/. Open artifact.00448.shared.ganador.operation-types.txt
 for mode coverage and outstanding content. Open artifact.00488.server.ganador.boss-roster.txt
 for flagship fleets and the five Sea of Wonders bosses, artifact.00487.shared.ganador.battle-maps.txt for the directory of individual map specifications and tests,
 artifact.00449.server.ganador.support-roster.txt for buying a companion and bringing aides,
 and artifact.00491.client.ganador.operation-board.txt for the menu and workshop entry.
-For Battle Campaign (BC), another core content group, start in artifacts.047.battle-campaign/.
+For Battle Campaign (BC), another core content group, start in artifacts.050.battle-campaign/.
 Open artifact.00190.server.competition.battle-campaign.txt for protected PvP and outstanding
 content, and artifact.00375.server.competition.campaign-side.txt for transport side selection.
 For the five battlefield names and original playable layouts open artifact.00500.shared.bc.battlefields.txt.
@@ -92,7 +92,7 @@ Career level-cap releases are under artifacts.009.characters/ at artifact 00333 
 coverage companion: separate adventure, trade and battle routes, start actors, requirements,
 edition conflicts and releases documented through cap 97. Do not mix the English 75-cap
 ladder with the Japanese 77-cap ladder or silently restore superseded requirements.
-Treasure Hunting is its own subsystem in artifacts.040.treasure-hunting/. Start at artifact
+Treasure Hunting is its own subsystem in artifacts.043.treasure-hunting/. Start at artifact
 00312 and its coverage companion for themes, relics, ranked pieces and quest links. Theme
 selection, piece acquisition, combination, fleet contribution and relic quest settlement
 have separate owners. Some relics unlock places and further episodes; inventory possession,
@@ -109,6 +109,65 @@ defines 22 verification cases, multiplayer and storage checks, and observed play
 The source-to-authored mappings, actual recipes, world placements and balanced rewards still
 need content work. Named scenarios are planned tests, not executed NUnit results.
 
+Memorial Albums have their own group, artifacts.051.memorial-albums. Start at artifact
+00517 and its resource-index, item-index, action-types and coverage companions. There is
+one complete specification file per theme: all 171 English client entries plus one newer
+Japanese-only theme, compared with all 169 Korean catalog rows. The Japanese selection
+contains 1261 required slots; its duplicate Dragons of Phantom Seas row is one theme.
+Each album records its checklist, known locations and actions, reporting NPC and prize.
+Missing routes, exact variants and regional reward conflicts remain explicit; these are
+undone specifications, not a claim of fully playable or complete live-server coverage.
+Item identities now use distinct catalogs: personal equipment in group 017, consumables
+052, general inventory items 054, trade goods 041, ship equipment including cannons 038,
+shipbuilding materials 034, furniture and ornaments 055, and pets 004. General skills have
+group 053, including pet support abilities. Ship skills have group 036; ship grading has
+group 037. University research and equipping remain in Academy 001 with a dedicated skill index. Open each owner's resource-index for individual named
+.txt files. Same-name source variants stay explicit inside a file. Unnamed source placeholders
+and unresolved item subtypes are counted in artifact 00698's source-coverage companion.
+Named-file coverage does not establish playable effects, acquisition routes or exact variants.
+Artifact 00518 credits the first qualifying game acquisition, not first possession:
+crafting, quests, NPC purchases and other configured awards can qualify; player purchases
+and ordinary storage transfers do not. A later valid acquisition can still register an
+item previously bought from a player. Artifact 00179 retains its stable claim identity in
+the new group. Artifact 00519 specifies the journal, and acceptance artifact 00692 covers
+the complete acquisition-to-reward journey and persistence failures.
+
+Crafting has its own existing group, artifacts.027.production. Start at
+artifact.00313.shared.catalog.production-book.craft-index.txt for individual source-specific
+crafts, or its skill-index companion for Cooking, Casting, Sewing, Handicrafts, Storage,
+Alchemy, Linguistics and Shipbuilding. Each craft records its source, requirements,
+ingredients, outcomes and item links where the source establishes them. Trade goods are
+craftable products too; follow their group 041 item files. FS materials link to 034,
+ship fittings to 038, equipment to 017, consumables to 052 and ornaments to 055.
+For every captured book or workshop source, open artifact.00438.shared.catalog.recipe-source.source-index.txt.
+Its town-index lists local purchases, workshops and commissions; access-types distinguishes
+books, town NPCs, Florence, farms, aides, colonies, alchemy, dungeon rewards and plunder.
+Dungeon book acquisition is distinct from crafting inside a dungeon. Louvre / Paris has
+an explicit evidence file: the captured sources establish ornament exhibition after
+commissioning, while a Louvre recipe menu remains unverified. Use the production-book
+item-index to trace products and ingredients back to crafts. Read crafting-coverage and
+unresolved-items before claiming completeness: separate edition records, unknown variants
+and text-only client entries are not executable recipes. Workbench artifact 00699 and
+acceptance artifact 00700 specify the source-to-craft-to-item journey; status stays undone
+until the C# server and SDL3 client pass the required tests.
+
+Ship topics are adjacent: 034 Shipbuilding (yards, materials and skill installation),
+035 Ships (named hulls, parameters and compatible-skill links), 036 Ship Skills
+(individual skill definitions and activation), 037 Ship Grading (profiles, bonuses,
+rebuilding and dismantling), and 038 Ship Equipment (cannons and other fittings).
+For the ship-skill set, open artifacts.036.ship-skills/artifact.00447.server.ship.activate-skill.resource-index.txt.
+For grading, open artifacts.037.ship-grading/artifact.00032.shared.ship.grade-profile.resource-index.txt.
+Folder numbers organize topics; existing artifact IDs and dependency priorities remain stable.
+For G0-G8 stages and exact bonus choices, use artifact 00032 g0-g8 and artifact 00033
+bonus-index, ship-index and inheritance companions in Ship Grading. The per-hull lookup
+covers 263 authored profiles. Evade Melee Battle and Direct Hit Prevention cannot be
+inherited. Source-review separates the chosen G8 profile from Japanese Hexa and records
+the complete selected se-g8-v1 calculations and remaining historical uncertainty.
+For exact equations and worked examples open artifacts.037.ship-grading/artifact.00032.shared.ship.grade-profile.calculation.txt.
+The three selected-vectors files contain all189 size/type/G0-G8 combinations, with per-cell
+Korean or planner provenance. Acceleration uses the corrected2022 experiment; stageIII and
+world-unit conversion are explicit Sailing Era choices, not verified historical formulas.
+
 WHAT A REVIEWER SHOULD FIND
 Each base artifact answers one implementation question. Put the observed behavior on
 a fact line and cite the exact edition and record with a numbered ref. Put the values
@@ -122,6 +181,10 @@ controls eligibility, cover the last failing value and the first passing value. 
 the rule only displays a requirement, assert the displayed value. A test name in a
 text specification describes planned work. Record an execution result before claiming
 the implementation passed. Use end-to-end tests for interactions across running hosts.
+
+For equipment, consumables, ship equipment, furniture and pets, use the named resource
+convention below: one lookup file per displayed item name, with every known native variant
+identified inside. Do not treat the source-row count as a distinct-name count.
 
 For example, the academy specification shared.catalog.academic-subjects owns the
 Shipwreck History 1 companion. The record gives the building, nine submitted theses,

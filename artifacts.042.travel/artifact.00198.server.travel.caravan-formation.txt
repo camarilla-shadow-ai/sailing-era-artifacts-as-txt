@@ -1,0 +1,11 @@
+title Caravan formation
+status undone
+depends server.world.overland-passage
+identity 00198 server.travel.caravan-formation
+fact The caravan guide requires discovery of Xian, 100 million ducats for formation and one million for a leader. [1]
+rule At the Xian broker found a caravan only after verifying discovery and the formation fee. Hire an available leader with the separate fee. A caravan without its leader cannot depart.
+data Evidence 1 = source.22.01-edit.621c46134837.txt / Forming a Caravan, Requirements and Procedure
+data Resource artifacts.042.travel/artifact.00198.server.travel.caravan-formation.source-22-01-edit-621c46134837-txt.txt = Source 22 01 edit 621c46134837 txt (Source notes / source.22.01-edit.621c46134837.txt)
+ref [1] artifacts.042.travel/artifact.00198.server.travel.caravan-formation.txt | Source 22 01 edit 621c46134837 txt (Source notes / source.22.01-edit.621c46134837.txt) / Forming a Caravan, Requirements and Procedure
+test CaravanFormation_should_create_caravan_when_discovery_and_formation_fee_match
+test CaravanFormation_should_reject_departure_when_leader_is_missing

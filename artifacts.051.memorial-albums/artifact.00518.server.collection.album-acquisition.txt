@@ -1,0 +1,54 @@
+title Memorial Album qualifying acquisition
+status undone
+depends server.storage.unit-of-work, server.storage.command-receipt, shared.catalog.memorial-albums
+identity 00518 server.collection.album-acquisition
+term First acquisition = the first qualifying acquisition credited to a particular captain and slot, not the first inventory possession of that item
+term Acquisition receipt = a durable server-issued record of a successfully committed item-producing or item-awarding action
+term Custody transfer = moving an existing item between players or containers without a new qualifying game award
+fact Acquiring a relevant item adds its theme to Journal > Memorial Album and automatically records the item. Existing bank stock, town/sea pickups, plunder from players, bazaars, company shops and player trades do not register; private-farm withdrawals are explicitly allowed. [1]
+fact The English guide includes food, trade goods, crafting, adventures and dungeons, accepts NPC purchases and excludes player purchases and discarded player items. [2]
+fact Official July 2010 patch notes expose the reward overview after at least one collection item has been acquired and show the reporting NPC and town. [3]
+fact Official login-stamp documentation includes rewards that register in Memorial Albums; registering a login and receiving its reward are separate actions. [4]
+rule Evaluate a server acquisition receipt after the producer has validated and successfully awarded the item. Match the exact item and variant against the reviewed album membership index and its route policy; credit every matching eligible album slot once.
+rule Credit belongs to the receiving captain named by the authoritative producer. A fleet member, helper, account sibling or item sender receives no copied credit merely because another captain received an item.
+rule Register the first qualifying receipt even if the captain previously owned the same item through an excluded source. Excluded possession never marks the slot as acquired and never prevents a later valid acquisition.
+rule Validate the receipt's source family and source record, not only an inventory quantity increase. Accept configured NPC stock purchases, completed production outputs, quest rewards, generated fishing/gathering/search results, NPC loot, dungeon and shipwreck rewards, eligible exchanges and system awards. An item's presence in a catalog is not authorization for every route family.
+rule Reject player trade, bazaar, company consignment, gifts or mail from players, player plunder, discarded-item pickup, bank or household storage transfer, and ordinary login inventory scans. A player-owned shop is not an NPC stock purchase.
+rule Distinguish a generated Search find from retrieval of an item discarded on the ground or at sea. Only the configured game-generated find can qualify.
+rule Treat a private-farm withdrawal as a supported deferred production award when the server can identify the captain's farm output and its unconsumed receipt. An arbitrary storage withdrawal cannot impersonate that exception.
+rule Crafted products can qualify even when materials were obtained from another player; the product is a new item from the verified production outcome. Merely repairing, recoloring, equipping, splitting a stack, withdrawing or returning an existing item is not production credit unless a reviewed transformation explicitly creates the required distinct item.
+rule A container reward qualifies only under its configured opening/award route. Preserve container provenance and specific source exceptions; do not assume every player-bought chest or every system-delivered item is eligible. Unknown container policies remain disabled until reviewed.
+rule Save item award, receipt consumption, newly credited slots and completion transitions atomically with the producer transaction, or use a durable transactional outbox with idempotent replay. A rolled-back award leaves no album credit.
+rule Key receipt replay protection by captain, receipt ID and outcome ordinal, and slot credit by captain, album version and slot key. Replayed or concurrent delivery cannot add progress twice; identical repeated catches still occupy only one species slot.
+rule Once credited, retain the slot after sale, use, crafting consumption, loss, storage, ship fitting removal or relog. Album reporting uses acquisition history; it does not require keeping or surrendering the original checklist items. This persistence and non-consumption are explicit Sailing Era choices.
+rule Keep progress captain-scoped and durable across servers. Catalog migrations need explicit slot identity mappings; adding or changing a slot never silently erases valid historical receipts or resets a claimed prize.
+data Receipt fields = captain_id, receipt_id, outcome_ordinal, producer_id, producer_record_id, item_kind, item_id, variant_id, quantity, source_family, source_actor_kind, source_location_id, committed_at, source_profile, container_origin_if_applicable
+data Quantity condition = Positive successfully awarded quantity; zero, negative, failed or merely offered outcomes never register
+data States = Unseen; collecting; complete-unclaimed; claimed. One qualifying first entry creates collecting, or complete-unclaimed for a one-entry album. Claiming is handled by album-claim.
+data Resource artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt = Source families, exclusions and existing producer owners
+data Finish condition = The same seven Fishing Beginner entries earned through valid game receipts complete the album once; player transfers of those fish produce no progress; rollback and reconnect preserve correct history.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum, summary anchor t389a182
+ref [2] resources.fandom/pages.sqlite3 | page.title=Memorial Album, opening paragraph; captured 2026-11-26
+ref [3] https://www.gamecity.ne.jp/dol/hangame/info/news/news_1707.html | 2010-07-13 Windows 4.018 patch, Memorial Album detail display changes
+ref [4] https://www.gamecity.ne.jp/dol/age_of_revolution/chapter2_1.htm | Login stamps, reward receipt and reward types; Age of Revolution Chapter 2
+test AlbumAcquisition_should_create_theme_when_first_qualifying_item_is_awarded
+test AlbumAcquisition_should_credit_when_npc_stock_purchase_commits
+test AlbumAcquisition_should_credit_when_quest_reward_commits
+test AlbumAcquisition_should_credit_crafted_product_when_materials_were_player_bought
+test AlbumAcquisition_should_credit_when_verified_private_farm_output_is_withdrawn
+test AlbumAcquisition_should_credit_generated_find_when_search_outcome_is_configured
+test AlbumAcquisition_should_reject_when_item_is_player_discarded_pickup
+test AlbumAcquisition_should_reject_when_source_is_player_trade_bazaar_or_company_shop
+test AlbumAcquisition_should_reject_when_source_is_player_mail_gift_or_player_plunder
+test AlbumAcquisition_should_reject_when_source_is_bank_household_or_inventory_scan
+test AlbumAcquisition_should_credit_when_valid_catch_follows_excluded_player_purchase
+test AlbumAcquisition_should_credit_all_matching_albums_when_one_item_serves_multiple_themes
+test AlbumAcquisition_should_keep_one_slot_when_identical_fish_are_received_twice
+test AlbumAcquisition_should_credit_only_receiver_when_fleet_member_receives_award
+test AlbumAcquisition_should_leave_progress_unchanged_when_award_rolls_back
+test AlbumAcquisition_should_reject_when_awarded_quantity_is_zero_or_negative
+test AlbumAcquisition_should_keep_one_receipt_when_delivery_is_replayed_concurrently
+test AlbumAcquisition_should_preserve_progress_when_item_is_sold_used_or_lost
+test AlbumAcquisition_should_reject_when_container_source_policy_is_unknown
+test AlbumAcquisition_should_preserve_claimed_state_when_catalog_version_changes
+open Original server rules for every container provenance, alternate delivery route and transformation are not fully established. Review per-route exceptions; the conservative default above is a Sailing Era rule.

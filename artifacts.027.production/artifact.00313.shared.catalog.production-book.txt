@@ -7,6 +7,18 @@ fact Of 3006 Korean recipes, 2893 have neither industrial flag set and 113 have 
 rule List recipes available in the selected book, installation or NPC workshop. Show inputs, quantity and separate success, great success and failure outcomes. Preserve rank, investment and era gates.
 rule Apply individual era and access checks to all candidate recipes. Hold the 113 industrial-flagged rows for review.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule Give each source-specific craft its own text file. Identify source edition, native recipe key, access source, requirements, ingredients, every recorded outcome and linked item identities. Equal translated names do not establish equal recipes.
+rule Keep Cooking, Casting, Sewing, Handicrafts, Storage, Alchemy, Linguistics and Shipbuilding independently browsable. A multi-skill recipe appears in every applicable skill index and requires all listed ranks.
+rule Link trade goods to Trade, FS construction materials to Shipbuilding, fitted ship parts to Ship Equipment, personal equipment to Equipment, and other products to their typed catalogs. A source-native item file preserves the exact native ID even while its English client mapping remains unresolved.
+rule Keep text-only client records and incomplete recipes visible for research, with a specific missing-field explanation. Do not enable production until source access, all consumed resources, all possible outcomes, exact runtime item variants and outcome-selection configuration have been reviewed.
+rule Preserve missing quantities and uncertain values, including question marks and source zeroes. A missing quantity does not imply one; an omitted cost does not imply free; a yield range does not supply success probabilities. Header-like or unfinished historical rows remain evidence, not usable item identities.
+data Craft directory = artifacts.027.production/artifact.00313.shared.catalog.production-book.craft-index.txt
+data Source directory = artifacts.027.production/artifact.00438.shared.catalog.recipe-source.source-index.txt
+data Town directory = artifacts.027.production/artifact.00438.shared.catalog.recipe-source.town-index.txt
+data Ingredient and product reverse lookup = artifacts.027.production/artifact.00313.shared.catalog.production-book.item-index.txt
+data Unresolved item references = artifacts.027.production/artifact.00313.shared.catalog.production-book.unresolved-items.txt
+data Coverage and publication limits = artifacts.027.production/artifact.00313.shared.catalog.production-book.crafting-coverage.txt
+data Skill directory = artifacts.027.production/artifact.00313.shared.catalog.production-book.skill-index.txt
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = recipe.jsonl / English block 4, recipe, all rows, native key at array offset 0, 3458 records, native IDs 1 to 3458
 data Evidence 2 = experiment_furnace.jsonl / English block 4, experiment_furnace, all rows, native key at array offset 0, 19 records, native IDs 1 to 19
@@ -54,3 +66,11 @@ ref [5] artifacts.027.production/artifact.00313.shared.catalog.production-book.t
 ref [6] artifacts.027.production/artifact.00313.shared.catalog.production-book.recipe-books.nojoy.txt | Recipe books (Nojoy / recipebook) / Korean Nojoy, recipebook, all rows, key=id, 532 records, native IDs 9376 to 3620888
 ref [7] artifacts.027.production/artifact.00313.shared.catalog.production-book.transmutation.nojoy.txt | Transmutation (Nojoy / transmutation) / Korean Nojoy, transmutation, all rows, key=id, 235 records, native IDs 729410 to 3924962
 test ProductionBook_should_exclude_industrial_recipes_when_loading_sailing_era_book
+test ProductionBook_should_find_flour_in_trade_when_reading_milling_recipe
+test ProductionBook_should_link_shipbuilding_material_when_product_is_processed_lumber
+test ProductionBook_should_keep_two_sources_when_same_product_has_book_and_npc_recipes
+test ProductionBook_should_preserve_all_outcomes_when_native_recipe_records_failure_success_and_great_success
+test ProductionBook_should_require_both_skills_when_fs_hull_requires_handicrafts_and_shipbuilding
+test ProductionBook_should_block_runtime_publication_when_quantity_or_item_variant_is_unknown
+test ProductionBook_should_keep_native_ids_distinct_when_translated_names_match
+open Complete the explicitly listed item mappings and source-text-only execution fields before claiming playable coverage. Individual file coverage is not runtime implementation or proof of exhaustive current UWO content.

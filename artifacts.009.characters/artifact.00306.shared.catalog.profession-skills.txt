@@ -1,4 +1,4 @@
-title Jobs and skills
+title Jobs and profession requirements
 status undone
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00306 shared.catalog.profession-skills
@@ -6,6 +6,7 @@ fact The US English client profession table contains 95 records. [1]
 rule Show the requirements for one profession, permit, title or skill from its own record and the linked nation. Preserve choices and cumulative prerequisites as distinct expressions.
 rule A missing fame requirement cannot become a numeric zero requirement; keep the source field unknown pending review.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+data Catalog Skills = artifacts.053.skills/artifact.00694.shared.catalog.skills.txt | Named records now belong to this separate catalog
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Start here = Job requirements and favoured skills gives named levels, endorsements and costs. English skill costs, levels and effects gives requirements and behaviour. US client and Korean Nojoy records below retain edition-specific fields and IDs.
 data Evidence 1 = profession.jsonl / English block 4, profession, all rows, native key at array offset 0, 95 records, native IDs 1 to 95
@@ -49,15 +50,15 @@ data Text = Because all ports around the base of St. Petersburg are frozen over,
 data End = Countries (US client / country)
 data Part artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.certificate.nojoy.txt = Job endorsements (Nojoy / certificate)  |  70 records  |  1881 The adventurer's register through 3376055 Military recommendation office
 data Part artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.port-entry-permits.nojoy.txt = Port entry permits (Nojoy / portpermit)  |  26 records  |  354399 The North Sea through 354724 Western Canada
-data Part artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.skill.nojoy.txt = Skills (Nojoy / skill)  |  466 records  |  2270 Archaeology through 3799827 Return of the return permit
-data Part artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.skill-refinement-effects.nojoy.txt = Skill refinement effects (Nojoy / skillrefinementeffect)  |  43 records  |  67422 Reduced activeness through 3700866 Phosphorus
+data Part artifacts.053.skills/artifact.00694.shared.catalog.skills.skill.nojoy.txt = Skills (Nojoy / skill)  |  466 records  |  2270 Archaeology through 3799827 Return of the return permit
+data Part artifacts.053.skills/artifact.00694.shared.catalog.skills.skill-refinement-effects.nojoy.txt = Skill refinement effects (Nojoy / skillrefinementeffect)  |  43 records  |  67422 Reduced activeness through 3700866 Phosphorus
 data Part artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.title.nojoy.txt = Titles (Nojoy / title)  |  99 records  |  1935 Cooking Master through 3702988 A sailor who knows everything
 data Part artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.pirate-title.english-client.txt = Pirate title (US client / pirate_title)  |  10 records  |  201 Toradore through 210 Sancion
 data Part artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.rank.english-client.txt = Court ranks (US client / rank)  |  28 records  |  1 Voyager through 28 Archduke
 data Part artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.stage-title.english-client.txt = Stage titles (US client / stage_title)  |  16 records  |  1 Deck Swabber through 16 Legend
 data Part artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.title.english-client.txt = Titles (US client / title)  |  92 records  |  0 No Title through 91 The All-Knowing Voyager
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
-data Resource index artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.resource-index.txt = 1346 named files in alphabetical order
+data Resource index artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.resource-index.txt = 104 named and source files in alphabetical order
 ref [1] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.resource-index.txt | Professions (US client / profession) / English block 4, profession, all rows, native key at array offset 0, 95 records, native IDs 1 to 95
 ref [2] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.resource-index.txt | Skills (US client / skill) / English block 4, skill, all rows, native key at array offset 0, 1499 records, native IDs 1 to 6419
 ref [3] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.rank.english-client.txt | Court ranks (US client / rank) / English block 4, rank, all rows, native key at array offset 0, 28 records, native IDs 1 to 28
@@ -66,8 +67,8 @@ ref [5] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills
 ref [6] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.stage-title.english-client.txt | Stage titles (US client / stage_title) / English block 4, stage_title, all rows, native key at array offset 0, 16 records, native IDs 1 to 16
 ref [7] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.pirate-title.english-client.txt | Pirate title (US client / pirate_title) / English block 4, pirate_title, all rows, native key at array offset 0, 10 records, native IDs 201 to 210
 ref [8] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.resource-index.txt | Jobs (Nojoy / job) / Korean Nojoy, job, all rows, key=id, 91 records, native IDs 2458 to 3376706
-ref [9] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.skill.nojoy.txt | Skills (Nojoy / skill) / Korean Nojoy, skill, all rows, key=id, 466 records, native IDs 2270 to 3799827
-ref [10] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.skill-refinement-effects.nojoy.txt | Skill refinement effects (Nojoy / skillrefinementeffect) / Korean Nojoy, skillrefinementeffect, all rows, key=id, 43 records, native IDs 67422 to 3700866
+ref [9] artifacts.053.skills/artifact.00694.shared.catalog.skills.skill.nojoy.txt | Skills (Nojoy / skill) / Korean Nojoy, skill, all rows, key=id, 466 records, native IDs 2270 to 3799827
+ref [10] artifacts.053.skills/artifact.00694.shared.catalog.skills.skill-refinement-effects.nojoy.txt | Skill refinement effects (Nojoy / skillrefinementeffect) / Korean Nojoy, skillrefinementeffect, all rows, key=id, 43 records, native IDs 67422 to 3700866
 ref [11] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.nations.txt | Nations (Nojoy / nation) / Korean Nojoy, nation, all rows, key=id, 11 records, native IDs 2061 to 61479
 ref [12] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.title.nojoy.txt | Titles (Nojoy / title) / Korean Nojoy, title, all rows, key=id, 99 records, native IDs 1935 to 3702988
 ref [13] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.court-ranks.txt | Court ranks (Nojoy / courtrank) / Korean Nojoy, courtrank, all rows, key=id, 28 records, native IDs 2001 to 2059

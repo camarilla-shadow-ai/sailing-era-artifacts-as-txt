@@ -1,0 +1,20 @@
+title Railway investment
+status undone
+depends server.travel.rail-passage, server.bank.transfer-funds
+identity 00388 server.trade.railway-investment
+fact Rail investment is once per day on the home world. The four-day rail event blocks investment. [1]
+fact Transportable goods is a rail investment benefit. [2]
+rule At a participating station accept one paid investment per captain and home-world day. Resolve the selected company's unlocked benefit from its own threshold schedule. Refuse a closed event day before debiting.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=TranscontinentalRailroad, #CompanyandInvestment
+data Evidence 2 = railway_investment.jsonl / English block 4, record 2
+data Evidence 3 = source.08.01-edit.788fa846f645.xlsx / Railway(1. ECI X), E2:F2, investment closure on first day
+data Resource artifacts.041.trade/artifact.00388.server.trade.railway-investment.transcontinentalrailroad-source-notes.txt = Japanese wiki / TranscontinentalRailroad
+data Resource artifacts.041.trade/artifact.00388.server.trade.railway-investment.railway-1-eci-x.txt = Railway(1. ECI X) (source.08.01 worksheet / Railway(1. ECI X))
+data Resource artifacts.041.trade/artifact.00388.server.trade.railway-investment.railway-2-1-start-1201.txt = Railway(2.1 Start 1201) (source.08.01 worksheet / Railway(2.1 Start 1201))
+data Resource artifacts.041.trade/artifact.00388.server.trade.railway-investment.railway-2-2-start-1128.txt = Railway(2.2 Start 1128) (source.08.01 worksheet / Railway(2.2 Start 1128))
+ref [1] artifacts.041.trade/artifact.00388.server.trade.railway-investment.transcontinentalrailroad-source-notes.txt | Japanese wiki / TranscontinentalRailroad / page.title=TranscontinentalRailroad, #CompanyandInvestment
+ref [2] artifacts.042.travel/artifact.00324.shared.catalog.passage-services.txt | Railway investment (US client / railway_investment) / English block 4, record 2
+ref [3] artifacts.041.trade/artifact.00388.server.trade.railway-investment.txt | Railway(1. ECI X) (source.08.01 worksheet / Railway(1. ECI X)) / Railway(1. ECI X), E2:F2, investment closure on first day
+test RailwayInvestment_should_reject_second_investment_when_day_matches
+test RailwayInvestment_should_preserve_deposit_when_rail_event_closes_investment

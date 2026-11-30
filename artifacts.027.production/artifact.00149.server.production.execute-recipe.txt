@@ -7,6 +7,17 @@ fact Cooking recipe 10227 mills one wheat into one flour on failure, two on succ
 fact The English and Japanese recipe lists give a one-to-three flour yield. [3] [4]
 rule At an eligible production station require the recipe, all access conditions and all input quantities. On confirmation consume inputs and configured costs and publish just the selected documented outcome. Preserve inventory on validation failure.
 rule For milling, settle one wheat against exactly one of the three documented output counts. Drive the outcome selector explicitly in the acceptance fixture.
+rule A Sailing Era craft request carries an authenticated character, request ID, reviewed recipe version, source access identity and positive integer batch count. The server resolves ingredients, outputs, costs and requirements from its catalog; client-submitted names, prices or output IDs never determine settlement.
+rule Validate each skill rank, book possession or explicit memorized entitlement, station actor and interaction range, location, era, investment, development, title, contribution, farm or aide assignment and installation requirements applicable to the selected source. Portable production can use land or sea access only where that reviewed source permits it. Unrecorded source gates block publication, rather than passing as zero.
+rule Match native item variants to reviewed runtime identities before execution. Trade goods consume and occupy cargo capacity; inventory equipment, consumables, furniture and FS materials follow their own configured storage rules. Never use a same-name item as an implicit substitute.
+rule For one confirmed batch, validate total inputs, currency, vigor and contribution with checked arithmetic, reserve capacity for every possible configured result, and settle the entire batch in one storage transaction. If any ingredient, cost, capacity, source entitlement or configuration fails, consume nothing and return the failing requirement. A batch that cannot fit wholly is rejected without silently reducing its count.
+rule Select outcomes on the authoritative server using the reviewed versioned outcome policy. Record the actual output quantities, item instances and all consumed resources in the same durable production receipt. A production failure outcome may still yield a documented item; a validation failure never consumes resources.
+rule Lock or conditionally update all consumed stacks, cards, currencies and capacity reservations in the unit of work. Two simultaneous requests cannot consume the same final ingredient. If a resource changes after preview, revalidate at commit and reject without partial effects.
+rule Replaying a committed request ID returns the existing receipt without consuming resources, selecting another outcome or granting items again. Reusing that ID with different recipe, source, version or batch data returns a request-conflict error. A failed transaction may be retried without duplicate settlement.
+rule Emit item-acquisition notifications from the committed receipt through a durable outbox. Include recipe version, source, actual product variant, quantity, result category and receipt identity. Album credit, skill progress and quest progress each deduplicate by receipt and product event. A disconnect after commit must not lose the receipt or duplicate credit.
+data Catalog navigation = artifacts.027.production/artifact.00313.shared.catalog.production-book.craft-index.txt
+data Source access navigation = artifacts.027.production/artifact.00438.shared.catalog.recipe-source.source-index.txt
+data Album acquisition contract = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / recipe.id=9426, recipe_book_id,required_Skill,ingredients,success,consumption_contribution
 data Evidence 2 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / recipe.id=10227, required_Skill,ingredients,success,greatsuccess,failure
@@ -66,3 +77,16 @@ test ExecuteRecipe_should_preserve_inputs_when_third_ingredient_is_short
 test ExecuteRecipe_should_grant_one_flour_when_milling_fails
 test ExecuteRecipe_should_grant_two_flour_when_milling_succeeds
 test ExecuteRecipe_should_grant_three_flour_when_milling_greatly_succeeds
+test ExecuteRecipe_should_preserve_all_resources_when_output_capacity_is_insufficient
+test ExecuteRecipe_should_reject_wrong_station_when_recipe_is_fixed_to_another_actor
+test ExecuteRecipe_should_reject_missing_book_when_no_memorized_entitlement_exists
+test ExecuteRecipe_should_reject_rank_nine_when_second_skill_requires_ten
+test ExecuteRecipe_should_reject_unknown_item_variant_when_names_match
+test ExecuteRecipe_should_reject_batch_zero_when_confirming_production
+test ExecuteRecipe_should_reject_overflow_when_batch_cost_exceeds_integer_range
+test ExecuteRecipe_should_commit_once_when_two_requests_compete_for_last_ingredient
+test ExecuteRecipe_should_return_original_receipt_when_committed_request_is_replayed
+test ExecuteRecipe_should_reject_request_conflict_when_id_is_reused_with_different_batch
+test ExecuteRecipe_should_restore_all_inputs_when_transaction_rolls_back
+test ExecuteRecipe_should_deliver_acquisition_once_when_outbox_event_is_retried
+open Execute these cases in the C# server and storage implementation before marking done. Source outcome probabilities and exact runtime item mappings remain separate reviewed configuration requirements.

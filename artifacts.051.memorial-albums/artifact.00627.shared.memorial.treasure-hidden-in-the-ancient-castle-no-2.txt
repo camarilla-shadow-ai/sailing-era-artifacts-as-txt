@@ -1,0 +1,50 @@
+title Memorial Album: Treasure Hidden in the Ancient Castle (No.2)
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00627 shared.memorial.treasure-hidden-in-the-ancient-castle-no-2
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 10 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 108 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 251056 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 10 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:108
+data English client ID = 108
+data Description = A record of treasures buried in the dungeon of the Azuchi Castle.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = dungeon
+data Where and how = Azuchi Castle: male and female Kosode from floor 7; Montsuki Haori & Hakama from floor 14; Folded Eboshi and Kanzashi from floor 13; Straw Sandals from floor 3. Iron Helmet of Martial Artist: small upper hidden room. Longbow: small middle hidden room. Nanban Goods Catalogue: deep hidden room. Crested Indigo Haori Hakama: small deep hidden room.
+data Report to = William Adams / (Nagasaki)
+data Reward = Far East Voyage Record
+data Reward item catalog = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.far-east-voyage-record.txt | Candidate selectors equipment 517310
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.051.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 10
+data Slot 01 = Short-sleeved Kimono (male) | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.short-sleeved-kimono-male.txt | Client candidate selectors equipment 40000; equipment 40001; equipment 40002; equipment 40003; equipment 40004; equipment 40005; equipment 40006; equipment 40100; equipment 40101; equipment 40102; equipment 40103; equipment 40104; equipment 40105; equipment 40106
+data Slot 02 = Short-sleeved Kimono (female) | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.short-sleeved-kimono-female.txt | Client candidate selectors equipment 40000; equipment 40001; equipment 40002; equipment 40003; equipment 40004; equipment 40005; equipment 40006; equipment 40100; equipment 40101; equipment 40102; equipment 40103; equipment 40104; equipment 40105; equipment 40106
+data Slot 03 = Montsuki Haori & Hakama | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.montsuki-haori-hakama.txt | Client candidate selectors equipment 40200; equipment 40201; equipment 40202; equipment 40203; equipment 40205; equipment 40206; equipment 40207; equipment 40209; equipment 40213; equipment 40214
+data Slot 04 = Folded Eboshi | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.folded-eboshi.txt | Client candidate selectors equipment 140000; equipment 140001; equipment 140002; equipment 140003; equipment 140005; equipment 140006
+data Slot 05 = Kanzashi | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.kanzashi.txt | Client candidate selectors equipment 140100; equipment 140101; equipment 140102; equipment 140103; equipment 140105; equipment 140106
+data Slot 06 = Straw Sandals | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.straw-sandals.txt | Client candidate selectors equipment 240000; equipment 240001; equipment 240002; equipment 240003; equipment 240004; equipment 240005
+data Slot 07 = Iron Helmet of Martial Artist | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.iron-helmet-of-martial-artist.txt | Client candidate selectors equipment 141604
+data Slot 08 = Daikyu | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.daikyu.txt | Client candidate selectors equipment 409804
+data Slot 09 = Nanban Goods Catalogue | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.nanban-goods-catalogue.txt | Client candidate selectors equipment 518720
+data Slot 10 = Crested Indigo Haori Hakama | Kind Item class not resolved | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.crested-indigo-haori-hakama.txt | Client candidate selectors unresolved; retain Japanese source page, row and slot
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 251056 | Required entries 10 | Reward NPC 18989 | Reward item 460374
+data Korean item IDs = 7895, 7850, 307977, 310964, 458957, 308197, 7896, 7979, 7839, 7844
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/Item2, wikitext line 29; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 108; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=251056; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 251056
+ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum108_should_display_10_required_slots_when_selected
+test MemorialAlbum108_should_remain_incomplete_when_only_9_distinct_slots_have_qualifying_credit
+test MemorialAlbum108_should_offer_named_reward_when_all_10_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum108_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum108_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

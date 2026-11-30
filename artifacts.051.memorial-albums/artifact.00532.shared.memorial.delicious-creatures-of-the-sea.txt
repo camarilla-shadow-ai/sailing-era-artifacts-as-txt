@@ -1,0 +1,63 @@
+title Memorial Album: Delicious Creatures of the Sea
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00532 shared.memorial.delicious-creatures-of-the-sea
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 10 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 13 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 24772 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 10 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:13
+data English client ID = 13
+data Description = A record of fish with particularly delicate flavours.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = fishing
+data Where and how = Catch the ten fish. Pike Conger is reported from town fishing in Sakai. The Korean comparison below supplies additional species-specific waters.
+data Report to = Mercator / (Amsterdam)
+data Reward = Expert Fisherman's Cooking Accessory Fishing +1 Cooking +1 Durability 20 / Use effect: Cooking Skill Enhancement(+5)
+data Reward item catalog = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.expert-fishermans-cooking.txt | Candidate selectors equipment 513302
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.051.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 10
+data Slot 01 = Spanish Mackerel | Kind Trade good | Item catalog artifacts.041.trade/artifact.00305.shared.catalog.market-stock.spanish-mackerel.txt | Client candidate selectors trade_good 1601002
+data Slot 02 = Tuna | Kind Trade good | Item catalog artifacts.041.trade/artifact.00305.shared.catalog.market-stock.tuna.txt | Client candidate selectors trade_good 1601001
+data Slot 03 = Mackerel Tuna | Kind Trade good | Item catalog artifacts.041.trade/artifact.00305.shared.catalog.market-stock.mackerel-tuna.txt | Client candidate selectors trade_good 1601004
+data Slot 04 = Bonito | Kind Trade good | Item catalog artifacts.041.trade/artifact.00305.shared.catalog.market-stock.bonito.txt | Client candidate selectors trade_good 1601000
+data Slot 05 = Sole | Kind Trade good | Item catalog artifacts.041.trade/artifact.00305.shared.catalog.market-stock.sole.txt | Client candidate selectors trade_good 1601049
+data Slot 06 = Eel | Kind Trade good | Item catalog artifacts.041.trade/artifact.00305.shared.catalog.market-stock.eel.txt | Client candidate selectors trade_good 1601014
+data Slot 07 = Amberjack | Kind Trade good | Item catalog artifacts.041.trade/artifact.00305.shared.catalog.market-stock.amberjack.txt | Client candidate selectors trade_good 1601041
+data Slot 08 = John Dory | Kind Trade good | Item catalog artifacts.041.trade/artifact.00305.shared.catalog.market-stock.john-dory.txt | Client candidate selectors trade_good 1601021
+data Slot 09 = Salmon | Kind Trade good | Item catalog artifacts.041.trade/artifact.00305.shared.catalog.market-stock.salmon.txt | Client candidate selectors trade_good 1601019
+data Slot 10 = Pike Conger | Kind Trade good | Item catalog artifacts.041.trade/artifact.00305.shared.catalog.market-stock.pike-conger.txt | Client candidate selectors trade_good 1601090
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 24772 | Required entries 10 | Reward NPC 18892 | Reward item 7820
+data Korean item IDs = 2794, 3065, 2815, 2880, 2823, 2889, 2836, 2846, 2853, 2871
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+data Begin = Korean comparison fishing locations | Records 10
+data Fishing source = Bonito | Madeira Offshore, Southern Caribbean or Antilles | Korean Nojoy album acquisition notes; comparison evidence [3]
+data Fishing source = Pike Conger | Town fishing in Sakai | Korean Nojoy album acquisition notes; comparison evidence [3]
+data Fishing source = Tuna | Lisbon Offshore, Madeira Offshore or Strait of Gibraltar | Korean Nojoy album acquisition notes; comparison evidence [3]
+data Fishing source = John Dory | Lisbon Offshore, Madeira Offshore or Northeast Atlantic | Korean Nojoy album acquisition notes; comparison evidence [3]
+data Fishing source = Mackerel Tuna | Madeira Offshore, North Atlantic or Gulf of Guinea | Korean Nojoy album acquisition notes; comparison evidence [3]
+data Fishing source = Eel | Northeast Atlantic, Bay of Biscay or Northern Britain | Korean Nojoy album acquisition notes; comparison evidence [3]
+data Fishing source = Spanish Mackerel | Lisbon Offshore or Madeira Offshore | Korean Nojoy album acquisition notes; comparison evidence [3]
+data Fishing source = Salmon | Northern Britain, Norwegian Sea or Baltic Sea | Korean Nojoy album acquisition notes; comparison evidence [3]
+data Fishing source = Amberjack | Lisbon Offshore, North Atlantic or Cape Agulhas Offshore | Korean Nojoy album acquisition notes; comparison evidence [3]
+data Fishing source = Sole | Northeast Atlantic, Bay of Biscay or Southern Britain | Korean Nojoy album acquisition notes; comparison evidence [3]
+data End = Korean comparison fishing locations
+data Fishing location scope = These locations are historical source observations, not guaranteed catches or Sailing Era world transforms. Species identity, skill gates and route eligibility still require review.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/TradeItem1, wikitext line 9; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 13; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=24772; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24772
+ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum013_should_display_10_required_slots_when_selected
+test MemorialAlbum013_should_remain_incomplete_when_only_9_distinct_slots_have_qualifying_credit
+test MemorialAlbum013_should_offer_named_reward_when_all_10_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum013_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum013_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

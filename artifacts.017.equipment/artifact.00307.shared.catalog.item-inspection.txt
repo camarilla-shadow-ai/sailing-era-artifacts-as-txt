@@ -1,4 +1,4 @@
-title Items and equipment
+title Personal equipment and item inspection
 status undone
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00307 shared.catalog.item-inspection
@@ -6,6 +6,12 @@ fact The US English client item table contains 5933 records. [1]
 rule Inspect a selected owned item and report its class, active use effect, equipped effect and requirements independently. An item description never authorizes an undocumented effect.
 rule English equipment 0 denotes no equipment. It must not become a purchasable object.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+data Catalog Consumables = artifacts.052.consumables/artifact.00693.shared.catalog.consumables.txt | Named records now belong to this separate catalog
+data Catalog Inventory items = artifacts.054.items/artifact.00698.shared.catalog.inventory-items.txt | Named records now belong to this separate catalog
+data Catalog Ship equipment = artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.txt | Named records now belong to this separate catalog
+data Catalog Shipbuilding materials = artifacts.034.shipbuilding/artifact.00304.shared.catalog.yard-materials.txt | Named records now belong to this separate catalog
+data Catalog Furniture and ornaments = artifacts.055.furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.txt | Named records now belong to this separate catalog
+data Catalog Pets = artifacts.004.pets/artifact.00695.shared.catalog.pets.txt | Named records now belong to this separate catalog
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = item.jsonl / English block 4, item, all rows, native key at array offset 0, 5933 records, native IDs 1200001 to 2400118
 data Evidence 2 = equipment.jsonl / English block 4, equipment, all rows, native key at array offset 0, 8835 records, native IDs 0 to 599010
@@ -65,10 +71,10 @@ data magic_attribute 18 = Wood
 data magic_attribute 19 = Boulder
 data magic_attribute 100 = None
 data End = Magic attribute (US client / magic_attribute)
-data Directory artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.consumable.nojoy.txt = Consumables (Nojoy / consumable)
-data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.consumable.nojoy[1].txt = Consumables (Nojoy / consumable)  |  987 records  |  5444 Ribbon for display through 6477 Ship exchange voucher(NO.45)
-data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.consumable.nojoy[2].txt = Consumables (Nojoy / consumable)  |  910 records  |  6478 Ship exchange voucher(NO.46) through 2299455 Adjutant of the Marine Corps(Adventure)
-data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.consumable.nojoy[3].txt = Consumables (Nojoy / consumable)  |  468 records  |  2299459 Adjutant of the Marine Corps(Trade) through 3819657 Ship exchange voucher(No.447)
+data Directory artifacts.052.consumables/artifact.00693.shared.catalog.consumables.consumable.nojoy.txt = Consumables (Nojoy / consumable)
+data Part artifacts.052.consumables/artifact.00693.shared.catalog.consumables.consumable.nojoy[1].txt = Consumables (Nojoy / consumable)  |  987 records  |  5444 Ribbon for display through 6477 Ship exchange voucher(NO.45)
+data Part artifacts.052.consumables/artifact.00693.shared.catalog.consumables.consumable.nojoy[2].txt = Consumables (Nojoy / consumable)  |  910 records  |  6478 Ship exchange voucher(NO.46) through 2299455 Adjutant of the Marine Corps(Adventure)
+data Part artifacts.052.consumables/artifact.00693.shared.catalog.consumables.consumable.nojoy[3].txt = Consumables (Nojoy / consumable)  |  468 records  |  2299459 Adjutant of the Marine Corps(Trade) through 3819657 Ship exchange voucher(No.447)
 data Directory artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.equipment.nojoy.txt = Equipment (Nojoy / equipment)
 data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.equipment.nojoy[1].txt = Equipment (Nojoy / equipment)  |  731 records  |  6582 The sword of Emperor Commodus through 7313 White-collared coat
 data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.equipment.nojoy[2].txt = Equipment (Nojoy / equipment)  |  700 records  |  7314 Seabull's wool, the tiger through 8019 Clothes from the Depression
@@ -85,19 +91,21 @@ data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.
 data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.equipment.english-client[6].txt = Equipment (US client / equipment)  |  1250 records  |  244943 * through 401304 Sextant
 data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.equipment.english-client[7].txt = Equipment (US client / equipment)  |  1250 records  |  401305 Sextant of Wisdom through 532900 Taurus Pendant
 data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.equipment.english-client[8].txt = Equipment (US client / equipment)  |  85 records  |  533000 Gemini Pendant through 599010 *
-data Directory artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.item.english-client.txt = Items (US client / item)
-data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.item.english-client[1].txt = Items (US client / item)  |  1250 records  |  1200001 Ship deed through 1503087 Silver EIB Treasure Chest
-data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.item.english-client[2].txt = Items (US client / item)  |  1250 records  |  1503088 Gold EIB Treasure Chest through 1510760 Agricultural Immigrant Recruital Paper
-data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.item.english-client[3].txt = Items (US client / item)  |  1250 records  |  1510761 Agricultural Immigrant Recruital Bond through 1561185 Knight Bag
-data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.item.english-client[4].txt = Items (US client / item)  |  1250 records  |  1561186 Special Knight Bag through 2000007 Voyager's Treasure Chest
-data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.item.english-client[5].txt = Items (US client / item)  |  933 records  |  2000008 Adventurer's Treasure Chest through 2400118 Horse (Black Brown)
+data Directory artifacts.054.items/artifact.00698.shared.catalog.inventory-items.item.english-client.txt = Items (US client / item)
+data Part artifacts.054.items/artifact.00698.shared.catalog.inventory-items.item.english-client[1].txt = Items (US client / item)  |  1250 records  |  1200001 Ship deed through 1503087 Silver EIB Treasure Chest
+data Part artifacts.054.items/artifact.00698.shared.catalog.inventory-items.item.english-client[2].txt = Items (US client / item)  |  1250 records  |  1503088 Gold EIB Treasure Chest through 1510760 Agricultural Immigrant Recruital Paper
+data Part artifacts.054.items/artifact.00698.shared.catalog.inventory-items.item.english-client[3].txt = Items (US client / item)  |  1250 records  |  1510761 Agricultural Immigrant Recruital Bond through 1561185 Knight Bag
+data Part artifacts.054.items/artifact.00698.shared.catalog.inventory-items.item.english-client[4].txt = Items (US client / item)  |  1250 records  |  1561186 Special Knight Bag through 2000007 Voyager's Treasure Chest
+data Part artifacts.054.items/artifact.00698.shared.catalog.inventory-items.item.english-client[5].txt = Items (US client / item)  |  933 records  |  2000008 Adventurer's Treasure Chest through 2400118 Horse (Black Brown)
 data Directory artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.items.gvdb.txt = Item names, categories and vendors (GVDB)
 data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.items.gvdb[1].txt = Item names, categories and vendors (GVDB)  |  1250 records  |  1 through 1250
 data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.items.gvdb[2].txt = Item names, categories and vendors (GVDB)  |  1250 records  |  1251 through 2500
 data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.items.gvdb[3].txt = Item names, categories and vendors (GVDB)  |  1250 records  |  2501 through 3750
 data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.items.gvdb[4].txt = Item names, categories and vendors (GVDB)  |  1250 records  |  3751 through 5000
 data Part artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.items.gvdb[5].txt = Item names, categories and vendors (GVDB)  |  884 records  |  5001 through 5884
-data Resource index artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.resource-index.txt = 3894 named files in alphabetical order
+data Resource index artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.resource-index.txt = 4485 named and source files in alphabetical order
+data Native crafting item directory = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.crafting-item-index.txt
+data Crafting ingredient and product routes = artifacts.027.production/artifact.00313.shared.catalog.production-book.item-index.txt
 ref [1] artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.txt | Items (US client / item) / English block 4, item, all rows, native key at array offset 0, 5933 records, native IDs 1200001 to 2400118
 ref [2] artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.txt | Equipment (US client / equipment) / English block 4, equipment, all rows, native key at array offset 0, 8835 records, native IDs 0 to 599010
 ref [3] artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.txt | Item major category (US client / item_major_category) / English block 4, item_major_category, all rows, native key at array offset 0, 5 records, native IDs 0 to 4

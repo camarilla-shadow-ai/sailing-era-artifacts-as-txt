@@ -1,0 +1,49 @@
+title Memorial Album: Armaments of the New Era (No.2)
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00656 shared.memorial.armaments-of-the-new-era-no-2
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 9 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 137 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 1129179 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 9 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:137
+data English client ID = 137
+data Description = A record of flamethrowers created using the latest technology.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = industrial-production
+data Where and how = Use Art of Production (Advanced Casting) at a blast furnace for the nine incendiary weapon entries.
+data Report to = Left-handed Ahmad / (Aden)
+data Reward = Improved Flamethrower / (Durability 200) / (Firepower 180) / (Range 500) / (Range Area: Normal) / (Heat Dissipation 10)
+data Reward item catalog = artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.improved-flamethrower.txt | Candidate selectors special_equipment 901307
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.051.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 9
+data Slot 01 = Heavy Flamethrower | Kind Ship special equipment | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.heavy-flamethrower.txt | Client candidate selectors special_equipment 901303
+data Slot 02 = Wide-range Heavy Flamethrower | Kind Ship special equipment | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.wide-range-heavy-flamethrower.txt | Client candidate selectors special_equipment 901304
+data Slot 03 = Narrow-range Heavy Flamethrower | Kind Ship special equipment | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.narrow-range-heavy-flamethrower.txt | Client candidate selectors special_equipment 901305
+data Slot 04 = Heavy Bow Flamethrower | Kind Ship special equipment | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.heavy-bow-flamethrower.txt | Client candidate selectors special_equipment 901313
+data Slot 05 = Wide-range Heavy Bow Flamethrower | Kind Ship special equipment | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.wide-range-heavy-bow-flamethrower.txt | Client candidate selectors special_equipment 901314
+data Slot 06 = Narrow-range Heavy Bow Flamethrower | Kind Ship special equipment | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.narrow-range-heavy-bow-flamethrower.txt | Client candidate selectors special_equipment 901315
+data Slot 07 = Heavy Stern Flamethrower | Kind Ship special equipment | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.heavy-stern-flamethrower.txt | Client candidate selectors special_equipment 901323
+data Slot 08 = Wide-range Heavy Stern Flamethrower | Kind Ship special equipment | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.wide-range-heavy-stern-flamethrower.txt | Client candidate selectors special_equipment 901324
+data Slot 09 = Narrow-range Heavy Stern Flamethrower | Kind Ship special equipment | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.narrow-range-heavy-stern-flamethrower.txt | Client candidate selectors special_equipment 901325
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 1129179 | Required entries 9 | Reward NPC 18907 | Reward item 1163527
+data Korean item IDs = 1129286, 1129291, 1129169, 1129300, 1129289, 1129165, 1129296, 1129163, 1129294
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/Item2, wikitext line 53; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 137; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=1129179; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 1129179
+ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum137_should_display_9_required_slots_when_selected
+test MemorialAlbum137_should_remain_incomplete_when_only_8_distinct_slots_have_qualifying_credit
+test MemorialAlbum137_should_offer_named_reward_when_all_9_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum137_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum137_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

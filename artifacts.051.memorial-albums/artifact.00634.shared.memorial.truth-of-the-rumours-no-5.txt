@@ -1,0 +1,46 @@
+title Memorial Album: Truth of the Rumours (No.5)
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00634 shared.memorial.truth-of-the-rumours-no-5
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 6 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 115 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 506990 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 6 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:115
+data English client ID = 115
+data Description = A record of the truth behind the rumors heard at the Tavern.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = treasure-hunt
+data Where and how = Acquire the six relic-related objects. The Japanese album row has no detailed route notes; consult the named relic and quest records for each object.
+data Report to = Michelangelo / (Venice)
+data Reward = Ivory Sea Clock / (Astronomy +1) / (Art +2) / (Recognition +2)
+data Reward item catalog = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.ivory-sea-clock.txt | Candidate selectors equipment 516601
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.051.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 6
+data Slot 01 = Sword of the Lioness of Brittany | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.sword-of-the-lioness-of-brittany.txt | Client candidate selectors equipment 417501
+data Slot 02 = Honorable Thief's Longbow | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.honorable-thiefs-longbow.txt | Client candidate selectors equipment 417700
+data Slot 03 = The Surprising Adventures of the Bragging Baron | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.the-surprising-adventures-of-the-bragging-baron.txt | Client candidate selectors equipment 534200
+data Slot 04 = St. Germain's Secret Book | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.st-germains-secret-book.txt | Client candidate selectors equipment 534300
+data Slot 05 = Cylinder of Nebuchadnezzar II | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.cylinder-of-nebuchadnezzar-ii.txt | Client candidate selectors equipment 534400
+data Slot 06 = Mul Apin Tablet | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.mul-apin-tablet.txt | Client candidate selectors equipment 534500
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 506990 | Required entries 6 | Reward NPC 18964 | Reward item 506997
+data Korean item IDs = 374856, 375622, 96049, 242760, 96029, 242450
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/Item1, wikitext line 52; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 115; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=506990; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 506990
+ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum115_should_display_6_required_slots_when_selected
+test MemorialAlbum115_should_remain_incomplete_when_only_5_distinct_slots_have_qualifying_credit
+test MemorialAlbum115_should_offer_named_reward_when_all_6_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum115_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum115_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

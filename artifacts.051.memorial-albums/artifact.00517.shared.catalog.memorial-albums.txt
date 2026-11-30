@@ -1,0 +1,41 @@
+title Memorial Album catalog and item links
+status undone
+depends shared.catalog.discovery-collections, shared.catalog.item-inspection, shared.catalog.market-stock, shared.catalog.fitting-list, shared.catalog.yard-materials, shared.catalog.estate-inventory
+identity 00517 shared.catalog.memorial-albums
+term MA = Memorial Album, a collection of distinct item acquisition records with a completion reward
+term Source profile = an explicitly selected edition's checklist and reward; regional alternatives are not combined implicitly
+fact The captured English client names 171 albums. The Japanese tables contain 173 rows representing 172 distinct themes, including one additional law-and-justice theme and a duplicate listing of Dragons of Phantom Seas. [1] [2]
+fact Korean Nojoy contains 169 album records with item lists, acquisition notes, reporting NPCs and rewards; all 169 themes have an artifact in this group. [3]
+fact The Japanese Special Ship Hulls row rewards Secrets of Shipbuilding, while the Korean and English wiki records reward Delphin Storm Sail. [4]
+fact The English client distinguishes Equipment, Ship Parts, Trade goods, Consumption and Others as item major categories. Memorial Album collections cross these categories. [5]
+rule Load the directory as a catalog of 172 album specifications. Every source theme has one file; repeated source listings reference the same album identity.
+rule Use the Japanese 2026-11-26 profile for checklist and reward data in this authoring pass. Preserve Korean and English differences in each affected album; an implementer must approve the profile and exact runtime mapping before enabling play.
+rule Resolve slots by typed item identity and variant, never by display name alone. Preserve gun count, color, sex, map destination and rank, EX/transformed state, and furniture variant whenever they distinguish source entries.
+rule Keep source key spaces separate: client table plus native key, Nojoy table plus native ID, and Japanese page plus row plus slot. A shared translated name or equal list length does not establish cross-edition ID equality.
+rule Link an album directly to its required and reward item records. Reuse existing owners for personal equipment, consumables, goods, ship fittings, materials, ornaments and pet deeds; an album does not duplicate item behavior or create a new inventory category.
+rule Candidate IDs and translated source-only names are research evidence. Reject a playable content manifest with an unresolved slot identity, reward variant, acquisition producer or reporting NPC binding. Keep such records searchable in research coverage.
+rule Treat listed skill requirements on recipes as acquisition requirements and requirements on reward equipment as use/equip requirements. Do not infer an album acceptance level, consumption cost or fame gate from either.
+data Resource artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.resource-index.txt = All 172 albums, reporting destinations and rewards
+data Resource artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt = Reverse lookup from required items to album slots
+data Resource artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.coverage.txt = Source denominators, mappings and remaining work
+data Resource artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-types.txt = All five major and 27 minor English client inventory category labels; not an inferred item-to-category mapping
+data Resource artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt = Item owners and acquisition producer families
+data Checklist total = 1261 source slots across 172 distinct themes; this is not a distinct-item count
+data Source-only theme = Records of Law and Justice; descriptive translation; no English client ID in the captured table
+data Existing item ownership = Equipment 017; consumables 052; general inventory items 054; trade goods 041; ship equipment including cannons 038; shipbuilding materials 034; furniture and ornaments 055; pets 004; general and pet skills 053; ship skills 036; ship grading 037. University research stays in Academy 001.
+data Finish condition = All selected source themes are addressable by name, every checklist and reward has an item lookup, exact identity conflicts are visible, and manifest validation rejects unresolved runtime mappings.
+ref [1] artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-album.txt | English client memorial_album keys 1-171
+ref [2] resources.jp/gvo.2026-11-26.sqlite3 | MemorialAlbum/Item1, Item2, Item3, TradeItem1; 173 numeric-slot table rows, 172 themes
+ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum, all 169 rows; IDs preserved in each matching album artifact
+ref [4] artifacts.051.memorial-albums/artifact.00596.shared.memorial.special-ship-hulls.txt | Edition or identity difference
+ref [5] artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.txt | Item major category and Item minor category
+test MemorialCatalog_should_cover_171_client_keys_when_loading_selected_english_capture
+test MemorialCatalog_should_load_172_themes_when_deduplicating_173_japanese_rows
+test MemorialCatalog_should_link_all_169_nojoy_themes_when_loading_korean_crosswalk
+test MemorialCatalog_should_preserve_two_slots_when_tulip_furniture_names_repeat
+test MemorialCatalog_should_reject_gun_count_12_when_slot_requires_gun_count_14
+test MemorialCatalog_should_reject_base_item_when_slot_requires_sophia_awakened_variant
+test MemorialCatalog_should_keep_map_variants_separate_when_names_match_but_destinations_differ
+test MemorialCatalog_should_report_reward_conflict_when_special_ship_hulls_profiles_differ
+test MemorialCatalog_should_reject_runtime_manifest_when_slot_reward_or_actor_mapping_is_unresolved
+open Complete exact runtime identity mappings, all per-item acquisition producer records and world placements before implementation can pass these tests. Source coverage is not executable content completion.

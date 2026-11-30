@@ -1,0 +1,42 @@
+title Memorial Album: Celebrity Clothing (No.1)
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00613 shared.memorial.celebrity-clothing-no-1
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 7 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 94 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+rule Under the selected Japanese-source content profile, complete this album only after all 7 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:94
+data English client ID = 94
+data Description = A record of various clothes worn by famous figures of the world.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = unknown
+data Where and how = The Japanese album row supplies the clothing checklist and reward but leaves acquisition notes empty. Do not invent a vendor, quest or loot source; use item-level evidence where available.
+data Report to = Lucrezia / (Venice)
+data Reward = Original Crest(crest)
+data Reward item catalog = artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.original-crest.txt | Candidate selectors emblem 1100096
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.051.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 7
+data Slot 01 = Baltazar's Uniform (male) | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.baltazars-uniform.txt | Client candidate selectors equipment 47000
+data Slot 02 = Alvero's Light Clothing (male) | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.alveros-light-clothing.txt | Client candidate selectors equipment 47100
+data Slot 03 = Special Vittoria Dress (female) | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.special-vittoria-dress.txt | Client candidate selectors equipment 47200
+data Slot 04 = Julien's Gown (male) | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.juliens-gown.txt | Client candidate selectors equipment 47300
+data Slot 05 = Frederik's Jacket (male) | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.frederiks-jacket.txt | Client candidate selectors equipment 47400
+data Slot 06 = Liza's Uniform (female) | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.lizas-uniform.txt | Client candidate selectors equipment 47500
+data Slot 07 = Irene's Dress (female) | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.irenes-dress.txt | Client candidate selectors equipment 47600
+data End = Required acquisition slots
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/Item1, wikitext line 85; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 94; Japanese name cross-check in block 0 at the same key
+ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum094_should_display_7_required_slots_when_selected
+test MemorialAlbum094_should_remain_incomplete_when_only_6_distinct_slots_have_qualifying_credit
+test MemorialAlbum094_should_offer_named_reward_when_all_7_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum094_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum094_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

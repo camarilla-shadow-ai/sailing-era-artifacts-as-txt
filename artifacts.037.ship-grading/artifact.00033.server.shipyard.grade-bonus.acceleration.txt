@@ -1,0 +1,21 @@
+data Resource = Grading acceleration formula and source corrections
+data Parent = artifacts.037.ship-grading/artifact.00033.server.shipyard.grade-bonus.txt
+data Profile = se-g8-v1 | Grade acceleration changes acceleration, not terminal speed
+data Begin = Research findings | Records 3
+data Finding = asm-jaime | resSkillsGrade lists 5/10/15 percent for stages I/II/III. StoreResolve only filters prerequisites; neither it nor the remaining captured application source contains a time-dependent movement solver. These strings are not a recovered physics equation.
+data Finding = Superseded 2017 experiment | The author initially reported +15 per stage on sailing ships and +10 on galleys, steam +30, refined rowing +90 and a cap with unknown baseline. Their 2022 retest explicitly corrects these claims. Do not use the old formula or a repost of it as independent confirmation.
+data Finding = 2022 retest | Baseline A=100+5*floor(armour/5)-5*floor(totalVolume/100)+5 if adventure career. Refined rowing adds A; Steam Engine adds ceil(A/3); eligible Fuel Addition adds floor(A*0.03*rank), matching the rank5 example. Grade acceleration I and II each add16, on sailing ships and galleys alike, outside A. Survey adds10. The author estimates a total cap330 with stated uncertainty. These are observed index units, not metres per second squared.
+data End = Research findings
+data Source = https://tyojyuhei.blog20.fc2.com/blog-entry-854.html | Original experiment, August 30 2022; armour/volume quantization, baseline, steam, rowing, grade bonuses and final equation. Full underlying HTML retrieved 2026-11-29 after web-tool redirect failure.
+data Superseded source = https://tyojyuhei.blog20.fc2.com/blog-entry-716.html | December 17 2017; now links readers to the corrected experiment
+data Corroborating observation = https://w.atwiki.jp/corazones/pages/257.html | August 28 2022 comparison: acceleration differences at start and after turns, same settled straight-line speed. Does not independently prove the numeric formula.
+data Begin = Selected grade contribution | Records 4
+data Stage = None | Required selected IDs none | Count0 | Index contribution0
+data Stage = I | Required selected IDs4018 | Count1 | Index contribution16
+data Stage = II | Required selected IDs4018,4019 | Count2 | Index contribution32
+data Stage = III | Required selected IDs4018,4019,4020 | Count3 | Index contribution48 | Sailing Era extension of the measured16-per-choice rule; not measured by the Japanese two-stage experiment
+data End = Selected grade contribution
+data Selected rule = Count legal distinct acceleration selections N, then GradeAcceleration=16*N. These points add once after baseline-derived effects. Do not add5+10+15 percent, multiply cruise speed, double the bonus for rowing refinement or install the grade choice as an optional skill.
+data Movement binding = artifacts.035.ships/artifact.00373.server.ship.performance-profile.acceleration.txt | Explicit Sailing Era chart-unit conversion, cap and tick integration. Historical conversion from the experimental index to world velocity remains unknown.
+data Examples = Baseline155 with no other effects gives index155/171/187/203 for N0/1/2/3. Baseline155 plus measured Steam Engine52 and fuel rank5 contribution23 gives230; two grade choices give262. Raw index320 plus two grade choices clips at330 in the selected project rule, not352.
+data Historical gaps = The 2022 author qualifies the cap; no stageIII experiment or exact original world-unit/time conversion was recovered. se-g8-v1 makes these choices explicit instead of reporting them as verified UWO formulas.

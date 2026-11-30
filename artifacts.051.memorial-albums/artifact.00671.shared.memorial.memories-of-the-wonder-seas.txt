@@ -1,0 +1,45 @@
+title Memorial Album: Memories of the Wonder Seas
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00671 shared.memorial.memories-of-the-wonder-seas
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 5 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 152 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 2282251 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 5 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:152
+data English client ID = 152
+data Description = Record of investigations related to the Mysterious Map.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = npc-exchange
+data Where and how = Exchange fragments with NPCs in Alexandria and Candia; outcomes are random. Paper Fragment with a Tower yields Great Lighthouse Earrings or Great Lighthouse Axe. Paper Fragment with a Colossus yields Memory Traverser's Coat, Hat or Boots. The guide does not state probabilities.
+data Report to = Leo Africanus / (Tunis)
+data Reward = Silver Pendant / (Steering +2) / (Geography +1) / (Navigation +1) / Use effect(Fatigue Recovery) / (Fame 5000)
+data Reward item catalog = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.silver-pendant.txt | Candidate selectors equipment 527036
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.051.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 5
+data Slot 01 = Memory Traverser's Coat | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.memory-traverser-s-coat.txt | Client candidate selectors equipment 60400
+data Slot 02 = Great Lighthouse Earrings | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.great-lighthouse-earrings.txt | Client candidate selectors equipment 154200
+data Slot 03 = Memory Traverser's Hat | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.memory-traverser-s-hat.txt | Client candidate selectors equipment 155400
+data Slot 04 = Memory Traverser's Boots | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.memory-traverser-s-boots.txt | Client candidate selectors equipment 246600
+data Slot 05 = Great Lighthouse Axe | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.great-lighthouse-axe.txt | Client candidate selectors equipment 426300
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 2282251 | Required entries 5 | Reward NPC 18953 | Reward item 2283329
+data Korean item IDs = 2282035, 2282940, 2282944, 2147714, 2147721
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/Item3, wikitext line 25; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 152; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=2282251; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 2282251
+ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum152_should_display_5_required_slots_when_selected
+test MemorialAlbum152_should_remain_incomplete_when_only_4_distinct_slots_have_qualifying_credit
+test MemorialAlbum152_should_offer_named_reward_when_all_5_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum152_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum152_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

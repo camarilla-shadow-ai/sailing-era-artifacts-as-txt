@@ -1,0 +1,23 @@
+title Skill catalog and learning-system navigation
+status undone
+depends shared.catalog.profession-skills
+identity 00694 shared.catalog.skills
+fact The captured English client skill table contains 1499 rows, including unnamed placeholders and multiple records with the same displayed name. [1]
+rule Give every named skill in the selected client capture a named English text file, preserving each native key and source variant. Preserve existing English costs, levels, effects and requirements alongside client text.
+rule Keep ordinary captain skills, languages, aide skills, ship skills, equipment effects, university effects and pet support abilities typed by their documented source system. A common display label does not give them one learning or activation rule.
+rule Keep ordinary learn, train, store and refine behaviors in this group. Professions and job requirements remain in Characters; the skill catalog links to them rather than duplicating jobs.
+rule Pet Training is a captain's adventure skill. A pet support ability is separately gated by the active pet, captain's Pet Training rank and intimacy. Link to the dedicated pet-support catalog for those abilities.
+rule Keep university research, credits, unlocking and equipping in Academy. List the university's skill references here without treating university effects as ordinary purchased skills.
+data Pet skills = artifacts.053.skills/artifact.00696.shared.catalog.pet-skills.txt
+data Pet Training = artifacts.053.skills/artifact.00694.shared.catalog.skills.pet-training.txt
+data University index = artifacts.001.academy/artifact.00322.shared.catalog.academic-subjects.university-skills.txt
+data University behavior = artifacts.001.academy/artifact.00249.server.academy.university-thesis.txt
+data Jobs = artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.txt
+data Resource index artifacts.053.skills/artifact.00694.shared.catalog.skills.resource-index.txt = 1154 named and source files in alphabetical order
+data Ship skills = artifacts.036.ship-skills/artifact.00447.server.ship.activate-skill.resource-index.txt | Separate named ship-skill definitions, effects and hull links
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/skill.jsonl | all rows; native key at offset 0
+test SkillCatalog_should_preserve_native_variants_when_two_records_share_a_name
+test SkillCatalog_should_link_pet_ability_when_browsing_pet_support
+test SkillCatalog_should_link_academy_rules_when_browsing_university_effects
+test SkillCatalog_should_keep_unknown_requirement_when_source_omits_value
+open Undecoded source fields are preserved in order and do not establish authoritative formulas or runtime activation policies.

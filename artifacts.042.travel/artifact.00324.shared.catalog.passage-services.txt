@@ -1,0 +1,87 @@
+title Passenger services
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00324 shared.catalog.passage-services
+fact The US English client liner table contains 51 records. [1]
+rule Display the selected travel service, using local menus and typed journey benefits. Keep passenger ship names separate from owned hulls and overland reductions separate from sailing time.
+rule The six-minute overland wait reduction cannot change liner departure times.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule Keep railway companies and investment effects in their own source namespaces. An increase in train freight capacity applies only to rail journeys.
+data Evidence 1 = liner.jsonl / English block 4, liner, all rows, native key at array offset 0, 51 records, native IDs 1 to 51
+data Evidence 2 = overland_effect.jsonl / English block 4, overland_effect, all rows, native key at array offset 0, 20 records, native IDs 1 to 20
+data Evidence 3 = tavern_menu.jsonl / English block 4, tavern_menu, all rows, native key at array offset 0, 244 records, native IDs 1 to 244
+data Evidence 4 = gemstone_intro.jsonl / English block 4, gemstone_intro, all rows, native key at array offset 0, 9 records, native IDs 1 to 9
+data Evidence 5 = railway_company.jsonl / English block 4, railway_company, all rows, native key at array offset 0, 7 records, native IDs 1 to 7
+data Evidence 6 = railway_investment.jsonl / English block 4, railway_investment, all rows, native key at array offset 0, 12 records, native IDs 1 to 12
+data Begin = Gemstone intro (US client / gemstone_intro)  |  Records 9
+data gemstone_intro 1 = Stone of Life
+data Text = A stone believed to have been left behind when the Nine Worlds, as described in Norse cosmology, came to an end. It is said to possess the mystical powers of Yggdrasil, and if polished, its hidden power can be unlocked.
+data gemstone_intro 2 = Stone of Energy
+data Text = A stone believed to have been left behind when the Nine Worlds, as described in Norse cosmology, came to an end. It is said to be associated with Alfheim, the land of fairies, and if polished, its hidden power can be unlocked.
+data gemstone_intro 3 = Stone of Wisdom
+data Text = A stone said to belong to a spring protected by the wise giant Mimir, located at the end of a root that extends from Yggdrasil to Jotunheim, the land of the giants. It is believed to hold the power of wisdom.
+data gemstone_intro 4 = Stone of Courage
+data Text = A stone said to be connected to Midgard, the realm of humans among the Nine Worlds of Yggdrasil. Considered a symbol of courage, it may hold mystical powers rivaling those of gods and giants.
+data gemstone_intro 5 = Stone of Technology
+data Text = Stone of Technology Stone of Technology Stone of Technology.
+data gemstone_intro 6 = Stone of Destiny
+data Text = Stone of Destiny Stone of Destiny Stone of Destiny.
+data gemstone_intro 7 = Stone of Harmony
+data Text = Stone of Harmony Stone of Harmony Stone of Harmony.
+data gemstone_intro 8 = Temporary Stone 1
+data Text = Stone of Harmony Stone of Harmony Stone of Harmony.
+data gemstone_intro 9 = Temporary Stone 2
+data Text = Stone of Harmony Stone of Harmony Stone of Harmony.
+data End = Gemstone intro (US client / gemstone_intro)
+data Begin = Railway company (US client / railway_company)  |  Records 7
+data railway_company 1 = West Central
+data Text = A railway company based in the west of North America. It has strong connection with the local mining companies.
+data railway_company 2 = Southern Florida
+data Text = A railway company that has advanced from a temperate area in the south. They are focusing on strengthening transportation force by improving trains.
+data railway_company 3 = North River
+data Text = A railway company founded in a cold region in the north of North America. It aims for inexpensive high-quality service.
+data railway_company 4 = Lakeshore
+data Text = A railway company with a strong influence in the southwestern coastal area of North America. It has its own distribution channel and has connections with East Asia.
+data railway_company 5 = Central River
+data Text = A railway company located along the river inland of North America. It has laid a transportation network throughout the continent, and is also skilled in transportation with horse carriages.
+data railway_company 6 = West Coast
+data Text = A new company in the West Coast of North America that is increasing its influence as a sponsor by funding various research.
+data railway_company 7 = East Coast
+data Text = A new company in the East Coast of North America. Its founder is well known as a researcher of weapons and equipment used for war.
+data End = Railway company (US client / railway_company)
+data Begin = Railway investment (US client / railway_investment)  |  Records 12
+data railway_investment 1 = Increase Gold Appraisal Value
+data Text = The appraisal value of Gold Nuggets will increase.
+data railway_investment 2 = Increase Transportable Goods
+data Text = The amount of transportable goods by train will increase.
+data railway_investment 3 = Railway Fare Discount
+data Text = The fare for the railway will be discounted.
+data railway_investment 4 = Increase Tradable Nanban Goods
+data Text = The amount of Nanban Goods tradable will increase.
+data railway_investment 5 = Increase Routes Usable
+data Text = The number of usable routes of railway will increase. Carriages may be used depending on the destination.
+data railway_investment 6 = Production Great Success (NA)
+data Text = The rate of great successes during Production will increase while in North America.
+data railway_investment 7 = Increase No. of Tow Permits (NA)
+data Text = The number of Tow Permits purchasable in North America will increase.
+data railway_investment 8 = Increase Trade Goods (NA)
+data Text = The amount of Trade Goods purchasable in North America will increase.
+data railway_investment 9 = Increase EXP and Fame (NA)
+data Text = EXP and Fame obtained while in North America will increase.
+data railway_investment 10 = Discount Shipbuilding Cost (NA)
+data Text = The costs of Shipbuilding performed in North America will be discounted.
+data railway_investment 11 = Favored Research Report (NA)
+data Text = Research Reports made from North America will be favored.
+data railway_investment 12 = Ext. Tech EXP/Forte Pts. (NA)
+data Text = Increase Tech EXP and Forte Points obtained from Land Battles in North America.
+data End = Railway investment (US client / railway_investment)
+data Resource artifacts.042.travel/artifact.00324.shared.catalog.passage-services.overland-effect.txt = Overland effect (US client / overland_effect)
+data Resource artifacts.042.travel/artifact.00324.shared.catalog.passage-services.tavern-menu.txt = Tavern menu (US client / tavern_menu)
+ref [1] artifacts.047.passenger-liners/artifact.00235.server.travel.passenger-liner.liner.txt | Liner (US client / liner) / English block 4, liner, all rows, native key at array offset 0, 51 records, native IDs 1 to 51
+ref [2] artifacts.042.travel/artifact.00324.shared.catalog.passage-services.overland-effect.txt | Overland effect (US client / overland_effect) / English block 4, overland_effect, all rows, native key at array offset 0, 20 records, native IDs 1 to 20
+ref [3] artifacts.042.travel/artifact.00324.shared.catalog.passage-services.tavern-menu.txt | Tavern menu (US client / tavern_menu) / English block 4, tavern_menu, all rows, native key at array offset 0, 244 records, native IDs 1 to 244
+ref [4] artifacts.042.travel/artifact.00324.shared.catalog.passage-services.txt | Gemstone intro (US client / gemstone_intro) / English block 4, gemstone_intro, all rows, native key at array offset 0, 9 records, native IDs 1 to 9
+ref [5] artifacts.042.travel/artifact.00324.shared.catalog.passage-services.txt | Railway company (US client / railway_company) / English block 4, railway_company, all rows, native key at array offset 0, 7 records, native IDs 1 to 7
+ref [6] artifacts.042.travel/artifact.00324.shared.catalog.passage-services.txt | Railway investment (US client / railway_investment) / English block 4, railway_investment, all rows, native key at array offset 0, 12 records, native IDs 1 to 12
+test PassageServices_should_leave_liner_time_unchanged_when_overland_reduction_applies
+test PassageServices_should_preserve_ship_hold_when_train_capacity_increases
