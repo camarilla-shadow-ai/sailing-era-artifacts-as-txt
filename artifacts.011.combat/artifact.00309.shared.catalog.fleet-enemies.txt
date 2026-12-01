@@ -13,9 +13,9 @@ rule Look up a sea fleet by its Nojoy ID and loot type. Display each item's acqu
 rule For a successful Seize Cargo action in eligible NPC melee, look up plunder candidates on the engaged variant. Exclude deck rewards, letters and items with unspecified methods from this lookup.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = fleet_obstruction.jsonl / English block 4, fleet_obstruction, all rows, native key at array offset 0, 16 records, native IDs 1 to 16
-data Evidence 2 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, marinenpc, all rows, key=id, 1192 records, native IDs 12345 to 3738256
-data Evidence 3 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, landnpc, all rows, key=id, 554 records, native IDs 12258 to 3694174
-data Evidence 4 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, ganador, all rows, key=id, 95 records, native IDs 36113 to 3376523
+data Evidence 2 = resources.general/nojoy/marinenpc.txt / Korean Nojoy, marinenpc, all rows, key=id, 1192 records, native IDs 12345 to 3738256
+data Evidence 3 = resources.general/nojoy/landnpc.txt / Korean Nojoy, landnpc, all rows, key=id, 554 records, native IDs 12258 to 3694174
+data Evidence 4 = resources.general/nojoy/ganador.txt / Korean Nojoy, ganador, all rows, key=id, 95 records, native IDs 36113 to 3376523
 data NPC fleet lookup = artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.resource-index.txt | NPC fleets by English name and direct plunder by recipe book. Covers all 1,192 marinenpc IDs in the cited edition, including its test entry. The 1,280 fleet files cover 1,242 recorded loot types plus 38 entries with unknown rewards.
 data Active melee plunder = artifacts.048.npc-fleets/artifact.00494.server.encounter.seize-cargo.txt
 data Sea reward coverage = 3,925 plunder rows, 147 deck-battle rows, 1,295 letter-of-appreciation rows and 46 with unspecified method. A row records a possible acquisition. Rates and quantities require separate evidence.
@@ -64,7 +64,7 @@ data Part artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.enemy
 data Part artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.enemy-fleets.nojoy[2].txt = Enemy fleets (Nojoy / marinenpc)  |  442 records  |  13069 The Calicut Chief of Arms through 13569 Pedro de Ciro, who was born
 data Part artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.enemy-fleets.nojoy[3].txt = Enemy fleets (Nojoy / marinenpc)  |  317 records  |  13570 French armoury through 3738256 Gardner's defense
 ref [1] artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.txt | Fleet obstruction (US client / fleet_obstruction) / English block 4, fleet_obstruction, all rows, native key at array offset 0, 16 records, native IDs 1 to 16
-ref [2] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | Korean Nojoy marinenpc, all 1,192 IDs. Fleet count, sea areas, notes and acquired_items. Each reward has an item ID, loot type, acquisition method and item category.
+ref [2] resources.general/nojoy/marinenpc.txt | Korean Nojoy marinenpc, all 1,192 IDs. Fleet count, sea areas, notes and acquired_items. Each reward has an item ID, loot type, acquisition method and item category.
 ref [3] artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.txt | Land enemies (Nojoy / landnpc) / Korean Nojoy, landnpc, all rows, key=id, 554 records, native IDs 12258 to 3694174
 ref [4] artifacts.011.combat/artifact.00309.shared.catalog.fleet-enemies.ganador.nojoy.txt | Ganador battles (Nojoy / ganador) / Korean Nojoy, ganador, all rows, key=id, 95 records, native IDs 36113 to 3376523
 ref [5] https://uwomarcos.blogspot.com/2014/08/plundering-rare-items-recipe-books.html | MarcoS, 21 August 2014, Mode design collection v5, three Venetian Merchant Fleet observations. Individual fleet files identify other matched entries.

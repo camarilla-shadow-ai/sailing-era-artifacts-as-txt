@@ -4,7 +4,7 @@ depends server.voyage.sailing-leg
 identity 00115 server.crew.rescue-at-sea
 fact A captain must anchor to speak to a distressed vessel. The supply remedy lists ten each of food and water for one letter and one hundred each for two. [1]
 rule Anchor within range and choose an available remedy. For supply relief consume exactly the selected bundle, clear the distress and grant its letter count in one commit. Use rescue owner and encounter ID to reject duplicate relief.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=RescueNPC, #b0685f57
+data Evidence 1 = resources.jp/wiki/RescueNPC.txt / page.title=RescueNPC, #b0685f57
 ref [1] artifacts.014.crew/artifact.00352.server.crew.rescue-benefit.rescuenpc-source-notes.txt | Japanese wiki / RescueNPC / page.title=RescueNPC, #b0685f57
 test RescueAtSea_should_grant_one_letter_when_ten_of_each_are_given
 test RescueAtSea_should_grant_two_letters_when_hundred_of_each_are_given

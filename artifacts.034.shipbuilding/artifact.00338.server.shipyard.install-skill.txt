@@ -7,9 +7,10 @@ rule At the yard select an available optional or dedicated skill. Verify hull-co
 rule Match native optional skill recipes to actual FS parts and the hull compatibility list. Allow two ordinary optional slots before grade slot expansion. Keep inherited and dedicated skills separately identified. Grant a dedicated skill in its single replaceable slot at a home-capital master, with the recipe rank, earnable permits, material quantities and eligible ship class. One permit costs 200 national contribution awards at the clerk. Charge the original base price and building duration. A dedicated fit at the FS star cap remains possible and grants no part stat roll or durability restoration.
 rule Select the exact recipe by hull, skill and source row occurrence. Preserve all 3189 planner and 3805 Korean hull-to-skill combinations, including alternative inputs and absent slots. Read required sail, gunport and armament IDs from the chosen row. Resolve caps, installation and activation independently. Filter excluded hulls and paid-only inputs before offering any combination.
 rule Use the published ship and skill recipe with exact component quantities. Components such as tools in bundles are consumable ingredients. Only actual sail, gunport and armament components occupy fitting slots. When a specific documented installation names a component, the recipe authorizes that component for this hull. Validate the final skill capacity and charge once.
-data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / ship.id=14168, ship_skills
-data Evidence 2 = source.03.03-resskills.103c18d07e37.js / 74 keyed entries, 00002007 Aide's Cabin, string ID retained
-data Evidence 3 = gvo.2026-11-26.sqlite3 / page.title=Ship/FreeStyle/ShipSkill, #option
+rule Skill recipes follow the English edition. Where another edition uses a different recipe for the same ship and skill (often three parts instead of two, mainly Improved Gun Port), keep the English recipe. A skill listed for a ship only in another edition is added only after its own review. The edition-differences resource lists the 35 recipe differences and the 50 one-sided skills from the 2026-12-01 check against DOL ShipMaker (https://maker.dolshipmaker.vip/). Decided 2026-12-01.
+data Evidence 1 = resources.general/nojoy/ship.txt / ship.id=14168, ship_skills
+data Evidence 2 = resources.general/source.03.03-resskills.103c18d07e37.txt / 74 keyed entries, 00002007 Aide's Cabin, string ID retained
+data Evidence 3 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #option
 data Evidence 4 = fs-ship-mechanics.tsv / all 74 planner skills, Korean shipskill and Japanese skill rows
 data Evidence 5 = fs-ship-mechanics.tsv / planner and Nojoy hull-skill-recipe rows keyed by native hull and occurrence
 data Directory artifacts.034.shipbuilding/artifact.00338.server.shipyard.install-skill.ship-skill-recipes.source-comparisons.txt = Ship skill recipes (Research / fs-japanese-skill-recipes)
@@ -22,6 +23,7 @@ data Part artifacts.034.shipbuilding/artifact.00338.server.shipyard.install-skil
 data Part artifacts.034.shipbuilding/artifact.00338.server.shipyard.install-skill.hull-skill-recipe.ship-mechanics[4].txt = Hull skill recipe (Ship mechanics / hull-skill-recipe)  |  1250 records  |  14320/2 through 299215/0
 data Part artifacts.034.shipbuilding/artifact.00338.server.shipyard.install-skill.hull-skill-recipe.ship-mechanics[5].txt = Hull skill recipe (Ship mechanics / hull-skill-recipe)  |  1250 records  |  299215/1 through 2679006/5
 data Part artifacts.034.shipbuilding/artifact.00338.server.shipyard.install-skill.hull-skill-recipe.ship-mechanics[6].txt = Hull skill recipe (Ship mechanics / hull-skill-recipe)  |  744 records  |  2679006/6 through 3738494/7
+data Resource artifacts.034.shipbuilding/artifact.00338.server.shipyard.install-skill.edition-differences.txt = Install-skill edition differences (DOL ShipMaker, Chinese edition)  |  85 records
 data Resource index artifacts.034.shipbuilding/artifact.00338.server.shipyard.install-skill.resource-index.txt = 263 named files in alphabetical order
 data Crafting ingredient and product routes = artifacts.027.production/artifact.00313.shared.catalog.production-book.item-index.txt
 ref [1] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[1].txt | Ships (Nojoy / ship) / ship.id=14168, ship_skills
@@ -31,7 +33,7 @@ ref [4] artifacts.034.shipbuilding/artifact.00338.server.shipyard.install-skill.
 ref [5] artifacts.034.shipbuilding/artifact.00338.server.shipyard.install-skill.txt | Hull skill recipe (Ship mechanics / hull-skill-recipe) / planner and Nojoy hull-skill-recipe rows keyed by native hull and occurrence
 ref [6] artifacts.034.shipbuilding/artifact.00338.server.shipyard.install-skill.txt | Optional skill installations by ship / all ship_id and skill_id combinations with component quantities
 ref [7] artifacts.036.ship-skills/artifact.00447.server.ship.activate-skill.txt | Ship skill effects / all skill_id, requirements, installation, vigor and effect
-ref [8] artifacts.034.shipbuilding/artifact.00304.shared.catalog.yard-materials.txt | Shipyard suppliers and component effects / all component keys, price, availability and gate units
+ref [8] artifacts.056.items-fs-parts/artifact.00304.shared.catalog.fs-parts.txt | Shipyard suppliers and component effects / all component keys, price, availability and gate units
 test InstallSkill_should_install_14099_when_required_parts_and_slot_are_present
 test InstallSkill_should_refuse_install_when_optional_slots_are_full
 test InstallSkill_should_allow_dedicated_slot_when_all_fs_stars_are_used

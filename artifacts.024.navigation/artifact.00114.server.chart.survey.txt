@@ -4,7 +4,7 @@ depends server.world.sea-boundary, server.world.landing-site
 identity 00114 server.chart.survey
 fact The Japanese atlas separates chart-making tasks at sea from land survey tasks. [1]
 rule Select an eligible region and accumulate its required survey actions only inside its bounds. Once all mandatory objectives and the target score are met publish a completed chart. Track resurvey as a distinct run.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=WorldAtlas, #SeaExploration
+data Evidence 1 = resources.jp/wiki/WorldAtlas.txt / page.title=WorldAtlas, #SeaExploration
 ref [1] artifacts.024.navigation/artifact.00430.server.chart.land-survey.worldatlas-source-notes.txt | Japanese wiki / WorldAtlas / page.title=WorldAtlas, #SeaExploration
 test Survey_should_complete_chart_when_required_work_and_score_match
 test Survey_should_keep_chart_open_when_mandatory_observation_is_missing

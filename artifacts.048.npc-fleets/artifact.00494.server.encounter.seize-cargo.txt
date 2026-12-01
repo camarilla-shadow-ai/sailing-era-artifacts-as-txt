@@ -12,11 +12,11 @@ data Example = Fleet 13058 lists salt for plunder and sesame for deck battle. Fl
 ref [1] artifacts.053.skills/artifact.00694.shared.catalog.skills.seize-cargo.txt | US client skill 1503 and English wiki Lieutenant record
 ref [2] https://akasan-uwo.blogspot.com/2011/08/how-can-you-plunder-rare-items-from.html | Methods A to C and university skills update
 ref [3] artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.resource-index.txt | Nojoy 13058 and 13677
-test SeizeCargo_should_allow_salt_and_exclude_sesame_for_13058
-test SeizeCargo_should_exclude_unknown_method_perrier_8861_for_12949
-test SeizeCargo_should_award_chest_and_leave_contents_unopened_for_13677
+test SeizeCargo_should_allow_salt_and_exclude_sesame_when_fleet_is_13058
+test SeizeCargo_should_exclude_unknown_method_perrier_8861_when_fleet_is_12949
+test SeizeCargo_should_award_chest_and_leave_contents_unopened_when_fleet_is_13677
 test SeizeCargo_should_return_existing_receipt_when_activation_repeats
-test SeizeCargo_should_resolve_second_activation_on_same_surviving_NPC
-test SeizeCargo_should_award_nothing_in_personal_battle_or_after_melee_ends
+test SeizeCargo_should_resolve_second_activation_when_same_npc_survives
+test SeizeCargo_should_award_nothing_when_battle_is_personal_or_melee_has_ended
 test SeizeCargo_should_award_nothing_when_variant_or_eligible_drops_are_unknown
 open Which server editions document activation probability, Plunder-rank formulas, quantity caps and rare-item weights for an individual target?

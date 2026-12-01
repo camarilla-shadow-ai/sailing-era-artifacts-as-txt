@@ -17,24 +17,24 @@ data Required action families = login-reward
 data Where and how = Receive the eight login-stamp tickets. The source lists login stamps, not opening the tickets, as the acquisition route for these ticket entries.
 data Report to = Lopez de Legaspi / (Manila)
 data Reward = Zheng He's Fleet
-data Reward item catalog = artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.zheng-he-s-fleet.txt | Candidate selectors figurehead 1002109
+data Reward item catalog = artifacts.038.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.zheng-he-s-fleet.txt | Candidate selectors figurehead 1002109
 data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
 data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
 data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
 data Claim policy = artifacts.051.memorial-albums/artifact.00179.server.collection.album-claim.txt
 data Begin = Required acquisition slots | Records 8
-data Slot 01 = New Beginning Ticket (No.1) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items/artifact.00698.shared.catalog.inventory-items.new-beginning-ticket-no-1.txt | Client candidate selectors item 2100108
-data Slot 02 = New Beginning Ticket (No.2) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items/artifact.00698.shared.catalog.inventory-items.new-beginning-ticket-no-2.txt | Client candidate selectors item 2100109
-data Slot 03 = New Beginning Ticket (No.3) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items/artifact.00698.shared.catalog.inventory-items.new-beginning-ticket-no-3.txt | Client candidate selectors item 2100110
-data Slot 04 = New Beginning Ticket (No.4) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items/artifact.00698.shared.catalog.inventory-items.new-beginning-ticket-no-4.txt | Client candidate selectors item 2100111
-data Slot 05 = Fulfillment Ticket (No.1) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items/artifact.00698.shared.catalog.inventory-items.fulfillment-ticket-no-1.txt | Client candidate selectors item 2100112
-data Slot 06 = Fulfillment Ticket (No.2) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items/artifact.00698.shared.catalog.inventory-items.fulfillment-ticket-no-2.txt | Client candidate selectors item 2100113
-data Slot 07 = Fulfillment Ticket (No.3) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items/artifact.00698.shared.catalog.inventory-items.fulfillment-ticket-no-3.txt | Client candidate selectors item 2100114
-data Slot 08 = Fulfillment Ticket (No.4) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items/artifact.00698.shared.catalog.inventory-items.fulfillment-ticket-no-4.txt | Client candidate selectors item 2100115
+data Slot 01 = New Beginning Ticket (No.1) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items-inventory/artifact.00698.shared.catalog.inventory-items.new-beginning-ticket-no-1.txt | Client candidate selectors item 2100108
+data Slot 02 = New Beginning Ticket (No.2) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items-inventory/artifact.00698.shared.catalog.inventory-items.new-beginning-ticket-no-2.txt | Client candidate selectors item 2100109
+data Slot 03 = New Beginning Ticket (No.3) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items-inventory/artifact.00698.shared.catalog.inventory-items.new-beginning-ticket-no-3.txt | Client candidate selectors item 2100110
+data Slot 04 = New Beginning Ticket (No.4) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items-inventory/artifact.00698.shared.catalog.inventory-items.new-beginning-ticket-no-4.txt | Client candidate selectors item 2100111
+data Slot 05 = Fulfillment Ticket (No.1) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items-inventory/artifact.00698.shared.catalog.inventory-items.fulfillment-ticket-no-1.txt | Client candidate selectors item 2100112
+data Slot 06 = Fulfillment Ticket (No.2) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items-inventory/artifact.00698.shared.catalog.inventory-items.fulfillment-ticket-no-2.txt | Client candidate selectors item 2100113
+data Slot 07 = Fulfillment Ticket (No.3) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items-inventory/artifact.00698.shared.catalog.inventory-items.fulfillment-ticket-no-3.txt | Client candidate selectors item 2100114
+data Slot 08 = Fulfillment Ticket (No.4) | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items-inventory/artifact.00698.shared.catalog.inventory-items.fulfillment-ticket-no-4.txt | Client candidate selectors item 2100115
 data End = Required acquisition slots
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/Item1, wikitext line 12; Japanese snapshot 2026-11-26
+ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 12; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 142; Japanese name cross-check in block 0 at the same key
-ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+ref [3] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
 test MemorialAlbum142_should_display_8_required_slots_when_selected
 test MemorialAlbum142_should_remain_incomplete_when_only_7_distinct_slots_have_qualifying_credit
 test MemorialAlbum142_should_offer_named_reward_when_all_8_reviewed_slots_have_credit_and_named_npc_is_contacted

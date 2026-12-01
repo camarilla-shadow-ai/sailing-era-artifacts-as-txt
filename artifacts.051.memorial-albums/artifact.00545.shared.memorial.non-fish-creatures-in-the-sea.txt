@@ -18,7 +18,7 @@ data Required action families = fishing,collection,private-farm,shipwreck
 data Where and how = Fish, collect, withdraw private-farm production or recover shipwreck cargo. The guide specifically lists Pearl Shells from biological maps, shipwrecks, private farms or sea Collection; Mussels can also come from shipwrecks.
 data Report to = Luis de Leon / (Barcelona)
 data Reward = Expert Fisherman's Collecting / Accessory Fishing +1 Collection +1 / Use effect: Collection
-data Reward item catalog = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.expert-fishermans-collecting.txt | Candidate selectors equipment 513303
+data Reward item catalog = artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.expert-fishermans-collecting.txt | Candidate selectors equipment 513303
 data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
 data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
 data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
@@ -47,10 +47,10 @@ data Fishing source = Bigfin Reef Squid | West East Asian Sea or town fishing in
 data Fishing source = Cuttlefish and Octopus | No specific location in the Korean album acquisition notes | Korean Nojoy album acquisition notes; comparison evidence [3]
 data End = Korean comparison fishing locations
 data Fishing location scope = These locations are historical source observations, not guaranteed catches or Sailing Era world transforms. Species identity, skill gates and route eligibility still require review.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/TradeItem1, wikitext line 10; Japanese snapshot 2026-11-26
+ref [1] resources.jp/wiki/MemorialAlbum__TradeItem1.txt | page.title=MemorialAlbum/TradeItem1, wikitext line 10; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 26; Japanese name cross-check in block 0 at the same key
-ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=24773; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24773
-ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=24773; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24773
+ref [4] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
 test MemorialAlbum026_should_display_10_required_slots_when_selected
 test MemorialAlbum026_should_remain_incomplete_when_only_9_distinct_slots_have_qualifying_credit
 test MemorialAlbum026_should_offer_named_reward_when_all_10_reviewed_slots_have_credit_and_named_npc_is_contacted

@@ -5,7 +5,7 @@ identity 00176 server.company.delivery-competition
 fact Company delivery uses a monthly assessment period, eligible goods fixed for the period and a limit of four times membership. [1]
 rule Snapshot eligible membership and the city's delivery list at period start. Debit matching cargo, consume one available company submission and add its points. New members qualify at next assessment. Store rankings by assessment period.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Company, #bfa5c176
+data Evidence 1 = resources.jp/wiki/Company.txt / page.title=Company, #bfa5c176
 data Resource artifacts.012.companies/artifact.00176.server.company.delivery-competition.company-source-notes.txt = Japanese wiki / Company
 ref [1] artifacts.012.companies/artifact.00176.server.company.delivery-competition.company-source-notes.txt | Japanese wiki / Company / page.title=Company, #bfa5c176
 test DeliveryCompetition_should_credit_points_when_eligible_member_delivers

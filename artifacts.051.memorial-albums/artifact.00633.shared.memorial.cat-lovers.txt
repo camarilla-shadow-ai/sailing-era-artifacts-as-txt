@@ -18,7 +18,7 @@ data Required action families = quest-reward
 data Where and how = Receive pet deeds from quests: four cat colors from Venice's cat story; Siamese and tortoiseshell cats from Jakarta; Persian cat from Aden; Ocelot from Venice. The Japanese quest descriptions are not an established English quest-ID crosswalk. Register deed acquisition, not merely displaying an already owned pet.
 data Report to = Veronica Franco / (Ragusa)
 data Reward = Cat Ears / (Plunder +1) / (Fishing +1) / (Trap +1)
-data Reward item catalog = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.cat-ears.txt | Candidate selectors equipment 145200; equipment 145201; equipment 145202; equipment 145203; equipment 145204; equipment 145205
+data Reward item catalog = artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.cat-ears.txt | Candidate selectors equipment 145200; equipment 145201; equipment 145202; equipment 145203; equipment 145204; equipment 145205
 data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
 data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
 data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
@@ -37,10 +37,10 @@ data Pet identity difference = The four Cat color slots share client pet species
 data Korean comparison = memorialalbum 505080 | Required entries 8 | Reward NPC 18879 | Reward item 505036
 data Korean item IDs = 3334063, 3334067, 5883, 3334065, 505068, 6520, 5931, 505058
 data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/Item3, wikitext line 13; Japanese snapshot 2026-11-26
+ref [1] resources.jp/wiki/MemorialAlbum__Item3.txt | page.title=MemorialAlbum/Item3, wikitext line 13; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 114; Japanese name cross-check in block 0 at the same key
-ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=505080; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 505080
-ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=505080; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 505080
+ref [4] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
 test MemorialAlbum114_should_display_8_required_slots_when_selected
 test MemorialAlbum114_should_remain_incomplete_when_only_7_distinct_slots_have_qualifying_credit
 test MemorialAlbum114_should_offer_named_reward_when_all_8_reviewed_slots_have_credit_and_named_npc_is_contacted

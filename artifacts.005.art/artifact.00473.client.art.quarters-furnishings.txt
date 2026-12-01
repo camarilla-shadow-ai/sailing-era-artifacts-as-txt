@@ -4,7 +4,7 @@ depends client.testing.render-capture, server.estate.workstation-menu
 identity 00473 client.art.quarters-furnishings
 fact The Basic Lab Bench, Basic Alchemy Test Kiln and Complex Alchemy Equipment each have an English item ID and an SB group 23 icon. Multiple furniture IDs share the bench or complex equipment icon. [8] [9] [10] [11] [12] [13] [14]
 rule Build an original modular furnishing kit with individually selectable bench, kiln, complex equipment, storage and display pieces. Assign storage, crafting, ornament and mannequin anchors per item. Use the reference index for silhouette, icon and scale comparisons. In a loaded room selecting the workstation must identify the same furnishing shown in its inventory icon.
-data Evidence 1 = pages.sqlite3 / page.title=Furniture, revision 123084
+data Evidence 1 = resources.fandom/pages/Furniture.txt / page.title=Furniture, revision 123084
 data Evidence 2 = Basic_Lab_Bench.png / Basic Lab Bench item illustration, revision 99496
 data Evidence 3 = Basic_Alchemy_Test_Kiln.png / Basic Alchemy Test Kiln item illustration, revision 86189
 data Evidence 4 = Complex_Alchemy_Equipment.png / Complex Alchemy Equipment item illustration, revision 99494
@@ -29,9 +29,9 @@ ref [7] https://www.gamecity.ne.jp/dol/start/manual/images/chap06/chap06-17-apar
 ref [8] map.txt | Source 16 / stock SB group 23, bench IDs 2304902 to 2304904
 ref [9] map.txt | Source 17 / stock SB group 23, basic kiln 2302904
 ref [10] map.txt | Source 18 / stock SB group 23, distinct installations 2303903 and 2303904
-ref [11] artifacts.055.furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.decoration.english-client.txt | Decoration (US client / decoration) / English block 4, record 2304902
-ref [12] artifacts.055.furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.decoration.english-client.txt | Decoration (US client / decoration) / English block 4, record 2302904
-ref [13] artifacts.055.furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.decoration.english-client.txt | Decoration (US client / decoration) / English block 4, record 2303904
+ref [11] artifacts.055.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.decoration.english-client.txt | Decoration (US client / decoration) / English block 4, record 2304902
+ref [12] artifacts.055.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.decoration.english-client.txt | Decoration (US client / decoration) / English block 4, record 2302904
+ref [13] artifacts.055.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.decoration.english-client.txt | Decoration (US client / decoration) / English block 4, record 2303904
 ref [14] artifacts.005.art/artifact.00474.client.art.household-characters.txt | Quarters visual sources (Research index / quarters-visual-sources) / all 531 stock decoration icon records with English names, SB group and source archive block
 test QuartersFurnishings_should_distinguish_kiln_and_bench_when_both_are_placed
 test QuartersFurnishings_should_pick_complex_workstation_when_cursor_hits_its_mesh

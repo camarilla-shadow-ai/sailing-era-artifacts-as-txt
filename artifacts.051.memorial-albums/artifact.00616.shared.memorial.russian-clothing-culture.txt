@@ -18,23 +18,23 @@ data Required action families = fixed-production
 data Where and how = Use St. Petersburg fixed recipes: Eastern European Traditional Costume Sewing Manual for Long Vest and Half Kaftan and Sarafan; Eastern European Adornments Crafting Manual for Russian Boots.
 data Report to = Daikokuya Kodayu / (St. Petersburg)
 data Reward = Bejeweled Gloves(green) / (Jewellry Trading +1) / (Mineral Trading +1)
-data Reward item catalog = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.bejeweled-gloves.txt | Candidate selectors equipment 331500; equipment 331501; equipment 331502; equipment 331504
+data Reward item catalog = artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.bejeweled-gloves.txt | Candidate selectors equipment 331500; equipment 331501; equipment 331502; equipment 331504
 data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
 data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
 data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
 data Claim policy = artifacts.051.memorial-albums/artifact.00179.server.collection.album-claim.txt
 data Begin = Required acquisition slots | Records 3
-data Slot 01 = Long Vest and Half Kaftan | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.long-vest-and-half-kaftan.txt | Client candidate selectors equipment 51302; equipment 51303; equipment 51304
-data Slot 02 = Sarafan | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.sarafan.txt | Client candidate selectors equipment 51402; equipment 51403; equipment 51404
-data Slot 03 = Russian Boots | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.russian-boots.txt | Client candidate selectors equipment 243100; equipment 243101; equipment 243103
+data Slot 01 = Long Vest and Half Kaftan | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.long-vest-and-half-kaftan.txt | Client candidate selectors equipment 51302; equipment 51303; equipment 51304
+data Slot 02 = Sarafan | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.sarafan.txt | Client candidate selectors equipment 51402; equipment 51403; equipment 51404
+data Slot 03 = Russian Boots | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.russian-boots.txt | Client candidate selectors equipment 243100; equipment 243101; equipment 243103
 data End = Required acquisition slots
 data Korean comparison = memorialalbum 138765 | Required entries 3 | Reward NPC 59428 | Reward item 138755
 data Korean item IDs = 62400, 62363, 62357
 data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/Item1, wikitext line 89; Japanese snapshot 2026-11-26
+ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 89; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 97; Japanese name cross-check in block 0 at the same key
-ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=138765; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 138765
-ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=138765; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 138765
+ref [4] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
 test MemorialAlbum097_should_display_3_required_slots_when_selected
 test MemorialAlbum097_should_remain_incomplete_when_only_2_distinct_slots_have_qualifying_credit
 test MemorialAlbum097_should_offer_named_reward_when_all_3_reviewed_slots_have_credit_and_named_npc_is_contacted

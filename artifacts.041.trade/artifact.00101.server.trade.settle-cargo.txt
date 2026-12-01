@@ -4,8 +4,8 @@ depends server.trade.market-quote, server.trade.purchase-skill-match, server.por
 identity 00101 server.trade.settle-cargo
 fact Wheat and chickens have distinct trading classes in the Korean catalog. [1] [2]
 rule Settle a current local quote once per captain and order ID. For buys bound quantity by stock, base allowance plus matching skill bonus, money and free hold space. For sells require owned units. Move goods and ducats atomically at the quoted unit price. Reject the whole request on a stale quote, invalid count or failed bound.
-data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / tradegoods.id=2824, classification,category
-data Evidence 2 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / tradegoods.id=2613, classification,category
+data Evidence 1 = resources.general/nojoy/tradegoods.txt / tradegoods.id=2824, classification,category
+data Evidence 2 = resources.general/nojoy/tradegoods.txt / tradegoods.id=2613, classification,category
 ref [1] artifacts.041.trade/artifact.00305.shared.catalog.market-stock.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / tradegoods.id=2824, classification,category
 ref [2] artifacts.041.trade/artifact.00305.shared.catalog.market-stock.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / tradegoods.id=2613, classification,category
 test SettleCargo_should_debit_78_and_load_two_when_buying_two_wheat_at_39

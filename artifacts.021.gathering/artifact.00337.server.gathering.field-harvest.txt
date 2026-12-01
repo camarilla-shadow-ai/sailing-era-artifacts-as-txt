@@ -4,7 +4,7 @@ depends server.world.landing-site, server.progression.learn-skill
 identity 00337 server.gathering.field-harvest
 fact The Korean field record separates searching, gathering and procurement by method and rank. At rank one the gathering list includes logs 2772. [1]
 rule Resolve the selected method at the captain's current site. Filter candidates by required rank and method, then draw a configured result if inventory has space. Keep an unknown yield unavailable until reviewed.
-data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / field.id=11785, gatherable
+data Evidence 1 = resources.general/nojoy/field.txt / field.id=11785, gatherable
 ref [1] artifacts.024.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[1].txt | Landing sites (Nojoy / field) / field.id=11785, gatherable
 test FieldHarvest_should_allow_logs_when_rank_one_gatherer_uses_matching_field
 test FieldHarvest_should_exclude_procurement_only_item_when_searching

@@ -14,9 +14,11 @@ rule Opening a new campaign starts new campaign totals while preserving previous
 data Formula version = bc-records-v1 | Rank key sum(PC zone points earned)-sum(PC zone points conceded) | Minimum completed matches 5 | Minimum connected time 1800 seconds | Rate period 600 seconds | Win percent denominator completed matches
 data Example = three neutral PC kills yield 12 earned; one neutral PC death yields 4 conceded; net 8; 600 connected seconds -> 8.00 points per ten minutes; 1200 seconds -> 4.00. No combat during another 600 seconds adds zero points.
 data Reward separation = net score, rate and ranking position do not mint currency or titles. Reward claims use server.bc.rewards; lifetime match wins unlock titles.
+data Historical cross-world rule = JP: a character that moved to another world with the cross-world feature and took part there lost the records and points earned in the original world; cumulative wins were kept [3] | Sailing Era has no cross-world transfer
 data Evidence gap = No personal formula or time multiplier found in JP BattleCampaign FAQ, English interface entries 7901..7960 and 20701..20717, official BC walkthrough or official web manual. Papaya article 1526 returned an application shell. Searches in English and Japanese on 2026-11-29 did not establish it.
 ref [1] resources.uwo-extracted/texts/english/interface.txt | US client dt000002.bin, English block 4 | entry 7904
-ref [2] https://www.gamecity.ne.jp/dol/web/smartphone/html/manual.html | BC information: current and previous records; saved resources.bc/web-manual.html
+ref [2] https://www.gamecity.ne.jp/dol/web/smartphone/html/manual.html | BC information: current and previous records, retrieved 2026-11-29
+ref [3] https://www.gamecity.ne.jp/dol/btlcamp/index.htm | Japanese official BC guide, retrieved 2026-11-29 | FAQ: cross-world transfer
 test BcRecords_should_store_one_result_when_settlement_is_replayed
 test BcRecords_should_show_net_8_and_rate_8_when_three_neutral_kills_and_one_death_take_600_seconds
 test BcRecords_should_show_rate_4_without_new_points_when_same_record_takes_1200_seconds

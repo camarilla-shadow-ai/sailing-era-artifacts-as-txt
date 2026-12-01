@@ -18,26 +18,26 @@ data Required action families = astronomy-quest
 data Where and how = Receive the six remaining zodiac pendants from astronomy quests.
 data Report to = Galileo Galilei / (Pisa)
 data Reward = Sewing Astronomer Clothes
-data Reward item catalog = artifacts.054.items/artifact.00698.shared.catalog.inventory-items.sewing-astronomer-clothes.txt | Candidate selectors item 1800413
+data Reward item catalog = artifacts.054.items-inventory/artifact.00698.shared.catalog.inventory-items.sewing-astronomer-clothes.txt | Candidate selectors item 1800413
 data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
 data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
 data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
 data Claim policy = artifacts.051.memorial-albums/artifact.00179.server.collection.album-claim.txt
 data Begin = Required acquisition slots | Records 6
-data Slot 01 = Libra Pendant | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.libra-pendant.txt | Client candidate selectors equipment 533400
-data Slot 02 = Scorpio Pendant | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.scorpio-pendant.txt | Client candidate selectors equipment 533500
-data Slot 03 = Sagittarius Pendant | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.sagittarius-pendant.txt | Client candidate selectors equipment 533600
-data Slot 04 = Capricorn Pendant | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.capricorn-pendant.txt | Client candidate selectors equipment 533700
-data Slot 05 = Aquarius Pendant | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.aquarius-pendant.txt | Client candidate selectors equipment 533800
-data Slot 06 = Pisces Pendant | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.pisces-pendant.txt | Client candidate selectors equipment 533900
+data Slot 01 = Libra Pendant | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.libra-pendant.txt | Client candidate selectors equipment 533400
+data Slot 02 = Scorpio Pendant | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.scorpio-pendant.txt | Client candidate selectors equipment 533500
+data Slot 03 = Sagittarius Pendant | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.sagittarius-pendant.txt | Client candidate selectors equipment 533600
+data Slot 04 = Capricorn Pendant | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.capricorn-pendant.txt | Client candidate selectors equipment 533700
+data Slot 05 = Aquarius Pendant | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.aquarius-pendant.txt | Client candidate selectors equipment 533800
+data Slot 06 = Pisces Pendant | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.pisces-pendant.txt | Client candidate selectors equipment 533900
 data End = Required acquisition slots
 data Korean comparison = memorialalbum 139655 | Required entries 6 | Reward NPC 18955 | Reward item 139661
 data Korean item IDs = 139342, 140638, 140444, 139539, 139327, 139427
 data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/Item1, wikitext line 87; Japanese snapshot 2026-11-26
+ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 87; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 100; Japanese name cross-check in block 0 at the same key
-ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=139655; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 139655
-ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=139655; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 139655
+ref [4] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
 test MemorialAlbum100_should_display_6_required_slots_when_selected
 test MemorialAlbum100_should_remain_incomplete_when_only_5_distinct_slots_have_qualifying_credit
 test MemorialAlbum100_should_offer_named_reward_when_all_6_reviewed_slots_have_credit_and_named_npc_is_contacted

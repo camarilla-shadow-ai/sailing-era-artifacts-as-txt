@@ -9,13 +9,13 @@ rule Use the asm-jaime G0-G8 progression. Choose one permitted bonus before conf
 rule Accept qualifying fleet-shared Shipbuilding at the shipwright without a city investment. Compare the three battle classes (small, medium, large) for donor compatibility; use the five fee bands only for pricing. Complete grading immediately on confirmation.
 rule A captain may apply earned blueprints to grade experience. One whole blueprint equals 100 partial or 10,000 detail blueprints. The reported caps are five whole at G0, 20 at G1 and 46 at small G2, with 10 additional partials for medium or large G2. Reject use on a full meter. Filling it cannot raise grade or improve the guaranteed outcome.
 rule For Sailing Era the minimum effective Shipbuilding rank is the target grade plus one, before the grade advances. Round each discounted final fee down to whole ducats. G0 accepts up to 50000 detail blueprint units. Use the published size and grade cap thereafter.
-rule Use artifacts.037.ship-grading/artifact.00032.shared.ship.grade-profile.calculation.txt for the exact preview and commit values. Persist profile se-g8-v1. Reject a resulting cargo/allocation overflow before any debit; report the required unload or refit.
-data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / gradeperformance.id=38419, ship_size,ship_type,grade,accumulated_stats
-data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Ship/Rebuild, #u962902d
-data Evidence 3 = gvo.2026-11-26.sqlite3 / page.title=Ship/Rebuild, #c94344e1
-data Evidence 4 = gvo.2026-11-26.sqlite3 / page.title=Ship/Rebuild, #nfbd9c3b
-data Evidence 5 = source.03.01-ship-building.4049be87892b.zip / src/constants.js GRADE_LIMIT, GRADE_STAGES, GRADE_LIMITS and GRADE_BONUS; src/StoreResolve.js get_grading
-data Evidence 7 = gvo.2026-11-26.sqlite3 / page.title=Ship/Rebuild, #e9a4728c
+rule Use artifacts.037.ship-grading/artifact.00032.shared.ship.grade-profile.calculation.txt for the exact preview and commit values. Persist profile se-g8-v2. Reject a resulting cargo/allocation overflow before any debit; report the required unload or refit.
+data Evidence 1 = resources.general/nojoy/gradeperformance.txt / gradeperformance.id=38419, ship_size,ship_type,grade,accumulated_stats
+data Evidence 2 = resources.jp/wiki/Ship__Rebuild.txt / page.title=Ship/Rebuild, #u962902d
+data Evidence 3 = resources.jp/wiki/Ship__Rebuild.txt / page.title=Ship/Rebuild, #c94344e1
+data Evidence 4 = resources.jp/wiki/Ship__Rebuild.txt / page.title=Ship/Rebuild, #nfbd9c3b
+data Evidence 5 = resources.general/source.03.01-ship-building.4049be87892b/src/constants.js.txt GRADE_LIMIT, GRADE_STAGES, GRADE_LIMITS and GRADE_BONUS; src/StoreResolve.js get_grading
+data Evidence 7 = resources.jp/wiki/Ship__Rebuild.txt / page.title=Ship/Rebuild, #e9a4728c
 data Grade stages = artifacts.037.ship-grading/artifact.00032.shared.ship.grade-profile.g0-g8.txt | G1/G3/G6 are the only bonus-choice stages in this profile
 data Per-ship bonus eligibility = artifacts.037.ship-grading/artifact.00033.server.shipyard.grade-bonus.ship-index.txt
 ref [1] artifacts.037.ship-grading/artifact.00032.shared.ship.grade-profile.gradeperformance.nojoy.txt | Gradeperformance (Nojoy / gradeperformance) / gradeperformance.id=38419, ship_size,ship_type,grade,accumulated_stats

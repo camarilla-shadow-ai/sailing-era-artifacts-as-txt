@@ -7,7 +7,7 @@ rule At closing reject new lobbies and freeze the admitted match set. Finalize t
 rule Sailing Era initial BC releases personal records, camp results and nation totals, but applies no port-influence transfer. Clearly show Influence settlement unavailable before admission and on results. Do not invent percentages from incomplete historical evidence or mutate the trade economy using the personal net-point formula.
 data Summary fields = campaign ID, UTC entry close, actual finalization instant, region, participating nations, admitted matches, completed matches, canceled matches, camp match wins, per-nationality captain wins, draws, ruleset version
 data Historical distinction = personal ranking points, camp match victories and national influence contributions are separate quantities
-ref [1] https://www.gamecity.ne.jp/dol/btlcamp/index.htm | Japanese official BC guide, retrieved 2026-11-29; saved resources.bc/official-guide.html | effect on influence, including 2007-12-05 weighting change
+ref [1] https://www.gamecity.ne.jp/dol/btlcamp/index.htm | Japanese official BC guide, retrieved 2026-11-29 | effect on influence, including 2007-12-05 weighting change
 test BcCampaign_should_wait_for_last_admitted_match_when_entry_window_closes
 test BcCampaign_should_finalize_once_when_terminal_results_are_replayed
 test BcCampaign_should_keep_camp_and_nation_totals_distinct_when_mercenaries_win

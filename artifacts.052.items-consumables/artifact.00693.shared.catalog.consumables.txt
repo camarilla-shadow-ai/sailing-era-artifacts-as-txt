@@ -1,0 +1,25 @@
+title Consumables and usable item catalog
+status undone
+depends shared.catalog.item-inspection
+identity 00693 shared.catalog.consumables
+fact The captured Korean consumable table has 2365 records; its source taxonomy includes items whose exact runtime subtype needs separate review. [1]
+rule Give every named consumable in the selected typed sources its own English lookup file. Preserve distinct native variants and source editions inside that file; a shared name does not make their effects or charges interchangeable.
+rule Show the recorded use effect, consumption or charge behavior, restrictions and acquisition route where established. Keep unrecorded values unknown rather than inventing a usable action.
+rule Classify portable food, beverages and usable items from explicit source types. Tavern menu entries stay marked as served food; they do not automatically become carried inventory objects. A broad client item name without a verified subtype belongs in Inventory Items pending classification.
+rule Memorial Album eligibility comes from the configured award or production receipt, not consuming or possessing a catalog item. Link back to the album when relevant.
+data Source boundary = Typed English wiki item records formerly mixed into Equipment, existing Memorial Album item evidence and their exact-name English client item records. The Korean historical table is preserved separately; not every native row has an established English identity.
+data General inventory catalog = artifacts.054.items-inventory/artifact.00698.shared.catalog.inventory-items.txt
+data Memorial Album acquisition = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Resource index artifacts.052.items-consumables/artifact.00693.shared.catalog.consumables.resource-index.txt = 924 named and source files in alphabetical order
+data Native crafting item directory = artifacts.052.items-consumables/artifact.00693.shared.catalog.consumables.crafting-item-index.txt
+data Crafting ingredient and product routes = artifacts.027.production/artifact.00313.shared.catalog.production-book.item-index.txt
+data Directory artifacts.052.items-consumables/artifact.00693.shared.catalog.consumables.consumable.nojoy.txt = Consumables (Nojoy / consumable)
+data Part artifacts.052.items-consumables/artifact.00693.shared.catalog.consumables.consumable.nojoy[1].txt = Consumables (Nojoy / consumable)  |  987 records  |  5444 Ribbon for display through 6477 Ship exchange voucher(NO.45)
+data Part artifacts.052.items-consumables/artifact.00693.shared.catalog.consumables.consumable.nojoy[2].txt = Consumables (Nojoy / consumable)  |  910 records  |  6478 Ship exchange voucher(NO.46) through 2299455 Adjutant of the Marine Corps(Adventure)
+data Part artifacts.052.items-consumables/artifact.00693.shared.catalog.consumables.consumable.nojoy[3].txt = Consumables (Nojoy / consumable)  |  468 records  |  2299459 Adjutant of the Marine Corps(Trade) through 3819657 Ship exchange voucher(No.447)
+ref [1] resources.general/nojoy/consumable.txt | consumable, all 2365 rows; source coverage described in resources.general/report.coverage.txt
+test ConsumableCatalog_should_keep_variants_separate_when_names_match
+test ConsumableCatalog_should_show_unknown_effect_when_source_does_not_define_it
+test ConsumableCatalog_should_keep_served_food_distinct_when_source_type_is_menu
+test ConsumableCatalog_should_omit_use_action_when_runtime_effect_mapping_is_unreviewed
+open Complete runtime effects, exact charge behavior and acquisition bindings before enabling items. Named text files and imported source fields are not implemented inventory actions.

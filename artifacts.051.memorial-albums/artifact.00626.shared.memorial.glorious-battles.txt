@@ -18,27 +18,27 @@ data Required action families = npc-plunder
 data Where and how = Rare NPC fleets: Scattergun from Caribbean patrol ships; Regal Boots from ruthless pirates; Star Sapphire Earrings from veteran pirates; Lace Gloves from Scoundrels; Shirt and Denim Pants from Alaska pirates; Revolving Rifle from plunderers; White Fur Boyarka from Russian smugglers. Descriptive fleet labels need the fleet catalog's formation and region evidence before encounter binding.
 data Report to = Las Casas / (Veracruz)
 data Reward = Partisan(spear) / (Attack 80) / (Defense 15) / (Sword Mastery +2) / (Plunder +1) / (Assault +1)
-data Reward item catalog = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.partisan.txt | Candidate selectors equipment 417300
+data Reward item catalog = artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.partisan.txt | Candidate selectors equipment 417300
 data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
 data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
 data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
 data Claim policy = artifacts.051.memorial-albums/artifact.00179.server.collection.album-claim.txt
 data Begin = Required acquisition slots | Records 7
-data Slot 01 = Scattergun | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.scattergun.txt | Client candidate selectors equipment 417600
-data Slot 02 = Regal Boots | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.regal-boots.txt | Client candidate selectors equipment 243302
-data Slot 03 = Star Sapphire Earrings | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.star-sapphire-earrings.txt | Client candidate selectors equipment 511800
-data Slot 04 = Lace Gloves | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.lace-gloves.txt | Client candidate selectors equipment 330804
-data Slot 05 = Shirt and Denim Pants | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.shirt-and-denim-pants.txt | Client candidate selectors equipment 53100; equipment 53101; equipment 53102; equipment 53103
-data Slot 06 = Revolving Rifle | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.revolving-rifle.txt | Client candidate selectors equipment 418000
-data Slot 07 = White Fur Boyarka | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.white-fur-boyarka.txt | Client candidate selectors equipment 147403
+data Slot 01 = Scattergun | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.scattergun.txt | Client candidate selectors equipment 417600
+data Slot 02 = Regal Boots | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.regal-boots.txt | Client candidate selectors equipment 243302
+data Slot 03 = Star Sapphire Earrings | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.star-sapphire-earrings.txt | Client candidate selectors equipment 511800
+data Slot 04 = Lace Gloves | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.lace-gloves.txt | Client candidate selectors equipment 330804
+data Slot 05 = Shirt and Denim Pants | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.shirt-and-denim-pants.txt | Client candidate selectors equipment 53100; equipment 53101; equipment 53102; equipment 53103
+data Slot 06 = Revolving Rifle | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.revolving-rifle.txt | Client candidate selectors equipment 418000
+data Slot 07 = White Fur Boyarka | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.white-fur-boyarka.txt | Client candidate selectors equipment 147403
 data End = Required acquisition slots
 data Korean comparison = memorialalbum 247074 | Required entries 7 | Reward NPC 18981 | Reward item 291824
 data Korean item IDs = 247892, 248159, 263299, 286355, 224119, 248391, 291737
 data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/Item1, wikitext line 117; Japanese snapshot 2026-11-26
+ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 117; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 107; Japanese name cross-check in block 0 at the same key
-ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=247074; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 247074
-ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=247074; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 247074
+ref [4] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
 test MemorialAlbum107_should_display_7_required_slots_when_selected
 test MemorialAlbum107_should_remain_incomplete_when_only_6_distinct_slots_have_qualifying_credit
 test MemorialAlbum107_should_offer_named_reward_when_all_7_reviewed_slots_have_credit_and_named_npc_is_contacted

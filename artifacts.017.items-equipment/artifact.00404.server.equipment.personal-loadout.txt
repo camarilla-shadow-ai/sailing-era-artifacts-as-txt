@@ -1,0 +1,12 @@
+title Personal loadout
+status undone
+depends shared.catalog.personal-effects, server.progression.learn-skill
+identity 00404 server.equipment.personal-loadout
+fact Wearable expendables can change the character's appearance and have a finite durability. [1]
+rule Validate ownership, required skill and slot before replacing equipped gear. Keep its durability on the instance and recompute its active bonuses. Remove the effect and publish the new appearance when the item breaks.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/Item__Expendables.txt / page.title=Item/Expendables, #w16e97cf
+data Resource artifacts.017.items-equipment/artifact.00404.server.equipment.personal-loadout.item-expendables-source-notes.txt = Japanese wiki / Item/Expendables
+ref [1] artifacts.017.items-equipment/artifact.00404.server.equipment.personal-loadout.item-expendables-source-notes.txt | Japanese wiki / Item/Expendables / page.title=Item/Expendables, #w16e97cf
+test PersonalLoadout_should_remove_bonus_when_equipped_item_breaks
+test PersonalLoadout_should_preserve_old_slot_when_new_item_is_ineligible

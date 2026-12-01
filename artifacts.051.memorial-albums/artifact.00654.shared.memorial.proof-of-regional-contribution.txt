@@ -18,28 +18,28 @@ data Required action families = aide-fleet-production
 data Where and how = Produce the eight items through Aide Fleet Production. Regional fleet conditions and recipes belong to the aide-fleet and production owners.
 data Report to = Daikokuya Kodayu / (St. Petersburg)
 data Reward = Contribution Coat / (Sociability +3) / (Navigation +1) / (Management Technique +1)
-data Reward item catalog = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.contribution-coat.txt | Candidate selectors equipment 33802
+data Reward item catalog = artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.contribution-coat.txt | Candidate selectors equipment 33802
 data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
 data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
 data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
 data Claim policy = artifacts.051.memorial-albums/artifact.00179.server.collection.album-claim.txt
 data Begin = Required acquisition slots | Records 8
-data Slot 01 = Custom Emerald Ring | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.custom-emerald-ring.txt | Client candidate selectors equipment 501701
-data Slot 02 = Custom Golden Ring | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.custom-golden-ring.txt | Client candidate selectors equipment 500702
-data Slot 03 = Custom Coral Ring | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.custom-coral-ring.txt | Client candidate selectors equipment 507702
-data Slot 04 = Custom Silver Ring | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.custom-silver-ring.txt | Client candidate selectors equipment 500202
-data Slot 05 = Custom Turquoise Ring | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.custom-turquoise-ring.txt | Client candidate selectors equipment 504701
-data Slot 06 = Custom Ruby Ring | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.custom-ruby-ring.txt | Client candidate selectors equipment 504201
-data Slot 07 = Custom Gold Ring | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.custom-gold-ring.txt | Client candidate selectors equipment 500703
-data Slot 08 = Custom Pearl Ring | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.custom-pearl-ring.txt | Client candidate selectors equipment 505701
+data Slot 01 = Custom Emerald Ring | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.custom-emerald-ring.txt | Client candidate selectors equipment 501701
+data Slot 02 = Custom Golden Ring | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.custom-golden-ring.txt | Client candidate selectors equipment 500702
+data Slot 03 = Custom Coral Ring | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.custom-coral-ring.txt | Client candidate selectors equipment 507702
+data Slot 04 = Custom Silver Ring | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.custom-silver-ring.txt | Client candidate selectors equipment 500202
+data Slot 05 = Custom Turquoise Ring | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.custom-turquoise-ring.txt | Client candidate selectors equipment 504701
+data Slot 06 = Custom Ruby Ring | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.custom-ruby-ring.txt | Client candidate selectors equipment 504201
+data Slot 07 = Custom Gold Ring | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.custom-gold-ring.txt | Client candidate selectors equipment 500703
+data Slot 08 = Custom Pearl Ring | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.custom-pearl-ring.txt | Client candidate selectors equipment 505701
 data End = Required acquisition slots
 data Korean comparison = memorialalbum 1018012 | Required entries 8 | Reward NPC 59428 | Reward item 1017991
 data Korean item IDs = 1119667, 1017976, 1118922, 1118713, 1119225, 1120031, 1118898, 1017983
 data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/Item1, wikitext line 92; Japanese snapshot 2026-11-26
+ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 92; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 135; Japanese name cross-check in block 0 at the same key
-ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=1018012; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 1018012
-ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=1018012; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 1018012
+ref [4] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
 test MemorialAlbum135_should_display_8_required_slots_when_selected
 test MemorialAlbum135_should_remain_incomplete_when_only_7_distinct_slots_have_qualifying_credit
 test MemorialAlbum135_should_offer_named_reward_when_all_8_reviewed_slots_have_credit_and_named_npc_is_contacted

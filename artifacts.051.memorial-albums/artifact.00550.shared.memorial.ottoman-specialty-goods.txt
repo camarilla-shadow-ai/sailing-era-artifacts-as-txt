@@ -18,7 +18,7 @@ data Required action families = npc-market,collection,storage
 data Where and how = Turkish Carpet: Istanbul or Kaffa. Myrrh: Alexandria or Benghazi. Papyrus: Cairo. Dried Figs and Daffodils: Jaffa. Autumn Crocus: Sevastopol market or Collection rank 4 west of Athens. Safflower, Damask Fabric and Damascus Swords: Beirut. Caviar: Storage rank 13 using the fish preservation recipe; the guide reports Sturgeon at Fishing rank 10 in the inlet north of Sevastopol.
 data Report to = Kujarat / (Calicut)
 data Reward = Jet Brooch / (Crafts Trading +2)
-data Reward item catalog = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.jet-brooch.txt | Candidate selectors equipment 509600
+data Reward item catalog = artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.jet-brooch.txt | Candidate selectors equipment 509600
 data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
 data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
 data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
@@ -38,10 +38,10 @@ data End = Required acquisition slots
 data Korean comparison = memorialalbum 24757 | Required entries 10 | Reward NPC 18914 | Reward item 7382
 data Korean item IDs = 2677, 2568, 2625, 2644, 2714, 2588, 2920, 2652, 2579, 2773
 data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/TradeItem1, wikitext line 25; Japanese snapshot 2026-11-26
+ref [1] resources.jp/wiki/MemorialAlbum__TradeItem1.txt | page.title=MemorialAlbum/TradeItem1, wikitext line 25; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 31; Japanese name cross-check in block 0 at the same key
-ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=24757; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24757
-ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=24757; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24757
+ref [4] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
 test MemorialAlbum031_should_display_10_required_slots_when_selected
 test MemorialAlbum031_should_remain_incomplete_when_only_9_distinct_slots_have_qualifying_credit
 test MemorialAlbum031_should_offer_named_reward_when_all_10_reviewed_slots_have_credit_and_named_npc_is_contacted

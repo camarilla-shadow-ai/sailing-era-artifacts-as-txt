@@ -11,18 +11,19 @@ rule Index every recipe in both directions. A city lookup returns every offered 
 rule Read historical values directly where documented. Treat Korean ship-wide reports and approximate Japanese observations according to the terms evidence under each build. Where a value or route is absent, use the explicit Sailing Era assignment. Zero is a valid opening gate. St. Lawrence in London and Boston requires 70000 city development points.
 rule At any open yard the supplier sells one unit of each listed part for its integer ducat price. Allow repeat purchases with earned currency, no investment gate and adequate inventory space. A part purchase debits and adds inventory once under one receipt. Published craft and local workshop routes are additional acquisition choices.
 rule A new company harbour opens its basic yard at facility rank one and offers ordinary orders immediately. The published minimum yard rank and builder nation apply to special commissions. Allow travel and visiting builders wherever the offer says any nation. Show the exact facility or nation restriction before quoting.
+rule A build whose hull is a reward-only FS part (artifact 00304: Special Large 2-decked Hull, Custom Large 2 decked Row Boat and the national Reinforced Hulls) needs the player to hand in one such hull with the order. The yard never sells it, so shipwreck, Ganador and event players keep a market for it. This covers 20 build offers for 13 ships: Applet, Atlantica II, Golden Hind, Golden Hind II, Gran Fluyt, Ingermanland, La Belle II, Neapolitan Galleass II, Norske Love, Ottoman Galleass, Ottoman Galleass II, Prins Willem II, Razee Frigate and San Felipe II. Decided 2026-12-01.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Start here = City directory lists the ships at every port. The alphabetical Shipyard orders sections give each hull, kit, commission, sea days and local requirements. Use artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt to search from a ship to its ports.
 data Evidence 1 = fs-ship-inventory.tsv / all four edition selections and the two worked hulls
-data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Ship/FreeStyle/AdventureS, #qdcfee63
-data Evidence 3 = pages.sqlite3 / page.title=Explorer Barca, revision 108852
-data Evidence 4 = pages.sqlite3 / page.title=General Small Hull, revision 69762
-data Evidence 5 = pages.sqlite3 / page.title=Cruise Light Clipper, revision 122346
-data Evidence 6 = pages.sqlite3 / page.title=Medium Flush Deck Style Hull, revision 88927
-data Evidence 7 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / ship.id=14316, special_build_cities,required_levels,build_info
-data Evidence 8 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / recipe.id=28309, ingredients,success,required_Skill
-data Evidence 9 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / recipe.id=11308, ingredients,success,required_Skill
-data Evidence 10 = gvo.2026-11-26.sqlite3 / page.title=Ship/FreeStyle/ShipParts, #ec7d4f67
+data Evidence 2 = resources.jp/wiki/Ship__FreeStyle__AdventureS.txt / page.title=Ship/FreeStyle/AdventureS, #qdcfee63
+data Evidence 3 = resources.fandom/pages/Explorer-Barca.txt / page.title=Explorer Barca, revision 108852
+data Evidence 4 = resources.fandom/pages/General-Small-Hull.txt / page.title=General Small Hull, revision 69762
+data Evidence 5 = resources.fandom/pages/Cruise-Light-Clipper.txt / page.title=Cruise Light Clipper, revision 122346
+data Evidence 6 = resources.fandom/pages/Medium-Flush-Deck-Style-Hull.txt / page.title=Medium Flush Deck Style Hull, revision 88927
+data Evidence 7 = resources.general/nojoy/ship.txt / ship.id=14316, special_build_cities,required_levels,build_info
+data Evidence 8 = resources.general/nojoy/recipe.txt / recipe.id=28309, ingredients,success,required_Skill
+data Evidence 9 = resources.general/nojoy/recipe.txt / recipe.id=11308, ingredients,success,required_Skill
+data Evidence 10 = resources.jp/wiki/Ship__FreeStyle__ShipParts.txt / page.title=Ship/FreeStyle/ShipParts, #ec7d4f67
 data Evidence 14 = fs-part-acquisition-jp.tsv / all component recipe and workshop source rows
 data Evidence 16 = fs-korean-city-crosswalk.tsv / all Nojoy city identifiers and their disposition
 data Evidence 17 = fs-korean-yard-requirements.tsv / all ship-level gate observations with FS city records
@@ -89,7 +90,7 @@ data Reading one offer = Build identifies the ship and required structural hull.
 data Evidence = US means the English wiki, JP the Japanese wiki and KR the Korean database. SE identifies an authored Sailing Era value. Personal investment is lifetime ducats at this port. Development is shared city points.
 data City lookup = Find a city below for its full ship list. The order books give one entry for each structural hull offered there.
 data Ship lookup = artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt gives every build port, riding levels and performance by ship name.
-data Supply lookup = artifacts.034.shipbuilding/artifact.00304.shared.catalog.yard-materials.txt gives purchase prices, size restrictions and part effects.
+data Supply lookup = artifacts.056.items-fs-parts/artifact.00304.shared.catalog.fs-parts.txt gives purchase prices, size restrictions and part effects.
 data Resource index artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.resource-index.txt = 353 named files in alphabetical order
 data Crafting ingredient and product routes = artifacts.027.production/artifact.00313.shared.catalog.production-book.item-index.txt
 ref [1] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt | Fs ship inventory (Research / fs-ship-inventory) / all four edition selections and the two worked hulls
@@ -104,8 +105,8 @@ ref [9] artifacts.027.production/artifact.00313.shared.catalog.production-book.r
 ref [10] artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.shipbuilding-parts.japanese-wiki.txt | Japanese wiki / Ship/FreeStyle/ShipParts / page.title=Ship/FreeStyle/ShipParts, #ec7d4f67
 ref [11] artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt | City directory / all city IDs, site, order_count and ship_count
 ref [12] artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt | Shipyard orders A-D, E-K, L-R and S-Z / all port_id, ship_id and structural_hull keys with order terms and provenance
-ref [13] artifacts.034.shipbuilding/artifact.00304.shared.catalog.yard-materials.txt | Shipyard suppliers and component effects / all component keys, price, availability and gate units
-ref [14] artifacts.034.shipbuilding/artifact.00304.shared.catalog.yard-materials.txt | Shipbuilding parts and suppliers (Research / fs-part-acquisition-jp) / all component recipe and workshop source rows
+ref [13] artifacts.056.items-fs-parts/artifact.00304.shared.catalog.fs-parts.txt | Shipyard suppliers and component effects / all component keys, price, availability and gate units
+ref [14] artifacts.056.items-fs-parts/artifact.00304.shared.catalog.fs-parts.txt | Shipbuilding parts and suppliers (Research / fs-part-acquisition-jp) / all component recipe and workshop source rows
 ref [15] https://uwo.papayaplay.com/uwo.do?tp=chapter.aor.3 | St. Lawrence, London and Boston, Large 3-decked Hull and development requirement
 ref [16] artifacts.026.ports/artifact.00300.shared.catalog.port-directory.txt | Port name matches (Research / fs-korean-city-crosswalk) / all Nojoy city identifiers and their disposition
 ref [17] artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt | Investment and development requirements (Research / fs-korean-yard-requirements) / all ship-level gate observations with FS city records
@@ -114,3 +115,4 @@ test FsYardProfile_should_resolve_medium_flush_deck_hull_when_calicut_clipper_is
 test FsYardProfile_should_hide_paid_variant_when_only_its_improvement_recipe_matches
 test FsYardProfile_should_find_xebec_in_muscat_when_searching_by_ship
 test FsYardProfile_should_offer_three_starters_when_new_port_has_no_contributions
+test FsYardProfile_should_reject_order_without_debit_when_reward_only_hull_is_not_in_inventory

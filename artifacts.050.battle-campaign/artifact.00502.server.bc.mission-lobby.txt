@@ -12,8 +12,8 @@ rule Before lock, leaving removes membership; if the planner leaves, the earlies
 data Limits = minimum per camp 2 | maximum per camp 10 | countdown 20 seconds from client entry 20702 | key 0..8 ASCII digits, zero length public | comment maximum 160 characters, project choice
 data Eligibility fixture = large hull | combat levels 20..60 inclusive | secret 00123456 | first admission failures: level 19, level 61, medium hull, wrong key, side already at 10
 ref [1] resources.uwo-extracted/texts/english/interface.txt | US client dt000002.bin, English block 4 | entries 7901..7929 and 20702
-ref [2] https://www.gamecity.ne.jp/dol/cruzdelsur/circumnavi2.htm | Chapter 1 BC announcement, maximum 10 versus 10; saved resources.bc/launch.html
-ref [3] https://www.gamecity.ne.jp/dol/btlcamp/index.htm | Japanese official BC guide, retrieved 2026-11-29; saved resources.bc/official-guide.html | planning and joining sections, contradictory minimums
+ref [2] https://www.gamecity.ne.jp/dol/cruzdelsur/circumnavi2.htm | Chapter 1 BC announcement, maximum 10 versus 10
+ref [3] https://www.gamecity.ne.jp/dol/btlcamp/index.htm | Japanese official BC guide, retrieved 2026-11-29 | planning and joining sections, contradictory minimums
 test BcLobby_should_reject_one_and_allow_two_per_side_when_all_members_are_ready
 test BcLobby_should_allow_tenth_and_reject_eleventh_member_when_side_fills
 test BcLobby_should_allow_two_versus_ten_when_both_sides_satisfy_bounds

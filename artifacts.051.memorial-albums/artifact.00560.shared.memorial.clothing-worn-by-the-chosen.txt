@@ -18,27 +18,27 @@ data Required action families = production,npc-purchase,map-reward,npc-plunder
 data Where and how = Minister's Robe: Minister's Long Costume Sewing Book. Senator's Robe: invested Ancona item shop. Doge's Aide Robe: invested Athens item shop. Inspector's Robe: invested Naples item shop. Other entries use maps or NPC plunder; exact routes remain in their item records.
 data Report to = Duke Conde / (Marseille)
 data Reward = Dyeing Admiral's Uniform
-data Reward item catalog = artifacts.054.items/artifact.00698.shared.catalog.inventory-items.dyeing-admiral-s-uniform.txt | Candidate selectors item 1800220
+data Reward item catalog = artifacts.054.items-inventory/artifact.00698.shared.catalog.inventory-items.dyeing-admiral-s-uniform.txt | Candidate selectors item 1800220
 data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
 data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
 data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
 data Claim policy = artifacts.051.memorial-albums/artifact.00179.server.collection.album-claim.txt
 data Begin = Required acquisition slots | Records 7
-data Slot 01 = Minister's Robe | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.ministers-robe.txt | Client candidate selectors equipment 1506
-data Slot 02 = Senator's Robe | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.senators-robe.txt | Client candidate selectors equipment 1507
-data Slot 03 = Doge's Aide Robe | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.doges-aide-robe.txt | Client candidate selectors equipment 1508
-data Slot 04 = Inspector's Robe | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.inspectors-robe.txt | Client candidate selectors equipment 1503
-data Slot 05 = Swiss Guard's Cotehardie | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.swiss-guards-cotehardie.txt | Client candidate selectors equipment 310
-data Slot 06 = Naval Officer's Cotehardie | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.naval-officers-cotehardie.txt | Client candidate selectors equipment 313
-data Slot 07 = Maharaja's Dolman | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.maharajas-dolman.txt | Client candidate selectors equipment 3708
+data Slot 01 = Minister's Robe | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.ministers-robe.txt | Client candidate selectors equipment 1506
+data Slot 02 = Senator's Robe | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.senators-robe.txt | Client candidate selectors equipment 1507
+data Slot 03 = Doge's Aide Robe | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.doges-aide-robe.txt | Client candidate selectors equipment 1508
+data Slot 04 = Inspector's Robe | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.inspectors-robe.txt | Client candidate selectors equipment 1503
+data Slot 05 = Swiss Guard's Cotehardie | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.swiss-guards-cotehardie.txt | Client candidate selectors equipment 310
+data Slot 06 = Naval Officer's Cotehardie | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.naval-officers-cotehardie.txt | Client candidate selectors equipment 313
+data Slot 07 = Maharaja's Dolman | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.maharajas-dolman.txt | Client candidate selectors equipment 3708
 data End = Required acquisition slots
 data Korean comparison = memorialalbum 24817 | Required entries 7 | Reward NPC 18929 | Reward item 10194
 data Korean item IDs = 7107, 6817, 7233, 6700, 7118, 6878, 6800
 data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/Item1, wikitext line 81; Japanese snapshot 2026-11-26
+ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 81; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 41; Japanese name cross-check in block 0 at the same key
-ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=24817; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24817
-ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=24817; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24817
+ref [4] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
 test MemorialAlbum041_should_display_7_required_slots_when_selected
 test MemorialAlbum041_should_remain_incomplete_when_only_6_distinct_slots_have_qualifying_credit
 test MemorialAlbum041_should_offer_named_reward_when_all_7_reviewed_slots_have_credit_and_named_npc_is_contacted

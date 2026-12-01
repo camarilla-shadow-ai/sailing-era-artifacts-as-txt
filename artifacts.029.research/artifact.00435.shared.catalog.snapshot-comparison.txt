@@ -7,10 +7,10 @@ rule For a chosen pair of related snapshots compare one selected table by typed 
 rule Compare repeated-key relations as multisets of typed row values so a reordered snapshot does not create false additions. Preserve duplicate multiplicity and retain the original row locator on each side.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Empty source table = dhoSQL / dhoSQL contains zero records in this snapshot.
-data Evidence 1 = source.02.02-dhodatabase.b769098d9c42.sqlite3 / ship, all rows, count 692
-data Evidence 2 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / ship, all rows, count 689
-data Evidence 3 = source.02.03-dhosqlreadme.6801cc92d148.md / upstream dhoSQL project README
-data Begin = Source 02 03 dhosqlreadme 6801cc92d148 md (Source notes / source.02.03-dhosqlreadme.6801cc92d148.md)  |  Records 44
+data Evidence 1 = resources.general/nojoy2/ship.txt / ship, all rows, count 692
+data Evidence 2 = resources.general/nojoy/ship.txt / ship, all rows, count 689
+data Evidence 3 = resources.general/source.02.03-dhosqlreadme.6801cc92d148.txt / upstream dhoSQL project README
+data Begin = Source 02 03 dhosqlreadme 6801cc92d148 md (Source notes / resources.general/source.02.03-dhosqlreadme.6801cc92d148.txt)  |  Records 44
 data Line 1 = ## Download it
 data Line 2 = - [Google Drive Download from](https://drive.google.com/file/d/1Mpu0j9zaM4Y2tn5av4-fTdNzkNxDzQBJ/view?usp=sharing)
 data Line 3 = - pw:1
@@ -55,7 +55,7 @@ data Line 41 = ---
 data Line 42 = ---
 data Line 43 = ---
 data Line 44 = ---
-data End = Source 02 03 dhosqlreadme 6801cc92d148 md (Source notes / source.02.03-dhosqlreadme.6801cc92d148.md)
+data End = Source 02 03 dhosqlreadme 6801cc92d148 md (Source notes / resources.general/source.02.03-dhosqlreadme.6801cc92d148.txt)
 data Directory artifacts.029.research/artifact.00435.shared.catalog.snapshot-comparison.record-id-index.dho-database.txt = Record ID index (dhoSQL / allData)
 data Part artifacts.029.research/artifact.00435.shared.catalog.snapshot-comparison.record-id-index.dho-database[1].txt = Record ID index (dhoSQL / allData)  |  1250 records  |  1357 Item effect - [Effects] Healing from the Gastroenteritis through 3141 The seaport - [The seaport] The Canary Sea
 data Part artifacts.029.research/artifact.00435.shared.catalog.snapshot-comparison.record-id-index.dho-database[2].txt = Record ID index (dhoSQL / allData)  |  1250 records  |  3142 The seaport - [The seaport] The Strait of Gibraltar through 4391 Discovery - [Discovery] The sword of King Anoyata
@@ -180,7 +180,7 @@ data Part artifacts.029.research/artifact.00435.shared.catalog.snapshot-comparis
 data Part artifacts.029.research/artifact.00435.shared.catalog.snapshot-comparison.treasure-maps.dho-database[2].txt = Treasure maps (dhoSQL / treasuremap)  |  392 records  |  15328 Map of the yellow flowers through 2656450 Astronomer's observations of the planet
 ref [1] artifacts.029.research/artifact.00435.shared.catalog.snapshot-comparison.txt | Ships (dhoSQL / ship) / ship, all rows, count 692
 ref [2] artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt | Ships (Nojoy / ship) / ship, all rows, count 689
-ref [3] artifacts.029.research/artifact.00435.shared.catalog.snapshot-comparison.txt | Source 02 03 dhosqlreadme 6801cc92d148 md (Source notes / source.02.03-dhosqlreadme.6801cc92d148.md) / upstream dhoSQL project README
+ref [3] artifacts.029.research/artifact.00435.shared.catalog.snapshot-comparison.txt | Source 02 03 dhosqlreadme 6801cc92d148 md (Source notes / resources.general/source.02.03-dhosqlreadme.6801cc92d148.txt) / upstream dhoSQL project README
 test SnapshotComparison_should_retain_both_versions_when_a_shared_hull_field_differs
 test SnapshotComparison_should_keep_upstream_only_row_when_derived_snapshot_omits_it
 test SnapshotComparison_should_report_one_removed_occurrence_when_duplicate_multiplicity_decreases

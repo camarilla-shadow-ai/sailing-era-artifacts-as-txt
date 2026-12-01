@@ -4,7 +4,7 @@ depends server.chart.survey, server.adventure.celestial-observation
 identity 00426 server.chart.sky-survey
 fact The atlas separates starry-sky survey objectives from land and sea survey work. [1]
 rule For an active sky zone count the required observations by celestial ID. Complete the chart only when the zone's objective set is satisfied, then hand its reward to the survey report service.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=WorldAtlas, #tb92dcea
+data Evidence 1 = resources.jp/wiki/WorldAtlas.txt / page.title=WorldAtlas, #tb92dcea
 ref [1] artifacts.024.navigation/artifact.00430.server.chart.land-survey.worldatlas-source-notes.txt | Japanese wiki / WorldAtlas / page.title=WorldAtlas, #tb92dcea
 test SkySurvey_should_complete_chart_when_all_required_stars_are_observed
 test SkySurvey_should_ignore_duplicate_when_observing_same_star_twice

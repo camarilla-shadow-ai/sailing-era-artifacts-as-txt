@@ -18,7 +18,7 @@ data Required action families = npc-market
 data Where and how = Jasmine: Goa. Sandalwood: Goa or Calicut. India Calico: Calicut, Goa, Machilipatnam or Calcutta. Aventurine: Diu. Cat's Eye: Pondicherry or Machilipatnam. Sapphire: Calicut or Ceylon. Ruby: Goa, Calcutta or Ceylon.
 data Report to = Kujarat(Calicut)
 data Reward = Calico Salwar / ( (female) only) / (Trade jobs only) / (Accounts +1) / (Spice Trading +1) / (Caution +2)
-data Reward item catalog = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.calico-salwar.txt | Candidate selectors equipment 5607
+data Reward item catalog = artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.calico-salwar.txt | Candidate selectors equipment 5607
 data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
 data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
 data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
@@ -35,10 +35,10 @@ data End = Required acquisition slots
 data Korean comparison = memorialalbum 24768 | Required entries 7 | Reward NPC 18914 | Reward item 8202
 data Korean item IDs = 2597, 2712, 2600, 2601, 2575, 2726, 2609
 data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/TradeItem1, wikitext line 28; Japanese snapshot 2026-11-26
+ref [1] resources.jp/wiki/MemorialAlbum__TradeItem1.txt | page.title=MemorialAlbum/TradeItem1, wikitext line 28; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 70; Japanese name cross-check in block 0 at the same key
-ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=24768; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24768
-ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=24768; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24768
+ref [4] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
 test MemorialAlbum070_should_display_7_required_slots_when_selected
 test MemorialAlbum070_should_remain_incomplete_when_only_6_distinct_slots_have_qualifying_credit
 test MemorialAlbum070_should_offer_named_reward_when_all_7_reviewed_slots_have_credit_and_named_npc_is_contacted

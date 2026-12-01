@@ -18,27 +18,27 @@ data Required action families = sophia-awakening,legacy-discovery
 data Where and how = Old Play Notes: awakening of a poetry collection. Widow's Cup: discovery of Mausoleum at Halicarnassus' Past. Special blue-gray metal paneling: awakening of Iron-plated Paneling. Ancient Persian Flag: awakening of Plain Flag. Ancient Persian Decor: awakening of Acanthus. Sailors' Goddess Charm: awakening of Greek Goddess Amulet. Sailors' Money Charm: awakening of Silver Horseshoes.
 data Report to = Kara Mehmet / (Istanbul)
 data Reward = Ancient Queen's Ship Handling Guide / (Accessory) / (Durability 100) / (Rowing +2) / (Surgery +2) / (Evasion +2) / (Equipped effect: Melee Tactics)
-data Reward item catalog = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.ancient-queen-s-ship-handling-guide.txt | Candidate selectors equipment 513206
+data Reward item catalog = artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.ancient-queen-s-ship-handling-guide.txt | Candidate selectors equipment 513206
 data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
 data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
 data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
 data Claim policy = artifacts.051.memorial-albums/artifact.00179.server.collection.album-claim.txt
 data Begin = Required acquisition slots | Records 7
-data Slot 01 = Old Play Notes | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.old-play-notes.txt | Client candidate selectors equipment 517312
-data Slot 02 = Widow's Cup | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items/artifact.00698.shared.catalog.inventory-items.widow-s-cup.txt | Client candidate selectors item 1504087
-data Slot 03 = Special Blue-gray Metal Paneling | Kind Shipbuilding material | Item catalog artifacts.034.shipbuilding/artifact.00304.shared.catalog.yard-materials.special-blue-gray-metal-paneling.txt | Client candidate selectors item 2200194
-data Slot 04 = Ancient Persian Flag | Kind Item class not resolved | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.ancient-persian-flag.txt | Client candidate selectors unresolved; retain Japanese source page, row and slot
-data Slot 05 = Ancient Persian Decor | Kind Ship decoration | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.ancient-persian-decor.txt | Client candidate selectors ship_decoration 2540161
-data Slot 06 = Sailors' Goddess Charm | Kind Sailor equipment | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.sailors-goddess-charm.txt | Client candidate selectors crew_equipment 2600007
-data Slot 07 = Sailors' Money Charm | Kind Sailor equipment | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.sailors-money-charm.txt | Client candidate selectors crew_equipment 2601008
+data Slot 01 = Old Play Notes | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.old-play-notes.txt | Client candidate selectors equipment 517312
+data Slot 02 = Widow's Cup | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items-inventory/artifact.00698.shared.catalog.inventory-items.widow-s-cup.txt | Client candidate selectors item 1504087
+data Slot 03 = Special Blue-gray Metal Paneling | Kind Shipbuilding material | Item catalog artifacts.056.items-fs-parts/artifact.00304.shared.catalog.fs-parts.special-blue-gray-metal-paneling.txt | Client candidate selectors item 2200194
+data Slot 04 = Ancient Persian Flag | Kind Item class not resolved | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.ancient-persian-flag.txt | Client candidate selectors unresolved; retain Japanese source page, row and slot
+data Slot 05 = Ancient Persian Decor | Kind Ship decoration | Item catalog artifacts.038.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.ancient-persian-decor.txt | Client candidate selectors ship_decoration 2540161
+data Slot 06 = Sailors' Goddess Charm | Kind Sailor equipment | Item catalog artifacts.038.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.sailors-goddess-charm.txt | Client candidate selectors crew_equipment 2600007
+data Slot 07 = Sailors' Money Charm | Kind Sailor equipment | Item catalog artifacts.038.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.sailors-money-charm.txt | Client candidate selectors crew_equipment 2601008
 data End = Required acquisition slots
 data Korean comparison = memorialalbum 2658874 | Required entries 7 | Reward NPC 18973 | Reward item 2661863
 data Korean item IDs = 2662426, 2662424, 2658862, 2662907, 2662909, 2662412, 2662373
 data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/Item1, wikitext line 58; Japanese snapshot 2026-11-26
+ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 58; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 156; Japanese name cross-check in block 0 at the same key
-ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=2658874; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 2658874
-ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=2658874; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 2658874
+ref [4] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
 test MemorialAlbum156_should_display_7_required_slots_when_selected
 test MemorialAlbum156_should_remain_incomplete_when_only_6_distinct_slots_have_qualifying_credit
 test MemorialAlbum156_should_offer_named_reward_when_all_7_reviewed_slots_have_credit_and_named_npc_is_contacted

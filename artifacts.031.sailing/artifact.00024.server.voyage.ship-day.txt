@@ -6,7 +6,7 @@ fact The port guide associates running out of food or water with increased fatig
 rule Accumulate sea ticks across course changes. At the configured ticks per day, advance the ship's voyage-day counter once and debit each ration at the configured crew rate down to zero. Apply the configured shortage fatigue once per short day. Docked time adds no sea ticks.
 rule For standard Sailing Era voyages accrue one sea day every 60 simulated seconds under way. Carry partial time across docking and reconnect. Each day charge max(1,ceil(crew / 10)) units of each ration for a crewed vessel before eligible conservation skills. Add five fatigue per unavailable ration type up to a maximum of 100. A crewless vessel has zero consumption. Use the ship-day receipt to advance construction once.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Port, #ne18b81e
+data Evidence 1 = resources.jp/wiki/Port.txt / page.title=Port, #ne18b81e
 data Resource artifacts.031.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt = Japanese wiki / Port
 ref [1] artifacts.031.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt | Japanese wiki / Port / page.title=Port, #ne18b81e
 test ShipDay_should_consume_rations_once_when_day_boundary_is_crossed

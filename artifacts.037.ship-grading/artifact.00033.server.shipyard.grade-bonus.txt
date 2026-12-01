@@ -8,11 +8,11 @@ fact The original researcher's August 2022 retest reports an acceleration-index 
 rule At G1, G3 and G6 require one legal bonus before consuming the donor. Resolve the size-specific stat bonus, acceleration stage, additional cannon fitting, optional skill slot, inheritance or ship conversion from the grade menu. Apply size and propulsion restrictions and prohibit duplicate selections. Stage II requires its matching stage I. Bow and stern remain capped at one each. Broadsides cap at three, four and five for light, medium and heavy.
 rule Optional slot I raises capacity to three and II to four. Inherit an eligible optional or previously inherited skill actually present on the donor. Keep the inherited slot separate from ordinary optional slots. Reject an already installed skill, dedicated or grade-conversion skill, Direct Hit Prevention, Melee Battle Evasion and a rowing-only skill on a sailing hull. Apply eligible special conversion benefits and their drawbacks together; these consume an optional slot. Preserve selection and original donor skill identity across reconnect.
 rule Identify inheritance restrictions by native skill ID, not translated display text. Reject Evade Melee Battle 2127 and Direct Hit Prevention 2004 for every target hull, even when the donor carries the skill or the target could install it through another route. Reject before consuming the donor or charging the fee.
-rule In the existing G8 profile, Ship Speed Up III requires II, and II requires I, each selected at an earlier bonus stage. The selected se-g8-v1 profile has exactly one inheritance slot; Japanese Inheritance 2 is evidence-only and is not a selectable bonus in this profile. A spare optional slot never expands the hull-compatible optional skill set.
-rule In se-g8-v1, acceleration choices add16 index units each, totaling16/32/48 for stages I/II/III. Add once outside baseline-derived modifiers; never multiply terminal speed. Stage III is a project extension of the corrected Japanese I/II measurements. Use the acceleration companion and performance-profile binding.
+rule In the existing G8 profile, Ship Speed Up III requires II, and II requires I, each selected at an earlier bonus stage. The selected se-g8-v2 profile has exactly one inheritance slot; Japanese Inheritance 2 is evidence-only and is not a selectable bonus in this profile. A spare optional slot never expands the hull-compatible optional skill set.
+rule In se-g8-v2, acceleration choices add16 index units each, totaling16/32/48 for stages I/II/III. Add once outside baseline-derived modifiers; never multiply terminal speed. Stage III is a project extension of the corrected Japanese I/II measurements. Use the acceleration companion and performance-profile binding.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Ship/Rebuild, #GradeBonus
-data Evidence 2 = source.03.01-ship-building.4049be87892b.zip / src/resSkillsGrade.js and constants.js GRADE_IMPROVE and GRADE_STAGES
+data Evidence 1 = resources.jp/wiki/Ship__Rebuild.txt / page.title=Ship/Rebuild, #GradeBonus
+data Evidence 2 = resources.general/source.03.01-ship-building.4049be87892b/src/resSkillsGrade.js.txt and constants.js GRADE_IMPROVE and GRADE_STAGES
 data Evidence 3 = fs-ship-mechanics.tsv / 23 planner grade choices and 23 Korean gradebonus definitions
 data Resource artifacts.037.ship-grading/artifact.00033.server.shipyard.grade-bonus.gradebonus.txt = Gradebonus (Ship mechanics / gradebonus)
 data Resource artifacts.037.ship-grading/artifact.00033.server.shipyard.grade-bonus.res-skills-grade.txt = Res skills grade (Ship mechanics / resSkillsGrade)
@@ -24,9 +24,9 @@ data Resource artifacts.037.ship-grading/artifact.00033.server.shipyard.grade-bo
 ref [1] artifacts.002.acceptance-tests/artifact.00485.shared.testing.fs-shipyard.ship-rebuild-source-notes.txt | Japanese wiki / Ship/Rebuild / page.title=Ship/Rebuild, #GradeBonus
 ref [2] map.txt | Source 31 / src/resSkillsGrade.js and constants.js GRADE_IMPROVE and GRADE_STAGES
 ref [3] artifacts.037.ship-grading/artifact.00033.server.shipyard.grade-bonus.txt | Gradebonus (Ship mechanics / gradebonus) / 23 planner grade choices and 23 Korean gradebonus definitions
-ref [4] https://github.com/asm-jaime/ship-building/blob/32bf8eae72e94fa46b8b361213629d718e66537e/src/StoreResolve.js | get_inheritable_skills; cross-check resources.jp/gvo.2026-11-26.sqlite3 Ship/Rebuild #GradeBonus
+ref [4] https://github.com/asm-jaime/ship-building/blob/32bf8eae72e94fa46b8b361213629d718e66537e/src/StoreResolve.js | get_inheritable_skills; cross-check resources.jp/wiki/Ship__Rebuild.txt Ship/Rebuild #GradeBonus
 ref [5] https://www.gamecity.ne.jp/dol/topics_cms/update/30134.html | Japanese Hexa, G6 and Inheritance 2; September 2026
-ref [6] https://tyojyuhei.blog20.fc2.com/blog-entry-854.html | Original acceleration retest, August 30 2022; grade acceleration and final equation. Full HTML captured in resources.grading-audit/acceleration-854.html on 2026-11-29.
+ref [6] https://tyojyuhei.blog20.fc2.com/blog-entry-854.html | Original acceleration retest, August 30 2022; grade acceleration and final equation.
 test GradeBonus_should_require_slot_one_when_choosing_slot_two
 test GradeBonus_should_reject_dedicated_donor_skill_when_selecting_inheritance
 test GradeBonus_should_preserve_ordinary_slot_count_when_inheriting_eligible_skill

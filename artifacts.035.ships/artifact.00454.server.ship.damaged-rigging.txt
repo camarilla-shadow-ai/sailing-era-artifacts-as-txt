@@ -5,8 +5,8 @@ identity 00454 server.ship.damaged-rigging
 fact A damaged rudder reduces turning speed and a spare rudder wheel remedies it. A damaged sail instead reduces sailing speed. [1] [2]
 rule Track the two conditions independently. Apply their respective performance penalties while active. Using one matching spare clears its damage and spends the spare once. Permit a shipwright to repair the selected part at port.
 rule Sailing Era reduces both effective sail values by 25 percent for torn rigging and effective turn by 50 percent for a damaged rudder, rounding down. One spare sail or rudder restores its matching condition. At a port shipwright the replacement costs 100 ducats per size band for one condition. Replaying the repair neither charges again nor removes another spare.
-data Evidence 1 = pages.sqlite3 / page.title=Disasters, revision 116348, #Rudder damaged
-data Evidence 2 = pages.sqlite3 / page.title=Disasters, revision 116348, #Damaged sail
+data Evidence 1 = resources.fandom/pages/Disasters.txt / page.title=Disasters, revision 116348, #Rudder damaged
+data Evidence 2 = resources.fandom/pages/Disasters.txt / page.title=Disasters, revision 116348, #Damaged sail
 ref [1] artifacts.044.visual-effects/artifact.00217.client.effects.voyage-feedback.disasters-source-notes.txt | English wiki / Disasters / page.title=Disasters, revision 116348, #Rudder damaged
 ref [2] artifacts.044.visual-effects/artifact.00217.client.effects.voyage-feedback.disasters-source-notes.txt | English wiki / Disasters / page.title=Disasters, revision 116348, #Damaged sail
 test DamagedRigging_should_restore_turning_when_spare_rudder_is_used

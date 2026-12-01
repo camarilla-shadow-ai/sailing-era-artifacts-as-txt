@@ -2,7 +2,7 @@ SAILING ERA | ARTIFACT AUTHORING AND REVIEW
 
 Use this guide for every run that creates, edits, extends or checks Sailing Era artifacts.
 The request in the current thread sets the research scope. Start at artifacts.index.txt.
-It lists the owning specifications for 55 numbered topic groups. Each owner explains a
+It lists the owning specifications for 56 numbered topic groups. Each owner explains a
 behavior, its facts, its rules and its tests. Its named companion files supply the records. For a port's ship offers, start
 with artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt. For a hull's build locations, start
 with artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt.
@@ -117,9 +117,12 @@ contains 1261 required slots; its duplicate Dragons of Phantom Seas row is one t
 Each album records its checklist, known locations and actions, reporting NPC and prize.
 Missing routes, exact variants and regional reward conflicts remain explicit; these are
 undone specifications, not a claim of fully playable or complete live-server coverage.
-Item identities now use distinct catalogs: personal equipment in group 017, consumables
-052, general inventory items 054, trade goods 041, ship equipment including cannons 038,
-shipbuilding materials 034, furniture and ornaments 055, and pets 004. General skills have
+Item identities now use distinct catalogs. Item groups share the items- name prefix:
+personal equipment 017 items-equipment, ship equipment including cannons 038
+items-ship-equipment, consumables 052 items-consumables, general inventory items 054
+items-inventory, furniture and ornaments 055 items-furniture-and-ornaments, and FS parts
+(sails, gun ports, cabins, rigging, panelings, hulls and shipyard materials) 056
+items-fs-parts. Trade goods stay in 041 and pets in 004. General skills have
 group 053, including pet support abilities. Ship skills have group 036; ship grading has
 group 037. University research and equipping remain in Academy 001 with a dedicated skill index. Open each owner's resource-index for individual named
 .txt files. Same-name source variants stay explicit inside a file. Unnamed source placeholders
@@ -137,7 +140,7 @@ artifact.00313.shared.catalog.production-book.craft-index.txt for individual sou
 crafts, or its skill-index companion for Cooking, Casting, Sewing, Handicrafts, Storage,
 Alchemy, Linguistics and Shipbuilding. Each craft records its source, requirements,
 ingredients, outcomes and item links where the source establishes them. Trade goods are
-craftable products too; follow their group 041 item files. FS materials link to 034,
+craftable products too; follow their group 041 item files. FS parts link to 056,
 ship fittings to 038, equipment to 017, consumables to 052 and ornaments to 055.
 For every captured book or workshop source, open artifact.00438.shared.catalog.recipe-source.source-index.txt.
 Its town-index lists local purchases, workshops and commissions; access-types distinguishes
@@ -322,9 +325,9 @@ cite the verification record and field. Use asset for reviewed Sailing Era runti
 For example, a Hayreddin appearance artifact can include these research references:
 ref [1] resources.uwo-extracted/models/named-characters/108_hayreddin.glb | static appearance preview, rig 108_hayreddin
 ref [2] resources.uwo-extracted/models/named-characters/parts.tsv | rig_label=108_hayreddin, part=body, mesh_entry
-Find systems in resources.jp/gvo.2026-11-26.sqlite3 (page.title and page.wikitext).
-Cross-check relevant claims against the Korean nojoy database in resources.general/ or
-resources.fandom/pages.sqlite3. Read each collection's coverage notes before claiming completeness.
+Find systems in resources.jp/wiki/ (translated Japanese wiki, one page per file; titles in
+resources.jp/wiki.index.txt). Cross-check relevant claims against the Korean nojoy database in
+resources.general/nojoy/ or the English wiki in resources.fandom/pages/. Read each collection's coverage notes before claiming completeness.
 Use locators such as nojoy / recipe / id=9426 / required_Skill. This row records skill 2318 at rank 6.
 Cite the revision or snapshot hash when available. Keep original IDs, units, region and language.
 Keep unknown values unknown. Cite both sides of a conflict. Shared ancestry counts once.
@@ -373,7 +376,7 @@ discrepancies. Apply corrections when the task calls for edits.
 
 For recurring content, specify the shared rule and cite the catalog selection, ID mapping
 and exceptions. Give separate treatment to variants that change access, authority or results.
-For guild quests, study offers, requirements and quest chains in resources.jp/quests.csv.
+For guild quests, study offers, requirements and quest chains in resources.jp/gvdb/quests.txt.
 Use UWO event text as evidence for clues and objectives. Write original Sailing Era briefs
 and dialogue. Specify the captain's decision, how the guild verifies it and what changes.
 

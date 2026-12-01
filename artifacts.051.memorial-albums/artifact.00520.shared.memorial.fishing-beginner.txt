@@ -18,7 +18,7 @@ data Required action families = fishing
 data Where and how = Catch the seven fish yourself. The client describes European towns and seas; the Korean comparison below supplies specific fishing waters.
 data Report to = Mercator / (Amsterdam)
 data Reward = Expert Fisherman's Gear / Fishing +1 Use effect: Fishing
-data Reward item catalog = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.expert-fishermans-gear.txt | Candidate selectors equipment 520001
+data Reward item catalog = artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.expert-fishermans-gear.txt | Candidate selectors equipment 520001
 data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
 data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
 data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
@@ -45,10 +45,10 @@ data Fishing source = Rockfish | Balearic Islands Offshore, Tyrrhenian Sea or Li
 data Fishing source = Spear Squid | Lisbon Offshore, Northeast Atlantic or Tyrrhenian Sea | Korean Nojoy album acquisition notes; comparison evidence [3]
 data End = Korean comparison fishing locations
 data Fishing location scope = These locations are historical source observations, not guaranteed catches or Sailing Era world transforms. Species identity, skill gates and route eligibility still require review.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/TradeItem1, wikitext line 7; Japanese snapshot 2026-11-26
+ref [1] resources.jp/wiki/MemorialAlbum__TradeItem1.txt | page.title=MemorialAlbum/TradeItem1, wikitext line 7; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 1; Japanese name cross-check in block 0 at the same key
-ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=24770; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24770
-ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=24770; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24770
+ref [4] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
 test MemorialAlbum001_should_display_7_required_slots_when_selected
 test MemorialAlbum001_should_remain_incomplete_when_only_6_distinct_slots_have_qualifying_credit
 test MemorialAlbum001_should_offer_named_reward_when_all_7_reviewed_slots_have_credit_and_named_npc_is_contacted

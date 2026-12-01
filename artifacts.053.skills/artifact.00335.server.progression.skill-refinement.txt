@@ -4,7 +4,7 @@ depends server.progression.rank-training
 identity 00335 server.progression.skill-refinement
 fact The Korean rowing refinement describes improved top speed, acceleration and turning while rowing. [1]
 rule When an eligible mastered skill is refined, charge the listed cost, mark the refinement and apply the revised progression profile. Activate its specific enhancement only when the relevant skill is in use. Reject repeated first-time benefits.
-data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / skillrefinementeffect.id=706847, description,action_power
+data Evidence 1 = resources.general/nojoy/skillrefinementeffect.txt / skillrefinementeffect.id=706847, description,action_power
 ref [1] artifacts.053.skills/artifact.00694.shared.catalog.skills.skill-refinement-effects.nojoy.txt | Skill refinement effects (Nojoy / skillrefinementeffect) / skillrefinementeffect.id=706847, description,action_power
 test SkillRefinement_should_improve_turning_when_refined_rowing_is_active
 test SkillRefinement_should_keep_unrelated_sail_stats_when_rowing_is_inactive

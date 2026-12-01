@@ -18,27 +18,27 @@ data Required action families = sophia-awakening
 data Where and how = Produce the seven Colossus-related objects through Sophia Awakening. Exact base items, recipes, Sophia costs and unlocks require the linked production records; the album row only names the method.
 data Report to = Ali Reis / (Hormuz)
 data Reward = Ring of the Sun God Helios / (Accessory) / (Durability 100; Defense 10) / (Tactics +3) / (Arms +2) / (Rowing +2) / (Equipped effect: Sailing Speed Up, rank 5)
-data Reward item catalog = artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.ring-of-the-sun-god-helios.txt | Candidate selectors equipment 536700
+data Reward item catalog = artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.ring-of-the-sun-god-helios.txt | Candidate selectors equipment 536700
 data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
 data Action owners = artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
 data Acquisition policy = artifacts.051.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
 data Claim policy = artifacts.051.memorial-albums/artifact.00179.server.collection.album-claim.txt
 data Begin = Required acquisition slots | Records 7
-data Slot 01 = Helios' Earrings | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.helios-earrings.txt | Client candidate selectors equipment 154203
-data Slot 02 = Flame Spear | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.flame-spear.txt | Client candidate selectors equipment 429600
-data Slot 03 = Chares' Architectural Technology Book | Kind Personal equipment | Item catalog artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.chares-architectural-technology-book.txt | Client candidate selectors equipment 536800
-data Slot 04 = Picture of the Colossus | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items/artifact.00698.shared.catalog.inventory-items.picture-of-the-colossus.txt | Client candidate selectors item 1504118
-data Slot 05 = Helios | Kind Ship decoration | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.helios.txt | Client candidate selectors ship_decoration 2535091
-data Slot 06 = Spade (ship decoration) | Kind Ship decoration | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.spade-ship-decoration.txt | Client candidate selectors ship_decoration 2540121; ship_decoration 2540123; ship_decoration 2540126; ship_decoration 2540127
-data Slot 07 = Sailors' Large Torch | Kind Sailor equipment | Item catalog artifacts.038.ship-equipment/artifact.00303.shared.catalog.fitting-list.sailors-large-torch.txt | Client candidate selectors crew_equipment 2600010
+data Slot 01 = Helios' Earrings | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.helios-earrings.txt | Client candidate selectors equipment 154203
+data Slot 02 = Flame Spear | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.flame-spear.txt | Client candidate selectors equipment 429600
+data Slot 03 = Chares' Architectural Technology Book | Kind Personal equipment | Item catalog artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.chares-architectural-technology-book.txt | Client candidate selectors equipment 536800
+data Slot 04 = Picture of the Colossus | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.054.items-inventory/artifact.00698.shared.catalog.inventory-items.picture-of-the-colossus.txt | Client candidate selectors item 1504118
+data Slot 05 = Helios | Kind Ship decoration | Item catalog artifacts.038.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.helios.txt | Client candidate selectors ship_decoration 2535091
+data Slot 06 = Spade (ship decoration) | Kind Ship decoration | Item catalog artifacts.038.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.spade-ship-decoration.txt | Client candidate selectors ship_decoration 2540121; ship_decoration 2540123; ship_decoration 2540126; ship_decoration 2540127
+data Slot 07 = Sailors' Large Torch | Kind Sailor equipment | Item catalog artifacts.038.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.sailors-large-torch.txt | Client candidate selectors crew_equipment 2600010
 data End = Required acquisition slots
 data Korean comparison = memorialalbum 2963852 | Required entries 7 | Reward NPC 18909 | Reward item 2962227
 data Korean item IDs = 2962188, 2964826, 2964807, 2961942, 2962225, 2962254, 2968110
 data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
-ref [1] resources.jp/gvo.2026-11-26.sqlite3 | page.title=MemorialAlbum/Item1, wikitext line 61; Japanese snapshot 2026-11-26
+ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 61; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 159; Japanese name cross-check in block 0 at the same key
-ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum.id=2963852; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 2963852
-ref [6] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=2963852; preserved historical export artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 2963852
+ref [4] artifacts.051.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
 test MemorialAlbum159_should_display_7_required_slots_when_selected
 test MemorialAlbum159_should_remain_incomplete_when_only_6_distinct_slots_have_qualifying_credit
 test MemorialAlbum159_should_offer_named_reward_when_all_7_reviewed_slots_have_credit_and_named_npc_is_contacted

@@ -11,13 +11,13 @@ rule The historical FS guide permits eligible new builds and improvements up to 
 rule For each FS route with both thresholds, compare the ordering captain's lifetime investment at this port (ducats) and the port's published shared development (points) independently. Use the same eligibility check for listings and order confirmation. Use both published numerical gates and preserve the historical or project basis in the order inspection. The Lisbon Caravel requires 120,000 personal ducats and 20,000 development points.
 rule Freeze the selected row version and terms when taking the order. Check funds and inventory atomically. Confirming a stale preview requires a new quote. Replaying a committed request returns the existing order even after the catalog changes.
 rule Offer the listed panel as included. A compatible alternate panel requires one owned panel and its replacement rank. Multiply the listed commission by the new material price percent divided by the listed material price percent. With volume V and base volume B, capacity multiplier is 1 + abs(V - B) / B. Keep unrounded factors until the final ducat floor. Require minimum yard rank and builder nation at confirmation.
-data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / ship.id=14168, build_info,special_build_cities
-data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Ship/Shipbuilding, #h56abb3c
-data Evidence 3 = gvo.2026-11-26.sqlite3 / page.title=Ship/FreeStyle, #y200cc23
-data Evidence 4 = gvo.2026-11-26.sqlite3 / page.title=Ship/FreeStyle, #bdda39d6
-data Evidence 5 = pages.sqlite3 / page.title=Explorer Barca, revision 108852
-data Evidence 6 = pages.sqlite3 / page.title=Caravel, revision 108895
-data Evidence 10 = gvo.2026-11-26.sqlite3 / page.title=Ship/Shipbuilding, #t012452d
+data Evidence 1 = resources.general/nojoy/ship.txt / ship.id=14168, build_info,special_build_cities
+data Evidence 2 = resources.jp/wiki/Ship__Shipbuilding.txt / page.title=Ship/Shipbuilding, #h56abb3c
+data Evidence 3 = resources.jp/wiki/Ship__FreeStyle.txt / page.title=Ship/FreeStyle, #y200cc23
+data Evidence 4 = resources.jp/wiki/Ship__FreeStyle.txt / page.title=Ship/FreeStyle, #bdda39d6
+data Evidence 5 = resources.fandom/pages/Explorer-Barca.txt / page.title=Explorer Barca, revision 108852
+data Evidence 6 = resources.fandom/pages/Caravel.txt / page.title=Caravel, revision 108895
+data Evidence 10 = resources.jp/wiki/Ship__Shipbuilding.txt / page.title=Ship/Shipbuilding, #t012452d
 data Begin = English wiki / Caravel  |  Records 1
 data Section = Caravel
 data {{ShipData
@@ -67,8 +67,8 @@ ref [4] artifacts.034.shipbuilding/artifact.00120.server.shipyard.refit-capacity
 ref [5] artifacts.029.research/artifact.00028.shared.catalog.era-eligibility.txt | English wiki / Explorer Barca / page.title=Explorer Barca, revision 108852
 ref [6] artifacts.034.shipbuilding/artifact.00106.server.shipyard.place-order.txt | English wiki / Caravel / page.title=Caravel, revision 108895
 ref [7] artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt | Shipyard orders A-D, E-K, L-R and S-Z / all port_id, ship_id and structural_hull keys with order terms and provenance
-ref [8] artifacts.034.shipbuilding/artifact.00304.shared.catalog.yard-materials.txt | Shipyard suppliers and component effects / all component keys, price, availability and gate units
-ref [9] artifacts.034.shipbuilding/artifact.00304.shared.catalog.yard-materials.txt | Shipyard suppliers and component effects / material_price_percent and replacement_rank
+ref [8] artifacts.056.items-fs-parts/artifact.00304.shared.catalog.fs-parts.txt | Shipyard suppliers and component effects / all component keys, price, availability and gate units
+ref [9] artifacts.056.items-fs-parts/artifact.00304.shared.catalog.fs-parts.txt | Shipyard suppliers and component effects / material_price_percent and replacement_rank
 ref [10] artifacts.034.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-shipbuilding-source-notes.txt | Japanese wiki / Ship/Shipbuilding / page.title=Ship/Shipbuilding, #t012452d
 test PlaceOrder_should_record_two_day_order_when_rank_one_captain_meets_lisbon_quote
 test PlaceOrder_should_reject_order_when_material_is_short

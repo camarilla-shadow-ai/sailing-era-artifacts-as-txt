@@ -6,18 +6,18 @@ fact The US English client decoration table contains 531 records. [1]
 rule Show compatible items, care requirements or products for a selected residence, farm or pet. Keep owner, installation and effect scope separate.
 rule Furniture that grants document storage adds no general cargo capacity.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
-data Catalog Furniture and ornaments = artifacts.055.furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.txt | Named records now belong to this separate catalog
+data Catalog Furniture and ornaments = artifacts.055.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.txt | Named records now belong to this separate catalog
 data Catalog Pets = artifacts.004.pets/artifact.00695.shared.catalog.pets.txt | Named records now belong to this separate catalog
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = decoration.jsonl / English block 4, decoration, all rows, native key at array offset 0, 531 records, native IDs 2300000 to 2360126
 data Evidence 2 = pet.jsonl / English block 4, pet, all rows, native key at array offset 0, 57 records, native IDs 1 to 57
 data Evidence 3 = private_farm_facility.jsonl / English block 4, private_farm_facility, all rows, native key at array offset 0, 10 records, native IDs 1 to 10
 data Evidence 4 = private_farm_land.jsonl / English block 4, private_farm_land, all rows, native key at array offset 0, 4 records, native IDs 1 to 4
-data Evidence 5 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, furniture, all rows, key=id, 70 records, native IDs 8543 to 705503
-data Evidence 6 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, installationeffect, all rows, key=id, 10 records, native IDs 1485974 to 1485992
-data Evidence 7 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, ornament, all rows, key=id, 421 records, native IDs 13693 to 3844281
-data Evidence 8 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, privatefarm, all rows, key=id, 5 records, native IDs 33776 to 945927
-data Evidence 9 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / Korean Nojoy, pet, all rows, key=id, 45 records, native IDs 1532835 to 1568322
+data Evidence 5 = resources.general/nojoy/furniture.txt / Korean Nojoy, furniture, all rows, key=id, 70 records, native IDs 8543 to 705503
+data Evidence 6 = resources.general/nojoy/installationeffect.txt / Korean Nojoy, installationeffect, all rows, key=id, 10 records, native IDs 1485974 to 1485992
+data Evidence 7 = resources.general/nojoy/ornament.txt / Korean Nojoy, ornament, all rows, key=id, 421 records, native IDs 13693 to 3844281
+data Evidence 8 = resources.general/nojoy/privatefarm.txt / Korean Nojoy, privatefarm, all rows, key=id, 5 records, native IDs 33776 to 945927
+data Evidence 9 = resources.general/nojoy/pet.txt / Korean Nojoy, pet, all rows, key=id, 45 records, native IDs 1532835 to 1568322
 data Begin = Installationeffect (Nojoy / installationeffect)  |  Records 10
 data Record 1485974 Ambush, Reduce learning rates = source row 6
 data name = Ambush, Reduce learning rates  |  description = We will continue to strive for the future, Suppresses the river. The effect increases with rank. Shared fleet.  |  scope = The fleet
@@ -58,20 +58,18 @@ data private_farm_land 2 = Mine
 data private_farm_land 3 = Fishery
 data private_farm_land 4 = Ranch
 data End = Private farm land (US client / private_farm_land)
-data Part artifacts.055.furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.ornament.nojoy.txt = Ornament (Nojoy / ornament)  |  421 records  |  13693 Isis is here through 3844281 Iron size
 data Part artifacts.025.player-quarters/artifact.00314.shared.catalog.estate-inventory.private-farms.nojoy.txt = Private farms (Nojoy / privatefarm)  |  5 records  |  33776 The Ascension through 945927 It's the same as Alaska
-data Part artifacts.055.furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.decoration.english-client.txt = Decoration (US client / decoration)  |  531 records  |  2300000 Clothes Chest through 2360126 Greek Fire
-data Resource artifacts.055.furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.furniture.txt = Furniture (Nojoy / furniture)
+data Resource artifacts.055.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.furniture.txt = Furniture (Nojoy / furniture)
 data Resource artifacts.004.pets/artifact.00695.shared.catalog.pets.pet.txt = Pet (Nojoy / pet)
 data Resource artifacts.004.pets/artifact.00695.shared.catalog.pets.pet-us-client-pet-source-records.txt = Pet (US client / pet)
 data Resource index artifacts.025.player-quarters/artifact.00314.shared.catalog.estate-inventory.resource-index.txt = 1 named and source files in alphabetical order
-ref [1] artifacts.055.furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.decoration.english-client.txt | Decoration (US client / decoration) / English block 4, decoration, all rows, native key at array offset 0, 531 records, native IDs 2300000 to 2360126
+ref [1] artifacts.055.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.decoration.english-client.txt | Decoration (US client / decoration) / English block 4, decoration, all rows, native key at array offset 0, 531 records, native IDs 2300000 to 2360126
 ref [2] artifacts.004.pets/artifact.00695.shared.catalog.pets.pet-us-client-pet-source-records.txt | Pet (US client / pet) / English block 4, pet, all rows, native key at array offset 0, 57 records, native IDs 1 to 57
 ref [3] artifacts.025.player-quarters/artifact.00314.shared.catalog.estate-inventory.txt | Private farm facility (US client / private_farm_facility) / English block 4, private_farm_facility, all rows, native key at array offset 0, 10 records, native IDs 1 to 10
 ref [4] artifacts.025.player-quarters/artifact.00314.shared.catalog.estate-inventory.txt | Private farm land (US client / private_farm_land) / English block 4, private_farm_land, all rows, native key at array offset 0, 4 records, native IDs 1 to 4
-ref [5] artifacts.055.furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.furniture.txt | Furniture (Nojoy / furniture) / Korean Nojoy, furniture, all rows, key=id, 70 records, native IDs 8543 to 705503
+ref [5] artifacts.055.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.furniture.txt | Furniture (Nojoy / furniture) / Korean Nojoy, furniture, all rows, key=id, 70 records, native IDs 8543 to 705503
 ref [6] artifacts.025.player-quarters/artifact.00314.shared.catalog.estate-inventory.txt | Installationeffect (Nojoy / installationeffect) / Korean Nojoy, installationeffect, all rows, key=id, 10 records, native IDs 1485974 to 1485992
-ref [7] artifacts.055.furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.ornament.nojoy.txt | Ornament (Nojoy / ornament) / Korean Nojoy, ornament, all rows, key=id, 421 records, native IDs 13693 to 3844281
+ref [7] artifacts.055.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.ornament.nojoy.txt | Ornament (Nojoy / ornament) / Korean Nojoy, ornament, all rows, key=id, 421 records, native IDs 13693 to 3844281
 ref [8] artifacts.025.player-quarters/artifact.00314.shared.catalog.estate-inventory.private-farms.nojoy.txt | Private farms (Nojoy / privatefarm) / Korean Nojoy, privatefarm, all rows, key=id, 5 records, native IDs 33776 to 945927
 ref [9] artifacts.004.pets/artifact.00695.shared.catalog.pets.pet.txt | Pet (Nojoy / pet) / Korean Nojoy, pet, all rows, key=id, 45 records, native IDs 1532835 to 1568322
 test EstateInventory_should_preserve_storage_category_when_installing_furniture

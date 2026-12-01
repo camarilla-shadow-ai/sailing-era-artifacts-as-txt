@@ -1,6 +1,6 @@
 title Memorial Album catalog and item links
 status undone
-depends shared.catalog.discovery-collections, shared.catalog.item-inspection, shared.catalog.market-stock, shared.catalog.fitting-list, shared.catalog.yard-materials, shared.catalog.estate-inventory
+depends shared.catalog.discovery-collections, shared.catalog.item-inspection, shared.catalog.market-stock, shared.catalog.fitting-list, shared.catalog.fs-parts, shared.catalog.estate-inventory
 identity 00517 shared.catalog.memorial-albums
 term MA = Memorial Album, a collection of distinct item acquisition records with a completion reward
 term Source profile = an explicitly selected edition's checklist and reward; regional alternatives are not combined implicitly
@@ -25,10 +25,10 @@ data Source-only theme = Records of Law and Justice; descriptive translation; no
 data Existing item ownership = Equipment 017; consumables 052; general inventory items 054; trade goods 041; ship equipment including cannons 038; shipbuilding materials 034; furniture and ornaments 055; pets 004; general and pet skills 053; ship skills 036; ship grading 037. University research stays in Academy 001.
 data Finish condition = All selected source themes are addressable by name, every checklist and reward has an item lookup, exact identity conflicts are visible, and manifest validation rejects unresolved runtime mappings.
 ref [1] artifacts.003.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-album.txt | English client memorial_album keys 1-171
-ref [2] resources.jp/gvo.2026-11-26.sqlite3 | MemorialAlbum/Item1, Item2, Item3, TradeItem1; 173 numeric-slot table rows, 172 themes
-ref [3] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | memorialalbum, all 169 rows; IDs preserved in each matching album artifact
+ref [2] resources.jp/wiki/MemorialAlbum__Item1.txt | MemorialAlbum/Item1, Item2, Item3, TradeItem1; 173 numeric-slot table rows, 172 themes
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum, all 169 rows; IDs preserved in each matching album artifact
 ref [4] artifacts.051.memorial-albums/artifact.00596.shared.memorial.special-ship-hulls.txt | Edition or identity difference
-ref [5] artifacts.017.equipment/artifact.00307.shared.catalog.item-inspection.txt | Item major category and Item minor category
+ref [5] artifacts.017.items-equipment/artifact.00307.shared.catalog.item-inspection.txt | Item major category and Item minor category
 test MemorialCatalog_should_cover_171_client_keys_when_loading_selected_english_capture
 test MemorialCatalog_should_load_172_themes_when_deduplicating_173_japanese_rows
 test MemorialCatalog_should_link_all_169_nojoy_themes_when_loading_korean_crosswalk

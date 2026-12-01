@@ -5,8 +5,8 @@ identity 00463 server.estate.visit-quarters
 fact Friends, fleetmates and company members can visit when permission is enabled. The housing guide requires the owner to be present for entry. [1] [2] [3]
 rule At the home-capital doorkeeper admit the owner. Admit another captain only while the owner is inside, visits are enabled, a visitor slot is free, and an accepted friendship, current fleet or current company connects the pair. Reserve the slot atomically.
 rule Recheck relationships on each new entry. Existing guests may remain when the owner leaves or disconnects. A guest can exit through the steward, the owner can expel a guest, and a character who logs out indoors reconnects at the guard. Guests can see the household but cannot edit layout, stores or assignments.
-data Evidence 2 = gvo.2026-11-26.sqlite3 / page.title=Apartment, #d6508a24
-data Evidence 3 = pages.sqlite3 / page.title=Quarters, revision 123165
+data Evidence 2 = resources.jp/wiki/Apartment.txt / page.title=Apartment, #d6508a24
+data Evidence 3 = resources.fandom/pages/Quarters.txt / page.title=Quarters, revision 123165
 ref [1] https://www.gamecity.ne.jp/dol/lafrontera/aztec9.htm | visit permission and three eligible relationships
 ref [2] artifacts.025.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / page.title=Apartment, #d6508a24
 ref [3] artifacts.025.player-quarters/artifact.00471.server.estate.mannequin-display.quarters-source-notes.txt | English wiki / Quarters / page.title=Quarters, revision 123165

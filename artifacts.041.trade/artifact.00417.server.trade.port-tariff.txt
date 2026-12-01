@@ -4,7 +4,7 @@ depends server.trade.market-quote, server.history.world-effects
 identity 00417 server.trade.port-tariff
 fact Foreign ports can apply tariffs to both buys and sells. The captain's own national territories and allied ports are exempt. [1]
 rule Resolve current ownership, alliance, captain nationality and active tariff modifiers at quote time. Store the applied rate and rounded total on the quote. Requote after allegiance changes.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=TradeItem, #i0968ec1
+data Evidence 1 = resources.jp/wiki/TradeItem.txt / page.title=TradeItem, #i0968ec1
 ref [1] artifacts.041.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #i0968ec1
 test PortTariff_should_apply_zero_tariff_when_port_is_allied
 test PortTariff_should_requote_when_allegiance_changes_before_settlement

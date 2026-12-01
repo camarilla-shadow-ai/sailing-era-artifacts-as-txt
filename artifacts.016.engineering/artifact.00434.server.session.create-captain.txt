@@ -4,7 +4,7 @@ depends server.session.authority, server.storage.command-receipt, shared.world.p
 identity 00434 server.session.create-captain
 fact Spain is a basic nation with Seville as its home port in this snapshot. [1]
 rule On first creation validate the chosen playable nation, name and starting profession. Create the captain, home port, initial wallet and starter hull from one reviewed start profile in a single transaction. Reconnect returns the same captain.
-data Evidence 1 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / nation.id=2061, is_basic,npc_nation,description
+data Evidence 1 = resources.general/nojoy/nation.txt / nation.id=2061, is_basic,npc_nation,description
 ref [1] artifacts.009.characters/artifact.00306.shared.catalog.profession-skills.nations.txt | Nations (Nojoy / nation) / nation.id=2061, is_basic,npc_nation,description
 test CreateCaptain_should_start_in_seville_when_spanish_profile_is_chosen
 test CreateCaptain_should_preserve_single_roster_entry_when_creation_replays

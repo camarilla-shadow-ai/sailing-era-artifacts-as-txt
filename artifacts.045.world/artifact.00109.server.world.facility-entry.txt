@@ -4,7 +4,7 @@ depends server.port.arrival
 identity 00109 server.world.facility-entry
 fact Lisbon lists a shipyard, library and royal palace among its facilities. [1]
 rule At a port resolve a selected entrance through its named destination scene. Preserve return entrance and parent port. A missing or locked link leaves the captain at the entrance. Shared room geometry must retain port-specific services.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Town/Lisbon, #q3693fda
+data Evidence 1 = resources.jp/wiki/Town__Lisbon.txt / page.title=Town/Lisbon, #q3693fda
 ref [1] artifacts.045.world/artifact.00018.shared.world.port-position.town-lisbon-source-notes.txt | Japanese wiki / Town/Lisbon / page.title=Town/Lisbon, #q3693fda
 test FacilityEntry_should_enter_local_library_when_entrance_is_open
 test FacilityEntry_should_preserve_port_when_returning_from_interior

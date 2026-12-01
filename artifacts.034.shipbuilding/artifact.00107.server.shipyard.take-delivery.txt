@@ -5,7 +5,7 @@ identity 00107 server.shipyard.take-delivery
 fact The Japanese guide allows pickup at another yard after the required days at sea. The ordering yard can report remaining days. [1]
 rule At a shipyard compare elapsed sea days since order to its stored duration. For the two-day order, one day leaves it pending. At two days create one owned hull, mark delivered and retain the receipt. Repeating collection returns that receipt. Dock time cannot mature an order.
 rule For every duration N, a stored order is pending while accumulated sea days minus its starting counter is below N. Collect at any published yard at or above N, creating one hull from the saved recipe. A full berth leaves the ready order claimable. Concurrent pickups return the same hull ID.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Ship/Shipbuilding, #h56abb3c
+data Evidence 1 = resources.jp/wiki/Ship__Shipbuilding.txt / page.title=Ship/Shipbuilding, #h56abb3c
 ref [1] artifacts.034.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-shipbuilding-source-notes.txt | Japanese wiki / Ship/Shipbuilding / page.title=Ship/Shipbuilding, #h56abb3c
 ref [2] artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt | Shipyard orders A-D, E-K, L-R and S-Z / all port_id, ship_id and structural_hull keys with order terms and provenance
 test TakeDelivery_should_leave_order_pending_when_one_of_two_days_elapsed

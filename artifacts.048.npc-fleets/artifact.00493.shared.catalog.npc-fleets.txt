@@ -8,8 +8,6 @@ fact MarcoS distinguishes two four-ship Spanish fleets by cargo. Both gave 5,280
 fact In the Banda Sea, MarcoS reports a Dutch Merchant Fleet with two Heavy Galleons and three Trading Large Galleons. Clearing the three-Assault-Dhow Local Pirates is the reported way to find the fleet carrying the plump male mannequin. [4]
 fact MarcoS used a fast Commander's Corvette with few crew to hunt the Scandinavian Brigade. This describes the player's approach. Akasan reports that trade-good and money amounts varied with Plunder rank. [4] [5]
 fact The 2022 Korean guide uses observed combat XP penalties to estimate the enemy level for 94 formations. Nojoy records nine penalty-level values. Keep each source value when they differ. [8]
-data Position lookup = artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.position-index.txt
-data Japanese event positions = artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.position-index.txt | 116 historical event variants from 19 Japanese event pages, with per-fleet position, roster and source-classified rewards.
 rule Give the encounter’s named appearance area immediately after the level fields. Identify a broad region, an inferred match or an event restriction when applicable.
 rule Show the reported chart point or extent, known sea boundaries and Sailing Era placement below the two level fields in each fleet file. Label a project-selected anchor explicitly.
 rule Put NPC combat level and player level for ambush immediately below the fleet name in every encounter file. Label estimates and single sightings, give unknowns explicitly and show when the source classifies the encounter as ordinary.
@@ -17,6 +15,8 @@ rule Keep NPC combat-level estimates, the native penalty level and player ambush
 rule Look up a fleet by name, source and variant. Show waters, encounter conditions, observed formation and count, verified hull sizes and reward methods. Preserve unresolved fields and distinguish NPC hull size from player ship eligibility.
 rule For Korean data, key each drop by fleet ID, loot type, method and item ID. An empty list means unrecorded. For Japanese data, retain the source row and its ordinary, admiral-deck and other-deck drop columns. Assign a direct plunder method only when the evidence identifies it.
 rule Keep guide-only sightings addressable. When another source pools distinguishable encounters, link the sightings and keep its original key. Search the reverse plunder list by item or recipe title to return all native candidates.
+data Position lookup = artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.position-index.txt
+data Japanese event positions = artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.position-index.txt | 116 historical event variants from 19 Japanese event pages, with per-fleet position, roster and source-classified rewards.
 data Resource artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.resource-index.txt = Full directory. 1,280 Nojoy fleet/type files, 817 Japanese sighting files plus three English guide files and twelve Inven formation files.
 data Resource artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.plunder-index.txt = 3,925 direct plunder rows for 869 distinct items. Includes 22 distinct recipe books on 24 rows. Additional guide observations follow.
 data Resource artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.encounter-index.txt = Find rare, hidden, ambush-only, level-dependent, party-dependent, national hostility, timed, replacement, quest and event sightings.
@@ -25,19 +25,19 @@ data Historical data = artifacts.011.combat/artifact.00309.shared.catalog.fleet-
 data Resource artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.level-index.txt = Fleet combat-level estimates, native penalties and player ambush levels.
 data Size values = Small I, small II, medium, large I and large II follow Nojoy ship.category.size for the named hull. A missing hull count remains unknown even if an overall fleet count is known.
 data Source scope = Editions overlap. The 2,112 encounter files include variant and regional sightings, so their total is not a count of globally unique fleets. English labels include provisional translations.
-ref [1] resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | marinenpc.id, description, feature, fleet_count, sea_areas, acquired_items and ship.id, category.size
-ref [2] resources.jp/gvo.2026-11-26.sqlite3 | page.title=EnemyShip/SeaArea/* excluding the Contents directory. Each file cites the anchor and wikitext line.
+ref [1] resources.general/nojoy/marinenpc.txt | marinenpc.id, description, feature, fleet_count, sea_areas, acquired_items and ship.id, category.size
+ref [2] resources.jp/wiki/ | page.title=EnemyShip/SeaArea/* excluding the Contents directory. Each file cites the anchor and wikitext line.
 ref [3] https://uwomarcos.blogspot.com/2014/08/plundering-rare-items-recipe-books.html | MarcoS, Spanish and Venetian lookalikes
 ref [4] https://uwomarcos.blogspot.com/2014/08/plundering-rare-items-mannequinsviking.html | MarcoS, Dutch Merchant Fleet and Scandinavian Brigade
 ref [5] https://akasan-uwo.blogspot.com/2011/08/how-can-you-plunder-rare-items-from.html | Akasan, distinguishing loot types and plunder-rank observations
 ref [6] https://uwomarcos.blogspot.com/2014/08/plundering-rare-items-crests.html | MarcoS, Egyptian lookalikes and ram-equipped crest fleets
 ref [7] https://uwomarcos.blogspot.com/2014/08/plundering-rare-items-consumables-and.html | MarcoS, hidden level-dependent consumable fleets
 ref [8] https://m.inven.co.kr/board/dho/2597/2465 | Korean formation table and instructions for reading the experience penalty
-test NpcFleets_should_show_65_and_66_for_the_two_matched_Bugis_formations_and_leave_13058_unrated
-test NpcFleets_should_keep_Merchant_Ship_Raiders_native_72_and_guide_74_separate
-test NpcFleets_should_return_only_Venetian_type_2_when_searching_12901_for_book_9788
-test NpcFleets_should_show_two_guide_sightings_when_opening_Spanish_755405
+test NpcFleets_should_show_65_and_66_and_leave_13058_unrated_when_two_bugis_formations_are_matched
+test NpcFleets_should_keep_native_72_and_guide_74_separate_when_fleet_is_merchant_ship_raiders
+test NpcFleets_should_return_only_venetian_type_2_when_searching_12901_for_book_9788
+test NpcFleets_should_show_two_guide_sightings_when_opening_spanish_755405
 test NpcFleets_should_show_unrecorded_when_fleet_12695_has_no_rewards
-test NpcFleets_should_show_Battle_Pinnace_as_medium_and_player_size_as_unverified_for_13645
-test NpcFleets_should_preserve_ordinary_and_ambush_sightings_for_the_same_regional_name
+test NpcFleets_should_show_battle_pinnace_as_medium_and_player_size_as_unverified_when_fleet_is_13645
+test NpcFleets_should_preserve_ordinary_and_ambush_sightings_when_both_share_a_regional_name
 open Which additional editions document player hull-size gates, unset fleet rosters, precise spawn intervals and per-item probabilities or quantities? Which Japanese and English sightings can be linked to individual native IDs without ambiguity?

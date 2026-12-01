@@ -6,15 +6,15 @@ fact A reader charges 1000 ducats and a displayed card prevents a new draw. The 
 fact The English account presents five face-down choices for a 1000-ducat draw. [2]
 rule Draw from the selected reader's eligible deck and start a three-hour online timer. Reject a second draw while the card persists. Pause elapsed time on logout. Apply the card modifier only during the configured active phase and clear it on expiry.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
-data Evidence 1 = gvo.2026-11-26.sqlite3 / page.title=Tarot, #v612197a
-data Evidence 2 = pages.sqlite3 / page.title=Tarot cards, revision 109197, #Obtaining tarot cards
-data Evidence 4 = source.01.02-dhodatabase.4ab472e97467.sqlite3 / tarotcard.id=8617, description,effect,summary
+data Evidence 1 = resources.jp/wiki/Tarot.txt / page.title=Tarot, #v612197a
+data Evidence 2 = resources.fandom/pages/Tarot-cards.txt / page.title=Tarot cards, revision 109197, #Obtaining tarot cards
+data Evidence 4 = resources.general/nojoy/tarotcard.txt / tarotcard.id=8617, description,effect,summary
 data Resource artifacts.040.specialist/artifact.00180.server.specialist.tarot-draw.tarot-cards-source-notes.txt = English wiki / Tarot cards
 data Resource artifacts.040.specialist/artifact.00180.server.specialist.tarot-draw.tarot-source-notes.txt = Japanese wiki / Tarot
 ref [1] artifacts.040.specialist/artifact.00180.server.specialist.tarot-draw.tarot-source-notes.txt | Japanese wiki / Tarot / page.title=Tarot, #v612197a
 ref [2] artifacts.040.specialist/artifact.00180.server.specialist.tarot-draw.tarot-cards-source-notes.txt | English wiki / Tarot cards / page.title=Tarot cards, revision 109197, #Obtaining tarot cards
 ref [3] https://w.atwiki.jp/corazones/pages/188.html | Eos company reader survey, methodology and observation limits
-ref [4] artifacts.017.equipment/artifact.00323.shared.catalog.personal-effects.tarotcard.txt | Tarotcard (Nojoy / tarotcard) / tarotcard.id=8617, description,effect,summary
+ref [4] artifacts.017.items-equipment/artifact.00323.shared.catalog.personal-effects.tarotcard.txt | Tarotcard (Nojoy / tarotcard) / tarotcard.id=8617, description,effect,summary
 test TarotDraw_should_charge_once_when_eligible_reader_draws
 test TarotDraw_should_pause_timer_when_captain_logs_out
 test TarotDraw_should_reject_redraw_when_card_is_displayed
