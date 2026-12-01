@@ -5,6 +5,7 @@ identity 00193 server.academy.job-research
 fact Job research 3062148 requires 200 pages. Action 3062146 gives five pages and 2902276 gives one. [1]
 rule Accept an eligible topic and accumulate pages from distinct verified action receipts. At 200 pages allow report for the listed skill and 500 credits. A job mismatch blocks enrollment. Persist completion and payout together.
 data Evidence 1 = resources.general/nojoy/research.txt / research.id=3062148, job,required_pages,research_actions,rewards
+data Skill set owner = artifacts.001.academy/artifact.00704.server.academy.skill-set.txt | Academic Association tab, shared credit balance, association lifetime credits, slots and job-specific effect costs
 ref [1] artifacts.001.academy/artifact.00322.shared.catalog.academic-subjects.guerilla-research-1.txt | Research subjects (Nojoy / research) / research.id=3062148, job,required_pages,research_actions,rewards
 test JobResearch_should_credit_five_when_action_3062146_is_verified
 test JobResearch_should_reject_report_when_only_199_pages_are_written

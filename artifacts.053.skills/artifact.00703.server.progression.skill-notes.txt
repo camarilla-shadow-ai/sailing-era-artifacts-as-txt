@@ -1,0 +1,38 @@
+title Skill notes
+status undone
+depends server.progression.rank-training, server.progression.skill-slot-capacity, server.salvage.explore-hold
+identity 00703 server.progression.skill-notes
+term skill notes = five extra places where learned skills stay usable outside the skill slot limit
+term noted skill = a learned skill moved into skill notes
+fact Skill Notes was a paid Japanese service, 500 yen plus tax per 30 days, letting a character keep up to 5 skills beyond the slot limit. [1][2]
+fact Noted skills do not count against the slot limit and gain 20 percent more proficiency (since 2013-12-03); the bonus combines with item and event bonuses, and small gains may not produce a bonus point. [1][2][3]
+fact Skills move freely between the learned list and skill notes while there is room. A skill cannot be learned straight into notes or forgotten from notes. The native language cannot be noted. [1][2][3]
+fact When the service lapsed, noted skills became unusable; they could be taken back out but no new skill could be added. [1]
+rule Sailing Era choice: skill notes are never sold. A character unlocks all five note places permanently by recovering the Skill Notes find from a shipwreck. The unlock is claimed once per character; a second find adds nothing.
+rule Move a learned skill into notes only when the notes are unlocked, a note place is free and the skill is not the native language. Its rank, proficiency and refinement stay unchanged and it frees one skill slot.
+rule Move a noted skill back only when a skill slot is free under server.progression.skill-slot-capacity.
+rule A noted skill is usable like any learned skill and gains 20 percent more proficiency, rounded down per receipt. A skill cannot be learned straight into notes or forgotten from notes.
+rule Because the unlock is permanent, noted skills never become unusable.
+rule Show the five note places, which are filled, and the +20 percent marker on each noted skill.
+data Note places = 5
+data Proficiency bonus = +20 percent of the base gain, rounded down per receipt | Sailing Era choice for rounding
+data Unlock source = SE-NOTES-WRECK-1 | Skill Notes find in a shipwreck hold | status planned, no wreck bound yet
+ref [1] resources.jp/wiki/ChargedOption.txt | JP wiki ChargedOption, snapshot 2026-11-26, #skillnote
+ref [2] artifacts.031.sailing/artifact.00316.shared.catalog.activity-guide.option-service.txt | option_service 5 = Skill Notes
+ref [3] artifacts.053.skills/artifact.00332.server.progression.rank-training.skill-source-notes.txt | Japanese wiki / Skill / #training, #ne8dcfc7
+test SkillNotes_should_reject_noting_when_notes_are_locked
+test SkillNotes_should_unlock_five_places_when_shipwreck_find_is_recovered
+test SkillNotes_should_keep_five_places_when_second_find_is_recovered
+test SkillNotes_should_free_one_slot_when_skill_is_noted
+test SkillNotes_should_reject_sixth_noted_skill_when_five_places_are_filled
+test SkillNotes_should_reject_native_language_when_noting_is_requested
+test SkillNotes_should_reject_return_when_no_skill_slot_is_free
+test SkillNotes_should_return_skill_when_one_skill_slot_is_free
+test SkillNotes_should_keep_rank_and_proficiency_when_skill_moves_in_and_out
+test SkillNotes_should_credit_12_when_noted_skill_gains_10
+test SkillNotes_should_credit_1_when_noted_skill_gains_1
+test SkillNotes_should_reject_request_when_skill_is_learned_straight_into_notes
+test SkillNotes_should_reject_request_when_noted_skill_is_forgotten
+open Which shipwreck carries the Skill Notes find, its rarity and its salvage requirements.
+open Whether the 20 percent bonus adds to or multiplies other proficiency bonuses is unrecorded; the source only says they combine.
+open Whether all five places unlock at once or one per find; this artifact chooses all five at once.
