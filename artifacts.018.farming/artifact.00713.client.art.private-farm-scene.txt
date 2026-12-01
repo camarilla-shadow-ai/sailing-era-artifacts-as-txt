@@ -1,0 +1,54 @@
+title Private farm island, port and item art
+status undone
+depends client.testing.render-capture, server.estate.private-farm, server.estate.farm-tools, server.estate.farm-boost-items
+identity 00713 client.art.private-farm-scene
+fact Every US client farm scene uses area 2501 and every farm port uses area 7034. The five islands differ only by scene record and port label. [1]
+fact Area 2501 comes from archive 0002/00133573.bin with 184 objects and 42 texture slots. Area 7034 comes from 0002/00138106.bin with 140 objects and 12 texture slots. [2] [3] [4]
+fact Area 2501 texture slot 0 is a 512 by 512 atlas of timber, palm fronds, vegetation, crop bins and fencing. [3]
+fact The world map places model RM_TOWN_030.xkm2 within about 10 chart units of each farm island. [5]
+fact Client icons exist for the Reserve tools, Land Redevelopment Handbook, Harvest Handbook, Harvest Order Paper, the two Complete Techniques packs, the five technician notes and Making Cultivation Tools. [6] [7]
+rule Build one original walkable farm island scene and one original small port scene shared by all five islands. Use the source areas only for scale, footprint and layout reference. Keep the landing point, farm supervisor, five technicians, warehouse keeper and exit independently addressable.
+rule Build the 8 facility types as separate placeable models with an unfinished and a completed state, placed on 18 land plots grouped by Farm, Mine, Fishery and Ranch land. Show only the captain's own facilities. Tint the island by climate: tropical for Saint Lucia, Diego Garcia, Ascension and Savai'i; subarctic for Unalaska.
+rule Build one world-map island marker model and place it at each island's Sailing Era chart position from artifact 00196.
+rule Draw one icon sheet with the 12 Reserve tools, the 3 boost items, the 2 packs, the 5 technician notes and Making Cultivation Tools. Draw original icons; client icons are reference only.
+rule Use grounded maritime proportions, weathered timber and muted colors as the art direction requires.
+data Begin = Planned outputs  |  Records 5
+data Output assets/interiors/private-farm.glb = farm island scene, planned
+data Output assets/interiors/private-farm-port.glb = uninhabited island port, planned
+data Output assets/interiors/private-farm-facilities.glb = 8 facility types, unfinished and completed states, planned
+data Output assets/terrain/private-farm-island-marker.glb = world-map island marker, planned
+data Output assets/icons/private-farm-items.png = 23 item icons, planned
+data End = Planned outputs
+data Begin = Visual references  |  Records 9
+data Visual farm area geometry = resources.uwo-extracted/areas/2501/static.glb | objects resources.uwo-extracted/areas/2501/objects.tsv | preview resources.uwo-extracted/areas/2501/index.html
+data Visual port area geometry = resources.uwo-extracted/areas/7034/static.glb | objects resources.uwo-extracted/areas/7034/objects.tsv | preview resources.uwo-extracted/areas/7034/index.html
+data Visual farm atlas = resources.uwo-extracted/areas/textures/e4/e4d16a602f5228ef916c7ec1b2e6229d6e5c15d4187e4f6f108374191889b00e.png | area 2501 texture 0, 512 by 512
+data Visual world marker = resources.uwo-extracted/models/meshes/df/dfccd400161bc6f94802920929a9609d408c3902771e4dac047444728888e973.ply | RM_TOWN_030.xkm2
+data Visual scene rows = resources.uwo-extracted/environment/scene-areas.tsv | PRIVATE_FARM_01_I_000 to PRIVATE_FARM_05_PI_000
+data Visual tool icons = artifacts.018.farming/artifact.00706.server.estate.farm-tools.tool-catalog.txt | icon field of each tool
+data Visual product icons = artifacts.018.farming/artifact.00196.server.estate.private-farm.product-index.txt | icon field of each product
+data Visual boost and book icons = artifacts.018.farming/artifact.00196.server.estate.private-farm.modifier-index.txt | icon fields
+data Visual English wiki images = Land_Redevelopment_handbook.png, Reserve_Mining_Mittens.png, Reserve_brush.png, Reserve_fishing_rod.png, Reserve_spade.png on the English wiki Private Farm page
+data End = Visual references
+data Resource artifacts.018.farming/artifact.00713.client.art.private-farm-scene.areas-2501-textures.txt = Area 2501 textures
+data Resource artifacts.018.farming/artifact.00713.client.art.private-farm-scene.areas-7034-textures.txt = Area 7034 textures
+output assets/interiors/private-farm.glb
+output assets/interiors/private-farm-port.glb
+output assets/interiors/private-farm-facilities.glb
+output assets/terrain/private-farm-island-marker.glb
+output assets/icons/private-farm-items.png
+ref [1] resources.uwo-extracted/environment/scene-areas.tsv | rows 335609856, 604045312, 335675392, 604110848, 335740928, 604176384, 335806464, 604241920, 335872000, 604307456
+ref [2] resources.uwo-extracted/areas/areas.tsv | areas 2501 and 7034, archives 0002/00133573.bin and 0002/00138106.bin
+ref [3] artifacts.018.farming/artifact.00713.client.art.private-farm-scene.areas-2501-textures.txt | texture slots 0 to 41
+ref [4] artifacts.018.farming/artifact.00713.client.art.private-farm-scene.areas-7034-textures.txt | texture slots 0 to 11
+ref [5] artifacts.018.farming/artifact.00196.server.estate.private-farm.source-observations.txt | US client scenes and placements / World marker
+ref [6] artifacts.018.farming/artifact.00196.server.estate.private-farm.modifier-index.txt | icon fields
+ref [7] artifacts.018.farming/artifact.00706.server.estate.farm-tools.tool-catalog.txt | icon fields
+test PrivateFarmScene_should_show_same_layout_when_any_of_five_islands_loads
+test PrivateFarmScene_should_show_unfinished_model_when_facility_is_under_development
+test PrivateFarmScene_should_show_completed_model_when_server_marks_facility_complete
+test PrivateFarmScene_should_keep_exit_and_supervisor_reachable_when_14_facilities_exist
+test PrivateFarmScene_should_place_marker_at_saint_lucia_chart_position_when_world_map_loads
+test PrivateFarmScene_should_show_subarctic_tint_when_unalaska_loads
+open Does area 2501 contain facility buildings or only the island? The UWO facility models and their growth stages are not yet located in the extracted assets.
+open Which Sailing Era chart frame converts the Japanese wiki positions to world coordinates? The client marker sits about 10 units from each wiki position.

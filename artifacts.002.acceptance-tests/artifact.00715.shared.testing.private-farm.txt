@@ -1,0 +1,24 @@
+title Private farm acceptance journey
+status undone
+depends server.estate.private-farm, server.production.farm-technician, server.estate.farm-tools, server.estate.farm-development, server.estate.farm-daily-output, server.estate.farm-output-change, server.estate.farm-warehouse, server.estate.farm-bank-access, server.estate.farm-boost-items, client.art.private-farm-scene, client.ui.private-farm-board
+identity 00715 shared.testing.private-farm
+rule Verify the farm using a running headless C# server, SDL3 client and PostgreSQL storage with an injectable farm-day clock. Record test build, fixture island, clock steps, receipts and results before changing status to done.
+rule Run the claim journey: a total-level-90 captain without a farm sails to Saint Lucia Island, lands, inspects land information, claims, and receives 30 sailing days and a Reserve Hoe in tool slot 1. Repeat on Unalaska Island without the East Bering Sea permit and confirm refusal.
+rule Run the development journey: develop a Farm facility on site on day 1, at Lisbon bank on day 2 and on site on day 3; confirm development 18, 32 and 50, completion on day 3 and first output on day 4. Confirm a second Develop on day 3 is refused, then succeeds after a Land Redevelopment Handbook.
+rule Run the bank journey: at Cochin bank Develop succeeds and Clear Land, tool loading, output change and warehouse receipt are refused; at London bank they succeed with the recorded fees; at Frankfurt bank they are refused.
+rule Run the daily journey: advance the clock four days while offline, log in, and confirm four day steps, tool durability 4 lower, production count 4 and warehouse units matching artifact 00708. Advance with no tool loaded and confirm one land's technology declines; load a Reserve Bell and confirm no land declines.
+rule Run the output-change journey after 10 productions: change within the lineage, confirm count reset and the new locked yield; confirm another lineage's product is refused.
+rule Run the technician journey: reach mine technology 50 and one completed Mine producing Iron Ore, carry 50 Iron Ore from outside, and make 50 Iron at the Casting Expert on the farm. Confirm refusal at a bank and when the Mine is cleared.
+rule Run the relocation journey: relocate to Savai'i Island, confirm the loss summary, and confirm facilities, all four land technology levels, tools, warehouse and credits are gone while no second first-claim grant occurs.
+rule Verify replay, reconnect after commit and concurrent login and bank access on the same day; no farm day may be credited twice and no fee charged twice.
+data Specification status = Planned acceptance cases; not executed game tests.
+test PrivateFarmJourney_should_claim_saint_lucia_and_grant_first_claim_rewards_when_captain_lands
+test PrivateFarmJourney_should_refuse_unalaska_when_permit_is_missing
+test PrivateFarmJourney_should_complete_facility_on_day_3_when_site_bank_site_develop
+test PrivateFarmJourney_should_apply_capital_only_commands_when_bank_is_london
+test PrivateFarmJourney_should_credit_four_days_once_when_owner_returns_after_four_days
+test PrivateFarmJourney_should_reset_count_when_output_changes_after_10_productions
+test PrivateFarmJourney_should_make_iron_from_carried_ore_when_casting_gates_hold
+test PrivateFarmJourney_should_clear_farm_state_when_captain_relocates_to_savaii
+test PrivateFarmJourney_should_charge_once_when_bank_develop_request_is_replayed
+open Run these journeys against implemented hosts. Provisional Sailing Era yield, decline and tool rates must be confirmed or replaced before marking done.

@@ -1,0 +1,32 @@
+title Private farm warehouse
+status undone
+depends server.estate.private-farm, server.estate.farm-daily-output, server.bank.transfer-funds, server.crew.home-production
+identity 00710 server.estate.farm-warehouse
+term set cost = the farm product's purchase price for trade profit, about half the market price
+term withdrawal fee = ducats per unit charged when the warehouse is collected at a capital bank
+fact The warehouse holds 15 product types and 999 units of each. [1]
+fact Products are received on the farm or at any nation's capital bank. Receiving at a bank costs a fee. Farm products carry a set cost of about half the market price, equal to the bank fee. [1] [2]
+fact Aide home production consumes ingredients from the private farm warehouse first, then home storage, then production storage. [3]
+fact Technician recipes cannot be used while products remain in the warehouse; the original wording is ambiguous. [4]
+rule Open the Warehouse command (US client command 208) on the farm and at a capital bank. Show each product row with units, set cost and, at a bank, the per-unit fee.
+rule Receiving moves the chosen units into the captain's cargo or inventory in one transaction and refuses when the hold or inventory lacks space. Partial receipt is allowed when the captain chooses fewer units.
+rule Charge nothing on the farm. At a capital bank charge floor(base price / 2) ducats per unit, where base price is the product's catalog market price, and refuse when the purse is short. Refuse warehouse withdrawal at a non-capital bank.
+rule Received trade goods carry purchase price floor(base price / 2) for trade profit and trade experience, whether received on the farm or at a bank (Sailing Era choice).
+rule Delete a row when it reaches 0 units so its type slot frees for another product.
+rule When a captain's aide runs home production, draw ingredients from this warehouse before home storage and production storage. Each draw runs in the home production transaction.
+rule Never transfer goods from cargo into the warehouse (Sailing Era choice; no source describes deposits).
+ref [1] artifacts.018.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm, snapshot 2026-11-26 / JP output 6, JP output 7
+ref [2] artifacts.018.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm / JP command table, JP capital note
+ref [3] artifacts.018.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki related pages / Related aide home production
+ref [4] artifacts.018.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm/Recipe general notes / JP recipe 8
+ref [5] artifacts.014.crew/artifact.00240.server.crew.home-production.adjutant-sidejob-source-notes.txt | Japanese wiki Adjutant/Sidejob, home production material order
+test FarmWarehouse_should_receive_free_when_captain_is_on_farm
+test FarmWarehouse_should_charge_half_base_price_per_unit_when_captain_receives_at_london_bank
+test FarmWarehouse_should_refuse_receipt_when_bank_is_not_capital
+test FarmWarehouse_should_refuse_receipt_when_hold_has_no_space
+test FarmWarehouse_should_free_type_slot_when_row_reaches_0
+test FarmWarehouse_should_set_purchase_price_to_half_base_when_goods_are_received
+test FarmWarehouse_should_use_farm_stock_first_when_aide_home_production_runs
+test FarmWarehouse_should_refuse_deposit_when_captain_offers_cargo
+open Is the bank fee exactly half the market price, and which market price applies? Sailing Era uses floor(catalog base price / 2).
+open Does a warehouse belong to the captain's account at any port bank or only capitals? The Japanese command table marks receipt as capital-only.

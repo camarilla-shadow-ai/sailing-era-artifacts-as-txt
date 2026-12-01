@@ -2,11 +2,54 @@ title Farm technician
 status undone
 depends server.estate.private-farm, server.production.execute-recipe
 identity 00413 server.production.farm-technician
-fact Technician recipes require the farm's production table, technology and completed facility count. The captain must visit the technician and spend action points. [1]
-rule Show a technician's recipe only while all three farm gates hold. Resolve it on site against carried ingredients and action points. Require no player production skill and award no skill proficiency.
-data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
-data Evidence 1 = resources.jp/wiki/Privatefarm__Recipe.txt / page.title=Privatefarm/Recipe
-data Resource artifacts.018.farming/artifact.00413.server.production.farm-technician.privatefarm-recipe-source-notes.txt = Japanese wiki / Privatefarm/Recipe
-ref [1] artifacts.018.farming/artifact.00413.server.production.farm-technician.privatefarm-recipe-source-notes.txt | Japanese wiki / Privatefarm/Recipe / page.title=Privatefarm/Recipe
+term technician = one of five farm NPCs, Tailor, Store Master, Casting Expert, Artisan and Chef, each teaching the recipes of one Secret Notes book
+term recipe gate = the three conditions a technician recipe needs: required output table, the technology of the recipe's land and completed facility count
+fact Technician recipes appear when the farm has the required output table, the technology level and the completed facility count, unfinished facilities excluded. A recipe disappears when any condition fails. [1]
+fact A recipe keeps working when the facility that unlocked its table has stopped at 30 productions, is blocked by a full warehouse or produces another product of the same table. [1]
+fact Technician recipes work only on the farm. Ingredients may be brought from outside. [1]
+fact Technician production needs no player skill, costs action points reduced by production assistance, and gives no skill proficiency. The aide's paymaster attribute changes the great-success rate. [1]
+fact A recipe cannot be used while its product remains in the warehouse; the source wording is ambiguous. One report, unconfirmed, says required technology varies with character level or island. [1]
+fact The five technicians teach 87 recipes: Tailor 23, Store Master 19, Casting Expert 16, Artisan 15 and Chef 14. Some recipes are offered only on listed islands. [2] [3] [4] [5] [6]
+fact Korean gate notes name the land of each gate (farm-land, mine or ranch technology) and supply some missing yields and outputs, such as Master Craftsman's Carpentry Tools 50 from White Ore, Iron and Lumber 50 each with Iron Ore produced from a Mine. [9]
+fact The English client lists the five Secret Notes books as items 1800274 to 1800278 with Cooking, Sewing, Casting, Handicrafts and Storage rank text. [7]
+rule On the captain's own farm show each technician. A recipe is visible when its required output table has appeared in at least one completed facility of the farm, the technology of the recipe's land (Farm, Mine, Fishery or Ranch) is at least the recipe value and the completed facility count is at least the recipe value. Recompute visibility after every farm state change.
+rule A recipe with a value marked not recorded stays hidden until its gate is reviewed.
+rule Offer a recipe only on the islands its companion lists. "All five islands" means every farm.
+rule Resolve a technician recipe through server.production.execute-recipe with ingredients from the captain's cargo and inventory, action points as the cost and no skill check. Do not award proficiency. Pass the aide's paymaster attribute to the outcome policy for great success; recipes with a ranged yield give the upper value on great success.
+rule Do not draw ingredients from the farm warehouse and do not block a recipe because the warehouse holds its product (Sailing Era reading of the ambiguous note). Deliver the product to the captain's cargo or inventory.
+rule Refuse technician production at any bank and away from the farm.
+data Resource artifacts.018.farming/artifact.00413.server.production.farm-technician.tailor.txt = Tailor recipes, 23
+data Resource artifacts.018.farming/artifact.00413.server.production.farm-technician.store-master.txt = Store Master recipes, 19
+data Resource artifacts.018.farming/artifact.00413.server.production.farm-technician.casting-expert.txt = Casting Expert recipes, 16
+data Resource artifacts.018.farming/artifact.00413.server.production.farm-technician.artisan.txt = Artisan recipes, 15
+data Resource artifacts.018.farming/artifact.00413.server.production.farm-technician.chef.txt = Chef recipes, 14
+data Resource artifacts.018.farming/artifact.00413.server.production.farm-technician.privatefarm-recipe-source-notes.txt = Japanese wiki Privatefarm/Recipe
+data Gate example = Casting Expert, Mass produce iron: product Iron 50 from Iron Ore 50; required output Iron Ore in a completed Mine; mine technology 50; completed facilities 1; all five islands.
+ref [1] artifacts.018.farming/artifact.00413.server.production.farm-technician.privatefarm-recipe-source-notes.txt | Japanese wiki Privatefarm/Recipe / General notes 1 to 9
+ref [2] artifacts.018.farming/artifact.00413.server.production.farm-technician.tailor.txt | Tailor recipes, Japanese wiki #azu30dge
+ref [3] artifacts.018.farming/artifact.00413.server.production.farm-technician.store-master.txt | Store Master recipes, Japanese wiki #r4sz1fts
+ref [4] artifacts.018.farming/artifact.00413.server.production.farm-technician.casting-expert.txt | Casting Expert recipes, Japanese wiki #age3zg23
+ref [5] artifacts.018.farming/artifact.00413.server.production.farm-technician.artisan.txt | Artisan recipes, Japanese wiki #vd3zofse
+ref [6] artifacts.018.farming/artifact.00413.server.production.farm-technician.chef.txt | Chef recipes, Japanese wiki #fx45feaw
+ref [7] artifacts.018.farming/artifact.00196.server.estate.private-farm.source-observations.txt | US English client text / Client items 1800274 to 1800278
+ref [8] artifacts.018.farming/artifact.00196.server.estate.private-farm.modifier-index.txt | Technician recipe books
+ref [9] artifacts.018.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Korean Nojoy recipe gate notes
+ref [10] artifacts.018.farming/artifact.00196.server.estate.private-farm.source-observations.txt | US client mass-production recipe block 2304 to 2320
 test FarmTechnician_should_enable_recipe_when_three_farm_gates_match
 test FarmTechnician_should_exclude_unfinished_facility_when_counting_gate
+test FarmTechnician_should_hide_recipe_when_ranch_technology_is_199_of_200
+test FarmTechnician_should_hide_ranch_recipe_when_only_farm_land_technology_reaches_200
+test FarmTechnician_should_hide_recipe_when_completed_facilities_are_2_of_3
+test FarmTechnician_should_keep_recipe_when_unlocking_facility_reached_30_productions
+test FarmTechnician_should_hide_recipe_when_unlocking_facility_is_cleared
+test FarmTechnician_should_hide_recipe_when_island_is_not_listed
+test FarmTechnician_should_use_carried_iron_ore_when_warehouse_is_empty
+test FarmTechnician_should_spend_action_points_without_skill_check_when_recipe_runs
+test FarmTechnician_should_award_no_proficiency_when_recipe_succeeds
+test FarmTechnician_should_refuse_production_when_captain_is_at_bank
+test FarmTechnician_should_hide_recipe_when_gate_value_is_not_recorded
+open What does "cannot use the recipe while products remain in the warehouse" mean? Sailing Era ignores warehouse stock; the alternative reading blocks the recipe while the warehouse holds its product.
+open How many action points does each technician recipe cost? Sailing Era takes the cost from the matching client recipe when execute-recipe reviews it.
+open Does required technology depend on character level or island, as one unconfirmed report says?
+open What technology and facility gates does Mass produce Master Craftsman's Carpentry Tools (client 2319) need? It stays hidden until they are set, although Ascension, Saint Lucia and Savai'i offer it and it feeds furniture, alchemy benches and ship panelings.
+open Client recipes 2305, 2306, 2309, 2310, 2315, 2316, 2317, 2318 and 2320 (mass production of fine and exquisite velvet, fur and ruby, Master's Smithy Tools, peacock feathers and Legendary Craftsman's Carpentry Tools) are farm mass-production recipes without ingredient or gate records here. Which technician teaches each and with what gates?
