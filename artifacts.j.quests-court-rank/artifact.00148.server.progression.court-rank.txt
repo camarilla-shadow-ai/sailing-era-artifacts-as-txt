@@ -20,6 +20,7 @@ fact Total reputation caps the rank: merit promotions above the cap are held, ca
 fact Effects: vault use from Lower 8th Knight, Royal Fleet entry from 5th Knight, name greeting by liner waiter from Lower 3rd Knight, national crest and name greeting by capital guards from Knight (rank 19), tariff waiver at ports with at least 10% national influence from Count (rank 25). [3] [4]
 fact The total reputation for rank 28 Archduke is 1,500,000 in JP and Korean data and 1,400,000 in EN; lower ranks differ widely between editions (rank 10: JP and EN 23,300, Korean 10,000). [1] [3] [4]
 fact Promotion notices name the category: investment, adventure, battle (also used for Epic Sea Feud) or Royal Fleet. [4]
+fact Court rank does not drop on defection and may rise; a rank announced but not yet received before defection is granted in the new nation. [5]
 rule Offer an eligible promotion at the capital palace court official (ceremony in server.actor.royal-audience) when the configured service and fame conditions hold. Use the nation's rank title. Record rank once and consume only the pending promotion.
 rule Keep one cumulative merit value per category per captain. After every committed investment, first discovery report, battle settlement, Epic Sea Feud settlement or Royal Fleet award recompute the levels from the merit thresholds companion.
 rule Earned rank = 1 + sum of levels over all categories, capped at 28. Granted rank = the highest rank not above earned rank whose total reputation the captain meets; the difference stays as held promotions.
@@ -29,6 +30,7 @@ rule Sailing Era choice: use the Korean exact ladder for total reputation (SE co
 rule Sailing Era choice: use the JP merit thresholds; investment level n from 7 upward needs (n - 6) billion ducats with no cap; battle stops at level 5, Epic Sea Feud at 9, adventure at 14, Royal Fleet at 4.
 rule A rank never goes down when thresholds change; a captain above the recomputed rank receives no promotion until earned rank catches up, as in the JP report on specification changes.
 rule Apply rank effects at grant: vault at rank 3, Royal Fleet entry at rank 10, crest at rank 19, tariff waiver at rank 25 in ports where the nation holds at least 10% influence.
+rule On defection (server.progression.defection) keep the court rank, merit values and held promotions; grant an announced but unreceived rank at the new nation's capital, with the new nation's title.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.general/nojoy/courtrank.txt / courtrank.id=2021, level,ottoman,royal_fleet_rank,fame
 data Resource artifacts.j.quests-court-rank/artifact.00148.server.progression.court-rank.rank-ladder.txt = 28 ranks with European, Ottoman and Royal Fleet titles, reputation by edition, vault frames and the Sailing Era threshold
@@ -38,6 +40,7 @@ ref [1] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.c
 ref [2] resources.uwo-extracted/texts/english/quests-and-events.txt | English client text dt000005.bin block 4, rows 2007 to 2025
 ref [3] resources.fandom/pages/Ranks-and-Promotions.txt | EN wiki Ranks and Promotions, page.id 4776, revision 123585, sections Conditions for Promotion, Investments, Reporting Discoveries, Battle Achievements, Epic Sea Feud, Fame
 ref [4] resources.jp/wiki/Peerage.txt | JP wiki Peerage, snapshot 2026-11-26, sections Effects by Rank (#af78d2bd), Rank Advancement Conditions (#f9efa978), Conditions List (#s3ed683c), Titles List (#j60b9993), Title Limit (#eaf9df91), Specification Changes (#ef97c4bb)
+ref [5] resources.jp/wiki/Government.txt | JP wiki Government, snapshot 2026-11-26, section #we2c5b00
 test CourtRank_should_award_rank_when_service_and_fame_match
 test CourtRank_should_withhold_rank_when_fame_is_9999
 test CourtRank_should_show_national_title_when_ottoman_captain_is_promoted
@@ -58,6 +61,8 @@ test CourtRank_should_keep_rank_when_thresholds_are_raised
 test CourtRank_should_waive_tariff_when_rank_is_25_and_influence_is_10_percent
 test CourtRank_should_charge_tariff_when_rank_is_25_and_influence_is_9_percent
 test CourtRank_should_grant_archduke_when_earned_rank_is_28_and_reputation_is_1500000
+test CourtRank_should_keep_rank_and_merit_when_captain_defects
+test CourtRank_should_grant_announced_rank_at_new_capital_when_captain_defected_before_ceremony
 open Which total reputation ladder did each edition really use? JP gives several "or less" bounds (rank 7 at 5,000 or less, rank 17 above rank 18), EN gives estimates and Korean gives exact values that are lower from rank 7 to 21.
 open Adventure levels 2, 3 and 8 to 14 differ between JP (4,000 / 10,000 / 200,000 ... 800,000) and EN (3,000 / 7,000 / level 8 missing / 700,000 at 14); is EN off by one row?
 open Battle merit levels 2 to 5 are unverified in both wikis and nothing is documented above level 5; was battle merit capped by maximum level as a JP rumour suggests?

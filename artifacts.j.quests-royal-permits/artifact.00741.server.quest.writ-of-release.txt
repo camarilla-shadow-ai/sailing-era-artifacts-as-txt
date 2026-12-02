@@ -1,0 +1,38 @@
+title Royal writ of release quest
+status undone
+depends server.quest.imperial-order
+identity 00741 server.quest.writ-of-release
+term writ of release = Royal Writ of Release, the Sailing Era item that lets a captain change nation without penalty
+term release chain = the long royal quest chain whose final report grants the writ
+fact The English client lists item 1510005 Secret Defection Application: "A confidential document allowing defection without penalty from the original nation." [1]
+fact The Korean snapshot lists consumable 6006 Secret Escape Request Form: asylum in the designated country without conditions when used at a home port; not usable for the Ottoman Empire, and impossible without the port permit for the area of the target home port. [2]
+fact An English-edition player guide calls the Secret Defection Application a premium item that switches flags without any cost or consequence. [3]
+fact The English client calls the penalty-free defection skill 716 Secret Defection: "Secret defection without censure." [4]
+fact No captured source shows the item earned through a quest; every source treats it as a paid shop item. [1] [2] [3]
+rule Sailing Era choice: the writ of release is earned only through the release chain; it is never sold, never a random reward and never part of a paid bundle.
+rule Sailing Era choice: the release chain is an ordinary royal quest. The court official of the captain's capital lists it with the other royal quests, using the same offer, accept, report and reward flow; it has no special presentation.
+rule Sailing Era choice: the release chain is long: several consecutive royal quests, each reported at the capital before the next is offered. The final report grants one writ of release.
+rule Withhold the release chain from every offer list until its quests are authored, bound to places and NPCs and their tests pass.
+rule Sailing Era choice: a captain holds at most one writ. While a writ is held, the release chain is not offered again; once the writ is used, the chain can be taken again from its first quest.
+rule The writ cannot be traded, sold, mailed, stored by another captain or dropped on a shipwreck.
+rule The writ is consumed by a defection that uses it; its effect is owned by server.progression.defection.
+data Item = Royal Writ of Release | Sailing Era name | non-tradable | stack 1 | consumed on use
+data Source items = EN item 1510005 Secret Defection Application; KO consumable 6006 Secret Escape Request Form; EN skill 716 Secret Defection
+data Quest content = not written; Sailing Era must write and build every quest of the release chain itself (motives, steps, NPCs, places, dialogue, rewards)
+data Related = artifacts.j.quests-royal-permits/artifact.00372.server.quest.imperial-order.txt (royal quest flow); artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.secret-defection-application.txt (source item)
+ref [1] resources.uwo-client/english-tables/item.txt | official English client item table, row 1510005 Secret Defection Application
+ref [2] resources.general/nojoy/consumable.txt | nojoy / consumable / id=6006 Secret Escape Request Form, description and usage_Effect 1508
+ref [3] https://uwo-hq.blogspot.com/2022/12/how-to-defect-to-another-nation.html | UWO-HQ "How to Defect to Another Nation? (Defection Guide)", 2022-12-02, penalties paragraph
+ref [4] resources.uwo-client/english-tables/skill.txt | official English client skill table, row 716 Secret Defection
+test WritOfRelease_should_withhold_chain_when_quests_are_not_authored
+test WritOfRelease_should_list_chain_with_royal_quests_when_chain_is_authored
+test WritOfRelease_should_offer_next_quest_when_previous_quest_is_reported_at_capital
+test WritOfRelease_should_grant_one_writ_when_final_quest_is_reported
+test WritOfRelease_should_grant_writ_once_when_final_report_is_replayed
+test WritOfRelease_should_withhold_chain_when_captain_already_holds_writ
+test WritOfRelease_should_offer_chain_again_when_writ_was_used
+test WritOfRelease_should_refuse_trade_when_writ_is_offered_to_another_captain
+test WritOfRelease_should_keep_writ_when_ship_is_wrecked
+open The release chain has no content yet. Sailing Era must write and build its quests: number of quests, story, steps, NPCs, places, dialogue and intermediate rewards.
+open Which nation's court offers the chain to an Ottoman captain? The source item could not be used to join the Ottoman Empire; can a writ be used to leave it?
+open How long should the chain take to play? "Long" needs a target in hours or voyage days once the content is written.

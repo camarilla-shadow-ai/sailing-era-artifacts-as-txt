@@ -13,12 +13,14 @@ fact After an imperial quest the captain must return to the capital to receive t
 fact The canal quests open only after both canal ports are discovered (Panama and Portobelo, Suez and Cairo). [2]
 fact The EN wiki page Royal Command redirects to Port Permits. [3]
 fact The Korean permit table lists 26 regions from the North Sea to Western Canada. [1]
+fact Port permits held are kept after defection; a permit whose royal quest report reached the permit step before defection is received from the new nation. [4] [5]
 rule Grant a permit at the issuing official when all universal conditions and one alternative in each choice group pass for the captain's nation. Expose its sea and port access immediately. Do not require every alternative quest.
 rule On entering the home palace grounds grant every fame permit whose nation value the captain's total fame meets, using the reduced value when the captain's national story chapter has reached the documented step.
 rule Offer the next imperial quest only when every earlier permit in the sequence and every fame permit are held; deliver it at the listed location (capital or consul).
 rule Grant the imperial quest permit and its perk only when the captain reports at the capital after completion; a completed but unreported imperial quest grants nothing.
 rule Withhold a canal imperial quest until both of its canal ports are recorded as discovered by the captain.
 rule Sailing Era choice: the fame table, story reductions and the order of seven imperial quests are kept as documented; the Netherlands cells with only a reduced value use that value as the plain value.
+rule On defection keep every held permit; a permit pending at its report step is issued by the new nation's capital.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.general/nojoy/portpermit.txt / portpermit.id=354518, quests_select_one,required,fame_per_nation
 data Resource artifacts.j.quests-royal-permits/artifact.00147.server.progression.port-permit.fame-permits.txt = Fame needed per region and nation, with story-progress reductions
@@ -27,6 +29,8 @@ data Related = imperial order catalog: artifacts.j.quests-royal-permits/artifact
 ref [1] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.port-entry-permits.nojoy.txt | Port entry permits (Nojoy / portpermit) / portpermit.id=354518, quests_select_one,required,fame_per_nation; all 26 records
 ref [2] resources.fandom/pages/Port-Permits.txt | EN wiki Port Permits, page.id 2049, revision 122141, sections Total Fame Required and Imperial Quests
 ref [3] resources.fandom/pages/Royal-Command.txt | EN wiki Royal Command, page.id 28584, revision 95271
+ref [4] resources.jp/wiki/Government.txt | JP wiki Government, snapshot 2026-11-26, section #we2c5b00
+ref [5] resources.jp/wiki/Town.txt | JP wiki Town, snapshot 2026-11-26, section #permit
 test PortPermit_should_grant_permit_when_one_qualifying_quest_and_other_gates_pass
 test PortPermit_should_refuse_permit_when_all_alternatives_are_missing
 test PortPermit_should_withhold_caribbean_permit_when_english_captain_has_27999_fame
@@ -37,6 +41,8 @@ test PortPermit_should_withhold_oceania_quest_when_southeast_asia_permit_is_miss
 test PortPermit_should_withhold_permit_when_imperial_quest_is_not_reported_at_capital
 test PortPermit_should_withhold_panama_quest_when_portobelo_is_undiscovered
 test PortPermit_should_add_one_skill_slot_per_aide_when_east_south_america_quest_is_reported
+test PortPermit_should_keep_permits_when_captain_defects
+test PortPermit_should_issue_pending_permit_at_new_capital_when_captain_defected_after_report
 open Which national story step lowers each fame value? The EN page says story chapter progress without naming chapters.
 open What perks did the Southeast Asia, Oceania and Suez imperial quests give, if any?
 open What are Korean permits 354444, 354455 and 354709? Their names are untranslated in the local copy.

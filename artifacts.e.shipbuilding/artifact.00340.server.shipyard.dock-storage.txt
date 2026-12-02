@@ -3,9 +3,15 @@ status undone
 depends server.ship.active-hull
 identity 00340 server.shipyard.dock-storage
 fact The colonial dock guide lists storing and retrieving ships. [1]
+fact After defection the colony dock is reacquired at the new nation's development town for 25 Medals and 2,500,000 D, free when returning to a nation where one was held; expansions carry over; ships left inside stay locked and do not recover durability until then; after an Ottoman contract the dock is in Istanbul. [2]
 rule Move an inactive owned hull to an available dock slot with its fittings and identity intact. Refuse storing the active vessel or retrieving into an occupied fleet slot. Retrieval releases the dock slot in the same transaction.
 rule Sailing Era gives one dock berth per captain at each operational colony dock. Deposit and retrieval require presence at that dock. Repeating a receipt returns the original result and simultaneous requests cannot fill the same berth twice.
+rule On defection keep stored hulls and expansions but lock retrieval and repair until the captain reacquires a dock of the new nation (25 Medals and 2,500,000 D, or free for a nation whose dock was held before; Istanbul for Ottoman captains).
 data Evidence 1 = resources.jp/wiki/Colony.txt / page.title=Colony, #j0312a57
 ref [1] artifacts.j.quests-nation-outposts/artifact.00390.server.world.colonial-development.colony-source-notes.txt | Japanese wiki / Colony / page.title=Colony, #j0312a57
+ref [2] resources.jp/wiki/Colony.txt | JP wiki Colony, snapshot 2026-11-26, section #j0312a57, handling of dock upon defection
 test DockStorage_should_return_same_fittings_when_stored_hull_is_retrieved
 test DockStorage_should_refuse_storage_when_hull_is_active
+test DockStorage_should_refuse_retrieval_when_dock_is_not_reacquired_after_defection
+test DockStorage_should_reacquire_free_when_captain_returns_to_nation_with_held_dock
+test DockStorage_should_keep_expansion_when_dock_is_reacquired_after_defection

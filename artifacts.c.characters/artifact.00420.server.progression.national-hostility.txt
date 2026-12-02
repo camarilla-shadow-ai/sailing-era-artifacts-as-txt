@@ -2,9 +2,72 @@ title National hostility
 status undone
 depends server.combat.loot-settlement
 identity 00420 server.progression.national-hostility
+term hostility = the captain's value toward one nation, from -100 (closest friendship) to 100 (most hostile); one value per playable nation
+term relation band = the named band of a hostility value, shown to the captain
+term Correspondence = the aide lookout skill "<Nation> Correspondence" used on an NPC of that nation to improve relations
 fact Attacking and sinking or capturing a flagged ship raises hostility with its nation. Defeating an aggressor in self-defense is exempt. [1]
+fact Hostility is kept per nation for 7 nations in 11 bands, managed from 100 to -100. [2] [3]
+fact The JP bands are Alliance (90-100), Affection (80-89), Trust (60-79), Goodwill (40-59), Friendliness (20-39), Normal (0-19), Distrust (1-19), Caution (20-49), Hostility (50-79), Antagonism (80-90) and Hostile (90-100); the first six count friendliness, the last five hostility. [3]
+fact Values below 60 are hidden; from 60 the value can sometimes be revealed at a tavern by treating a merchant or sailor, and only the highest value among nations at Hostility or worse is told. [2] [3]
+fact National relations are checked by clicking the face at the bottom left of the character information window. [3]
+fact Defeating a flagged NPC raises hostility by 10 when it is 50 or lower; above 50 the rise is (100 - hostility) / 5 rounded up, for example 70 becomes 76; fleet members other than the admiral get half. [2]
+fact Defection raises hostility toward the former nation; the values are owned by server.progression.defection. [2] [3]
+fact Hostility falls only through an aide's Correspondence skill, a Pardon Petition or natural decay over navigation days. [2]
+fact Pardon Petitions and natural decay cannot bring hostility below 0; only Correspondence improves relations beyond Normal, so it is needed for major defection and the Ottoman contract. [2]
+fact Natural decay is gentler near Normal; relations improved by Correspondence drift back to Normal; the higher a nation's influence the harder its hostility falls, with a random element. [2]
+fact Correspondence can be used on an NPC of that nation; success raises friendliness and failure no longer lowers it; it can be tried about once every 10 navigation days and shares that wait with Ambush and Reconnaissance. [4]
+fact The 2006 notes report a success rate of 85% or more with lookout 100, about 60 successes from Normal to Affection, and friendliness falling every 30 days. [5]
+fact An English-edition guide says to use Correspondence repeatedly on the target nation's flagged NPC fleets, often near its capital, or to send an aide of that nation on an aide officer mission. [8]
+fact The English client has skills 1215 England Correspondence and the six other nation variants, each "Correspond with <nation> NPCs." [6]
+fact The English client item 1500019 Pardon is a "Document to help reduce the degree of Notoriety." [7]
+fact Effects: Distrust or Caution blocks joining the Royal Fleet of one's own nation; Hostility requires a bribe at the major city or outpost (Status says for reward targets) and blocks defection; Antagonism adds ambushes by NPC defense fleets near the nation's ports; Hostile refuses docking at every territory and allied port of the nation. [2] [3]
+fact France at Distrust blocks the overland route from Calais to Paris. [3]
 rule Record the initiating side and target flag on the encounter. At settlement update only the offended nation's standing once. Return its new standing band to port officials.
+rule Store one integer hostility per captain and playable nation, clamped to -100 and 100; new captains start at 0 toward every nation.
+rule Sailing Era choice: bands by hostility value: Alliance -100 to -90, Affection -89 to -80, Trust -79 to -60, Goodwill -59 to -40, Friendliness -39 to -20, Normal -19 to 0, Distrust 1 to 19, Caution 20 to 49, Hostility 50 to 79, Antagonism 80 to 89, Hostile 90 to 100.
+rule Show each nation's band name to the captain; show the number only from 60 upward and only through the tavern reveal of the highest such value.
+rule Combat rise per settled flagged victory: +10 when hostility is 50 or lower, otherwise ceiling((100 - hostility) / 5); fleet members other than the admiral get half, rounded up.
+rule Correspondence: on success lower hostility toward the aide's nation by the configured step; on failure change nothing; the aide's lookout skills then wait 10 voyage days.
+rule Sailing Era choice: Correspondence step = 2; success chance follows the aide's lookout value.
+rule Pardon Petition: lower hostility toward one chosen nation by the configured step, never below 0. Sailing Era choice: step = 20.
+rule Sailing Era choice: decay moves hostility 1 point toward 0 every 10 voyage days on the hostile side and every 30 voyage days on the friendly side; decay never crosses 0.
+rule Apply band effects at the moment of check: Royal Fleet join refused at Distrust or worse toward one's own nation; docking bribe at Hostility; defense-fleet ambush at Antagonism; docking refused at Hostile.
+data Bands = Alliance -100..-90 | Affection -89..-80 | Trust -79..-60 | Goodwill -59..-40 | Friendliness -39..-20 | Normal -19..0 | Distrust 1..19 | Caution 20..49 | Hostility 50..79 | Antagonism 80..89 | Hostile 90..100
+data Lowering sources = Correspondence (may pass 0) | Pardon Petition (stops at 0) | decay (stops at 0)
 data Evidence 1 = resources.jp/wiki/Status.txt / page.title=Status, #ge9527a8
 ref [1] artifacts.n.social/artifact.00347.server.social.mentor-effect.status-source-notes.txt | Japanese wiki / Status / page.title=Status, #ge9527a8
+ref [2] resources.jp/wiki/Status.txt | JP wiki Status, snapshot 2026-11-26, sections #mb852130, #ge9527a8, #c3d85db2, #vd63e876 and #m18ef1c8
+ref [3] resources.jp/wiki/Government.txt | JP wiki Government, snapshot 2026-11-26, section #Ottoman, [Reference] paragraph
+ref [4] resources.jp/wiki/Adjutant__Skill.txt | JP wiki Adjutant/Skill, snapshot 2026-11-26, section #q8ec1428 notes and Lookout Correspondence rows
+ref [5] resources.jp/wiki/Update__060607update.txt | JP wiki Update/060607update, snapshot 2026-11-26, section #nca20d98
+ref [6] artifacts.c.skills/artifact.00694.shared.catalog.skills.england-correspondence.txt | US client skill 1215 England Correspondence; the six sibling correspondence companions
+ref [7] resources.uwo-client/english-tables/item.txt | official English client item table, row 1500019 Pardon
+ref [8] https://uwo-hq.blogspot.com/2022/12/how-to-defect-to-another-nation.html | UWO-HQ "How to Defect to Another Nation? (Defection Guide)", 2022-12-02, raising relations paragraph
 test NationalHostility_should_increase_target_nation_hostility_when_aggressor_captures_flagged_ship
 test NationalHostility_should_preserve_standing_when_defender_wins
+test NationalHostility_should_show_caution_when_hostility_is_49
+test NationalHostility_should_show_hostility_when_hostility_is_50
+test NationalHostility_should_show_trust_when_hostility_is_minus_60
+test NationalHostility_should_show_goodwill_when_hostility_is_minus_59
+test NationalHostility_should_show_affection_when_hostility_is_minus_80
+test NationalHostility_should_add_10_when_hostility_is_50_and_flagged_npc_is_defeated
+test NationalHostility_should_add_10_when_hostility_is_51_and_flagged_npc_is_defeated
+test NationalHostility_should_add_6_when_hostility_is_70_and_flagged_npc_is_defeated
+test NationalHostility_should_add_half_when_captain_is_fleet_member_not_admiral
+test NationalHostility_should_hide_value_when_hostility_is_59
+test NationalHostility_should_reveal_value_at_tavern_when_hostility_is_60
+test NationalHostility_should_lower_below_zero_when_correspondence_succeeds
+test NationalHostility_should_keep_value_when_correspondence_fails
+test NationalHostility_should_refuse_correspondence_when_lookout_wait_is_active
+test NationalHostility_should_stop_at_zero_when_pardon_petition_exceeds_value
+test NationalHostility_should_stop_decay_at_zero_when_value_is_positive
+test NationalHostility_should_charge_bribe_when_band_is_hostility
+test NationalHostility_should_refuse_docking_when_hostility_is_90
+test NationalHostility_should_allow_docking_with_ambush_when_hostility_is_89
+test NationalHostility_should_refuse_royal_fleet_when_own_nation_band_is_distrust
+open The JP band list overlaps at 90 (Antagonism 80-90, Hostile 90-100); which band did 90 belong to?
+open How much does one Correspondence success change hostility, and how does the success chance follow lookout and nation influence? About 60 successes from Normal to Affection suggests about 1.3 per success.
+open How fast did natural decay run on each side, and how exactly did nation influence slow it?
+open How much did one Pardon Petition lower hostility, and is EN item 1500019 Pardon the JP Pardon Petition?
+open Does the Hostility bribe apply to every captain (Government page) or only to reward targets (Status page)?
+open What did the aide officer mission named in the EN guide change in relations, and by how much?

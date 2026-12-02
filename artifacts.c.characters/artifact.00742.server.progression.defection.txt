@@ -1,0 +1,144 @@
+title Defection: changing the captain's nation
+status undone
+depends server.actor.royal-audience, server.progression.national-hostility, server.progression.notoriety, server.progression.court-rank, server.progression.port-permit, server.trade.port-investment, server.estate.quarters, server.shipyard.dock-storage, server.history.national-story, server.crew.national-service, server.quest.writ-of-release
+identity 00742 server.progression.defection
+term defection = the captain leaves the current nation and joins another playable nation at the court of the new nation
+term minor defection = defection to a nation whose total influence share is not higher than the current nation's
+term major defection = defection to a nation whose total influence share is higher than the current nation's
+term influence share = the summed influence (%) of a nation over its own territories and allied ports
+term Ottoman contract = the defection of a European captain to the Ottoman Empire
+term contract termination = an Ottoman captain leaving the contract for one of the six European nations
+term total reputation = adventure + trade + battle reputation (EN: fame)
+term total level = adventure + trade + battle level
+term relation band = the named band of the captain's hostility value toward a nation, owned by server.progression.national-hostility
+fact Captains can change nation by defecting when conditions are met; they cannot defect to the NPC nations Holy Roman Empire, Republic of Genoa, Kingdom of Sweden and Russian Empire. [1] [2]
+fact Whether a defection is to a minor or a major nation is decided by the total influence (%) of each nation's territories and allied ports. [1]
+fact The Defect icon is shown only when the captain is eligible; otherwise it does not appear. [1]
+fact The English client command table names command 104 Defect. [10]
+fact The court official of the target nation handles defection; the Korean NPC table names Chairman Barneveld in Amsterdam as the contact for asylum matters. [12] [13]
+fact Minor defection needs total reputation 20,000 or higher, not a reward target, no accepted quest and relation Caution or better with the target nation. [1]
+fact After a minor defection reputation drops by 5,000 and hostility toward the former nation rises by 80 (0 to 80, Antagonism). [1]
+fact Major defection needs total reputation 200,000 or higher (an estimate; no rank-based reduction), not a reward target, no accepted quest and relation Trust or better with the target nation, reachable with an aide's Correspondence skill. [1]
+fact After a major defection reputation drops by 50,000 for each reputation type, and hostility toward the former nation rises by 100 (0 to 100, Hostile), confirmed 2020-10-31. [1]
+fact Reputation never goes below 0: adventure 0 / trade 200,000 / battle 0 becomes 0 / 150,000 / 0 after a major defection. [1] [3]
+fact The 2006 summary of major defection named total reputation 200,000, an estimated court rank grade 6 or higher and relation Affection or better; one shipbuilder defected with trade 210,000, battle 10,000, adventure 0 and rank grade 6. [3]
+fact An English-edition guide names Neutral relation, about 20k fame, no active quest and notoriety below 1000 for a weaker nation, and Trust, 200k+ fame, no quest and low notoriety for a stronger one; the fame losses are 5,000 and 50,000. [12]
+fact The game shows the cost of a defection before the captain confirms. [12]
+fact Major defection was unlocked on 2006-06-07; the Ottoman contract was added 2009-02-17. [3] [2]
+fact Before the 2013-12-03 GranAtlas update major defection and the Ottoman contract raised infamy; since then infamy does not increase. [4] [2] [1]
+fact The Ottoman contract needs total level 90, total reputation 200,000, no accepted quest, court rank 5th Knight or higher, port access to the Suez Canal, a head tax of 10,000,000 D and relation Affection or better with the Ottoman Empire (rechecked May 2020); reward targets may sign. [1]
+fact The Ottoman contract costs 50,000 reputation, sets hostility toward the former nation to 100 (Hostile) and toward the other European nations to 80 (Antagonism), both fixed whatever the earlier values. [1] [2]
+fact The English client guide says Ottoman defection needs relation "Closely Tied" or better, gives favorable treatment, and costs a great loss of fame and drastically worse relations with the six Western nations. [11]
+fact Until 2013-12-03 an Ottoman captain's relations with the six other nations could not improve beyond Hostility; since then they can improve to Normal. [1] [2]
+fact Contract termination needs total reputation 200,000, a current Ottoman contract, not a reward target, 200 Patriot Awards and no accepted quest; no Correspondence is needed and any of the six European nations can be joined. [1]
+fact Contract termination costs 50,000 reputation (floor 0) and sets hostility toward the Ottoman Empire to 100 (Hostile), even from Alliance. [1] [2]
+fact Relation Hostility with a nation makes defection unavailable. [2]
+fact National story progress restarts from the prologue in the new nation, and again from the prologue when returning to the original nation. [1]
+fact Court rank does not drop on defection and may rise; a rank announced but not yet received is granted in the new nation. [1]
+fact Port permits held are kept; port access is never affected by defection. A permit whose royal quest report reached the permit step before defection is issued by the new nation. [1] [14]
+fact Investment made before defection stays counted as influence of the former nation; later investment counts for the new nation. The captain's personal investment totals and purchase rights from investment are kept. [1]
+fact Quarters, with contents and customization, move to the major city of the new nation. [1] [7]
+fact The Latin America colony dock must be acquired again at the new nation's development town for half cost (25 Medals and 2,500,000 D); returning to a nation where a dock was held needs no reacquisition; storage expansions carry over; ships left in the dock cannot be taken out until the dock is reacquired and do not recover durability. [5]
+fact After an Ottoman contract the dock moves to Istanbul and becomes usable after paying 25 Medals and 2,500,000 D. [5]
+fact A captain who invested in a former nation's major city or outposts can still build ships in that nation's colors there; repeated defection can unlock every nation's colors. [6]
+fact An English-edition guide says defection discharges the captain from the Royal Fleet with the loss of all performance and restarts unfinished national story and special events. [12]
+fact Chrono quests stay available even when adventure reputation falls to 0 through defection. [8]
+fact The Japanese paid Player Pirate Evasion service once prevented the reputation gain on major defection or Ottoman contract; reputation no longer rises on defection since 2013-12-03. [9]
+fact The English client item 1510005 Secret Defection Application allows defection without penalty; the Korean consumable 6006 allows asylum without conditions at a home port, not to the Ottoman Empire, and needs the port permit of the target home port's area. [16] [15]
+rule On talking to the court official of a playable nation other than the captain's own, show the Defect command only when every gate below passes for that nation; otherwise show no command.
+rule Refuse every defection to an NPC nation or to the captain's own nation.
+rule Classify the request at request time: major when the target nation's influence share is strictly higher than the current nation's, otherwise minor.
+rule Sailing Era choice: minor defection gates are total reputation at least 20,000, notoriety below the reward-target threshold, no accepted quest and relation Caution or better toward the target.
+rule Sailing Era choice: major defection gates are total reputation at least 200,000, notoriety below the reward-target threshold, no accepted quest and relation Trust or better toward the target. The 200,000 stays marked as an estimate.
+rule Before confirmation show every loss and change of this defection: reputation per type, hostility changes, Royal Fleet discharge, story restart, dock reacquisition cost and quarters move. Recheck every gate at confirmation and refuse when one fails.
+rule Minor defection result: lower each reputation type by 5,000, raise hostility toward the former nation by 80, capped at 100.
+rule Major defection result: lower each reputation type by 50,000, raise hostility toward the former nation by 100, capped at 100.
+rule Reputation never goes below 0 and no defection changes notoriety.
+rule Ottoman contract gates: total level at least 90, total reputation at least 200,000, no accepted quest, court rank 10 (5th Knight) or higher, Suez Canal permit held, 10,000,000 D in hand and relation Affection or better toward the Ottoman Empire. Reward targets may sign.
+rule Ottoman contract result: debit 10,000,000 D, lower each reputation type by 50,000, set hostility toward the former nation to 100 and toward the other five European nations to 80, whatever their earlier values.
+rule Contract termination gates: Ottoman nation, total reputation at least 200,000, not a reward target, no accepted quest and 200 Patriot Awards held; the target may be any of the six European nations, with no relation gate.
+rule Contract termination result: consume 200 Patriot Awards, lower each reputation type by 50,000, set hostility toward the Ottoman Empire to 100.
+rule Sailing Era choice: an Ottoman captain's relations with other nations may improve like any other captain's (the post-2013 behavior).
+rule Commit the defection, its costs and all its effects in one transaction with one command receipt; a replayed confirmation changes nothing.
+rule Effects on commit: set the new nation; keep court rank and grant any announced but unreceived rank by the new nation; keep every port permit and issue a permit pending at its report step by the new nation; keep personal investment totals and purchase rights; move quarters with contents to the new nation's capital; restart national story at the new nation's prologue as owned by server.history.national-story; discharge the captain from the Royal Fleet with its performance reset; mark the colony dock for reacquisition.
+rule Investment influence belongs to the nation the captain held when the deposit committed; defection never moves earlier influence.
+rule Colony dock after defection: reacquire at the new nation's development town for 25 Medals and 2,500,000 D (Istanbul after an Ottoman contract); free when the captain held a dock of that nation before; storage expansions carry over; stored ships stay locked and do not repair until reacquired.
+rule Keep each nation's ship color right earned by investment at its ports after defection.
+rule Writ of release: a captain holding the writ may defect to any of the six European nations without the reputation and relation gates and without reputation loss or hostility change; the accepted-quest gate still applies; the writ is consumed. A writ cannot be used for the Ottoman contract.
+rule Sailing Era choice: no waiting period between defections beyond the gates above.
+rule Sailing Era choice: the source item's paid route is not used; the writ is earned only through server.quest.writ-of-release.
+data Gates = minor: reputation 20,000, Caution or better | major: reputation 200,000 (estimate), Trust or better | Ottoman contract: level 90, reputation 200,000, rank 10, Suez permit, 10,000,000 D, Affection or better | termination: reputation 200,000, 200 Patriot Awards
+data Losses = minor: -5,000 per reputation type, former nation hostility +80 | major: -50,000 per type, former nation +100 | Ottoman contract: -50,000 per type, former nation = 100, other European nations = 80 | termination: -50,000 per type, Ottoman = 100 | writ: none
+data Kept = court rank, port permits, personal investment totals and purchase rights, quarters and contents (moved), dock storage expansions, ship color rights, completed story chapters (server.history.national-story)
+data Reset = national story to new prologue, Royal Fleet membership and performance, colony dock use until reacquired, influence of later investment
+data Worked example = adventure 0 / trade 210,000 / battle 10,000, major defection: 0 / 160,000 / 0, former nation hostility 0 becomes 100
+ref [1] resources.jp/wiki/Government.txt | JP wiki Government, snapshot 2026-11-26, sections #defection, #we2c5b00, #Ottoman and #Ottoman_repeal
+ref [2] resources.jp/wiki/Status.txt | JP wiki Status, snapshot 2026-11-26, Country and Infamy paragraphs, sections #c3d85db2, #vd63e876 and #m18ef1c8
+ref [3] resources.jp/wiki/Update__060607update.txt | JP wiki Update/060607update, snapshot 2026-11-26, section #nca20d98 and header
+ref [4] resources.jp/wiki/Update__13GranAtlas.txt | JP wiki Update/13GranAtlas, snapshot 2026-11-26, section #pirates, asylum and Ottoman treaty infamy line
+ref [5] resources.jp/wiki/Colony.txt | JP wiki Colony, snapshot 2026-11-26, section #j0312a57, handling of dock upon defection
+ref [6] resources.jp/wiki/JointBuild.txt | JP wiki JointBuild, snapshot 2026-11-26, section #nationalitycolor
+ref [7] resources.jp/wiki/Apartment.txt | JP wiki Apartment, snapshot 2026-11-26, section #r0dd26ed
+ref [8] resources.jp/wiki/Quest.txt | JP wiki Quest, snapshot 2026-11-26, section #b55aec15, chrono quest note
+ref [9] resources.jp/wiki/ChargedOption.txt | JP wiki ChargedOption, snapshot 2026-11-26, section #ve192a0c
+ref [10] resources.uwo-client/english-tables/command.txt | official English client command table, row 104 Defect
+ref [11] resources.uwo-client/english-tables/voyage_guide.txt | official English client voyage guide, row 46 Defect to Ottoman Empire
+ref [12] https://uwo-hq.blogspot.com/2022/12/how-to-defect-to-another-nation.html | UWO-HQ "How to Defect to Another Nation? (Defection Guide)", 2022-12-02, all sections
+ref [13] resources.general/nojoy/citynpc.txt | nojoy / citynpc / id=18896 Barnevelt Chairman, description
+ref [14] resources.jp/wiki/Town.txt | JP wiki Town, snapshot 2026-11-26, section #permit
+ref [15] resources.general/nojoy/consumable.txt | nojoy / consumable / id=6006 Secret Escape Request Form
+ref [16] resources.uwo-client/english-tables/item.txt | official English client item table, row 1510005 Secret Defection Application
+test Defection_should_hide_defect_command_when_any_gate_fails
+test Defection_should_show_defect_command_when_all_gates_pass
+test Defection_should_refuse_defection_when_target_is_npc_nation
+test Defection_should_refuse_defection_when_target_is_own_nation
+test Defection_should_classify_major_when_target_share_is_higher
+test Defection_should_classify_minor_when_target_share_is_equal
+test Defection_should_accept_minor_defection_when_reputation_is_20000
+test Defection_should_refuse_minor_defection_when_reputation_is_19999
+test Defection_should_refuse_minor_defection_when_relation_is_hostility
+test Defection_should_accept_minor_defection_when_relation_is_caution
+test Defection_should_refuse_major_defection_when_reputation_is_199999
+test Defection_should_accept_major_defection_when_reputation_is_200000_and_relation_is_trust
+test Defection_should_refuse_major_defection_when_relation_is_goodwill
+test Defection_should_refuse_defection_when_captain_has_accepted_quest
+test Defection_should_refuse_defection_when_captain_is_reward_target
+test Defection_should_refuse_defection_when_gate_fails_after_preview
+test Defection_should_lower_each_reputation_by_5000_when_minor_defection_completes
+test Defection_should_raise_former_nation_hostility_by_80_when_minor_defection_completes
+test Defection_should_lower_each_reputation_by_50000_when_major_defection_completes
+test Defection_should_floor_reputation_at_0_when_loss_exceeds_value
+test Defection_should_keep_notoriety_when_defection_completes
+test Defection_should_refuse_ottoman_contract_when_total_level_is_89
+test Defection_should_refuse_ottoman_contract_when_rank_is_below_5th_knight
+test Defection_should_refuse_ottoman_contract_when_suez_permit_is_missing
+test Defection_should_refuse_ottoman_contract_when_gold_is_9999999
+test Defection_should_accept_ottoman_contract_when_gold_is_10000000
+test Defection_should_refuse_ottoman_contract_when_relation_is_trust
+test Defection_should_accept_ottoman_contract_when_captain_is_reward_target
+test Defection_should_set_other_european_hostility_to_80_when_ottoman_contract_completes
+test Defection_should_refuse_termination_when_patriot_awards_are_199
+test Defection_should_accept_termination_when_patriot_awards_are_200
+test Defection_should_set_ottoman_hostility_to_100_when_termination_completes
+test Defection_should_apply_effects_once_when_confirmation_is_replayed
+test Defection_should_keep_court_rank_when_defection_completes
+test Defection_should_grant_announced_rank_in_new_nation_when_rank_was_unreceived
+test Defection_should_keep_port_permits_when_defection_completes
+test Defection_should_move_quarters_with_contents_when_defection_completes
+test Defection_should_keep_former_influence_when_captain_invested_before_defection
+test Defection_should_credit_new_nation_when_captain_invests_after_defection
+test Defection_should_lock_docked_ships_when_dock_is_not_reacquired
+test Defection_should_reacquire_dock_free_when_captain_returns_to_former_nation
+test Defection_should_discharge_from_royal_fleet_when_defection_completes
+test Defection_should_waive_reputation_gate_and_losses_when_writ_is_used
+test Defection_should_consume_writ_when_writ_defection_completes
+test Defection_should_refuse_writ_when_target_is_ottoman_empire
+open What exact total reputation did major defection need? The JP page gives 200,000 as an estimate; the 2006 summary also named rank grade 6 and Affection.
+open Which relation did each edition require: JP Caution (minor) and Trust (major), EN guide Neutral and Trust, 2006 JP Affection for major?
+open Did the English edition gate on notoriety below 1000 instead of reward-target status, as the EN guide states?
+open What were the hostility changes of a major defection before 2020? The JP Status page marks higher-tier European defection as unverified.
+open Were the 200 Patriot Awards consumed by contract termination, or only required to be held?
+open Was there any waiting period between two defections in any edition?
+open What happened to company membership, the Royal Fleet record and aide officers in national service on defection in the JP and KO editions? Only the EN guide mentions the Royal Fleet discharge.
+open Where did a captain report a pending port permit after defection: the new capital, or the issuing consul?
+open Which court officials accepted defection requests in each nation, and was the Ottoman contract signed with Ibrahim in Istanbul?
