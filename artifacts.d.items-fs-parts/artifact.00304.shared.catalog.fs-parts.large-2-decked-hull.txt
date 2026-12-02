@@ -1,10 +1,18 @@
 data Resource = Large 2-decked Hull
 data Parent = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.txt
+data Begin = Boost when installed  |  Records 3
+data Boost = durability +60 to +80  |  turning -2 to 0
+data Boost source = Sailing Era decision between conflicting sources: English wiki revision 87187, DOL ShipMaker, JP Ship/Custom/ShipParts and the 2-decked rule (Large Flush 40-60 plus 20) give durability 60-80; only the asm-jaime planner gives 40-60
+data Boost edition check = asm-jaime English ship planner (Source 31) resHulls 022000031 in artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.res-hulls.txt: durability +40 to +60  |  turning -2 to 0
+data Slot = hull, chosen when the ship is built; not an improvement slot
+data Fits = large ships  |  sail propulsion
+data Fit source = asm-jaime English ship planner resHulls 022000031
+data End = Boost when installed
 data Begin = Shipyard suppliers and component effects  |  Records 1
 data Component = Large 2-decked Hull  |  Type structural hull  |  Ducats each 900,000  |  Sizes large
-data Component effects = durability 40 to 60  |  turn -2 to 0
+data Component effects = durability 60 to 80  |  turn -2 to 0
 data Material factors = Durability 1  |  Sail 1  |  Price percent 100  |  Replacement rank 0
-data Component evidence = Quote SE earned-ducat supplier  |  Source JP Ship/FreeStyle/ShipParts:45  |  Workshop record Ship/FreeStyle/ShipParts:45  |  Effects planner 022000031
+data Component evidence = Quote SE earned-ducat supplier  |  Source JP Ship/FreeStyle/ShipParts:45  |  Workshop record Ship/FreeStyle/ShipParts:45  |  Effects English wiki revision 87187, DOL ShipMaker and JP wiki (planner 022000031 gives durability 40 to 60)
 data End = Shipyard suppliers and component effects
 
 data Imported evidence = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.large-2-decked-hull.txt | retained during catalog separation

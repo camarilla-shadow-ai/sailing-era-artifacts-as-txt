@@ -1,5 +1,16 @@
 data Resource = Official Large Row Boat
 data Parent = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.txt
+data Begin = Boost when installed  |  Records 3
+data Boost = durability +40 to +60  |  rowing +1 to +3  |  armour 0 to +2
+data Boost source = Sailing Era supplier component line in this file (stat ranges from English planner record 022000093)
+data Boost edition check = asm-jaime English ship planner (Source 31) resHulls 022000093 in artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.res-hulls.txt: no stat change
+data Boost edition check = JP wiki (Japanese edition, machine translation) resources.jp/wiki/Ship__FreeStyle__ShipParts__Performance.txt line 49, row Official Large Row Boat: durability +40 to +60  |  rowing +1 to +3  |  armour 0 to +1
+data Boost edition check = JP wiki (Japanese edition, machine translation) resources.jp/wiki/Ship__Custom__ShipParts__Performance.txt line 39, row Official Large Row Boat: durability +40 to +60  |  rowing +1 to +3  |  armour 0 to +1
+data Slot = hull, chosen when the ship is built; not an improvement slot
+data Fits = large ships  |  oared propulsion
+data Fit source = asm-jaime English ship planner resHulls 022000093; sizes from DOL ShipMaker and JP wiki (Sailing Era choice)
+data Fit edition check = asm-jaime English planner resHulls 022000093 sizes small, medium, large; overridden because DOL ShipMaker and JP wiki Ship/Custom/ShipParts agree
+data End = Boost when installed
 data Begin = Shipyard suppliers and component effects  |  Records 1
 data Component = Official Large Row Boat  |  Type structural hull  |  Ducats each 3,600,000  |  Sizes large
 data Component effects = durability 40 to 60  |  rowing 1 to 3  |  armour 0 to 2
