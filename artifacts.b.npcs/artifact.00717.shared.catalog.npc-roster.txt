@@ -1,0 +1,63 @@
+title NPC roster and placement
+status undone
+depends shared.catalog.npc-types, shared.catalog.port-directory, shared.research.world-npc-catalog
+identity 00717 shared.catalog.npc-roster
+term roster file = one companion per displayed NPC name or generic post
+term post list = the ports where a generic post stands, from client markers or JP town pages
+term formal wear gate = the formal wear level a captain needs before the NPC offers services; disguise level in the Islamic region
+fact JP Town/Lisbon lists four estate residents, the Duke of Braganza in the Royal Palace and three guild masters, each with skills and report kind. [1]
+fact The English wiki entry for Admiral Dias records formal wear 2+ in the template {{Forma|2+}}. [2]
+fact The English wiki entry for Cardinal Tabera records formal wear 82+ in the template {{Forma|82+}}. [3]
+fact The client marker table places the Admiral Dias Estate marker in Lisbon at minimap (109, 37). [4]
+fact KO citynpc places William Adams in front of the northern gatekeeper of Nagasaki. [5]
+fact JP Town/Nagasaki places William Adams on the road diagonally in front of the gatekeeper. [6]
+fact KO citynpc says Yi Sun-sin raises the level cap from 65 to 70 and Date Masamune does the same. [5]
+fact KO citynpc places Gustav II Adolf in Stockholm Palace only in the first era of the 17th century on the world clock. [5]
+fact JP town pages say the residences of Koxinga, Yi Sun-sin, Qin Liangyu and Date Masamune cannot be entered unless certain conditions are met. [7]
+fact The JP Bar page names 33 tavern maids by port with preferred skills and notes; six East Asian maids do not accept quest reports. [8]
+fact KO citynpc record 98765 City NPC Test copies the skills of Nostradamus and is a test record. [5]
+fact KO places Kansauf in Alexandria while JP and EN place Quansuh in Cairo with the same skills and report kind. [5] [9]
+fact The English wiki NPC rows number 157 across the city NPC pages. [10]
+rule One roster file per displayed NPC name or generic post. Same-name variants of one person, such as Michelangelo in Venice and in Rome, stay in one file with edition and native ID.
+rule A roster NPC goes live only when its file has a type, a city, a building or street spot, a position, an appearance and a dialogue set. Otherwise it stays staged and hidden.
+rule Position: a client marker gives the building or street spot; the spot inside a building is the Sailing Era choice written in the file; the UWO standing transform stays unknown.
+rule Formal wear gate: below the file's value the NPC answers with its refusal line and offers no service; at the value it offers the full menu. Disguise replaces formal wear where the file says so.
+rule Sailing Era choice: an English wiki value N+ becomes gate N; a JP or KO condition without a value stays a named condition and an open question.
+rule Availability: an NPC tied to a world-clock era, quest or colony state is placed only while that state holds.
+rule Conflicting editions are kept: the file uses the JP skills and report kind and records the other edition on a Conflict line.
+rule Generic posts are placed in every port where a client marker records them. Ports named only by JP pages stay staged until a marker or review confirms them.
+rule Test records and wiki rows that describe recipes rather than people are excluded; the exclusions are listed below.
+data Resource index artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.resource-index.txt = every roster file in alphabetical order with type and city
+data Counts = 142 named NPC files, 33 tavern maids, 7 monarchs, 41 generic posts, 1 source part
+data Part artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.town-residents.nojoy.txt = Town residents (Nojoy / citynpc)  |  214 records  |  moved from the port directory
+data Excluded = KO citynpc 98765 City NPC Test, a test record
+data Excluded = English wiki Candia rows Cretan Clothes sewing and Cretan Headwear crafting are recipes; their teachers are the Candia craftsman and the Candia maiden files
+data Excluded = 56 JP mansion rows marked vacant house or event use; they are buildings without a resident
+data Court files = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.txt
+ref [1] resources.jp/wiki/Town__Lisbon.txt | JP wiki Town/Lisbon, snapshot 2026-11-26, section #z7a99358, lines 102 to 109
+ref [2] artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.admiral-dias.txt | Source EN wiki line, addnfo {{Forma|2+}}, English wiki revision 53931
+ref [3] artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.cardinal-tabera.txt | Source EN wiki line, addnfo {{Forma|82+}}
+ref [4] artifacts.b.npcs/artifact.00017.shared.research.world-npc-catalog.markers.source-comparisons[1].txt | Record 44, city 2 Lisbon, marker 1006 Admiral Dias Estate, map x 109, map y 37
+ref [5] resources.general/nojoy/citynpc.txt | id=18989 William Adams, id=18988 Yi Sun-sin, id=18990 Date Masamune, id=49605 Gustav II Adolf, id=98765 City NPC Test, id=18980 Kansauf
+ref [6] resources.jp/wiki/Town__Nagasaki.txt | JP wiki Town/Nagasaki, snapshot 2026-11-26, residences table, William Adams row
+ref [7] resources.jp/wiki/Town__Busan.txt | JP wiki Town/Busan, General's Mansion row; same note on Town/Anping, Town/Chongqing and Town/Edo
+ref [8] resources.jp/wiki/Bar.txt | JP wiki Bar, snapshot 2026-11-26, section #Barmaids, rows on lines 67 to 99
+ref [9] resources.jp/wiki/Town__Cairo.txt | JP wiki Town/Cairo, snapshot 2026-11-26, Qansuh Estate row
+ref [10] artifacts.b.npcs/artifact.00017.shared.research.world-npc-catalog.wiki-npcs.txt | Wiki npcs, Records 157
+test NpcRoster_should_keep_one_file_when_person_appears_in_two_cities
+test NpcRoster_should_stage_npc_when_position_is_missing
+test NpcRoster_should_refuse_service_when_formal_wear_is_81_for_gate_82
+test NpcRoster_should_offer_service_when_formal_wear_is_82_for_gate_82
+test NpcRoster_should_refuse_service_when_disguise_is_64_for_gate_65
+test NpcRoster_should_offer_service_when_disguise_is_65_for_gate_65
+test NpcRoster_should_place_gustav_when_world_clock_is_17th_century_first_era
+test NpcRoster_should_hide_gustav_when_world_clock_is_16th_century
+test NpcRoster_should_place_market_keeper_only_in_ports_with_a_marker_when_posts_load
+test NpcRoster_should_return_only_lisbon_npcs_when_lisbon_is_selected
+test NpcRoster_should_exclude_test_record_when_nojoy_rows_load
+open What formal wear value does UWO require for notables whose English wiki entry has no Forma template, such as Ahmad the Left-handed?
+open What are the exact conditions to enter the residences of Koxinga, Yi Sun-sin, Qin Liangyu and Date Masamune?
+open Where do the head of the dining hall, the mediator, the interpreter and special sales stand in each port? No client marker records them.
+open Which edition is right for Quansuh: Cairo in JP and EN, or Alexandria in KO?
+open Do the provisional names Goamoo, Harth, Sunlight System, Chukgye-gwang, Ishi Jin, Somu and Alias have English client spellings?
+open What are the UWO standing transforms and facings inside buildings? Markers give only minimap points.

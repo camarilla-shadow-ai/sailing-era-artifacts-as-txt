@@ -1,0 +1,80 @@
+title NPC appearance
+status undone
+depends shared.catalog.npc-types, client.art.named-captain
+identity 00719 client.art.npc-appearance
+term archetype = the shared body, costume and prop kit one group of NPCs is built from
+term regional dress = the clothing layer and palette that place an NPC in a world region
+term accent = one personal colour, prop or headwear a roster file adds to its archetype
+fact The named-character parts index assembles each research rig from face, hair, body, leg and hand parts, with a cap part on some rigs. [1]
+fact The appearance probe recorded 7931 parts and 118 body variants and rendered eight body shapes. [2]
+rule Baseline: every NPC renders from its archetype model plus its regional dress layer and one accent.
+rule Sailing Era choice: most named NPCs later get an individual look: own face and costume detail, built on their archetype rig. Until then they use the baseline.
+rule An individual look keeps the archetype rig and slots, so animations and placement stay shared.
+rule Sailing Era choice: modular parts follow the research rig slots: head, hair, headwear, torso, legs, hands, plus one prop.
+rule Grounded maritime proportions, weathered materials and muted sea colours; no anime styling; silhouettes readable at street distance.
+rule Each archetype ships one GLB and one portrait PNG. Until a reviewed asset exists the client shows a grey placeholder of the archetype silhouette.
+rule UWO extracted models and portraits are reference only and are never shipped.
+rule The monarch is the widest silhouette in any scene. Guards and port officials are recognisable by headwear alone.
+data Archetypes = guild-master, shopkeeper, artisan, clerk, port-official, guard, tavern-master, tavern-maid, sailor, townsfolk, courtier, churchman, scholar, artist, magnate, naval-commander, explorer, regional-ruler, warlord, monarch, colonist, aide, castaway, bandit
+data Archetype files = artifacts.b.npcs/artifact.00719.client.art.npc-appearance.<archetype>.txt
+data Regional dress = artifacts.b.npcs/artifact.00719.client.art.npc-appearance.regional-dress.txt
+data Per NPC = each roster file names its archetype and regional dress on its Appearance line
+output assets/characters/npcs/guild-master.glb
+output assets/characters/npcs/shopkeeper.glb
+output assets/characters/npcs/artisan.glb
+output assets/characters/npcs/clerk.glb
+output assets/characters/npcs/port-official.glb
+output assets/characters/npcs/guard.glb
+output assets/characters/npcs/tavern-master.glb
+output assets/characters/npcs/tavern-maid.glb
+output assets/characters/npcs/sailor.glb
+output assets/characters/npcs/townsfolk.glb
+output assets/characters/npcs/courtier.glb
+output assets/characters/npcs/churchman.glb
+output assets/characters/npcs/scholar.glb
+output assets/characters/npcs/artist.glb
+output assets/characters/npcs/magnate.glb
+output assets/characters/npcs/naval-commander.glb
+output assets/characters/npcs/explorer.glb
+output assets/characters/npcs/regional-ruler.glb
+output assets/characters/npcs/warlord.glb
+output assets/characters/npcs/monarch.glb
+output assets/characters/npcs/colonist.glb
+output assets/characters/npcs/aide.glb
+output assets/characters/npcs/castaway.glb
+output assets/characters/npcs/bandit.glb
+output assets/icons/npc-portraits/guild-master.png
+output assets/icons/npc-portraits/shopkeeper.png
+output assets/icons/npc-portraits/artisan.png
+output assets/icons/npc-portraits/clerk.png
+output assets/icons/npc-portraits/port-official.png
+output assets/icons/npc-portraits/guard.png
+output assets/icons/npc-portraits/tavern-master.png
+output assets/icons/npc-portraits/tavern-maid.png
+output assets/icons/npc-portraits/sailor.png
+output assets/icons/npc-portraits/townsfolk.png
+output assets/icons/npc-portraits/courtier.png
+output assets/icons/npc-portraits/churchman.png
+output assets/icons/npc-portraits/scholar.png
+output assets/icons/npc-portraits/artist.png
+output assets/icons/npc-portraits/magnate.png
+output assets/icons/npc-portraits/naval-commander.png
+output assets/icons/npc-portraits/explorer.png
+output assets/icons/npc-portraits/regional-ruler.png
+output assets/icons/npc-portraits/warlord.png
+output assets/icons/npc-portraits/monarch.png
+output assets/icons/npc-portraits/colonist.png
+output assets/icons/npc-portraits/aide.png
+output assets/icons/npc-portraits/castaway.png
+output assets/icons/npc-portraits/bandit.png
+ref [1] artifacts.o.art/artifact.00212.client.art.named-captain.models-named-characters-parts.txt | Models named characters parts, index rows with part face, hair, body, leg, hand and cap (rows 19 and 48 for cap)
+ref [2] artifacts.b.npcs/artifact.00209.shared.research.actor-binding.source-records-verification-json.txt | verification.json, appearance_catalog.part_records, body_catalog.body_variant_records, verified.body_shapes_rendered
+test NpcAppearance_should_keep_archetype_silhouette_when_roster_adds_accent
+test NpcAppearance_should_use_individual_look_when_named_npc_has_reviewed_look
+test NpcAppearance_should_use_baseline_when_named_npc_has_no_individual_look
+test NpcAppearance_should_apply_ottoman_layer_when_npc_dress_is_ottoman
+test NpcAppearance_should_show_placeholder_when_reviewed_asset_is_missing
+test NpcAppearance_should_reject_asset_when_path_is_inside_resources
+test NpcAppearance_should_render_monarch_widest_when_throne_room_loads
+open Which of the 118 UWO body variants were used for which NPC posts? No binding is traced.
+open Which named NPCs get an individual look first, and which stay on the baseline? The art plan comes later.

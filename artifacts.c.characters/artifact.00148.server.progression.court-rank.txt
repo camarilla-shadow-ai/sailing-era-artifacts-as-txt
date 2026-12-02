@@ -3,9 +3,11 @@ status undone
 depends server.progression.port-permit
 identity 00148 server.progression.court-rank
 fact Court rank 2021 records level 10 and fame 10000, with an Ottoman title variant. [1]
-rule Offer an eligible promotion at the capital official when the configured service and fame conditions hold. Use the nation's rank title. Record rank once and consume only the pending promotion.
+fact The palace court official grants each court rank in a ceremony scene with the new title. [2]
+rule Offer an eligible promotion at the capital palace court official (ceremony in server.actor.royal-audience) when the configured service and fame conditions hold. Use the nation's rank title. Record rank once and consume only the pending promotion.
 data Evidence 1 = resources.general/nojoy/courtrank.txt / courtrank.id=2021, level,ottoman,royal_fleet_rank,fame
 ref [1] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.court-ranks.txt | Court ranks (Nojoy / courtrank) / courtrank.id=2021, level,ottoman,royal_fleet_rank,fame
+ref [2] resources.uwo-extracted/texts/english/quests-and-events.txt | English client text dt000005.bin block 4, rows 2007 to 2025
 test CourtRank_should_award_rank_when_service_and_fame_match
 test CourtRank_should_withhold_rank_when_fame_is_9999
 test CourtRank_should_show_national_title_when_ottoman_captain_is_promoted

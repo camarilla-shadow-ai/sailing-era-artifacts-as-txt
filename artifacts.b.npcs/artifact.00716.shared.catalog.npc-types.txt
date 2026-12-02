@@ -1,0 +1,62 @@
+title NPC types
+status undone
+depends shared.research.world-npc-catalog, shared.catalog.port-directory
+identity 00716 shared.catalog.npc-types
+term NPC type = the kind of non-player character; fixes default services, interaction gate, placement, dialogue set and appearance archetype
+term post = one service position at one facility in one port, such as the market keeper of Lisbon
+term aide = a person who can join the captain's crew; a type of its own, never a town service NPC
+fact The US English client city_npc_type table lists 18 town service types, from Market (1) to Secret Craft Shop (18). [1]
+fact The Korean nojoy snapshot holds 214 city NPC, 554 land NPC, 1192 marine NPC, 95 Ganador and 126 aide records. [2]
+fact Every tavern except Sagres has a tavern master, sailors and merchants; a tavern maid stands in taverns of ports with a guild and a mediator. [3]
+fact Istanbul, Tunis and Alexandria have a rest house master and customers instead of a tavern master, sailors and merchants. [3]
+fact Talking to a town official or entering a royal palace needs a formal wear level, and a disguise level in the Islamic region. [4]
+fact Royal palaces teach skills and take reports like a mansion; investing there needs more formal wear, reputation and money than at a town official. [4]
+fact JP town pages tabulate every mansion as name, NPC name, acquirable skills, report kind and notes. [5]
+fact The client marker table names NPC posts such as Gatekeeper, Town Official, Bank Clerk, Market Keeper, Scholar, Trainer and Mercenary Mediator. [6]
+fact The client aide_post table lists 6 aide posts: Navigator, Lookout, Paymaster, Store Keeper, Lieutenant and Surgeon. [7]
+fact Monarchs speak in the English client national story text under titles such as The King of Portugal and The Queen of England. [8]
+fact KO citynpc records tie some figures to world-clock eras and some colony staff to colony facilities. [9]
+rule Every NPC record carries exactly one type id from the 16 type companions. Loading a record with a missing or unknown type fails.
+rule The type fixes default services, interaction gate, placement, dialogue set and appearance archetype. A roster file may narrow these but may not add a service its type does not allow.
+rule Aide is a separate type. An unhired aide stands in a tavern only as a hire candidate. A hired aide follows the captain and offers no town service.
+rule A court official stands in the palace and runs court services. A monarch appears only during an audience and never runs a counter service.
+rule A service keeper exists only while its facility exists in that port. A port without the facility shows no keeper.
+rule Sailing Era choice: townsfolk carry no service and no quest state; they only speak flavour lines.
+rule Sea captains, rescue castaways, caravan leaders, Ganador commanders and land hostiles are typed here but spawned by their own artifacts. They never appear in a town roster.
+data Type service-keeper = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.service-keeper.txt
+data Type guild-master = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.guild-master.txt
+data Type tavern-staff = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.tavern-staff.txt
+data Type port-authority = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.port-authority.txt
+data Type notable-resident = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.notable-resident.txt
+data Type court-official = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.court-official.txt
+data Type monarch = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.monarch.txt
+data Type aide = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.aide.txt
+data Type story-figure = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.story-figure.txt
+data Type colony-resident = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.colony-resident.txt
+data Type townsfolk = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.townsfolk.txt
+data Type sea-captain = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.sea-captain.txt
+data Type rescue-castaway = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.rescue-castaway.txt
+data Type caravan-leader = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.caravan-leader.txt
+data Type ganador-commander = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.ganador-commander.txt
+data Type land-hostile = artifacts.b.npcs/artifact.00716.shared.catalog.npc-types.land-hostile.txt
+data Roster = artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.txt
+ref [1] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.txt | City npc type (US client / city_npc_type) / English block 4, 18 records, native IDs 1 to 18
+ref [2] artifacts.b.npcs/artifact.00017.shared.research.world-npc-catalog.report-coverage-txt.txt | Line 7, resources.general/nojoy/ table counts citynpc 214, landnpc 554, marinenpc 1192, ganador 95, aide 126
+ref [3] resources.jp/wiki/Bar.txt | JP wiki Bar, snapshot 2026-11-26, sections #dc410d77, #c56e487d and #Barmaids
+ref [4] resources.jp/wiki/Government.txt | JP wiki Government, snapshot 2026-11-26, sections #ibf11770 and #j716394a
+ref [5] resources.jp/wiki/Town__Lisbon.txt | JP wiki Town/Lisbon, snapshot 2026-11-26, section #z7a99358, columns line 101
+ref [6] artifacts.b.npcs/artifact.00017.shared.research.world-npc-catalog.markers.source-comparisons.txt | Markers (Research / markers), marker names across both parts
+ref [7] artifacts.c.aides/artifact.00308.shared.catalog.crew-roster.txt | aide_post.jsonl, English block 4, 6 records, native IDs 0 to 5
+ref [8] artifacts.b.npcs/artifact.00720.server.actor.royal-audience.source-dialogue.txt | Speaker lines The King of Portugal and The Queen of England
+ref [9] resources.general/nojoy/citynpc.txt | id=49605 Gustav II Adolf, id=3577523 Charles V, id=1297469 Marine Guild Clerk, id=1438354 Hongseong
+test NpcTypes_should_reject_record_when_type_is_missing
+test NpcTypes_should_reject_record_when_type_is_unknown
+test NpcTypes_should_list_aide_as_hire_candidate_when_unhired_aide_is_in_tavern
+test NpcTypes_should_offer_no_town_service_when_aide_is_hired
+test NpcTypes_should_hide_monarch_when_no_audience_is_active
+test NpcTypes_should_hide_keeper_when_port_lacks_facility
+test NpcTypes_should_offer_no_service_when_type_is_townsfolk
+test NpcTypes_should_reject_roster_file_when_it_adds_service_outside_type
+open Which client table binds an NPC record to its city_npc_type, and do posts outside the 18 listed types (guards, port officials, guild masters) have type IDs?
+open Is the client marker Scholar always the archives scholar, or also scholars at Oxford and the academic association?
+open Did UWO churches, mosques and temples offer any service to captains?

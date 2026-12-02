@@ -1,0 +1,67 @@
+title Royal court and audience
+status undone
+depends shared.catalog.npc-roster, server.actor.npc-dialogue, server.progression.court-rank, server.trade.port-investment
+identity 00720 server.actor.royal-audience
+term court official = the standing palace NPC who acts for the ruler of a nation
+term monarch = the ruler, seen only in a throne-room audience
+term audience = a scene in the throne room started by a national story step
+term promotion ceremony = the palace scene in which the court official grants the next court rank
+term defection = changing the captain's nation at the court of the new nation
+fact Major cities of each nation have a royal palace, royal castle or governor's office where skills and reports work as at a mansion. [1]
+fact Investing at a royal palace needs more formal wear, reputation and money than at a town official, and sometimes rewards a recipe book or ticket. [1]
+fact Defection to a minor nation needs total reputation 20,000 or higher, no reward target status, no accepted quest and relation Caution or higher. [1]
+fact After a minor-nation defection reputation drops by 5,000 and hostility toward the former nation rises by 80. [1]
+fact Defection to a major nation needs about 200,000 total reputation and relation Trust or higher; reputation then drops by 50,000 and hostility rises by 100. [1]
+fact The Ottoman contract needs total level 90, total reputation 200,000, rank 5th Knight, Suez Canal port access, a head tax of 10,000,000 D and relation Affection or higher. [1]
+fact Captains cannot defect to the NPC nations Holy Roman Empire, Republic of Genoa, Kingdom of Sweden and Russian Empire. [1]
+fact Port officials say "You have been summoned by the royal palace", with variants for the royal castle, the Estate of the Doge, the Imperial villa and the Governor's Mansion. [2]
+fact The King of Portugal grants a captain entry to the ocean around West Africa for a mission in the national story. [3]
+fact The English wiki gives formal wear 82+ for Duke Braganza, Cardinal Tabera, the Earl of Sussex and Chairman Barneveld, 92+ for Cabinet Secretary Mocenigo, 36+ for the Duke of Guise and disguise 65 for Ibrahim. [4]
+fact In the promotion scene the court official greets the captain by name, grants the court rank with one of three wordings, the appointment is announced as "<captain> has been appointed as <rank title>", and the official dismisses the captain. [6]
+fact The six court officials Cardinal Tabera, Duke Braganza, Cabinet Secretary Mocenigo, Duke of Guise, Chairman Barneveld and the Earl of Sussex each speak every promotion row; no monarch speaks in them. [6]
+fact KO citynpc names Chairman Barneveld as the contact for asylum matters. [5]
+fact The English client text has no Ottoman monarch speaker; Ibrahim speaks for the Ottoman court in 47 rows. [3]
+rule The court official is the standing palace NPC. Services: investment window, court rank promotion, defection request (the Ottoman contract in Istanbul) and discovery reports.
+rule Below the court official's formal wear or disguise value the official refuses with the court refusal line; at the value every service is offered.
+rule Promotion: when merit and reputation qualify for the next court rank, the port official of an own-nation port delivers the summons; the captain goes to the capital palace, and the court official there runs the promotion ceremony.
+rule Promotion ceremony, in order: named welcome, grant line with the new rank title, appointment announcement, dismissal. The rank is recorded once, at the grant line.
+rule Sailing Era choice: the monarch takes no part in a promotion ceremony.
+rule A monarch appears only in a throne-room audience started by a national story step. The audience uses the nation's court file lines and ends when the captain leaves the room.
+rule Sailing Era choice: monarchs are addressed by title only and are not tied to a historical person; the Ottoman court uses The Sultan.
+rule Defection: the court official of the target nation accepts a request only when the conditions in the facts hold; otherwise it refuses with the defection line; NPC nations cannot be joined.
+rule Sailing Era choice: the JP Government thresholds are adopted as written; the major-nation reputation of 200,000 stays marked as an estimate.
+rule Investment at a palace follows the port investment artifact with the court official's gate.
+data Court portugal = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.portugal.txt
+data Court spain = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.spain.txt
+data Court england = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.england.txt
+data Court netherlands = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.netherlands.txt
+data Court france = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.france.txt
+data Court venice = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.venice.txt
+data Court ottoman-empire = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.ottoman-empire.txt
+data Source dialogue artifacts.b.npcs/artifact.00720.server.actor.royal-audience.source-dialogue.txt = every client row of the monarchs and court officials, evidence only
+ref [1] resources.jp/wiki/Government.txt | JP wiki Government, snapshot 2026-11-26, sections #j716394a, #defection, #we2c5b00 and #Ottoman
+ref [2] artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.source-dialogue.txt | quests-and-events rows 2123 to 2128, speaker Port Official
+ref [3] artifacts.b.npcs/artifact.00720.server.actor.royal-audience.source-dialogue.txt | story-portugal row 724, speaker The King of Portugal; Speaker Ibrahim count line
+ref [4] artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.duke-braganza.txt | Source EN wiki addnfo; the same line in the cardinal-tabera, earl-of-sussex, chairman-barneveld, cabinet-secretary-mocenigo, duke-of-guise and ibrahim files
+ref [5] resources.general/nojoy/citynpc.txt | id=18896 Barnevelt Chairman, description
+ref [6] resources.uwo-extracted/texts/english/quests-and-events.txt | English client text dt000005.bin block 4, rows 2001 to 2006 welcome, 2007 to 2024 grant, 2025 announcement, 2026 to 2031 dismissal
+test RoyalAudience_should_refuse_service_when_formal_wear_is_81_for_gate_82
+test RoyalAudience_should_offer_service_when_formal_wear_is_82_for_gate_82
+test RoyalAudience_should_deliver_summons_when_promotion_is_pending
+test RoyalAudience_should_grant_rank_when_summoned_captain_talks_to_court_official
+test RoyalAudience_should_grant_no_rank_when_captain_has_no_pending_promotion
+test RoyalAudience_should_announce_appointment_when_rank_is_granted
+test RoyalAudience_should_record_rank_once_when_ceremony_repeats
+test RoyalAudience_should_show_monarch_when_national_story_step_starts_audience
+test RoyalAudience_should_hide_monarch_when_no_audience_is_active
+test RoyalAudience_should_accept_minor_defection_when_reputation_is_20000
+test RoyalAudience_should_refuse_minor_defection_when_reputation_is_19999
+test RoyalAudience_should_refuse_defection_when_captain_has_accepted_quest
+test RoyalAudience_should_refuse_defection_when_target_is_npc_nation
+test RoyalAudience_should_refuse_ottoman_contract_when_gold_is_9999999
+test RoyalAudience_should_accept_ottoman_contract_when_gold_is_10000000
+test RoyalAudience_should_lower_reputation_by_5000_when_minor_defection_completes
+open What exact total reputation does a major-nation defection need? The JP page gives about 200,000 as an estimate.
+open Did Ibrahim grant Ottoman ranks in the same ceremony? The client promotion rows name only the six other court officials.
+open Who stood for the Ottoman monarch in UWO, and was there an Ottoman audience scene?
+open Did the palace door itself need formal wear, separately from the court official?

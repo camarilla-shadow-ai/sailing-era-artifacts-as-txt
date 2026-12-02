@@ -46,11 +46,11 @@ data city_npc_type 16 = Black Market Trader
 data city_npc_type 17 = Bootlegger
 data city_npc_type 18 = Secret Craft Shop
 data End = City npc type (US client / city_npc_type)
-data Part artifacts.b.cities/artifact.00300.shared.catalog.port-directory.town-residents.nojoy.txt = Town residents (Nojoy / citynpc)  |  214 records  |  18870 Dias is the emperor through 3753059 Skills
+data NPC roster = artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.txt holds the named town NPCs, generic posts and the Nojoy citynpc part (moved from this catalog)
 data Part artifacts.b.cities/artifact.00300.shared.catalog.port-directory.suburb.english-client.txt = Suburb (US client / suburb)  |  471 records  |  1001 South Nantes through 1471 *
 data Part artifacts.b.cities/artifact.00300.shared.catalog.port-directory.towns-and-coordinates.gvdb.txt = Town locations and coordinates (GVDB)  |  219 records  |  1 through 219
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
-data Resource index artifacts.b.cities/artifact.00300.shared.catalog.port-directory.resource-index.txt = 322 named files in alphabetical order
+data Resource index artifacts.b.cities/artifact.00300.shared.catalog.port-directory.resource-index.txt = 233 named files in alphabetical order
 ref [1] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.resource-index.txt | Cities (US client / city) / English block 4, city, all rows, native key at array offset 0, 229 records, native IDs 1 to 229
 ref [2] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.txt | City category (US client / city_category) / English block 4, city_category, all rows, native key at array offset 0, 8 records, native IDs 1 to 8
 ref [3] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.building.txt | Building (US client / building) / English block 4, building, all rows, native key at array offset 0, 170 records, native IDs 1 to 3002
@@ -58,6 +58,6 @@ ref [4] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.place.tx
 ref [5] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.suburb.english-client.txt | Suburb (US client / suburb) / English block 4, suburb, all rows, native key at array offset 0, 471 records, native IDs 1001 to 1471
 ref [6] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.txt | City npc type (US client / city_npc_type) / English block 4, city_npc_type, all rows, native key at array offset 0, 18 records, native IDs 1 to 18
 ref [7] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.resource-index.txt | Cities (Nojoy / city) / Korean Nojoy, city, all rows, key=id, 230 records, native IDs 11599 to 3558110
-ref [8] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.town-residents.nojoy.txt | Town residents (Nojoy / citynpc) / Korean Nojoy, citynpc, all rows, key=id, 214 records, native IDs 18870 to 3753059
+ref [8] artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.town-residents.nojoy.txt | Town residents (Nojoy / citynpc) / Korean Nojoy, citynpc, all rows, key=id, 214 records, native IDs 18870 to 3753059
 ref [9] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.towns-and-coordinates.gvdb.txt | Town locations and coordinates (GVDB) / CP932, ID 198, San Francisco, x and y
 test PortDirectory_should_return_local_facilities_when_two_ports_share_service_types

@@ -1,0 +1,63 @@
+title NPC dialogue
+status undone
+depends shared.catalog.npc-roster, server.actor.scene-interaction, server.progression.court-rank
+identity 00718 server.actor.npc-dialogue
+term dialogue set = the original Sailing Era lines one group of NPCs speaks, sorted by situation
+term situation = greeting, greeting named, service prompt, service done, refusal, farewell, idle, or a set-specific notice such as summons or permit
+term naming condition = the state in which an NPC addresses the captain by name
+fact At Knight rank, guards in the captain's own nation's major city call the captain by name. [1]
+fact At Knight rank, tavern masters and rest house owners in the captain's own nation's major city, territories and ally ports call the captain by name. [1]
+fact At Lower 3rd Knight the liner waiter calls the captain by name. [1]
+fact A higher rank relaxes the formal wear level needed to converse with notable NPCs. [1]
+fact The client tutorial tells a new player to left-click a guild master to select him and click again to talk. [2]
+fact Port officials deliver palace summons with the line pattern "<captain>, I presume? You have been summoned by the royal palace." [3]
+fact Guards announce port permits with the pattern "I hereby notify you that you have been granted the North Atlantic port permit, in view of your achievements." [3]
+fact The English client text holds 336 Port Official, 171 Guard, 111 Market Keeper and 90 Shipyard Master rows, almost all inside quests. [3]
+fact The daily_dialogue table holds gift and encouragement lines from a daily gift giver. [4]
+rule Talking: the captain selects an NPC and interacts within range; the server answers with one line from the NPC's dialogue set and its service menu.
+rule Line choice, in order: a pending summons or permit notice; a refusal when a gate fails; greeting named when the naming condition holds; otherwise greeting.
+rule Within one situation lines rotate, so the same line is never spoken twice in a row to the same captain.
+rule Naming condition: guards in the captain's own major city and tavern staff in its major city, territories and ally ports use greeting named from Knight rank.
+rule Sailing Era choice: every other NPC uses greeting named after the captain has completed one service with that NPC.
+rule Sailing Era choice: notables, court officials and tavern maids speak personal line 1 at the first meeting and personal line 2 on later visits; tavern maids have only line 1.
+rule A language-gated NPC answers with its language refusal when the captain lacks the language skill, a dictionary or translation notes.
+rule Placeholders <captain>, <city>, <rank title>, <palace>, <sea area> and <place> are filled by the server; a line with any other placeholder fails the load.
+rule All shown lines are original Sailing Era text. Source dialogue companions are evidence only and are never shown to players.
+data Set guild-master = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.guild-master.txt
+data Set shopkeeper = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.shopkeeper.txt
+data Set shipwright = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.shipwright.txt
+data Set bank-clerk = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.bank-clerk.txt
+data Set port-official = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.port-official.txt
+data Set guard = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.guard.txt
+data Set tavern-master = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.tavern-master.txt
+data Set tavern-maid = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.tavern-maid.txt
+data Set tavern-patron = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.tavern-patron.txt
+data Set notable-resident = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.notable-resident.txt
+data Set court-official = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.court-official.txt
+data Set monarch = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.monarch.txt
+data Set story-figure = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.story-figure.txt
+data Set colony-resident = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.colony-resident.txt
+data Set townsfolk = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.townsfolk.txt
+data Set black-market = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.black-market.txt
+data Set aide = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.aide.txt
+data Set castaway = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.castaway.txt
+data Source dialogue artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.source-dialogue.txt = service speakers, at most 24 rows each, evidence only
+data Personal lines = in each roster file as Personal line 1 and Personal line 2
+ref [1] resources.jp/wiki/Peerage.txt | JP wiki Peerage, snapshot 2026-11-26, section #af78d2bd Effects by Rank
+ref [2] resources.uwo-extracted/texts/english/story-portugal.txt | English client text dt000102.bin block 4, rows 1 and 2
+ref [3] artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.source-dialogue.txt | quests-and-events rows 2123 to 2128 and 2058 to 2067; Speaker count lines
+ref [4] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.daily-dialogue.txt | Daily dialogue (US client / daily_dialogue), records 1, 18 and 101
+test NpcDialogue_should_use_summons_line_when_palace_summons_is_pending
+test NpcDialogue_should_use_refusal_when_formal_wear_gate_fails
+test NpcDialogue_should_name_captain_when_guard_is_in_own_major_city_and_rank_is_knight
+test NpcDialogue_should_use_plain_greeting_when_rank_is_one_below_knight
+test NpcDialogue_should_use_plain_greeting_when_guard_is_in_foreign_major_city
+test NpcDialogue_should_name_captain_when_shopkeeper_has_served_captain_once
+test NpcDialogue_should_use_personal_line_1_when_captain_first_meets_notable
+test NpcDialogue_should_use_personal_line_2_when_captain_revisits_notable
+test NpcDialogue_should_change_line_when_same_situation_repeats
+test NpcDialogue_should_fail_load_when_placeholder_is_unknown
+test NpcDialogue_should_use_language_refusal_when_captain_lacks_language
+open Which court rank ID is Knight in each nation's title list, for the naming rule?
+open What did UWO NPCs say as counter greetings? The English client text holds quest and story lines; greetings were probably sent by the server and are not in the local evidence.
+open How much does each rank lower the formal wear value for notable NPCs?
