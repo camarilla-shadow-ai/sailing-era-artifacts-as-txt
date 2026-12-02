@@ -1,0 +1,48 @@
+title Quarters bindings
+status undone
+depends shared.research.actor-binding, client.art.quarters-interiors, client.art.quarters-furnishings, client.art.household-characters
+identity 00476 shared.research.quarters-bindings
+fact The US client has a dedicated home scene, home renderer and furniture data table. The constructors identify these components. [8] [9] [10]
+rule Index the two archive-backed room shapes, all their texture slots, their object transforms, portrait and furnishing matches, and the manual command images independently. For a native asset identity require a traced item, appearance or command-to-renderer lookup or an identified stock scene capture. Record the exact source row, slot and file. Allow multiple items to share an illustration. Close each unmatched lookup with its remaining evidence need.
+rule For decoration icons join every English decoration ID to SB group 23. Preserve all 531 source IDs, including placeholders and shared images. For reference portraits record each exact central 32 by 32 RGB match to a stock 48 by 48 image with its candidate block and native IDs. Such matches identify artwork and do not establish a body rig or runtime command binding.
+data Evidence 1 = quarters-visual-sources.tsv / all source rows, file or URL with evidence and SHA-256
+data Evidence 2 = resources.fandom/file-aliases.txt / File:Liberato.png, no published upload
+data Evidence 3 = meshes.tsv / native_from_extraction_root and source-local mesh preview keys
+data Evidence 4 = humanoid-models.tsv / native humanoid entry list
+data Evidence 6 = objects.tsv / 13 local object records and source offsets
+data Evidence 7 = objects.tsv / 17 local object records and source offsets
+data Evidence 8 = 005c2490.c / FUN_005c2490, home scene allocation and vtable assignment
+data Evidence 9 = 005c70e0.c / FUN_005c70e0, home renderer constructor
+data Evidence 10 = 00566fa0.c / FUN_00566fa0, initialization of CDataFurnitureTable alongside trade goods and recipes
+data Directory artifacts.p.research/artifact.00476.shared.research.quarters-bindings.model-meshes.asset-records.txt = Model meshes (Research index / models/meshes)
+data Part artifacts.p.research/artifact.00476.shared.research.quarters-bindings.model-meshes.asset-records[1].txt = Model meshes (Research index / models/meshes)  |  1227 records  |  groups/containers/0001/fi0000.bin/7e891f8f2912108deca1/native/00000.xkmd through groups/containers/0001/md0000.bin/d6be44bbc2922a03d9ac/native/00949.xkmd
+data Part artifacts.p.research/artifact.00476.shared.research.quarters-bindings.model-meshes.asset-records[2].txt = Model meshes (Research index / models/meshes)  |  1224 records  |  groups/containers/0001/md0000.bin/d6be44bbc2922a03d9ac/native/00951.xkmd through groups/containers/0001/md0001.bin/28a217150be220cef7b7/native/00797.xkmd
+data Part artifacts.p.research/artifact.00476.shared.research.quarters-bindings.model-meshes.asset-records[3].txt = Model meshes (Research index / models/meshes)  |  1224 records  |  groups/containers/0001/md0001.bin/28a217150be220cef7b7/native/00798.xkmd through groups/containers/0001/md0002.bin/e273ce5de2235627a073/native/00583.xkmd
+data Part artifacts.p.research/artifact.00476.shared.research.quarters-bindings.model-meshes.asset-records[4].txt = Model meshes (Research index / models/meshes)  |  1224 records  |  groups/containers/0001/md0002.bin/e273ce5de2235627a073/native/00584.xkmd through groups/containers/0001/md0003.bin/ab0cdcb1098d19ea23ea/native/00570.xkmd
+data Part artifacts.p.research/artifact.00476.shared.research.quarters-bindings.model-meshes.asset-records[5].txt = Model meshes (Research index / models/meshes)  |  1224 records  |  groups/containers/0001/md0003.bin/ab0cdcb1098d19ea23ea/native/00571.xkmd through groups/containers/0001/md0004.bin/4fab734bbc712da7a5ee/native/00595.xkmd
+data Part artifacts.p.research/artifact.00476.shared.research.quarters-bindings.model-meshes.asset-records[6].txt = Model meshes (Research index / models/meshes)  |  1224 records  |  groups/containers/0001/md0004.bin/4fab734bbc712da7a5ee/native/00596.xkmd through groups/containers/0001/md0005.bin/528cc03c481d37eb806a/native/00572.xkmd
+data Part artifacts.p.research/artifact.00476.shared.research.quarters-bindings.model-meshes.asset-records[7].txt = Model meshes (Research index / models/meshes)  |  1224 records  |  groups/containers/0001/md0005.bin/528cc03c481d37eb806a/native/00573.xkmd through groups/containers/0001/md0006.bin/bfb7d8e52ab79ab893d0/native/00730.xkmd
+data Part artifacts.p.research/artifact.00476.shared.research.quarters-bindings.model-meshes.asset-records[8].txt = Model meshes (Research index / models/meshes)  |  1224 records  |  groups/containers/0001/md0006.bin/bfb7d8e52ab79ab893d0/native/00731.xkmd through groups/containers/0001/md0007.bin/4d394714cbca2e907cf6/native/00574.xkmd
+data Part artifacts.p.research/artifact.00476.shared.research.quarters-bindings.model-meshes.asset-records[9].txt = Model meshes (Research index / models/meshes)  |  1238 records  |  groups/containers/0001/md0007.bin/4d394714cbca2e907cf6/native/00575.xkmd through groups/containers/0001/md0010.bin/b7cb783577d996880af6/native/00428.xkmd
+data Part artifacts.p.research/artifact.00476.shared.research.quarters-bindings.model-meshes.asset-records[10].txt = Model meshes (Research index / models/meshes)  |  1237 records  |  groups/containers/0001/md0010.bin/b7cb783577d996880af6/native/00430.xkmd through groups/containers/0001/sh0000.bin/1c77b7107cb390353348/native/00442.xkmd
+data Part artifacts.p.research/artifact.00476.shared.research.quarters-bindings.model-meshes.asset-records[11].txt = Model meshes (Research index / models/meshes)  |  1227 records  |  groups/containers/0001/sh0000.bin/1c77b7107cb390353348/native/00443.xkmd through world/oc000/cell-0001/mesh.xkmd
+data Part artifacts.p.research/artifact.00476.shared.research.quarters-bindings.model-meshes.asset-records[12].txt = Model meshes (Research index / models/meshes)  |  1250 records  |  world/oc000/cell-0002/mesh.xkmd through world/oc000/cell-1251/mesh.xkmd
+data Part artifacts.p.research/artifact.00476.shared.research.quarters-bindings.model-meshes.asset-records[13].txt = Model meshes (Research index / models/meshes)  |  801 records  |  world/oc000/cell-1252/mesh.xkmd through world/oc100/cell-0004/mesh.xkmd
+data Resource artifacts.p.research/artifact.00476.shared.research.quarters-bindings.areas-3088-objects.txt = Areas 3088 objects (Research index / areas/3088/objects)
+data Resource artifacts.p.research/artifact.00476.shared.research.quarters-bindings.areas-3089-objects.txt = Areas 3089 objects (Research index / areas/3089/objects)
+data Resource artifacts.p.research/artifact.00476.shared.research.quarters-bindings.browse-humanoid-models.txt = Browse humanoid models (Research index / browse/humanoid-models)
+ref [1] artifacts.o.art/artifact.00474.client.art.household-characters.txt | Quarters visual sources (Research index / quarters-visual-sources) / all source rows, file or URL with evidence and SHA-256
+ref [2] map.txt | Source 57 / File:Liberato.png, no published upload
+ref [3] artifacts.p.research/artifact.00476.shared.research.quarters-bindings.txt | Model meshes (Research index / models/meshes) / native_from_extraction_root and source-local mesh preview keys
+ref [4] artifacts.p.research/artifact.00476.shared.research.quarters-bindings.txt | Browse humanoid models (Research index / browse/humanoid-models) / native humanoid entry list
+ref [5] https://www.gamecity.ne.jp/dol/start/manual/images/chap06/chap06-17-apartment-06.jpg | Official housing manual, figure 6
+ref [6] artifacts.p.research/artifact.00476.shared.research.quarters-bindings.txt | Areas 3088 objects (Research index / areas/3088/objects) / 13 local object records and source offsets
+ref [7] artifacts.p.research/artifact.00476.shared.research.quarters-bindings.txt | Areas 3089 objects (Research index / areas/3089/objects) / 17 local object records and source offsets
+ref [8] map.txt | Source 58 / FUN_005c2490, home scene allocation and vtable assignment
+ref [9] map.txt | Source 59 / FUN_005c70e0, home renderer constructor
+ref [10] map.txt | Source 60 / FUN_00566fa0, initialization of CDataFurnitureTable alongside trade goods and recipes
+test QuartersBindings_should_resolve_every_texture_path_when_both_room_manifests_are_loaded
+test QuartersBindings_should_keep_rig_unassigned_when_only_a_portrait_matches
+test QuartersBindings_should_retain_all_candidate_icons_when_identical_pixels_are_shared
+test QuartersBindings_should_resolve_all_531_decoration_ids_when_sb_group_23_is_loaded
+open Which native IDs select each installed furnishing mesh, employed aide or steward rig, higher-rank room dressing and command atlas rectangle for a saved household?

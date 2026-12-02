@@ -1,0 +1,81 @@
+HOWTO | GAME: THE UWO CLIENT, ITS EXTRACTED ASSETS AND DECOMPILED CODE
+
+Reference material only. Nothing from UWO ships with Sailing Era. Paths start at the
+repository root. Open .html files in a browser (xdg-open <file>); they are self-contained.
+
+
+1. WALK AROUND OFFLINE LISBON (resources.game.uwo/)
+
+Start: the desktop icon "GVOnline2 - Offline Lisbon", or
+  GVOnline2.sh                                   (~/.local/bin, calls the next line)
+  bash resources.game.uwo/GVOnline2.sh           Proton must be set up
+  bash resources.game.uwo/GVOnline2.sh --check   only check the launcher paths
+Press Enter at the title screen.
+
+What it is: a patched client that loads the original Lisbon streets, the dock scene and seven
+interior types (three guilds, tavern, estate, church, palace). People are generated test
+actors, not the original NPCs. No sailing, trading, quests or server.
+
+Keys:
+  WASD walk, arrows turn, Shift run, F free camera, R reset camera
+  M locations panel (25 facility targets on 3 pages), G go outside, T enter, B return to city
+  E or click an actor: its reference; I open/close the reference
+  C ports and seas catalog (229 city and 130 ocean table records, names and IDs)
+  Esc exit
+
+More: resources.game.uwo/GVOnline2.readme.txt (details), GVOnline2.status.txt (what is verified),
+GVOnline2.lisbon.png and GVOnline2.world.png (screenshots).
+Other scripts in the same folder, run with bash:
+  test-offline-world.sh      end-to-end check of the fixture (close the game first)
+  rebuild-offline-world.sh   rebuild GVOnline2.exe from offline-tools/
+  inspect-character-assets.sh, check-offline-evidence.sh, test-native-scene.sh   audits
+The folder has its own git history: git -C resources.game.uwo log
+
+
+2. LOOK AT ASSETS IN THE BROWSER (resources.uwo-extracted/)
+
+resources.uwo-extracted/browse/index.html        catalog of everything extracted: images,
+                                                 icons, models, hulls, characters, audio; search box
+resources.uwo-extracted/lisbon-offline.html      3D WebGL view of the Lisbon scenes
+resources.uwo-extracted/town-map/city-NNN.html   town map of one city (255 cities;
+                                                 city-001 Seville, city-002 Lisbon); find others by title:
+                                                 grep -l '<title>Lisbon' resources.uwo-extracted/town-map/*.html
+resources.uwo-extracted/environment/*.html       ports, landmarks, wonders, sky, portraits,
+                                                 faces, character bodies and models,
+                                                 lisbon-npc-locations
+resources.uwo-extracted/world/world-coast-and-ports.png   world chart with coast and ports
+resources.game.uwo/offline-tests/character-assets/local-bodies.png   recovered body shapes
+
+
+3. OPEN FILES DIRECTLY
+
+resources.uwo-extracted/map.txt                  what each folder holds (paths start inside
+                                                 resources.uwo-extracted/)
+resources.uwo-extracted/artifact-sources.txt     research map by game mechanic; start here
+                                                 when looking for evidence for an artifact
+areas/<id>/static.glb       town and area geometry (672 areas); textures in areas/textures/
+models/named-characters/*.glb, models/meshes/    character and object meshes
+ships/*.obj                 ship meshes
+terrain/, world/            height grids, sailing grid, coordinates.tsv, npc-evidence.tsv
+groups/                     raw archive groups: tables (.jsonl), images (.png), audio (.ogg)
+Models open in Blender (File > Import > glTF or Wavefront OBJ) or any glTF viewer. Blender is
+not installed yet. Text tables: grep or rg, for example
+  grep -ril --include='*.jsonl' 'caravel' resources.uwo-extracted/groups
+
+
+4. READ THE DECOMPILED CLIENT (resources.uwo-decompiled/)
+
+c/<address>.c           C pseudocode, one function per file (87,558 functions)
+functions.tsv           addresses and names
+strings.tsv, string-references.tsv   find a UI text, then the functions that use it
+project/uwo.gpr         open in Ghidra 12.2 (installed in ~/.cache/uwo-ghidra)
+Rerun or resume: bash resources.game.uwo/decompile-client.sh --setup
+  (resources.game.uwo/decompile-client.readme.txt)
+Cite: ref [n] resources.uwo-decompiled/c/0073cc20.c | function 0073cc20, <branch>
+
+
+5. RE-EXTRACTING
+
+The extraction scripts (script.extract-uwo*.py, script.map-uwo*.py and others) are archived in
+../sailing-era-artifacts-as-txt.archieves/resources.tools/. Restore one with mv
+(resources.howto/howto.archive-extracted-resources.txt) only when the extraction must be redone.

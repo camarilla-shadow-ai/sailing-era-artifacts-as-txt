@@ -1,0 +1,12 @@
+title Temporary impairment
+status undone
+depends server.combat.naval-volley, server.combat.boarding-result
+identity 00458 server.combat.temporary-impairment
+fact Smoke lowers naval accuracy. Great confusion also weakens melee attack and defense and requires Leadership rank two or higher for the skill remedy. [1]
+rule Resolve each shot or melee exchange against active conditions on its actor. A smoke-removing item clears smoke independently of confusion. Reject an under-ranked Leadership remedy for great confusion.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #m9b571e5
+data Resource artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt = Japanese wiki / Unusual
+ref [1] artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5
+test TemporaryImpairment_should_reduce_accuracy_when_attacker_is_smoked
+test TemporaryImpairment_should_preserve_great_confusion_when_leadership_rank_is_one

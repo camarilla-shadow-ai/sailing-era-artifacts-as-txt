@@ -1,0 +1,27 @@
+title Passenger liner
+status undone
+depends server.port.arrival
+identity 00235 server.travel.passenger-liner
+fact Scheduled passenger ships connect major ports and charge a fare for passage. [1]
+fact Captains carrying trade goods aboard their ships cannot board a regular liner. [1]
+fact The English liner table contains 51 sailings under 33 names. Each sailing has a named scene entry for ROOM0050, area 3087. [2] [3]
+fact The extracted area contains the shared onboard geometry and textures. [4] [5]
+rule Reject boarding before charging the fare when the ship carries any trade goods.
+rule Offer departures only at matching terminals during their boarding window. Reserve one paid passage on the selected sailing, lock helm commands in transit, and deliver at its recorded destination. A missed departure cannot consume the fare.
+data Resource artifacts.g.passenger-liners/artifact.00235.server.travel.passenger-liner.resource-index.txt = Alphabetical directory of 33 named liners, their timetables and onboard scenes
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/OceanLiner.txt / page.title=OceanLiner, #dfae68f9
+data Resource artifacts.g.passenger-liners/artifact.00235.server.travel.passenger-liner.liner.txt = Liner (US client / liner)
+data Resource artifacts.g.passenger-liners/artifact.00235.server.travel.passenger-liner.oceanliner-source-notes.txt = Japanese wiki / OceanLiner
+ref [1] artifacts.g.passenger-liners/artifact.00235.server.travel.passenger-liner.oceanliner-source-notes.txt | Japanese wiki / OceanLiner / page.title=OceanLiner, #dfae68f9
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/liner.jsonl | US client product 4.084, English block 4, liner IDs 1 to 51
+ref [3] resources.uwo-extracted/environment/scene-areas.tsv | dt000000 block 4, LINER_01_LN_000 through LINER_51_LN_000, both area fields
+ref [4] resources.uwo-extracted/areas/3087/static.glb | areas/areas.tsv, area 3087, archive 0002/00134159.bin
+ref [5] resources.uwo-extracted/areas/3087/textures.tsv | Area 3087 texture IDs, archive offsets and decoded PNG paths
+ref [6] resources.jp/wiki/OceanLiner.txt | OceanLiner, Scholar/OceanLiner, Museum/OceanLiner and NanbanTrade/OceanLiner timetables
+ref [7] resources.fandom/pages/Liners.txt | Liners, revision 103858, Panama to San Francisco fare
+test PassengerLiner_should_refuse_boarding_without_charge_when_ship_carries_one_unit_of_trade_goods
+test PassengerLiner_should_accept_paid_boarding_when_eligible_ship_carries_zero_trade_goods
+test PassengerLiner_should_arrive_at_ticketed_port_when_liner_docks
+test PassengerLiner_should_preserve_fare_when_departure_is_missed
+open Which client resource binds a named liner to an exterior sprite or hull model? The liner table and onboard scene records establish only identity, endpoints and room.

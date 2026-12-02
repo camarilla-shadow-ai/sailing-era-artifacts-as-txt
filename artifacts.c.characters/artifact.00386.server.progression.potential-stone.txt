@@ -1,0 +1,12 @@
+title Potential stone
+status undone
+depends server.quest.discovery-report
+identity 00386 server.progression.potential-stone
+fact The Legendary Giant Tree prerequisite quest grants the Stone of Life. Later dated updates add different stones. [1]
+rule Unlock the stone for the captain on the mapped quest completion. Allow selection only among unlocked stones and persist the choice with the quest receipt.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/Status__PotentialGem.txt / page.title=Status/PotentialGem, #j190cdfb
+data Resource artifacts.c.characters/artifact.00386.server.progression.potential-stone.status-potentialgem-source-notes.txt = Japanese wiki / Status/PotentialGem
+ref [1] artifacts.c.characters/artifact.00386.server.progression.potential-stone.status-potentialgem-source-notes.txt | Japanese wiki / Status/PotentialGem / page.title=Status/PotentialGem, #j190cdfb
+test PotentialStone_should_grant_life_stone_when_tree_quest_finishes
+test PotentialStone_should_refuse_unearned_stone_when_selecting_potential

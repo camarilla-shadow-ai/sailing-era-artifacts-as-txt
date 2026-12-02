@@ -1,0 +1,12 @@
+title Cultural trend
+status undone
+depends server.collection.museum-exhibit, server.trade.settle-cargo
+identity 00258 server.collection.cultural-trend
+fact An exhibit can cause a trend in its owner's national capital. Ottoman exhibitors use their original national capital. [1]
+rule On a scheduled trend activation record the exhibit's culture and eligible capital. During the window credit matching specialty sales and discovery reports there. End credit at expiry. Resolve an Ottoman exhibitor's capital from starting nation.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/Museum.txt / page.title=Museum, #Trend
+data Resource artifacts.k.collections/artifact.00258.server.collection.cultural-trend.museum-source-notes.txt = Japanese wiki / Museum
+ref [1] artifacts.k.collections/artifact.00258.server.collection.cultural-trend.museum-source-notes.txt | Japanese wiki / Museum / page.title=Museum, #Trend
+test CulturalTrend_should_credit_sale_when_culture_and_capital_match
+test CulturalTrend_should_use_original_capital_when_exhibitor_is_ottoman

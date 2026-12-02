@@ -1,0 +1,21 @@
+title Level cap unlocks
+status undone
+depends server.quest.discovery-report
+identity 00333 server.progression.level-cap
+fact The level-60 to 65 release has separate adventure, trade and battle conditions. [1]
+fact The preserved English and Japanese guides contain different cap ladders and revised release conditions; the Japanese snapshot documents releases through cap 97. [2]
+rule Store experience and caps per career. Apply a verified cap release only to its matching career after its own objectives are reported. A trade release permits advancement above trade 60 while the old battle cap still holds.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Start here = Career level releases and the Level Cap Releases worksheets contain the career-specific gates, objectives and rewards.
+data Resource artifacts.c.characters/artifact.00333.server.progression.level-cap.coverage.txt = Start actors, career routes, edition conflicts, source rewards and outstanding implementation work
+data Evidence 1 = resources.jp/wiki/Event__Limitbreak.txt / page.title=Event/Limitbreak, #e3044aa5
+data Resource artifacts.c.characters/artifact.00333.server.progression.level-cap.career-level-releases.txt = Career level releases
+data Resource artifacts.c.characters/artifact.00333.server.progression.level-cap.event-limitbreak-source-notes.txt = Japanese wiki / Event/Limitbreak
+data Resource artifacts.c.characters/artifact.00333.server.progression.level-cap.level-cap-releases.txt = Level Cap Releases (source.05.01 worksheet / Level Cap Releases)
+data Resource artifacts.c.characters/artifact.00333.server.progression.level-cap.level-cap-unlocks.txt = Level Cap Unlocks (source.05.01 worksheet / Level Cap Unlocks)
+ref [1] artifacts.c.characters/artifact.00333.server.progression.level-cap.event-limitbreak-source-notes.txt | Japanese wiki / Event/Limitbreak / page.title=Event/Limitbreak, #e3044aa5
+ref [2] artifacts.c.characters/artifact.00333.server.progression.level-cap.coverage.txt | Ten source routes; cited guide revisions, worksheets and official Two Decades update
+test LevelCap_should_raise_trade_cap_when_trade_release_is_reported
+test LevelCap_should_preserve_battle_cap_when_only_trade_release_is_complete
+open Which cap ladder and release prerequisites does Sailing Era adopt from the conflicting editions?
+open How is experience earned while capped handled, and which separate capacity benefits are retained?

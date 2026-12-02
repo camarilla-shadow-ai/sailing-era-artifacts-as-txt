@@ -1,0 +1,24 @@
+title Pets, deeds, feeding and support requirements
+status undone
+depends server.estate.pet-care, shared.catalog.estate-inventory, shared.catalog.skills
+identity 00695 shared.catalog.pets
+fact The English pet table contains 57 rows, of which two have placeholder names. The Korean pet table contains 45 records with quarters rank, certificate, food and support-skill fields. [1] [2]
+fact Official pet documentation distinguishes the player's Pet Training rank and friendship from pet-specific support abilities. [3]
+rule Give every named pet in the selected English capture a separate lookup file. Preserve Korean variants and deed evidence separately; a species key does not establish deed color or adoption eligibility.
+rule For each mapped Korean record display quarters rank, native certificate ID, compatible food and intimacy gain, and each support skill's required captain Pet Training rank and intimacy. Missing values remain unknown.
+rule Compare rank and intimacy independently. A listed rank is the captain's Pet Training skill rank, not a pet experience level. Keep pet skills linked to their own catalog and trigger rules.
+rule Receiving a deed, adopting a pet, placing it in quarters and activating support are different events. Memorial Album credit follows the qualified deed/item award and cannot be inferred from displaying an already owned animal.
+data Pet behavior = artifacts.c.pets/artifact.00197.server.estate.pet-care.txt
+data Pet support skills = artifacts.c.pet-skills/artifact.00696.shared.catalog.pet-skills.resource-index.txt
+data Captain skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.pet-training.txt
+data Source boundary = 55 named English client pet records plus all 45 Korean pet records. Native keys remain edition-specific; additional client-only names have no invented quarters, food or quest requirements.
+data Resource index artifacts.c.pets/artifact.00695.shared.catalog.pets.resource-index.txt = 66 named and source files in alphabetical order
+data Crafting ingredient and product routes = artifacts.i.production/artifact.00313.shared.catalog.production-book.item-index.txt
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/pet.jsonl | keys 1-57; placeholders 45 and 51
+ref [2] resources.general/nojoy/pet.txt | pet, all 45 rows
+ref [3] https://www.gamecity.ne.jp/dol/topics_cms/update/4109.html | 2017-01-31, Pet support skills and new Pet Training skill
+test PetCatalog_should_list_55_named_client_records_when_omitting_two_placeholders
+test PetCatalog_should_show_both_gates_when_support_requires_rank_and_intimacy
+test PetCatalog_should_keep_deed_color_unresolved_when_only_species_key_is_known
+test PetCatalog_should_keep_unknown_quarters_rank_when_source_has_no_adoption_record
+open Exact cross-edition deed variants, trainer world bindings and support probability formulas require review. Not every client species row is proven obtainable.

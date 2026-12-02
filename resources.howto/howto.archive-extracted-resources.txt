@@ -1,0 +1,22 @@
+HOWTO | ARCHIVE AND RESTORE
+
+The archive ../sailing-era-artifacts-as-txt.archieves/ keeps everything that is finished or
+not in daily use, under the same relative path it had here: original source files, finished
+job folders and retired scripts. ARCHIVE.index.txt lists every moved path, date and reason.
+
+ARCHIVE A FILE OR FOLDER
+1. Check that nothing still needs it: grep -rn '<name>' artifacts.* map.txt resources.howto resources.tools
+2. mv <path> ../sailing-era-artifacts-as-txt.archieves/<path>
+3. echo "$(date +%F) | <path> | <reason>" >> ../sailing-era-artifacts-as-txt.archieves/ARCHIVE.index.txt
+4. Relink any artifact line that cited it to ../sailing-era-artifacts-as-txt.archieves/<path>.
+
+RESTORE
+mv ../sailing-era-artifacts-as-txt.archieves/<path> <path>
+
+A source is archived when every fact it holds is in the artifacts. Archived scripts may read
+originals that are also in the archive; run them from the workspace root after restoring.
+
+LOCAL HISTORY OF RESEARCH FOLDERS
+The research folders have no version history in the workspace. The old local history
+(resources.git with its wrapper resources.tools/rgit) is archived; restore both with mv
+if the translated source text is to be edited again.

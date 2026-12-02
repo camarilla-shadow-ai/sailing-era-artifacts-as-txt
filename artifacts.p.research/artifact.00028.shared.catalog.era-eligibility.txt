@@ -1,0 +1,77 @@
+title Sailing era content
+status undone
+depends shared.catalog.source-identity
+identity 00028 shared.catalog.era-eligibility
+fact The English planner marks 2-mast Cog 50000003 as steam=false, with six days and levels 2,4,0. [1]
+rule Retain raw catalog rows from all editions. Only admit a hull, recipe, discovery or quest to the playable catalog after its dependencies and era have been checked. Exclude Industrial Revolution gameplay and steam-powered ships from play. Include the Sea of Wonders routes under their own sailing and discovery prerequisites. An industrial port may still offer an independently verified ordinary service.
+rule Keep original Legacy themes, clues and rewards as reference for a future redesign. A dungeon entrance or historical artifact with an independent source remains eligible without Legacy progression.
+rule The quest adaptation scope includes every distinct source quest. For an era-incompatible or Legacy-dependent quest, preserve the original evidence and author a compatible Sailing Era version instead of silently dropping it. This does not admit steam ships or other excluded source mechanics unchanged; publication still requires reviewed dependencies and an explicit adaptation.
+rule Playable owned hulls require a published non-steam FS new-build route and earnable inputs. Exclude premium hull variants and paid ship power, including cash parts, stat boosts, extra slots, time skips and deeds, even through resale, exchange, reward or inheritance. Publish ordinary component sources and clearly identified Sailing Era procurement or port assignments. Only explicitly listed and fully obtainable FS builds enter play.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.general/source.03.02-resships.83947ee9ee10.txt / record 50000003, steam, days and levels
+data Evidence 2 = resources.fandom/pages/Explorer-Barca.txt / page.title=Explorer Barca, revision 108852
+data Evidence 3 = resources.fandom/pages/General-Small-Hull.txt / page.title=General Small Hull, revision 69762
+data Begin = English wiki / Explorer Barca  |  Records 1
+data Section = Explorer Barca
+data {{ShipData
+data |ShipName= Explorer Barca
+data |ShipDescription= A small, simple sailing ship. It has a high Sailing Speed.
+data |Adventure= 1
+data |Trade= 0
+data |Battle= 0
+data |Vertical= 105
+data |Horizontal= 10
+data |RowPower= 0
+data |Durability= 32
+data |TurnSpeed= 14
+data |WaveResistance= 2
+data |Armour= 2
+data |Sailors/Max= 2/5
+data |Cannon= 2
+data |Hold= 53
+data |StuddingSails= 1
+data |SpecialEquip= 1
+data |Armouring= 1
+data |Broadside= 1
+data |Stern= 0
+data |Bow= 0
+data |ShipSkill1= Enhance ship handling/// High Quality Rigging/ Processed Lumber
+data |ShipSkill2= Emergency acceleration/Small Gaff Sail// Antifouling Paint/
+data |BuyShip = Everywhere/5,000/0/0
+data |BuildShip = Everywhere/1/3,000/0/0
+data |FSShip1 = General Small Hull/Seville/1/Cedar Paneling/3,000/0/0
+data |FSShip2 = General Small Hull/Lisbon/1/Cedar Paneling/3,000/0/0
+data |FSShip3 = General Small Hull/Venice/1/Cedar Paneling/3,000/0/0
+data |FSShip4 = General Small Hull/Marseille/1/Cedar Paneling/3,000/0/0
+data |FSShip5 = General Small Hull/Amsterdam/1/Cedar Paneling/3,000/0/0
+data |FSShip6 = General Small Hull/London/1/Cedar Paneling/3,000/0/0
+data |FSShip7 =
+data |FSShip8 =
+data }}
+data Category:AdventureShips
+data Category:Adventure ships
+data End = English wiki / Explorer Barca
+data Begin = English wiki / General Small Hull  |  Records 1
+data Section = General Small Hull
+data {{ItemInfo |name={{{1}}} |imgsz={{{2|}}}
+data |type= Materials
+data |item= General Small Hull
+data |price= 100,000
+data |desc= Light Hull with standard dimensions.
+data |addnfo= Used for shipbuilding custom small ships.
+data |aqs= Craft Shop: {{invest|Malaga|?}}, {{invest|Genoa|300,000}}
+data }}
+data End = English wiki / General Small Hull
+data Part artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.legacy.nojoy.txt = Legacy (Nojoy / legacy)  |  91 records  |  2662705 The journalist pyramid of the past through 3591034 Alfonso
+data Part artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.legacyclue.nojoy.txt = Legacyclue (Nojoy / legacyclue)  |  195 records  |  2662721 It's a stone fragment through 3591185 Inca Era Instrument Story
+data Resource artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.legacy-information.txt = Legacy information (US client / legacy_information)
+data Resource artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.legacy-theme.txt = Legacy theme (US client / legacy_theme)
+data Resource artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.legacytheme.txt = Legacytheme (Nojoy / legacytheme)
+ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ships.ship-planner[1].txt | Ships (Ship planner / resships) / record 50000003, steam, days and levels
+ref [2] artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.txt | English wiki / Explorer Barca / page.title=Explorer Barca, revision 108852
+ref [3] artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.txt | English wiki / General Small Hull / page.title=General Small Hull, revision 69762
+test EraEligibility_should_admit_explorer_barca_when_nonpremium_fs_route_is_verified
+test EraEligibility_should_hold_steam_variant_when_it_shares_a_hull_name
+test EraEligibility_should_admit_ordinary_service_when_city_also_has_a_factory
+test EraEligibility_should_admit_fort_discovery_when_legacy_is_disabled
+test EraEligibility_should_exclude_cash_variant_when_it_accepts_ordinary_fs_parts

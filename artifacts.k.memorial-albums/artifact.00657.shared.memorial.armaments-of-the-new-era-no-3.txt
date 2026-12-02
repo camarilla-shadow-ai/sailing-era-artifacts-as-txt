@@ -1,0 +1,44 @@
+title Memorial Album: Armaments of the New Era (No.3)
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00657 shared.memorial.armaments-of-the-new-era-no-3
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 4 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 138 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 1129224 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 4 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:138
+data English client ID = 138
+data Description = A record of Barriers made with the newest technology.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = industrial-production
+data Where and how = Use Art of Production (Advanced Casting) at a blast furnace for the four barrier entries.
+data Report to = Robert Boyle / (Oxford)
+data Reward = Reinforced Barrier / (Durability 200) / (Bullet Defense 28) / (Fire Defense 28)
+data Reward item catalog = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.reinforced-barrier.txt | Candidate selectors special_equipment 901405
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.k.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 4
+data Slot 01 = Barrier | Kind Ship special equipment | Item catalog artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.barrier.txt | Client candidate selectors special_equipment 901400
+data Slot 02 = Improved Barrier | Kind Ship special equipment | Item catalog artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.improved-barrier.txt | Client candidate selectors special_equipment 901401
+data Slot 03 = Ballistic Barrier | Kind Ship special equipment | Item catalog artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.ballistic-barrier.txt | Client candidate selectors special_equipment 901402
+data Slot 04 = Fire Resistant Barrier | Kind Ship special equipment | Item catalog artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.fire-resistant-barrier.txt | Client candidate selectors special_equipment 901403
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 1129224 | Required entries 4 | Reward NPC 1019642 | Reward item 1804138
+data Korean item IDs = 1129239, 1129254, 1129258, 1022223
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+ref [1] resources.jp/wiki/MemorialAlbum__Item2.txt | page.title=MemorialAlbum/Item2, wikitext line 54; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 138; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=1129224; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 1129224
+ref [4] artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum138_should_display_4_required_slots_when_selected
+test MemorialAlbum138_should_remain_incomplete_when_only_3_distinct_slots_have_qualifying_credit
+test MemorialAlbum138_should_offer_named_reward_when_all_4_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum138_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum138_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

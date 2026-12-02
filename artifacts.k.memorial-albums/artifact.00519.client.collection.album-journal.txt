@@ -1,0 +1,27 @@
+title Memorial Album journal and acquisition guidance
+status undone
+depends server.collection.album-acquisition, server.collection.album-claim
+identity 00519 client.collection.album-journal
+fact The original journal displays collection themes and recorded items; official July 2010 changes show reward details after the first acquired entry and the reporting NPC's name and town. [1] [2]
+rule Open Journal > Memorial Album to list discovered themes, progress counts and collecting, complete-unclaimed or claimed state. The first eligible acquisition reveals its theme automatically.
+rule For each slot display its item name, distinguishing variant, recorded state, supported source action and known location or prerequisite. Separate known evidence from an unknown location; do not turn a source clue into an invented map marker.
+rule Show the reward, reporting NPC and town as soon as the theme is revealed. A completed theme offers directions to a validated reporting actor; an unresolved historical actor stays in research data and cannot produce a playable navigation target.
+rule Explain that items must come through qualifying game activities. If an inspected item came from a player purchase, say it did not register and show a supported acquisition route. Do not show internal receipt or catalog keys to the player.
+rule Preserve a checked entry after its item leaves inventory. Allow filtering known albums by missing item, activity, destination and ready-to-claim reward; link shared items to every known relevant theme.
+rule Display source-specific requirements at the slot they affect: map rank and destination, recipe rank and book, national investment, century title, dungeon section, boss or pet skill. Uncertain historical sources do not become guaranteed routes.
+rule On claiming, show the selected theme and prize and update only from the authoritative result. A full reward inventory or failed server transaction leaves complete-unclaimed visible with a useful reason.
+data Directory = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.resource-index.txt
+data Item lookup = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt
+data Example = Fishing Beginner first valid Blue Mackerel catch reveals 1/7, Mercator in Amsterdam and Expert Fisherman's Gear; trading away that fish leaves 1/7
+data Example = Multi-cannon ports easily obtained must distinguish Demi-culverin 12 from Demi-culverin 14 and show the NPC or recipe route for each
+data Finish condition = A player can identify a missing entry, its recorded game route, the completion destination and the prize without reading source IDs or implementation details
+ref [1] resources.jp/wiki/MemorialAlbum.txt | MemorialAlbum summary
+ref [2] https://www.gamecity.ne.jp/dol/hangame/info/news/news_1707.html | 2010-07-13 Memorial Album UI changes
+test AlbumJournal_should_show_one_of_seven_when_first_beginner_fish_registers
+test AlbumJournal_should_keep_checkmark_when_recorded_item_leaves_inventory
+test AlbumJournal_should_show_npc_town_and_prize_when_theme_is_revealed
+test AlbumJournal_should_show_distinct_cannon_sizes_when_names_share_a_family
+test AlbumJournal_should_explain_excluded_source_when_player_bought_item_is_inspected
+test AlbumJournal_should_omit_navigation_target_when_source_location_is_unresolved
+test AlbumJournal_should_remain_complete_unclaimed_when_reward_delivery_fails
+open Original UI layout, icon bindings and SDL3 presentation assets need separate visual implementation and review; text evidence does not establish screen coordinates.

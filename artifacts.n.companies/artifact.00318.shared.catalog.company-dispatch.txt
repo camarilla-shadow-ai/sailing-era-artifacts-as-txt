@@ -1,0 +1,24 @@
+title Aide dispatch missions
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00318 shared.catalog.company-dispatch
+fact The US English client fleet_dispatch_region table contains 8 records. [1]
+rule Display an aide expedition report with its assigned region and event result. An event description appears only for the dispatch instance that received that event.
+rule A regional fleet event is an aide expedition report and cannot instantiate a pirate at the captain position.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+data Evidence 1 = fleet_dispatch_region.jsonl / English block 4, fleet_dispatch_region, all rows, native key at array offset 0, 8 records, native IDs 1 to 8
+data Evidence 2 = regional_fleet_event.jsonl / English block 4, regional_fleet_event, all rows, native key at array offset 0, 55 records, native IDs 1 to 55
+data Begin = Fleet dispatch region (US client / fleet_dispatch_region)  |  Records 8
+data fleet_dispatch_region 1 = North America
+data fleet_dispatch_region 2 = Latin America
+data fleet_dispatch_region 3 = Africa
+data fleet_dispatch_region 4 = Middle East
+data fleet_dispatch_region 5 = India
+data fleet_dispatch_region 6 = Southeast Asia
+data fleet_dispatch_region 7 = Oceania
+data fleet_dispatch_region 8 = East Asia
+data End = Fleet dispatch region (US client / fleet_dispatch_region)
+data Resource artifacts.n.companies/artifact.00318.shared.catalog.company-dispatch.regional-fleet-event.txt = Regional fleet event (US client / regional_fleet_event)
+ref [1] artifacts.n.companies/artifact.00318.shared.catalog.company-dispatch.txt | Fleet dispatch region (US client / fleet_dispatch_region) / English block 4, fleet_dispatch_region, all rows, native key at array offset 0, 8 records, native IDs 1 to 8
+ref [2] artifacts.n.companies/artifact.00318.shared.catalog.company-dispatch.regional-fleet-event.txt | Regional fleet event (US client / regional_fleet_event) / English block 4, regional_fleet_event, all rows, native key at array offset 0, 55 records, native IDs 1 to 55
+test CompanyDispatch_should_show_regional_event_when_dispatch_report_matches

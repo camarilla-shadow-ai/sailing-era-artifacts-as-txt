@@ -1,0 +1,19 @@
+title Assigning aides to the Royal Fleet
+status undone
+depends server.crew.national-service, server.estate.station-aide
+identity 00467 server.crew.royal-fleet-service
+fact The Japanese profile requires all three levels at 50, trust and every trait at 100. Royal Fleet service leaves one skill book which a later royal commission may replace. [1] [2]
+rule At the owner conversation with a standby aide, offer Royal Fleet service when adventure, trade and battle are each at least 50, trust is 100 and all six traits are 100. Keep ordinary commissioning available under its separate rule. Preview the eligible skills and the consequence of departure.
+rule Only on confirmation retire the aide from the household roster, register the royal commission with the nation and replace the existing household instruction book with the selected eligible skill. The book can teach compatible employed aides repeatedly. Preserve the old book on cancellation.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/Adjutant__Succeed.txt / page.title=Adjutant/Succeed, #a2070ecb
+data Resource artifacts.c.aides/artifact.00467.server.crew.royal-fleet-service.adjutant-succeed-source-notes.txt = Japanese wiki / Adjutant/Succeed
+ref [1] artifacts.c.aides/artifact.00467.server.crew.royal-fleet-service.adjutant-succeed-source-notes.txt | Japanese wiki / Adjutant/Succeed / page.title=Adjutant/Succeed, #a2070ecb
+ref [2] https://www.gamecity.ne.jp/dol/gran_atlas/chapter2_2.htm | ordinary and Royal Fleet commands, reusable book and replacement
+test RoyalFleetService_should_offer_royal_commission_when_all_thresholds_are_met
+test RoyalFleetService_should_offer_only_ordinary_service_when_one_level_is_49
+test RoyalFleetService_should_refuse_royal_branch_when_any_trait_is_99
+test RoyalFleetService_should_keep_old_book_when_owner_cancels
+test RoyalFleetService_should_replace_book_once_when_commission_is_retried
+test RoyalFleetService_should_teach_second_eligible_aide_when_book_was_used_before
+test RoyalFleetService_should_refuse_royal_branch_when_trust_is_99

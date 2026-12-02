@@ -1,0 +1,93 @@
+title Private farm: islands, claim, relocation and farm state
+status undone
+depends server.storage.unit-of-work, server.voyage.ship-day, server.world.facility-entry, server.world.landing-site, server.progression.port-permit
+identity 00196 server.estate.private-farm
+term farm day = one server calendar day; the boundary is 00:00 server time and the farm processes it at its next operation or at the owner's next login
+term land = one of four production areas of a farm island: Farm, Mine, Fishery or Ranch
+term facility = one developed building on a land: Farm, Orchard, Herb Farm, Irrigated Field, Mine, Wharf, Pasture or Poultry Farm
+term development = points accumulated by one facility under construction; the facility completes when it reaches its land's required development
+term land technology = one integer from 0 to 1000 for each land (Farm, Mine, Fishery, Ranch); it widens that land's lineage draws, raises its initial yields and unlocks technician recipes of that land
+term lineage = fixed list of products a completed facility may produce; the island companions name them, for example LUC-FARM-1
+term production count = completed productions since the facility's last output change, 0 to 30
+term warehouse = farm-owned storage of produced goods, up to 15 product types and 999 units of each
+term capital bank = the bank in a nation's capital or major city: Seville, Lisbon, Venice, Marseille, Amsterdam, London, Istanbul, Genoa, Stockholm or Saint Petersburg, regardless of the captain's nationality; Frankfurt is excluded
+fact Anyone who reaches a farm island may own its farm without that sea area's port permit. Unalaska Island needs the East Bering Sea permit granted by a sea-region investigation. [1] [3]
+fact Each character owns at most one farm. Claiming is free. Moving to another island happens at once without a fee and discards all development, loaded tools and warehouse stock. Shared farms do not exist. [1] [2]
+fact The first claim adds 30 days to the sailing-day count without changing quest deadlines or shipbuilding days, and grants one Reserve Hoe. A later move repeats neither. [1] [2]
+fact Five farm islands are recorded, each with its own sea area, chart position, per-land facility limits, required development and product lineages. Nojoy records the same five islands. [1] [3]
+fact A farm holds at most 14 facilities. Farm land hosts Farm, Orchard, Herb Farm and Irrigated Field; Mine land hosts Mine; Fishery land hosts Wharf; Ranch land hosts Pasture and Poultry Farm. [1] [4]
+fact On the owned island the captain may resupply at the port for 0 ducats and rest to recover action points. Fatigue does not recover. Docking at the farm does not count days. [1] [2]
+fact A character idle inside the farm is logged out after 30 minutes with a warning every 10 minutes. [1]
+fact Farms may be auto-navigation start and end points but not return-voyage points. Tow-and-logout cannot start from a farm. [6]
+fact The US client has one farm scene and one uninhabited port scene per island. All five farm scenes use area 2501 and all five ports use area 7034. [5]
+fact The US client names the farm commands Possess / Relocate, Private Farm and Warehouse. [4]
+fact Technology is kept per land: each Develop raises the technology of the developed land, a tool favors its own land, and player reports and Korean gate notes name farm-land, mine, fishery and ranch technology separately. [11] [12] [13]
+fact The first claim leaves one Reserve Hoe already installed on the farm. [14]
+fact Capital-only bank commands work in every nation's capital regardless of nationality, including Istanbul, Genoa, Stockholm and Saint Petersburg, but not Frankfurt. The US client lists Frankfurt as the Holy Roman Empire capital and Genoa and Stockholm as major cities. [1] [10]
+rule Offer Possess / Relocate on a farm island's landing site. Possess creates the captain's farm on that island at no charge when the captain owns none. Reject Unalaska Island when the captain lacks the East Bering Sea permit. Do not require the permit of any other farm sea area.
+rule Keep farms private per captain. Two captains may own farms on the same island without sharing facilities, technology, tools or warehouse.
+rule Relocate only after explicit confirmation that names the loss. In one unit of work delete every facility, tool slot, warehouse row, pending boost and all four land technology levels, then bind the farm to the new island. Charge nothing. A cancelled or failed relocation keeps the old farm unchanged.
+rule On the captain's first successful claim add 30 to the captain's lifetime sailing-day count and place one Reserve Hoe, durability 30, in tool slot 1, as observed. Do not change quest deadlines or ship construction timers. Record the first-claim grant so relocation and replay never repeat it.
+rule Store one farm row per captain: island, claimed farm day, Farm, Mine, Fishery and Ranch technology, last processed farm day, redevelopment credits and pending boosts. Store up to 14 facility rows with land, facility type, development, completion flag, lineage, current product, production count and productions since the last change. Store 3 tool slots and the warehouse rows. Write every farm command in one unit of work with an idempotent request key.
+rule Read each island's facility limit per land and required development from its island companion. Reject a new facility when its land is at its limit or the farm already has 14 facilities. Facilities under construction count against both limits (Sailing Era choice).
+rule Before and after a claim show each land's facility limit and required development for the island where the captain stands.
+rule On the owned island let the captain rest to restore action points without changing fatigue, and resupply water, food, lumber and shot at the port for 0 ducats. Docked time at the farm adds no sea day.
+rule Log out a captain idle inside the farm after 30 minutes, warning at 10 and 20 minutes, as outside towns.
+rule Accept a farm as the start or end of auto navigation. Reject it as a return-voyage point and reject tow-and-logout started there.
+rule Delegate development, tools, daily output, output change, warehouse, bank access, boost items and technicians to the owners listed in the farm resource index. Each daily step reads and writes this farm state only.
+data Commands = US client command 206 Possess / Relocate | command 207 Private Farm | command 208 Warehouse
+data Begin = Farm islands  |  Records 5
+data Reading guide = Island | sea area | Sailing Era chart position from the Japanese wiki | Farm, Mine, Fishery and Ranch facility limit / required development | permit gate | island companion
+data Island Ascension Island = Gold Coast, Open Sea | 16182,5044 | 5/75, 4/75, 5/75, 4/75 | none | artifacts.i.farming/artifact.00196.server.estate.private-farm.ascension-island.txt
+data Island Saint Lucia Island = South Caribbean Sea | 13721,4240 | 6/50, 3/100, 5/75, 4/75 | none | artifacts.i.farming/artifact.00196.server.estate.private-farm.saint-lucia-island.txt
+data Island Diego Garcia Island = Central Indian Ocean | 3315,5004 | 5/100, 5/50, 4/75, 4/75 | none | artifacts.i.farming/artifact.00196.server.estate.private-farm.diego-garcia-island.txt
+data Island Savai'i Island = Samoan Sea Basin | 8520,5250 | 4/50, 3/100, 5/100, 6/50 | none | artifacts.i.farming/artifact.00196.server.estate.private-farm.savaii-island.txt
+data Island Unalaska Island = East Bering Sea | 8695,2401 | 5/50, 5/50, 5/50, 3/75 | East Bering Sea permit | artifacts.i.farming/artifact.00196.server.estate.private-farm.unalaska-island.txt
+data End = Farm islands
+data Resource artifacts.i.farming/artifact.00196.server.estate.private-farm.resource-index.txt = Private farm resource index: every farm owner, companion and related artifact
+data Resource artifacts.i.farming/artifact.00196.server.estate.private-farm.ascension-island.txt = Ascension Island
+data Resource artifacts.i.farming/artifact.00196.server.estate.private-farm.saint-lucia-island.txt = Saint Lucia Island
+data Resource artifacts.i.farming/artifact.00196.server.estate.private-farm.diego-garcia-island.txt = Diego Garcia Island
+data Resource artifacts.i.farming/artifact.00196.server.estate.private-farm.savaii-island.txt = Savai'i Island
+data Resource artifacts.i.farming/artifact.00196.server.estate.private-farm.unalaska-island.txt = Unalaska Island
+data Resource artifacts.i.farming/artifact.00196.server.estate.private-farm.product-index.txt = Private farm product index
+data Resource artifacts.i.farming/artifact.00196.server.estate.private-farm.modifier-index.txt = Private farm modifier index
+data Resource artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt = Private farm source observations
+ref [1] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm, snapshot 2026-11-26 / JP overview 1 to 7, JP command table, JP claim 1 to 3, JP island table, JP development 1, JP facility types, JP tools 6
+ref [2] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | English wiki Private Farm, revision 123062 / EN 2 to 5
+ref [3] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Korean Nojoy privatefarm / KR 1, KR 2
+ref [4] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | US English client text / command 206 to 208, private_farm_land 1 to 4, private_farm_facility 1 to 10, voyage_guide 31
+ref [5] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | US client scenes and placements / scenes 335609856 to 604307456, world marker
+ref [6] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki related pages / Related outpost, Related Wild West, Related port
+ref [7] resources.jp/wiki/Privatefarm.txt | #gyw5ds4a overview, #uda12ca5 commands, #d5987923 claim and island table, #ee6041c5 facility development
+ref [8] resources.uwo-extracted/environment/scene-areas.tsv | rows PRIVATE_FARM_01_I_000 to PRIVATE_FARM_05_PI_000
+ref [9] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 31
+ref [10] resources.uwo-client/english-tables/country.txt | rows 1 to 11, capital and major city text
+ref [11] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Official Japanese manual, chapter 15-2 Private Farm / Manual 1, 2, 3, 7
+ref [12] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm, original wording / Original 1, 2
+ref [13] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki player reports / 2007-09-14, 2007-12-14; Korean Nojoy recipe gate notes
+ref [14] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Player blog, 2007-08-27 / Blog 1
+test PrivateFarmClaim_should_create_farm_when_captain_without_farm_possesses_saint_lucia
+test PrivateFarmClaim_should_accept_ascension_when_gold_coast_permit_is_missing
+test PrivateFarmClaim_should_reject_unalaska_when_east_bering_permit_is_missing
+test PrivateFarmClaim_should_add_30_sailing_days_and_one_reserve_hoe_when_first_claim_commits
+test PrivateFarmClaim_should_keep_quest_deadline_when_first_claim_adds_sailing_days
+test PrivateFarmClaim_should_keep_farms_separate_when_two_captains_own_savaii
+test PrivateFarmRelocation_should_clear_facilities_land_technology_tools_and_warehouse_when_captain_possesses_second_island
+test PrivateFarmState_should_keep_mine_technology_when_farm_land_is_developed
+test PrivateFarmRelocation_should_not_repeat_first_claim_grant_when_captain_relocates
+test PrivateFarmRelocation_should_preserve_old_farm_when_confirmation_is_cancelled
+test PrivateFarmRelocation_should_apply_once_when_request_is_replayed
+test PrivateFarmLayout_should_reject_4th_mine_on_saint_lucia_when_3_mines_exist
+test PrivateFarmLayout_should_reject_15th_facility_when_14_exist
+test PrivateFarmLayout_should_count_unfinished_facility_when_checking_land_limit
+test PrivateFarmIsland_should_restore_action_points_and_keep_fatigue_when_captain_rests
+test PrivateFarmPort_should_charge_0_ducats_when_owner_resupplies
+test PrivateFarmIdle_should_log_out_captain_when_idle_reaches_30_minutes
+test PrivateFarmAutoNavigation_should_reject_return_voyage_point_when_target_is_private_farm
+test CapitalBank_should_include_stockholm_when_captain_is_spanish
+test CapitalBank_should_exclude_frankfurt_when_bank_is_entered
+open May a captain who does not own the farm rest and resupply on a farm island? The sources describe only the owned island.
+open Which server time zone defines 00:00 for Sailing Era farm days?
+open The English client labels every farm "Private Farm" and every port "Uninhabited Island Port, <sea area>". Which island names should the Sailing Era interface show? Unalaska is a tentative Japanese wiki name.
+open Do non-owners see another captain's farm island as claimable, and is a sea area with two players' farms one shared map node? The sources do not describe multi-owner presentation.

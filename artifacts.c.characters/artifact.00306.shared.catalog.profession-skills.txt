@@ -1,0 +1,75 @@
+title Jobs and profession requirements
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00306 shared.catalog.profession-skills
+fact The US English client profession table contains 95 records. [1]
+rule Show the requirements for one profession, permit, title or skill from its own record and the linked nation. Preserve choices and cumulative prerequisites as distinct expressions.
+rule A missing fame requirement cannot become a numeric zero requirement; keep the source field unknown pending review.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+data Catalog Skills = artifacts.c.skills/artifact.00694.shared.catalog.skills.txt | Named records now belong to this separate catalog
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Start here = Job requirements and favoured skills gives named levels, endorsements and costs. English skill costs, levels and effects gives requirements and behaviour. US client and Korean Nojoy records below retain edition-specific fields and IDs.
+data Evidence 1 = profession.jsonl / English block 4, profession, all rows, native key at array offset 0, 95 records, native IDs 1 to 95
+data Evidence 2 = skill.jsonl / English block 4, skill, all rows, native key at array offset 0, 1499 records, native IDs 1 to 6419
+data Evidence 3 = rank.jsonl / English block 4, rank, all rows, native key at array offset 0, 28 records, native IDs 1 to 28
+data Evidence 4 = country.jsonl / English block 4, country, all rows, native key at array offset 0, 11 records, native IDs 1 to 11
+data Evidence 5 = title.jsonl / English block 4, title, all rows, native key at array offset 0, 92 records, native IDs 0 to 91
+data Evidence 6 = stage_title.jsonl / English block 4, stage_title, all rows, native key at array offset 0, 16 records, native IDs 1 to 16
+data Evidence 7 = pirate_title.jsonl / English block 4, pirate_title, all rows, native key at array offset 0, 10 records, native IDs 201 to 210
+data Evidence 8 = resources.general/nojoy/job.txt / Korean Nojoy, job, all rows, key=id, 91 records, native IDs 2458 to 3376706
+data Evidence 9 = resources.general/nojoy/skill.txt / Korean Nojoy, skill, all rows, key=id, 466 records, native IDs 2270 to 3799827
+data Evidence 10 = resources.general/nojoy/skillrefinementeffect.txt / Korean Nojoy, skillrefinementeffect, all rows, key=id, 43 records, native IDs 67422 to 3700866
+data Evidence 11 = resources.general/nojoy/nation.txt / Korean Nojoy, nation, all rows, key=id, 11 records, native IDs 2061 to 61479
+data Evidence 12 = resources.general/nojoy/title.txt / Korean Nojoy, title, all rows, key=id, 99 records, native IDs 1935 to 3702988
+data Evidence 13 = resources.general/nojoy/courtrank.txt / Korean Nojoy, courtrank, all rows, key=id, 28 records, native IDs 2001 to 2059
+data Evidence 14 = resources.general/nojoy/portpermit.txt / Korean Nojoy, portpermit, all rows, key=id, 26 records, native IDs 354399 to 354724
+data Evidence 15 = resources.general/nojoy/certificate.txt / Korean Nojoy, certificate, all rows, key=id, 70 records, native IDs 1881 to 3376055
+data Begin = Countries (US client / country)  |  Records 11
+data country 1 = Spain
+data Text = Capital: Seville After recapturing its land from the Muslims (Reconquista), Spain shifted its focus to conquering the seas and became one of Europe's most powerful nations.
+data country 2 = Portugal
+data Text = Capital: Lisbon Using its position in the west to its advantage, this nation proved itself as a leader in navigation by being the first in Europe to reach India.
+data country 3 = Venice
+data Text = Capital: Venice A republic which has enjoyed dominance in Mediterranean trade over several hundred years.
+data country 4 = France
+data Text = Capital: Marseille A powerful nation ruled by an absolute monarchy. However, their seafaring lags behind rival nations.
+data country 5 = The Netherlands
+data Text = Capital: Amsterdam A budding nation grown wealthy from trade. They fight for their independence from Spain.
+data country 6 = England
+data Text = Capital: London A poor island nation striving to greatness under their queen. They are strengthening their navy in order to fend off Spain.
+data country 7 = Ottoman Empire
+data Text = Capital: Istanbul A massive Islamic empire that possesses tremendous power. Its territories stretch from the Balkan peninsula parts of Asia Minor, Syria, and North Africa.
+data country 8 = Holy Roman Empire
+data Text = "Capital: Frankfurt A German Federation made up of many territories. Has the special distinction of being where the Emperor is elected."
+data country 9 = Genoa
+data Text = Major City: Genoa Capital of a Trading Republic in the Mediterranean from the time of the crusades. Once, its influence stretched to the Black Sea.
+data country 10 = Sweden
+data Text = Major City: Stockholm Founded by Vikings in ancient times, this strong Baltic nation has since gone though many reforms.
+data country 11 = Russia
+data Text = Because all ports around the base of St. Petersburg are frozen over, overseas travel has been delayed. In recent years modernization has been completed successfully, and expansion toward the Black and Baltic Seas has commenced.
+data End = Countries (US client / country)
+data Part artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.certificate.nojoy.txt = Job endorsements (Nojoy / certificate)  |  70 records  |  1881 The adventurer's register through 3376055 Military recommendation office
+data Part artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.port-entry-permits.nojoy.txt = Port entry permits (Nojoy / portpermit)  |  26 records  |  354399 The North Sea through 354724 Western Canada
+data Part artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.title.nojoy.txt = Titles (Nojoy / title)  |  99 records  |  1935 Cooking Master through 3702988 A sailor who knows everything
+data Part artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.pirate-title.english-client.txt = Pirate title (US client / pirate_title)  |  10 records  |  201 Toradore through 210 Sancion
+data Part artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.rank.english-client.txt = Court ranks (US client / rank)  |  28 records  |  1 Voyager through 28 Archduke
+data Part artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.stage-title.english-client.txt = Stage titles (US client / stage_title)  |  16 records  |  1 Deck Swabber through 16 Legend
+data Part artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.title.english-client.txt = Titles (US client / title)  |  92 records  |  0 No Title through 91 The All-Knowing Voyager
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Resource index artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.resource-index.txt = 104 named and source files in alphabetical order
+ref [1] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.resource-index.txt | Professions (US client / profession) / English block 4, profession, all rows, native key at array offset 0, 95 records, native IDs 1 to 95
+ref [2] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.resource-index.txt | Skills (US client / skill) / English block 4, skill, all rows, native key at array offset 0, 1499 records, native IDs 1 to 6419
+ref [3] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.rank.english-client.txt | Court ranks (US client / rank) / English block 4, rank, all rows, native key at array offset 0, 28 records, native IDs 1 to 28
+ref [4] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.txt | Countries (US client / country) / English block 4, country, all rows, native key at array offset 0, 11 records, native IDs 1 to 11
+ref [5] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.title.english-client.txt | Titles (US client / title) / English block 4, title, all rows, native key at array offset 0, 92 records, native IDs 0 to 91
+ref [6] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.stage-title.english-client.txt | Stage titles (US client / stage_title) / English block 4, stage_title, all rows, native key at array offset 0, 16 records, native IDs 1 to 16
+ref [7] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.pirate-title.english-client.txt | Pirate title (US client / pirate_title) / English block 4, pirate_title, all rows, native key at array offset 0, 10 records, native IDs 201 to 210
+ref [8] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.resource-index.txt | Jobs (Nojoy / job) / Korean Nojoy, job, all rows, key=id, 91 records, native IDs 2458 to 3376706
+ref [9] artifacts.c.skills/artifact.00694.shared.catalog.skills.skill.nojoy.txt | Skills (Nojoy / skill) / Korean Nojoy, skill, all rows, key=id, 466 records, native IDs 2270 to 3799827
+ref [10] artifacts.c.skills/artifact.00694.shared.catalog.skills.skill-refinement-effects.nojoy.txt | Skill refinement effects (Nojoy / skillrefinementeffect) / Korean Nojoy, skillrefinementeffect, all rows, key=id, 43 records, native IDs 67422 to 3700866
+ref [11] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.nations.txt | Nations (Nojoy / nation) / Korean Nojoy, nation, all rows, key=id, 11 records, native IDs 2061 to 61479
+ref [12] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.title.nojoy.txt | Titles (Nojoy / title) / Korean Nojoy, title, all rows, key=id, 99 records, native IDs 1935 to 3702988
+ref [13] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.court-ranks.txt | Court ranks (Nojoy / courtrank) / Korean Nojoy, courtrank, all rows, key=id, 28 records, native IDs 2001 to 2059
+ref [14] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.port-entry-permits.nojoy.txt | Port entry permits (Nojoy / portpermit) / Korean Nojoy, portpermit, all rows, key=id, 26 records, native IDs 354399 to 354724
+ref [15] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.certificate.nojoy.txt | Job endorsements (Nojoy / certificate) / Korean Nojoy, certificate, all rows, key=id, 70 records, native IDs 1881 to 3376055
+test ProfessionSkills_should_retain_alternatives_when_permit_has_a_choice_of_quests

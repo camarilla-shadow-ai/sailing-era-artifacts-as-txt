@@ -1,0 +1,12 @@
+title Spiral Reach battle map
+status undone
+depends server.competition.ganador-mission
+identity 00378 shared.ganador.spiral-reach-map
+fact The red Drake minimap marks the boss inside a spiral. The Ganador worksheet also identifies the spiral and pairs the map with his portrait. [1] [2] [3]
+rule Place Drake 125 m east of the leader. Keep the three islets north of the opening firing lane, with one escort north and one south of Drake's starting bearing.
+data Spiral Reach = 300 x 250 m | P (72.5,117.5) | B (197.5,117.5) | E1 (182.5,150) | E2 (182.5,85) | curved chain of islets at (117.5,167.5), (150,185) and (182.5,192.5), radius 14 m each
+ref [1] resources.fandom/cdn-images/Francis.JPG | resources.fandom/pages/16thCentury__Maps.txt, 16thCentury/Maps revision 120003, red Francis Drake, 92 x 92 annotated minimap
+ref [2] artifacts.k.field-guides/artifact.00486.shared.research.historical-field-guides.ganador.world-guide.txt | worksheet row 219, map column
+ref [3] resources.general/source.05.01-edit.4bad7ec1e4aa.txt | Ganador, xl/drawings/drawing42.xml, row 219, portrait A219 (xl/media/image154.jpg) and map G219 (xl/media/image130.jpg)
+test GanadorChart_should_place_drake_125_metres_from_leader_when_spiral_reach_opens
+test GanadorSpiralReach_should_keep_three_islets_north_of_firing_lane_when_chart_loads

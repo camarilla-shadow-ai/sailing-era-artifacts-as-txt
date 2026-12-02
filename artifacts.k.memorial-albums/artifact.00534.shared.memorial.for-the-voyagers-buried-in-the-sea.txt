@@ -1,0 +1,50 @@
+title Memorial Album: For the Voyagers Buried in the Sea
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00534 shared.memorial.for-the-voyagers-buried-in-the-sea
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 10 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 15 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 24813 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 10 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:15
+data English client ID = 15
+data Description = A record of voyaging tools found in shipwrecks at the bottom of the sea.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = shipwreck
+data Where and how = Recover the ten navigation tools from shipwrecks. A shipwreck sighting or recovery of the hull alone is not item acquisition.
+data Report to = Shakespeare / (London)
+data Reward = Grand Admiral's Astrolabe / (Durability 200) / (Surveying +2) / (Navigation +2) / (Salvage +2)
+data Reward item catalog = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.grand-admirals-astrolabe.txt | Candidate selectors equipment 408503
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.k.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 10
+data Slot 01 = Astrolabe | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.astrolabe.txt | Client candidate selectors equipment 408500
+data Slot 02 = Admiral's Astrolabe | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.admirals-astrolabe.txt | Client candidate selectors equipment 408501
+data Slot 03 = Sinner's Astrolabe | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.sinners-astrolabe.txt | Client candidate selectors equipment 408502
+data Slot 04 = Master Surgeon's Scalpel | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.master-surgeons-scalpel.txt | Client candidate selectors equipment 527400
+data Slot 05 = Ill-fated Golden Comb | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.ill-fated-golden-comb.txt | Client candidate selectors equipment 514901
+data Slot 06 = Mysterious Compass | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.mysterious-compass.txt | Client candidate selectors equipment 527020
+data Slot 07 = Cross | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.cross.txt | Client candidate selectors equipment 408700
+data Slot 08 = Admiral's Cross | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.admirals-cross.txt | Client candidate selectors equipment 408701
+data Slot 09 = Divider | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.divider.txt | Client candidate selectors equipment 408600
+data Slot 10 = Admiral's Divider | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.admirals-divider.txt | Client candidate selectors equipment 408601
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 24813 | Required entries 10 | Reward NPC 18873 | Reward item 7919
+data Korean item IDs = 7444, 7524, 7680, 7519, 7442, 7445, 7443, 7447, 7529, 7446
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 99; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 15; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=24813; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24813
+ref [4] artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum015_should_display_10_required_slots_when_selected
+test MemorialAlbum015_should_remain_incomplete_when_only_9_distinct_slots_have_qualifying_credit
+test MemorialAlbum015_should_offer_named_reward_when_all_10_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum015_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum015_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

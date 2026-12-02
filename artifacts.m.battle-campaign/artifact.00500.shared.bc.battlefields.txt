@@ -1,0 +1,46 @@
+title Battle Campaign battlefield catalog and playable layouts playable chart
+status undone
+depends none
+identity 00500 shared.bc.battlefields
+term Layout = a private combat chart, independent of the campaign's geographical region
+fact The extracted client scene table names five BattleField scenes. All five have zero area bindings; their names and IDs do not supply coastline geometry. [1]
+fact The Japanese campaign history lists six geographical regions; these are event regions, not evidence for six distinct battlefield layouts. [2]
+rule Load one of the five named chart companions. Their dimensions, obstacles, spawns and navigation rules are original Sailing Era choices, not recovered UWO geometry. Reject an unknown layout ID before creating an instance.
+rule Use metres east and north from the southwest corner. Chart bounds are the closed rectangle (0,0)-(2400,1600). Clamp ship centres inside bounds with their collision radius as margin. Circular islands block movement and shots; shallow rectangles multiply movement speed by 0.75 and do not block shots. Unmarked water has ordinary movement.
+rule Divide the chart at x=800 and x=1600. For west camp: x<800 is friendly, 800<=x<=1600 neutral, x>1600 enemy. Reverse friendly/enemy for east camp. Use the defeated ship's authoritative centre at the defeat event, not the killer's position, to classify a scoring zone.
+rule Spawn west slots 0..9 at (200,350+100*slot), facing east, and east slots at (2200,350+100*slot), facing west. Slot is fixed when the roster locks and reused after defeat. No NPC reinforcements spawn under the initial supported ruleset.
+rule Render land and shallows distinctly on the minimap, mark both base exits and both scoring boundaries, and label the current zone relative to the viewer. Use original procedural geometry until reviewed art exists; source geometry remains research material.
+data Coordinate frame = metres | East +X | North +Y | Bounds 2400 by 1600 | Zone cuts 800 and 1600 | Spawn slots 10 per side | Base exits use spawn positions
+data Begin = Captured client battlefield names  |  Records 5
+data Shallows = record_id 939589632 | BattleField01_BF_000 | area_a 0 | area_b 0 | field offset 998170 | Layout bc-shallows
+data Open Sea = record_id 939655168 | BattleField02_BF_000 | area_a 0 | area_b 0 | field offset 998301 | Layout bc-open-sea
+data Lone Island = record_id 939720704 | BattleField03_BF_000 | area_a 0 | area_b 0 | field offset 998440 | Layout bc-lone-island
+data Archipelago = record_id 939786240 | BattleField04_BF_000 | area_a 0 | area_b 0 | field offset 998579 | Layout bc-archipelago
+data Island Chain = record_id 939851776 | BattleField05_BF_000 | area_a 0 | area_b 0 | field offset 998722 | Layout bc-island-chain
+data End = Captured client battlefield names
+data Begin = Historical campaign regions  |  Records 6
+data Indian Ocean = JP campaign 108, 2016-09-20 through 2016-09-27
+data West African Coast = JP campaign 109, 2016-11-02 through 2016-11-07
+data Caribbean Sea = JP campaign 110, 2016-12-27 through 2017-01-05
+data Red Sea = JP campaign 111, 2017-06-27 through 2017-07-04
+data East Coast of Central and South America = JP campaign 112, 2017-09-26 through 2017-10-03
+data Southeast Asia = JP campaign 113, 2017-11-28 through 2017-12-05
+data End = Historical campaign regions
+data Resource artifacts.m.battle-campaign/artifact.00500.shared.bc.battlefields.shallows.txt = Shallows playable chart
+data Resource artifacts.m.battle-campaign/artifact.00500.shared.bc.battlefields.open-sea.txt = Open Sea playable chart
+data Resource artifacts.m.battle-campaign/artifact.00500.shared.bc.battlefields.lone-island.txt = Lone Island playable chart
+data Resource artifacts.m.battle-campaign/artifact.00500.shared.bc.battlefields.archipelago.txt = Archipelago playable chart
+data Resource artifacts.m.battle-campaign/artifact.00500.shared.bc.battlefields.island-chain.txt = Island Chain playable chart
+ref [1] resources.uwo-extracted/environment/scene-areas.tsv | US client dt000000 block 4, record_id and scene_key | BattleField01_BF_000 through BattleField05_BF_000
+ref [2] resources.jp/wiki/BattleCampaign.txt | snapshot 2026-11-26, page.title=BattleCampaign | campaign history rows 108 through 113
+test BcMap_should_load_five_distinct_obstacle_sets_when_each_catalog_layout_is_selected
+test BcMap_should_reject_unknown_layout_when_instance_is_requested
+test BcMap_should_place_twenty_slots_in_clear_water_when_roster_is_full
+test BcMap_should_block_movement_and_shots_when_segment_crosses_an_island
+test BcMap_should_apply_three_quarter_speed_when_ship_centre_is_in_shallows
+test BcMap_should_keep_ship_inside_chart_when_motion_crosses_outer_boundary
+test BcMap_should_classify_799_friendly_and_800_neutral_when_west_camp_scores
+test BcMap_should_classify_1600_neutral_and_1601_enemy_when_west_camp_scores
+test BcMap_should_reverse_friendly_and_enemy_when_viewer_changes_camp
+test BcMap_should_offer_clear_route_between_bases_when_each_layout_is_loaded
+open Exact historical coastline, shallow-water effects, spawn coordinates and per-region layout availability remain unverified. The five client keys are candidates for BC based on names and adjacent headquarters records; an observed BC scene transition is still needed to prove each binding. Do not claim this catalog exhausts all historical editions.

@@ -1,0 +1,53 @@
+HOWTO | FIND AND CITE EVIDENCE
+
+All folders below are local and git-ignored. Every converted record starts with a locator
+line naming the original file and record; cite that locator in the artifact ref line.
+Machine-translated records say so. Read a collection's coverage note before claiming
+that something is complete or missing.
+
+WHERE THINGS ARE
+resources.jp/wiki/<page>.txt              Japanese wiki, translated, one page per file
+resources.jp/wiki.index.txt               page titles
+resources.jp/gvdb/<export>.txt            Japanese GVDB exports: quests, items, towns, trade,
+                                          FS builds, recipes; gvdb.exports.txt has headers and hashes
+resources.jp/recipes/<page>.txt           archived GVDB recipe pages, translated
+resources.fandom/pages/<page>.txt         English wiki, one page per file
+resources.fandom/pages.index.txt          title, page.id, revision
+resources.fandom/images.index.txt         wiki images and the pages using them
+resources.general/nojoy/<table>.txt       Korean nojoy database, translated; quest/<id>.txt per quest
+resources.general/nojoy2/<table>.txt      second nojoy snapshot (dhoSQL)
+resources.general/source.*.txt            saved guides, spreadsheets and captures
+resources.uwo-client/english-tables/      official English client tables
+resources.uwo-extracted/                  assets and tables extracted from the client
+                                          (see resources.howto/howto.game-uwo-client.txt)
+resources.quests/national-story/          national story chapters
+resources.quests/workbooks/               quest spreadsheets with picture anchors
+resources.trade/, resources.crafting/     saved trade and crafting guides
+resources.history/                        finished task briefs (context only, never cited)
+
+COVERAGE NOTES
+resources.jp/sources.txt
+resources.fandom/sources.txt
+resources.general/report.coverage.txt
+resources.uwo-extracted/artifact-sources.txt   research map by mechanic, with lookup examples
+
+SEARCH
+grep -ril 'sail handling' resources.general/nojoy/
+grep -il 'caravel' resources.jp/wiki.index.txt
+rg -i 'shipbuilding|build_info' resources.uwo-extracted/artifact-source-index.tsv
+
+CITING
+ref [1] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, row Accuracy
+ref [2] resources.fandom/pages/Accuracy.txt | EN wiki revision 118093, effects section
+ref [3] resources.general/nojoy/recipe.txt | nojoy / recipe / id=9426 / required_Skill
+Keep native IDs, units, region and language. Cite both sides of a conflict.
+
+WEB
+After the local pass, search English, Japanese or Korean names. Open the page itself; a
+snippet is a lead. Prefer official manuals, patch notes and first-hand observations. Cite
+the page, section and date, or an archived revision when the page is gone. Record a failed
+lookup as an open line with the exact question.
+
+ORIGINALS
+Original sqlite, html, xlsx and json files and the converters that produced the English
+text are in ../sailing-era-artifacts-as-txt.archieves/ (see resources.howto/howto.archive-extracted-resources.txt).

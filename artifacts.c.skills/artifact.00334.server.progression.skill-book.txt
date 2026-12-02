@@ -1,0 +1,33 @@
+title Skill book
+status undone
+depends server.estate.quarters, server.progression.rank-training
+identity 00334 server.progression.skill-book
+term skill book = a stored skill that keeps its rank, proficiency and refinement but cannot be used and does not occupy a skill slot
+term skill bookshelf = quarters furniture whose tiers set how many skill books a character can hold
+fact The Japanese skill guide lists a skill book and bookshelf feature. [1]
+fact With a skill bookshelf in the quarters a scholar stores a skill as a book; the number of books equals the shelf tiers, up to 5 with a 5-tier shelf. [1][3]
+fact The skill slot is freed at once, but the recording takes real-time days equal to the skill's rank in favoured terms (5 days for rank 5); only one recording can run at a time and it cannot be cancelled. [1]
+fact A stored skill is restored with the same rank and proficiency when relearned; during storing and restoring the character may briefly exceed the slot limit. A stored skill can be relearned before its recording finishes. [1]
+fact Native language skills cannot be stored. Scholars in any port and the quarters butler accept requests. [1]
+fact Bookshelf tiers +1 to +5 need Handicrafts 6, 8, 10, 12 and 14 with Storage 1 to 5, crafted in Valencia, Bremen, Lübeck and two invested Latin America outposts. [1]
+fact The Grand Master of the Seas account stage cuts recording days to a quarter of the rank, at least 1 day; each "Skill Book Record Procedure Manual" removes 1 day and came only from events and Challenge Missions. [1]
+rule Store an eligible learned skill and rank in a free bookshelf slot. Disable active use and free its active skill slot after shelving. Restore the stored rank only if an active slot is free. Switching between states cannot duplicate the skill.
+rule Require a skill bookshelf of sufficient capacity. Accept the creation request from the home or the scholar and expose the same stored skill at either access point.
+rule Reject native language skills. Allow only one recording at a time; reject a second request until the first finishes.
+rule A recording finishes after real-time days equal to the skill's real rank. Sailing Era choice: no account-age stage shortens it.
+rule Sailing Era choice: Record Procedure Manuals, each removing 1 day, come only from gameplay rewards and are never sold for money.
+data Bookshelves = Skill Bookshelf +1 (Handicrafts 6, Storage 1, Valencia); 2 Tiers +2 (Handicrafts 8, Storage 2, Bremen); 3 Tiers +3 (Handicrafts 10, Storage 3, Lübeck); 4 Tiers +4 (Handicrafts 12, Storage 4, Latin America outpost after investment); 5 Tiers +5 (Handicrafts 14, Storage 5, Latin America outpost central city after investment)
+data Evidence 1 = resources.jp/wiki/Skill.txt / page.title=Skill, #skillbook, #skillbookshelf
+ref [1] artifacts.c.skills/artifact.00332.server.progression.rank-training.skill-source-notes.txt | Japanese wiki / Skill / #skillbook, #skillbookshelf
+ref [2] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | skill books, figure 09
+ref [3] resources.fandom/pages/Skills.txt | EN wiki revision 116078, Acquiring more skill slots, Skill Bookshelf 5 Tiers
+test SkillBook_should_restore_saved_rank_when_book_is_relearned
+test SkillBook_should_keep_book_shelved_when_active_slots_are_full
+test SkillBook_should_refuse_shelving_when_no_bookshelf_is_installed
+test SkillBook_should_refuse_second_book_when_bookshelf_has_1_tier_and_1_book
+test SkillBook_should_free_active_slot_when_recording_starts
+test SkillBook_should_finish_recording_after_5_days_when_skill_is_rank_5
+test SkillBook_should_refuse_native_language_when_storing_is_requested
+test SkillBook_should_refuse_second_recording_when_first_is_running
+test SkillBook_should_remove_1_day_when_procedure_manual_is_used
+open Stored refinement state and Meister titles while a skill is shelved are unrecorded.

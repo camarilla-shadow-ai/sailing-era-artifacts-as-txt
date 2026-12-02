@@ -1,0 +1,12 @@
+title Florentine workshop
+status undone
+depends server.production.execute-recipe
+identity 00354 server.shipyard.florentine-workshop
+fact The Florentine guide exchanges industrial contribution earned through craftsman information for special production and lists a Pisa carriage to Florence. [1]
+rule At Florence check the requested workshop recipe, ingredients and accumulated contribution. Debit its contribution cost with the craft. Reject production at an ordinary port bench. These artisan recipes use their own access flag.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 23
+data Evidence 2 = resources.general/source.10.01-edit.5e688f0458e4.txt / Sheet1, A1:M1, trade goods and production discipline contribution columns
+ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 23
+ref [2] artifacts.k.field-guides/artifact.00486.shared.research.historical-field-guides.production-skill-ranges-by-trade-good.florentine-recipe-guide.txt | Production skill ranges by trade good (source.10.01 worksheet / Sheet1) / Sheet1, A1:M1, trade goods and production discipline contribution columns
+test FlorentineWorkshop_should_produce_local_recipe_when_florence_and_contribution_match
+test FlorentineWorkshop_should_preserve_points_when_workshop_is_wrong

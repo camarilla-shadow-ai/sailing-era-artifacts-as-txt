@@ -1,0 +1,20 @@
+title Renovating quarters
+status undone
+depends server.estate.quarters
+identity 00462 server.estate.redesign
+fact Basic rank two lists level 35, fame 10000 and 500 preparation. Preparation at home and bank uses different aide-level bonuses. [1] [3]
+rule Bind each redesign to the chosen regional style and published rank/plan row, including its daily fee, rank, fame, level, preparation goal and resulting capacities. Keep the dormitory and all rank one through five variants distinct.
+rule Accept one preparation payment per captain per world date at home or bank. Apply the cited location formula, aide level and supplied materials. Complete the selected plan only at its threshold. Revalidate contents against the new limits before switching.
+rule In the English preparation profile use 100 plus half the highest standby aide level at home, and 80 plus one quarter at a bank, rounding the level contribution down. Read the allowed optional materials and multiplier from the selected plan. A switched plan must apply its published preparation loss before accepting the next payment.
+rule Use English revision 123165 for the playable thresholds, preparation amounts, visitor slots and storage. Preserve Japanese variants separately where the preparations or slots differ.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.fandom/pages/Quarters.txt / page.title=Quarters, revision 123165
+data Evidence 2 = resources.jp/wiki/Apartment__class.txt / page.title=Apartment/class, #j3999e0c
+data Evidence 3 = resources.jp/wiki/Apartment.txt / page.title=Apartment, #j7835ca0
+data Resource artifacts.b.player-quarters/artifact.00462.server.estate.redesign.apartment-class-source-notes.txt = Japanese wiki / Apartment/class
+ref [1] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.quarters-source-notes.txt | English wiki / Quarters / page.title=Quarters, revision 123165
+ref [2] artifacts.b.player-quarters/artifact.00462.server.estate.redesign.apartment-class-source-notes.txt | Japanese wiki / Apartment/class / page.title=Apartment/class, #j3999e0c
+ref [3] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / page.title=Apartment, #j7835ca0
+test Redesign_should_unlock_furniture_when_basic_rank_two_reaches_500
+test Redesign_should_charge_once_when_two_banks_submit_same_day
+test Redesign_should_keep_prior_capacity_when_new_plan_would_overflow

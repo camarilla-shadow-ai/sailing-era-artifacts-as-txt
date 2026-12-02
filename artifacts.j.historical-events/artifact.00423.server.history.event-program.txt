@@ -1,0 +1,55 @@
+title Event program
+status undone
+depends shared.catalog.clock-event-register, server.history.world-clock, server.history.trade-intervention, server.history.imperial-election, server.history.race-return
+identity 00423 server.history.event-program
+fact The guide distinguishes quest, investment and election interventions. Historical quests occupy the imperial-order slot. An election has a winning candidate and no third outcome. [1]
+rule Register each reviewed event by period, intervention type, branch table and effect schedule. Route a verified activity only to the active event's handler. Require its actual participation for personal benefits. Reject an election profile with a draw branch before activation.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/WorldClock.txt / page.title=WorldClock, #qa5ba85c
+data Evidence 2 = resources.jp/wiki/WorldClock__GIW.txt / page.title=WorldClock/GIW, #p7f7b202
+data Evidence 3 = resources.jp/wiki/WorldClock__Election.txt / page.title=WorldClock/Election, #g191b81f
+data Evidence 4 = resources.jp/wiki/WorldClock__Ganador.txt / page.title=WorldClock/Ganador, #c383851b
+data Evidence 5 = resources.jp/wiki/WorldClock__The-Battle-of-Pavia.txt / page.title=WorldClock/The Battle of Pavia, #d4c85f27
+data Begin = Japanese wiki / WorldClock/Ganador  |  Records 5
+data Section = The summary [#c383851b]
+data -In the Command“spy”Talk to him, We'll click on the Gnador operation information. ~
+data &color(red){* It's a bug that freezes when it's loaded. Once you close it and talk to me again, I'll be fine};~
+data -[Operation plan]Click on this.
+data -They'll pick out the canadians to fight off their targets.
+data --[Details]So you can see the details of Ganador.
+data ---So you set the key number, To participate in the strategy, You'll be asked to enter the set key number. ~
+data &color(red){* The numbers 0(It's zero)alone does not count as a trigger};
+data -We're ready for battle.
+data --When you're ready, “spy”I'll talk to him and click on the Gnador information, [I'll give you details]Click on this.
+data -When all the participants are ready for battle,[Let's get started]Click on this. ~
+data The operation is about to begin, Let's shoot from the exit.
+data -Ganadors>Ganador
+data Section = Reward [#e3ce3a46]
+data ||CENTER:Reward|CENTER:Notes|h
+data |RIGHT:|||c
+data ||Master Craftsman's Carpentry Tools 20||
+data ||Master's Smithy Tools 20||
+data ||Master Caronade 16 gun ports|Penetration 1024|
+data ||Emergency shipbuilding paper 5||
+data ||Heavily Armoured Sterncastle 1||
+data ||Conqueror of the Ages Hat|The title|
+data ||Treasure Box of Courage>Item/Consumer/strongbox||
+data -Title~
+data --Vanquisher of History>Appellation
+data Section = 15 century, period 3 period-Battle of the Golden Horn [#l9834faa]
+data -Trivisan(It's purple)
+data Section = 16 century, period 2 period-Battle of Preveza [#n187c979]
+data -Hiredin(It's purple)
+data Section = 16 century, period 4 period-Battle of Lepanto [#ufd620ec]
+data -Ali Pasha(It's purple)
+data End = Japanese wiki / WorldClock/Ganador
+data Resource artifacts.j.historical-events/artifact.00423.server.history.event-program.worldclock-election-source-notes.txt = Japanese wiki / WorldClock/Election
+data Resource artifacts.j.historical-events/artifact.00423.server.history.event-program.worldclock-giw-source-notes.txt = Japanese wiki / WorldClock/GIW
+ref [1] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-source-notes.txt | Japanese wiki / WorldClock / page.title=WorldClock, #qa5ba85c
+ref [2] artifacts.j.historical-events/artifact.00423.server.history.event-program.worldclock-giw-source-notes.txt | Japanese wiki / WorldClock/GIW / page.title=WorldClock/GIW, #p7f7b202
+ref [3] artifacts.j.historical-events/artifact.00423.server.history.event-program.worldclock-election-source-notes.txt | Japanese wiki / WorldClock/Election / page.title=WorldClock/Election, #g191b81f
+ref [4] artifacts.j.historical-events/artifact.00423.server.history.event-program.txt | Japanese wiki / WorldClock/Ganador / page.title=WorldClock/Ganador, #c383851b
+ref [5] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-the-battle-of-pavia-source-notes.txt | Japanese wiki / WorldClock/The Battle of Pavia / page.title=WorldClock/The Battle of Pavia, #d4c85f27
+test EventProgram_should_reject_draw_branch_when_registering_electoral_event
+test EventProgram_should_reject_commission_when_imperial_slot_is_occupied
+test EventProgram_should_withhold_personal_benefit_when_captain_did_not_intervene

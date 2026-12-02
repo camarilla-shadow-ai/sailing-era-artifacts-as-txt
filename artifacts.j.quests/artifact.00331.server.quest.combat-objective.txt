@@ -1,0 +1,10 @@
+title Combat objective
+status undone
+depends server.quest.guild-offer, server.combat.land-technique
+identity 00331 server.quest.combat-objective
+fact San Francisco quest 241847 requests defeat of one level-25 counterfeit gold trader at the North American west-coast site. [1]
+rule Use this guild brief. Inspect the west-coast landing. The trader passing false gold has fled there. Count a server-confirmed victory over the named encounter in the designated field after acceptance. Present its result to the issuing guild for one settlement.
+data Evidence 1 = resources.general/nojoy/quest/241847.txt / quest.id=241847, guide,location,destination
+ref [1] artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[25].txt | Quests (Nojoy / quest) / quest.id=241847, guide,location,destination
+test CombatObjective_should_credit_objective_when_designated_trader_is_defeated
+test CombatObjective_should_ignore_victory_when_target_or_field_differs

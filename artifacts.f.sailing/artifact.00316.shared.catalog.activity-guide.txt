@@ -1,0 +1,121 @@
+title Voyage activities
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00316 shared.catalog.activity-guide
+fact The US English client guide_category table contains 10 records. [1]
+rule Resolve current help and action labels by context, locale and native key. Keep service advertisements, sentinel strings and historical tutorials out of playable command dispatch.
+rule A help label mentioning a steamship remains searchable in the source inventory while the corresponding playable action is unavailable.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = guide_category.jsonl / English block 4, guide_category, all rows, native key at array offset 0, 10 records, native IDs 0 to 9
+data Evidence 2 = help_topic.jsonl / English block 4, help_topic, all rows, native key at array offset 0, 28 records, native IDs 0 to 27
+data Evidence 3 = beginner_tutorial.jsonl / English block 4, beginner_tutorial, all rows, native key at array offset 0, 53 records, native IDs 1 to 53
+data Evidence 4 = beginner_log.jsonl / English block 4, beginner_log, all rows, native key at array offset 0, 30 records, native IDs 1 to 30
+data Evidence 5 = training_experience.jsonl / English block 4, training_experience, all rows, native key at array offset 0, 4 records, native IDs 1 to 4
+data Evidence 6 = voyage_guide.jsonl / English block 4, voyage_guide, all rows, native key at array offset 0, 48 records, native IDs 1 to 48
+data Evidence 7 = voyage_log.jsonl / English block 4, voyage_log, all rows, native key at array offset 0, 53 records, native IDs 1 to 53
+data Evidence 8 = command.jsonl / English block 4, command, all rows, native key at array offset 0, 489 records, native IDs 1 to 489
+data Evidence 9 = information_type.jsonl / English block 4, information_type, all rows, native key at array offset 0, 17 records, native IDs 1 to 17
+data Evidence 10 = information_service.jsonl / English block 4, information_service, all rows, native key at array offset 0, 15 records, native IDs 1 to 15
+data Evidence 11 = option_service.jsonl / English block 4, option_service, all rows, native key at array offset 0, 20 records, native IDs 1 to 20
+data Evidence 12 = placeholder_text.jsonl / English block 4, placeholder_text, all rows, native key at array offset 0, 72 records, native IDs 1 to 72
+data Begin = Guide category (US client / guide_category)  |  Records 10
+data guide_category 0 = All
+data guide_category 1 = Sail
+data guide_category 2 = Discover
+data guide_category 3 = Buy and Sell
+data guide_category 4 = Produce
+data guide_category 5 = Battle at Sea
+data guide_category 6 = Battle on Land
+data guide_category 7 = Increase Fame
+data guide_category 8 = Increase Notoriety
+data guide_category 9 = Raise Friends
+data End = Guide category (US client / guide_category)
+data Begin = Information service (US client / information_service)  |  Records 15
+data information_service 1 = *
+data Text = *
+data Remaining source fields, in order = b135150001
+data information_service 2 = *
+data Text = *
+data Remaining source fields, in order = b235150002
+data information_service 3 = *
+data Text = *
+data Remaining source fields, in order = b335150003
+data information_service 4 = *
+data Text = *
+data Remaining source fields, in order = b435150004
+data information_service 5 = *
+data Text = *
+data Remaining source fields, in order = b535150005
+data information_service 6 = *
+data Text = *
+data Remaining source fields, in order = b635150006
+data information_service 7 = *
+data Text = *
+data Remaining source fields, in order = b735150007
+data information_service 8 = *
+data Text = *
+data Remaining source fields, in order = b835150008
+data information_service 9 = *
+data Text = *
+data Remaining source fields, in order = b93515000a
+data information_service 10 = *
+data Text = *
+data Remaining source fields, in order = ba3515000b
+data information_service 11 = *
+data Text = *
+data Remaining source fields, in order = bb3515000c
+data information_service 12 = *
+data Text = *
+data Remaining source fields, in order = bc35150009
+data information_service 13 = *
+data Text = *
+data Remaining source fields, in order = bd3515000d
+data information_service 14 = *
+data Text = *
+data Remaining source fields, in order = be3515000f
+data information_service 15 = *
+data Text = *
+data Remaining source fields, in order = bf3515000e
+data End = Information service (US client / information_service)
+data Begin = Information type (US client / information_type)  |  Records 17
+data information_type 1 = Basic Info
+data information_type 2 = Trade Goods Information
+data information_type 3 = Item Shop Information
+data information_type 4 = Craft Shop Information
+data information_type 5 = Cannon Sales Information
+data information_type 6 = Auxiliary Sails Sales Information
+data information_type 7 = Special Equipment Sales Information
+data information_type 8 = Extra Armouring Sales Information
+data information_type 9 = Ship Decorations Sales Information
+data information_type 10 = Ship Sales Information
+data information_type 11 = New Shipbuilding Information
+data information_type 12 = Shipbuilding Information
+data information_type 13 = Special Sales Information
+data information_type 14 = Landmarks
+data information_type 15 = Bandits
+data information_type 16 = Crops
+data information_type 17 = Collection
+data End = Information type (US client / information_type)
+data Part artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.placeholder-text.english-client.txt = Placeholder text (US client / placeholder_text)  |  72 records  |  1 * through 72 *
+data Part artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.training-experience.english-client.txt = Training experience (US client / training_experience)  |  4 records  |  1 Shipwrecks through 4 Custom Shipbuilding
+data Part artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt = Voyage guide (US client / voyage_guide)  |  48 records  |  1 Custom Shipbuilding through 48 Aide Academy
+data Part artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-log.english-client.txt = Voyage log (US client / voyage_log)  |  53 records  |  1 Event/Campaign through 53 Gifts based on Battle Level
+data Resource artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.beginner-log.txt = Beginner log (US client / beginner_log)
+data Resource artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.beginner-tutorial.txt = Beginner tutorial (US client / beginner_tutorial)
+data Resource artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.command.txt = Command (US client / command)
+data Resource artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.help-topic.txt = Help topic (US client / help_topic)
+data Resource artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.option-service.txt = Option service (US client / option_service)
+ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.txt | Guide category (US client / guide_category) / English block 4, guide_category, all rows, native key at array offset 0, 10 records, native IDs 0 to 9
+ref [2] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.help-topic.txt | Help topic (US client / help_topic) / English block 4, help_topic, all rows, native key at array offset 0, 28 records, native IDs 0 to 27
+ref [3] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.beginner-tutorial.txt | Beginner tutorial (US client / beginner_tutorial) / English block 4, beginner_tutorial, all rows, native key at array offset 0, 53 records, native IDs 1 to 53
+ref [4] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.beginner-log.txt | Beginner log (US client / beginner_log) / English block 4, beginner_log, all rows, native key at array offset 0, 30 records, native IDs 1 to 30
+ref [5] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.training-experience.english-client.txt | Training experience (US client / training_experience) / English block 4, training_experience, all rows, native key at array offset 0, 4 records, native IDs 1 to 4
+ref [6] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, voyage_guide, all rows, native key at array offset 0, 48 records, native IDs 1 to 48
+ref [7] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-log.english-client.txt | Voyage log (US client / voyage_log) / English block 4, voyage_log, all rows, native key at array offset 0, 53 records, native IDs 1 to 53
+ref [8] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.command.txt | Command (US client / command) / English block 4, command, all rows, native key at array offset 0, 489 records, native IDs 1 to 489
+ref [9] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.txt | Information type (US client / information_type) / English block 4, information_type, all rows, native key at array offset 0, 17 records, native IDs 1 to 17
+ref [10] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.txt | Information service (US client / information_service) / English block 4, information_service, all rows, native key at array offset 0, 15 records, native IDs 1 to 15
+ref [11] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.option-service.txt | Option service (US client / option_service) / English block 4, option_service, all rows, native key at array offset 0, 20 records, native IDs 1 to 20
+ref [12] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.placeholder-text.english-client.txt | Placeholder text (US client / placeholder_text) / English block 4, placeholder_text, all rows, native key at array offset 0, 72 records, native IDs 1 to 72
+test ActivityGuide_should_suppress_dispatch_when_help_describes_a_deferred_activity

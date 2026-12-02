@@ -1,0 +1,10 @@
+title Cultural restriction
+status undone
+depends server.trade.market-quote
+identity 00244 server.trade.cultural-restriction
+fact The market guide lists trade refusals based on religion or custom. [1]
+rule Check the city's applicable refusal rules for the good and transaction direction before issuing a quote. Show the recorded local reason. A veto takes precedence over a favorable price modifier.
+data Evidence 1 = resources.jp/wiki/TradeItem.txt / page.title=TradeItem, #p3329c22
+ref [1] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #p3329c22
+test CulturalRestriction_should_withhold_quote_when_city_refuses_good
+test CulturalRestriction_should_allow_quote_when_another_culture_accepts_good

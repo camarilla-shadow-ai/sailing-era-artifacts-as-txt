@@ -1,0 +1,38 @@
+title Memorial Album reward claim
+status undone
+depends server.storage.unit-of-work, server.storage.command-receipt, server.world.facility-entry
+identity 00179 server.collection.album-claim
+term Completed album = every distinct required slot has qualifying acquisition credit for this captain and the reviewed album version
+fact Korean Nojoy album 2547631 lists reward NPC 18940 and reward item 2555912. [1]
+fact The Japanese guide says to collect all entries and report for a reward. It excludes old bank stock, town or sea pickups, player plunder, bazaar, company shop and player-traded items; private-farm withdrawals are allowed. [2]
+fact The same guide reports that when several themes are complete at one NPC, the player cannot choose only a particular theme. [2]
+rule Accept a claim only from the owning captain, at the reviewed reporting NPC, for a complete and unclaimed album version. Inventory possession alone does not establish completion.
+rule In Sailing Era, let the captain select one eligible album and preview its reward before confirming. Claim only that album; this deliberately replaces the historical multiple-theme reporting behavior.
+rule Validate the selected content profile, exact reward item and variant, quantity, NPC binding and delivery capacity before settlement. Do not combine Japanese and Korean reward alternatives into one prize.
+rule Award the configured prize and mark the album claimed in the same transaction. A full inventory or failed award leaves it complete-unclaimed with no partial prize, consumed claim or lost progress.
+rule Use a unique captain, album and reward-entitlement key plus the command receipt. Retried or concurrent claims return the recorded result and never issue a second prize. A catalog version change must explicitly migrate the entitlement; it does not grant another reward by itself.
+rule Retain acquisition history after items are sold, consumed, lost or moved. Do not require or surrender the checklist items at reporting. This is an explicit Sailing Era policy.
+rule Item fame, gender, job and skill requirements govern using the prize, unless the reviewed claim route separately names a requirement. They do not silently become reward-claim gates.
+rule If the prize can register in another album, emit its authoritative award receipt with a configured source policy through the same transaction or durable outbox. Replayed delivery cannot create duplicate album credit or recursively issue unrequested prizes.
+data Input = captain, command receipt, album key, reviewed version, selected source profile, NPC interaction and completion record
+data Output = claimed album state, exact awarded item and quantity, receipt and durable journal update
+data Failure results = Missing entries; wrong NPC; already claimed with prior result; unavailable source mapping; insufficient delivery capacity; transaction failure
+data Content directory = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.resource-index.txt
+data Acquisition integration = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt; producer credit is validated before this claim contract receives a completed record
+data Original Japanese summary = Acquiring a relevant game item reveals the theme in Journal > Memorial Album and records further qualifying acquisitions automatically. Report a full theme to its named NPC. Existing storage and player transfers do not establish credit; a verified private-farm output is a supported exception.
+data Finish condition = A complete captain receives the selected reviewed prize once from the correct NPC; rejection or transaction rollback leaves progress and reward entitlement intact
+ref [1] artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt | memorialalbum.id=2547631, reward_npc.id=18940, reward_item.id=2555912
+ref [2] resources.jp/wiki/MemorialAlbum.txt | page.title=MemorialAlbum, summary anchor t389a182; historical source text replaced here by an English summary
+test AlbumClaim_should_grant_2555912_when_completed_korean_album_is_presented_to_18940
+test AlbumClaim_should_reject_claim_when_one_distinct_entry_is_missing
+test AlbumClaim_should_reject_claim_when_npc_does_not_match
+test AlbumClaim_should_grant_only_selected_reward_when_two_albums_are_complete_at_one_npc
+test AlbumClaim_should_reject_duplicate_when_reward_was_claimed
+test AlbumClaim_should_award_once_when_two_claim_requests_race
+test AlbumClaim_should_remain_unclaimed_when_reward_inventory_is_full
+test AlbumClaim_should_roll_back_prize_and_claim_when_transaction_fails
+test AlbumClaim_should_grant_when_recorded_checklist_items_were_sold
+test AlbumClaim_should_allow_claim_when_prize_equipment_requirements_are_unmet
+test AlbumClaim_should_keep_entitlement_consumed_when_catalog_version_changes
+test AlbumClaim_should_emit_one_award_receipt_when_claim_result_is_replayed
+open Resolve each album's runtime NPC anchor, exact prize variant and source profile before enabling its claim. No runtime settlement or NUnit execution is supplied by this specification.

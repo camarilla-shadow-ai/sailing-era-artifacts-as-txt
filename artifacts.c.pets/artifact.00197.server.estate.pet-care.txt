@@ -1,0 +1,47 @@
+title Pet care
+status undone
+depends server.estate.quarters
+identity 00197 server.estate.pet-care
+term pet deed = tradable item that holds one pet that is not being raised; its description shows the pet's colour
+term raised pet = a pet registered to the captain; it travels with the captain, eats, gains affection and uses its support skills
+term pet slot = room for one raised pet
+term Trainer = city NPC who registers deeds and swaps the raised pet
+term Pet Arrangement = the Trainer menu action that swaps the raised pet for a held deed
+fact The bear requires apartment rank 2 and certificate 6227. Food 5854 increases closeness by two. [1]
+fact A pet deed comes from a quest, a distribution, a transfer or a purchase. It is registered at a Trainer, subject to the captain's quarters rank; a captain without quarters cannot register a pet. [2]
+fact Trainers stand near the doorkeepers in each nation's major city. [2]
+fact A captain raises one pet. Further pets stay with the Trainer and are handed out as a tradable pet deed instead. [2]
+fact Carrying a pet deed in the inventory while sailing sharply lowers its affection; players were advised to keep deeds in the bank vault. [2]
+fact Pet Arrangement at the Trainer changes the raised pet. The pet's name is reset by the exchange. [2]
+fact A paid Delfin Shop item raised the limit to two registered pets. With it, Pet Arrangement also appears at the Butler (the quarters steward) and at the departure point. [2]
+fact Pet support skills take effect only when the captain has the Pet Training adventure skill. [2][3]
+rule Present the listed certificate at eligible quarters to register the pet. Feeding an owned compatible food applies its closeness gain once. Unlock the pet's gated actions when closeness and rank qualify.
+rule Registering a deed at a Trainer needs owned quarters whose rank is at least the pet's required rank and a free pet slot. Success consumes the deed and makes the pet a raised pet; otherwise nothing changes and the missing condition is shown.
+rule A captain has one pet slot. Sailing Era choice: extra pet slots are never sold; until a way to earn the second slot is designed, every captain has exactly one.
+rule Pet Arrangement at a Trainer swaps the raised pet with one held deed: the raised pet becomes a deed item in the captain's inventory and the deed's pet becomes the raised pet. Its name resets to the species name.
+rule A captain with two pet slots can also use Pet Arrangement with the steward in their quarters and at the departure point; with one slot only the Trainer offers it.
+rule Owning any number of pet deeds is allowed; deeds are ordinary tradable items.
+data Pet directory = artifacts.c.pets/artifact.00695.shared.catalog.pets.resource-index.txt
+data Support abilities = artifacts.c.pet-skills/artifact.00696.shared.catalog.pet-skills.resource-index.txt
+data Captain skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.pet-training.txt
+data Quarters and steward = artifacts.b.player-quarters/artifact.00195.server.estate.quarters.txt | artifacts.b.player-quarters/artifact.00341.server.estate.steward-service.txt
+data Rank interpretation = Support-skill rank gates are captain Pet Training ranks, not pet levels; compare rank and intimacy independently
+data Evidence 1 = resources.general/nojoy/pet.txt / pet.id=1537592, apartment_rank,certificate,feed,skills
+ref [1] artifacts.c.pets/artifact.00695.shared.catalog.pets.pet.txt | Pet (Nojoy / pet) / pet.id=1537592, apartment_rank,certificate,feed,skills
+ref [2] resources.jp/wiki/Pet.txt | JP wiki Pet, snapshot 2026-11-26, sections Acquisition (2025 addendum, Pet Deed, Pet Arrangement, Delfin Shop) and Breeding (Trainer location)
+ref [3] https://www.gamecity.ne.jp/dol/topics_cms/update/4109.html | 2017-01-31, Pet support skills and new Pet Training skill
+test PetCare_should_register_bear_when_rank_two_and_certificate_match
+test PetCare_should_add_two_closeness_when_food_5854_is_given
+test PetCare_should_refuse_adoption_when_quarters_are_rank_one
+test PetCare_should_refuse_registration_when_captain_owns_no_quarters
+test PetCare_should_refuse_registration_when_the_only_pet_slot_is_used
+test PetCare_should_keep_deed_in_inventory_when_registration_is_refused
+test PetSlots_should_be_one_when_captain_has_no_earned_slot
+test PetArrangement_should_return_raised_pet_as_deed_when_swapped_with_held_deed
+test PetArrangement_should_reset_name_to_species_when_pet_is_swapped
+test PetArrangement_should_be_offered_only_by_trainer_when_captain_has_one_slot
+test PetArrangement_should_be_offered_by_steward_and_departure_point_when_captain_has_two_slots
+open How does a Sailing Era captain earn the second pet slot (UWO sold it in the Delfin Shop)? Quest, quarters upgrade or Pet Training rank are candidates.
+open Does a deed keep the pet's affection, and does a deed carried at sea lose affection in Sailing Era? UWO lowered affection for deeds carried while sailing; the amount is unrecorded.
+open "Departure point" is a provisional translation of the Japanese wiki's term; confirm the English client name of that port service.
+open Which Trainer NPC stands in which major city, with exact position, is not yet bound in artifacts.b.npcs.

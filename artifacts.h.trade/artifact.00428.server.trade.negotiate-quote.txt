@@ -1,0 +1,14 @@
+title Negotiate quote
+status undone
+depends server.trade.market-quote, server.progression.learn-skill
+identity 00428 server.trade.negotiate-quote
+fact Kamurai reports sell increases of Accounting rank plus three percent and buy reductions of rank plus five percent per success, capped at twenty percent of baseline. A failure resets the price. [1]
+rule Keep the baseline, side, accepted negotiations and remaining attempts on one captain's quote. Apply the documented adjustments against baseline and round whole ducats down. Reset the quote on failure and check its version again at settlement.
+data Evidence 1 = kamurai.skill-skill-syounin.htm.998e4fbe0443.html / CP932 merchant skills, Accounting, price negotiation examples and limit
+data Evidence 2 = resources.trade/source.kamurai.998e4fbe0443.txt / Accounting section, byte-identical to whole-site CP932 copy
+data Part artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant-skills.source-notes.txt = Merchant skills (Source notes / kamurai.skill-skill-syounin.htm.998e4fbe0443.html)  |  984 records  |  1 through 984
+data Part artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant-skill-notes.source-notes.txt = Merchant skill notes (Source notes / resources.trade/source.kamurai.998e4fbe0443.txt)  |  984 records  |  1 through 984
+ref [1] artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant-skills.source-notes.txt | Merchant skills (Source notes / kamurai.skill-skill-syounin.htm.998e4fbe0443.html) / CP932 merchant skills, Accounting, price negotiation examples and limit
+ref [2] artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant-skill-notes.source-notes.txt | Merchant skill notes (Source notes / resources.trade/source.kamurai.998e4fbe0443.txt) / Accounting section, byte-identical to whole-site CP932 copy
+test NegotiateQuote_should_cap_sale_increase_when_successes_exceed_twenty_percent
+test NegotiateQuote_should_restore_baseline_when_negotiation_fails

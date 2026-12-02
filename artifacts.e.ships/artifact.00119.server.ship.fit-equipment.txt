@@ -1,0 +1,23 @@
+title Fit equipment
+status undone
+depends server.ship.active-hull
+identity 00119 server.ship.fit-equipment
+fact Hull 14168 supports one side cannon fitting and zero bow cannon fittings. [1]
+rule At a fitting service move an owned part into a compatible hull slot, applying its listed modifiers once. Return a replaced part to inventory. Reject incompatible bow, side or stern placement and require enough free storage for the swap.
+rule Use the six per-hull equipment-slot counts, modified by earned grade bonuses. Refit only an owned eligible item into the matching slot, with space to return the prior fitting. Keep structural construction inputs separate from removable fittings.
+rule Extra armour plates go into the hull's Extra armour slots (ship register Fitting slots). Each fitted plate adds its armour. Sum the fitted plates' sailing speed values as S (zero or negative). Fore-and-aft sail and square sail each change by ceil(B x S / 200), where B is that sail's main plus sub base value times the paneling sail multiplier, truncated, before FS gains, grade bonuses and studding sails. One point of sailing speed is therefore half a percent of base sail. Values per plate are in the extra armour companion. Decided 2026-12-01.
+rule Sprits and spankers are special equipment. A sprit fits the bow and adds square sail; a spanker fits the stern and adds fore-and-aft sail. They use the hull's Special equipment slots like rams and corvi. Values are in the sprit and spanker companion.
+data Evidence 1 = resources.general/nojoy/ship.txt / ship.id=14168, ship_parts
+data Evidence 2 = resources.jp/wiki/ShipItem__Armor.txt / Extra Armouring overview: each -1 sailing speed lowers sail performance before FS upgrade or rebuild by 0.5%
+data Evidence 3 = https://maker.dolshipmaker.vip/ / planner calculation calcEquipSummary: sail cut = ceil(trunc(base sail x paneling sail multiplier) x summed speed / 200); captured 2026-12-01
+data See extra armour = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.extra-armour-values.txt
+data See sprits and spankers = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.sprit-and-spanker-values.txt
+ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[1].txt | Ships (Nojoy / ship) / ship.id=14168, ship_parts
+ref [2] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, riding levels, size, performance, equipment slots and handling
+ref [3] resources.jp/wiki/ShipItem__Armor.txt | Japanese wiki / ShipItem/Armor / Extra Armouring overview, sailing speed
+ref [4] https://maker.dolshipmaker.vip/ | DOL ShipMaker planner page / calcEquipSummary, captured 2026-12-01
+test FitEquipment_should_apply_side_part_when_slot_accepts_it
+test FitEquipment_should_refuse_bow_cannon_when_hull_has_no_bow_slot
+test FitEquipment_should_return_old_part_when_replacement_fits
+test FitEquipment_should_lower_both_sails_by_half_percent_per_speed_point_when_armour_plates_are_fitted
+test FitEquipment_should_add_square_sail_when_sprit_is_fitted_at_bow

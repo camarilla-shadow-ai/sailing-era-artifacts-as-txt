@@ -1,0 +1,50 @@
+title Memorial Album: Land of Freedom and Creation
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00662 shared.memorial.land-of-freedom-and-creation
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 9 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 143 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 1268543 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 9 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:143
+data English client ID = 143
+data Description = A record of goods distributed along with the development of the Company Colony.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = npc-purchase,production
+data Where and how = Purchase Western Jacket, Western Girl Outfit, Western Hat, Dreyse Pistol and Miner's Protective Clothing. Produce the red police uniform and cap, and brown Frock Coat and Silk Hat. The Japanese album row does not name the vendors or the reporting town for Duarte Lopes.
+data Report to = Duarte Lopes
+data Reward = Pepperbox Pistol / (Durability 100) / (Attack 50) / (Accuracy +2) / (Gunnery +1) / (Arms +1) / (Fame 30000)
+data Reward item catalog = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.pepperbox-pistol.txt | Candidate selectors equipment 421700
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.k.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 9
+data Slot 01 = Western Jacket | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.western-jacket.txt | Client candidate selectors equipment 48400; equipment 48402; equipment 48403; equipment 48404; equipment 48405
+data Slot 02 = Western Girl Outfit | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.western-girl-outfit.txt | Client candidate selectors equipment 48500; equipment 48502; equipment 48503; equipment 48504; equipment 48505
+data Slot 03 = Western Hat | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.western-hat.txt | Client candidate selectors equipment 144900; equipment 144902; equipment 144903; equipment 144904; equipment 144905
+data Slot 04 = Dreyse Pistol | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.dreyse-pistol.txt | Client candidate selectors equipment 421600
+data Slot 05 = Miner's Protective Clothing | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.miner-s-protective-clothing.txt | Client candidate selectors equipment 55900; equipment 55901; equipment 55902; equipment 55905
+data Slot 06 = Police Uniform (red) | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.police-uniform-red.txt | Client candidate selectors equipment 56800; equipment 56801; equipment 56802; equipment 56804
+data Slot 07 = Police Officer Uniform Cap (red) | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.police-officer-uniform-cap-red.txt | Client candidate selectors equipment 152400; equipment 152401; equipment 152402
+data Slot 08 = Frock Coat (brown) | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.frock-coat-brown.txt | Client candidate selectors equipment 45000; equipment 45002; equipment 45003; equipment 45004; equipment 45005
+data Slot 09 = Silk Hat (brown) | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.silk-hat-brown.txt | Client candidate selectors equipment 142600; equipment 142602; equipment 142603; equipment 142604; equipment 142605
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 1268543 | Required entries 9 | Reward NPC 18944 | Reward item 1268554
+data Korean item IDs = 1271150, 1271146, 1268538, 1277528, 1269664, 1269590, 1269607, 1270903, 1277536
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 119; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 143; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=1268543; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 1268543
+ref [4] artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum143_should_display_9_required_slots_when_selected
+test MemorialAlbum143_should_remain_incomplete_when_only_8_distinct_slots_have_qualifying_credit
+test MemorialAlbum143_should_offer_named_reward_when_all_9_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum143_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum143_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.
+open The Japanese album table does not give Duarte Lopes' reporting town; establish the town and NPC anchor before enabling the claim.

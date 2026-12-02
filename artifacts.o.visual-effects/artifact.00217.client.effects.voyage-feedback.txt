@@ -1,0 +1,12 @@
+title Voyage feedback
+status undone
+depends client.art.shore-foam, server.voyage.shipboard-fire
+identity 00217 client.effects.voyage-feedback
+fact The English disaster guide describes visible flames during a shipboard fire. [1]
+rule Bind fire particles to the affected hull while the authoritative burning state is active. Show the wake only while that hull moves through water. Despawning a ship or clearing its state releases the corresponding effects before the next rendered frame.
+data Evidence 1 = resources.fandom/pages/Disasters.txt / page.title=Disasters, revision 116348, #Fire
+data Resource artifacts.o.visual-effects/artifact.00217.client.effects.voyage-feedback.disasters-source-notes.txt = English wiki / Disasters
+ref [1] artifacts.o.visual-effects/artifact.00217.client.effects.voyage-feedback.disasters-source-notes.txt | English wiki / Disasters / page.title=Disasters, revision 116348, #Fire
+test VoyageFeedback_should_show_flames_when_burning_state_arrives
+test VoyageFeedback_should_stop_flames_when_remedy_is_acknowledged
+test VoyageFeedback_should_stop_wake_when_ship_stops

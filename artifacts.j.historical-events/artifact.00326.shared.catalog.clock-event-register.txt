@@ -1,0 +1,21 @@
+title World clock events
+status undone
+depends shared.catalog.historical-register
+identity 00326 shared.catalog.clock-event-register
+fact The Japanese World Clock guide indexes historical events by century and period. Its Pavia entry leaves two effects in the third branch unknown. [1] [2]
+rule Index all period tables in the Japanese WorldClock page and its WorldClock/ companion pages. Keep dated results by world. Distinguish event profiles, logs, reused handlers and numbered branch effects. Expose complete profiles for play and return pending evidence for incomplete effects.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/WorldClock__The-Battle-of-Pavia.txt / page.title=WorldClock/The Battle of Pavia, #d4c85f27
+data Evidence 2 = resources.jp/wiki/WorldClock.txt / page.title=WorldClock, #qa5ba85c
+data Evidence 3 = resources.jp/wiki/WorldClock__table.txt / page.title=WorldClock/table
+data Resource artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-source-notes.txt = Japanese wiki / WorldClock
+data Resource artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-table-source-notes.txt = Japanese wiki / WorldClock/table
+data Resource artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-the-battle-of-pavia-source-notes.txt = Japanese wiki / WorldClock/The Battle of Pavia
+ref [1] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-the-battle-of-pavia-source-notes.txt | Japanese wiki / WorldClock/The Battle of Pavia / page.title=WorldClock/The Battle of Pavia, #d4c85f27
+ref [2] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-source-notes.txt | Japanese wiki / WorldClock / page.title=WorldClock, #qa5ba85c
+ref [3] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-table-source-notes.txt | Japanese wiki / WorldClock/table / page.title=WorldClock/table
+ref [4] https://wikiwiki.jp/gvo/WorldClock/log1 | archived original player reports, October 22 2012, Pavia, observed Spanish branch
+test ClockEventRegister_should_return_ceuta_profile_when_all_branches_are_mapped
+test ClockEventRegister_should_preserve_unknown_effects_when_pavia_branch_is_incomplete
+test ClockEventRegister_should_separate_outcomes_when_worlds_differ
+open What are the first and third effects of Pavia's French-victory branch in the Japanese event profile?

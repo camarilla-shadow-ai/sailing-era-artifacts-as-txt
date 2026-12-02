@@ -1,0 +1,49 @@
+title Memorial Album: Truth of the Rumours (No.3)
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00608 shared.memorial.truth-of-the-rumours-no-3
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 9 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 89 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 24842 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 9 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:89
+data English client ID = 89
+data Description = A record of the truth behind the rumors heard at the Tavern.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = treasure-hunt
+data Where and how = Relic-quest sources: Sun God Aten; Inheritor of Jan; Another Jan; Aladdin's Lamp; Ali Baba's Turban; Heroine of Byzantine Empire; Last Roman; Hero of Gallia; Charles Martel's Warhammer. Match rewards to the named relic quests rather than to a generic treasure-map action.
+data Report to = Mehmet Sharuuk / (Alexandria)
+data Reward = Adventurer's Gloves / (Biology +1) / (Geography +1) / (Ecological Research +1)
+data Reward item catalog = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.adventurer-s-gloves.txt | Candidate selectors equipment 331100; equipment 331101; equipment 331102; equipment 331104; equipment 331105
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.k.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 9
+data Slot 01 = The Great Aten's Necklace | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.the-great-atens-necklace.txt | Client candidate selectors equipment 532000
+data Slot 02 = Earl of Richemont's Warhammer | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.earl-of-richemonts-warhammer.txt | Client candidate selectors equipment 416100
+data Slot 03 = Jeanne Hachette's Axe | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.jeanne-hachettes-axe.txt | Client candidate selectors equipment 416200
+data Slot 04 = Aladdin's Lamp | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.aladdins-lamp.txt | Client candidate selectors equipment 532100
+data Slot 05 = Ali Baba's Turban | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.ali-babas-turban.txt | Client candidate selectors equipment 104805
+data Slot 06 = Dancer's Shoes | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.dancers-shoes.txt | Client candidate selectors equipment 242403
+data Slot 07 = Stilicho's Caligae | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.stilichos-caligae.txt | Client candidate selectors equipment 241806
+data Slot 08 = Vercingetorix's Helmet | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.vercingetorixs-helmet.txt | Client candidate selectors equipment 145603
+data Slot 09 = Charles Martel's Warhammer | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.charles-martels-warhammer.txt | Client candidate selectors equipment 416000
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 24842 | Required entries 9 | Reward NPC 18975 | Reward item 28663
+data Korean item IDs = 32272, 8537, 8523, 8522, 8535, 8529, 8521, 32275, 8524
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 50; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 89; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=24842; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24842
+ref [4] artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum089_should_display_9_required_slots_when_selected
+test MemorialAlbum089_should_remain_incomplete_when_only_8_distinct_slots_have_qualifying_credit
+test MemorialAlbum089_should_offer_named_reward_when_all_9_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum089_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum089_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

@@ -1,0 +1,13 @@
+title Land revival
+status undone
+depends server.combat.land-technique
+identity 00368 server.combat.land-revival
+fact The land-combat revival table lists revival medicine at gauge 200 and reports a recovery delay. [1]
+rule When a teammate is down in an active land encounter, validate range, one dose and 200 gauge. Reserve the revival until its configured delay elapses. Restore the target once if the encounter still exists. Reject use on a standing target.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/Combat.txt / page.title=Combat, #k4bd1bba
+data Resource artifacts.l.combat/artifact.00368.server.combat.land-revival.combat-source-notes.txt = Japanese wiki / Combat
+ref [1] artifacts.l.combat/artifact.00368.server.combat.land-revival.combat-source-notes.txt | Japanese wiki / Combat / page.title=Combat, #k4bd1bba
+test LandRevival_should_restore_ally_when_revival_delay_elapses
+test LandRevival_should_preserve_medicine_when_target_is_standing
+test LandRevival_should_reject_revival_when_gauge_is_199

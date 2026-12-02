@@ -1,0 +1,110 @@
+title Personal equipment and item inspection
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00307 shared.catalog.item-inspection
+fact The US English client item table contains 5933 records. [1]
+rule Inspect a selected owned item and report its class, active use effect, equipped effect and requirements independently. An item description never authorizes an undocumented effect.
+rule English equipment 0 denotes no equipment. It must not become a purchasable object.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+data Catalog Consumables = artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.txt | Named records now belong to this separate catalog
+data Catalog Inventory items = artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.txt | Named records now belong to this separate catalog
+data Catalog Ship equipment = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.txt | Named records now belong to this separate catalog
+data Catalog Shipbuilding materials = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.txt | Named records now belong to this separate catalog
+data Catalog Furniture and ornaments = artifacts.d.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.txt | Named records now belong to this separate catalog
+data Catalog Pets = artifacts.c.pets/artifact.00695.shared.catalog.pets.txt | Named records now belong to this separate catalog
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = item.jsonl / English block 4, item, all rows, native key at array offset 0, 5933 records, native IDs 1200001 to 2400118
+data Evidence 2 = equipment.jsonl / English block 4, equipment, all rows, native key at array offset 0, 8835 records, native IDs 0 to 599010
+data Evidence 3 = item_major_category.jsonl / English block 4, item_major_category, all rows, native key at array offset 0, 5 records, native IDs 0 to 4
+data Evidence 4 = item_minor_category.jsonl / English block 4, item_minor_category, all rows, native key at array offset 0, 27 records, native IDs 0 to 26
+data Evidence 5 = special_item.jsonl / English block 4, special_item, all rows, native key at array offset 0, 27 records, native IDs 1 to 27
+data Evidence 6 = magic_attribute.jsonl / English block 4, magic_attribute, all rows, native key at array offset 0, 9 records, native IDs 1 to 100
+data Evidence 7 = resources.general/nojoy/consumable.txt / Korean Nojoy, consumable, all rows, key=id, 2365 records, native IDs 5444 to 3819657
+data Evidence 8 = resources.general/nojoy/equipment.txt / Korean Nojoy, equipment, all rows, key=id, 3303 records, native IDs 6582 to 3798699
+data Evidence 9 = resources.general/nojoy/itemeffect.txt / Korean Nojoy, itemeffect, all rows, key=id, 400 records, native IDs 1357 to 3919231
+data Evidence 10 = resources.general/nojoy/equippedeffect.txt / Korean Nojoy, equippedeffect, all rows, key=id, 58 records, native IDs 707579 to 3935063
+data Evidence 11 = tradeinfo.csv / CP932, ID 26814, Portobelo provider and cannon casting book
+data Begin = Item major category (US client / item_major_category)  |  Records 5
+data item_major_category 0 = Equipment
+data item_major_category 1 = Ship Parts
+data item_major_category 2 = Trade goods
+data item_major_category 3 = Consumption
+data item_major_category 4 = Others
+data End = Item major category (US client / item_major_category)
+data Begin = Item minor category (US client / item_minor_category)  |  Records 27
+data item_minor_category 0 = Body Equipment
+data item_minor_category 1 = Head Equipment
+data item_minor_category 2 = Foot Equipment
+data item_minor_category 3 = Hand Equipment
+data item_minor_category 4 = Weapon/Item
+data item_minor_category 5 = Accessory
+data item_minor_category 6 = Studding Sail
+data item_minor_category 7 = Cannon
+data item_minor_category 8 = Extra Armouring
+data item_minor_category 9 = Special Equipment
+data item_minor_category 10 = Figurehead
+data item_minor_category 11 = Crest
+data item_minor_category 12 = Ship deed
+data item_minor_category 13 = Land Deed
+data item_minor_category 14 = Supplies
+data item_minor_category 15 = Consumables
+data item_minor_category 16 = Trade goods
+data item_minor_category 17 = Endorsement
+data item_minor_category 18 = Recipe Book
+data item_minor_category 19 = Treasure Map
+data item_minor_category 20 = Treasure Chest
+data item_minor_category 21 = Ticket
+data item_minor_category 22 = Materials
+data item_minor_category 23 = Furniture
+data item_minor_category 24 = Pet Deed
+data item_minor_category 25 = Ship Decors
+data item_minor_category 26 = Sailor Equipment
+data End = Item minor category (US client / item_minor_category)
+data Begin = Magic attribute (US client / magic_attribute)  |  Records 9
+data magic_attribute 1 = Fire
+data magic_attribute 2 = Water
+data magic_attribute 3 = Air
+data magic_attribute 4 = Earth
+data magic_attribute 16 = Lightning
+data magic_attribute 17 = Ice
+data magic_attribute 18 = Wood
+data magic_attribute 19 = Boulder
+data magic_attribute 100 = None
+data End = Magic attribute (US client / magic_attribute)
+data Directory artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.nojoy.txt = Equipment (Nojoy / equipment)
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.nojoy[1].txt = Equipment (Nojoy / equipment)  |  731 records  |  6582 The sword of Emperor Commodus through 7313 White-collared coat
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.nojoy[2].txt = Equipment (Nojoy / equipment)  |  700 records  |  7314 Seabull's wool, the tiger through 8019 Clothes from the Depression
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.nojoy[3].txt = Equipment (Nojoy / equipment)  |  680 records  |  8020 The sacramental dress of the people of Taiwan through 87235 Boosted Del(Home-grown)
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.nojoy[4].txt = Equipment (Nojoy / equipment)  |  668 records  |  87236 Boosted Del(Home-grown) through 1972432 Prince Consort
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.nojoy[5].txt = Equipment (Nojoy / equipment)  |  524 records  |  1972439 The Yucatan through 3798699 The kidney
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.itemeffect.nojoy.txt = Itemeffect (Nojoy / itemeffect)  |  400 records  |  1357 Healing from the Gastroenteritis through 3919231 Temporary additions (Summer)
+data Directory artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.english-client.txt = Equipment (US client / equipment)
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.english-client[1].txt = Equipment (US client / equipment)  |  1250 records  |  0 No equipment through 34504 General's Coat
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.english-client[2].txt = Equipment (US client / equipment)  |  1250 records  |  34505 Craftsman Coat through 56404 Robe de Soleil
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.english-client[3].txt = Equipment (US client / equipment)  |  1250 records  |  56405 Robe de Vert through 105503 Musue
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.english-client[4].txt = Equipment (US client / equipment)  |  1250 records  |  105504 Musue through 153402 *
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.english-client[5].txt = Equipment (US client / equipment)  |  1250 records  |  153403 * through 244942 *
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.english-client[6].txt = Equipment (US client / equipment)  |  1250 records  |  244943 * through 401304 Sextant
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.english-client[7].txt = Equipment (US client / equipment)  |  1250 records  |  401305 Sextant of Wisdom through 532900 Taurus Pendant
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.english-client[8].txt = Equipment (US client / equipment)  |  85 records  |  533000 Gemini Pendant through 599010 *
+data Directory artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.items.gvdb.txt = Item names, categories and vendors (GVDB)
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.items.gvdb[1].txt = Item names, categories and vendors (GVDB)  |  1250 records  |  1 through 1250
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.items.gvdb[2].txt = Item names, categories and vendors (GVDB)  |  1250 records  |  1251 through 2500
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.items.gvdb[3].txt = Item names, categories and vendors (GVDB)  |  1250 records  |  2501 through 3750
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.items.gvdb[4].txt = Item names, categories and vendors (GVDB)  |  1250 records  |  3751 through 5000
+data Part artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.items.gvdb[5].txt = Item names, categories and vendors (GVDB)  |  884 records  |  5001 through 5884
+data Resource index artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.resource-index.txt = 4485 named and source files in alphabetical order
+data Native crafting item directory = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.crafting-item-index.txt
+data Crafting ingredient and product routes = artifacts.i.production/artifact.00313.shared.catalog.production-book.item-index.txt
+ref [1] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt | Items (US client / item) / English block 4, item, all rows, native key at array offset 0, 5933 records, native IDs 1200001 to 2400118
+ref [2] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt | Equipment (US client / equipment) / English block 4, equipment, all rows, native key at array offset 0, 8835 records, native IDs 0 to 599010
+ref [3] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt | Item major category (US client / item_major_category) / English block 4, item_major_category, all rows, native key at array offset 0, 5 records, native IDs 0 to 4
+ref [4] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt | Item minor category (US client / item_minor_category) / English block 4, item_minor_category, all rows, native key at array offset 0, 27 records, native IDs 0 to 26
+ref [5] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.special-item.txt | Special item (US client / special_item) / English block 4, special_item, all rows, native key at array offset 0, 27 records, native IDs 1 to 27
+ref [6] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt | Magic attribute (US client / magic_attribute) / English block 4, magic_attribute, all rows, native key at array offset 0, 9 records, native IDs 1 to 100
+ref [7] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt | Consumables (Nojoy / consumable) / Korean Nojoy, consumable, all rows, key=id, 2365 records, native IDs 5444 to 3819657
+ref [8] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt | Equipment (Nojoy / equipment) / Korean Nojoy, equipment, all rows, key=id, 3303 records, native IDs 6582 to 3798699
+ref [9] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.itemeffect.nojoy.txt | Itemeffect (Nojoy / itemeffect) / Korean Nojoy, itemeffect, all rows, key=id, 400 records, native IDs 1357 to 3919231
+ref [10] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equippedeffect.txt | Equippedeffect (Nojoy / equippedeffect) / Korean Nojoy, equippedeffect, all rows, key=id, 58 records, native IDs 707579 to 3935063
+ref [11] artifacts.p.research/artifact.00436.shared.catalog.annex-record.txt | Historical port market prices (GVDB) / CP932, ID 26814, Portobelo provider and cannon casting book
+test ItemInspection_should_keep_empty_slot_when_equipment_id_is_zero

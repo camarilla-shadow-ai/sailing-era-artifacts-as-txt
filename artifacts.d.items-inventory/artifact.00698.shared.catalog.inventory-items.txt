@@ -1,0 +1,30 @@
+title Inventory items and unresolved item categories
+status undone
+depends shared.catalog.item-inspection, shared.catalog.consumables, shared.catalog.pets, shared.catalog.furniture-and-ornaments
+identity 00698 shared.catalog.inventory-items
+fact The English client item text table contains 5933 records. Its text fields do not provide a complete authoritative item-to-category join. [1]
+rule Provide a named file for every named item in this selected text table, routing established consumables, shipbuilding materials, pet deeds and other typed objects to their catalog owners. Preserve remaining records here until the subtype is reviewed.
+rule Keep physical recipe books, treasure maps, endorsements, deeds, tickets and other inventory objects distinct from the actions or skills they unlock. A recipe row is not an acquired recipe-book item.
+rule Keep native variants and original field order. Unnamed placeholders remain in source coverage and never become fabricated purchasable objects.
+rule One named file may hold multiple explicit source variants or editions. This grouping is for lookup only; runtime identity and Memorial Album slot matching require a reviewed exact variant.
+data Equipment = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt
+data Consumables = artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.txt
+data Ship equipment = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.txt
+data Shipbuilding materials = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.txt
+data Furniture and ornaments = artifacts.d.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.txt
+data Pets = artifacts.c.pets/artifact.00695.shared.catalog.pets.txt
+data Resource artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.source-coverage.txt = Complete named-source coverage and unresolved classifications
+data Resource index artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.resource-index.txt = 4500 named and source files in alphabetical order
+data Crafting ingredient and product routes = artifacts.i.production/artifact.00313.shared.catalog.production-book.item-index.txt
+data Directory artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.item.english-client.txt = Items (US client / item)
+data Part artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.item.english-client[1].txt = Items (US client / item)  |  1250 records  |  1200001 Ship deed through 1503087 Silver EIB Treasure Chest
+data Part artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.item.english-client[2].txt = Items (US client / item)  |  1250 records  |  1503088 Gold EIB Treasure Chest through 1510760 Agricultural Immigrant Recruital Paper
+data Part artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.item.english-client[3].txt = Items (US client / item)  |  1250 records  |  1510761 Agricultural Immigrant Recruital Bond through 1561185 Knight Bag
+data Part artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.item.english-client[4].txt = Items (US client / item)  |  1250 records  |  1561186 Special Knight Bag through 2000007 Voyager's Treasure Chest
+data Part artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.item.english-client[5].txt = Items (US client / item)  |  933 records  |  2000008 Adventurer's Treasure Chest through 2400118 Horse (Black Brown)
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | all 5933 rows; item major/minor label tables are separate
+test InventoryCatalog_should_resolve_each_named_source_key_when_loading_selected_capture
+test InventoryCatalog_should_preserve_unknown_subtype_when_only_item_text_is_available
+test InventoryCatalog_should_keep_recipe_action_distinct_when_names_match_inventory_book
+test InventoryCatalog_should_exclude_placeholder_when_source_name_is_unavailable
+open Complete type joins, item effects and acquisition routes for unresolved records. Text presence and name matches are not runtime availability.

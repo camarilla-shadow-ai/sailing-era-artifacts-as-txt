@@ -1,0 +1,20 @@
+title Alchemy experiment
+status undone
+depends server.production.execute-recipe
+identity 00181 server.production.alchemy-experiment
+fact The guide requires rank ten Alchemy and advanced equipment in the captain's quarters. Equipment operation and experimental medicine affect the result. [1]
+fact The Japanese tarot manipulation experiment uses three alchemist cards. Its Ignis row distinguishes the beaker and experimental lamp. [2]
+fact The Expedition guide says identical apparatus and reagent choices can give different results. [3]
+rule Select a listed base, apparatus operation and reagent at the installed bench. Validate rank and ingredients before committing. For tarot manipulation reserve three alchemist cards. Resolve only an authored result for that specific combination, including loss. Record the roll with its consumed inputs.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 26
+data Evidence 2 = resources.jp/wiki/Skill__Product__Alchemy__Higher.txt / #f6c2115d, main material and Ignis reagent row
+data Resource artifacts.i.production/artifact.00181.server.production.alchemy-experiment.gvo-experimental-alchemy-ja-txt.txt = Gvo experimental alchemy ja txt (Source notes / resources.jp/wiki/Skill__Product__Alchemy__Higher.txt)
+ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 26
+ref [2] artifacts.i.production/artifact.00181.server.production.alchemy-experiment.txt | Gvo experimental alchemy ja txt (Source notes / resources.jp/wiki/Skill__Product__Alchemy__Higher.txt) / #f6c2115d, main material and Ignis reagent row
+ref [3] https://www.gamecity.ne.jp/dol/hangame/static/chapter/ha_cpexexpedition_3.htm | advanced alchemy, selection of operation and reagent
+ref [4] https://w.atwiki.jp/wiki11_dol/pages/289.html | blue ore and file experiment, pre-adjustment sample of 347 trials
+test AlchemyExperiment_should_reject_experiment_when_rank_is_nine
+test AlchemyExperiment_should_preserve_inputs_when_bench_is_missing
+test AlchemyExperiment_should_resolve_listed_cell_when_apparatus_and_reagent_match
+open What are the outcome weights in each multi-result experiment cell?

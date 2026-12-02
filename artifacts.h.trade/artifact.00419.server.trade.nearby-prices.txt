@@ -1,0 +1,10 @@
+title Nearby prices
+status undone
+depends server.trade.market-quote, server.progression.learn-skill
+identity 00419 server.trade.nearby-prices
+fact Accounting permits comparison with discovered nearby markets. The guide gives one nearby town at rank one and two at rank two. [1]
+rule At the selling market show a read-only comparison capped by effective Accounting rank, restricted to discovered neighbors. Selecting a remote quote cannot execute a sale there.
+data Evidence 1 = resources.jp/wiki/TradeItem.txt / page.title=TradeItem, #c6160c69
+ref [1] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #c6160c69
+test NearbyPrices_should_show_two_known_neighbors_when_accounting_rank_is_two
+test NearbyPrices_should_hide_neighbor_when_town_is_undiscovered

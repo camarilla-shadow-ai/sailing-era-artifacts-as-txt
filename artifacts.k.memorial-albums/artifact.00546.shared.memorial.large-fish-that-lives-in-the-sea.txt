@@ -1,0 +1,53 @@
+title Memorial Album: Large Fish that Lives in the Sea
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00546 shared.memorial.large-fish-that-lives-in-the-sea
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 6 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 27 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 24774 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 6 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:27
+data English client ID = 27
+data Description = A record of fishes with the size of a man.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = fishing
+data Where and how = Catch the six large fish yourself. The Japanese album row does not give every species location or required fishing rank; the Korean comparison supplies three locations.
+data Report to = Luis de Leon / (Barcelona)
+data Reward = Expert Fisherman's Sturdy Fishing Gear / Accessory Fishing +1 Durability 200 / Use effect: Fishing
+data Reward item catalog = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.expert-fishermans-sturdy-fishing-gear.txt | Candidate selectors equipment 520004
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.k.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 6
+data Slot 01 = Common Dolphinfish | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.common-dolphinfish.txt | Client candidate selectors trade_good 1601026
+data Slot 02 = Cobia | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.cobia.txt | Client candidate selectors trade_good 1601027
+data Slot 03 = Atlantic Tarpon | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.atlantic-tarpon.txt | Client candidate selectors trade_good 1601036
+data Slot 04 = Yellowtail Amberjack | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.yellowtail-amberjack.txt | Client candidate selectors trade_good 1601083
+data Slot 05 = Red Sunfish | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.red-sunfish.txt | Client candidate selectors trade_good 1601079
+data Slot 06 = Blue-Tooth Groper | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.blue-tooth-groper.txt | Client candidate selectors trade_good 1601076
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 24774 | Required entries 6 | Reward NPC 18934 | Reward item 7964
+data Korean item IDs = 2809, 2820, 2983, 2969, 2942, 2864
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+data Begin = Korean comparison fishing locations | Records 4
+data Fishing source = Red Sunfish | Waters outside Rapa Nui West Coast | Korean Nojoy album acquisition notes; comparison evidence [3]
+data Fishing source = Blue Tooth Groper | Celebes Sea, historical chart coordinates 5375,4478 | Korean Nojoy album acquisition notes; comparison evidence [3]
+data Fishing source = Atlantic Tarpon | Gulf of Mexico, historical chart coordinates 12450,4046 | Korean Nojoy album acquisition notes; comparison evidence [3]
+data Fishing source = Remaining species | The Korean album acquisition notes leave their locations empty | Korean Nojoy album acquisition notes; comparison evidence [3]
+data End = Korean comparison fishing locations
+data Fishing location scope = These locations are historical source observations, not guaranteed catches or Sailing Era world transforms. Species identity, skill gates and route eligibility still require review.
+ref [1] resources.jp/wiki/MemorialAlbum__TradeItem1.txt | page.title=MemorialAlbum/TradeItem1, wikitext line 11; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 27; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=24774; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24774
+ref [4] artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum027_should_display_6_required_slots_when_selected
+test MemorialAlbum027_should_remain_incomplete_when_only_5_distinct_slots_have_qualifying_credit
+test MemorialAlbum027_should_offer_named_reward_when_all_6_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum027_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum027_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

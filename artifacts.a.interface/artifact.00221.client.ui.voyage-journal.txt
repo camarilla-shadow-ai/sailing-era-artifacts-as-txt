@@ -1,0 +1,10 @@
+title Voyage journal
+status undone
+depends client.session.join, server.history.world-clock
+identity 00221 client.ui.voyage-journal
+fact The first English voyage log entry provides a Details action for current events and campaigns. [1]
+rule Populate the voyage journal with active event, court rank and permit notices from the current snapshot. Opening a notice shows the matching event or issuing official. An expired event moves to history and loses its join action.
+data Evidence 1 = voyage_log.jsonl / English block 4, record 1
+ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-log.english-client.txt | Voyage log (US client / voyage_log) / English block 4, record 1
+test VoyageJournal_should_open_event_details_when_notice_is_selected
+test VoyageJournal_should_disable_join_when_event_has_expired

@@ -1,0 +1,12 @@
+title Loot settlement
+status undone
+depends server.combat.boarding-result
+identity 00128 server.combat.loot-settlement
+fact The Japanese guide distinguishes capture loot in dangerous waters from mock battles with no plunder. [1]
+rule Resolve capture using the encounter's loot profile. For a plunder-enabled encounter transfer only eligible owned stacks up to free hold space. Exclude protected storage. Mock battle settles zero plunder. Record one settlement per encounter.
+data Evidence 1 = resources.jp/wiki/Boarding.txt / page.title=Boarding, #t5798ea6
+data NPC reward lookup = artifacts.b.npc-fleets/artifact.00493.shared.catalog.npc-fleets.resource-index.txt | Fleet-specific plunder, deck battle and other acquisition methods. Active melee Seize Cargo is specified in artifacts.b.npc-fleets/artifact.00494.server.encounter.seize-cargo.txt.
+ref [1] artifacts.l.combat/artifact.00125.server.combat.boarding-result.boarding-source-notes.txt | Japanese wiki / Boarding / page.title=Boarding, #t5798ea6
+test LootSettlement_should_transfer_eligible_goods_when_capture_allows_plunder
+test LootSettlement_should_leave_hold_unchanged_when_battle_is_mock
+test LootSettlement_should_return_original_receipt_when_settlement_repeats

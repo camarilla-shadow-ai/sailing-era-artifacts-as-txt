@@ -1,0 +1,27 @@
+title Private farm output change
+status undone
+depends server.estate.private-farm, server.estate.farm-development, server.estate.farm-daily-output, server.bank.transfer-funds
+identity 00709 server.estate.farm-output-change
+term productions since change = productions completed since the facility's last output change or completion
+fact A newly built facility produces a random product and cannot change it at once. After 10 or more productions it may change output, only at the farm or a capital. Another change needs 10 more productions. [1]
+fact A facility may change only within its own lineage. Another lineage needs the facility scrapped and rebuilt. A product switches to at most four others. [1]
+fact Each change resets the production count, and the latest technology level applies to the new yield. [1]
+fact Change is free on the farm and costs 150K per run at a capital bank. [2]
+rule Offer Change output for a completed facility whose productions since change are at least 10. List only the other products of the facility's lineage from the island companion.
+rule On commit set the new product, set production count and productions since change to 0, and lock the new starting yield from the current technology of the facility's level by the artifact 00708 curve.
+rule Charge nothing on the farm. Charge 150,000 ducats at a capital bank and refuse the command at any other bank. Apply the Colony Use refund of artifact 00707 to the capital-bank fee.
+rule Keep existing warehouse stock of the old product. The change takes effect from the next day step.
+rule Refuse a change to the current product, to a product outside the lineage and to a facility with 9 or fewer productions since its last change.
+ref [1] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm, snapshot 2026-11-26 / JP output 2 to 5, JP table notes
+ref [2] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm / JP command table
+ref [3] resources.jp/wiki/Privatefarm.txt | #Products output and #saba3667 table notes
+test FarmOutputChange_should_refuse_change_when_9_productions_since_change
+test FarmOutputChange_should_offer_lineage_products_when_10_productions_since_change
+test FarmOutputChange_should_refuse_product_when_it_belongs_to_another_lineage
+test FarmOutputChange_should_reset_production_count_when_change_commits
+test FarmOutputChange_should_lock_yield_from_current_technology_when_change_commits
+test FarmOutputChange_should_charge_nothing_when_captain_changes_on_farm
+test FarmOutputChange_should_charge_150000_when_captain_changes_at_seville_bank
+test FarmOutputChange_should_refuse_change_when_bank_is_not_capital
+test FarmOutputChange_should_keep_old_product_stock_when_change_commits
+open Does the 10-production gate count productions blocked by a full warehouse? Sailing Era counts only productions that added units.

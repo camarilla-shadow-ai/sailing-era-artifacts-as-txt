@@ -1,0 +1,10 @@
+title Gold appraisal
+status undone
+depends server.world.landing-site
+identity 00201 server.specialist.gold-appraisal
+fact The guide directs gold excavated on the North American west coast to the appraiser in San Francisco for ducats or items. [1]
+rule At an eligible dig site create a nugget with its measured size. At the named appraiser show its available appraisal outcomes. Confirm one choice, remove that nugget and settle the listed reward once.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 28
+ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 28
+test GoldAppraisal_should_appraise_nugget_when_presented_in_san_francisco
+test GoldAppraisal_should_refuse_appraisal_when_nugget_is_already_redeemed

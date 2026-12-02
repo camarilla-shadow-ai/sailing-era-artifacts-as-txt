@@ -1,0 +1,12 @@
+title Aide captain
+status undone
+depends server.crew.aide-post, server.ship.active-hull
+identity 00239 server.crew.aide-captain
+fact An aide captain's daily expense is the sum of the aide's levels times 50 ducats. [1]
+rule Assign an eligible aide to a second owned hull. Charge the recorded daily fee once per served sea day and expose that hull as the aide's vessel. Refuse the active flagship as its own escort.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/Adjutant__Pilot.txt / page.title=Adjutant/Pilot, #iaee8a66
+data Resource artifacts.c.aides/artifact.00239.server.crew.aide-captain.adjutant-pilot-source-notes.txt = Japanese wiki / Adjutant/Pilot
+ref [1] artifacts.c.aides/artifact.00239.server.crew.aide-captain.adjutant-pilot-source-notes.txt | Japanese wiki / Adjutant/Pilot / page.title=Adjutant/Pilot, #iaee8a66
+test AideCaptain_should_charge_1500_when_assigned_aide_has_total_level_30
+test AideCaptain_should_refuse_escort_when_chosen_hull_is_flagship

@@ -1,0 +1,13 @@
+title Shipwrecks by name
+status undone
+depends none
+identity 00103 shared.catalog.shipwrecks
+fact The Korean Nojoy shipwreck table contains 285 records. Several wreck names occur at different locations or difficulties. [1]
+rule A wreck name returns every recorded variant under that name. Identify the selected wreck by its native record ID throughout map assembly, salvage, towing and exploration.
+rule Show each variant's recorded difficulty, sea area, coordinates, skill and loot fields. Preserve missing coordinates for the map assembly rule.
+data English names follow the historical discovery guide where matched. Other names are descriptive translations. Preserve each source ID when several variants use the same English name. Historical descriptions and loot labels include provisional translations.
+data Resource index artifacts.f.shipwrecks/artifact.00103.shared.catalog.shipwrecks.resource-index.txt = 86 named files in alphabetical order
+ref [1] artifacts.f.shipwrecks/artifact.00103.shared.catalog.shipwrecks.resource-index.txt | Korean Nojoy, table shipwreck, 285 records, native IDs 20019 through 3701190
+ref [2] artifacts.k.field-guides/artifact.00486.shared.research.historical-field-guides.shipwreck-discos.world-guide.txt | Shipwreck discovery card names, worksheet rows 2 through 28
+test ShipwreckCatalog_should_return_all_recorded_variants_when_a_wreck_name_is_shared
+test ShipwreckCatalog_should_return_western_caribbean_coordinates_when_pinzon_record_20019_is_selected

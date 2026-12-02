@@ -1,0 +1,50 @@
+title Memorial Album: Alchemy Experiment Result (No.1)
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00643 shared.memorial.alchemy-experiment-result-no-1
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 10 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 124 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 705537 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 10 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:124
+data English client ID = 124
+data Description = A record of great achievements obtained through Alchemy Experiments.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = advanced-alchemy
+data Where and how = Obtain the ten products through advanced alchemy experiments; exact experiments and outcome probabilities belong to their recipe records.
+data Report to = Erasmus / (Amsterdam)
+data Reward = Forbidden Alchemy Book / (Weapon/item slot) / (Alchemy +1) / (Increase Nanban Trade Rates, rank 15)
+data Reward item catalog = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.forbidden-alchemy-book.txt | Candidate selectors equipment 412601
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.k.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 10
+data Slot 01 = Adept's Robe | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.adepts-robe.txt | Client candidate selectors equipment 35100
+data Slot 02 = Adept's Biretta | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.adepts-biretta.txt | Client candidate selectors equipment 133700
+data Slot 03 = Gold Short Sword | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.gold-short-sword.txt | Client candidate selectors equipment 409200
+data Slot 04 = Gold Sword | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.gold-sword.txt | Client candidate selectors equipment 409100
+data Slot 05 = Turquoise Green Ring | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.turquoise-green-ring.txt | Client candidate selectors equipment 502010
+data Slot 06 = Indigo Ring | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.indigo-ring.txt | Client candidate selectors equipment 504010
+data Slot 07 = Flame Red Ring | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.flame-red-ring.txt | Client candidate selectors equipment 504510
+data Slot 08 = White Marble Ring | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.white-marble-ring.txt | Client candidate selectors equipment 513010
+data Slot 09 = Trained Rosewood Plating | Kind Ship armour | Item catalog artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.trained-rosewood-plating.txt | Client candidate selectors additional_armor 800950
+data Slot 10 = Trained Iron Plating | Kind Ship armour | Item catalog artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.trained-iron-plating.txt | Client candidate selectors additional_armor 801070
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 705537 | Required entries 10 | Reward NPC 18894 | Reward item 705524
+data Korean item IDs = 7728, 7685, 7672, 7676, 7686, 9245, 9244, 7679, 7684, 7677
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 109; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 124; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=705537; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 705537
+ref [4] artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum124_should_display_10_required_slots_when_selected
+test MemorialAlbum124_should_remain_incomplete_when_only_9_distinct_slots_have_qualifying_credit
+test MemorialAlbum124_should_offer_named_reward_when_all_10_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum124_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum124_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

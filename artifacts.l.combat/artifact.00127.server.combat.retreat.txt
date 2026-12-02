@@ -1,0 +1,10 @@
+title Retreat
+status undone
+depends server.combat.naval-volley
+identity 00127 server.combat.retreat
+fact The Japanese guide treats boarding as a distinct battle state. [1]
+rule An afloat ship outside boarding may withdraw across the encounter perimeter. End its participation once it clears the perimeter. Reject ordinary sailing escape while its hull is grappled. Withdrawing grants no victory loot.
+data Evidence 1 = resources.jp/wiki/Boarding.txt / page.title=Boarding, #ac5b61cc
+ref [1] artifacts.l.combat/artifact.00125.server.combat.boarding-result.boarding-source-notes.txt | Japanese wiki / Boarding / page.title=Boarding, #ac5b61cc
+test Retreat_should_leave_fight_when_ungrappled_ship_crosses_perimeter
+test Retreat_should_deny_sailing_exit_when_grappled

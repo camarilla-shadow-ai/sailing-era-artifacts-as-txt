@@ -1,0 +1,48 @@
+title Memorial Album: Fish in the Sea of Wonders
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00673 shared.memorial.fish-in-the-sea-of-wonders
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 7 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 154 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 2547631 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 7 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:154
+data English client ID = 154
+data Description = A record of objects similar to the fish lurking in the Sea of Wonders.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = production,boss-drop
+data Where and how = Produce the Sea Monster equipment, ship decorations and paneling, and obtain the Cetus crest by defeating Cetus. This collection spans personal equipment, a crest, ship decorations and shipbuilding material.
+data Report to = El Greco / (Seville)
+data Reward = Sea Monster's Ring / (Shipbuilding +2)
+data Reward item catalog = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.sea-monster-s-ring.txt | Candidate selectors equipment 505702
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.k.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 7
+data Slot 01 = Sea Monster's Robe | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.sea-monster-s-robe.txt | Client candidate selectors equipment 61200; equipment 61202; equipment 61204
+data Slot 02 = Sea Monster's Hood | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.sea-monster-s-hood.txt | Client candidate selectors equipment 156100; equipment 156102; equipment 156104
+data Slot 03 = Sea Monster's Evil Spear | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.sea-monster-s-evil-spear.txt | Client candidate selectors equipment 427700
+data Slot 04 = Cetus Crest | Kind Ship crest | Item catalog artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.cetus-crest.txt | Client candidate selectors emblem 1100128
+data Slot 05 = Phantom Paneling | Kind Shipbuilding material | Item catalog artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.phantom-paneling.txt | Client candidate selectors item 2200173
+data Slot 06 = Flag of a Sea Monster | Kind Ship decoration | Item catalog artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.flag-of-a-sea-monster.txt | Client candidate selectors ship_decoration 2500017
+data Slot 07 = Sea Monster's Tusk | Kind Ship decoration | Item catalog artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.sea-monster-s-tusk.txt | Client candidate selectors ship_decoration 2535072
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 2547631 | Required entries 7 | Reward NPC 18940 | Reward item 2555912
+data Korean item IDs = 2547629, 2553671, 2550954, 2553707, 2547837, 2550279, 2549179
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+data Korean production detail = Sea Monster flag: Handicrafts 15, Platinum Ore 3, relics 5, Cotton Fabric 50. Tusk: Handicrafts 15, Platinum Ore 2, relics 2, Marble 50. Robe: Sewing 16, Platinum Ore 4, relics 8, Suede 50. Hood: Sewing 16, Platinum Ore 4, relics 6, Highest-quality Fur 50. Evil Spear: Casting 16, Platinum Ore 4, relics 7, Steel 50. Phantom Paneling: Handicrafts 15, Platinum Ore 5, relics 10, Processed Iron 1. Relic subtype is not expanded in the Korean album note. [3]
+ref [1] resources.jp/wiki/MemorialAlbum__Item3.txt | page.title=MemorialAlbum/Item3, wikitext line 26; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 154; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=2547631; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 2547631
+ref [4] artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum154_should_display_7_required_slots_when_selected
+test MemorialAlbum154_should_remain_incomplete_when_only_6_distinct_slots_have_qualifying_credit
+test MemorialAlbum154_should_offer_named_reward_when_all_7_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum154_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum154_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

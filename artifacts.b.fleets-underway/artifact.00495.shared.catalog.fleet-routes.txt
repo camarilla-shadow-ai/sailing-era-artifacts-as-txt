@@ -1,0 +1,29 @@
+title Find a moving NPC fleet by captain or port
+status undone
+depends shared.catalog.port-directory, shared.catalog.npc-fleets
+identity 00495 shared.catalog.fleet-routes
+term Port call = an observed arrival or departure. A heading toward a city leaves docking unconfirmed.
+fact La Salle sailed between Merida and Veracruz. Juan de Garay usually took one of two Lisbon and Casablanca routes and sometimes sailed between Porto and Casablanca. [1]
+fact The Japanese account places La Salle departing Veracruz and Andrea Doria sailing west past Marseille before entering Montpellier. The English fleet table records Cunnings leaving Dover with the destination field blank. [2] [3]
+fact Nojoy records Spain for Pedro de Quiros 13569 and explicitly describes Oswald Remington 13153 as nationless. Hans Retzel 12578 has an empty nationality field and no nationality statement in his description. [1]
+rule Look up an NPC name, fleet nationality, port name or Nojoy fleet ID in the resource index. Return each matching source record with its waters, movement report and links to the fleet formations and rewards. Retain each alternative, uncertain endpoint, direction and edition.
+rule A report of an arrival, departure, heading or offshore sighting supplies a search clue. For a Sailing Era service, choose endpoints and screen the whole course. Keep the assigned service alongside the original report, including a missing origin or destination. Retain different sources' reports as separate observations.
+rule Show the fleet’s recorded NPC name, including collective names such as Malta Pirates. Keep the Nojoy ID with the name across duplicate names and source variants. Show the named nation, an explicit nationless report, or Unrecorded. Keep each edition’s nationality attached to its own observation.
+data Resource artifacts.b.fleets-underway/artifact.00495.shared.catalog.fleet-routes.resource-index.txt = 483 Korean fleet IDs selected from the 1,192 Nojoy maritime NPC descriptions for reported port calls, headings, passages and patrols. Each has a named companion. Search this text by fleet or port.
+data Fleet nationalities = Of the 483 Nojoy movement records, 464 have a nation ID, eight explicitly report a nationless fleet in the description and 11 leave nationality unrecorded. The 40 Japanese route observations use the nationality column in their cited table. The four English observations appear under English NPC Fleets. [1] [2] [3]
+data Other editions in the resource index = 40 Japanese movement notes from the job-endorsement table and four English reports with a port or patrol position. Names follow the local fleet register where matched. Transliterations without a client match are provisional.
+data Reading = A pair given as “between” preserves the two places on the source route. A round trip, detour or intermediate port is stated where reported. A single elapsed time belongs to the named encounter and edition.
+data Examples = La Salle 13163 has three Trading Large Carracks. Oswald Remington 13153 sailed west around the Bay of Biscay from Nantes to Bordeaux. One observer timed his next departure at five minutes after defeat. Joao da Nova 12584 was seen leaving Sofala. The historical destination is unknown. The Sailing Era service ends at Inhambane.
+data Sailing Era services = artifacts.b.fleets-underway/artifact.00496.server.encounter.fleet-passage.sailing-schedules.txt | Every named Nojoy record also links its project course and lists its roster, speed, calls and first sailing times.
+ref [1] resources.general/nojoy/marinenpc.txt | marinenpc.name, nationality and description for each named ID, especially 12584, 13153, 13163 and 13227. Nationality, roster and reward variants remain keyed to group artifacts.b.npc-fleets.
+ref [2] resources.jp/wiki/RescueNPC__table1.txt | RescueNPC/table1, numbered wikitext lines in the Japanese port calls and passages section, including lines 95 and 144.
+ref [3] resources.fandom/pages/Nation-NPC-Fleets.txt | Nation NPC Fleets, revision 52435, English NPC Fleets, Appear Spot column.
+test FleetRouteLookup_should_return_la_salle_and_both_ports_when_searching_for_veracruz
+test FleetRouteLookup_should_return_two_usual_routes_and_one_occasional_route_when_opening_13227
+test FleetRouteLookup_should_leave_destination_unknown_when_only_sofala_departure_is_recorded
+test FleetRouteLookup_should_keep_both_editions_when_valverde_has_different_port_pairs
+test FleetRouteLookup_should_keep_dublin_tentative_when_showing_141676
+test FleetRouteLookup_should_show_spain_for_pedro_de_quiros_when_opening_13569
+test FleetRouteLookup_should_show_nationless_for_oswald_remington_when_opening_13153
+test FleetRouteLookup_should_keep_nationality_unrecorded_when_opening_hans_retzel_12578
+open Which additional port calls, stops and approaches identify complete itineraries for the single-port sightings? Which intermediate courses distinguish Juan de Garay's two usual routes?

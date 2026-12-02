@@ -1,0 +1,48 @@
+title Memorial Album: Power Beyond Human Reasoning (NO.2)
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00537 shared.memorial.power-beyond-human-reasoning-no-2
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 8 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 18 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 24790 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 8 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:18
+data English client ID = 18
+data Description = A record of special tools that is said to contain divine power.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = npc-plunder,battle-reward,shipwreck,container
+data Where and how = The Japanese guide lists NPC plunder, battle rewards, shipwrecks and Thank You Ticket No.2. Exact ticket contents and eligibility belong to the item source record.
+data Report to = Nostradamus / (Marseille)
+data Reward = General Robe (female) / (Attack 20) / (Defense 80) / (Assault +3) / (Swordplay +3) / (Sword Mastery +3)
+data Reward item catalog = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.general-robe.txt | Candidate selectors equipment 33604
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.k.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 8
+data Slot 01 = Saraswati's Touch | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.saraswati-s-touch.txt | Client candidate selectors item 1500085
+data Slot 02 = Shiva's Arrow | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.shivas-arrow.txt | Client candidate selectors item 1500086
+data Slot 03 = Ra's Disc | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.ras-disc.txt | Client candidate selectors item 1500088
+data Slot 04 = Ankh of Anubis | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.ankh-of-anubis.txt | Client candidate selectors item 1500095
+data Slot 05 = Djinn's Lamp | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.djinn-s-lamp.txt | Client candidate selectors item 1500089
+data Slot 06 = Ganesha's Protection | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.ganesha-s-protection.txt | Client candidate selectors item 1500096
+data Slot 07 = Chac's Gourd | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.chacs-gourd.txt | Client candidate selectors item 1500098
+data Slot 08 = Tezcatlipoca's Mirror | Kind Inventory item (subtype requires item catalog) | Item catalog artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.tezcatlipoca-s-mirror.txt | Client candidate selectors item 1500099
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 24790 | Required entries 8 | Reward NPC 18925 | Reward item 7947
+data Korean item IDs = 5908, 5701, 5909, 5761, 5907, 5699, 5762, 5750
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 20; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 18; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=24790; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24790
+ref [4] artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum018_should_display_8_required_slots_when_selected
+test MemorialAlbum018_should_remain_incomplete_when_only_7_distinct_slots_have_qualifying_credit
+test MemorialAlbum018_should_offer_named_reward_when_all_8_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum018_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum018_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

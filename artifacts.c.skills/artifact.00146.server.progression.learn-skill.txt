@@ -1,0 +1,59 @@
+title Learn skill
+status undone
+depends server.progression.change-job
+identity 00146 server.progression.learn-skill
+term career level = the character's separate adventure, trade or battle level
+term real rank = the trained rank of a skill without equipment, refinement or job boosts
+term favoured skill = a skill listed by the current job; the English client lectures call it a Favored Skill and the Japanese wiki a bonus or preferred skill
+term expert skill = the one favoured skill of an advanced job that the Japanese wiki marks in red as specialized
+term prerequisite = another skill and the real rank it must have before this skill can be learned
+fact The Korean Portuguese language skill lists a 1000-ducat acquisition fee and enables conversation or reading. [1]
+fact The Japanese skill list gives every ordinary skill a required adventure, trade and battle level, the prerequisite skill ranks and its teachers; Recognition needs adventure level 3 and Search 1, and Navigation needs adventure level 20, Sail Handling 3 and Surveying 1. [2]
+fact The Japanese skill list says a favoured skill is exempt from the acquisition conditions and can be learned at the guild of its career line; a Chef can learn Fishing, Provisions, Observe, Procurement and Collection at the Merchant Guild. [2]
+fact The English client lecture says a job has at most ten favoured skills, a favoured skill has no learning conditions and any guild master in any city teaches it, and an advanced or specialist job adds exactly one expert skill. [3]
+fact Sail Handling, Accounts and Gunnery have no teacher; they are learned only by changing to a job that favours them. [2][3]
+fact A new character starts with Body Language already learned. [4]
+fact Three 2012 tree diagrams draw the prerequisite graph with the required parent rank on each arrow and a dotted arrow for a second parent; nine of their edges differ from the current list, for example Rowing 3 before Evasion where the current list needs Rowing 1. [5][6][7][2]
+fact The Korean and English records give Alchemy two prerequisites, Casting 2 and Theology 5, while the current Japanese list gives Casting 2 only. [8][2]
+rule A learn request at a teacher succeeds only when the teacher offers the skill, the character does not already know it, every listed career level is at least the required level, every listed prerequisite skill has at least the required real rank, a skill slot is free and the wallet covers the fee. On success debit the fee once and add the skill at real rank 1 with 0 proficiency.
+rule A rejected request charges nothing, adds nothing and shows the first failing requirement with its required and current value, for example "Search rank 1 needed, you have none".
+rule When the current job favours the skill, skip the career-level and prerequisite checks and let any guild master of the skill's career line teach it. The fee, the known-skill check and the free-slot check still apply. Sailing Era choice: favoured learning keeps the listed fee; the historical favoured fee is unrecorded.
+rule Sail Handling, Accounts and Gunnery have no teacher: a guild master offers them only when the current job favours them.
+rule Prerequisite checks use real rank. Sailing Era choice: boosts never satisfy a prerequisite.
+rule Sailing Era uses the current Japanese list in the skill companions as the learning requirements. The 2012 diagrams and conflicting English values stay in the tree companion as history and open questions.
+rule A free slot means fewer learned active skills than the character's skill capacity. This artifact tests the starting capacity of 12; server.progression.skill-slot-capacity owns how capacity grows.
+rule Learning a skill never removes or changes another skill. Language skills follow server.progression.language-access.
+data Skill tree = artifacts.c.skills/artifact.00146.server.progression.learn-skill.skill-tree.txt | current adventure, trade and battle trees, unlocks by parent, 2012 diagrams and conflicts
+data Per-skill requirements = artifacts.c.skills/artifact.00694.shared.catalog.skills.resource-index.txt | each skill file's "Japanese skill list" block holds levels, prerequisites, favoured and expert jobs and teachers
+data Evidence 1 = resources.general/nojoy/skill.txt / skill.id=2365, acquire_cost,description,acquire_requirement
+ref [1] artifacts.c.skills/artifact.00694.shared.catalog.skills.skill.nojoy.txt | Skills (Nojoy / skill) / skill.id=2365, acquire_cost,description,acquire_requirement
+ref [2] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, header notes and rows Recognition, Navigation, Sail Handling, Accounts, Gunnery
+ref [3] resources.fandom/pages/Intermediate-Merchant.txt | EN wiki revision 117658, lecture "Regarding jobs and skills", Favored Skills and Expert Skills
+ref [4] resources.jp/wiki/Skill.txt | JP wiki Skill, snapshot 2026-11-26, #capacity first item
+ref [5] resources.jp/media/20121116182225-13ca3bbe-adventure.gif | JP wiki Skill/Adventure attachment, Wayback 2012-11-16
+ref [6] resources.jp/media/20121124132402-3165b021-soldier.gif | JP wiki Skill/Soldier attachment, Wayback 2012-11-24
+ref [7] resources.jp/media/20121124135616-0e80f802-merchant.gif | JP wiki Skill/Merchant attachment, Wayback 2012-11-24
+ref [8] artifacts.c.skills/artifact.00694.shared.catalog.skills.alchemy.txt | English skill costs, levels and effects / Prerequisite skills; Japanese skill list / Prerequisite skills
+test LearnSkill_should_charge_1000_when_portuguese_is_learned
+test LearnSkill_should_preserve_wallet_when_skill_is_already_known
+test LearnSkill_should_reject_recognition_when_search_is_not_learned
+test LearnSkill_should_accept_recognition_when_search_is_rank_1
+test LearnSkill_should_reject_recognition_when_adventure_level_is_2
+test LearnSkill_should_accept_recognition_when_adventure_level_is_3
+test LearnSkill_should_reject_navigation_when_sail_handling_is_rank_2_and_surveying_is_rank_1
+test LearnSkill_should_reject_navigation_when_sail_handling_is_rank_3_and_surveying_is_not_learned
+test LearnSkill_should_accept_navigation_when_sail_handling_is_rank_3_and_surveying_is_rank_1
+test LearnSkill_should_reject_prerequisite_when_boost_raises_search_from_0_to_1
+test LearnSkill_should_skip_level_and_prerequisite_checks_when_current_job_favours_skill
+test LearnSkill_should_offer_fishing_at_merchant_guild_when_current_job_is_chef
+test LearnSkill_should_hide_sail_handling_when_current_job_does_not_favour_it
+test LearnSkill_should_offer_sail_handling_at_adventurer_guild_when_current_job_favours_it
+test LearnSkill_should_reject_thirteenth_skill_when_capacity_is_12
+test LearnSkill_should_show_required_and_current_rank_when_prerequisite_fails
+test LearnSkill_should_start_with_body_language_when_character_is_created
+open Nine 2012 diagram edges differ from the current list (see the tree companion conflicts). Confirm whether these were game changes or diagram errors before a historical mode uses them.
+open Alchemy: the current Japanese list needs Casting 2 only; the Korean and English records add Theology 5. Choose one requirement for Sailing Era.
+open The English wiki block conflicts with the Japanese list for 36 skills, mostly on maximum rank (see the tree companion). English learning fees are recorded in 132 skill files only; fees for the rest are unknown.
+open The historical fee for learning a favoured skill at a guild master is unrecorded.
+open Bow Attack has no recorded maximum rank or vigor in the Japanese list.
+open Teacher names in the skill companions are machine-translated. Match them to English client NPC records before binding teachers in the world.

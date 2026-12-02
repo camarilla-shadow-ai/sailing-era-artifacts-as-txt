@@ -1,0 +1,45 @@
+title Battle Campaign (BC): protected combat
+status undone
+depends server.combat.loot-settlement
+identity 00190 server.competition.battle-campaign
+term BC = Battle Campaign, an instanced naval PvP event
+fact The US client campaign guide describes a designated PvP battlefield without increased notoriety or national hostility. Sailors can be lost, but ship parts and character equipment do not suffer ordinary durability wear. Activating their special effects can reduce durability in that source edition. [1]
+fact The official guide excludes plunder and battle-fame loss on defeat. The JP wiki records sailor-equipment protection from the 2020-04-07 update. [2] [3]
+rule Tag admitted ships with the campaign instance. Within it settle simulated combat without increasing notoriety or national hostility.
+rule Sailing Era choice: while admitted to BC, suppress all durability loss on ship parts and character equipment, including loss from activated special effects. This deliberately extends the US client protection. Do not repair existing damage or convert suppressed wear into deferred damage on exit.
+rule Apply the same zero-wear policy to sailor equipment. This protects equipment durability, not the sailor count.
+rule Set the BC encounter loot profile to no plunder and suppress battle-fame loss on defeat. No cargo, ducats or owned items transfer to opponents.
+rule Preserve explicitly consumed charges and sailor losses. Equipment protection does not prevent battle damage to current hull hit points or defeat.
+rule Remove the campaign exemption on exit. Subsequent combat uses the ordinary combat rules; no BC equipment wear is applied retroactively.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 45
+data Group = artifacts.m.battle-campaign | Core content priority | Current coverage: protected combat, transport, lobby, options, five playable map specifications, scoring, records, rewards, menus and campaign closing
+data Related = artifacts.m.battle-campaign/artifact.00375.server.competition.campaign-side.txt | Transport side binding and mercenary side changes
+data Match restoration = artifacts.m.battle-campaign/artifact.00504.server.bc.match.txt | Operation-entry hull maximum restored on result or abandonment; equipment is never repaired by the protection rule
+data Protection example = Ship part durability 40 and character equipment durability 25 remain 40 and 25 after BC attacks, defeat and activated item effects; existing damage remains unchanged
+data Consumption example = An explicit effect charge changes from 3 to 2 and sailors from 100 to 95 when those costs are applied; equipment durability remains unchanged
+data Additional protection = no plunder; no battle-fame loss; sailor equipment wear 0, including activated effects as a project choice | JP source change date 2020-04-07
+data Owner shared.bc.battlefields = artifacts.m.battle-campaign/artifact.00500.shared.bc.battlefields.txt
+data Owner server.bc.transport = artifacts.m.battle-campaign/artifact.00501.server.bc.transport.txt
+data Owner server.bc.mission-lobby = artifacts.m.battle-campaign/artifact.00502.server.bc.mission-lobby.txt
+data Owner server.bc.mission-options = artifacts.m.battle-campaign/artifact.00503.server.bc.mission-options.txt
+data Owner server.bc.match = artifacts.m.battle-campaign/artifact.00504.server.bc.match.txt
+data Owner server.bc.personal-records = artifacts.m.battle-campaign/artifact.00505.server.bc.personal-records.txt
+data Owner server.bc.rewards = artifacts.m.battle-campaign/artifact.00506.server.bc.rewards.txt
+data Owner client.bc.operation-board = artifacts.m.battle-campaign/artifact.00507.client.bc.operation-board.txt
+data Owner server.bc.campaign-results = artifacts.m.battle-campaign/artifact.00508.server.bc.campaign-results.txt
+data Owner shared.testing.battle-campaign = artifacts.a.acceptance-tests/artifact.00509.shared.testing.battle-campaign.txt
+ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 45
+ref [2] https://www.gamecity.ne.jp/dol/btlcamp/index.htm | defeat section; retrieved 2026-11-29
+ref [3] resources.jp/wiki/BattleCampaign.txt | page.title=BattleCampaign, FAQ durability question, sailor-equipment update 2020-04-07
+test BattleCampaign_should_preserve_notoriety_when_campaign_opponent_is_defeated
+test BattleCampaign_should_preserve_national_hostility_when_campaign_opponent_is_defeated
+test BattleCampaign_should_keep_part_40_and_equipment_25_when_attacks_or_defeat_would_cause_wear
+test BattleCampaign_should_keep_part_40_and_equipment_25_when_special_effects_are_activated
+test BattleCampaign_should_preserve_existing_damage_when_ship_enters_campaign
+test BattleCampaign_should_consume_one_charge_and_five_sailors_when_costs_apply_to_three_charges_and_one_hundred_sailors
+test BattleCampaign_should_apply_hull_hit_damage_and_allow_defeat_when_equipment_is_protected
+test BattleCampaign_should_restore_normal_rules_when_ship_leaves_battlefield
+test BattleCampaign_should_apply_no_deferred_equipment_wear_when_ship_leaves_campaign
+test BattleCampaign_should_preserve_cargo_ducats_items_and_fame_when_captain_is_defeated
+test BattleCampaign_should_preserve_sailor_equipment_durability_when_sailors_are_lost
+open Remaining fidelity gaps are scoped in the owning specs: original geometry, historical personal ranking formula, NPC consorts, High-speed Sailing, reward tables and regional influence settlement. All owners remain undone until implemented and tested.

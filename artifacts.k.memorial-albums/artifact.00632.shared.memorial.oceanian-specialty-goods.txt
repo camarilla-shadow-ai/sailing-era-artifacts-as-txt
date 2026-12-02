@@ -1,0 +1,47 @@
+title Memorial Album: Oceanian Specialty Goods
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00632 shared.memorial.oceanian-specialty-goods
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 7 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 113 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 307533 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 7 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:113
+data English client ID = 113
+data Description = A record of speciality Trade Goods dealt in Oceania.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = npc-market
+data Where and how = Kangaroo Meat: Pinjarra or Hobart. Macadamia Nuts: Kakadu, K'gari or Hawaii. Lemon Myrtle: K'gari. Teatree and Mimosa: Kakadu. Eucalyptus: Kakadu, K'gari or Pinjarra. Pink Diamonds: Pinjarra.
+data Report to = Duke Conde / (Marseille)
+data Reward = Ring of Southern Merchant / (Durability 50; Formality 20) / (Luxuries Trading +1) / (Medicine Trading +1) / (Accounts +2)
+data Reward item catalog = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.ring-of-southern-merchant.txt | Candidate selectors equipment 507701
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.k.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 7
+data Slot 01 = Kangaroo Meat | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.kangaroo-meat.txt | Client candidate selectors trade_good 1600072
+data Slot 02 = Macadamia Nuts | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.macadamia-nuts.txt | Client candidate selectors trade_good 1600183
+data Slot 03 = Lemon Myrtle | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.lemon-myrtle.txt | Client candidate selectors trade_good 1600184
+data Slot 04 = Teatree | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.tea-tree.txt | Client candidate selectors trade_good 1600287
+data Slot 05 = Mimosa | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.mimosa.txt | Client candidate selectors trade_good 1600360
+data Slot 06 = Eucalyptus | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.eucalyptus.txt | Client candidate selectors trade_good 1600427
+data Slot 07 = Pink Diamonds | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.pink-diamonds.txt | Client candidate selectors trade_good 1600625
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 307533 | Required entries 7 | Reward NPC 18929 | Reward item 308537
+data Korean item IDs = 2979, 2963, 2960, 2962, 2966, 2964, 2978
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+ref [1] resources.jp/wiki/MemorialAlbum__TradeItem1.txt | page.title=MemorialAlbum/TradeItem1, wikitext line 32; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 113; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=307533; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 307533
+ref [4] artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum113_should_display_7_required_slots_when_selected
+test MemorialAlbum113_should_remain_incomplete_when_only_6_distinct_slots_have_qualifying_credit
+test MemorialAlbum113_should_offer_named_reward_when_all_7_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum113_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum113_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

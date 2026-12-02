@@ -1,0 +1,47 @@
+title FS parts, materials and suppliers
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00304 shared.catalog.fs-parts
+fact The Korean Nojoy shipmaterial table contains 270 records. [1]
+rule For one yard operation list eligible materials, improvement ranges and optional skills by hull, mode and rank. Keep ranges and unknown values intact.
+rule Processed rope 8768 has a range, so a preview must show both endpoints.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule This group (items-fs-parts) owns every FS part item: sails, gun ports, cabins and rooms, rigging, masts, oars, holds, panelings, hulls and the shipyard materials used to install ship skills. FS part items moved here from the inventory catalog (artifact 00698) keep their client records. Decided 2026-12-01.
+rule Each FS part file ends with an Acquisition routes section. Its routes are the craft links of the production book, the English client recipe name, the English wiki acquisition text and the Sailing Era FS supplier offer. Its class is Craftable, Shop purchase, Reward or drop only, Unobtainable in the English edition, Recipe named (route not established) or No game route established, with "Sailing Era supplier offer present" added when a supplier offer exists for a part that is not craftable.
+rule Edition policy for part stats: English values apply. A DOL ShipMaker value (Chinese edition) fills a stat only where no English or Japanese source gives one, and every fill names its planner row. Parts without a supplier component line get a Part effects section from the English wiki iteminfo, or from the planner as a tagged gap fill. Differences where both sides have values stay English and are listed as edition checks. Decided 2026-12-01.
+rule Reward or drop only parts never get a Sailing Era supplier offer, so shipwreck, Ganador, event and award players can sell them to other players. Their component section is titled Component effects without supplier offer. The 12 parts are Small, Medium and Large Storm Sail, the seven national Reinforced Hulls, Special Large 2-decked Hull and Custom Large 2 decked Row Boat. Large and Medium Storm Sail drop in shipwrecks and Ganador; Large Storm Sail is also sold for gold by the San Francisco Gold Ingot Assessor (Gold Rush). Small Storm Sail is a researcher award. A build or recipe that names one needs the player to bring it. Decided 2026-12-01.
+rule The planner rows Country Military Paneling and Country Military Phantom Paneling are aggregates for each nation's own military paneling; the nation files carry the values.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.general/nojoy/shipmaterial.txt / Korean Nojoy, shipmaterial, all rows, key=id, 270 records, native IDs 8633 to 3747652
+data Evidence 2 = resources.general/nojoy/shipskill.txt / Korean Nojoy, shipskill, all rows, key=id, 87 records, native IDs 14099 to 3595645
+data Evidence 3 = resources.general/source.03.05-respanels.d458d4f2c5bf.txt / 40 keyed entries, 022001600 Nocturnal Metal Paneling, string ID retained
+data Evidence 4 = fs_build.csv / CP932, submitted build ID 1853, C.W. Morgan, sail and gun port
+data Part artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.shipmaterial.nojoy.txt = Shipmaterial (Nojoy / shipmaterial)  |  270 records  |  8633 A flat-blade miniature through 3747652 Special order cast metal materials(The white moon)
+data Part artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.shipbuilding-parts-and-suppliers.source-comparisons.txt = Shipbuilding parts and suppliers (Research / fs-part-acquisition-jp)  |  191 records  |  Hull / 1 through It's a general purpose type(Craftsman) / 191
+data Part artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.ship-armaments.ship-mechanics.txt = Ship armaments (Ship mechanics / resarmaments)  |  85 records  |  022000560 through [unnamed source entry]
+data Part artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.hull-panels.ship-mechanics.txt = Hull panels (Ship mechanics / respanels)  |  40 records  |  022001600 through [unnamed source entry]
+data Part artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.sails.ship-mechanics.txt = Sails (Ship mechanics / ressails)  |  29 records  |  022000213 through [unnamed source entry]
+data Part artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.section.ship-mechanics.txt = Section (Ship mechanics / section)  |  189 records  |  freestyle through b95ad5ac
+data Part artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.shipmaterial.ship-mechanics.txt = Shipmaterial (Ship mechanics / shipmaterial)  |  270 records  |  8633 through 3747652
+data Part artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.hull-panels.ship-planner.txt = Hull panels (Ship planner / respanels)  |  40 records  |  022001600 through [unnamed source entry]
+data Part artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.ship-armaments.ship-planner.txt = Ship armaments (Ship planner / resarmaments)  |  85 records  |  022000560 through [unnamed source entry]
+data Supplier terms = Every component with an authored FS supplier offer is sold by all FS port suppliers, one unit per purchase. Those offers have zero personal investment and zero development requirements. Prices are in earned ducats. Memorial Album identity-only companions establish no additional supplier offers; their acquisition routes belong to the referring album.
+data Stat changes = A range lists its minimum and maximum signed gains. A single number is fixed. Unlisted stats have zero change.
+data Planner source = https://maker.dolshipmaker.vip/api/parts (227 parts), https://maker.dolshipmaker.vip/api/panelings (118 panelings), https://maker.dolshipmaker.vip/api/hulls (46 hulls); DOL ShipMaker captured 2026-12-01; 389 planner rows matched to part files
+data Planner gap fills = 27 supplier component lines (the national military and military wooden panelings, the seven national Reinforced Hulls, Large Argo Hull, Special Gunpowder and Special Rudder) and 106 Part effects sections; 27 Part effects sections come from the English wiki
+data Edition checks = Marshal's metal panelings: English client x1.48 durability, x1.02 sail; planner x1.25, x1.08. Phantom and Phantom Steel panelings: English x1.41, x0.96; planner x1.4, x0.95. Commander's wooden panelings: English x1.11; planner x1.1. Large 2-decked Hull: English durability 40 to 60; planner 60 to 80. Augmented Sailor's Cabin, Augmented Stern Deck, Custom Rope, Improved Moon Sail, Improved Sailor's Cabin and Shipside Tank list fewer or other stats in the English wiki than in the planner. English values apply to all of them.
+data Acquisition classes = Craftable 131; Shop purchase 33; Reward or drop only 12; Unobtainable in the English edition 23; Recipe named, route not established 20; No game route established 164
+data Supplier decision = The 12 reward or drop only parts lost their Sailing Era supplier offer on 2026-12-01. The 30 shop parts keep theirs: the game sells them in craft shops anyway.
+data Resource index artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.resource-index.txt = 393 named and source files in alphabetical order
+data Native crafting item directory = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.crafting-item-index.txt
+data Crafting ingredient and product routes = artifacts.i.production/artifact.00313.shared.catalog.production-book.item-index.txt
+ref [1] artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.shipmaterial.nojoy.txt | Shipmaterial (Nojoy / shipmaterial) / Korean Nojoy, shipmaterial, all rows, key=id, 270 records, native IDs 8633 to 3747652
+ref [2] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.nojoy.txt | Ship skills (Nojoy / shipskill) / Korean Nojoy, shipskill, all rows, key=id, 87 records, native IDs 14099 to 3595645
+ref [3] artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.hull-panels.ship-planner.txt | Hull panels (Ship planner / respanels) / 40 keyed entries, 022001600 Nocturnal Metal Paneling, string ID retained
+ref [4] artifacts.p.research/artifact.00436.shared.catalog.annex-record.txt | Submitted ship builds (GVDB) / CP932, submitted build ID 1853, C.W. Morgan, sail and gun port
+test FsParts_should_return_range_when_improvement_is_variable
+test FsParts_should_report_reward_or_drop_only_when_part_has_no_craft_or_shop_route
+test FsParts_should_keep_english_effects_when_planner_lists_different_values
+test FsParts_should_use_tagged_planner_effects_when_no_english_or_japanese_stat_exists
+test FsParts_should_apply_english_paneling_multipliers_when_client_description_differs_from_planner
+test FsParts_should_list_no_supplier_offer_when_part_is_reward_or_drop_only

@@ -1,0 +1,50 @@
+title Refit capacity
+status undone
+depends server.shipyard.take-delivery
+identity 00120 server.shipyard.refit-capacity
+fact The shipwright can change rigging and the allocation between cabin, guns and hold for a fee. [1]
+rule Accept a quoted reallocation only if the compartment total is conserved, dimensions remain within hull limits and existing load, guns and crew still fit. Debit the fee and persist new capacities together.
+rule Use the source hull ranges for cabin, guns and total capacity. At FS construction or improvement, allow the documented five percentage points beyond the effective shipbuilding-rank range. For each excess point preview the two sail penalties of five and the applicable rowing and wave penalties of one. Keep refit redistribution and net total-volume change separate.
+rule Accumulate a new penalty only when the FS operation changes total volume to a value outside the safe range. Returning to the safe range keeps the prior penalties until FS initialization.
+rule Apply the planner bounds to all published hulls. Cabin minimum is max(floor(1.2 times required crew), floor(0.5 times base cabin)). Cabin maximum is floor(1.5 times base cabin). Gun bounds are floor(0.5 times base guns) to floor(1.5 times base guns). Cargo is the conserved remainder. Reject a negative compartment. The ordinary redistribution fee is max(1,floor(base price times 0.01)).
+rule Total capacity moved away from the hull's base total also changes turn. Look up the ship's base turn in the turn penalty table and add the value of the band the new total falls in. The preview shows it with the sail, rowing and wave penalties, and it is accumulated and kept like them. Base turn below 5 has no turn penalty. Base turn 5 to 15 follows the English planner (thresholds on floor(factor x base total)). Base turn 16 to 23 has no English value and uses the DOL ShipMaker table (Chinese edition) as a tagged gap fill; its percent is the change of total capacity from the base total, truncated toward zero, and the table edges at -25% and +25% extend beyond. Base turns 5 to 15 agree in both planners. Decided 2026-12-01.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/Ship__Shipbuilding.txt / page.title=Ship/Shipbuilding, #b95ad5ac
+data Evidence 2 = resources.jp/wiki/Ship__FreeStyle.txt / page.title=Ship/FreeStyle, #TuneUp
+data Evidence 3 = resources.jp/wiki/Ship__Shipbuilding.txt / page.title=Ship/Shipbuilding, #f031c368
+data Evidence 5 = resources.general/source.03.08-storeresolve.899ef88d6d07.txt / get_cabin_ranges, get_cannon_ranges and get_hold_ranges
+data Evidence 6 = https://maker.dolshipmaker.vip/api/punish / DOL ShipMaker punish table, base turn 5 to 23, change -25% to +25%, captured 2026-12-01
+data Turn penalty base turn 5 = above floor(1.02 x base) -1 | otherwise 0 | Source English planner calculate_penalty
+data Turn penalty base turn 6 = above floor(1.02 x base) -1 | otherwise 0 | Source English planner calculate_penalty
+data Turn penalty base turn 7 = above floor(1.02 x base) -1 | above floor(0.76 x base) 0 | otherwise +1 | Source English planner calculate_penalty
+data Turn penalty base turn 8 = above floor(1.02 x base) -1 | above floor(0.78 x base) 0 | otherwise +1 | Source English planner calculate_penalty
+data Turn penalty base turn 9 = above floor(1.02 x base) -1 | above floor(0.82 x base) 0 | otherwise +1 | Source English planner calculate_penalty
+data Turn penalty base turn 10 = above floor(1.24 x base) -2 | above floor(1.02 x base) -1 | above floor(0.82 x base) 0 | otherwise +1 | Source English planner calculate_penalty
+data Turn penalty base turn 11 = above floor(1.22 x base) -2 | above floor(1.02 x base) -1 | above floor(0.84 x base) 0 | otherwise +1 | Source English planner calculate_penalty
+data Turn penalty base turn 12 = above floor(1.20 x base) -2 | above floor(1.02 x base) -1 | above floor(0.86 x base) 0 | otherwise +1 | Source English planner calculate_penalty
+data Turn penalty base turn 13 = above floor(1.18 x base) -2 | above floor(1.02 x base) -1 | above floor(0.86 x base) 0 | otherwise +1 | Source English planner calculate_penalty
+data Turn penalty base turn 14 = above floor(1.16 x base) -2 | above floor(1.02 x base) -1 | above floor(0.88 x base) 0 | above floor(0.76 x base) +1 | otherwise +2 | Source English planner calculate_penalty
+data Turn penalty base turn 15 = above floor(1.16 x base) -2 | above floor(1.02 x base) -1 | above floor(0.88 x base) 0 | above floor(0.78 x base) +1 | otherwise +2 | Source English planner calculate_penalty
+data Turn penalty base turn 16 = +14% and above -2 | +2% to +13% -1 | -10% to +1% 0 | -22% to -11% +1 | -23% and below +2 | Source DOL ShipMaker punish table, gap fill (Chinese edition)
+data Turn penalty base turn 17 = +14% and above -2 | +2% to +13% -1 | -10% to +1% 0 | -22% to -11% +1 | -23% and below +2 | Source DOL ShipMaker punish table, gap fill (Chinese edition)
+data Turn penalty base turn 18 = +14% and above -2 | +2% to +13% -1 | -10% to +1% 0 | -22% to -11% +1 | -23% and below +2 | Source DOL ShipMaker punish table, gap fill (Chinese edition)
+data Turn penalty base turn 19 = +14% and above -2 | +2% to +13% -1 | -10% to +1% 0 | -22% to -11% +1 | -23% and below +2 | Source DOL ShipMaker punish table, gap fill (Chinese edition)
+data Turn penalty base turn 20 = +14% and above -2 | +2% to +13% -1 | -10% to +1% 0 | -22% to -11% +1 | -23% and below +2 | Source DOL ShipMaker punish table, gap fill (Chinese edition)
+data Turn penalty base turn 21 = +14% and above -2 | +2% to +13% -1 | -10% to +1% 0 | -22% to -11% +1 | -23% and below +2 | Source DOL ShipMaker punish table, gap fill (Chinese edition)
+data Turn penalty base turn 22 = +13% and above -2 | +2% to +12% -1 | -10% to +1% 0 | -21% to -11% +1 | -22% and below +2 | Source DOL ShipMaker punish table, gap fill (Chinese edition) | the planner row shows 0 at -16% between +1 cells; read as +1
+data Turn penalty base turn 23 = +12% and above -2 | +2% to +11% -1 | -10% to +1% 0 | -20% to -11% +1 | -21% and below +2 | Source DOL ShipMaker punish table, gap fill (Chinese edition)
+data Resource artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-freestyle-source-notes.txt = Japanese wiki / Ship/FreeStyle
+data Resource artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-shipbuilding-source-notes.txt = Japanese wiki / Ship/Shipbuilding
+ref [1] artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-shipbuilding-source-notes.txt | Japanese wiki / Ship/Shipbuilding / page.title=Ship/Shipbuilding, #b95ad5ac
+ref [2] artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-freestyle-source-notes.txt | Japanese wiki / Ship/FreeStyle / page.title=Ship/FreeStyle, #TuneUp
+ref [3] artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-shipbuilding-source-notes.txt | Japanese wiki / Ship/Shipbuilding / page.title=Ship/Shipbuilding, #f031c368
+ref [4] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, riding levels, size, performance, equipment slots and handling
+ref [5] map.txt | Source 22 / get_cabin_ranges, get_cannon_ranges and get_hold_ranges
+ref [6] https://maker.dolshipmaker.vip/api/punish | DOL ShipMaker punish table / base turn 5 to 23, Chinese edition
+test RefitCapacity_should_increase_hold_when_other_compartment_releases_equal_space
+test RefitCapacity_should_reject_refit_when_loaded_goods_would_overflow
+test RefitCapacity_should_preserve_fee_when_total_changes
+test RefitCapacity_should_show_five_sail_penalty_when_one_point_beyond_safe_volume
+test RefitCapacity_should_avoid_repeat_penalty_when_oversize_volume_is_unchanged
+test RefitCapacity_should_lower_turn_by_one_when_total_capacity_rises_above_102_percent_of_base
+test RefitCapacity_should_use_planner_turn_table_when_base_turn_is_above_15

@@ -1,0 +1,46 @@
+title Memorial Album: Holy Creatures of Legend
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00524 shared.memorial.holy-creatures-of-legend
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 5 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 5 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 24778 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 5 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:5
+data English client ID = 5
+data Description = A record of crests bearing motifs of legendary holy creatures. Can be taken from strong fleets.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = npc-plunder
+data Where and how = Obtain the five crest variants from NPC fleets. Use the linked fleet plunder index to distinguish rare fleet formations and direct plunder from battle rewards.
+data Report to = Admiral Dias / (Lisbon)
+data Reward = Bahamut / (6/5/5/7)
+data Reward item catalog = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.bahamut.txt | Candidate selectors figurehead 1002204
+data Figurehead reward values = The Japanese row gives a four-number sequence without labels. Its field ordering is not established by that row; do not assign these numbers to runtime attributes without the fitting record.
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.k.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 5
+data Slot 01 = Dragon Crest | Kind Ship crest | Item catalog artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.dragon-crest.txt | Client candidate selectors emblem 1100016
+data Slot 02 = Pegasus Crest | Kind Ship crest | Item catalog artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.pegasus-crest.txt | Client candidate selectors emblem 1100017
+data Slot 03 = Lion Crest | Kind Ship crest | Item catalog artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.lion-crest.txt | Client candidate selectors emblem 1100023
+data Slot 04 = Phoenix Crest | Kind Ship crest | Item catalog artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.phoenix-crest.txt | Client candidate selectors emblem 1100034
+data Slot 05 = Unicorn Crest | Kind Ship crest | Item catalog artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.unicorn-crest.txt | Client candidate selectors emblem 1100036
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 24778 | Required entries 5 | Reward NPC 18870 | Reward item 9187
+data Korean item IDs = 9331, 9301, 9349, 9319, 9332
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+ref [1] resources.jp/wiki/MemorialAlbum__Item2.txt | page.title=MemorialAlbum/Item2, wikitext line 43; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 5; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=24778; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24778
+ref [4] artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum005_should_display_5_required_slots_when_selected
+test MemorialAlbum005_should_remain_incomplete_when_only_4_distinct_slots_have_qualifying_credit
+test MemorialAlbum005_should_offer_named_reward_when_all_5_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum005_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum005_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

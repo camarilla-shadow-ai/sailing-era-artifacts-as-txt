@@ -1,0 +1,26 @@
+title Compact battle salvage
+status undone
+depends server.ganador.boss-roster, server.storage.unit-of-work
+identity 00489 server.ganador.battle-rewards
+fact The Ganador account records damaged sails, cannons and armour as battle salvage. [1]
+rule Preview a fixed salvage payout per surviving participant. On the server-confirmed win, credit the displayed material to each player captain still participating and afloat at victory, including a victory secured by friendly support. Record the award with the operation ID and captain ID in the same transaction as the inventory credit. Replaying the result returns the recorded award.
+rule A withdrawal, defeat or escort kill grants zero compact battle salvage. The compact offers use only this pool. Urgent operations and Boss Rush retain their own offer and settlement rules.
+data Begin = Sailing Era guaranteed rewards per eligible captain  |  Records 8
+data Santa Cruz = 5 Broken Armour
+data Hayreddin = 5 Ripped Sails
+data Francis Drake = 5 Broken Cannon
+data Leviathan = 1 Ripped Sails
+data Burning Leviathan = 1 Ripped Sails
+data Frozen Leviathan = 1 Ripped Sails
+data Cetus = 1 Ripped Sails
+data Azure Cetus = 1 Ripped Sails
+data End = Sailing Era guaranteed rewards per eligible captain
+ref [1] artifacts.m.ganador/artifact.00397.server.competition.boss-rush.ganador-source-notes.txt | Ganador, offensive section #pc48694a, damaged equipment after battle
+test GanadorSalvage_should_credit_five_ripped_sails_when_hayreddin_falls
+test GanadorSalvage_should_credit_one_ripped_sail_when_basin_leviathan_falls
+test GanadorSalvage_should_credit_one_sail_per_survivor_when_each_of_five_beast_offers_is_won
+test GanadorSalvage_should_keep_five_cannons_when_drake_victory_is_replayed
+test GanadorSalvage_should_award_zero_when_captain_withdraws_after_escort_kill
+test GanadorSalvage_should_reward_only_surviving_participant_when_fleetmate_sinks
+test GanadorSalvage_should_award_zero_when_party_is_defeated
+test GanadorSalvage_should_pay_only_eligible_players_when_companion_lands_winning_hit

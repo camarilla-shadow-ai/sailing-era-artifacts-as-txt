@@ -1,0 +1,13 @@
+title Tavern report
+status undone
+depends server.quest.discovery-report, server.port.tavern-service
+identity 00246 server.quest.tavern-report
+fact A tavern hostess can report an eligible completed quest taken in another port. Company immigration quests use a different official. [1]
+rule With an eligible hostess, offer remote reporting only for completed eligible quests from another port. Settle through the same quest receipt as the guild. Route company immigration reports to the company office.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/Bar.txt / page.title=Bar, #Barmaids
+data Resource artifacts.j.quests/artifact.00246.server.quest.tavern-report.bar-source-notes.txt = Japanese wiki / Bar
+ref [1] artifacts.j.quests/artifact.00246.server.quest.tavern-report.bar-source-notes.txt | Japanese wiki / Bar / page.title=Bar, #Barmaids
+test TavernReport_should_accept_report_when_quest_origin_is_another_port
+test TavernReport_should_refuse_report_when_in_origin_port
+test TavernReport_should_prevent_second_reward_when_guild_was_paid

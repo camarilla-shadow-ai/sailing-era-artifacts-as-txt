@@ -1,0 +1,58 @@
+title Skill slot capacity
+status undone
+depends server.progression.learn-skill, server.progression.level-cap, server.crew.hire-aide, server.quest.imperial-order
+identity 00702 server.progression.skill-slot-capacity
+term skill slot = room for one learned, usable skill; a stored skill book does not use one
+term total level = adventure level + trade level + battle level
+term slot grant = a permanent, once-per-character addition to skill capacity from a named source
+fact A new character has 12 skill slots at total level 1. [1][2]
+fact Slots grow with total level: below 30, 12 + total / 2; from 30 to 49, 21 + total / 5; from 50, 26 + total / 10, rounded down. This gives 26 at total 29, 27 at 30, 31 at 50, 44 at 180, 45 at 190 and 47 at 210. [1][2]
+fact Each employed aide adds 1 slot, at most 5. Imperial orders unlock them: the Latin America east-coast permission allows 4 and the East Asia permission 1 more. Dismissing an aide removes no slot. [1]
+fact Level and aide slots together stop at 50; total level 200 with five aides gives 50, not 51. [1]
+fact The Skill Training Request adds 3 slots once per character. Japan sold it for Voyager Points from 2012 and later for Delfin Navigation Coins; the English item text says "a 3 slot increase", can be used only once and was unobtainable in play. [1][3][2]
+fact The St. Petersburg scholar adds 1 slot (Gran Atlas accounts, from 2014-04-01). [1][2]
+fact Account stage bonuses add 1 slot each after 900, 1080, 1980 and 2160 cumulative active days. [1]
+fact Skill bestowal adds 1 slot the first time a character receives a bestowed skill (from 2017-08-29). [1][2]
+fact Prince Henrique's Crest in Sagres adds 1 slot at battle level 91 after the battle cap is raised to 95 (2021-08-03), and another at battle level 96 after the cap is raised to 97 (2025-03-18, count unverified). [1][4]
+fact The paid Skill Notes service holds up to 5 more skills outside the limit and gives those skills 20 percent more proficiency; Japan charged 500 yen plus tax per 30 days. [1][5]
+fact With every source a Japanese character can keep 66 skills usable. [1]
+rule Capacity = level slots + aide slots, together at most 50, plus every slot grant the character has claimed.
+rule Level slots follow the formula above from the current total level. A level rise adds slots at once.
+rule Aide slots = the highest number of aides the character has employed, limited to 4 with the Latin America east-coast permission and 5 with the East Asia permission as well. Dismissing an aide never lowers them.
+rule Each slot grant has a stable grant ID, a source and an amount. A character claims each grant ID once; a repeated award adds nothing. Grants survive job changes, aide dismissal and relogging.
+rule Retained grants: St. Petersburg scholar +1 for every character, first skill bestowal +1, battle level 91 after the 95 cap release +1, and battle level 96 after the 97 cap release +1.
+rule Sailing Era choice: no skill capacity is sold. The Skill Training Request +3 and account-age stage bonuses +4 are not used; capacity comes from gameplay grants earned through quests and new Memorial Album prizes. Skill Notes stay as five note places outside this limit, unlocked by a shipwreck find (server.progression.skill-notes).
+rule When capacity falls below the number of learned skills, keep every skill and block new learning until capacity is higher again.
+rule Show capacity with its parts: level, aides, each claimed grant and learned skills.
+data Level slot table = total 1: 12 | 10: 17 | 20: 22 | 29: 26 | 30: 27 | 40: 29 | 49: 30 | 50: 31 | 100: 36 | 150: 41 | 180: 44 | 190: 45 | 200: 46 | 210: 47 | 240: 50
+data Historical grant sources = Skill Training Request +3 (paid) | St. Petersburg scholar +1 | account stages +4 (account age) | first skill bestowal +1 | battle cap 95 at level 91 +1 | battle cap 97 at level 96 +1 (unverified) | Skill Notes +5 outside the limit (paid)
+data Planned Sailing Era grants = SE-SLOT-QUEST-1 +1 from a quest | SE-SLOT-ALBUM-1 +1 from a new Memorial Album prize | status planned, no content bound yet
+data Skill notes = artifacts.c.skills/artifact.00703.server.progression.skill-notes.txt | 5 places outside the limit, unlock SE-NOTES-WRECK-1 from a shipwreck
+ref [1] artifacts.c.skills/artifact.00332.server.progression.rank-training.skill-source-notes.txt | Japanese wiki / Skill / #capacity, #ne8dcfc7
+ref [2] resources.fandom/pages/Skills.txt | EN wiki revision 116078, Acquiring more skill slots and slot table
+ref [3] resources.fandom/pages/Skill-Training-Request.txt | EN wiki revision 106636, ItemInfo
+ref [4] artifacts.c.characters/artifact.00333.server.progression.level-cap.coverage.txt | Separate benefits
+ref [5] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.option-service.txt | option_service 5 = Skill Notes
+test SkillSlotCapacity_should_be_12_when_total_level_is_1
+test SkillSlotCapacity_should_be_26_when_total_level_is_29
+test SkillSlotCapacity_should_be_27_when_total_level_is_30
+test SkillSlotCapacity_should_be_30_when_total_level_is_49
+test SkillSlotCapacity_should_be_31_when_total_level_is_50
+test SkillSlotCapacity_should_be_44_when_total_level_is_180
+test SkillSlotCapacity_should_be_47_when_total_level_is_210
+test SkillSlotCapacity_should_be_49_when_total_level_is_180_with_five_aides
+test SkillSlotCapacity_should_be_50_when_total_level_is_200_with_five_aides
+test SkillSlotCapacity_should_count_4_aides_when_only_east_coast_permission_is_held
+test SkillSlotCapacity_should_keep_aide_slots_when_aide_is_dismissed
+test SkillSlotCapacity_should_add_grant_above_50_when_st_petersburg_scholar_is_visited
+test SkillSlotCapacity_should_add_1_once_when_same_grant_is_awarded_twice
+test SkillSlotCapacity_should_add_1_when_memorial_album_prize_grant_is_claimed
+test SkillSlotCapacity_should_reject_henrique_grant_when_battle_level_is_90
+test SkillSlotCapacity_should_add_henrique_grant_when_battle_level_is_91_after_95_cap_release
+test SkillSlotCapacity_should_keep_skills_and_block_learning_when_learned_count_exceeds_capacity
+test SkillSlotCapacity_should_show_level_aide_and_grant_parts_when_skill_window_opens
+test SkillSlotCapacity_should_not_count_noted_skills_when_learned_count_is_checked
+open How many gameplay grants replace the 7 slots from the Skill Training Request and account stages, and which quest and Memorial Album carry them. The two planned grants are a starting set.
+open Whether 50 slots are reachable without aides (level slots alone reach 50 only at total level 240) is unconfirmed historically.
+open The second Henrique slot at battle level 96 is unverified in the source.
+open The English level-slot table stops at 45 for total level 190 and above; confirm the English edition maximum.

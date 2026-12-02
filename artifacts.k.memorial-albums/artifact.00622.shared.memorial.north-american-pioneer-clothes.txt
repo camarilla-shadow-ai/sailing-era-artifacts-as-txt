@@ -1,0 +1,49 @@
+title Memorial Album: North American Pioneer Clothes
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00622 shared.memorial.north-american-pioneer-clothes
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 9 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 103 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 240976 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 9 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:103
+data English client ID = 103
+data Description = A record of clothes worn by North American pioneers.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = home-production,npc-purchase,land-battle,map-reward,shipwreck
+data Where and how = Shop offers require Adept of Ages (19th Century). Cowboy Clothes: home production with that title. Shirt and Denim Pants: San Francisco item shop. Gunslinger's Wear and Blouse: Tacoma item shop. Western Gloves: level-31 poachers near Tacoma/North America West Coast. Western Hat: level-35 plunderers near Tacoma or Whydah wreck. Western Boots: level-38 Jasper gang on North America West Coast or Whydah wreck. Western Jacket and Western Girl Outfit: Latin American outpost archive maps.
+data Report to = Brannan / (San Francisco)
+data Reward = North America Pioneer Clothes Sewing Book Vol.1
+data Reward item catalog = artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.north-america-pioneer-clothes-sewing-book-vol-1.txt | Candidate selectors item 1800415
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.k.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 9
+data Slot 01 = Cowboy Clothes | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.cowboy-clothes.txt | Client candidate selectors equipment 46600; equipment 46602; equipment 46603; equipment 46604; equipment 46605
+data Slot 02 = Shirt and Denim Pants | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.shirt-and-denim-pants.txt | Client candidate selectors equipment 53100; equipment 53101; equipment 53102; equipment 53103
+data Slot 03 = Gunslinger's Wear | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.gunslinger-s-wear.txt | Client candidate selectors equipment 53500; equipment 53501; equipment 53502; equipment 53503; equipment 53504; equipment 53505
+data Slot 04 = Gunslinger's Blouse | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.gunslinger-s-blouse.txt | Client candidate selectors equipment 53600; equipment 53601; equipment 53602; equipment 53603; equipment 53604; equipment 53605
+data Slot 05 = Western Gloves | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.western-gloves.txt | Client candidate selectors equipment 331000; equipment 331003; equipment 331004; equipment 331005
+data Slot 06 = Western Hat | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.western-hat.txt | Client candidate selectors equipment 144900; equipment 144902; equipment 144903; equipment 144904; equipment 144905
+data Slot 07 = Western Boots | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.western-boots.txt | Client candidate selectors equipment 242100; equipment 242102; equipment 242103; equipment 242104; equipment 242105
+data Slot 08 = Western Jacket (male) | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.western-jacket-male.txt | Client candidate selectors equipment 48400; equipment 48402; equipment 48403; equipment 48404; equipment 48405
+data Slot 09 = Western Girl Outfit (female) | Kind Personal equipment | Item catalog artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.western-girl-outfit-female.txt | Client candidate selectors equipment 48500; equipment 48502; equipment 48503; equipment 48504; equipment 48505
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 240976 | Required entries 9 | Reward NPC 241020 | Reward item 242964
+data Korean item IDs = 243333, 243358, 240993, 241389, 241163, 240968, 241488, 241224, 242852
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 115; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 103; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=240976; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 240976
+ref [4] artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum103_should_display_9_required_slots_when_selected
+test MemorialAlbum103_should_remain_incomplete_when_only_8_distinct_slots_have_qualifying_credit
+test MemorialAlbum103_should_offer_named_reward_when_all_9_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum103_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum103_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

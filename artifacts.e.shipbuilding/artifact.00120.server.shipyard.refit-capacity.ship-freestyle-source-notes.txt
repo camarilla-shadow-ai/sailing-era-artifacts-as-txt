@@ -1,0 +1,146 @@
+data Resource = Japanese wiki / Ship/FreeStyle
+data Parent = artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.txt
+data Begin = Japanese wiki / Ship/FreeStyle  |  Records 10
+data Section = Ship/FreeStyle
+data #freeze
+data Top of the hour>/>Ship>Ship>Special Shipbuilding(Free style shipbuilding)
+data Section = Special Shipbuilding(Free style shipbuilding) [#freestyle]
+data -&size(15){&color(red){This page is frozen for preservation. “Order of the Prince”The next custom-built ship is here>Ship/Custom Please use it. };};
+data #Contents
+data -Ship>Ship - Port of ship handling(Europe>Ship/Shop/Outside of Europe>Ship/Shop2) - Shipbuilding and repair>Ship/Shipbuilding Dock>Colony#dock - About the speed>Ship/ShipSpeed
+data -Data from the ship>Ship#data - A ship for adventure>Ship/Adventure Trade ships>Ship/Merchant Sea vessels>Ship/Soldier It's only data NPC It's a private boat>Ship#npc
+data -Ship Rebuild>Ship/Rebuild
+data -Special Shipbuilding(Free style)>Ship/FreeStyle - It's a performance enhancing material>Ship/FreeStyle/ShipParts/Performance The material items>Ship/FreeStyle/ShipParts • List of related cities>Ship/FreeStyle/Town Optional skills, ship-specific skills>Ship/FreeStyle/ShipSkill
+data --FS New and enhanced response tables
+data ---It's for adventure(Small>Ship/FreeStyle/AdventureS Medium size>Ship/FreeStyle/AdventureM - It's big>Ship/FreeStyle/AdventureL1(Clipper scooter>Ship/FreeStyle/AdventureL3)(East Asia>Ship/FreeStyle/AdventureL2))
+data ---It's for trade(Small>Ship/FreeStyle/MerchantS Medium size>Ship/FreeStyle/MerchantM - It's big>Ship/FreeStyle/MerchantL1(Clipper scooter>Ship/FreeStyle/MerchantL3)(East Asia>Ship/FreeStyle/MerchantL2))
+data ---For the Navy(Small>Ship/FreeStyle/SoldierS Medium size>Ship/FreeStyle/SoldierM - It's big>Ship/FreeStyle/SoldierL1(Jebec Kebec>Ship/FreeStyle/SoldierL3)(The boat>Ship/FreeStyle/SoldierL2))
+data -Ship Parts - Cannon>ShipItem/Cannon (Ordinary rounds, two rounds>ShipItem/Cannon/normal_double_shot Special warhead>ShipItem/Cannon/special_shot - Captain and tail gun>ShipItem/Cannon#SternCanon The world's greatest artists>ShipItem/Cannon2) Additional armour>ShipItem/Armor - The auxiliary sails>ShipItem/Sail Special Forces>ShipItem/Special The statue of the ship's captain>ShipItem/Figurehead The coat of arms>ShipItem/Arms
+data -The Age of Sailing DB Shipbuilding DB>https://gvdb.mydns.jp/db/module/ShipBuild/action/DefaultIndex - It's a shipbuilding simulator>gvdb:shipbuild_sim / FS It's a shipbuilding simulator>gvdb:ship_freestyle
+data -It's an old specialty ship(Joint building)>JointBuild
+data Section = The summary [#c9a30f46]
+data -At the shipyard“Special Shipbuilding”(Free style shipbuilding FS It's called shipbuilding)I'll have to choose, “Build Ship”and already have a ship“Reinforcement”I can do that.
+data :Build Ship|Build new ship using construction materials.  / The type of ships we can build, the types of vessels and cities(&Shipbuilding R)It depends. ~
+data It's not like a regular re-creation, The materials we use to build ships can enhance the performance of ships.
+data :Reinforcement|Using Shipbuilding Materials, Strengthen the ship you have.  / We've been able to improve our sailing performance, wave resistance, rotation and durability, You can choose your skills.
+data :Reinforced|Increase the number of times you can strengthen your ship. The number of times you can increase is different for each ship.  / The shipyard in the commercial settlement(RANK2)I can do it.
+data Section = Build Ship [#y200cc23]
+data -FS What's new?, It's the biggest 5 Shipbuilding Materials>Ship/FreeStyle/ShipParts to consume. The materials we can use to build ships, We've got the hull, main sails, cannons and troops 1 The military equipment 2 through 5 refit-capacity. ~
+data In the above, The hull, main sails and cannons 3 We need a minimum.
+data -The city and the ship's hull materials are combined to determine what kind of ships can be built.
+data -FS New Ship Types, So, what we're going to do is combine the materials that we use(☆1)From optional skills>Ship/FreeStyle/ShipSkill refit-capacity. The following: FS As well as reinforcement, The materials also enhance performance.
+data --*And then we're going to have a different kind of reinforcement process, “Armed Large Schooner”The type of vessel that appeared at the intersection can be determined when it's built. ~
+data The skill you gave is☆2 And we're going to have to fix the defects that weren't available if we didn't reinforce them, ☆1 It's now available.
+data -Of course it costs. Cost of rebuilding=The basic price of that kind of ship×Coefficient by material>Ship/Shipbuilding#t012452d×The coefficient of capacity increase and decrease>Ship/Shipbuilding#f031c368×0.6. ~
+data No, it's not FS The calculation is the same as building a new ship.
+data -And if you're going to build a new ship,, Depending on the type of ship, it may require city investment. And if you're going to build a new ship for sale,, You don't need to invest in cities.
+data Section = Reinforcement [#TuneUp]
+data -FS The reinforcement, It's the biggest 4 Shipbuilding Materials>Ship/FreeStyle/ShipParts to consume. The materials we can use to build ships, The main sails, cannons and artillery 1 The military equipment 2 through 4 refit-capacity. ~
+data In the above, At the very least 2 I need it, The combination is free.
+data -We need some investment in a city that's going to do reinforcements. The amount required varies by ship type. Some low-level vessels are uninvested.
+data -The skills needed to build ships R as if, Reinforcement1Every time+1. It's basically the same, The number of reinforcements 0→1 When (Normally, the requirements for new construction R)-4 So many things are set up to be, There are many other examples.
+data -The ship's performance, It's randomly reinforced to the extent that it's set to the materials we use. ~
+data It's a random thing to say 5 refit-capacity, So, what's this? 1 The numbers change with time.
+data --For example,, Reinforced Rope 2 refit-capacity, The endurance+40–+80 It's going to be reinforced. ~
+data If you want it,+60 I mean, you know, Sometimes+70 And sometimes they do, Get the baby out of here+50 It's just that, you know?. ~
+data But.., +40 - What?+80 You can't really pull it.
+data -The number of times a ship can be reinforced, On the ship details screen X/Y(The current number of reinforcements/Maximum number of times)It's written in the form. ~
+data The maximum number of times we can amplify, It's the biggest 10 It's a different kind of ship, Reinforced>#c787cc14 And that's not the end of it.
+data -The amplification frequency 1 We're building ships that need reinforcements R yet 1 It's going to increase. ~
+data It's already been reinforced to the maximum number of times, Special ship skills/We can start the payments again.
+data -It's a combination of certain types of ships and shipbuilding materials, 1 On the ship 2 Optional skills up to one>Ship/FreeStyle/ShipSkill refit-capacity. ~
+data And we're going to do that by combining this with the skills of a dedicated ship, It's the biggest 3 One OP It's possible to develop skills.
+data -It's going to cost you. Increased costs=The basic price of that kind of ship×Coefficient by material>Ship/Shipbuilding#t012452d×The coefficient of capacity increase and decrease>Ship/Shipbuilding#f031c368×0.15. ~
+data So you can use the materials to change the ship's texture, So, we're going to calculate the cost by that material from the next reinforcement.
+data -It's a great way to get back up to maximum strength that you lost during reinforcement.
+data (I mean,, When you want to restore the ship's maximum durability,, Reinforce, Initialize. )
+data -Increased performance chart:From the ship's information”It's an enhanced performance”You can see the list by pressing a button.
+data --Item name:X(Y)
+data ---X It's the properties of a ship+Repaired by equipped ship parts, Y And that's the correction value for reinforced shipbuilding. ~
+data And then you put a mouse on each item, and it's corrected Y You can see the inside of it.
+data PS3 In the case of, Check the ship's performance→We can verify this by checking the basic performance.
+data --The boost value:A/B(The upper limit:C)~
+data ---A And that's what we're going to do, The materials used for reinforcement can be negative.
+data ---B This is the maximum correction that can be drawn from current cruise ship skill.
+data ---C And that's the limit of ship-specific repairs, Type of enhanced performance limits for each class of vessel>#b135a70f It's defined by. ~
+data A / B / C through 3 So, if you're looking at the lower of these numbers, that's the real correction Y It's going to be.
+data --Examples of enhanced values:-1/2(The upper limit:9) So, what's the point?~
+data It's the maximum we can increase C That's the maximum 9 It is. That's what we can get out of our current cruise ship skills B as if+2. ~
+data But the actual reinforcement value is given A as if-1 So, you know what?, It's the basic functionality-1 is applied.
+data --The maximum capacity values that are displayed when reinforced are not reflected, Increased capacity of the shipyards, cannons and warehouses due to reinforcements is also counted as maximum(GM I got it). ~
+data So it could affect the speed of the ship. But the rotation changes and the increased penalty(The bottom)It doesn't seem to happen.
+data -Excess penalty due to capacity change
+data --FS Reinforcement FS When you create something new,, The shipbuilding rank±5%The total capacity can be changed, It'll be on the screen“The right range(And that's the same thing with our shipyards today%)”And if we increase the total capacity,, There's a penalty that reduces the ship's performance. ~
+data --And that's what we're going to see 4 Items. From the appropriate range 1%And as you go over it, the vertical and horizontal sails are going up-5, And that's what we're doing-1 One by one. ~
+data --Fore-and-aft sail, Square sail, The counter wave is negative from the amplification value, Only the rotation is negative of the ship's prime numbers. ~
+data --If you initialize it, the extra penalty will go away. ~
+data --Penalties occur every time the total capacity changes over and above the appropriate range. ~
+data If you're going the other way,, Even a ship with more capacity than its shipyard rank, If you don't change the capacity when reinforced, no penalty will occur.
+data --Examples 1:R20 The shipbuilders+25%And if you're going to make a new one,~
+data When we're new, The shipbuilding rank(20)%And we're changing the capacity, There's an extra penalty~
+data When the ship is reinforced+23%to, The same kind of penalties~
+data This ship R20 The shipbuilders+20%So we're going to change the capacity and increase it, Shipbuilding R20 refit-capacity, The penalties of the past will remain and the remaining performance will not recover. (And finally,, That's a lot better sailing performance than no penalty-40 It's going down, So the penalties accumulate. )
+data --Examples 2:R20 The capacity of the shipbuilder+20%Newly built, R18 And if the builders are to be reinforced,~
+data Reinforced ships+20%my, R18 Unless the builders change capacity when reinforced(Or, you know,±18%Only changes to the inside), There's no penalty
+data -Initiation of the project
+data --Initialize in shipyards, “The current number of reinforcements”as if 0 Back to.
+data --It's something that goes away when you initialize:All of them OP Skills, Enhanced performance(It's also the ones we put in when we built it)And the penalty is over, The maximum duration decreased, The total capacity increased(It can be changed when reinforced).
+data --It's something that doesn't go away when you initialize it:You know, you're good at navigating ships, Special ship skills, The materials of the ship, Painting sails and boats, The number of reinforcements and the required level of operation.
+data --For this specification, And if you're going to reinforce it again on the ship that initiated it,, We can no longer receive reinforced compensation from the hull materials.
+data --It's possible to initialize even if you don't have shipbuilding skills. It's free.
+data Section = Reinforced [#c787cc14]
+data -The ranking of pioneer shipyards 2 It's possible. We can increase the number of reinforcements we have.
+data -We've got to reinforce our shipbuilding skills R The fleet is capable of supporting(&color(RED){But the reinforcements are going to be done by those on board after reinforcement Lv And that's the only thing I can do};)&color(RED){←Be careful};
+data --The number of times you can increase it depends on the vessel.
+data ---So, for example, if you have a scanner,+2 I'll see you around. The first one 5 And then we'll go round and round 7 It'll be able to reinforce. I'd like to see the Royal Frigate+1 I'll see you around. The first one 5 And then we'll go round and round 6 times.
+data ---Calculation of reinforced cycles:The number of reinforcements=1+The ship's repair value*2-roundup(The maximum number of ships needed Lv/10) The ship's repair value=It's a small ship 1/It's a medium ship 2/It's a big ship 3 roundup as if“Cutting it down to a small number”……But.., It's the biggest 4 times
+data --We need a certain level of shipbuilding skills and settlement populations. And we're going to have a lot of fun with that R1/300 It's going to increase
+data ---So, for example, a large scanner 1 It's time to build ships R13/Population 2100 people, 2 The second round R14/2400 people
+data -And we're going to have to reinforce it every time+5 is applied.
+data --If it's a schooner, 24/12/0→29/12/0(Reinforced 1 The first time)→34/12/0(2 The first time)
+data -We can't return any reinforced ships. Once the required level of operation increases, and the number of reinforcements can be initiated, they do not change.
+data -It's going to cost you. The cost of reinforcement=The basic price of that kind of ship×The number of reinforcements×0.5. And that means every time you repeat the reinforcement, 1 The second round is half the base price, 2 The second round 1 Twice as much, 3 The second round 1.5 Twice as much……And the cost will go up. The increase in materials and capacity of ships will not affect the cost.
+data -If you reinforce it, you'll be more skilled at building ships.
+data -The reinforcement will end immediately after the command is executed. It's like building ships or regular reinforcements, You don't have to spend days at sea.
+data -I can reinforce it, Maximum performance limits for each type of ship>#b135a70f That doesn't change.
+data -The shipyard ranking for reinforcement is as follows:. (PB The information)
+data --It's a small ship 5+The number of reinforcements
+data --It's a medium ship 9+The number of reinforcements
+data --It's a big ship 13+The number of reinforcements
+data Section = This is the maximum performance type [#b135a70f]
+data |The class|Boating Experience|Durability|It's upright･Square sail|Rowing power|Turning|Wave resistance|Armour|The ship's room|The cannon room|Cargo hold|h
+data |BGCOLOR(#EEEEDD):SIZE(11):CENTER:|BGCOLOR(#EEEEDD):SIZE(11):RIGHT:|SIZE(11):RIGHT:|SIZE(11):RIGHT:|SIZE(11):RIGHT:|BGCOLOR(#FFEEEE):SIZE(11):RIGHT:|BGCOLOR(#FFEEEE):SIZE(11):RIGHT:|BGCOLOR(#FFEEEE):SIZE(11):RIGHT:|SIZE(11):RIGHT:|SIZE(11):RIGHT:|SIZE(11):RIGHT:|c
+data |Small 1|40|90|30|-|6|5|5|8|8|9|
+data |Small 2|80|130|50|9|10|9|9|16|16|17|
+data |Medium|120|170|70|13|14|13|13|24|24|25|
+data |Large 1|160|210|90|17|18|17|17|32|32|33|
+data |Large 2|200|250|110|21|22|21|21|40|40|41|
+data Section = You know, you're good at navigating ships [#v8878c2a]
+data -FS The status of a ship to extract the performance of ships enhanced by shipbuilding.
+data -And that's why we have to go back and forth between the seas. And I'm going to make sure that we produce, It's like they've got the skills of a second lieutenant.
+data -If you're going back and forth to the port,, The skill level you get 0–2 The pattern of the random(Malaga―It's a short distance from Seville+2 It's been confirmed).
+data -The skill of the ship, And that's what we do, “Every technical skill”>Ship/FreeStyle/ShipSkill It's not the same thing as being skilled, OP You can get it even on a ship that doesn't have the skills. ~
+data of my, The number of times the ship has been strengthened(3/5 It's more than that 4/5, 4/5 It's more than that 5/5), The higher the product ranking, You'll gain more skill in navigation.
+data -The skill of the ship, Even if you hand over the ship to someone else on a trade-based basis, your skill can be passed down(H.24.2.21 refit-capacity0It's been a while).
+data -Strengthen the ship/Even if we initialize it, the ship's handling skills won't change.
+data -As the veterinary ship's skill increases, We'll have more ship parts available. (Big and early 5 refit-capacity, The skill level 10 per hour+1, It's the biggest 10 units)
+data Section = It's about shipbuilding skills [#bdda39d6]
+data -R+5
+data --Shipbuilding R+5 Up to the ranking ship, FS We can reinvent and enhance(It's a lack of rank-5 If you can build ships and reinforce them,, It's shown in yellow).
+data -Sharing skills and attention
+data --FS Reinforced by shipbuilding, Remodeling of ordinary shipyards and turrets, And then we're going to give them the skills of a dedicated ship, We can share shipbuilding skills within the fleet. Participants don't have to be skilled in shipbuilding. But.., Only players with shipbuilding skills can innovate. ~
+data Section = COMMENT [#kc52b1ac]
+data -The past log of freestyle
+data --The first one 10 During the day>Ship/FreeStyle/log1
+data --“Luxor”Until the day before>Ship/FreeStyle/log2
+data --“5th Anniversary”Until the day before>Ship/FreeStyle/log3
+data --“The Morning Calm”Until the day before>Ship/FreeStyle/log4
+data --“Tierra Americana”Until the day before>Ship/FreeStyle/log5
+data -Past logs
+data --“Tierra Americana”>Ship/log1
+data --“The conqueror”Until the day before>Ship/log2
+data --“The lion in the north”Until the day before>Ship/log3
+data --“?”Until the day before>Ship/log4
+data --“?”Until the day before>Ship/log5
+data --“Order of the Prince”Until the day before>Ship/log6
+data End = Japanese wiki / Ship/FreeStyle

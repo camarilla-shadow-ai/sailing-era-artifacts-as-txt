@@ -1,0 +1,197 @@
+data Resource = Japanese wiki / Skill
+data Parent = artifacts.c.skills/artifact.00332.server.progression.rank-training.txt
+data Language = Machine translation from Japanese with English client names; reviewed for readability. Numbers and dates follow the source page.
+data Begin = Japanese wiki / Skill (resources.jp/wiki/Skill.txt, snapshot 2026-11-26)  |  Records 9
+data Top > Skills
+data Section = Skills [#skilltop]
+data Skills List
+data Special Skills
+data Section = Change Job and Benefits [#preferential]
+data Proficiency is never lost regardless of how many times you Change Job.
+data Bonus -> Bonus (Specialty): No change.
+data Normal -> Normal: No change.
+data Bonus (Specialty) -> Normal: Proficiency becomes 2x. Required Proficiency increases to 2x.
+data Normal -> Bonus (Specialty): Proficiency becomes 1/2. Required Proficiency decreases to 1/2.
+data Note: Specifically:
+data Bonus R5 1000/2500 -> Normal R5 2000/5000 -> Bonus R5 1000/2500
+data Note: In other words, no matter how many times you Change Job, the actual value of proficiency you've already acquired remains unchanged.
+data Since the proficiency you can gain anew is the same whether you choose Preferred Occupation or Normal, the Preferred Occupation makes Skill Leveling easier by half the Required Proficiency.
+data Note: However, in cases like Normal 2001/5000, fractional parts are truncated during preferential job change.
+data (As of 2007/08/22)
+data Section = Required Proficiency [#requirement]
+data At Preferred status, rank up requires half the Training compared to Non-Preferred status.
+data The Training required to advance to the next Rank is as follows:
+data Preferred status formula: Skills R x Skills R x 100
+data Non-Preferred status formula: Skills R x Skills R x 200
+data columns: Skills / Rank | Required Proficiency | Required Proficiency | Required Proficiency | Notes |  | Accumulated Value | Accumulated Value | Accumulated Value
+data row:  | Non-Preferred | Preferred | Preferred After Refinement |  |  | Non-Preferred | Preferred | After Refinement
+data row: 1 | 200 | 100 | 80 |  |  | - | - | -
+data row: 2 | 800 | 400 | 320 |  |  | 200 | 100 | 80
+data row: 3 | 1,800 | 900 | 720 |  |  | 1,000 | 500 | 400
+data row: 4 | 3,200 | 1,600 | 1,280 |  |  | 2,800 | 1,400 | 1,120
+data row: 5 | 5,000 | 2,500 | 2,000 | Limit for Trial Version Account (Normal) |  | 6,000 | 3,000 | 2,400
+data row: 6 | 7,200 | 3,600 | 2,880 |  |  | 11,000 | 5,500 | 4,400
+data row: 7 | 9,800 | 4,900 | 3,920 |  |  | 18,200 | 9,100 | 7,280
+data row: 8 | 12,800 | 6,400 | 5,120 |  |  | 28,000 | 14,000 | 11,200
+data row: 9 | 16,200 | 8,100 | 6,480 |  |  | 40,800 | 20,400 | 16,320
+data row: 10 | - | 10,000 | 8,000 | Can only be raised to R10 in Non-Preferred |  | 57,000 | 28,500 | 22,800
+data row: 11 | - | 12,100 | 9,680 | Preferred Occupation |  | - | 38,500 | 30,800
+data row: 12 | - | 14,400 | 11,520 | Preferred Occupation |  | - | 50,600 | 40,480
+data row: 13 | - | 16,900 | 13,520 | Preferred Occupation |  | - | 65,000 | 52,000
+data row: 14 | - | 19,600 | 15,680 | Preferred Occupation |  | - | 81,900 | 65,520
+data row: 15 | - | 22,500 | 18,000 | Preferred Occupation |  | - | 101,500 | 81,200
+data row: 16 | - | 25,600 | 20,480 | Specialized Occupation |  | - | 124,000 | 99,200
+data row: 17 | - | - | - | Occupation-Specific Effect of the Academic Association |  | - | 149,600 | 119,680
+data Additionally, any excess training points accumulated from high-volume training such as 100 production cycles at low Rank, or long-range sailing with Navigation skill, are capped at 26,000.
+data (After reaching 26,000, further training points are consumed toward the next Rank-up requirement.)
+data Section = How to Increase Skill Proficiency [#training]
+data When calculating acquired proficiency that varies by skill rank, always use the actual rank; do not include boost.
+data Additionally, skills stored in Skill Notes receive a +20% bonus to acquired proficiency when proficiency is gained.
+data Unless otherwise specified, all references to Rank (Rank · Skill Rank) refer to actual rank.
+data Skills that use vigor: Generally increases after use. Skills used at sea increase over time as days pass.
+data Increases only upon Success, for those with Success/Failure. (Exceptions exist where Failure also increases it; e.g., Stonecutting.)
+data Skills required for discovery increase upon successful discovery. (e.g., Archaeology)
+data Automatic skills: Increases when performing the related Action.
+data When trading oo, increases upon buying trade goods of that Type. Proficiency calculation formula is as follows.
+data Special cases:
+data Adventure Skills
+data Marching – Increases while on land.
+data Provisions – Increases based on the quantity of materials supplied, regardless of type. Thus, purchasing water exclusively makes it easier to increase. Proficiency: 1 point gained after (current R+1) x 5 provisions. No cap on maximum proficiency gained. (Previous description: proficiency increases by 1 every Rx10 supplies up to R3, then every 30 supplies thereafter.) Supply discount rate: Rx4%.
+data Proficiency also increases when trading goods such as caught fish are converted into food.
+data Persuasion – Increases when drinking together with a Showgirl. Further increases when sharing a Tale of Adventure or giving a Present.
+data Wining and Dining – Increases when hosting a Wining and Dining event. Also increases when hiring Crew.
+data Trade Skills
+data Sociability – Increases through investment or reporting Discoveries. Maximum proficiency achieved with investment of RankxRankx1000+1000 or more.
+data Accounts – Proficiency gained upon successful completion of a haggling or discount negotiation. No proficiency gained from failed haggling (graceful loss).
+data 1 haggling success: +3 proficiency
+data 2 haggling successes: +5 proficiency
+data 3 haggling successes: +7 proficiency
+data Each haggling attempt increases the selling price by (Accounts Rank + 3)%.
+data In some cities, consecutive haggling is possible, with the percentage increase applied cumulatively (but capped at 120%).
+data Rank 3: 106% -> 112% -> 118% -> 120%
+data Rank 4: 107% -> 114% -> 120%
+data Rank 5: 108% -> 116% -> 120%
+data Rank 6: 109% -> 118% -> 120%
+data Rank 7: 110% -> 120%
+data General Trade – Proficiency gained = (Purchase Quantity ÷ Skill Rank), rounded down.
+data Purchase quantity is calculated per category (e.g., textiles, industrial goods), not per item.
+data Production – Base proficiency gain is set per product type.
+data Producing items of lower rank than skill rank reduces proficiency gain; producing higher rank items increases proficiency gain.
+data Generally, major success increases proficiency gain.
+data Producing items significantly below skill rank may result in no proficiency gain.
+data Management Technology – Proficiency only gained during production on enhanced ships, and only on major success. Detailed proficiency gain: see linked page.
+data Combat Skills
+data Steering – Increases during navigation. Also increases when escaping reefs. Gains Rankxnumber of days passed, equivalent to wave height value (cumulative, so port stops do not reset).
+data Example: Rank 10, in Cape Basin, wave height 26, gains 26 proficiency every 10 days.
+data Rowing – While rowing during self-navigation, gains 2 proficiency per day up to Rank 5, 1 proficiency per day at Rank 6 or higher.
+data Artillery – Increases by 1 per artillery shot during naval combat.
+data Aiming – Increases by 1 per artillery shot during naval combat.
+data Ballistics – Increases by 1 per artillery shot during naval combat.
+data Rapid Fire – Increases by 1 per artillery shot during naval combat.
+data Penetration – Increases proficiency when dealing Rx5 or more damage with an artillery shot during naval combat.
+data Swordplay - Increases during Boarding Combat and Land Battle. Does not increase if the enemy is too weak. (During Land Battle, NPC with Swordplay level *3 or higher grants Training increase.)
+data Plunder - Increases upon successful capture during Boarding Combat.
+data First Aid - Increases when hit by Fire cannon or during Boarding Combat. Also increases when avoiding traps.
+data Mine Laying - Increases when using the Skill. Increases further upon successful detonation.
+data Rescue - +1 per rescued person during Combat. (Adventure Skill)
+data Boost from university special skills: Special Skills from College make it easier to gain Training in specific Skills.
+data Scholarly Knowledge 1, Scholarly Knowledge 2, Scholarly Research Techniques, Research Knowledge 1, Research Knowledge 2, Raising Hints 1, Raising Hints 2
+data Section = Skill Slots [#capacity]
+data At game start (Adventure + Commerce + Combat Level Total: 1), Skill Slots are 12 (number of acquired Skills: 78). *Currently, the "Body Language" Skill is added (acquired) from the start.
+data Skill Slots increase based on Total Level.
+data Up to Total Level 30: Skill Slots increase by 1 for every 2 Total Level increases.
+data From Total Level 30 onward: Skill Slots increase by 1 for every 5 Total Level increases.
+data From Total Level 50 onward: Skill Slots increase by 1 for every 10 Total Level increases.
+data At Total Level 180, Skill Slots reach 44.
+data With La Frontera's Level Cap removed, Skill Slots reach 45 at Total Level 190.
+data With El Oriente, Skill Slots reach 47 at Total Level 210.
+data Note: Official Guidance calculation method
+data Total Level 29 and below 12 + (Total Level) / 2
+data Total Level 30 to 49 21 + (Total Level) / 5
+data Total Level 50 and above 26 + (Total Level) / 10
+data Skill Slots increase based on Number of Aides.
+data Skill Slots increase according to the number of Aides via Edict Quest.
+data Increase amount = Number of Aides. Maximum +5.
+data Port Access to E Coast of Latin America +4
+data Port Access to East Asia +1
+data Even if Skill Slots do not increase to 4 or more due to not having 4 Aides employed during a Skill Slots Expansion Event occurrence, increasing the Number of Aides afterward will still expand Skill Slots.
+data No reduction in Skills occurs upon dismissing an Aide.
+data See the Aide Employment Conditions here.
+data The maximum number of Skill Slots, calculated as of current status (El Oriente), is 52 based on the above, but even with Level 200 and all Aides employed, Skill Slots can only increase up to 50.
+data Quick Reference Table for Skill Slots based on Total Level and Number of Aides Employed (Calculated Value)
+data It remains unconfirmed whether 50 Skill Slots can actually be achieved without any Aides (possible Skill Slot cap at Level-based limit, e.g., 45?).
+data columns: Skill Slots | Skill Slots | Total Level 1 / 0 | Total Level 10 | Total Level 20 | Total Level 30 | Total Level 40 | Total Level 50 | Total Level 60 | Total Level 70 | Total Level 80 | Total Level 90 | Total Level 100 | Total Level 120 | Total Level 140 | Total Level 160 | Total Level 180 | Total Level 190 | Total Level 200 | Total Level 210 | Total Level 220 | Total Level 230 | Total Level 240
+data row: Number of Aides | None | 12 | 17 | 22 | 27 | 29 | 31 | 32 | 33 | 34 | 35 | 36 | 38 | 40 | 42 | 44 | 45 | 46 | 47 | 48 | 49 | 50
+data row:  | 1 Person | - | - | 23 | 28 | 30 | 32 | 33 | 34 | 35 | 36 | 37 | 39 | 41 | 43 | 45 | 46 | 47 | 48 | 49 | 50
+data row:  | 2 People | - | - | - | - | 31 | 33 | 34 | 35 | 36 | 37 | 38 | 40 | 42 | 44 | 46 | 47 | 48 | 49 | 50
+data row:  | 3 People | - | - | - | - | 32 | 34 | 35 | 36 | 37 | 38 | 39 | 41 | 43 | 45 | 47 | 48 | 49 | 50
+data row:  | 4 People | - | - | - | - | 33 | 35 | 36 | 37 | 38 | 39 | 40 | 42 | 44 | 46 | 48 | 49 | 50
+data row:  | 5 People | - | - | - | - | 34 | 36 | 37 | 38 | 39 | 40 | 41 | 43 | 45 | 47 | 49 | 50
+data Voyager Services
+data Exchange the Voyager Services "Skill Training Request" for 30 Voyager Points, use it to gain +3 (1 time only per Character). Available from "Tierra Americana" Extra Chapter "7th Anniversary" (2012/02/21). Maximum Frame Count becomes 53.
+data Voyager Points distribution ended on 2016/12/06,
+data and exchange for Bonus Items ended on 2017/12/05, along with the exchange between Voyager Points and "Skill Training Request".
+data Currently available for exchange at Delfin Shop using Navigation Coins.
+data Scholar in St. Petersburg (Gran Atlas Account only)
+data Talk to the Scholar in "St. Petersburg" to gain +1. From "Gran Atlas" Chapter 2 "Astronomy" (2014/04/01). Maximum Frame Count is 54.
+data Stage Bonus
+data Stage Bonus adds Skill Slots.
+data From "Gran Atlas" Chapter 4 "Ancient Glory" (2014/12/02). Maximum Frame Count is 56.
+data In "Seven Wonders" Chapter 1 (2020/03/31), Maximum Frame Count becomes 58.
+data columns: Product Version Account / Cumulative Valid Days | Stage Name | Bonus
+data row: 900 Days | Quartermaster | Cap on number of Skills that can be acquired increases by 1
+data row: 1080 Days | Navigator | Cap on number of Skills that can be acquired increases by 1
+data row: 1980 Days | Grand Master of the Seas | Acquire Skill Cap increases by 1. / Additionally, Skill Book Storage Days become 1/4 of Skill Rank. Note:Will not be less than 1 day
+data row: 2160 days | Legend | Acquire Skill Cap increases by 1. / Additionally, Mobility Consumption during Skill Use (excluding Production) decreases by 4. Note:Will not be less than 1
+data Skill Bestowing
+data Increases by +1 when receiving a skill for the first time. From "Order of the Prince" Chapter 1 (2017/08/29). Maximum frame count becomes 57.
+data From "Seven Wonders" Chapter 1 (2020/03/31), maximum frame count becomes 59.
+data Combat Level Cap Expansion
+data If your Combat Level is 85 or higher and your Level Cap has already been expanded to 90, you can raise the Level Cap to 95. Then, by reaching Combat Level 91 or higher and talking to Prince Henrique's Crest in Sagres, you can acquire an additional Skill. ^ From "Seven Wonders" Chapter 3 "Pharos" (2021/8/3).
+data Maximum Frame Count becomes 60.
+data Even though your Combat Level is 83 or higher, if you expand the Combat Level Cap to 97 and reach Combat Level 96 or higher, then talk to Prince Henrique's Crest in Sagres, you can acquire an additional Skill. ^ From "Two Decades" (2025/03/18).
+data (Maximum Frame Count becomes 61? Needs verification.)
+data Additional 5 Frames available via paid option "Skill Notes".
+data Above, a total of 66 slots allow skills to be kept active.
+data Others cannot use the relevant skills, but they can be stored in Skill Books (up to 5) while maintaining rank and training level (as of Gran Atlas Chapter 4).
+data Section = Refine Skill [#h6b7199c]
+data "Refine Skill" is a new growth system that allows you to gain Rank Bonus and Additional Effect by resetting a trained Skill (Refining it).
+data After refinement, the Skill's Rank will always increase by +2, and a new Effect will be added to the Skill.
+data To perform Refine Skill, the following two conditions must be met:
+data The Skill's Rank must be 15 or higher
+data The character must be in an Occupation that treats the Skill as a Bonus or Specialized Skill
+data Note that after Refine Skill is performed, the Skill's Rank will reset to 1, but the Training required to re-level it will be reduced.
+data Some Skills cannot be refined. (Reference: Skills List)
+data Refine Skill can only be performed at Russia's Major City, St. Petersburg.
+data Speak with the Guild Master corresponding to the Skill Lineage you wish to refine.
+data St. Petersburg becomes discoverable after completing Sea Region Investigation: Baltic Sea and receiving the "Delivery Request from the Capital of Russia" from the Merchant Request Intermediary in Stockholm.
+data When training production-related skills, the master title for that skill is lost until it reaches rank 15 again.
+data row: Skill Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17
+data row: Required Mastery Value | 80 | 320 | 720 | 1280 | 2000 | 2880 | 3920 | 5120 | 6480 | 8000 | 9680 | 11520 | 13520 | 15680 | 18000 | 20480 | -
+data Section = Skill Book [#skillbook]
+data When a Skill Bookshelf, a piece of Furniture that can store Skill Books, is installed in your Quarters, you can store Skills in books by requesting a Scholar.
+data Click on the Skill you wish to store from the List.
+data The number of Skills that can be stored depends on the number of shelves on the Skill Bookshelf.
+data Stored Skills can be retrieved in the same Status as when they were stored, when relearning them.
+data The storage process requires a real-time duration equal to the Skill Rank during Preferred times (e.g., 5 days for Rank 5).
+data Your Skill Slots become available immediately upon requesting the creation of a Skill Book.
+data Only during Skill storage and retrieval, you may temporarily store more Skills than your original Skill Slots allow (similar to being able to carry more than 50 items when retrieving from a Vault). Therefore, you do not need to reserve Skill Slots specifically for this purpose.
+data Native Language Skills cannot be stored.
+data The storage process can only be initiated once at a time. Once requested, it cannot be canceled, nor can another storage request be made until the current one is completed—please consider carefully before requesting.
+data After initiating storage, you may relearn already stored Skills even before the storage process is complete.
+data Requests can be shared with Scholars at any port, not just your Major City. You can store and retrieve Skills at any port where a Scholar is present.
+data You may also request this service from your Quarters Butler.
+data In the La Frontera version, you can install a Skill Bookshelf, but cannot use it (as of April 19, 2016 (Tue), with the launch of "Age of Revolution," all features will be accessible via Play Tickets alone for Product Version accounts, regardless of type).
+data Using 1 Stackable Item "Skill Book Record Procedure Manual" reduces the remaining days of the storage process by 1 day. By repeatedly using the required quantity, you can retrieve high-rank and multiple Skills without spending the full real-time duration. The "Skill Book Record Procedure Manual" is distributed only during specific events or as Challenge Mission rewards and cannot be obtained from NPCs during normal gameplay.
+data Section = Skill Bookshelf [#skillbookshelf]
+data columns: Item Name | Effect | Skill 1 | Skill 2 / (Shareable) | Town | Material 1 | Material 2 | Material 3
+data row: Skill Bookshelf | +1 | Handicrafts 6 | Storage 1 | Valencia (Craft Shop Fixed Recipe) | Metal Work | Processed Lumber | Master Craftsman's Carpentry Tools 5
+data row: Skill Bookshelf 2 Tiers | +2 | Handicrafts 8 | Storage 2 | Bremen | Iron 10 | Lumber 10 | Skill Bookshelf
+data row: Skill Bookshelf 3 Tiers | +3 | Handicrafts 10 | Storage 3 | Lubeck | Iron 20 | Lumber 20 | Skill Bookshelf 2 Tiers
+data row: Skill Bookshelf 4 Tiers | +4 | Handicrafts 12 | Storage 4 | Latin America Outpost (Requires Investment) | Metal Work | Processed Lumber | Skill Bookshelf 3 Tiers
+data row: Skill Bookshelf 5 Tiers | +5 | Handicrafts 14 | Storage 5 | Latin America Outpost Central City (Requires Investment) | Metal Work | Processed Lumber | Skill Bookshelf 4 Tiers
+data Note: Metal Work and Processed Lumber are fixed recipes for Custom Shipbuilding by Shipwright.
+data Section = Skill Notes - 500 yen + tax / 30 days [#ne8dcfc7]
+data Paid service allowing you to learn more Skills than the cap (up to 5 additional Skills)
+data See link for details
+data End = Japanese wiki / Skill (resources.jp/wiki/Skill.txt, snapshot 2026-11-26)

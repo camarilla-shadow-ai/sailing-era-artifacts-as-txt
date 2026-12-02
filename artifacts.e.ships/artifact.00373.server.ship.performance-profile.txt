@@ -1,0 +1,26 @@
+title Performance profile
+status undone
+depends server.voyage.sailing-leg, server.ship.fit-equipment
+identity 00373 server.ship.performance-profile
+fact The official FAQ names load, crew, wave resistance, wind, wave height, region and current magnitude and direction as sailing-speed factors. [1]
+rule Evaluate all hulls from their resolved sail, rowing and wave statistics. Use the following Sailing Era curve for normal play and publish its intermediate values for voyage tests.
+rule For effective fore-and-aft F and square S, headwind drive is (0.65F + 0.10S), beam drive (0.85F + 0.75S) and tail drive (0.60F + 1.10S). Linearly interpolate at the absolute wind-from angle to the bow from 0 to 90 to 180 degrees. Multiply by sail deployment (0 to 1) and wind strength (0 to 1). Add 0.5 times rowing when rowing is active.
+rule Target settled through-water chart units per second equal drive / 100 times (1 - 0.25 times occupied cargo fraction) times min(1, crew / required crew) times max(0.5, 1 - 0.04 times max(0, wave height - wave resistance)). Clamp cargo fraction to [0,1], use max(1, capacity) as denominator. Reach that target through the acceleration companion; integrate its piecewise distance and the current vector once per server tick. Anchoring and collision use the sailing-leg rules.
+rule Use the se-g8-v2 acceleration integration companion for the grade effect, finite positive acceleration and braking. Store current through-water speed independently of target speed. Grade bonuses add16 index units per legal stage; they do not increase the settled-speed target. Preserve fixed-speed voyage fixtures.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 2 = resources.jp/wiki/Ship__ShipSpeed.txt / page.title=Ship/ShipSpeed, #h5871872 provisional estimates for three relative wind directions
+data Resource artifacts.e.ships/artifact.00373.server.ship.performance-profile.ship-shipspeed-source-notes.txt = Japanese wiki / Ship/ShipSpeed
+data Ship grading = artifacts.e.ship-grading/artifact.00032.shared.ship.grade-profile.txt | Grade and type contributions to ship parameters
+data Resource artifacts.e.ships/artifact.00373.server.ship.performance-profile.acceleration.txt = Acceleration baseline, grade contribution, unit conversion and tick integration
+ref [1] https://www.gamecity.ne.jp/dol/hangame/static/support/faq09.htm | Voyage FAQ, sail performance and ship speed
+ref [2] artifacts.e.ships/artifact.00373.server.ship.performance-profile.ship-shipspeed-source-notes.txt | Japanese wiki / Ship/ShipSpeed / page.title=Ship/ShipSpeed, #h5871872 provisional estimates for three relative wind directions
+ref [3] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, riding levels, size, performance, equipment slots and handling
+test PerformanceProfile_should_reduce_speed_when_same_hull_has_heavier_load
+test PerformanceProfile_should_change_ground_track_when_cross_current_strength_changes
+test PerformanceProfile_should_reach_0187_speed_when_baseline155_has_two_grade_stages_after_one_second
+test PerformanceProfile_should_preserve_cruise_speed_when_grade_acceleration_increases
+test PerformanceProfile_should_keep_baseline_when_armour_changes_from_80_to_84
+test PerformanceProfile_should_reduce_baseline_by_five_when_volume_changes_from_999_to_1000
+test PerformanceProfile_should_match_two_half_steps_when_target_is_reached_mid_tick
+test PerformanceProfile_should_apply_current_once_when_grade_acceleration_is_active
+test PerformanceProfile_should_preserve_speed_when_reconnecting_under_way

@@ -1,0 +1,18 @@
+title Collect piece
+status undone
+depends server.treasure.choose-theme
+identity 00157 server.treasure.collect-piece
+fact Relic 40024 belongs to theme 40053 and lists rank-one pieces including 39535 and 39534. [1]
+rule On a qualifying activity award a piece from its configured source pool. Store theme, piece ID, rank and quantity. Keep distinct pieces of equal rank. Retry of one activity receipt adds no extra piece.
+rule For every clue required on a first-discovery route, author at least one visible, finite and guaranteed acquisition action. Random incidental finds are optional shortcuts; no required clue may depend solely on a random drop. Completing a named archive investigation, survey or other authored task grants its stated clue once per declared task instance; repeatedly opening a window is not a new task.
+rule Store research pieces in a dedicated captain-owned ledger without consuming cargo or equipment slots. Learning a clue permanently records its readable information independently of spendable copies. Consuming a copy in synthesis never erases learned text. Quantities use checked nonnegative arithmetic; a storage or overflow failure leaves the award pending against its original receipt for retry and never silently deletes it.
+rule Limit a guaranteed first-research award to its captain, source task and content-defined entitlement. Repeat copies require a separately declared repeat task; changing focus, abandoning a hunt or repeating a command cannot refresh that entitlement. Incidental pools and quantities must be explicitly authored before publication.
+data Evidence 1 = resources.general/nojoy/relic.txt / relic.id=40024, theme,relic_pieces
+ref [1] artifacts.k.treasure-hunting/artifact.00312.shared.catalog.treasure-journal.relic.nojoy.txt | Relic (Nojoy / relic) / relic.id=40024, theme,relic_pieces
+ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/12738.html | investigating relics in mysterious waters for relic pieces
+test CollectPiece_should_keep_two_distinct_pieces_when_both_are_rank_one
+test CollectPiece_should_ignore_repeat_award_when_activity_receipt_matches
+test CollectPiece_should_grant_required_clue_when_named_investigation_is_completed
+test CollectPiece_should_keep_award_pending_when_piece_storage_fails
+test CollectPiece_should_preserve_learned_text_when_last_copy_is_spent
+test CollectPiece_should_grant_no_second_copy_when_same_research_task_is_reopened

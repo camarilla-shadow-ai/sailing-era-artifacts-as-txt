@@ -1,0 +1,12 @@
+title Race return
+status undone
+depends server.competition.ship-race, server.history.world-clock
+identity 00422 server.history.race-return
+fact A historical race runs through logout. A national gift for a race achievement renews emergency return, which cannot be used with trade cargo. [1]
+rule Record start and finish as server instants. On the qualifying gift renew the captain's return use. Check the hold before consuming the use and moving to the event return port.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/WorldClock__Race.txt / page.title=WorldClock/Race, #v80156ce
+data Resource artifacts.j.historical-events/artifact.00422.server.history.race-return.worldclock-race-source-notes.txt = Japanese wiki / WorldClock/Race
+ref [1] artifacts.j.historical-events/artifact.00422.server.history.race-return.worldclock-race-source-notes.txt | Japanese wiki / WorldClock/Race / page.title=WorldClock/Race, #v80156ce
+test RaceReturn_should_preserve_elapsed_time_when_racer_logs_out
+test RaceReturn_should_preserve_return_use_when_trade_cargo_is_aboard

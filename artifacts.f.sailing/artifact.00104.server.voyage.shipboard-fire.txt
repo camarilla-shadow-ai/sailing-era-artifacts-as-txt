@@ -1,0 +1,23 @@
+title Shipboard fire
+status undone
+depends server.voyage.ship-day
+identity 00104 server.voyage.shipboard-fire
+fact Fire reduces durability and can burn certain cargo. The guide lists extinguishing sand as a remedy. [1]
+fact The English guide reports a 20 percent loss to a susceptible cargo type and lists Fire Fighting as a response. [2]
+fact The skill-remedy table requires Firefighting rank two for a major fire. [4]
+rule When the voyage event schedule raises fire, mark the ship burning. Each unresolved fire tick applies configured durability damage and consumes only eligible flammable cargo up to its remaining quantity. Using one sand during an ordinary fire clears it before the next damage tick. Reject use on a clear ship or with no sand.
+rule For a major fire accept skill extinguishing only at rank two or higher. Retain severity after a rejected rank-one attempt.
+rule For normal Sailing Era voyages use one recorded 1-in-200 roll per completed ship-day for a new ordinary fire on a clear, sailing hull. A continuing fire deals two durability per ship-day, four for a major fire. Burn ceil(0.20 times current quantity) of one susceptible cargo stack per tick, choosing the lowest eligible item ID. A major fire may also be raised by an explicit encounter or skill. Resolve an accepted extinguish action before damage due on the same tick.
+data Evidence 1 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #m9b571e5 fire row
+data Evidence 2 = resources.fandom/pages/Disasters.txt / page.title=Disasters, revision 116348, #Fire
+data Evidence 4 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #qe6caf79
+ref [1] artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5 fire row
+ref [2] artifacts.o.visual-effects/artifact.00217.client.effects.voyage-feedback.disasters-source-notes.txt | English wiki / Disasters / page.title=Disasters, revision 116348, #Fire
+ref [3] https://w.atwiki.jp/wiki11_dol/pages/135.html | fire prevention, effects and exclusions
+ref [4] artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #qe6caf79
+test ShipboardFire_should_damage_hull_when_fire_tick_elapses
+test ShipboardFire_should_preserve_fireproof_goods_when_cargo_burns
+test ShipboardFire_should_stop_damage_when_sand_is_used
+test ShipboardFire_should_keep_fire_active_when_sand_is_missing
+test ShipboardFire_should_preserve_sand_when_ship_is_clear
+test ShipboardFire_should_reject_rank_one_skill_when_fire_is_major

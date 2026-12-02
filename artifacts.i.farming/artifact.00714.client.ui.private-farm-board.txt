@@ -1,0 +1,28 @@
+title Private farm board
+status undone
+depends server.estate.private-farm, server.estate.farm-tools, server.estate.farm-development, server.estate.farm-daily-output, server.estate.farm-output-change, server.estate.farm-warehouse, server.estate.farm-bank-access, server.estate.farm-boost-items, client.art.private-farm-scene
+identity 00714 client.ui.private-farm-board
+fact The US client names three farm commands: Possess / Relocate (206), Private Farm (207) and Warehouse (208). It names the four lands and eight facility types. [1]
+fact Before claiming, land information shows each land's required development. [2]
+fact Technician recipes appear only while output, technology and completed-facility gates hold. [3]
+rule On a farm island landing site show Possess / Relocate. Before confirming show the island's land limits, required development and, for relocation, a loss summary listing facilities, technology, tools and warehouse rows that will be deleted.
+rule Private Farm opens the farm board on the farm and at a bank. The board shows island, Farm, Mine, Fishery and Ranch technology out of 1000, daily develop used or free, redevelopment credits, pending harvest boost, and 14 facility places grouped by land with development progress, lineage product, production count out of 30 and productions since change.
+rule Show the three tool slots with tool name, value, remaining durability and, per land, the technology gain the next Develop would add.
+rule Enable each command only when the access matrix of artifact 00711 allows it at the captain's location. A disabled command shows its reason: farm only, capital bank only, daily develop used, land full, 14 facilities, fewer than 10 productions, or short purse.
+rule Before a paid command show the fee and any Colony Use refund. Refresh the board only from the server receipt.
+rule Warehouse lists each product with units of 999, type slots used of 15, set cost and the per-unit bank fee at capital banks.
+rule On the farm, each technician shows its recipe list with locked recipes greyed and the unmet gate named: missing output table, technology needed or completed facilities needed.
+data Commands = 206 Possess / Relocate | 207 Private Farm | 208 Warehouse
+output assets/ui/private-farm-board.png
+ref [1] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | US English client text / Client command 206 to 208, private_farm_land, private_farm_facility
+ref [2] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm / JP claim 3
+ref [3] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm/Recipe general notes / JP recipe 2
+test PrivateFarmBoard_should_list_deleted_state_when_relocation_confirmation_opens
+test PrivateFarmBoard_should_show_required_development_when_captain_inspects_unclaimed_island
+test PrivateFarmBoard_should_disable_clear_land_with_capital_reason_when_bank_is_cochin
+test PrivateFarmBoard_should_disable_develop_with_daily_reason_when_develop_already_ran
+test PrivateFarmBoard_should_show_34_farm_land_technology_preview_when_farm_tool_sum_is_4
+test PrivateFarmBoard_should_show_fee_and_refund_when_colony_use_captain_develops_at_bank
+test PrivateFarmBoard_should_show_mine_technology_gate_when_recipe_needs_250_and_mine_has_249
+test PrivateFarmBoard_should_refresh_from_receipt_when_command_commits
+open The US client board layout and its window classes are not located in the decompiled client. The board layout is a Sailing Era design.

@@ -1,0 +1,22 @@
+title Furniture and ornament catalog
+status undone
+depends shared.catalog.estate-inventory
+identity 00697 shared.catalog.furniture-and-ornaments
+fact The English decoration table contains 531 records. Korean furniture and ornament tables contain 70 and 421 records respectively. [1] [2]
+rule Keep furniture and discovery ornaments in one catalog with a separate text file for each named resource. Distinguish storage furniture from decorative ornaments and preserve same-name variants.
+rule Show established storage, installation and acquisition fields without inferring them from a model or title. A ship decoration belongs in Ship Equipment even if its name matches a residence ornament.
+rule A discovery flag is not the commissioned ornament item. Link Memorial Album entries to the required physical object and its qualifying production or award route.
+data Residence behavior = artifacts.b.player-quarters/artifact.00314.shared.catalog.estate-inventory.txt
+data Pet catalog = artifacts.c.pets/artifact.00695.shared.catalog.pets.txt
+data Ship decorations = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.txt
+data Resource index artifacts.d.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.resource-index.txt = 530 named and source files in alphabetical order
+data Native crafting item directory = artifacts.d.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.crafting-item-index.txt
+data Crafting ingredient and product routes = artifacts.i.production/artifact.00313.shared.catalog.production-book.item-index.txt
+data Part artifacts.d.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.ornament.nojoy.txt = Ornament (Nojoy / ornament)  |  421 records  |  13693 Isis is here through 3844281 Iron size
+data Part artifacts.d.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.decoration.english-client.txt = Decoration (US client / decoration)  |  531 records  |  2300000 Clothes Chest through 2360126 Greek Fire
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/decoration.jsonl | all 531 rows
+ref [2] resources.general/nojoy/furniture.txt | furniture and ornament, all rows
+test FurnitureCatalog_should_keep_storage_variants_distinct_when_names_match
+test FurnitureCatalog_should_link_ship_catalog_when_object_is_a_ship_decoration
+test FurnitureCatalog_should_leave_item_unacquired_when_only_discovery_is_recorded
+open Review exact storage effects, commission recipes and world actor bindings before enabling source-only records.

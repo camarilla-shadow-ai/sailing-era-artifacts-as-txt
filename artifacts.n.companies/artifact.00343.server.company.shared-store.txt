@@ -1,0 +1,10 @@
+title Shared store
+status undone
+depends server.company.admission
+identity 00343 server.company.shared-store
+fact The Japanese guide distinguishes the shared warehouse from the company shop. [1]
+rule Check company and role permissions when moving an owned stack into or out of shared storage. Persist quantities and actor in one transfer record. Withdrawal immediately after losing permission is refused.
+data Evidence 1 = resources.jp/wiki/Company.txt / page.title=Company, #j472bc18
+ref [1] artifacts.n.companies/artifact.00176.server.company.delivery-competition.company-source-notes.txt | Japanese wiki / Company / page.title=Company, #j472bc18
+test SharedStore_should_record_member_when_deposit_commits
+test SharedStore_should_reject_withdrawal_when_role_was_revoked

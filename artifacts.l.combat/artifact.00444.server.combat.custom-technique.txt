@@ -1,0 +1,12 @@
+title Custom technique
+status undone
+depends server.combat.learn-technique
+identity 00444 server.combat.custom-technique
+fact The original technique starts with one base technique and accepts up to four additional techniques. Some combinations gain a special effect. [1]
+rule Build the captain's custom move from learned, compatible constituents. Evaluate any listed combination effect once. Reject a fifth addition or an unlearned constituent before replacing the saved move. Keep its displayed name separate from the constituent IDs.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/Combat__Original.txt / page.title=Combat/Original, #Original
+data Resource artifacts.l.combat/artifact.00444.server.combat.custom-technique.combat-original-source-notes.txt = Japanese wiki / Combat/Original
+ref [1] artifacts.l.combat/artifact.00444.server.combat.custom-technique.combat-original-source-notes.txt | Japanese wiki / Combat/Original / page.title=Combat/Original, #Original
+test CustomTechnique_should_accept_four_additions_when_all_are_compatible
+test CustomTechnique_should_retain_saved_move_when_fifth_addition_is_requested

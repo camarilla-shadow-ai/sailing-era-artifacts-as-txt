@@ -1,0 +1,19 @@
+title Handling proficiency
+status undone
+depends server.shipyard.improve-hull, server.voyage.ship-day
+identity 00412 server.ship.handling-proficiency
+fact The Japanese guide says handling proficiency allows a ship's improved performance to take effect. Sailing, naval combat and production at sea can raise proficiency. [1]
+rule Track handling per vessel. For each eligible activity receipt advance that hull's proficiency up to its cap. Expose effective improvements at its current proficiency without changing the installed upgrades.
+rule Keep earned handling when the ship is traded, improved or FS-initialized. Keep ship handling distinct from captain Navigation, Management and Arms technology progress.
+rule Use the published handling base plus 5 per grade for each owned hull. Sailing Era awards one point per completed sea day under way, one per won naval encounter and one per successful sea production receipt, capped at the current maximum. Apply each signed FS gain in proportion to current points divided by cap, truncating toward zero and respecting its stat cap.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/Ship__Custom.txt / page.title=Ship/Custom, #zf655453
+data Evidence 2 = resources.jp/wiki/Ship__FreeStyle.txt / page.title=Ship/FreeStyle, #v8878c2a
+data Resource artifacts.e.ships/artifact.00412.server.ship.handling-proficiency.ship-custom-source-notes.txt = Japanese wiki / Ship/Custom
+ref [1] artifacts.e.ships/artifact.00412.server.ship.handling-proficiency.ship-custom-source-notes.txt | Japanese wiki / Ship/Custom / page.title=Ship/Custom, #zf655453
+ref [2] artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-freestyle-source-notes.txt | Japanese wiki / Ship/FreeStyle / page.title=Ship/FreeStyle, #v8878c2a
+ref [3] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, riding levels, size, performance, equipment slots and handling
+ref [4] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, FS caps, verified icon or project visual reference and model target
+test HandlingProficiency_should_apply_full_upgrade_when_hull_reaches_proficiency_cap
+test HandlingProficiency_should_preserve_other_hull_when_active_ship_gains_proficiency
+test HandlingProficiency_should_preserve_earned_points_when_fs_hull_changes_owner

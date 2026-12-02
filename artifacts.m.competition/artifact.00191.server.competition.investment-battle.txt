@@ -1,0 +1,10 @@
+title Investment battle
+status undone
+depends server.trade.port-investment
+identity 00191 server.competition.investment-battle
+fact During a major investment battle, investment quests come from banks outside the target city. [1]
+rule While the battle is open offer its quest at another city's bank. Only new investments in the event target count. Close a qualifying quest with an event-scoped receipt. Reject signup at the target's own bank.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 43
+ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 43
+test InvestmentBattle_should_offer_quest_when_bank_is_outside_target
+test InvestmentBattle_should_withhold_signup_when_at_target_bank

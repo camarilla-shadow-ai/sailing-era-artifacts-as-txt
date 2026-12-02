@@ -1,0 +1,31 @@
+title Ship skills and activation
+status undone
+depends server.shipyard.install-skill, server.shipyard.grade-bonus
+identity 00447 server.ship.activate-skill
+rule Resolve each installed skill against its edition-specific ship skill row. Use the actual ship state, scope, Navigation, Management and Arms ranks, active or passive flag, vigor cost, trigger and documented effect. Apply a passive only during its documented condition; debit an active use once only after validating the context and target. A duplicate skill source cannot stack its effect. Use play_effect and the published duration and recast columns. Sailing Era defaults timed active buffs to 30 seconds and successful active recasts to 30 seconds. An instant effect resolves once. A passive has no activation cooldown. Record each chance outcome once per qualifying event.
+rule For Enhance Ship Handling, require Navigation 2, an installed skill, sea combat and 20 vigor. Repair Support reads Navigation 3 and Management 2, is passive and affects allied repairs during naval combat under its documented scope. Read optional, inherited, dedicated and grade-granted skills on the active hull after switching ships.
+rule Track captain technology proficiency separately. Navigation credits distance sailed on a qualifying improved hull upon port return. Management credits qualifying great-success production while under way; Arms credits qualifying NPC sinkings from naval combat with an optional-skill ship. Preserve the row-specific training conditions and award each encounter or production receipt once.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #op_skill
+data Evidence 2 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #tech_skill
+data Evidence 3 = resources.general/nojoy/shipskill.txt / Korean Nojoy, shipskill, all rows, key=id, 87 records, native IDs 14099 to 3595645
+data Evidence 4 = fs-ship-mechanics.tsv / all source skill effects, ranks, costs, scope and dedicated recipes; planner flags identify install modes
+data Part artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.ship-mechanics.txt = Ship skills (Ship mechanics / resskills)  |  74 records  |  00002007 through 00002024
+data Part artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills-activate-skill.ship-mechanics.txt = Ship skills (Ship mechanics / shipskill)  |  87 records  |  14099 through 3595645
+data Part artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.skill-row.ship-mechanics.txt = Skill row (Ship mechanics / skill-row)  |  69 records  |  68 through 147
+data Part artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.japanese-wiki.txt = Japanese wiki / Ship/FreeStyle/ShipSkill  |  6 records  |  Ship/FreeStyle/ShipSkill through List of skills materials [#op_skill]
+data Part artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.ship-planner.txt = Ship skills (Ship planner / resskills)  |  74 records  |  00002007 through 00002024
+data Resource index artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.resource-index.txt = 88 named files in alphabetical order
+data Installation directory = artifacts.e.shipbuilding/artifact.00338.server.shipyard.install-skill.resource-index.txt
+data Grading = artifacts.e.ship-grading/artifact.00033.server.shipyard.grade-bonus.txt | Skill inheritance, extra slots and conversion restrictions
+data Resource artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.nojoy.txt = Historical Korean ship-skill records
+ref [1] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.japanese-wiki.txt | Japanese wiki / Ship/FreeStyle/ShipSkill / page.title=Ship/FreeStyle/ShipSkill, #op_skill
+ref [2] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.japanese-wiki.txt | Japanese wiki / Ship/FreeStyle/ShipSkill / page.title=Ship/FreeStyle/ShipSkill, #tech_skill
+ref [3] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.nojoy.txt | Ship skills (Nojoy / shipskill) / Korean Nojoy, shipskill, all rows, key=id, 87 records, native IDs 14099 to 3595645
+ref [4] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.txt | Ship skills (Ship mechanics / resskills) / all source skill effects, ranks, costs, scope and dedicated recipes; planner flags identify install modes
+ref [5] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.txt | Ship skill effects / all skill IDs with application, timing and scope
+test ActivateShipSkill_should_spend_twenty_vigor_when_navigation_two_uses_handling_in_battle
+test ActivateShipSkill_should_refuse_handling_without_debit_when_outside_battle
+test ActivateShipSkill_should_enable_allied_repair_passive_when_both_technology_ranks_are_met
+test ActivateShipSkill_should_skip_management_training_when_crafting_ship_is_stationary
+test ActivateShipSkill_should_apply_wonders_light_bonus_when_active_hull_enters_sea_of_wonders

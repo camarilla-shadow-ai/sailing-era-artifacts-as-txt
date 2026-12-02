@@ -1,409 +1,147 @@
-SAILING ERA | ARTIFACT AUTHORING AND REVIEW
+SAILING ERA | STARTING POINT
 
-Use this guide for every run that creates, edits, extends or checks Sailing Era artifacts.
-The request in the current thread sets the research scope. Start at artifacts.index.txt.
-It lists the owning specifications for 56 numbered topic groups. Each owner explains a
-behavior, its facts, its rules and its tests. Its named companion files supply the records. For a port's ship offers, start
-with artifacts.034.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt. For a hull's build locations, start
-with artifacts.035.ships/artifact.00302.shared.catalog.ship-register.txt.
-For scheduled passenger liners, timetables and boarding rules, start with
-artifacts.047.passenger-liners/artifact.00235.server.travel.passenger-liner.txt.
-For NPC fleets at sea, start with
-artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.resource-index.txt.
-Group 048 owns sea NPC fleet records, regional spawning and Seize Cargo. Find a fleet
-by name or a recipe book by title. Each source variant has its own file with its waters,
-ship count, known hull sizes, conditions and rewards. Read the two lines below the fleet name
-for NPC combat level and player level for ambush. The Appearance area line below the levels names the waters to search, even when coordinates
-are unknown. Each fleet entry in the resource index also gives its area. Chart X/Y, sea boundaries
-and the Sailing Era placement follow in each fleet file. Find the chart convention and reported sightings at
-artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.position-index.txt.
-Look up hidden and rare fleets at
-artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.encounter-index.txt.
-To find every recorded direct plunder source for an item, open
-artifacts.048.npc-fleets/artifact.00493.shared.catalog.npc-fleets.plunder-index.txt.
-For fleets moving between ports, start with
-artifacts.049.fleets-underway/artifact.00495.shared.catalog.fleet-routes.resource-index.txt.
-Group 049 lists NPC names, fleet nationalities, reported calls, passages, loops and uncertain destinations by captain.
-For the ship types, speeds, departure and arrival ports, sailing times and repeat intervals of all 483 named Nojoy fleets, open
-artifacts.049.fleets-underway/artifact.00496.server.encounter.fleet-passage.sailing-schedules.txt.
-For the eight company aide fleets, their ship types, speeds and port-by-port timetables, open
-artifacts.049.fleets-underway/artifact.00498.server.encounter.aide-fleet-at-sea.regional-routes.txt.
-For dispatched aide NPC names and personal nationalities, open
-artifacts.049.fleets-underway/artifact.00498.server.encounter.aide-fleet-at-sea.aide-nationalities.txt.
-For aide greeting conditions, open
-artifacts.049.fleets-underway/artifact.00498.server.encounter.aide-fleet-at-sea.txt.
-For incoming hidden fleets by waters and player level, open
-artifacts.049.fleets-underway/artifact.00497.server.encounter.hidden-ambush.waters.txt.
-For the Lookout aide command against a visible NPC, open
-artifacts.049.fleets-underway/artifact.00499.server.encounter.aide-ambush.txt.
-For Ganador start in artifacts.046.ganador/. Open artifact.00448.shared.ganador.operation-types.txt
-for mode coverage and outstanding content. Open artifact.00488.server.ganador.boss-roster.txt
-for flagship fleets and the five Sea of Wonders bosses, artifact.00487.shared.ganador.battle-maps.txt for the directory of individual map specifications and tests,
-artifact.00449.server.ganador.support-roster.txt for buying a companion and bringing aides,
-and artifact.00491.client.ganador.operation-board.txt for the menu and workshop entry.
-For Battle Campaign (BC), another core content group, start in artifacts.050.battle-campaign/.
-Open artifact.00190.server.competition.battle-campaign.txt for protected PvP and outstanding
-content, and artifact.00375.server.competition.campaign-side.txt for transport side selection.
-For the five battlefield names and original playable layouts open artifact.00500.shared.bc.battlefields.txt.
-For the complete menu journey open artifact.00507.client.bc.operation-board.txt; server entry, lobby,
-options and battle rules are artifacts 00501 through 00504 in the same group.
-For personal totals, points per ten minutes, ranking gates and the unresolved historical formula,
-open artifact.00505.server.bc.personal-records.txt. Rewards and lifetime victory titles are in
-artifact.00506.server.bc.rewards.txt; campaign closing and nation totals are in artifact.00508.server.bc.campaign-results.txt.
-The multiplayer acceptance journey is artifacts.002.acceptance-tests/artifact.00509.shared.testing.battle-campaign.txt.
-Sailing Era BC causes no ship-part or character-equipment durability loss, including activated
-special effects. Explicit charges and sailor losses still apply; hull hit points still take damage.
+This file gives the context a new thread needs. It changes only when the project changes
+direction. Rules for writing artifacts are in AGENTS.md. The map of topics is
+artifacts.index.txt. A task in progress across threads is described in current.task.txt.
 
-For quests, chains and unlocks, start in artifacts.028.quests/ with
-artifact.00311.shared.catalog.quest-register.source-coverage.txt. It distinguishes preserved
-source records from authored, playable content. Its resource index lists individual English
-quest pages and chain files. Korean and Japanese source editions retain their own IDs and
-conflicting values; page counts are not distinct quest counts.
-For the Sailing Era redesign, read artifact.00510.shared.quest.authored-content.txt and its
-the-road-to-vinland companion. Preserve every available historical requirement, step, actor,
-location clue, reward and unlock as evidence, then write original quest text and explicit
-design decisions. Narrative leads persist; random paid rerolls are not required to find them.
-Artifact 00511 specifies NPC reuse, conditional dialogue, temporary actors, exact scene anchors
-and encounter ownership. Artifact 00512 specifies verified progress, resource consumption,
-settlement and durable unlocks. The guild journal in artifact 00363 groups known objectives
-by destination and separates clues from settlement. A source final clue does not establish
-a server completion trigger. A named NPC or facility marker does not establish its transform.
-Do not offer a quest until its required world bindings and reachable paths are validated.
-The running server/client acceptance journey is
-artifacts.002.acceptance-tests/artifact.00513.shared.testing.quest-playability.txt.
-Unknown original positions stay unknown. Chosen Sailing Era placements must be explicit,
-reachable and tested; preserve source observations alongside those choices.
-Reuse every distinct source quest through a tracked adaptation; setting conflicts require
-an explicit rewrite rather than silent exclusion. Missing informational conversations must
-not invalidate a correct discovery or survey. Preserve authenticated early evidence and
-explain real causal blockers before travel and at the attempted action. Every authored quest
-version, including custom scripts, needs executable NUnit cases from the pipeline matrix
-under artifact 00513. Test names and imported records are not execution results.
-Each quest needs an explicit repeat policy and scope. Read the quest register's repeatability
-companion for per-ID source flags. Completed one-time chapters stay in history and satisfy
-successor prerequisites after disappearing from offers. A zero source one-time flag is not
-proof of unlimited repetition. Repeat runs need their own identity and reset conditions.
-Imperial orders have a separate source selection and campaign coverage under artifact 00372;
-they combine national project contributions with personal permits and first-time benefits.
-For the main-story rewrite, start in artifacts.022.historical-events/ at artifact 00351 and
-its chapter-index and coverage companions. The original six national stories have 180
-source chapter files; the new campaign still requires original writing and tested bindings.
-Career level-cap releases are under artifacts.009.characters/ at artifact 00333 and its
-coverage companion: separate adventure, trade and battle routes, start actors, requirements,
-edition conflicts and releases documented through cap 97. Do not mix the English 75-cap
-ladder with the Japanese 77-cap ladder or silently restore superseded requirements.
-Treasure Hunting is its own subsystem in artifacts.043.treasure-hunting/. Start at artifact
-00312 and its coverage companion for themes, relics, ranked pieces and quest links. Theme
-selection, piece acquisition, combination, fleet contribution and relic quest settlement
-have separate owners. Some relics unlock places and further episodes; inventory possession,
-discovery history and a permanent access flag are distinct conditions.
-The improved Treasure Hunting direction is artifact.00514.shared.treasure.authored-hunts.txt
-and its first-playable companion. Implement and try the recognizable solo theme-to-pieces-to-
-combination-to-relic-quest loop first; cooperative synthesis and richer investigation follow.
-Record prototype completion separately from full subsystem completion. The same owner comes
-with an original lantern-hunt example. Required clues have guaranteed research paths;
-synthesis is deterministic; knowledge survives focus changes and abandoned expeditions;
-first discoveries have no daily quota. Historical source notes are evidence, not these
-design choices. Artifact 00515 defines the player journal. Artifact 00516 in acceptance-tests
-defines 22 verification cases, multiplayer and storage checks, and observed playtest review.
-The source-to-authored mappings, actual recipes, world placements and balanced rewards still
-need content work. Named scenarios are planned tests, not executed NUnit results.
 
-Memorial Albums have their own group, artifacts.051.memorial-albums. Start at artifact
-00517 and its resource-index, item-index, action-types and coverage companions. There is
-one complete specification file per theme: all 171 English client entries plus one newer
-Japanese-only theme, compared with all 169 Korean catalog rows. The Japanese selection
-contains 1261 required slots; its duplicate Dragons of Phantom Seas row is one theme.
-Each album records its checklist, known locations and actions, reporting NPC and prize.
-Missing routes, exact variants and regional reward conflicts remain explicit; these are
-undone specifications, not a claim of fully playable or complete live-server coverage.
-Item identities now use distinct catalogs. Item groups share the items- name prefix:
-personal equipment 017 items-equipment, ship equipment including cannons 038
-items-ship-equipment, consumables 052 items-consumables, general inventory items 054
-items-inventory, furniture and ornaments 055 items-furniture-and-ornaments, and FS parts
-(sails, gun ports, cabins, rigging, panelings, hulls and shipyard materials) 056
-items-fs-parts. Trade goods stay in 041 and pets in 004. General skills have
-group 053, including pet support abilities. For character skills start at owner 00694; its
-98 ordinary skill files carry the Japanese list block. Learning and the prerequisite tree are
-00146, proficiency and training actions 00332, rank caps 00701, slot capacity 00702, skill
-notes 00703, refinement 00335 and skill books 00334. Skill capacity is never sold in Sailing Era. Ship skills have group 036; ship grading has
-group 037. University research and equipping remain in Academy 001 with a dedicated skill index.
-For setting College special skills and Academic Association job effects, credits and slots, open
-artifacts.001.academy/artifact.00704.server.academy.skill-set.txt. The Academy main quest,
-artifact.00705.server.academy.college-chain.txt in the same group, is a separately tracked
-exemplar of the reworked quest system: Professor Hugh Smith and his daughter Justine open the
-College, and its milestones open every research building. Its source-dialogue companion is evidence only. Open each owner's resource-index for individual named
-.txt files. Same-name source variants stay explicit inside a file. Unnamed source placeholders
-and unresolved item subtypes are counted in artifact 00698's source-coverage companion.
-Named-file coverage does not establish playable effects, acquisition routes or exact variants.
-Artifact 00518 credits the first qualifying game acquisition, not first possession:
-crafting, quests, NPC purchases and other configured awards can qualify; player purchases
-and ordinary storage transfers do not. A later valid acquisition can still register an
-item previously bought from a player. Artifact 00179 retains its stable claim identity in
-the new group. Artifact 00519 specifies the journal, and acceptance artifact 00692 covers
-the complete acquisition-to-reward journey and persistence failures.
+1. WHAT WE ARE BUILDING
 
-Crafting has its own existing group, artifacts.027.production. Start at
-artifact.00313.shared.catalog.production-book.craft-index.txt for individual source-specific
-crafts, or its skill-index companion for Cooking, Casting, Sewing, Handicrafts, Storage,
-Alchemy, Linguistics and Shipbuilding. Each craft records its source, requirements,
-ingredients, outcomes and item links where the source establishes them. Trade goods are
-craftable products too; follow their group 041 item files. FS parts link to 056,
-ship fittings to 038, equipment to 017, consumables to 052 and ornaments to 055.
-For every captured book or workshop source, open artifact.00438.shared.catalog.recipe-source.source-index.txt.
-Its town-index lists local purchases, workshops and commissions; access-types distinguishes
-books, town NPCs, Florence, farms, aides, colonies, alchemy, dungeon rewards and plunder.
-Dungeon book acquisition is distinct from crafting inside a dungeon. Louvre / Paris has
-an explicit evidence file: the captured sources establish ornament exhibition after
-commissioning, while a Louvre recipe menu remains unverified. Use the production-book
-item-index to trace products and ingredients back to crafts. Read crafting-coverage and
-unresolved-items before claiming completeness: separate edition records, unknown variants
-and text-only client entries are not executable recipes. Workbench artifact 00699 and
-acceptance artifact 00700 specify the source-to-craft-to-item journey; status stays undone
-until the C# server and SDL3 client pass the required tests.
+Sailing Era is an original online age-of-sail game: trade, adventure, naval battle,
+shipbuilding, crafting, quests and a shared world map of real ports. It is inspired by
+Uncharted Waters Online (UWO). We study how UWO worked from evidence and then decide, rule by
+rule, what Sailing Era does. We write our own text, quests and art. Historical data is
+evidence; our rules are design decisions.
 
-Private farms have group 018, artifacts.018.farming. Start at
-artifact.00196.server.estate.private-farm.resource-index.txt for every farm owner, companion
-and related artifact in other groups. Owner 00196 holds the five islands, claim, relocation
-and farm state; each island companion lists land limits, product lineages with yields,
-island-only products and scene, texture and marker sources. The product-index traces each
-farm product to its islands, and the modifier-index lists the items, skills and effects
-that change a farm. Tools are 00706, daily develop and fees 00707, daily output 00708,
-output change 00709, warehouse 00710, bank access with the capital-bank list 00711, boost
-items 00712, art 00713 and the farm board 00714. The five technicians and their 87 recipes
-are owner 00413, linked to group 027 crafts and item files. Acceptance artifact 00715 covers
-the claim-to-relocation journey. Yield curves, decline and tool rates are marked Sailing Era
-provisional where no source records them.
+The fixed stack:
+- authoritative server: headless C#
+- client: C# with SDL3
+- storage: PostgreSQL with Dapper and Npgsql, following the Golden Ring provider and
+  unit-of-work examples (artifacts.a.engineering, 00010 unit of work, 00011 catalog provider)
+- tests: NUnit unit tests for rules and services, end-to-end tests across running hosts
+The C# solution, build, protocol and authoritative server come first; dedicated hosting, the
+client, player hosting and network tests build on them; gameplay builds on those.
 
-Ship topics are adjacent: 034 Shipbuilding (yards, materials and skill installation),
-035 Ships (named hulls, parameters and compatible-skill links), 036 Ship Skills
-(individual skill definitions and activation), 037 Ship Grading (profiles, bonuses,
-rebuilding and dismantling), and 038 Ship Equipment (cannons and other fittings).
-For the ship-skill set, open artifacts.036.ship-skills/artifact.00447.server.ship.activate-skill.resource-index.txt.
-For grading, open artifacts.037.ship-grading/artifact.00032.shared.ship.grade-profile.resource-index.txt.
-Folder numbers organize topics; existing artifact IDs and dependency priorities remain stable.
-For G0-G8 stages and exact bonus choices, use artifact 00032 g0-g8 and artifact 00033
-bonus-index, ship-index and inheritance companions in Ship Grading. The per-hull lookup
-covers 263 authored profiles. Evade Melee Battle and Direct Hit Prevention cannot be
-inherited. Source-review separates the chosen G8 profile from Japanese Hexa and records
-the complete selected se-g8-v1 calculations and remaining historical uncertainty.
-For exact equations and worked examples open artifacts.037.ship-grading/artifact.00032.shared.ship.grade-profile.calculation.txt.
-The three selected-vectors files contain all189 size/type/G0-G8 combinations, with per-cell
-Korean or planner provenance. Acceleration uses the corrected2022 experiment; stageIII and
-world-unit conversion are explicit Sailing Era choices, not verified historical formulas.
 
-WHAT A REVIEWER SHOULD FIND
-Each base artifact answers one implementation question. Put the observed behavior on
-a fact line and cite the exact edition and record with a numbered ref. Put the values
-the behavior uses on data lines in the owning artifact or its named .txt parts.
-State the Sailing Era rule in terms of an input, the condition and the observable result.
-Where the project chooses a value, identify that choice in the rule.
+2. WHAT THIS REPOSITORY IS
 
-For each distinct rule outcome, name an NUnit unit test in the owning specification.
-Use concrete inputs and an expected result that someone can assert. If a threshold
-controls eligibility, cover the last failing value and the first passing value. If
-the rule only displays a requirement, assert the displayed value. A test name in a
-text specification describes planned work. Record an execution result before claiming
-the implementation passed. Use end-to-end tests for interactions across running hosts.
+A complete specification of the game in plain text, written so that a reviewer with only
+these files can check every fact and an implementer can build and test every behavior.
+Nothing is hidden in spreadsheets, databases or scripts.
 
-For equipment, consumables, ship equipment, furniture and pets, use the named resource
-convention below: one lookup file per displayed item name, with every known native variant
-identified inside. Do not treat the source-row count as a distinct-name count.
+The unit is the artifact: one owner file for one testable behavior or contract, plus
+companion files with its data (one per ship, skill, item, port, theme ...). The owner
+holds the explanation as short lines: facts with sources, Sailing Era rules, data, NUnit
+test names and open questions. The skills group (artifacts.c.skills) shows the intended style; for example
+artifact 00701 skill rank cap: eight cited facts, seven rules, three data lines, fifteen
+boundary tests and five precise open questions.
 
-For example, the academy specification shared.catalog.academic-subjects owns the
-Shipwreck History 1 companion. The record gives the building, nine submitted theses,
-two named skills at rank 2, and an unspecified event. The owner cites those values and
-names the NUnit cases for how the menu displays them. Each thesis under this subject
-has its own action, page threshold and reward in the companion.
+Size today: 16 main groups with 56 topic folders, about 580 owners and 45,000 companions. Almost every owner is
+status undone: the specification is ahead of the code. Done means the tests ran and passed.
 
-RESEARCH IN THE NEXT THREAD
-1. Choose the requested mechanic or catalog. Read its rules, data parts, open questions
-   and related acceptance checks. Write down the player question the text should answer.
-2. Establish what should be present from the source table, port list, guide or edition.
-   Compare its entries and fields with the published records. Check the relationships too.
-   For shipbuilding, look up each waterfront port's opening offers, then trace each
-   playable hull back to a yard, its parts, and the personal and city development gates.
-   A row count alone cannot identify an unreachable hull or a missing requirement.
-3. Investigate missing records, conflicting values and undocumented outcomes using the
-   evidence procedure below. Add supported findings directly to the owning English .txt
-   files. If play needs an undocumented assignment, such as a build port, label it as a
-   Sailing Era rule and keep the historical value unknown. Preserve existing design choices.
-4. Update affected part listings, counts, cross-references, acceptance checks and the root
-   index as needed. Read the changed entries from a player's point of view. Report the
-   selection checked, gaps filled and exact questions still open. Put each unresolved
-   question on an open line in its owning artifact so another thread can resume there.
 
-Completed task briefs go in resources.history/ in the local research workspace. All
-resources.* directories stay Git-ignored, including files cited for provenance. Keep
-the facts, project decisions and remaining questions in the versioned artifact text.
+3. HOW THE FILES ARE ORGANIZED
 
-One base artifact specifies one testable requirement or behavior. Its numbered text parts belong to that same artifact.
+artifacts.<letter>.<topic>/   one flat folder per topic; the letter is its main group
+  artifact.<NNNNN>.<side>.<group>.<requirement>.txt          owner
+  artifact.<NNNNN>.<side>.<group>.<requirement>.<name>.txt   companion
+  artifact.<NNNNN>....resource-index.txt                      alphabetical lookup of companions
+NNNNN is the priority (prerequisites lower), side is client, server or shared. The stable
+ID (side.group.requirement) is what depends lines use.
 
-ARTIFACT SIZE
-Choose one useful outcome that a person can implement and verify in one focused session
-once its listed dependencies are ready. State an observable finish condition.
-Keep inputs, validation and failure cases together when they serve the same outcome.
-For example, accepting a shipyard order includes checking materials and recording the order.
-Delivering the finished ship can be a separate artifact with its own acceptance check.
-Split work that needs several sessions at independently testable outcomes. Group catalog
-rows that use the same behavior and checks, keeping each row traceable to its source.
-For an evidence lookup, name the sources and the question up front. When those sources
-are exhausted, record the answer or the precise evidence gap and close the lookup.
+Main groups (folders sort by letter, so related topics sit together):
+  a foundation     engineering, acceptance-tests, interface
+  b world and NPCs world (map, places, landing sites), cities (ports, buildings, services),
+                   npcs (who stands where, bindings, service menus), npc-fleets,
+                   fleets-underway, player-quarters
+  c character      characters (jobs, level caps), skills, academy, aides, pets, pet-skills
+  d items          items-equipment, items-consumables, items-inventory,
+                   items-furniture-and-ornaments, items-ship-equipment, items-fs-parts, rewards
+  e ships          ships, shipbuilding, ship-skills, ship-grading
+  f sailing        sailing, navigation, voyage-conditions, shipwrecks
+  g transport      travel (caravans, canals), passenger-liners
+  h trade          trade (also trade goods), banking, specialist (appraisal, tarot)
+  i crafting       production, farming, gathering
+  j quests         quests, historical-events (national stories)
+  k adventure      adventure, treasure-hunting, memorial-albums, collections,
+                   field-guides, dungeons, sea-of-wonders
+  l combat         combat
+  m battle modes   ganador, battle-campaign, competition
+  n social         social, companies, player-fleets
+  o presentation   art, audio, visual-effects
+  p research       research (source IDs, client asset lookup)
+NPCs, cities, buildings, places and fleets come early: they are the concrete world that most
+other topics link to (an NPC links to its city, building, scene asset and, for aides, its aide).
 
-FIXED STACK
-The client uses C# and SDL3. The authoritative server uses headless C#.
-All implementation waves use this stack.
+To find something:
+  python3 resources.tools/artifacts.py find <words>      owners and companions by name
+  python3 resources.tools/artifacts.py show <priority>   header, depends, dependents, companions
+  artifacts.index.txt                                     frequent lookups and every owner by group
 
-FILENAME
-Keep each numbered artifacts.<group-number>.<topic>/ folder flat. Reuse the assigned
-group number. Each owning specification uses the original artifact filename format:
-artifact.<five-digit-priority>.<client|server|shared>.<group>.<requirement>.txt
-The complete stable ID and priority also appear on the identity line. Keep existing
-numbers and IDs when reorganizing files. Give each prerequisite a lower priority than
-its dependents. List the owner in artifacts.index.txt under its numbered topic group.
 
-Keep short data in the owner. For a long list, let reviewers open the resource by name.
-Copy the owner's whole filename stem, append a dot and the English resource name,
-then .txt. Put the companion beside the owner. For example, in artifacts.034.shipbuilding:
-artifact.00031.shared.catalog.fs-yard-profile.txt                 shipyard rules and tests
-artifact.00031.shared.catalog.fs-yard-profile.lisbon.txt          Lisbon offers and unlocks
-artifact.00031.shared.catalog.fs-yard-profile.resource-index.txt alphabetical lookup
+4. EVIDENCE
 
-Use the same convention for a ship, skill, job, aide, research subject, item or site.
-Use lowercase words and hyphens in the resource suffix. Keep all tiers or source rows
-for the same lookup together and identify their edition and ID inside. When two different
-resources share a name, qualify them by type or variant. For another aspect of the same
-port, link its companion under the corresponding owner, such as Lisbon's market records.
-A historical collection without a reliable entity mapping can use its topic and edition
-as its suffix. Preserve unknown identities and keep the historical evidence accessible.
-Split an oversized resource at record boundaries as <owner>.<resource>[1].txt,
-<owner>.<resource>[2].txt and so on. Keep <owner>.<resource>.txt as the part directory.
+UWO ran in several editions that disagree: the English (US) client and English community
+wiki, the Japanese client with the Japanese wiki and GVDB exports, and the Korean client with
+the nojoy database. Japanese and Korean material has been translated to English text in the
+local research folders. Native IDs, edition and snapshot dates are kept so any fact can be
+traced back. Conflicts are recorded with both sources, never silently resolved.
 
-A named companion starts with data Resource and data Parent. Put its records between
-data Begin and data End lines, with the source or data section and record count. The
-owner lists the companion on a data Resource line or points to a .resource-index.txt
-that lists its companions by English name. Numbered historical parts use data Section,
-data Parent and data Part with count and range. Use repository-relative paths. Keep
-the explanation, facts, rules, dependencies and NUnit test cases in the owning artifact.
+Local research material lives in git-ignored resources.* folders; resources.howto/howto.find-and-cite-evidence.txt
+says where each kind of evidence is and how to search it. The extracted UWO client (models,
+textures, tables, terrain) is in resources.uwo-extracted/ and the decompiled client in
+resources.uwo-decompiled/; resources.howto/howto.game-uwo-client.txt explains them. After the local
+pass, web search fills gaps; cite the direct page and revision.
 
-BODY
-UTF-8, LF, final newline. Lowercase labels below are literal. Replace angle brackets with values.
-Write the review text in English, including names, headers, descriptions, and quotations.
-Match translated names to English client records by meaning, subject tier or job, and
-description. Preserve the native ID and identify the English record used for a match.
-When a match is uncertain, use an accurate descriptive translation and mark it provisional.
-Read the actual rows as a player would. Rewrite broken translations, raw wiki markup
-and encoded text into readable English while preserving the underlying facts. Retain source IDs,
-edition, dates, and recorded numbers so reviewers can identify an original observation.
-Record unresolved terms explicitly. Original scripts belong in the optional research sources.
-title <English subject>
-status <undone|processing|done|rejected>
-depends <comma-separated stable IDs or none>
-identity <five-digit priority> <stable ID>
-term <term> = <meaning or unit>
-fact <one scoped UWO observation> [<source number>]
-rule <one Sailing Era condition and observable result>
-data <named value, record, table heading, or indexed part of this artifact>
-output <repo-relative runtime asset path produced by this artifact>
-asset <producer's stable ID> | <existing reviewed Sailing Era asset path>
-ref [<source number>] <URL or project path> | <exact record, field, row or section>
-test <WhatWeTest>_should_<expected_fact>_when_<condition>
-open <specific unresolved question>
+What the evidence cannot tell (timers, probabilities, server formulas, exact positions)
+stays recorded as unknown, even when Sailing Era picks its own value.
 
-Keep this order. Write title, status, depends and identity once. Repeat other lines only as needed.
-For each UWO fact, cite a numbered ref. Name an NUnit test for each distinct outcome.
-Use unit tests for rules and services. Use end-to-end tests for behavior across running hosts.
-Use PascalCase for the subject and lowercase snake_case for the outcome and condition.
-Name boundaries explicitly, e.g. SkillRequirement_should_reject_rank_5_when_rank_6_is_required.
-Undone means pending work. Processing means work has started. Done means the tests passed.
-Rejected means the project declined the artifact. Record test results separately before marking done.
 
-EVIDENCE
-Research each system from local resources.*/ first. Architecture rules are project choices.
-Start with the owning artifact and its numbered text parts. The optional research inventory
-in resources.uwo-extracted/artifact-sources.txt gives collection scope and lookup examples.
-Keep additional research maps and indexes in the relevant resources.*/ directory.
-For a community review start at artifacts.index.txt. Use the root map.txt for shared source asset and code locators. The local research
-workspace also indexes extracted assets, source tables and pages.
-Put every factual value and gameplay record in the owning artifact's data section.
-For an inline catalog use data Begin = <subject>  |  Records <count>, one or more
-data lines per entry, then data End = <subject>. Count entries, excluding reading guides.
-Include all entries in a stated catalog. For jobs and skills this includes levels,
-prerequisites, costs, effects and exceptions. For ports include individual offers and
-gates. Name fields, units, edition and stable IDs. Distinguish project decisions
-from source observations. Record missing source values explicitly. A reviewer with
-only the artifact text files must be able to verify the rules and look up the facts.
-Reference another artifact by filename and named section when it already owns the
-same data. Source locators document provenance. An external spreadsheet, database,
-TSV, link, or generator cannot substitute for data in the artifacts. Link assets
-such as sprites, icons, meshes and audio directly or through map.txt. Code references
-may point to the actual implementation. Label future art targets as planned.
-Put the evidence in the artifact that uses it. When an extracted map, mesh, texture, audio
-track or other file supports a fact or guides an asset requirement, add a numbered ref with
-its workspace-relative path. Cite the manifest row or original archive entry for provenance.
-For code-derived behavior, cite the decompiled function and branch; for a runtime observation,
-cite the verification record and field. Use asset for reviewed Sailing Era runtime files.
-For example, a Hayreddin appearance artifact can include these research references:
-ref [1] resources.uwo-extracted/models/named-characters/108_hayreddin.glb | static appearance preview, rig 108_hayreddin
-ref [2] resources.uwo-extracted/models/named-characters/parts.tsv | rig_label=108_hayreddin, part=body, mesh_entry
-Find systems in resources.jp/wiki/ (translated Japanese wiki, one page per file; titles in
-resources.jp/wiki.index.txt). Cross-check relevant claims against the Korean nojoy database in
-resources.general/nojoy/ or the English wiki in resources.fandom/pages/. Read each collection's coverage notes before claiming completeness.
-Use locators such as nojoy / recipe / id=9426 / required_Skill. This row records skill 2318 at rank 6.
-Cite the revision or snapshot hash when available. Keep original IDs, units, region and language.
-Keep unknown values unknown. Cite both sides of a conflict. Shared ancestry counts once.
-For client presentation, inspect the original asset, its reader or a recorded observation.
-Record the build, scene, coordinate frame or function address as appropriate. Distinguish
-stock behavior from an offline fixture. Trace authoritative outcomes separately from UI text.
-After the local pass, search Google or another available web search for missing systems,
-unresolved outcomes and version conflicts. Search English, Japanese or Korean names as useful.
-Open the underlying page. Prefer official manuals, patch notes and original observations.
-Cite the direct page, section, edition or date. Search snippets are leads. Where a page changed
-or disappeared, use an identifiable archived revision when available. Record failed lookups
-with the specific question. Continue work on rules the available evidence supports.
-A UWO fact describes evidence. A Sailing Era rule states what our project chooses to do.
-If a historical timer, probability, asset binding or server formula remains unknown,
-record the gap even when the project supplies its own value.
+5. DESIGN DIRECTION
 
-PROJECT DEPENDENCIES
-The C# solution, build, protocol and authoritative server underpin dedicated hosting,
-the SDL3 client, player hosting, peer connections and network end-to-end tests. Gameplay builds on these foundations.
-Use PostgreSQL with Dapper and Npgsql for server storage. Follow the Golden Ring provider
-and unit-of-work examples in server.storage.unit-of-work and server.storage.catalog-provider.
-Generate artifacts in dependency order. For implementation, start when all dependencies are done.
-Choose one player decision or reusable contract. Check existing artifact files for overlap.
-Write prerequisites first. Group ordinary content that uses the same rule.
-Record outcome-changing questions on open lines. Resolve them before marking done.
-Keep IDs stable when renumbering.
+These stances apply across groups; each owner records its specific decisions.
+- Faithful in structure, original in expression: keep every documented requirement, step,
+  location clue, reward and unlock as evidence; write new text, dialogue and art.
+- Explicit choices: when play needs a value UWO never recorded (a build port, a placement,
+  a curve), the rule says it is a Sailing Era choice and the historical value stays unknown.
+- Playable and testable before offered: no quest, place or offer goes live until its world
+  bindings and reachable paths are validated by tests.
+- Fair progression: progression capacity is earned, never sold; knowledge and narrative
+  leads persist; first discoveries have no daily quota; no paid random rerolls to progress.
+- Every source quest and catalog entry is reused through a tracked adaptation; setting
+  conflicts get an explicit rewrite, not silent removal.
 
-ART
-Use grounded maritime proportions, weathered materials, muted sea colors and strong silhouettes.
-Exclude anime styling. Use original artwork or assets cleared for modification and redistribution.
-Extract UWO references into resources.uwo-extracted/ with resources.tools/script.extract-uwo.py.
-Keep source locators and provenance in research manifests. Study resources.game.dredge/ for art direction.
-Create or restyle artwork for Sailing Era. For adapted assets, record the source and license.
-Reserve each output path once under assets/. Use GLB for ships and PNG for textures, icons and sprites.
-While art is pending, use depends to name its producer. After visual review, link the actual file with asset.
-Verify the final file in the client before marking its producer done.
 
-CREATING, EDITING AND CHECKING ARTIFACTS
-For additions, inspect related rules first. Extend the existing artifact when it already
-owns the outcome. Add a new artifact with status undone for a distinct behavior or contract.
-For edits, preserve stable IDs and existing user decisions. Check affected dependencies,
-catalog mappings, examples and test names. If a changed outcome invalidates a previous
-test result, record what needs rechecking before claiming the revised behavior is done.
-For check-only requests, report findings with artifact IDs, source locators and observed
-discrepancies. Apply corrections when the task calls for edits.
+6. ART
 
-For recurring content, specify the shared rule and cite the catalog selection, ID mapping
-and exceptions. Give separate treatment to variants that change access, authority or results.
-For guild quests, study offers, requirements and quest chains in resources.jp/gvdb/quests.txt.
-Use UWO event text as evidence for clues and objectives. Write original Sailing Era briefs
-and dialogue. Specify the captain's decision, how the guild verifies it and what changes.
+Grounded maritime proportions, weathered materials, muted sea colors, strong silhouettes.
+No anime styling. Original artwork, or assets cleared for modification and redistribution.
+DREDGE (resources.game.dredge/, resources.dredge-reference/) is the art direction study;
+UWO extractions are reference only and are never shipped. Ships are GLB, textures, icons and
+sprites are PNG. Each runtime path is reserved once by an output line; a reviewed file is
+linked with an asset line after it is checked in the client. Planned art says planned.
 
-Verify parent filenames, unique priorities and IDs, part numbering, labels and ordering, UTF-8/LF, numbered fact
-references, dependency order, output ownership, reviewed asset paths and test names.
-Read the cited records to check facts, units and conditions. Verify that each rule names
-an observable outcome, including relevant failure boundaries. Check the affected files and
-their dependents for a targeted change; audit the whole corpus for a corpus-wide task.
-Report what was created, changed or checked and any open questions relevant to that task.
+
+7. HOW A THREAD WORKS
+
+1. Read the request. Find the owning artifact and its companions, open questions and
+   acceptance checks. Write down the player question the text must answer.
+2. Establish what should exist from the sources (tables, port lists, guides, editions) and
+   compare it with the artifacts, including relationships, not only row counts.
+3. Fill gaps in the owning files following AGENTS.md. Keep stable IDs and earlier decisions.
+4. Run artifacts.py check on what changed. Read the result as a player would.
+5. Report what changed and the open questions; leave each open question on an open line.
+For work that spans threads, keep a short current.task.txt; delete it when the task ends.
+
+
+8. ROOT FILES AND TOOLS
+
+AGENTS.md              strict rules for writing artifacts (CLAUDE.md points to it)
+starting.point.txt     this context
+artifacts.index.txt    map of owners and frequent lookups
+map.txt                shared locators for assets and code (Source N), cited by refs
+current.task.txt       optional journal of the task in progress
+resources.tools/       tracked tools in current use (usage: resources.howto/howto.manage-artifacts.txt)
+resources.howto/       tracked how-to notes, howto.<what-it-explains>.txt
+../sailing-era-artifacts-as-txt.archieves/   finished sources and retired scripts,
+                                             listed in ARCHIVE.index.txt

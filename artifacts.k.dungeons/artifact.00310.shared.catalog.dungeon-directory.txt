@@ -1,0 +1,89 @@
+title Sites and tiers
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00310 shared.catalog.dungeon-directory
+fact The US English client dungeon table contains 14 records. [1]
+fact The English glossary expands FSD to Fort San Domingo. The English dungeon directory lists its upper, middle and deep floors. [6] [7]
+rule For a selected site list verified entrance, tier, required discoveries and reward sources. Keep wreck exploration, ordinary dungeon floors and wonder routes distinct.
+rule Entries 3 through 7 in the wonders table are placeholders. Entry 8 has a name and zero discovery. Keep all six out of confirmed discovery targets.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule Resolve the expedition roster by source family and site or tier ID. Include every US dungeon name, both labyrinths and the two named playable water routes in the union. Preserve each of the 35 Korean tier or route records and its native entrance, floors and rewards. Reuse the place identities, discoveries and content of each route in the new encounter system.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = dungeon.jsonl / English block 4, dungeon, all rows, native key at array offset 0, 14 records, native IDs 1 to 14
+data Evidence 2 = mysterious_sea.jsonl / English block 4, mysterious_sea, all rows, native key at array offset 0, 8 records, native IDs 1 to 8
+data Evidence 3 = resources.general/nojoy/dungeon.txt / Korean Nojoy, dungeon, all rows, key=id, 35 records, native IDs 34488 to 2283205
+data Evidence 4 = resources.general/nojoy/shipwreck.txt / Korean Nojoy, shipwreck, all rows, key=id, 285 records, native IDs 20019 to 3701190
+data Evidence 5 = expedition-roster.tsv / 35 native records, 14 US dungeon sites and two distinct Sea of Wonders routes
+data Evidence 6 = resources.fandom/pages/Dungeons.txt / page.title=Dungeons, revision 122858
+data Evidence 7 = resources.fandom/pages/List-of-Abbreviations.txt / page.title=List of Abbreviations, revision 118681
+data Begin = Dungeon sites and tiers (US client / dungeon)  |  Records 14
+data dungeon 1 = Azuchi Castle
+data dungeon 2 = Pyramids of Giza
+data dungeon 3 = Luxor Temple
+data dungeon 4 = Abu Simbel Temple
+data dungeon 5 = Songsunri Ruins
+data dungeon 6 = Fort San Domingo
+data dungeon 7 = Leshan Giant Buddha
+data dungeon 8 = Syracuse Church
+data dungeon 9 = Bordeaux Church
+data dungeon 10 = Palenque
+data dungeon 11 = Lima Church
+data dungeon 12 = Underground ruins of Rome
+data dungeon 13 = Labyrinth
+data dungeon 14 = Temple of Poseidon
+data End = Dungeon sites and tiers (US client / dungeon)
+data Begin = Mysterious sea (US client / mysterious_sea)  |  Records 8
+data mysterious_sea 1 = Lighthouse of Alexandria
+data Text = Lighthouse of Alexandria
+data Remaining source fields, in order = 3312  |  01f00001d409654a00f4be47502a394a448b624a00f4be477458304a884b684a0006f94798f02d4a448b624a00f4be477458304a000020416f00e8030000581b000064000000e803000000000000
+data mysterious_sea 2 = The Colossus of Rhodes
+data Text = The Colossus of Rhodes
+data Remaining source fields, in order = 3361  |  010d0101c8f2c14a00504347a8d58b4a9094bc4a00c8af47088d884af8fcbe4a005043472838864a9094bc4a00c8af47088d884a00f827486400e8030000b80b000064000000e803000000000000
+data mysterious_sea 3 = Not Set
+data Text = Not Set
+data Remaining source fields, in order = 0  |  000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+data mysterious_sea 4 = Not Set
+data Text = Not Set
+data Remaining source fields, in order = 0  |  000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+data mysterious_sea 5 = Not Set
+data Text = Not Set
+data Remaining source fields, in order = 0  |  000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+data mysterious_sea 6 = Not Set
+data Text = Not Set
+data Remaining source fields, in order = 0  |  000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+data mysterious_sea 7 = Not Set
+data Text = Not Set
+data Remaining source fields, in order = 0  |  000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+data mysterious_sea 8 = Mysterious Kingdom
+data Text = Mysterious Kingdom
+data Remaining source fields, in order = 0  |  000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+data End = Mysterious sea (US client / mysterious_sea)
+data Part artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.dungeon.nojoy.txt = Dungeon sites and tiers (Nojoy / dungeon)  |  35 records  |  34488 The pyramid of the upper class through 2283205 The giant of Rhodes
+data Part artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.dungeons.english-wiki.txt = English wiki / Dungeons  |  17 records  |  Dungeon list through Videos
+data Part artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.list-of-abbreviations.english-wiki.txt = English wiki / List of Abbreviations  |  8 records  |  List of Abbreviations through Battle and Mocks
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.abu-simbel-temple.txt = Abu Simbel Temple
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.azuchi-castle.txt = Azuchi Castle
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.bordeaux-church.txt = Bordeaux Church
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.fort-san-domingo.txt = Fort San Domingo
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.labyrinth.txt = Labyrinth
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.leshan-giant-buddha.txt = Leshan Giant Buddha
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.lighthouse-of-alexandria.txt = Lighthouse of Alexandria
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.lima-church.txt = Lima Church
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.luxor-temple.txt = Luxor Temple
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.palenque.txt = Palenque
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.pyramids-of-giza.txt = Pyramids of Giza
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.songsunri-ruins.txt = Songsunri Ruins
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.syracuse-church.txt = Syracuse Church
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.temple-of-poseidon.txt = Temple of Poseidon
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.the-colossus-of-rhodes.txt = The Colossus of Rhodes
+data Resource artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.underground-ruins-of-rome.txt = Underground ruins of Rome
+ref [1] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.txt | Dungeon sites and tiers (US client / dungeon) / English block 4, dungeon, all rows, native key at array offset 0, 14 records, native IDs 1 to 14
+ref [2] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.txt | Mysterious sea (US client / mysterious_sea) / English block 4, mysterious_sea, all rows, native key at array offset 0, 8 records, native IDs 1 to 8
+ref [3] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.dungeon.nojoy.txt | Dungeon sites and tiers (Nojoy / dungeon) / Korean Nojoy, dungeon, all rows, key=id, 35 records, native IDs 34488 to 2283205
+ref [4] artifacts.f.shipwrecks/artifact.00103.shared.catalog.shipwrecks.resource-index.txt | Shipwrecks (Nojoy / shipwreck) / Korean Nojoy, shipwreck, all rows, key=id, 285 records, native IDs 20019 to 3701190
+ref [5] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.txt | Playable expeditions by site and tier / 35 native records, 14 US dungeon sites and two distinct Sea of Wonders routes
+ref [6] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.dungeons.english-wiki.txt | English wiki / Dungeons / page.title=Dungeons, revision 122858
+ref [7] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.list-of-abbreviations.english-wiki.txt | English wiki / List of Abbreviations / page.title=List of Abbreviations, revision 118681
+test DungeonDirectory_should_omit_discovery_target_when_named_entry_has_zero_discovery
+test DungeonDirectory_should_map_all_35_source_rows_when_all_playable_sites_are_loaded
+test DungeonDirectory_should_keep_water_route_namespace_when_numeric_site_keys_collide

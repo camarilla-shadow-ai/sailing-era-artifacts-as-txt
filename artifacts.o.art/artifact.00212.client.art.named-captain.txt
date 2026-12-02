@@ -1,0 +1,17 @@
+title Named captain
+status undone
+depends client.testing.render-capture
+identity 00212 client.art.named-captain
+fact The named character parts index pairs Hayreddin's body with the 108_hayreddin rig preview. [1]
+rule Create an original, grounded maritime captain model with weathered cloth and a recognizable silhouette. Use the static reference for proportions. Export skinned GLB in meters and inspect front, side and back captures in SDL3.
+data Evidence 1 = parts.tsv / rig_label=108_hayreddin, part=body, mesh_entry
+data Evidence 2 = 108_hayreddin.glb / static assembled research preview
+data Evidence 3 = named-portraits.tsv / historical_person record 1, Hayreddin, icon group 21
+data Resource artifacts.o.art/artifact.00212.client.art.named-captain.environment-named-portraits.txt = Environment named portraits (Research index / environment/named-portraits)
+data Resource artifacts.o.art/artifact.00212.client.art.named-captain.models-named-characters-parts.txt = Models named characters parts (Research index / models/named-characters/parts)
+output assets/characters/sea-captain.glb
+ref [1] artifacts.o.art/artifact.00212.client.art.named-captain.txt | Models named characters parts (Research index / models/named-characters/parts) / rig_label=108_hayreddin, part=body, mesh_entry
+ref [2] map.txt | Source 46 / static assembled research preview
+ref [3] artifacts.o.art/artifact.00212.client.art.named-captain.txt | Environment named portraits (Research index / environment/named-portraits) / historical_person record 1, Hayreddin, icon group 21
+test NamedCaptain_should_preserve_silhouette_when_viewed_from_three_angles
+test NamedCaptain_should_keep_clothing_attached_when_skeleton_is_posed

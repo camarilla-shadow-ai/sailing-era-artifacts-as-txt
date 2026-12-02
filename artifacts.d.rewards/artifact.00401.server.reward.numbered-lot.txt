@@ -1,0 +1,12 @@
+title Numbered lot
+status undone
+depends shared.catalog.item-awards, server.storage.command-receipt
+identity 00401 server.reward.numbered-lot
+fact A numbered lot requires free inventory space and has a common award pool plus awards specific to its number. [1]
+rule Resolve one configured draw for one held lot. Record the chosen award in its receipt before granting it and removing the lot. Retain the lot if space is unavailable.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/Item__Consumer__lot.txt / page.title=Item/Consumer/lot, #we95159f
+data Resource artifacts.d.rewards/artifact.00401.server.reward.numbered-lot.item-consumer-lot-source-notes.txt = Japanese wiki / Item/Consumer/lot
+ref [1] artifacts.d.rewards/artifact.00401.server.reward.numbered-lot.item-consumer-lot-source-notes.txt | Japanese wiki / Item/Consumer/lot / page.title=Item/Consumer/lot, #we95159f
+test NumberedLot_should_award_number_specific_item_when_selected
+test NumberedLot_should_preserve_lot_when_inventory_is_full

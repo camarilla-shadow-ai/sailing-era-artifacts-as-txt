@@ -1,0 +1,14 @@
+title Ganador mission
+status undone
+depends server.combat.naval-volley
+identity 00186 server.competition.ganador-mission
+fact The guide uses Ganador Transport to reach the command center and the spy to plan a battle for rewards. [1]
+rule At the command center let the leader plan against a named opponent. At launch validate current availability, era, preparations, party size and readiness against the offer. Reject a failed check before charging or spawning. On success charge the listed preparations once and bind the roster and offer to one operation, including on a retried launch.
+rule A verified defeat of the operation target grants its configured pool once per eligible participant. The compact battle roster, maps and payouts are specified in group artifacts.m.ganador.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 3
+ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 3
+test GanadorMission_should_start_mission_when_preparations_match
+test GanadorMission_should_keep_preparations_when_launch_is_ineligible
+test GanadorMission_should_return_same_instance_when_launch_is_retried
+test GanadorMission_should_withhold_prize_when_party_withdraws
+test GanadorMission_should_award_once_when_boss_is_defeated

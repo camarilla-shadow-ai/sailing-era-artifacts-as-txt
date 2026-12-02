@@ -1,0 +1,16 @@
+title Extend improvements
+status undone
+depends server.shipyard.improve-hull
+identity 00133 server.shipyard.extend-improvements
+rule At a rank-two or higher company colony yard increase the eligible hull improvement limit one step immediately. Apply the verified per-hull extension limit, current population and rank schedule. The documented general limit is clamp(1 + 2 * sizeBand - ceil(highest original riding level / 10), 0, 4), with light, medium and heavy bands 1, 2 and 3. Prefer an explicit hull row for exceptions.
+rule Each extension raises the documented highest required riding level by five. Require the applicant to meet the resulting levels; fleet-shared shipbuilding can supply the skill. Charge half the base hull price times the new extension number. Subsequent steps require one more rank and 300 more population. The statistical performance ceiling stays fixed. Persist the extension and riding levels across FS initialization.
+rule If a hull lacks a source extension schedule, use base Shipbuilding ranks 5, 9 and 13 for small, medium and large before adding the number of extensions already bought. For a missing first-step population use 2100 as the Sailing Era starting threshold. Apply the stated per-step increments. A tie for highest original riding level raises all tied highest requirements.
+rule Read the first extension rank and colony population in the published hull details. Source examples include 420 population for Gunboat and 2760 for Royal Frigate. Check each subsequent step against the saved extension count.
+data Evidence 1 = resources.jp/wiki/Ship__FreeStyle.txt / page.title=Ship/FreeStyle, #c787cc14
+data Evidence 2 = resources.jp/wiki/Ship__FreeStyle__AdventureS.txt / page.title=Ship/FreeStyle/AdventureS, #qdcfee63
+ref [1] artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-freestyle-source-notes.txt | Japanese wiki / Ship/FreeStyle / page.title=Ship/FreeStyle, #c787cc14
+ref [2] artifacts.e.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.small-adventure-ships.japanese-wiki.txt | Japanese wiki / Ship/FreeStyle/AdventureS / page.title=Ship/FreeStyle/AdventureS, #qdcfee63
+ref [3] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, riding levels, size, performance, equipment slots and handling
+ref [4] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / first extension rank, population and basis
+test ExtendImprovements_should_charge_base_price_when_buying_second_extension
+test ExtendImprovements_should_reject_extension_when_new_riding_level_is_unmet

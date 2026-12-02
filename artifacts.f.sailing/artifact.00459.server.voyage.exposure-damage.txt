@@ -1,0 +1,10 @@
+title Exposure damage
+status undone
+depends server.chart.survey, server.voyage.ship-day
+identity 00459 server.voyage.exposure-damage
+fact Sea ice can cause daily hull damage, reduced after surveying the area. Abnormal weather can damage the hull until the ship leaves the phenomenon. [1]
+rule Evaluate an exposure tick against the occupied region and current survey flag. Apply its configured hull damage once per tick and remove the exposure when the next position leaves its extent. Keep temporary weather separate from permanent ice-region data.
+data Evidence 1 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #m9b571e5
+ref [1] artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5
+test ExposureDamage_should_reduce_ice_damage_when_region_survey_is_complete
+test ExposureDamage_should_stop_weather_damage_when_ship_leaves_phenomenon

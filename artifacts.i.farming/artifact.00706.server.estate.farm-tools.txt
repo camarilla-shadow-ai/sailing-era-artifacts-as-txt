@@ -1,0 +1,59 @@
+title Private farm development tools
+status undone
+depends server.estate.private-farm, server.storage.unit-of-work
+identity 00706 server.estate.farm-tools
+term tool slot = one of three farm slots that holds a loaded Reserve tool
+term tool value = 1, 2 or 3 per Reserve tool
+term matching tool sum = sum of the values of loaded tools whose land equals the land being developed
+term tool durability = productions a loaded tool lasts; 30 for value 1, 60 for value 2, 15 for value 3
+fact Development tools raise the technology gain of Develop and stop technology from falling. They are loaded on the island or at any nation's capital bank. [1]
+fact There are three slots. The same tool may fill every slot and the effects add. Technology gain is 10 + 6 x total tool value; from a bank it is 80%. Tools do not affect development. [1]
+fact Each tool favors the technology of its own land: Farm tools the farm land, Mine tools the vein, Fishery tools the fishery and Ranch tools the ranch. Three value 1 tools gave 28 technology on site and 22 at a bank. [5] [6]
+fact Loaded tools lose durability as days pass, counted at the first farm operation or first login after 00:00, and break at 0. Without tools technology falls; one loaded tool of any land prevents every land's fall. [1] [6]
+fact The official manual says durability falls by 1 at each production, and without tools each production lowers one land's technology a little. A hoe went from 30 to 26 in four days. [5] [7]
+fact Twelve Reserve tools exist, three per land with values 1, 2 and 3 and durability 30, 60 and 15. The English client marks each "Store it at the private farm". [1] [2]
+fact Value 1 tools are sold in Faro, Cochin, Jakarta, Panama, Lima and Acapulco. Value 2 tools are Handicrafts rank 10 crafts taught by the Gijon city manor owner. Value 3 tools come from plunder and a seasonal box. [1] [3]
+fact The command table charges nothing to refill tools on the farm and 150K per run at a capital bank. [4]
+rule Show three tool slots on the farm board. Loading moves one Reserve tool from the captain's inventory into an empty slot or replaces the tool in an occupied slot. The replaced tool is destroyed (Sailing Era choice: loading is one-way). Accept only items listed in the tool catalog.
+rule Load free of charge on the farm. At a capital bank charge 150,000 ducats per load command before the move and refuse the command when the captain cannot pay. Refuse loading at a non-capital bank.
+rule Develop and Maintain add 10 + 6 x matching tool sum to the technology of the developed land, floor 80% at a bank. Tools of other lands add nothing to that run. Compute the sum from the tools present at that moment.
+rule At each processed farm day that produces output reduce every loaded tool's durability by 1. Empty a slot when its durability reaches 0. Process durability before that day's output so a tool that breaks today still protected yesterday.
+rule At each processed farm day with no loaded tool, lower the technology of one land that has a completed facility, chosen uniformly, by 10, never below 0 (Sailing Era provisional amount). Keep every land's technology unchanged on a day when at least one tool of any land was loaded at the start of the day.
+rule Relocation deletes every loaded tool together with its remaining durability.
+rule Tool use effects and equipment bonuses belong to the item system; loading a tool into a slot removes those effects from the captain.
+data Begin = Tool values and technology gain  |  Records 4
+data Reading guide = Matching tool sum for the developed land | on-site technology gain 10 + 6 x sum | bank technology gain floor(80%) | Maintain gain at farm, half of on-site gain floored (Sailing Era)
+data Gain sum 0 = 10 | 8 | 5
+data Gain sum 3 = 28 | 22 | 14
+data Gain sum 6 = 46 | 36 | 23
+data Gain sum 9 = 64 | 51 | 32
+data End = Tool values and technology gain
+data Days to technology 1000 = Develop once a day on site: no matching tool 100 days; three value 1 tools 36 days; three value 2 tools 22 days; three value 3 tools 16 days.
+data Resource artifacts.i.farming/artifact.00706.server.estate.farm-tools.tool-catalog.txt = Private farm tool catalog: 12 Reserve tools, values, durability, acquisition, item, icon and craft links
+ref [1] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm, snapshot 2026-11-26 / JP tools 1 to 6, JP tool table
+ref [2] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | US English client text / Client equipment reserve tools
+ref [3] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm / JP Gijon recipes; English wiki / EN 8
+ref [4] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm / JP command table
+ref [5] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Official Japanese manual, chapter 15-2 Private Farm / Manual 2, 3, 4, 5
+ref [6] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm, original wording / Original 1, 2; Japanese wiki player reports / 2007-09-03, 2007-09-14
+ref [7] artifacts.i.farming/artifact.00196.server.estate.private-farm.source-observations.txt | Player blog, 2007-08-27 / Blog 3
+ref [8] resources.uwo-client/english-tables/equipment.txt | rows 300310, 407900 to 408400, 527200 to 527204
+ref [9] resources.jp/wiki/Privatefarm.txt | #folze452d development tools and #q7f56cd1 Gijon recipes
+test FarmTools_should_add_34_technology_when_hoe_spade_and_hoe_are_loaded_and_develop_runs_on_site
+test FarmTools_should_add_10_technology_when_no_tool_is_loaded_and_develop_runs_on_site
+test FarmTools_should_add_22_technology_when_slot_sum_is_3_and_develop_runs_at_bank
+test FarmTools_should_add_10_technology_when_only_mine_tools_are_loaded_and_farm_land_is_developed
+test FarmTools_should_load_free_when_captain_is_on_farm
+test FarmTools_should_charge_150000_when_captain_loads_at_lisbon_bank
+test FarmTools_should_refuse_load_when_bank_is_frankfurt
+test FarmTools_should_refuse_load_when_capital_bank_balance_is_149999
+test FarmTools_should_refuse_load_when_item_is_not_reserve_tool
+test FarmTools_should_destroy_replaced_tool_when_occupied_slot_is_loaded
+test FarmTools_should_empty_slot_when_sickle_reaches_15_processed_days
+test FarmTools_should_keep_technology_when_one_tool_is_loaded_at_day_start
+test FarmTools_should_lower_one_land_by_10_when_no_tool_is_loaded_at_day_start
+test FarmTools_should_keep_mine_technology_when_only_a_reserve_bell_is_loaded
+test FarmTools_should_keep_technology_at_0_when_decline_would_go_negative
+open How much technology does a land lose per production without tools, and how is the land chosen? The manual says one land loses a little; Sailing Era uses 10 and a uniform choice.
+open Can a loaded tool be unloaded back to inventory, and what happens to the tool in an occupied slot when another is loaded? Sailing Era destroys it.
+open The Japanese tool table says value 2 tools are sold in the premium shop. Sailing Era uses only the Gijon craft until a shop decision is made.

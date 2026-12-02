@@ -1,0 +1,34 @@
+title Expedition view
+status undone
+depends client.testing.render-capture, client.combat.encounter-view, server.world.expedition-objectives, server.world.fort-deep-expedition, server.world.expedition-recovery
+identity 00482 client.world.expedition-view
+rule Present the site name, original tier/floor, party roles, next checkpoint and current objective from the server. Show physical landmarks, readable puzzle controls and boss telegraphs from the selected place. Use both shape and color for every Fort flag and identify its station to keyboard players. Show the reversal before the input window starts.
+rule Use the Tamsui approach and fort ruins entrance as visual references for an original, walkable fort entrance. Build the deep signal court around the five player stations, readable from their assigned positions. The extracted ruins interior identifies an entrance reference; the authored floor-15 arena has its own layout.
+rule Load each named site from the roster with its source entrance geometry, texture index and original scene record. For water routes use the landing reference only for the shore approach. Render the two documented routes and discoveries through the naval client.
+rule At a fork show the optional request, landmark clue and previewed bonus. Keep the return path and main objective visible. Make a symbol ping targetable on each puzzle landmark. Copy bell strokes, rests and tide calls to visible glyphs. On clear show the two personal choices and earned bonus, then distinguish a pending inventory claim from a collected reward.
+rule At entry show Stable and Remix alongside difficulty. Preview the guaranteed item, its cash supplement, the all-cash choice and the optional quest bonus for the selected group. Show listings with occupied and open slots, text chat, invite and ready controls. For small parties show which devices are latched or which sightings are logged. In Remix reveal the selected clue in the room.
+data Evidence 1 = scene-areas.tsv / record 408027136, Tamsui River West 6085, and 676462592, Fort ruins interior 3144
+data Evidence 2 = static.glb / Fort ruins entrance geometry, area 3144
+data Evidence 3 = static.glb / Tamsui River West approach geometry, area 6085
+data Evidence 4 = areas.tsv / area 3144 archive 0002/00134216.bin, area 6085 archive 0002/00137157.bin
+data Evidence 5 = expedition-roster.tsv / 16 retained places, site identities and route-specific encounter designs
+data Evidence 6 = sea-of-wonders.tsv / records 1 and 2, named routes with discovery PNG
+data Evidence 7 = block-03931.png / Alexandria route discovery artwork in sea-of-wonders.tsv
+data Evidence 8 = block-03969.png / Rhodes route discovery artwork in sea-of-wonders.tsv
+output assets/interiors/fort-san-domingo-signal-court.glb
+ref [1] artifacts.b.npcs/artifact.00017.shared.research.world-npc-catalog.txt | Scenery and interiors (Research index / environment/scene-areas) / record 408027136, Tamsui River West 6085, and 676462592, Fort ruins interior 3144
+ref [2] map.txt | Source 50 / Fort ruins entrance geometry, area 3144
+ref [3] map.txt | Source 51 / Tamsui River West approach geometry, area 6085
+ref [4] artifacts.o.art/artifact.00472.client.art.quarters-interiors.area-models.asset-records.txt | Area models (Research index / areas/areas) / area 3144 archive 0002/00134216.bin, area 6085 archive 0002/00137157.bin
+ref [5] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.txt | Playable expeditions by site and tier / 16 retained places, site identities and route-specific encounter designs
+ref [6] artifacts.k.sea-of-wonders/artifact.00161.server.wonders.rhodes-route.txt | Environment sea of wonders (Research index / environment/sea-of-wonders) / records 1 and 2, named routes with discovery PNG
+ref [7] map.txt | Source 52 / Alexandria route discovery artwork in sea-of-wonders.tsv
+ref [8] map.txt | Source 53 / Rhodes route discovery artwork in sea-of-wonders.tsv
+test ExpeditionView_should_show_reversed_shapes_when_commander_changes_phase
+test ExpeditionView_should_show_same_checkpoint_when_client_rejoins
+test ExpeditionView_should_keep_signal_readable_when_color_is_unavailable
+test ExpeditionView_should_load_each_retained_entrance_when_roster_is_enumerated
+test ExpeditionView_should_show_echo_glyphs_when_bell_audio_is_muted
+test ExpeditionView_should_keep_return_path_visible_when_optional_quest_is_active
+test ExpeditionView_should_show_personal_reward_choice_when_captain_clears_tier
+test ExpeditionView_should_refresh_both_reward_choices_when_leader_switches_to_remix

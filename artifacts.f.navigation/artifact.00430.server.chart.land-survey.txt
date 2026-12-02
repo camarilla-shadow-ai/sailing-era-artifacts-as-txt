@@ -1,0 +1,12 @@
+title Land survey
+status undone
+depends server.chart.survey, server.world.overland-passage
+identity 00430 server.chart.land-survey
+fact Land surveys feature three-point observation using triangle area and searching for designated landmarks. [1]
+rule Record three distinct points within the target land site and evaluate triangle area in the site frame. Require its designated landmark checks before publishing the completed map. Collinear points give zero survey area.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/WorldAtlas.txt / page.title=WorldAtlas, #n78f4787
+data Resource artifacts.f.navigation/artifact.00430.server.chart.land-survey.worldatlas-source-notes.txt = Japanese wiki / WorldAtlas
+ref [1] artifacts.f.navigation/artifact.00430.server.chart.land-survey.worldatlas-source-notes.txt | Japanese wiki / WorldAtlas / page.title=WorldAtlas, #n78f4787
+test LandSurvey_should_reject_zero_area_when_points_are_collinear
+test LandSurvey_should_publish_map_when_area_and_landmarks_qualify

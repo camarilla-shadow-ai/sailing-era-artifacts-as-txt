@@ -1,0 +1,21 @@
+title Browse sources and confirm crafting
+status undone
+depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source
+identity 00699 client.production.workbench
+rule Let the captain browse crafts by skill, source, town or resulting item. Display portable books, fixed workshops, book acquisition routes and ingredient suppliers with distinct action labels. A source offering no executable recipe cannot display a Produce action.
+rule Opening a recipe shows its source and access conditions, every required skill and rank, typed ingredients with owned and required quantities, all costs, all possible results and their item links. The ingredient and output links open the owning item catalog and preserve the selected native variant.
+rule Show each recorded source variant independently. Display the edition in research views; runtime views expose only reviewed Sailing Era recipes and their player-facing requirements. Do not put source database IDs or research uncertainty messages into the normal crafting flow.
+rule A town workshop lists the recipes accessible at the selected actor. A book acquisition entry explains how to obtain the book and opens its recipes; it does not start production at the reward location. An item lookup lists every reviewed recipe that creates that exact item and every known route to its required source.
+rule Display unmet requirements before confirmation and update the preview when the selected batch changes. Require an explicit confirmation containing recipe version, source and batch; retain the request ID until the server returns a receipt or a definitive rejection.
+rule After rejection show the specific unmet requirement and refresh the preview without deducting client inventory. After a confirmed receipt show the actual outcome and update inventory from authoritative state. On disconnect, query or resend the same request identity before presenting another confirmation.
+data Source navigation = artifacts.i.production/artifact.00438.shared.catalog.recipe-source.source-index.txt
+data Individual crafts = artifacts.i.production/artifact.00313.shared.catalog.production-book.craft-index.txt
+data Item routes = artifacts.i.production/artifact.00313.shared.catalog.production-book.item-index.txt
+test Workbench_should_open_trade_good_when_clicking_flour_result
+test Workbench_should_show_ten_cities_when_opening_english_processed_lumber_workshop_recipe
+test Workbench_should_show_book_reward_when_opening_dungeon_acquisition_route
+test Workbench_should_disable_produce_when_station_access_is_missing
+test Workbench_should_refresh_costs_when_batch_changes
+test Workbench_should_preserve_request_id_when_reconnecting_after_confirmation
+test Workbench_should_show_actual_failure_yield_when_milling_receipt_grants_one_flour
+open Implement and inspect this flow in the SDL3 client against the authoritative server; text specifications are not evidence of a rendered or tested workbench.

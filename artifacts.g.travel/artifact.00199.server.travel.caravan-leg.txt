@@ -1,0 +1,10 @@
+title Caravan leg
+status undone
+depends server.travel.caravan-formation
+identity 00199 server.travel.caravan-leg
+fact Leg Strength Upgrade 1 reduces the wait before the next overland trip by six minutes. [1]
+rule At a connected stop start an available caravan leg with its cargo and camels. Apply the selected rank's time reduction to the next departure with a zero floor. Save cargo, arrival and eligibility time together.
+data Evidence 1 = overland_effect.jsonl / English block 4, record 2
+ref [1] artifacts.g.travel/artifact.00324.shared.catalog.passage-services.txt | Overland effect (US client / overland_effect) / English block 4, record 2
+test CaravanLeg_should_reduce_wait_by_six_minutes_when_upgrade_one_applies
+test CaravanLeg_should_reject_departure_when_next_leg_is_still_locked

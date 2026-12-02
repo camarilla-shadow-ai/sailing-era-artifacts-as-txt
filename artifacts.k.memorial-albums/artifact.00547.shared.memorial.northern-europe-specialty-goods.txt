@@ -1,0 +1,50 @@
+title Memorial Album: Northern Europe Specialty Goods
+status undone
+depends shared.catalog.memorial-albums, server.collection.album-acquisition
+identity 00547 shared.memorial.northern-europe-specialty-goods
+term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
+fact The Japanese snapshot lists 10 required entries and the reporting NPC and reward recorded below. [1]
+fact English client memorial_album ID 28 supplies this album title and description; its text table does not establish membership or payout IDs. [2]
+fact Korean Nojoy memorialalbum ID 24756 preserves a separate membership list and reward IDs for the same theme. [3]
+rule Under the selected Japanese-source content profile, complete this album only after all 10 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
+rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
+rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+data Album key = us-client:28
+data English client ID = 28
+data Description = A record of Local Specialties dealt in Northern Europe.
+data Selected content profile = Japanese wiki snapshot 2026-11-26; English labels from client block 4 where mapped. This is a Sailing Era selection, not a claim of identical regional rules.
+data How to start = A qualifying acquisition of any required slot opens this theme in Journal > Memorial Album. No separate quest acceptance is required for the album itself.
+data Required action families = npc-market,production,npc-plunder
+data Where and how = Feathers: Lubeck. Dutch Calico: Amsterdam. Gin: Amsterdam or Groningen. Akvavit: Bergen or Visby. Whiskey: Dublin, London or Edinburgh. Amber: Danzig, Copenhagen or Riga, with investment gates. Heathers: Stockholm or Riga. Flax: Oslo, Stockholm or Visby. Lily of the Valley: Hamburg. Flannel: invested Edinburgh, or Dover during 16th-century periods 4-5; also Sewing rank 7 with Fabric Secrets - Fine Cloth, or reported plunder from a barca off Edinburgh.
+data Report to = Bicker / (Amsterdam)
+data Reward = Amethyst Brooch / (Wares Trading +2)
+data Reward item catalog = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.amethyst-brooch.txt | Candidate selectors equipment 501100
+data Reward quantity = One listed prize by Sailing Era default unless an explicit reviewed quantity overrides it. Container contents are a separate roll; listed alternatives are not all granted together.
+data Action owners = artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt | Match the listed family to its producer and review its exact record before awarding credit
+data Acquisition policy = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Claim policy = artifacts.k.memorial-albums/artifact.00179.server.collection.album-claim.txt
+data Begin = Required acquisition slots | Records 10
+data Slot 01 = Feathers | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.feathers.txt | Client candidate selectors trade_good 1600303
+data Slot 02 = Dutch Calico | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.dutch-calico.txt | Client candidate selectors trade_good 1600470
+data Slot 03 = Gin | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.gin.txt | Client candidate selectors trade_good 1600053
+data Slot 04 = Akvavit | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.akvavit.txt | Client candidate selectors trade_good 1600050
+data Slot 05 = Whiskey | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.whiskey.txt | Client candidate selectors trade_good 1600051
+data Slot 06 = Amber | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.amber.txt | Client candidate selectors trade_good 1600606
+data Slot 07 = Heathers | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.heathers.txt | Client candidate selectors trade_good 1600262
+data Slot 08 = Flax | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.flax.txt | Client candidate selectors trade_good 1600301
+data Slot 09 = Lily Of the Valley | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.lily-of-the-valley.txt | Client candidate selectors trade_good 1600413
+data Slot 10 = Flannel | Kind Trade good | Item catalog artifacts.h.trade/artifact.00305.shared.catalog.market-stock.flannel.txt | Client candidate selectors trade_good 1600464
+data End = Required acquisition slots
+data Korean comparison = memorialalbum 24756 | Required entries 10 | Reward NPC 18893 | Reward item 7613
+data Korean item IDs = 2550, 2566, 2557, 2736, 2739, 2723, 2740, 2582, 2612, 2654
+data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+ref [1] resources.jp/wiki/MemorialAlbum__TradeItem1.txt | page.title=MemorialAlbum/TradeItem1, wikitext line 22; Japanese snapshot 2026-11-26
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 28; Japanese name cross-check in block 0 at the same key
+ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=24756; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24756
+ref [4] artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt | item names, candidate client table keys and catalog links for this checklist; selected English block 4 rows cross-checked with Japanese block 0
+test MemorialAlbum028_should_display_10_required_slots_when_selected
+test MemorialAlbum028_should_remain_incomplete_when_only_9_distinct_slots_have_qualifying_credit
+test MemorialAlbum028_should_offer_named_reward_when_all_10_reviewed_slots_have_credit_and_named_npc_is_contacted
+test MemorialAlbum028_should_keep_slot_empty_when_required_item_arrives_from_another_player
+test MemorialAlbum028_should_reject_name_only_match_when_exact_variant_mapping_is_unreviewed
+open Resolve exact runtime item variants, acquisition producer records and reporting-NPC world binding before enabling this album. Candidate client IDs are evidence, not approved runtime mappings.

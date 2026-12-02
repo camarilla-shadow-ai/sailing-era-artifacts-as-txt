@@ -1,0 +1,11 @@
+title Change job
+status undone
+depends server.world.facility-entry
+identity 00145 server.progression.change-job
+fact Apprentice adventurer lists reference letter 1881, a cost of 100 and preferred skills including 2277. [1]
+rule At the guild validate required levels, letter and fee. On confirmation debit the fee, consume the required letter and set current job and preferred skills together. Retain learned ranks during a change.
+data Evidence 1 = resources.general/nojoy/job.txt / job.id=2458, reference_letter,cost,preferred_skills,requirements
+ref [1] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.adventure-learner.txt | Jobs (Nojoy / job) / job.id=2458, reference_letter,cost,preferred_skills,requirements
+test ChangeJob_should_set_apprentice_job_when_letter_and_fee_match
+test ChangeJob_should_preserve_current_job_when_letter_is_missing
+test ChangeJob_should_preserve_learned_rank_when_preferences_change

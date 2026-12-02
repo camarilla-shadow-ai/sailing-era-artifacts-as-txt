@@ -1,0 +1,12 @@
+title Water instance
+status undone
+depends server.wonders.lighthouse-route
+identity 00162 server.wonders.water-instance
+fact The English account describes timed floors, treasure boxes, enemies and suspended food and water consumption in mysterious waters. [1]
+rule Allocate a private route with a configured time limit and seeded floor links. Suspend ordinary daily ration loss inside. Opening a box settles its reward once. Completing the deepest floor records the route discovery. On timeout return survivors to the entrance and resume normal consumption.
+data Evidence 1 = resources.fandom/pages/Sea-of-Wonders.txt / page.title=Sea of Wonders, revision 122525, #Mysterious Waters
+ref [1] artifacts.k.sea-of-wonders/artifact.00160.server.wonders.lighthouse-route.sea-of-wonders-source-notes.txt | English wiki / Sea of Wonders / page.title=Sea of Wonders, revision 122525, #Mysterious Waters
+ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/9787.html | time limit, leaving and reporting the deepest discovery
+test WaterInstance_should_preserve_rations_when_inside_mysterious_waters
+test WaterInstance_should_return_to_entry_when_timer_expires
+test WaterInstance_should_grant_discovery_when_final_floor_is_cleared

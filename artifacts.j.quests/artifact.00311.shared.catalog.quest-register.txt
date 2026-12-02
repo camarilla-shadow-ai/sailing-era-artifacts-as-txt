@@ -1,0 +1,130 @@
+title Quests and objectives
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00311 shared.catalog.quest-register
+fact The US English client discovery table contains 3940 records. [1]
+fact The 2026-11-29 extraction preserves 2355 English quest-bearing pages, 61 chain pages and 59290 quest-template parameter occurrences from the local English wiki snapshot. These are page and field counts, not distinct playable quests. [9]
+rule Return a guild offer, ordinary map or recorded discovery with its native source, method, destination, prerequisites and independently reported rewards. Preserve one-time and chain flags.
+rule Library map 946175 has a predecessor and discovery 946666. A library map must not be offered at a guild unless separately documented.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule Preserve complete source field inventories, including blank values and additional notes, before authoring Sailing Era quests. Keep source editions separate and record conflicts. Publication additionally requires the authored quest's actors, locations, completion predicates, reward accounting and unlock consumers to be resolved.
+rule Preserve a source one-time flag independently of chain links, expiry and authored repeat policy. Missing or zero one-time evidence does not imply unrestricted repetition. Track every distinct source quest through adaptation, including unresolved identities and pending rewrites.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = discovery.jsonl / English block 4, discovery, all rows, native key at array offset 0, 3940 records, native IDs 1 to 3940
+data Evidence 2 = discovery_type.jsonl / English block 4, discovery_type, all rows, native key at array offset 0, 20 records, native IDs 1 to 20
+data Evidence 3 = map.jsonl / English block 4, map, all rows, native key at array offset 0, 1249 records, native IDs 1900001 to 1901250
+data Evidence 4 = legend_discovery.jsonl / English block 4, legend_discovery, all rows, native key at array offset 0, 29 records, native IDs 1 to 29
+data Evidence 5 = resources.general/nojoy/quest/ / Korean Nojoy, quest, all rows, key=id, 5000 records, native IDs 15390 to 3701812
+data Evidence 6 = resources.general/nojoy/treasuremap.txt / Korean Nojoy, treasuremap, all rows, key=id, 1128 records, native IDs 14588 to 2656450
+data Evidence 7 = resources.general/nojoy/discovery.txt / Korean Nojoy, discovery, all rows, key=id, 3773 records, native IDs 3222 to 3702329
+data Evidence 8 = discovery_items.csv / CP932, ID 3649, type and era metadata; keep Legacy-tagged discovery out of playable selection
+data Begin = Discovery type (US client / discovery_type)  |  Records 20
+data discovery_type 1 = Historic Site
+data discovery_type 2 = Religious Architecture
+data discovery_type 3 = Historical Relic
+data discovery_type 4 = Religious Relic
+data discovery_type 5 = Artwork
+data discovery_type 6 = Treasure
+data discovery_type 7 = Fossil
+data discovery_type 8 = Plant
+data discovery_type 9 = Insect
+data discovery_type 10 = Bird
+data discovery_type 11 = Small Creature
+data discovery_type 12 = Medium Sized Creature
+data discovery_type 13 = Large Creature
+data discovery_type 14 = Marine Life
+data discovery_type 15 = Port/Settlement
+data discovery_type 16 = Land
+data discovery_type 17 = Geography
+data discovery_type 18 = Astronomy
+data discovery_type 19 = Weather/Phenomena
+data discovery_type 20 = Folklores
+data End = Discovery type (US client / discovery_type)
+data Directory artifacts.j.quests/artifact.00311.shared.catalog.quest-register.discovery.nojoy.txt = Discovery (Nojoy / discovery)
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.discovery.nojoy[1].txt = Discovery (Nojoy / discovery)  |  537 records  |  3222 Reptismagna or the relic through 3758 Skills
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.discovery.nojoy[2].txt = Discovery (Nojoy / discovery)  |  548 records  |  3759 The tiger of the wild through 4306 It's a clear channel
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.discovery.nojoy[3].txt = Discovery (Nojoy / discovery)  |  523 records  |  4307 Kalimantan Island through 4829 Ancient manor
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.discovery.nojoy[4].txt = Discovery (Nojoy / discovery)  |  544 records  |  4830 The red bone, the biting bone through 5373 The gold mines
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.discovery.nojoy[5].txt = Discovery (Nojoy / discovery)  |  530 records  |  5374 Triplefontaine through 709981 Linkhals
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.discovery.nojoy[6].txt = Discovery (Nojoy / discovery)  |  532 records  |  710032 The big armor is a lizard through 2015255 Find your way
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.discovery.nojoy[7].txt = Discovery (Nojoy / discovery)  |  493 records  |  2015339 It's a big ship through 3619142 And the tools
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.discovery.nojoy[8].txt = Discovery (Nojoy / discovery)  |  66 records  |  3619170 The black manta through 3702329 Turkish two-seater
+data Directory artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy.txt = Quests (Nojoy / quest)
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[1].txt = Quests (Nojoy / quest)  |  132 records  |  15390 You are a bloodthirsty thug through 15521 The window of Kuhulin
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[2].txt = Quests (Nojoy / quest)  |  128 records  |  15522 The Curse of the Madness through 15649 The master of Hamburg
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[3].txt = Quests (Nojoy / quest)  |  139 records  |  15650 Dangerous Things at Sea through 15788 The jewels of Europe
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[4].txt = Quests (Nojoy / quest)  |  135 records  |  15789 The same bird of a different color through 15923 Evidence of ancient trade
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[5].txt = Quests (Nojoy / quest)  |  163 records  |  15924 The War of Alexandria through 16086 Shipping of cigarettes
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[6].txt = Quests (Nojoy / quest)  |  188 records  |  16087 Manno's shipment through 16274 The price of shit is going up
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[7].txt = Quests (Nojoy / quest)  |  204 records  |  16275 The Dover Strait through 16478 Hotel Alanya
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[8].txt = Quests (Nojoy / quest)  |  175 records  |  16479 What we're looking for is “I remember” through 16653 The cultural gods of the Aztecs
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[9].txt = Quests (Nojoy / quest)  |  143 records  |  16654 A place where storms can catch fire through 16796 It's a real bird
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[10].txt = Quests (Nojoy / quest)  |  188 records  |  16797 The stolen tree through 16985 The contact details of the union and the Cagliari
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[11].txt = Quests (Nojoy / quest)  |  154 records  |  16986 A commission from the Secretary through 17139 It's the standard
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[12].txt = Quests (Nojoy / quest)  |  153 records  |  17140 The memories through 17292 Take the perfume
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[13].txt = Quests (Nojoy / quest)  |  158 records  |  17293 Sillon's latest tax investigation through 17450 Discoveries and skills
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[14].txt = Quests (Nojoy / quest)  |  133 records  |  17451 Advanced Adventure Courses through 17583 A letter of contact from Amsterdam
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[15].txt = Quests (Nojoy / quest)  |  156 records  |  17584 Secondary school exam through 17740 A cross inscribed with scriptures
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[16].txt = Quests (Nojoy / quest)  |  130 records  |  17741 Coala counseling through 17870 A sacrificial pear from the New World
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[17].txt = Quests (Nojoy / quest)  |  159 records  |  17871 Consciousness and wealth through 18029 It's a must for exploration
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[18].txt = Quests (Nojoy / quest)  |  163 records  |  18030 A painter's workshop through 18192 The Temptation of the Eagle
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[19].txt = Quests (Nojoy / quest)  |  140 records  |  18193 The basics of the course through 18332 Stop the way forward
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[20].txt = Quests (Nojoy / quest)  |  140 records  |  18333 Rare spices through 18472 The Unusual Fruit
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[21].txt = Quests (Nojoy / quest)  |  127 records  |  18473 A Gift for a Sick Mother through 18599 We're back to the footprint of the field
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[22].txt = Quests (Nojoy / quest)  |  131 records  |  18600 The deer, the cow, the horse and the donkey through 18730 Hacking the entrance to Riga Bay
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[23].txt = Quests (Nojoy / quest)  |  150 records  |  18731 The Shift of the Pirate Island through 39464 Geological surveys around Hawaii
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[24].txt = Quests (Nojoy / quest)  |  142 records  |  39504 Where's the corridor? through 137924 Ancient wisdom
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[25].txt = Quests (Nojoy / quest)  |  151 records  |  137926 Where's the guy? through 242878 Animals that build houses
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[26].txt = Quests (Nojoy / quest)  |  160 records  |  242928 Sea monster investigation through 566558 Developing a vocabulary test
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[27].txt = Quests (Nojoy / quest)  |  155 records  |  585530 Finding a Gold Light Dog through 1016589 The beginning of steam engine research
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[28].txt = Quests (Nojoy / quest)  |  205 records  |  1016720 The oldest steam engine through 1518702 Discovery of the Sailor
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[29].txt = Quests (Nojoy / quest)  |  148 records  |  1518770 The land of the stone through 1801169 School rumors
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[30].txt = Quests (Nojoy / quest)  |  133 records  |  1801212 The generation of light through 2014695 The last one “Goddess”
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[31].txt = Quests (Nojoy / quest)  |  119 records  |  2014697 Suspicion through 2361314 That's a very nice substitute
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[32].txt = Quests (Nojoy / quest)  |  143 records  |  2361335 The goddess's home through 3228474 The emperor of the fire
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[33].txt = Quests (Nojoy / quest)  |  137 records  |  3228595 The wind's blowing through 3678320 Additional investigation into the three rockets
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quest.nojoy[34].txt = Quests (Nojoy / quest)  |  18 records  |  3678510 A legacy of the Ancients through 3701812 Additional investigation into the Turkish stone mask
+data Directory artifacts.j.quests/artifact.00311.shared.catalog.quest-register.treasure-maps.nojoy.txt = Treasure maps (Nojoy / treasuremap)
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.treasure-maps.nojoy[1].txt = Treasure maps (Nojoy / treasuremap)  |  719 records  |  14588 Unfinished map through 15309 The animal habitats
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.treasure-maps.nojoy[2].txt = Treasure maps (Nojoy / treasuremap)  |  409 records  |  15311 Unfinished map through 2656450 Astronomer's observations of the planet
+data Directory artifacts.j.quests/artifact.00311.shared.catalog.quest-register.discovery.english-client.txt = Discovery (US client / discovery)
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.discovery.english-client[1].txt = Discovery (US client / discovery)  |  1250 records  |  1 Ur through 1250 Spectacled Bear
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.discovery.english-client[2].txt = Discovery (US client / discovery)  |  1250 records  |  1251 Guanaco through 2500 Minke Whale
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.discovery.english-client[3].txt = Discovery (US client / discovery)  |  1179 records  |  2501 Gray Whale through 3679 Northern Lapwing
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.discovery.english-client[4].txt = Discovery (US client / discovery)  |  261 records  |  3680 White Whale through 3940 Ulugh Beg's Star Catalogue
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.map.english-client.txt = Maps (US client / map)  |  1249 records  |  1900001 Ancient Clothing Map through 1901250 Map of Astronomical Records
+data Directory artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb.txt = Quests, maps and prerequisites (GVDB)
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb[1].txt = Quests, maps and prerequisites (GVDB)  |  546 records  |  2 through 547
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb[2].txt = Quests, maps and prerequisites (GVDB)  |  534 records  |  548 through 1081
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb[3].txt = Quests, maps and prerequisites (GVDB)  |  479 records  |  1082 through 1560
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb[4].txt = Quests, maps and prerequisites (GVDB)  |  475 records  |  1561 through 2035
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb[5].txt = Quests, maps and prerequisites (GVDB)  |  460 records  |  2036 through 2495
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb[6].txt = Quests, maps and prerequisites (GVDB)  |  465 records  |  2496 through 2960
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb[7].txt = Quests, maps and prerequisites (GVDB)  |  472 records  |  2961 through 3432
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb[8].txt = Quests, maps and prerequisites (GVDB)  |  473 records  |  3433 through 3905
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb[9].txt = Quests, maps and prerequisites (GVDB)  |  584 records  |  3906 through 4489
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb[10].txt = Quests, maps and prerequisites (GVDB)  |  505 records  |  4490 through 4994
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb[11].txt = Quests, maps and prerequisites (GVDB)  |  546 records  |  4995 through 5540
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb[12].txt = Quests, maps and prerequisites (GVDB)  |  656 records  |  5541 through 6196
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.quests-and-treasure-maps.gvdb[13].txt = Quests, maps and prerequisites (GVDB)  |  296 records  |  6197 through 6492
+data Resource index artifacts.j.quests/artifact.00311.shared.catalog.quest-register.resource-index.txt = 2824 named files in alphabetical order
+data Resource artifacts.j.quests/artifact.00311.shared.catalog.quest-register.repeatability.txt = Repeatability evidence by native ID
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.repeatability[1].txt = Repeatability source IDs  |  1250 records  |  15390 through 16639
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.repeatability[2].txt = Repeatability source IDs  |  1250 records  |  16640 through 17891
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.repeatability[3].txt = Repeatability source IDs  |  1250 records  |  17892 through 241707
+data Part artifacts.j.quests/artifact.00311.shared.catalog.quest-register.repeatability[4].txt = Repeatability source IDs  |  1250 records  |  241711 through 3701812
+ref [1] artifacts.j.quests/artifact.00311.shared.catalog.quest-register.txt | Discovery (US client / discovery) / English block 4, discovery, all rows, native key at array offset 0, 3940 records, native IDs 1 to 3940
+ref [2] artifacts.j.quests/artifact.00311.shared.catalog.quest-register.txt | Discovery type (US client / discovery_type) / English block 4, discovery_type, all rows, native key at array offset 0, 20 records, native IDs 1 to 20
+ref [3] artifacts.j.quests/artifact.00311.shared.catalog.quest-register.map.english-client.txt | Maps (US client / map) / English block 4, map, all rows, native key at array offset 0, 1249 records, native IDs 1900001 to 1901250
+ref [4] artifacts.j.quests/artifact.00311.shared.catalog.quest-register.legend-discovery.txt | Legend discovery (US client / legend_discovery) / English block 4, legend_discovery, all rows, native key at array offset 0, 29 records, native IDs 1 to 29
+ref [5] artifacts.j.quests/artifact.00311.shared.catalog.quest-register.txt | Quests (Nojoy / quest) / Korean Nojoy, quest, all rows, key=id, 5000 records, native IDs 15390 to 3701812
+ref [6] artifacts.j.quests/artifact.00311.shared.catalog.quest-register.txt | Treasure maps (Nojoy / treasuremap) / Korean Nojoy, treasuremap, all rows, key=id, 1128 records, native IDs 14588 to 2656450
+ref [7] artifacts.j.quests/artifact.00311.shared.catalog.quest-register.txt | Discovery (Nojoy / discovery) / Korean Nojoy, discovery, all rows, key=id, 3773 records, native IDs 3222 to 3702329
+ref [8] artifacts.p.research/artifact.00436.shared.catalog.annex-record.txt | Discoveries and related quests (GVDB) / CP932, ID 3649, type and era metadata; keep Legacy-tagged discovery out of playable selection
+ref [9] artifacts.j.quests/artifact.00311.shared.catalog.quest-register.source-coverage.txt | English wiki extraction selection, field and format counts; exact source snapshot hash
+test QuestRegister_should_return_library_origin_when_querying_map_946175
+test QuestRegister_should_preserve_unrecorded_value_when_source_field_is_blank
+test QuestRegister_should_keep_source_variants_when_names_collide
+test QuestRegister_should_keep_all_parameters_when_legacy_quest_format_is_imported
+test QuestRegister_should_keep_repeat_conditions_unresolved_when_source_only_records_zero_one_time_flag
+open Which source records still lack a reviewed English identity, full semantic step mapping or cross-edition conflict resolution? The source-coverage companion defines the extracted selection and remaining work.

@@ -1,0 +1,15 @@
+title Coast tile
+status undone
+depends client.testing.render-capture, server.voyage.sailing-leg
+identity 00408 client.world.coast-tile
+fact The first tile in variant 000000 uses X and Z spacing 400 in its native frame. [1]
+rule Author one original coastal tile with a visible headland and a continuous shore edge. Bind its chart-space extent to an authored approach. Verify in the client that neighboring instances meet at the shared edge as the ship crosses the tile boundary.
+data Evidence 1 = tiles.tsv / variant 000000, column 0, row 0, spacing and native_source
+data Evidence 2 = surface.ply / reconstructed tile surface, native coordinate reference
+data Evidence 3 = 000000-vertex-colors.png / terrain overview, variant 000000
+data Part artifacts.b.world/artifact.00408.client.world.coast-tile.terrain-tiles.asset-records.txt = Terrain tiles (Research index / terrain/tiles)  |  1000 records  |  000000 through 000010
+output assets/terrain/coastal-headland.glb
+ref [1] artifacts.b.world/artifact.00408.client.world.coast-tile.terrain-tiles.asset-records.txt | Terrain tiles (Research index / terrain/tiles) / variant 000000, column 0, row 0, spacing and native_source
+ref [2] map.txt | Source 23 / reconstructed tile surface, native coordinate reference
+ref [3] map.txt | Source 24 / terrain overview, variant 000000
+test CoastTile_should_keep_shore_continuous_when_ship_crosses_tile_edge

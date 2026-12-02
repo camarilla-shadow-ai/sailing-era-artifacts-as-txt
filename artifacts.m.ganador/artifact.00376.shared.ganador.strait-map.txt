@@ -1,0 +1,13 @@
+title Strait battle map
+status undone
+depends server.competition.ganador-mission
+identity 00376 shared.ganador.strait-map
+fact The field guide records a strait. The red Hayreddin minimap marks the western side of the channel. [1] [2] [3]
+rule Place Hayreddin 125 m east of the leader with one escort on either flank of the central channel. Between the headlands the channel has 95 m of open water on the north-south centreline.
+data Strait = 300 x 200 m | P (70,100) | B (195,100) | E1 (172.5,65) | E2 (172.5,135) | headlands centred at (150,0) and (150,200), radius 52.5 m each
+ref [1] resources.fandom/cdn-images/Hayreddine3.JPG | resources.fandom/pages/16thCentury__Maps.txt, 16thCentury/Maps revision 120003, red Hayreddine, 90 x 92 annotated minimap
+ref [2] artifacts.k.field-guides/artifact.00486.shared.research.historical-field-guides.ganador.world-guide.txt | worksheet rows 183-184, map column
+ref [3] resources.general/source.05.01-edit.4bad7ec1e4aa.txt | Ganador, xl/drawings/drawing42.xml, row 183, portrait A183 (xl/media/image127.jpg) and map G183 (xl/media/image125.jpg)
+test GanadorStrait_should_place_hayreddin_125_metres_east_when_chart_loads
+test GanadorStrait_should_leave_95_metres_between_headlands_when_crossing_at_easting_150
+test GanadorStrait_should_place_escorts_on_opposite_flanks_when_fleet_spawns

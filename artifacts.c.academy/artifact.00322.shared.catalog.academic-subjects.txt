@@ -1,0 +1,41 @@
+title Research subjects
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00322 shared.catalog.academic-subjects
+fact The US English client university_navigation table contains 302 records. [1]
+fact Shipwreck History 1 is English client subject 10. Nojoy subject 2898617 lists building level 1, nine submitted theses, Salvage and Haul at rank 2, and a university event whose identity is unspecified. [2] [8]
+fact Pharmacist's Research 1 (Nojoy 3388193) lists building level 2, 25 submitted theses, the Pharmacist job (2532) and Medicine Trading (2314) at rank 3. [9]
+rule Show the recorded requirements for the selected subject. For an unspecified event, show that an event is required and leave its identity open. Keep each subject's requirements separate from the pages and rewards of its individual theses.
+rule For a chosen research topic show admissible actions, report threshold and rewards. Preserve opaque blobs until independently decoded.
+rule For topic 3062148 action 3062146 gives five pages. A topic without documented action values cannot borrow these five pages.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = university_navigation.jsonl / English block 4, university_navigation, all rows, native key at array offset 0, 302 records, native IDs 1 to 302
+data Evidence 2 = university_research.jsonl / English block 4, university_research, all rows, native key at array offset 0, 271 records, native IDs 1 to 271
+data Evidence 3 = university_subject.jsonl / English block 4, university_subject, all rows, native key at array offset 0, 104 records, native IDs 1 to 104
+data Evidence 4 = university_theme.jsonl / English block 4, university_theme, all rows, native key at array offset 0, 14 records, native IDs 1 to 14
+data Evidence 5 = resources.general/nojoy/major.txt / Korean Nojoy, major, all rows, key=id, 178 records, native IDs 2898617 to 3388193
+data Evidence 6 = resources.general/nojoy/research.txt / Korean Nojoy, research, all rows, key=id, 218 records, native IDs 2898619 to 3388303
+data Evidence 7 = resources.general/nojoy/researchaction.txt / Korean Nojoy, researchaction, all rows, key=id, 92 records, native IDs 2898549 to 3387871
+data Part artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.university-research.english-client.txt = University research (US client / university_research)  |  271 records  |  1 0101000000000000000000000000000000000000000000000000000 through 271 060000000c000000000000000000000000000000000000000000000
+data Part artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.university-theme.english-client.txt = University theme (US client / university_theme)  |  14 records  |  1 07001c002600780064006400960001 through 14 0b001d000000780064006400640001
+data Use this list to look up the building, submissions, skills, job and other conditions recorded for a research subject. Research actions, pages and rewards belong to the individual thesis under that subject.
+data Source = Korean Nojoy major table, 178 subjects. Each record gives its native ID and source row. English client subject numbers identify the matching name and description in artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.university-research.english-client.txt. Requirements come from the Korean record.
+data Reading the requirements = An omitted field has no recorded value. When several skills are listed, the source table gives a rank for each and leaves the combination rule unspecified. Steam Engineer entries are retained as historical records.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Resource index artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.resource-index.txt = 181 named files in alphabetical order
+data Resource artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.university-skills.txt = University skill references and system boundary
+ref [1] artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.university-navigation.txt | University navigation (US client / university_navigation) / English block 4, university_navigation, all rows, native key at array offset 0, 302 records, native IDs 1 to 302
+ref [2] artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.university-research.english-client.txt | University research (US client / university_research) / English block 4, university_research, all rows, native key at array offset 0, 271 records, native IDs 1 to 271
+ref [3] artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.university-subject.txt | University subject (US client / university_subject) / English block 4, university_subject, all rows, native key at array offset 0, 104 records, native IDs 1 to 104
+ref [4] artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.university-theme.english-client.txt | University theme (US client / university_theme) / English block 4, university_theme, all rows, native key at array offset 0, 14 records, native IDs 1 to 14
+ref [5] artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.resource-index.txt | Academic subjects (Nojoy / major) / Korean Nojoy, major, all rows, key=id, 178 records, native IDs 2898617 to 3388193
+ref [6] artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.resource-index.txt | Research subjects (Nojoy / research) / Korean Nojoy, research, all rows, key=id, 218 records, native IDs 2898619 to 3388303
+ref [7] artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.researchaction.txt | Researchaction (Nojoy / researchaction) / Korean Nojoy, researchaction, all rows, key=id, 92 records, native IDs 2898549 to 3387871
+ref [8] artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.shipwreck-history-1.txt | Nojoy major 2898617 and research 2898619, 2898621
+ref [9] artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.pharmacists-research-1.txt | Nojoy major 3388193
+test AcademicSubjects_should_show_five_pages_when_topic_and_action_match
+test AcademicSubjects_should_show_nine_submissions_and_both_rank_two_skill_entries_when_shipwreck_history_one_is_selected
+test AcademicSubjects_should_show_an_unspecified_event_when_shipwreck_history_one_has_no_event_id
+test AcademicSubjects_should_show_pharmacist_job_and_rank_three_medicine_trading_when_subject_3388193_is_selected
+open Which university event gates Shipwreck History 1, and how does the game combine the listed skill ranks for that subject?
