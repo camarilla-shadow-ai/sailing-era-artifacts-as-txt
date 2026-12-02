@@ -1,0 +1,31 @@
+title Change job and job change quests
+status undone
+depends server.world.facility-entry
+identity 00145 server.progression.change-job
+term job card = the letter, permit or certificate that a guildmaster accepts to set a new job
+term job change quest = a quest, school lecture or NPC endorsement whose reward is a job card
+fact Apprentice adventurer lists reference letter 1881, a cost of 100 and preferred skills including 2277. [1]
+fact The Korean quest table has 130 job change quests: 40 adventure, 45 merchant and 45 maritime. [2]
+fact The intermediate merchant lecture "Change of Job to an Adventurer" starts at the Syracuse school, needs Spanish 1 and French 1, pays 3,000 ducats and ends with a Job Transfer Form to present to a guildmaster of that profession. [3]
+fact Rescued NPC fleets give a Letter of Appreciation of Seafarers that some NPCs exchange for a job card: three guild cards open a choice of base jobs, and 18 specific cards open one or two advanced jobs each. [4]
+rule At the guild validate required levels, letter and fee. On confirmation debit the fee, consume the required letter and set current job and preferred skills together. Retain learned ranks during a change.
+rule Accept a job card only at a guildmaster of the card's profession; a guild card lets the captain choose one listed base job; a specific card offers only its listed job or jobs.
+rule Grant a job card from a job change quest only on report; a captain may hold several cards, and each card is consumed by exactly one job change.
+rule Sailing Era choice: job change quests are authored per profession from the 130 Korean records and the school lectures; NPC endorsements stay a second route so no job depends on one fleet's spawn.
+data Evidence 1 = resources.general/nojoy/job.txt / job.id=2458, reference_letter,cost,preferred_skills,requirements
+data Source index artifacts.j.quests-job/artifact.00145.server.progression.change-job.source-index.txt = 130 Korean job change quests with bulk part locators
+data Resource artifacts.j.quests-job/artifact.00145.server.progression.change-job.job-cards.txt = 21 job cards with the jobs they open, and the NPC fleets that exchange them
+data Related = job catalog artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.txt; school lectures artifacts.j.quests-school/artifact.00250.server.academy.training-mission.txt
+ref [1] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.adventure-learner.txt | Jobs (Nojoy / job) / job.id=2458, reference_letter,cost,preferred_skills,requirements
+ref [2] artifacts.j.quests-job/artifact.00145.server.progression.change-job.source-index.txt | Korean Nojoy quest rows with category Career Change
+ref [3] resources.fandom/pages/Change-of-Job-to-an-Adventurer.txt | EN wiki Change of Job to an Adventurer, page.id 4561, revision 12222
+ref [4] resources.fandom/pages/Job-Endorsements-from-NPC-at-Sea.txt | EN wiki Job Endorsements from NPC at Sea, page.id 29548, revision 120835, Overview and Endorsements by Area
+test ChangeJob_should_set_apprentice_job_when_letter_and_fee_match
+test ChangeJob_should_preserve_current_job_when_letter_is_missing
+test ChangeJob_should_preserve_learned_rank_when_preferences_change
+test ChangeJob_should_refuse_card_when_guildmaster_profession_differs
+test ChangeJob_should_offer_only_listed_jobs_when_card_is_specific
+test ChangeJob_should_consume_one_card_when_two_cards_are_held
+test ChangeJob_should_grant_card_when_job_change_quest_is_reported
+open Which jobs does each of the 130 Korean job change quests unlock? The category is known; the target job per record is not yet mapped.
+open What fee and level gates apply per advanced job in the EN edition? Only the Korean job table is cited.

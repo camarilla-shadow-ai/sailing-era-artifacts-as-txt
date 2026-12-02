@@ -1,0 +1,47 @@
+title Epic Sea Feud
+status undone
+depends server.combat.naval-volley, server.progression.port-permit, server.trade.port-investment
+identity 00188 server.competition.sea-feud
+term Epic Sea Feud = a scheduled national war around one target city; attacking and defending nations with their allies fight in the battle sea areas
+term win rate = a side's share of feud points at the close
+fact National fleets fight around a target city selected through voting. [1]
+fact The feud quest is taken from the home-city minister when the feud begins or from the city official of a town allied with the nation; it needs a combined level of at least 11, the associated port permits and total fame of at least 500. [2]
+fact JP: the quest is available from officials of the nation's territories and ally ports from 6 hours before battle; allied-nation players take it in the main nation's cities. [3]
+fact Occurrence is checked every Wednesday at 16:00 or 16:15; no feud occurs within 15 days of the previous one ending, none is checked from 9 days before a World Clock change date or during a historical event, and feuds never run on several servers at once. [3]
+fact EN: the feud lasts 3 days on every second weekend and is declared on day 12 after the previous feud ended. [4]
+fact Accepting the quest without forming a fleet makes a captain neither a target nor a contributor. [3]
+fact The battle sea areas are the target's sea area and the adjacent one nearest by navigation distance. [3]
+fact After the feud the losing side loses (50 - its win rate) x 4 percent influence, split 2:1 or 2:1:1 between main and allied nations and floored at 0; the winners gain the amount actually lost, split the same way. [3]
+fact Investment in the target is prohibited for (winner win rate - 50) days from the next 00:00, apparently at most 7 days, and longer after a fortress capture. [3]
+fact A fortress is built in every town of the battle sea areas except capitals and ally ports of uninvolved nations; each standing fortress gives its side 100 points and a fallen fortress gives the opponent 50; attack and guard reach 200 and durability 30,000. [3]
+fact Merchants build fortresses by delivering supplies from 14:00 until small-ship start at 20:00; adventurers sabotage; soldiers attack by cannon fire; deliveries alone earn battle points and feud tickets. [3]
+fact Rewards are a participation reward (10 Patriot Awards and items) and Epic Sea Feud Awards No.1 to No.3 for outstanding performance. [3]
+fact Epic Sea Feud combat points are a separate court-rank merit category. [5]
+rule Accept one current vote per eligible captain and tally on schedule. Configure tie resolution before voting opens. Open the feud around the selected target. Credit only opposing enrolled fleets fighting within the event region and window.
+rule Offer the feud quest from 6 hours before battle at the nation's capital minister, territory and ally-port officials, only to captains with combined level 11 or more, total fame 500 or more and the battle region's permit.
+rule Count a captain as a combatant only while in a formed fleet with the feud quest accepted; a solo captain with the quest is neither attackable as a feud target nor scored.
+rule Run the weekly occurrence check; refuse to start a feud within 15 days of the last one, within 9 days before a World Clock change, or during a historical event.
+rule At close compute both win rates, apply the influence transfer formula with the 2:1 or 2:1:1 split and the 0 floor, then block investment in the target for min(winner rate - 50, 7) days.
+rule Build a fortress in each eligible town of the battle areas; add 100 points per standing fortress and 50 to the opponent per fallen one; accept supply deliveries from quest start to small-ship start.
+rule Sailing Era choice: feud points from ships defeated also feed the court-rank Epic Sea Feud merit (server.progression.court-rank) and never the battle merit.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 40
+data Worked example = Attackers A 10% and B 20% lose to defenders C 40% and D 30% at 55%: A loses min(13.33, 10) = 10, B loses 6.67, total 16.67; C gains 11.11 to 51.11%, D gains 5.55 to 35.55%; investment block 5 days.
+ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 40
+ref [2] resources.fandom/pages/Epic-Sea-Feud.txt | EN wiki Epic Sea Feud, page.id 37134, revision 122094
+ref [3] resources.jp/wiki/GrandNavalBattle.txt | JP wiki GrandNavalBattle, snapshot 2026-11-26, sections Overview, Epic Sea Feud Info, Discussion, Change in Influence, Investment Prohibition Period, Awards, Fortress Battle, Fortress Construction
+ref [4] resources.fandom/pages/Railway-Events.txt | EN wiki Railway Events, page.id 22628, revision 120374, note 1 on ESF
+ref [5] resources.fandom/pages/Ranks-and-Promotions.txt | EN wiki Ranks and Promotions, revision 123585, section Epic Sea Feud
+test SeaFeud_should_open_voted_target_when_ballot_closes
+test SeaFeud_should_exclude_battle_when_outside_contested_waters
+test SeaFeud_should_withhold_quest_when_combined_level_is_10
+test SeaFeud_should_offer_quest_when_combined_level_is_11_and_fame_is_500
+test SeaFeud_should_withhold_quest_when_fame_is_499
+test SeaFeud_should_not_score_captain_when_quest_holder_has_no_fleet
+test SeaFeud_should_skip_occurrence_when_14_days_passed_since_last_feud
+test SeaFeud_should_allow_occurrence_when_15_days_passed_since_last_feud
+test SeaFeud_should_floor_influence_at_zero_when_loser_share_exceeds_holding
+test SeaFeud_should_block_investment_for_seven_days_when_win_rate_is_60
+test SeaFeud_should_add_50_points_to_opponent_when_fortress_falls
+open Was the minimum gap 15 days (JP) or a 12-day declaration (EN)? The editions describe different schedules.
+open How exactly is a side's win rate computed from points, and how are ties handled?
+open How long does the investment block last after a fortress capture? JP reports one case of about 8 days.

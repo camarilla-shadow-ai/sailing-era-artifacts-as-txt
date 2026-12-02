@@ -63,6 +63,14 @@ OLD and NEW are paths with or without .txt.
   MAIN GROUPS block at the top of artifacts.index.txt.
 It refuses when the new priority, stable ID or file already exists.
 
+Many companions to other owners in one pass (for example splitting a register by family):
+  python3 resources.tools/artifacts.py move LISTFILE            dry run
+  python3 resources.tools/artifacts.py move LISTFILE --apply    does it
+LISTFILE is a plain text file outside the repository with one "OLD NEW" pair of companion
+paths per line. Each NEW path must start with the stem of an existing owner; that owner
+becomes the file's data Parent. Every link to a moved file is rewritten once. It refuses
+when an OLD file is not a companion or a NEW file already exists.
+
 
 5. KEEP THE INDEX IN STEP
 

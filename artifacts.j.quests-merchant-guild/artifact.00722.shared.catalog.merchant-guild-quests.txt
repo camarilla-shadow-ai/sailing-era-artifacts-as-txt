@@ -1,0 +1,30 @@
+title Merchant guild quests
+status undone
+depends server.quest.guild-offer, server.quest.refresh-offers, server.quest.admiral-referral, shared.catalog.quest-register
+identity 00722 shared.catalog.merchant-guild-quests
+term merchant guild quest = a quest offered by the Merchant Mediator of a guild city; the catalog lists every source record of this family
+term Commerce Reputation = per-captain reputation of the merchant profession; it gates taking merchant guild quests without an introduction
+fact Taking an Merchant quest independently requires Commerce Reputation of 30 or more; the guide says to invest through a Town Official (Formal Wear Level at least 30 outside the home capital). [1]
+fact Attending the Voyager Training School to the Beginner level satisfies the reputation 30 condition for every profession; an introduction from another player ignores reputation but not nationality, occupation or prerequisite conditions. [1]
+fact The Quest Mediation Permit acquisition quest of this profession is offered in 27 cities from London to Sakai: North Sea, West and East Mediterranean, Africa and India, the Americas, and Asia and the Pacific. [2]
+fact The Japanese GVDB export lists 940 rows with offer method Trade Quest; the Korean Nojoy quest table lists 887 rows of series Merchant that belong to this family. [3]
+fact The English wiki snapshot yields 241 quest pages of this guild, assigned by quest type field, then offering location, then page title. [4]
+rule Offer a merchant guild quest to a captain only when Commerce Reputation is at least 30, or when the offer arrives by fleet introduction under server.quest.admiral-referral; all other authored gates of server.quest.guild-offer still apply.
+rule Sailing Era choice: keep the threshold of 30 and the three earning paths (school beginner course, profession action, introduction) so no captain is locked out of a guild by job choice.
+rule List this family's source records only through its resource index and source index; a record becomes playable only as an authored quest that passes shared.quest.authored-content and server.quest.world-bindings.
+rule Classify a source record into this family by GVDB offer method Trade Quest or Korean series Merchant with an ordinary category; records with a special category (job change, edict, pursuit, treasure hunt, school, pet, immigration, oral tradition, steward, technique) belong to their own family folder.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Resource index artifacts.j.quests-merchant-guild/artifact.00722.shared.catalog.merchant-guild-quests.resource-index.txt = 241 English wiki quest pages of this guild in alphabetical order
+data Source index artifacts.j.quests-merchant-guild/artifact.00722.shared.catalog.merchant-guild-quests.source-index.txt = 940 GVDB rows and 887 Korean rows of this family with their bulk part locators
+data Shared register = artifacts.j.quests-core/artifact.00311.shared.catalog.quest-register.txt keeps the bulk GVDB and Korean parts, repeatability and source coverage
+ref [1] resources.jp/wiki/Quest.txt | JP wiki Quest, snapshot 2026-11-26, section Other Professions Quests (#b55aec15)
+ref [2] resources.jp/wiki/Quest.txt | JP wiki Quest, snapshot 2026-11-26, section Quest Mediation Permit Acquisition Quest (#s62d6b2d)
+ref [3] artifacts.j.quests-merchant-guild/artifact.00722.shared.catalog.merchant-guild-quests.source-index.txt | GVDB and Korean Nojoy rows of this family with record locators
+ref [4] artifacts.j.quests-merchant-guild/artifact.00722.shared.catalog.merchant-guild-quests.resource-index.txt | English wiki pages of this guild, assignment rule in the reading guide
+test MerchantGuildQuests_should_withhold_offer_when_reputation_is_29
+test MerchantGuildQuests_should_offer_quest_when_reputation_is_30
+test MerchantGuildQuests_should_offer_quest_when_reputation_is_0_and_offer_is_an_introduction
+test MerchantGuildQuests_should_withhold_introduced_offer_when_nationality_gate_fails
+test MerchantGuildQuests_should_assign_record_to_own_family_when_korean_category_is_special
+open Which of the 241 English pages and the GVDB and Korean rows describe the same quest? Cross-edition identity is unresolved per record.
+open Does Sailing Era keep one shared mediator per city for all three guilds, or separate guild buildings? The sources name both a Mediator and a guild hall as offering places.

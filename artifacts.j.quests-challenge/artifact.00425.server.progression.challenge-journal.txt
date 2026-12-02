@@ -1,0 +1,12 @@
+title Challenge journal
+status undone
+depends server.quest.discovery-report
+identity 00425 server.progression.challenge-journal
+fact The journal shows challenge missions, and completing missions opens higher missions on login. [1]
+rule Recompute the captain's next eligible challenge tier on login using committed completions. Show earned awards with a single claim receipt and prevent replay across reconnects.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/CharangeMission.txt / page.title=CharangeMission, #i195f250
+data Resource artifacts.j.quests-challenge/artifact.00425.server.progression.challenge-journal.charangemission-source-notes.txt = Japanese wiki / CharangeMission
+ref [1] artifacts.j.quests-challenge/artifact.00425.server.progression.challenge-journal.charangemission-source-notes.txt | Japanese wiki / CharangeMission / page.title=CharangeMission, #i195f250
+test ChallengeJournal_should_show_next_tier_when_previous_challenge_is_complete
+test ChallengeJournal_should_issue_single_award_when_claim_repeats

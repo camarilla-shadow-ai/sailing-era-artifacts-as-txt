@@ -35,7 +35,7 @@ FS parts catalog (sails, gun ports, cabins, rigging, panelings, hulls and shipya
 Trade goods catalog — artifacts.h.trade/artifact.00305.shared.catalog.market-stock.resource-index.txt
 University research and special skills — artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.university-skills.txt
 Academic skill set: College and Academic Association tabs, credits, slots and setting costs — artifacts.c.academy/artifact.00704.server.academy.skill-set.txt
-Academy main quest: the College chain, separately tracked quest system exemplar that opens the whole university skill set — artifacts.c.academy/artifact.00705.server.academy.college-chain.txt
+Academy main quest: the College chain, separately tracked quest system exemplar that opens the whole university skill set — artifacts.j.quests-academy/artifact.00705.server.academy.college-chain.txt
 Memorial Albums: every theme, checklist, source actions, reporting NPC and reward — artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.resource-index.txt
 Memorial Album items and related themes — artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.item-index.txt
 Memorial Album item types, acquisition producers and exclusions — artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt
@@ -83,15 +83,15 @@ Shipwreck History 1 requirements and theses — artifacts.c.academy/artifact.003
 MAIN GROUPS
 a  FOUNDATION: engineering, tests, interface
 b  WORLD AND NPCS: world map, cities and buildings, NPCs, NPC fleets, fleets underway, player quarters
-c  CHARACTER: jobs, skills, academy, aides, pets and pet skills
+c  CHARACTER: titles, notoriety, skills, academy, aides, pets and pet skills (job change is in j)
 d  ITEMS: equipment, consumables, inventory, furniture, ship equipment, FS parts, rewards
 e  SHIPS: hulls, shipbuilding, ship skills, grading
 f  SAILING: voyages, navigation, voyage conditions, shipwrecks
 g  TRANSPORT: caravans, canals, passenger liners
 h  TRADE: markets, banking, specialist services
 i  CRAFTING: production, farming, gathering
-j  QUESTS: quests, historical events and national stories
-k  ADVENTURE: discoveries, treasure hunting, memorial albums, collections, field guides, dungeons, Sea of Wonders
+j  QUESTS: every quest family in its own folder: guilds, school, academy, discovery, archive maps, treasure hunting, folklore, national story, historical, royal permits, charting, court rank, jobs, level caps, epic feuds, railway, colony, nation outposts, Gold Rush, events
+k  ADVENTURE: discovery catalog, memorial albums, collections, field guides, dungeons, Sea of Wonders
 l  COMBAT: battles and enemy fleets
 m  BATTLE MODES AND CONTESTS: Ganador, Battle Campaign, competitions
 n  SOCIAL: social, companies, player fleets
@@ -197,19 +197,16 @@ artifacts.b.world/artifact.00111.server.world.overland-passage.txt
 artifacts.b.world/artifact.00215.client.world.interior-scene.txt
 artifacts.b.world/artifact.00366.server.world.sea-security.txt
 artifacts.b.world/artifact.00381.server.world.seasonal-wind.txt
-artifacts.b.world/artifact.00390.server.world.colonial-development.txt
 artifacts.b.world/artifact.00408.client.world.coast-tile.txt
 
-C | CHARACTER: jobs, skills, academy, aides, pets and pet skills
+C | CHARACTER: titles, notoriety, skills, academy, aides, pets and pet skills (job change is in j)
 
 artifacts.c.academy
 artifacts.c.academy/artifact.00193.server.academy.job-research.txt
 artifacts.c.academy/artifact.00194.server.academy.aide-topic.txt
 artifacts.c.academy/artifact.00249.server.academy.university-thesis.txt
-artifacts.c.academy/artifact.00250.server.academy.training-mission.txt
 artifacts.c.academy/artifact.00322.shared.catalog.academic-subjects.txt
 artifacts.c.academy/artifact.00704.server.academy.skill-set.txt
-artifacts.c.academy/artifact.00705.server.academy.college-chain.txt
 
 artifacts.c.aides
 artifacts.c.aides/artifact.00115.server.crew.rescue-at-sea.txt
@@ -226,17 +223,12 @@ artifacts.c.aides/artifact.00467.server.crew.royal-fleet-service.txt
 artifacts.c.aides/artifact.00468.server.crew.service-rewards.txt
 
 artifacts.c.characters
-artifacts.c.characters/artifact.00145.server.progression.change-job.txt
-artifacts.c.characters/artifact.00147.server.progression.port-permit.txt
-artifacts.c.characters/artifact.00148.server.progression.court-rank.txt
 artifacts.c.characters/artifact.00192.server.progression.ottoman-defection.txt
 artifacts.c.characters/artifact.00248.server.progression.equip-title.txt
 artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.txt
-artifacts.c.characters/artifact.00333.server.progression.level-cap.txt
 artifacts.c.characters/artifact.00367.server.progression.notoriety.txt
 artifacts.c.characters/artifact.00386.server.progression.potential-stone.txt
 artifacts.c.characters/artifact.00420.server.progression.national-hostility.txt
-artifacts.c.characters/artifact.00425.server.progression.challenge-journal.txt
 artifacts.c.characters/artifact.00427.server.progression.epithet.txt
 
 artifacts.c.pet-skills
@@ -322,11 +314,8 @@ artifacts.e.ships/artifact.00454.server.ship.damaged-rigging.txt
 F | SAILING: voyages, navigation, voyage conditions, shipwrecks
 
 artifacts.f.navigation
-artifacts.f.navigation/artifact.00114.server.chart.survey.txt
 artifacts.f.navigation/artifact.00214.client.chart.port-and-facilities.txt
 artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.txt
-artifacts.f.navigation/artifact.00426.server.chart.sky-survey.txt
-artifacts.f.navigation/artifact.00430.server.chart.land-survey.txt
 
 artifacts.f.sailing
 artifacts.f.sailing/artifact.00022.server.voyage.departure.txt
@@ -368,7 +357,6 @@ artifacts.g.travel/artifact.00236.server.travel.delegated-navigation.txt
 artifacts.g.travel/artifact.00237.server.travel.offline-passage.txt
 artifacts.g.travel/artifact.00324.shared.catalog.passage-services.txt
 artifacts.g.travel/artifact.00348.server.travel.canal-transit.txt
-artifacts.g.travel/artifact.00387.server.travel.rail-passage.txt
 artifacts.g.travel/artifact.00415.server.travel.register-base.txt
 
 H | TRADE: markets, banking, specialist services
@@ -382,7 +370,6 @@ artifacts.h.banking/artifact.00383.server.bank.personal-vault.txt
 
 artifacts.h.specialist
 artifacts.h.specialist/artifact.00180.server.specialist.tarot-draw.txt
-artifacts.h.specialist/artifact.00201.server.specialist.gold-appraisal.txt
 artifacts.h.specialist/artifact.00202.server.specialist.gem-appraisal.txt
 artifacts.h.specialist/artifact.00256.server.specialist.treasure-appraisal.txt
 artifacts.h.specialist/artifact.00385.server.specialist.corsair-advice.txt
@@ -401,7 +388,6 @@ artifacts.h.trade/artifact.00244.server.trade.cultural-restriction.txt
 artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt
 artifacts.h.trade/artifact.00361.client.trade.market-panel.txt
 artifacts.h.trade/artifact.00370.server.trade.mayor-election.txt
-artifacts.h.trade/artifact.00388.server.trade.railway-investment.txt
 artifacts.h.trade/artifact.00417.server.trade.port-tariff.txt
 artifacts.h.trade/artifact.00418.server.trade.specialty-sale.txt
 artifacts.h.trade/artifact.00419.server.trade.nearby-prices.txt
@@ -437,7 +423,7 @@ artifacts.i.production/artifact.00438.shared.catalog.recipe-source.txt
 artifacts.i.production/artifact.00439.server.production.pursuit-category.txt
 artifacts.i.production/artifact.00699.client.production.workbench.txt
 
-J | QUESTS: quests, historical events and national stories
+J | QUESTS: every quest family in its own folder: guilds, school, academy, discovery, archive maps, treasure hunting, folklore, national story, historical, royal permits, charting, court rank, jobs, level caps, epic feuds, railway, colony, nation outposts, Gold Rush, events
 
 artifacts.j.historical-events
 artifacts.j.historical-events/artifact.00164.server.history.world-clock.txt
@@ -450,10 +436,7 @@ artifacts.j.historical-events/artifact.00319.shared.catalog.historical-register.
 artifacts.j.historical-events/artifact.00320.shared.catalog.electoral-ballot.txt
 artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.txt
 artifacts.j.historical-events/artifact.00349.server.history.cultural-investment.txt
-artifacts.j.historical-events/artifact.00350.server.history.chrono-quest.txt
-artifacts.j.historical-events/artifact.00351.server.history.national-story.txt
 artifacts.j.historical-events/artifact.00380.server.history.clock-stance.txt
-artifacts.j.historical-events/artifact.00396.server.history.circumnavigation.txt
 artifacts.j.historical-events/artifact.00421.server.history.trade-intervention.txt
 artifacts.j.historical-events/artifact.00422.server.history.race-return.txt
 artifacts.j.historical-events/artifact.00423.server.history.event-program.txt
@@ -461,32 +444,150 @@ artifacts.j.historical-events/artifact.00424.server.history.limited-event.txt
 artifacts.j.historical-events/artifact.00431.server.history.land-intervention.txt
 artifacts.j.historical-events/artifact.00432.server.history.escort-intervention.txt
 
-artifacts.j.quests
-artifacts.j.quests/artifact.00150.server.quest.guild-offer.txt
-artifacts.j.quests/artifact.00151.server.quest.clue-sequence.txt
-artifacts.j.quests/artifact.00152.server.quest.discovery-report.txt
-artifacts.j.quests/artifact.00246.server.quest.tavern-report.txt
-artifacts.j.quests/artifact.00311.shared.catalog.quest-register.txt
-artifacts.j.quests/artifact.00330.server.quest.cargo-objective.txt
-artifacts.j.quests/artifact.00331.server.quest.combat-objective.txt
-artifacts.j.quests/artifact.00363.client.quest.guild-journal.txt
-artifacts.j.quests/artifact.00372.server.quest.imperial-order.txt
-artifacts.j.quests/artifact.00393.server.quest.admiral-referral.txt
-artifacts.j.quests/artifact.00394.server.quest.weekly-bonus.txt
-artifacts.j.quests/artifact.00395.server.quest.refresh-offers.txt
-artifacts.j.quests/artifact.00405.server.quest.decipher-clue.txt
-artifacts.j.quests/artifact.00510.shared.quest.authored-content.txt
-artifacts.j.quests/artifact.00511.server.quest.world-bindings.txt
-artifacts.j.quests/artifact.00512.server.quest.step-transition.txt
+artifacts.j.quests-academy
+artifacts.j.quests-academy/artifact.00705.server.academy.college-chain.txt
 
-K | ADVENTURE: discoveries, treasure hunting, memorial albums, collections, field guides, dungeons, Sea of Wonders
+artifacts.j.quests-adventure-events
+artifacts.j.quests-adventure-events/artifact.00732.server.quest.additional-investigation.txt
+artifacts.j.quests-adventure-events/artifact.00731.server.quest.legacy-quest.txt
+
+artifacts.j.quests-adventure-guild
+artifacts.j.quests-adventure-guild/artifact.00721.shared.catalog.adventure-guild-quests.txt
+
+artifacts.j.quests-archive-maps
+artifacts.j.quests-archive-maps/artifact.00153.server.adventure.library-map.txt
+artifacts.j.quests-archive-maps/artifact.00725.shared.catalog.archive-maps.txt
+
+artifacts.j.quests-biography
+artifacts.j.quests-biography/artifact.00252.server.adventure.biography-chapter.txt
+
+artifacts.j.quests-bounty
+artifacts.j.quests-bounty/artifact.00737.server.quest.bounty-quest.txt
+
+artifacts.j.quests-challenge
+artifacts.j.quests-challenge/artifact.00425.server.progression.challenge-journal.txt
+
+artifacts.j.quests-charting
+artifacts.j.quests-charting/artifact.00114.server.chart.survey.txt
+artifacts.j.quests-charting/artifact.00426.server.chart.sky-survey.txt
+artifacts.j.quests-charting/artifact.00430.server.chart.land-survey.txt
+artifacts.j.quests-charting/artifact.00726.server.quest.mercator-commission.txt
+
+artifacts.j.quests-colony
+artifacts.j.quests-colony/artifact.00177.server.company.colony-building.txt
+artifacts.j.quests-colony/artifact.00315.shared.catalog.settlement-plan.txt
+artifacts.j.quests-colony/artifact.00728.server.quest.immigration-attraction.txt
+
+artifacts.j.quests-core
+artifacts.j.quests-core/artifact.00150.server.quest.guild-offer.txt
+artifacts.j.quests-core/artifact.00151.server.quest.clue-sequence.txt
+artifacts.j.quests-core/artifact.00246.server.quest.tavern-report.txt
+artifacts.j.quests-core/artifact.00311.shared.catalog.quest-register.txt
+artifacts.j.quests-core/artifact.00330.server.quest.cargo-objective.txt
+artifacts.j.quests-core/artifact.00331.server.quest.combat-objective.txt
+artifacts.j.quests-core/artifact.00363.client.quest.guild-journal.txt
+artifacts.j.quests-core/artifact.00393.server.quest.admiral-referral.txt
+artifacts.j.quests-core/artifact.00394.server.quest.weekly-bonus.txt
+artifacts.j.quests-core/artifact.00395.server.quest.refresh-offers.txt
+artifacts.j.quests-core/artifact.00405.server.quest.decipher-clue.txt
+artifacts.j.quests-core/artifact.00510.shared.quest.authored-content.txt
+artifacts.j.quests-core/artifact.00511.server.quest.world-bindings.txt
+artifacts.j.quests-core/artifact.00512.server.quest.step-transition.txt
+
+artifacts.j.quests-court-rank
+artifacts.j.quests-court-rank/artifact.00148.server.progression.court-rank.txt
+
+artifacts.j.quests-discovery
+artifacts.j.quests-discovery/artifact.00152.server.quest.discovery-report.txt
+artifacts.j.quests-discovery/artifact.00154.server.adventure.weather-discovery.txt
+artifacts.j.quests-discovery/artifact.00155.server.adventure.celestial-observation.txt
+artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.txt
+
+artifacts.j.quests-dungeon
+artifacts.j.quests-dungeon/artifact.00738.server.quest.dungeon-quest.txt
+
+artifacts.j.quests-epic-investment
+artifacts.j.quests-epic-investment/artifact.00191.server.competition.investment-battle.txt
+
+artifacts.j.quests-epic-pirate-feud
+artifacts.j.quests-epic-pirate-feud/artifact.00189.server.competition.pirate-faction.txt
+
+artifacts.j.quests-epic-sea-feud
+artifacts.j.quests-epic-sea-feud/artifact.00188.server.competition.sea-feud.txt
+
+artifacts.j.quests-episode
+artifacts.j.quests-episode/artifact.00739.server.quest.nation-episode.txt
+
+artifacts.j.quests-folklore
+artifacts.j.quests-folklore/artifact.00251.server.adventure.folklore.txt
+
+artifacts.j.quests-gold-rush
+artifacts.j.quests-gold-rush/artifact.00201.server.specialist.gold-appraisal.txt
+artifacts.j.quests-gold-rush/artifact.00729.server.quest.gold-vein-digging.txt
+
+artifacts.j.quests-historical
+artifacts.j.quests-historical/artifact.00350.server.history.chrono-quest.txt
+
+artifacts.j.quests-job
+artifacts.j.quests-job/artifact.00145.server.progression.change-job.txt
+
+artifacts.j.quests-level-cap
+artifacts.j.quests-level-cap/artifact.00333.server.progression.level-cap.txt
+
+artifacts.j.quests-maritime-guild
+artifacts.j.quests-maritime-guild/artifact.00723.shared.catalog.maritime-guild-quests.txt
+
+artifacts.j.quests-merchant-guild
+artifacts.j.quests-merchant-guild/artifact.00722.shared.catalog.merchant-guild-quests.txt
+
+artifacts.j.quests-nation-outposts
+artifacts.j.quests-nation-outposts/artifact.00390.server.world.colonial-development.txt
+artifacts.j.quests-nation-outposts/artifact.00730.server.quest.outpost-supply.txt
+
+artifacts.j.quests-national-story
+artifacts.j.quests-national-story/artifact.00351.server.history.national-story.txt
+
+artifacts.j.quests-pet
+artifacts.j.quests-pet/artifact.00735.server.quest.pet-quest.txt
+
+artifacts.j.quests-plunder-events
+artifacts.j.quests-plunder-events/artifact.00733.server.quest.plunder-event.txt
+
+artifacts.j.quests-railway
+artifacts.j.quests-railway/artifact.00387.server.travel.rail-passage.txt
+artifacts.j.quests-railway/artifact.00388.server.trade.railway-investment.txt
+artifacts.j.quests-railway/artifact.00727.server.quest.railway-events.txt
+
+artifacts.j.quests-royal-permits
+artifacts.j.quests-royal-permits/artifact.00147.server.progression.port-permit.txt
+artifacts.j.quests-royal-permits/artifact.00396.server.history.circumnavigation.txt
+artifacts.j.quests-royal-permits/artifact.00372.server.quest.imperial-order.txt
+
+artifacts.j.quests-school
+artifacts.j.quests-school/artifact.00250.server.academy.training-mission.txt
+
+artifacts.j.quests-seasonal-events
+artifacts.j.quests-seasonal-events/artifact.00740.server.quest.seasonal-event.txt
+
+artifacts.j.quests-steward
+artifacts.j.quests-steward/artifact.00734.server.quest.steward-quest.txt
+
+artifacts.j.quests-technique
+artifacts.j.quests-technique/artifact.00736.server.quest.technique-quest.txt
+
+artifacts.j.quests-treasure-hunting
+artifacts.j.quests-treasure-hunting/artifact.00156.server.treasure.choose-theme.txt
+artifacts.j.quests-treasure-hunting/artifact.00157.server.treasure.collect-piece.txt
+artifacts.j.quests-treasure-hunting/artifact.00158.server.treasure.combine-pieces.txt
+artifacts.j.quests-treasure-hunting/artifact.00159.server.treasure.relic-quest.txt
+artifacts.j.quests-treasure-hunting/artifact.00312.shared.catalog.treasure-journal.txt
+artifacts.j.quests-treasure-hunting/artifact.00433.server.treasure.fleet-combination.txt
+artifacts.j.quests-treasure-hunting/artifact.00514.shared.treasure.authored-hunts.txt
+artifacts.j.quests-treasure-hunting/artifact.00515.client.treasure.research-journal.txt
+
+K | ADVENTURE: discovery catalog, memorial albums, collections, field guides, dungeons, Sea of Wonders
 
 artifacts.k.adventure
-artifacts.k.adventure/artifact.00153.server.adventure.library-map.txt
-artifacts.k.adventure/artifact.00154.server.adventure.weather-discovery.txt
-artifacts.k.adventure/artifact.00155.server.adventure.celestial-observation.txt
-artifacts.k.adventure/artifact.00251.server.adventure.folklore.txt
-artifacts.k.adventure/artifact.00252.server.adventure.biography-chapter.txt
 artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.txt
 
 artifacts.k.collections
@@ -696,16 +797,6 @@ artifacts.k.sea-of-wonders/artifact.00409.server.wonders.return-window.txt
 artifacts.k.sea-of-wonders/artifact.00410.server.wonders.lion-relics.txt
 artifacts.k.sea-of-wonders/artifact.00411.server.wonders.report-to-ibn.txt
 
-artifacts.k.treasure-hunting
-artifacts.k.treasure-hunting/artifact.00156.server.treasure.choose-theme.txt
-artifacts.k.treasure-hunting/artifact.00157.server.treasure.collect-piece.txt
-artifacts.k.treasure-hunting/artifact.00158.server.treasure.combine-pieces.txt
-artifacts.k.treasure-hunting/artifact.00159.server.treasure.relic-quest.txt
-artifacts.k.treasure-hunting/artifact.00312.shared.catalog.treasure-journal.txt
-artifacts.k.treasure-hunting/artifact.00433.server.treasure.fleet-combination.txt
-artifacts.k.treasure-hunting/artifact.00514.shared.treasure.authored-hunts.txt
-artifacts.k.treasure-hunting/artifact.00515.client.treasure.research-journal.txt
-
 L | COMBAT: battles and enemy fleets
 
 artifacts.l.combat
@@ -746,9 +837,6 @@ artifacts.m.competition
 artifacts.m.competition/artifact.00184.server.competition.academy-standing.txt
 artifacts.m.competition/artifact.00185.server.competition.ship-race.txt
 artifacts.m.competition/artifact.00187.server.competition.coliseum-mission.txt
-artifacts.m.competition/artifact.00188.server.competition.sea-feud.txt
-artifacts.m.competition/artifact.00189.server.competition.pirate-faction.txt
-artifacts.m.competition/artifact.00191.server.competition.investment-battle.txt
 artifacts.m.competition/artifact.00374.server.competition.siege-port.txt
 
 artifacts.m.ganador
@@ -772,9 +860,7 @@ N | SOCIAL: social, companies, player fleets
 artifacts.n.companies
 artifacts.n.companies/artifact.00175.server.company.admission.txt
 artifacts.n.companies/artifact.00176.server.company.delivery-competition.txt
-artifacts.n.companies/artifact.00177.server.company.colony-building.txt
 artifacts.n.companies/artifact.00178.server.company.aide-dispatch.txt
-artifacts.n.companies/artifact.00315.shared.catalog.settlement-plan.txt
 artifacts.n.companies/artifact.00318.shared.catalog.company-dispatch.txt
 artifacts.n.companies/artifact.00342.server.company.shop-consignment.txt
 artifacts.n.companies/artifact.00343.server.company.shared-store.txt

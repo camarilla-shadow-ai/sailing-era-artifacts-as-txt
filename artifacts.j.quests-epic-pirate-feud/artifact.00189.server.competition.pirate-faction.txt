@@ -1,0 +1,38 @@
+title Epic Pirate Feud
+status undone
+depends server.combat.naval-volley
+identity 00189 server.competition.pirate-faction
+term Pirate Clan = one of the factions a captain joins for one Epic Pirate Feud; leaders include Kidd, Drake, Hawkins, Hayreddin, Bartholomew and others
+term leader ship = the clan flagship that appears in the battle area and yields a large score when forced to retreat
+fact Epic Pirate Feud registration occurs through a mercenary mediator and uses the Nassau or Jolo region. [1]
+fact JP: the feud is checked every Wednesday at 17:00 or 17:15 (since 2022-10-18), never runs in both worlds at once, and takes place in a sea area with a pirate island: Nassau, Port Royal or Jolo. [2]
+fact Application runs from the event start to 22:00 the day before battle, at least seven days, at the Mercenary Mediator on the pirate island or in each nation's capital; applicants land on pirate islands without bribes until the battle ends. [2]
+fact Battles run three days from 21:00 to 22:23; in each preparation period a recruitment ship carries the captain once to the battle island, refused without that sea's port permit or with trade goods aboard. [2]
+fact Only fleets made entirely of one clan may fight; combat is only between different clans; special NPCs can only be fought by participating fleets; piracy, mock battles and delegated voyages are not allowed in the battle area. [2]
+fact Fleet members score only by destroying enemy ships; the score drops when the destroyed ships have a lower total level; a fourth or later fight against the same opponent scores nothing. [2]
+fact Forcing an enemy leader ship to retreat yields a large score; the attack is cancelled by distance, sinking, logout, fleet dissolution, defeat by a defending fleet or a lost deck battle; the leader ship returns after a delay. [2]
+fact Four kinds of special equipment, each usable once per battle, cancel, increase, block or end a leader-ship attack; the large bomb needs notoriety. [2]
+fact Once a day during the feud a captain may either bribe another nation's secretary (friendliness up, infamy up) or extort goods at a market (free goods on success, relation down and infamy up; a Royal Fleet member who extorts at home is expelled after combat). [2]
+fact The winning clan's scoring members get free trade goods by chance, higher quest reward money and a special nickname until 09:00 eight days after the battle; score-based rewards come from the Mercenary Mediator and each clan's top performer is shown by the Maritime Mediator. [2]
+rule During registration bind the captain to one participating faction. Score eligible hostile encounters only in the announced pirate waters. Reject a faction change after the first scored action.
+rule Accept applications from event start until 22:00 the day before battle day 1; refuse later applications.
+rule Let a captain use the recruitment ship once per preparation period, only with the battle sea's permit and an empty trade hold.
+rule Allow battle only between fleets whose members all belong to one clan and whose clans differ; score only the members who destroyed ships, reduced against lower total levels, and stop scoring a pairing after its third fight.
+rule Grant winner benefits for the documented window to members of the top clan who earned score; score rewards are claimed at the Mercenary Mediator.
+rule Sailing Era choice: keep the three pirate-island regions and the three 83-minute battle windows; the exact score values are configured and stay open.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 41
+data Awards = JP lists the Epic Pirate Feud Award, a Deluxe Award and leader rewards from Kidd, Drake, Hawkins, Kemal Reis, Mehmed II, Hayreddin, Leclerc, Vein, Bartholomew and Bellamy (contents only partly recorded).
+ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 41
+ref [2] resources.jp/wiki/GrandPiratesBattle.txt | JP wiki GrandPiratesBattle, snapshot 2026-11-26, sections Overview, Participation, Leader Ship, Special Equipment, Nation Bribing and Defaulting, Award
+test PirateFaction_should_enroll_captain_when_mediator_accepts_application
+test PirateFaction_should_ignore_score_when_battle_is_outside_announced_region
+test PirateFaction_should_refuse_application_when_battle_day_1_has_started
+test PirateFaction_should_refuse_recruitment_ship_when_trade_goods_are_aboard
+test PirateFaction_should_refuse_second_recruitment_ship_when_used_in_same_period
+test PirateFaction_should_refuse_battle_when_fleet_mixes_two_clans
+test PirateFaction_should_score_third_fight_when_same_opponent_meets_again
+test PirateFaction_should_not_score_fourth_fight_when_same_opponent_meets_again
+test PirateFaction_should_cancel_leader_attack_when_attacking_fleet_dissolves
+test PirateFaction_should_refuse_second_bribe_or_extortion_when_used_today
+open What score does a leader-ship retreat give, and how is a PvP score scaled by clan size and fleet size?
+open Does the EN edition use Port Royal as a third region? The EN client guide names only Nassau and Jolo.

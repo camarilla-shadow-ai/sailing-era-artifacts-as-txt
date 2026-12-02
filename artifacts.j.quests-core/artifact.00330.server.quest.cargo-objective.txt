@@ -1,0 +1,11 @@
+title Cargo objective
+status undone
+depends server.quest.guild-offer, server.trade.settle-cargo
+identity 00330 server.quest.cargo-objective
+fact The trade episode requires 30 units of item 2719 and specifies a separate 200000-ducat payment earlier in the sequence. [1]
+rule Use this guild brief. Our missing factor left a bill in Tamsui. Pay the official, then bring thirty cases to the marked rock. Require the recorded payment step before accepting the cargo. Debit the 30 units once at the named site. Reject a short delivery without advancing the journal.
+data Evidence 1 = resources.general/nojoy/quest/950580.txt / quest.id=950580, required_items,guide,one_time_only
+ref [1] artifacts.j.quests-core/artifact.00311.shared.catalog.quest-register.quest.nojoy[27].txt | Quests (Nojoy / quest) / quest.id=950580, required_items,guide,one_time_only
+test CargoObjective_should_accept_30_when_prior_payment_and_location_match
+test CargoObjective_should_preserve_29_units_when_delivery_is_short
+test CargoObjective_should_refuse_cargo_when_payment_step_is_open

@@ -1,0 +1,36 @@
+title Dungeon rank clears as discovery quests
+status undone
+depends server.world.dungeon-floor
+identity 00738 server.quest.dungeon-quest
+term Dungeon rank = Upper, Middle or Deep level of a ruin dungeon, each a group of floors
+term Dungeon quest = GVDB offer method "Dungeons": a discovery made by clearing a dungeon rank or finding a hidden room
+term Exploration leader = the fleet member who pressed the dungeon entry button
+fact JP: exploration needs at least one fleet member who has discovered the ruin and all members upgraded to El Oriente; one person may explore alone. [1]
+fact JP: to enter a higher rank all members must meet the conditions; only the leader needs the prerequisite quests and items, the others only need the previous rank cleared. [1]
+fact JP: clearing all enemies on every floor clears the rank, which can give discoveries and sometimes items. [1]
+fact JP: loot is shared among the fleet; the discoverer receives more. [1]
+fact JP: hidden passages lead to hidden rooms with strong enemies, discoveries or treasure; hidden-room discoveries are not tied to one floor. [1]
+fact JP: a rank clear can give an Exploration Ship Boarding Ticket, always 1 when solo; it moves the fleet from any home-base departure point to that dungeon. [1]
+fact JP: logging out inside returns the captain to the ruin entrance with gold and inventory unchanged. [1]
+fact JP: 10 dungeons have traps and hidden passages and 2 old-system dungeons (Bordeaux Church, Palenque) do not. [1]
+fact GVDB: 59 rows have offer method Dungeons: 23 Historical Relic, 19 Religious Relic, 17 Treasure. [2]
+fact GVDB: some rank discoveries need a held item, for example the Book of Ennead from the Pyramids of Giza deep level or Tempyo Japanese Incense from the Azuchi Castle middle level. [2]
+rule Admit the fleet to a rank only when the leader has the rank's prerequisite quests and items and every member has cleared the previous rank.
+rule On rank clear award the rank discovery to every member who has not yet discovered it; the discoverer share of loot is larger.
+rule A hidden-room discovery is awarded when the hidden room is entered and its chest or point is searched.
+rule A solo rank clear always gives one Exploration Ship Boarding Ticket.
+rule Sailing Era choice: the discoverer loot share is 2 parts against 1 part for each other member; the UWO ratio is unknown.
+data Source index = artifacts.j.quests-dungeon/artifact.00738.server.quest.dungeon-quest.source-index.txt
+data Dungeons = Underground ruins of Rome | Pyramids of Giza | Luxor Temple | Syracuse Church | Lima Church | Abu Simbel Temple | Fort San Domingo | Azuchi Castle | Songsunri Ruins | Leshan Giant Buddha | Bordeaux Church (old system) | Palenque (old system)
+data Dungeon directory = artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.txt
+ref [1] resources.jp/wiki/Dungeon.txt | JP wiki Dungeon, snapshot 2026-11-26, sections #hddb4763, #i457e55f, #zd22c9cb, #n341f8ea, #w5c4b1fa
+ref [2] resources.jp/gvdb/quests.txt | GVDB quests.csv rows with offer method Dungeons
+test DungeonRank_should_refuse_fleet_when_leader_lacks_prerequisite_item
+test DungeonRank_should_admit_member_when_member_cleared_previous_rank_only
+test DungeonRank_should_refuse_fleet_when_member_has_not_cleared_previous_rank
+test DungeonRankClear_should_award_discovery_when_all_floors_are_cleared
+test DungeonRankClear_should_not_award_discovery_when_one_enemy_remains
+test DungeonRankClear_should_give_one_ticket_when_cleared_solo
+test DungeonLogout_should_return_captain_to_entrance_when_logged_out_inside
+open What was the discoverer's loot share compared with other members?
+open What was the ticket chance for a fleet clear?

@@ -1,0 +1,37 @@
+title Episodes: story quest chains with their own characters, including the per-nation Phantom Quest Arc
+status undone
+depends server.history.national-story
+identity 00739 server.quest.nation-episode
+term Episode = story system that joins story events and guild quests around new characters
+term Arc = one episode storyline; some branch by guild (adventure, merchant, maritime) and end with an epilogue
+term Phantom Quest Arc = per-nation episode about the legendary island Antilia
+fact JP: an Episode combines story events and quests so new characters and the player tell one story together. [1]
+fact JP: arcs listed: Aztec, Southeast Asia (Red Scorpion, Majapahit), Inca, Princess Sophie's Crest, Henry Morgan, Tradescant, Alias, Justine, Atlantis, Sailing Prince, Phantom Quest and East-West Trade. [1]
+fact JP: each arc quest has a contract city and a guild; most continue a named earlier quest; some give titles or outfits, for example Sad Night gives the title Ocelotl. [1]
+fact JP: the Aztec chapter needs the discovery of Tenochtitlan; the Inca arc needs W Coast of Latin America port access. [1]
+fact JP: the Inca arc starts with False Saint in Rio de Janeiro and then splits into merchant, adventure and maritime routes, each ending with the title Quipucamayocs; a captain holding a title from another route cannot receive it. [1]
+fact JP: the Aztec arc has a repeatable side episode, Jaguar Protection Operation, in each guild. [1]
+fact JP: the Phantom Quest Arc needs national story progress: England chapter 11 ended, Portugal chapter 8 started, Spain chapter 5 ended, Netherlands chapter 8 ended, France chapter 5 ended, Venice chapter 7 ended, Ottoman none. [1]
+fact JP: the Phantom Quest Arc has 8 chapters for England, Hispania and Netherlands and 9 for France, Ottoman, Portugal and Venice. [2]
+fact JP: England chapter 1 starts with the London harbour messenger, a fight southwest of Plymouth and a second fight with ally Liza, and introduces Mina. [2]
+fact JP: the East-West Trade arc starts in Xi'an after its discovery; its second half needs caravan upgrade rank 8, and chapter 2 needs about 5 exploration-team dispatches. [1]
+rule Offer an episode quest only after its arc prerequisite and its preceding quest are complete, at its contract city and guild.
+rule Each guild route of a split arc is independent; the route title is granted only when the captain holds no title from another route of the same arc.
+rule Start the Phantom Quest Arc of the captain's nation only at that nation's required national story point; Ottoman captains start without one.
+rule Repeatable side episodes may be taken again after the main story ends.
+rule Sailing Era choice: an episode never changes nation story state; it only reads it.
+data Episode quests = artifacts.j.quests-episode/artifact.00739.server.quest.nation-episode.episode-quests.txt
+data Phantom Quest Arc gate = England ch11 ended | Portugal ch8 started | Spain ch5 ended | Netherlands ch8 ended | France ch5 ended | Venice ch7 ended | Ottoman none
+data Phantom Quest Arc chapters = England 8 | France 9 | Hispania 8 | Netherlands 8 | Ottoman 9 | Portugal 9 | Venice 9
+ref [1] resources.jp/wiki/Episode.txt | JP wiki Episode, snapshot 2026-11-26, sections #Aztec to #eastwesttrade, #da18f222
+ref [2] resources.jp/wiki/Episode__Fantasy__England.txt | JP wiki Episode/Fantasy/England and sibling nation pages, chapter headings, chapter 1
+test EpisodeQuest_should_be_hidden_when_previous_quest_is_incomplete
+test EpisodeQuest_should_be_offered_when_previous_quest_is_reported
+test AztecChapter_should_be_hidden_when_tenochtitlan_is_undiscovered
+test PhantomQuestArc_should_be_hidden_when_england_story_is_at_chapter_11_in_progress
+test PhantomQuestArc_should_start_when_england_story_chapter_11_has_ended
+test PhantomQuestArc_should_start_when_nation_is_ottoman
+test IncaRouteTitle_should_be_refused_when_captain_holds_title_from_other_route
+test JaguarProtection_should_be_repeatable_when_main_story_is_finished
+open Which prerequisite opens the Southeast Asia chapter? JP shows "?".
+open Per-nation Phantom Quest Arc chapters are written as synopses; which guild quests carry each chapter?

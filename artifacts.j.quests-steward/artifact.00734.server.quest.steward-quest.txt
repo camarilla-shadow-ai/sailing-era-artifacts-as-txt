@@ -1,0 +1,28 @@
+title Steward quests that unlock quarters stewards
+status undone
+depends server.estate.steward-service
+identity 00734 server.quest.steward-quest
+term Steward quest = a guild quest whose conclusion makes a named character available as steward of the captain's quarters
+fact Korean nojoy: 21 quests carry category Steward, 7 each in the Adventure, Merchant and Marine series. [1]
+fact Korean nojoy: steward quests have difficulty 3 to 6. [1]
+fact Korean nojoy: example Strange Letter (17032), Adventure series in Amsterdam, needs adventure reputation 10000 and ends with "The Birth of Steward Sophia". [1]
+fact Korean nojoy: Introducing Talent (17036) in Marseille needs French and ends with Steward Jean; Recollection (17140) in Genoa ends with Steward Bit. [1]
+fact JP: steward Blue, a cat, is unlocked by the St. Petersburg adventure request to protect an injured cat; its meal menu restores 1 to 30 at no cost. [2]
+fact Changing the quarters steward costs 30000 ducats (artifact 00341). [3]
+rule Offer a steward quest through its guild series like a normal quest; on report add its named steward to the captain's unlocked steward list.
+rule A steward already unlocked is not unlocked twice; the quest may still be repeated only when its record allows repeats.
+rule The steward list is per captain and survives quarters changes.
+rule Sailing Era choice: the steward catalog uses the Korean record set until English or Japanese lists are found; names are provisional.
+data Steward quests = artifacts.j.quests-steward/artifact.00734.server.quest.steward-quest.steward-quests.txt
+data Source index = artifacts.j.quests-steward/artifact.00734.server.quest.steward-quest.source-index.txt
+ref [1] artifacts.j.quests-steward/artifact.00734.server.quest.steward-quest.steward-quests.txt | nojoy quest records with category Steward, resources.general/nojoy/quest/<id>.txt
+ref [2] resources.jp/wiki/Butler-c7da72760c.txt | JP wiki Butler/Blue, snapshot 2026-11-26
+ref [3] artifacts.b.player-quarters/artifact.00341.server.estate.steward-service.txt | fact lines 2 and 3
+test StewardQuest_should_be_refused_when_adventure_reputation_is_9999
+test StewardQuest_should_be_offered_when_adventure_reputation_is_10000
+test StewardQuest_should_unlock_named_steward_when_reported
+test StewardQuest_should_not_duplicate_steward_when_already_unlocked
+test StewardList_should_keep_stewards_when_captain_changes_quarters
+open Which steward does each of the 21 Korean records unlock? Only 3 name the steward in their conclusion.
+open Which Japanese and English steward quests match the Korean records, and are Blue and other JP stewards missing from the Korean set?
+open Could a steward quest be repeated after the steward was unlocked?

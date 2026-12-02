@@ -1,0 +1,59 @@
+title Gold Rush gold vein digging and Kimberley gem digging
+status undone
+depends server.specialist.gold-appraisal
+identity 00729 server.quest.gold-vein-digging
+term Digging point = pickaxe icon on the Surveying map of the North America West Coast landing area
+term Chance Time = a short run of digs that can start Fever Time (EN: Fortune Time)
+term Fever Time = timed state in which every dig yields gold nuggets and a Large Gold Nugget can appear (JP shows the machine-translated "Thyme")
+term Large Gold Nugget = one-per-character special nugget, appraised by weight and spent at once on one exchange item
+fact JP: participation starts by speaking to the Gold Nugget Appraiser in San Francisco. [1]
+fact EN: requirements: W Coast of North America access, San Francisco entry by the quest Searching Further for a New World, Surveying skill, Search skill, ducats, vigour food and cargo space; gold nuggets count as trade goods. [2]
+fact JP and EN: the Surveying map shows pickaxe digging points; colour shows yield, red > green > yellow > blue > grey. [1] [2]
+fact JP: higher colours become visible with better intuition; red appears only at peak intuition during Fever Time. [1]
+fact EN: each Search at a digging point costs 1,000 ducats; the Miner's Pickaxe and the title Golden Dreamer each multiply the cost by 10. [2]
+fact EN: Golden Dreamer goes to the top 9 of the two-week Large Gold Nugget Ranking at the Gold Appraisal Center. [2]
+fact JP: after 20 digs, misses included, Chance Time gives 6 digs; with no nugget in all 6, it returns after 15 digs; every two failures improve the mine status slightly. [1]
+fact EN: Fortune Time starts after every 14 searches and lasts 6 searches. [2]
+fact JP: one nugget during Chance Time starts Fever Time for 90 seconds; with a pickaxe the Large Gold Nugget can appear only then; afterwards the cycle restarts and Fever Time can rarely re-enter. [1]
+fact EN: during Fever Time every search yields gold nuggets; finding a Large Gold Nugget stops the search. [2]
+fact JP and EN: holding a Large Gold Nugget blocks Chance Time and Fever Time; a character holds only one. [1] [2]
+fact JP: Large Gold Nugget weight is spent in one exchange; leftover points are lost; the item pattern changes at 00:00 Monday. [1]
+fact EN: the Gold Nugget Shop has 7 permanent items plus a rotating set of 8; leftover weight disappears after an exchange. [2]
+fact JP: Kimberley Mine, reached from Cape Town, uses the same digging method for raw gemstones and requires Gold Rush eligibility. [1]
+fact JP: raw stones are appraised by the Gemstone Appraiser in Luanda; a Large Raw Stone can appear in Fever Time and cannot be held together with a Large Gold Nugget. [1]
+fact JP: Large Raw Stones are exchanged by carats in pattern A or B. [1]
+fact EN: digging gives adventure experience and Search skill experience; a full inventory stops continuous search. [2]
+fact JP: the railway Cheerful Miner in Boston gives 1 Large Gold Nugget. [3]
+rule Accept a dig only at a digging point, with the Search skill, enough ducats for the cost, and free cargo for nuggets.
+rule Charge 1,000 ducats per dig, times 10 with an active Miner's Pickaxe, times 10 with the Golden Dreamer title.
+rule Count digs, misses included; open Chance Time for 6 digs after the threshold; a nugget in Chance Time starts Fever Time for 90 seconds.
+rule Roll a Large Gold Nugget only during Fever Time with an active Miner's Pickaxe, and only when the captain holds no Large Gold Nugget or Large Raw Stone.
+rule Spend a Large Gold Nugget on one item of the current weekly pattern whose weight is at most the nugget weight; discard the remainder.
+rule Rotate the exchange pattern at 00:00 Monday server time.
+rule Kimberley Mine digging uses the same counters and costs and yields raw gemstones, appraised only in Luanda.
+rule Sailing Era choice: Chance Time opens after 20 digs (JP value); the EN value 14 stays recorded as conflicting evidence.
+rule Sailing Era choice: the Golden Dreamer title goes to the top 9 captains of a two-week ranking per world.
+data Exchange lists = artifacts.j.quests-gold-rush/artifact.00729.server.quest.gold-vein-digging.large-nugget-exchange.txt
+data Digging point colours = grey | blue | yellow | green | red (best)
+data Dig cost = 1,000 ducats | pickaxe x10 | Golden Dreamer x10
+ref [1] resources.jp/wiki/GoldRush.txt | JP wiki GoldRush, snapshot 2026-11-26, sections #rdf6e8e8, #f928f643, #ndf2d400, #m5dfd61b, #Kimberley, #b69ec2af, #r4cf1fef
+ref [2] resources.fandom/pages/Gold-Rush.txt | EN wiki Gold Rush revision 122456, Requirements, Mechanics, Fever Time, Other Info, Gold Nugget Exchange
+ref [3] resources.jp/wiki/TranscontinentalRailroad.txt | JP wiki TranscontinentalRailroad, #npc row Cheerful Miner
+test GoldDig_should_be_refused_when_captain_has_999_ducats
+test GoldDig_should_be_accepted_when_captain_has_1000_ducats
+test GoldDig_should_cost_10000_when_miners_pickaxe_is_active
+test GoldDig_should_cost_100000_when_pickaxe_and_golden_dreamer_apply
+test ChanceTime_should_not_open_when_dig_count_is_19
+test ChanceTime_should_open_when_dig_count_is_20
+test FeverTime_should_start_when_nugget_is_found_in_chance_time
+test FeverTime_should_end_when_90_seconds_pass
+test LargeGoldNugget_should_not_roll_when_pickaxe_is_inactive
+test LargeGoldNugget_should_not_roll_when_captain_holds_large_raw_stone
+test NuggetExchange_should_refuse_item_when_weight_exceeds_nugget
+test NuggetExchange_should_discard_remainder_when_item_is_taken
+test NuggetPattern_should_rotate_when_monday_00_00_arrives
+test GemAppraisal_should_refuse_raw_stone_when_presented_to_gold_appraiser
+open Is the Chance Time threshold 20 digs (JP) or 14 searches (EN)? Both are first-hand player notes.
+open What dig yield does each colour give, and how does a digging point change colour over time?
+open How is Large Gold Nugget weight rolled, and which items in the EN rotating set differ from the JP patterns A to E?
+open How often did the EN shop rotate its 8 items? EN says "weekly?".

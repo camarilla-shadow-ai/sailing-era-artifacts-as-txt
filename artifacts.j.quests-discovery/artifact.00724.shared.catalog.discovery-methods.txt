@@ -1,0 +1,38 @@
+title Discoveries made without a guild quest
+status undone
+depends server.quest.discovery-report, server.adventure.weather-discovery, server.adventure.celestial-observation, shared.catalog.quest-register
+identity 00724 shared.catalog.discovery-methods
+term discovery method = the source way a discovery is obtained when no guild quest or archive map is involved: arrival at a port or settlement, weather or phenomenon sighting, fishing, astronomy observation without a map, shipwreck salvage
+term diamond count = discovery grade from 1 to 5, computed from the adventure experience of the first discovery
+fact The Japanese GVDB export lists 445 discovery rows outside guild quests and maps: 206 Port/Settlement, 77 Weather/Phenomena, 75 Fishing, 53 Astronomy without map and 34 Shipwreck. [1]
+fact The US English client discovery table has 3940 records, the Korean Nojoy discovery table 3773 records and the US legend_discovery table 29 records; these tables now sit with this owner. [2] [3] [4]
+fact A discovery grants adventure experience and a discovery card; repeat discoveries give half the experience of the first; a non-adventure job also halves the experience. [5]
+fact Diamonds equal first-discovery adventure experience divided by 200, rounded up, capped at 5; the report reward is that experience times 200 with a few exceptions; card experience is half the experience rounded down. [5]
+fact Port and settlement discoveries are recorded on arrival; the Japanese list gives each port a rank, points, difficulty and experience such as Abidjan 68 and Banda Aceh 290. [6]
+fact Geography discoveries come from unfinished maps or from sea investigations, for example The Irish Sea from the investigation of the western British Isles. [7]
+rule On a verified trigger of a discovery method (arrival, sighting, catch, observation, salvage) record the discovery once per captain with its native ID, then grant first-discovery experience and one card.
+rule Compute diamonds as ceil(first-discovery experience / 200) capped at 5, and card experience as floor(experience / 2).
+rule On a repeat discovery grant half the first experience; never grant a second first-discovery report credit (server.quest.discovery-report owns the report).
+rule Sailing Era choice: a non-adventure job halves discovery experience as in the source; court-rank discovery points use the first-discovery value regardless of job (see server.progression.court-rank).
+rule Weather and astronomy discoveries without a map follow server.adventure.weather-discovery and server.adventure.celestial-observation; this owner lists which records use them.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Source index artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.source-index.txt = 445 GVDB discovery rows outside guild quests and maps, by method
+data Directory artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.discovery.english-client.txt = US client discovery table, 3940 records in 4 parts
+data Directory artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.discovery.nojoy.txt = Korean Nojoy discovery table, 3773 records in 8 parts
+data Resource artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.legend-discovery.txt = US client legend_discovery table, 29 records
+ref [1] artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.source-index.txt | GVDB offer methods Port/Settlement, Weather/Phenomena, Fishing, Astronomy without map, Shipwreck
+ref [2] artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.discovery.english-client.txt | Discovery (US client / discovery), English block 4, native IDs 1 to 3940
+ref [3] artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.discovery.nojoy.txt | Discovery (Nojoy / discovery), key=id, 3773 records
+ref [4] artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.legend-discovery.txt | Legend discovery (US client / legend_discovery), 29 records
+ref [5] resources.jp/wiki/Discovery.txt | JP wiki Discovery, snapshot 2026-11-26, section Discoveries (#a695b6ba)
+ref [6] resources.jp/wiki/Discovery__Port.txt | JP wiki Discovery/Port, section Port/Settlement (#PORT), rows Abidjan and Banda Aceh, method Arrival
+ref [7] resources.jp/wiki/Discovery__Sea.txt | JP wiki Discovery/Sea, section Geography (#SEA), rows Islay and The Irish Sea
+test DiscoveryMethods_should_record_port_when_captain_first_arrives
+test DiscoveryMethods_should_give_one_diamond_when_experience_is_200
+test DiscoveryMethods_should_give_two_diamonds_when_experience_is_201
+test DiscoveryMethods_should_cap_diamonds_at_five_when_experience_is_1201
+test DiscoveryMethods_should_grant_half_experience_when_discovery_repeats
+test DiscoveryMethods_should_round_card_experience_down_when_experience_is_odd
+open Which GVDB discovery rows map to which US client discovery IDs? Cross-edition identity is unresolved per record.
+open What were the exact exceptions to the report reward of experience times 200? The Japanese page says a few exist without listing them.
+open What bonus experience did a large total discovery count add, and at which totals? The Japanese page mentions it without values.

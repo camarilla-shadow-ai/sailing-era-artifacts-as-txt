@@ -1,0 +1,47 @@
+title Plunder events: witch ghost fleets, rare hunting and plunder maps
+status undone
+depends server.combat.loot-settlement, server.history.limited-event
+identity 00733 server.quest.plunder-event
+term Plunder event = timed event whose progress or rewards come from defeating and plundering event NPC fleets
+term Ghost fleet = Halloween 2017 event fleet sent by the Witch; drops event goods and items
+term Rare hunting = campaign that spawns strong fleets carrying rare items in seas where they normally do not appear
+term Plunder map = a treasure map that only drops from a won sea or land battle (GVDB offer method Plunder/Land Combat Map)
+fact JP: Halloween 2017 "Operation: Defeat the Ghost Ship, Recover the Treats" ran 2017-10-17 to 2017-11-07 in three parts for characters with total fame 500 or more. [1]
+fact JP: in Part 2 a Witch has made ghost ships appear and steal the Halloween sweets near the British Isles and the North Sea; captains defeat them for Halloween Points and must find and persuade the Witch. [1]
+fact JP: progress is possible without defeating any ghost ship. [1]
+fact JP: each ghost fleet victory gives 20 Halloween Points, 25 with a Bat Spear equipped, 30 with a Magic Staff equipped. [1]
+fact JP: 8 ghost fleets of 2 to 5 ships sit at fixed coordinates in the North Sea, Northern Britain Island, Jutland Peninsula, Norwegian Sea and Northeast Atlantic; they carry Salt and Coral and drop items such as Pardon, Silver Tarot and Blood-stained Treasure Box. [1]
+fact JP: Part 3 has the captain make 40 Pumpkin Pies, trade them for a Sweet Treat Basket once per day, give it to the Witch in London, and receive the Magic Staff and 300 Halloween Points. [1]
+fact JP: Halloween Points are exchanged at the Merchant Guild Master in Sagres. [1]
+fact JP: later witch Halloweens (Rookie Witch 2021, 2024, 2026; Alchemy Tournament 2020, 2022, 2025) are daily alchemy experiments in Sagres, not plunder events. [2] [3]
+fact JP: the 2025 Rhea Hunt campaign spawns strong NPC fleets in seas where they normally do not appear; items drop by plunder or punishment, and some only by punishment. [4]
+fact JP: campaign fleets never attack first, do not count for naval battle quests, and roll item drops per fleet member after a won battle. [4]
+fact JP: during the campaign combat skill rank corrections rise by 1 and food and water use is about halved. [4]
+fact JP: rare hunting campaigns ran most years from 2006 to 2026. [5]
+fact GVDB: 34 maps have offer method Plunder/Land Combat Map; example ID 2743 A Daimyo's Helmet Map drops from a land combat win at Azuchi Castle deep floor 15. [6]
+rule A plunder event runs only inside its event window and for captains meeting its fame gate.
+rule Each won battle against an event fleet adds the event points of that fleet, raised by the equipped event weapon.
+rule Event fleets never start combat, do not count for quest kill targets, and roll drops per defeated ship.
+rule A drop marked punishment-only is rolled only when the fleet is defeated by punishment, not by plunder.
+rule A plunder map can only drop from its listed battle; it never appears in shops or quest boards.
+rule Sailing Era choice: the witch ghost-fleet event (Halloween 2017 design) is the reference plunder event; alchemy witch events belong to seasonal events (artifact 00740).
+data Ghost fleets = artifacts.j.quests-plunder-events/artifact.00733.server.quest.plunder-event.ghost-fleets-2017.txt
+data Plunder maps = artifacts.j.quests-plunder-events/artifact.00733.server.quest.plunder-event.source-index.txt
+data Halloween points per victory = base 20 | Bat Spear 25 | Magic Staff 30
+ref [1] resources.jp/wiki/LiveEvent__Halloween2017.txt | JP wiki LiveEvent/Halloween2017, snapshot 2026-11-26, sections #t6f3e9de, #y0133006, #t584a019, #m8f91a78, #ea96f38a, #k1543ebe
+ref [2] resources.jp/wiki/LiveEvent__Halloween__List.txt | JP wiki LiveEvent/Halloween/List, event names by year
+ref [3] resources.jp/wiki/LiveEvent__Halloween2024.txt | JP wiki LiveEvent/Halloween2024, overview
+ref [4] resources.jp/wiki/LiveEvent__RareHunting2025Spring.txt | JP wiki Shipbuilding Support and Rhea Hunt Campaign, sections #m49b3a28, #t3086598, #pcb1bcad
+ref [5] resources.jp/wiki/LiveEvent__RareHunting__List.txt | JP wiki LiveEvent/RareHunting/List
+ref [6] resources.jp/gvdb/quests.txt | GVDB quests.csv offer method Plunder/Land Combat Map, ID 2743 line 3972
+test PlunderEvent_should_refuse_captain_when_total_fame_is_499
+test PlunderEvent_should_admit_captain_when_total_fame_is_500
+test GhostFleetVictory_should_add_20_points_when_no_event_weapon_is_equipped
+test GhostFleetVictory_should_add_30_points_when_magic_staff_is_equipped
+test EventFleet_should_not_count_when_naval_quest_counts_kills
+test EventFleet_should_never_start_combat_when_captain_is_in_range
+test PunishmentOnlyDrop_should_not_roll_when_fleet_is_plundered
+test PlunderMap_should_drop_only_when_listed_battle_is_won
+open Is the user's "plunder event (witch?)" Halloween 2017 (witch and ghost ships) or another event?
+open What were the drop rates of ghost fleet items and plunder maps?
+open What did the Merchant Guild Master exchange list for Halloween Points contain in 2017?

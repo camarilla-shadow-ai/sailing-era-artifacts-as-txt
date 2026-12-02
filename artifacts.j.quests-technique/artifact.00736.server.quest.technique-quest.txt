@@ -1,0 +1,30 @@
+title Technique quests that teach rank 5 ultimate land combat techniques
+status undone
+depends server.combat.learn-technique
+identity 00736 server.quest.technique-quest
+term Technique quest = a maritime quest given by a historical figure that teaches one rank 5 ultimate technique
+term Mastery gate = three techniques of the weapon family at a minimum attribute level plus three rank 4 techniques of that family
+fact Korean nojoy: 14 quests carry category Technique, all Marine series, all difficulty 10. [1]
+fact Korean nojoy: givers are Yi Sun-sin in Pusan, Date Masamune in Edo, Jeong Seong-gong (Koxinga) in Anpyeong and Jin Yang-ok (Qin Liangyu) in Chongqing; Shooting Star is offered in San Francisco and Windmill Bolt in Marseille. [1]
+fact Korean nojoy: example Acquire Double-Double (18351) needs Swordsmanship 15 and Applied Swordsmanship 13, three sword techniques at level 46 or higher and three rank 4 sword techniques, and teaches Cut in two. [1]
+fact Korean nojoy: the same technique is offered by several givers, for example Cut in two in Pusan, Edo, Anpyeong and Chongqing. [1]
+fact JP: techniques are normally learned with a chance after a land combat win when skills, ranks and weapon type meet the conditions. [2]
+fact JP: rank 5 ultimate techniques such as Helm Breaker, Lion Killer, Skewer, Shadow Bind, Shooting Star and Windmill Bolt list skill, attribute level 40 to 48 and prerequisite techniques. [2]
+fact JP: Helm Breaker is acquired when Koxinga in Anping summons 50 drifting pirates or Qin Liangyu in Chongqing summons 50 robbery pirates for punishment. [2]
+rule Offer a technique quest only to captains who meet its skills and the mastery gate of its weapon family.
+rule On completion teach the listed rank 5 technique once; a captain who already knows it cannot take another giver's quest for it.
+rule The quest's combat step is a punishment fight against the summoned band; the technique is granted on report, not by the land combat learning chance.
+rule Sailing Era choice: the summoned band size is 50 for all givers (JP value for Helm Breaker).
+data Technique quests = artifacts.j.quests-technique/artifact.00736.server.quest.technique-quest.technique-quests.txt
+data Source index = artifacts.j.quests-technique/artifact.00736.server.quest.technique-quest.source-index.txt
+data Givers = Pusan Yi Sun-sin | Edo Date Masamune | Anpyeong Jeong Seong-gong | Chongqing Jin Yang-ok | San Francisco (unnamed) | Marseille (unnamed)
+ref [1] artifacts.j.quests-technique/artifact.00736.server.quest.technique-quest.technique-quests.txt | nojoy quest records with category Technique
+ref [2] resources.jp/wiki/Combat__Technic.txt | JP wiki Combat/Technic, snapshot 2026-11-26, section #d01debac and rank 5 rows Helm Breaker, Lion Killer, Skewer, Shadow Bind, Shooting Star, Windmill Bolt
+test TechniqueQuest_should_be_refused_when_sword_attribute_level_is_45
+test TechniqueQuest_should_be_offered_when_sword_attribute_level_is_46
+test TechniqueQuest_should_be_refused_when_only_two_rank_4_techniques_are_known
+test TechniqueQuest_should_teach_cut_in_two_when_reported
+test TechniqueQuest_should_be_hidden_when_technique_is_already_known
+open Is the Korean "Cut in two" the same technique as JP Helm Breaker or a sword technique without a JP row?
+open Which giver offers Shooting Star in San Francisco and Windmill Bolt in Marseille?
+open Do the Korean "level 46" values mean attribute level (JP Power/Quick/Faint) or skill rank?

@@ -45,7 +45,7 @@ rule Set entries of the same line add their effects. Exception: Pre-emptive Stri
 rule A rank bonus from a set entry is a boost under server.progression.skill-rank-cap: it raises the shown rank, limited there to 20, and never counts as real rank for learning, research subject or job research requirements.
 rule Each tab shows the balance as current / 60,000, slots used / total, each set entry with its cost and effect, and the available list with costs. Entries the balance cannot pay for are marked. Sailing Era choice: the tab also shows the lifetime counter and the next slot threshold, which the source client hid.
 rule Layouts, balance, lifetime counters and enrollment records persist through relogging, job changes and server restarts.
-data Opening records = SE-COLLEGE-ENROLLED: College tab, set by the opening stage of artifacts.c.academy/artifact.00705.server.academy.college-chain.txt (Professor Hugh Smith and his daughter Justine) | SE-ASSOCIATION-JOINED: Academic Association tab, set by Franklin's opening conversation (separate quest line)
+data Opening records = SE-COLLEGE-ENROLLED: College tab, set by the opening stage of artifacts.j.quests-academy/artifact.00705.server.academy.college-chain.txt (Professor Hugh Smith and his daughter Justine) | SE-ASSOCIATION-JOINED: Academic Association tab, set by Franklin's opening conversation (separate quest line)
 data Credit balance = minimum 0 | maximum 60,000 | shared by both tabs
 data College slot table = lifetime 0: 1 | 1,000: 2 | 5,000: 3 | 20,000: 4 | 50,000: 5 (maximum)
 data Academic Association slot table = lifetime 0: 1 | 10,000: 2 | 30,000: 3 | 50,000: 4 (maximum)
@@ -111,7 +111,7 @@ test SkillSet_should_reject_research_subject_requiring_rank_7_when_rank_6_has_pl
 test SkillSet_should_mark_ship_speed_up_4_unaffordable_when_balance_is_3499
 test SkillSet_should_show_next_threshold_5000_when_college_lifetime_is_1200
 test SkillSetEndToEnd_should_show_same_layout_balance_and_lifetime_when_captain_relogs_after_server_restart
-open The College opening is the first stage of the Academy main quest, artifacts.c.academy/artifact.00705.server.academy.college-chain.txt, a separately tracked exemplar of the reworked quest system; its scenes are not yet written.
+open The College opening is the first stage of the Academy main quest, artifacts.j.quests-academy/artifact.00705.server.academy.college-chain.txt, a separately tracked exemplar of the reworked quest system; its scenes are not yet written.
 open Did the source client refund credits when a special skill was removed, and did it allow changes during battle? The no-refund and battle-block rules are Sailing Era choices.
 open What happened historically to thesis credits above the 60,000 balance limit, and did they still count toward lifetime credits? Credit items are refused at the limit [9].
 open Where did the additional Academic Association slot come from, and when was it disabled?

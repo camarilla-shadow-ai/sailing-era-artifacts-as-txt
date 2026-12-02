@@ -1,0 +1,23 @@
+title National story
+status undone
+depends server.quest.clue-sequence
+identity 00351 server.history.national-story
+fact The Japanese defection guide describes restarting national story progression after changing nation. [1]
+fact The local Japanese national-story pages cover 174 numbered chapters and six prologues across England, France, Portugal, Spain, the Netherlands and Venice. The separate Ottoman page contains only a prologue in this snapshot. [2]
+rule Preserve the original national chapters as source material and completely rewrite the Sailing Era main campaign's narrative, pacing and objectives. Do not activate imported chapter scripts or inherit hidden conversation flags merely because source prose lists them.
+rule Key authored campaign chapters and their completion history by stable campaign ID, chapter ID and captain. Show eligible chapters using declared prerequisite receipts and current allegiance requirements. Changing nation may reveal a different campaign but cannot erase completed chapters, general discoveries or once-only rewards.
+rule Keep every source chapter represented in the adaptation ledger, including mappings to substantially rewritten or combined chapters. A preserved source page is not an authored mission; record new motives, starts, actors, steps, completion triggers, rewards and consequences explicitly before publication.
+rule Apply the common prior-evidence, missing-informational-conversation and repeatability policies. Each main-story chapter requires its own NUnit pipeline manifest; add acceptance tests for allegiance changes, chapter transitions and permanent consequences.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/Government.txt / page.title=Government, #defection
+data Resource artifacts.j.quests-national-story/artifact.00351.server.history.national-story.government-source-notes.txt = Japanese wiki / Government
+data Resource index artifacts.j.quests-national-story/artifact.00351.server.history.national-story.chapter-index.txt = 180 source chapter files for the original six national stories
+data Resource artifacts.j.quests-national-story/artifact.00351.server.history.national-story.coverage.txt = National story coverage, missing English chapter and related episode boundaries
+ref [1] artifacts.j.quests-national-story/artifact.00351.server.history.national-story.government-source-notes.txt | Japanese wiki / Government / page.title=Government, #defection
+ref [2] artifacts.j.quests-national-story/artifact.00351.server.history.national-story.coverage.txt | Japanese chapter inventories and Ottoman prologue limitation
+test NationalStory_should_offer_new_prologue_when_captain_changes_nation
+test NationalStory_should_preserve_guild_discoveries_when_allegiance_changes
+test NationalStory_should_preserve_completed_chapters_when_allegiance_changes
+test NationalStory_should_withhold_imported_chapter_when_authored_script_and_tests_are_missing
+test NationalStory_should_unlock_next_chapter_when_durable_predecessor_receipt_exists
+open What original Sailing Era main-campaign structure and cast will replace the preserved national storylines? Source chapter coverage is established for the stated snapshot; authored rewrite remains pending.

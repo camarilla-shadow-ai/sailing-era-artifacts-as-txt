@@ -1,0 +1,61 @@
+title Railway event days and railway quests
+status undone
+depends server.competition.sea-feud, server.trade.railway-investment
+identity 00727 server.quest.railway-events
+term Railway event = a four-day North American railway event: Gold Vein Discovery, Railways Festival or Grand Festival
+term One-day event = Emergency Capital Increase Assistance or Southern Goods Arrival
+term Railway NPC day = one day on which a Traveling Merchant, Millionaire, Railway Executive or Cheerful Miner appears in a railway city
+term Nanban goods = East Asian port-specific trade goods (JP "Southern Barbarian" goods)
+fact JP: a railway event lasts 4 days; investment is refused from 00:00 on the first day and the event starts at 20:00 that day. [1]
+fact JP: Gold Vein Discovery runs 20:00 on the start day to 23:59 on the final day; its effect is unrecorded ("?"). [1]
+fact JP: Railways Festival makes freight fees free. [1]
+fact JP: Grand Festival raises investment effects (benefit levels, not amounts) and spawns Travelers in Boston, Omaha, Sacramento and San Francisco with fixed recipes. [1]
+fact JP: if Emergency Capital Increase Assistance happens the day before, the railway event does not occur and the day is blank; confirmed only for the Railways Festival. [1]
+fact JP: Emergency Capital Increase Assistance runs 20:00 to 23:59, at most once per cycle, replacing that day's NPC; travelling between Sacramento and Omaha allows a new investment counted only within the period. [1]
+fact JP: Southern Goods Arrival always occurs; one random East Asia port-specific Nanban good is sold at the San Francisco market; Soft Rush, Orange Daylily, Korean Cactus and Luo Han Guo were excluded from the 2016-09-27 update. [1]
+fact JP: the day's Nanban good can be read in Journal, Charts, Sea Area Information. [1]
+fact JP: during the Epic Sea Feud period Emergency Capital Increase Assistance does not occur, Gold Vein Discovery and Railways Festival become blank days, and Grand Festival is postponed to the end of the period; NPCs are unaffected. [1]
+fact JP: railway NPCs: Traveling Merchant and Millionaire in Boston, Omaha, Sacramento and San Francisco sell location-specific items; Millionaire buys Item Shop goods at 1.5 times the displayed price; Railway Executive in Omaha or Sacramento enables one reinvestment; Cheerful Miner in Boston gives 1 Large Gold Nugget. [1]
+fact JP: Mysterious Bonanza Box No.1 to No.8 cost 1M each and are sold by Traveling Merchants and Millionaires, two per railway city. [1]
+fact EN: the 2024 calendar lists Market Keeper (a.k.a. FRAN BAN) in San Francisco selling random Nanban goods, Travelling Merchant and Millionaire days in Boston, Cheerful Miner in Boston with a free Large Gold Nugget. [2]
+fact EN: the ESF is fixed on every second weekend, and the second ECI of a month can cancel the Free Train event when it follows the FRAN BAN day. [2]
+fact EN: the Special Thanksgiving Festival runs 4 days from 8 PM server time in all railway cities and is usually postponed until the end of an ESF. [2]
+fact JP and EN: Lakeshore Railways (main) and North River Railways (sub 1) give the benefit Increase Tradable Nanban Goods, 5% to 50% more goods in Nanban trade. [3] [4]
+fact JP: the Wild West adventure chapter lets a player reach the North American west coast directly by railway from Omaha while the Grand Festival is on. [5]
+fact No local source records a Boston quest that unlocks buying East Asian goods; the EA goods link is the San Francisco Southern Goods Arrival day and the two Nanban railway benefits. [1] [2] [3]
+rule Run a fixed railway calendar per world: NPC days, one Southern Goods Arrival day, and one four-day railway event per cycle, rotating Gold Vein Discovery, Railways Festival and Grand Festival.
+rule Refuse railway investment from 00:00 on the first day of a railway event until the event ends; the event effect starts at 20:00 on the first day.
+rule On a Southern Goods Arrival day add exactly one Nanban good, drawn from the East Asia port-specific list minus the excluded four, to the San Francisco market for that day only; publish it in the sea-area information page.
+rule Railways Festival sets railway freight fees to 0. Grand Festival adds its benefit boost and spawns one Traveler per railway city with the fixed recipe.
+rule During an Epic Sea Feud period cancel Emergency Capital Increase Assistance, blank Gold Vein Discovery and Railways Festival days, and postpone Grand Festival until the period ends; NPC days are unchanged.
+rule Emergency Capital Increase Assistance replaces the NPC of that day and allows one extra investment counted only inside its window.
+rule Sailing Era choice: Gold Vein Discovery gives each captain one gold-vein digging attempt at a railway city; the historical effect is unknown.
+rule Sailing Era choice: the user's "Boston railway quest to buy EA goods" is served by the San Francisco Southern Goods Arrival day and the Nanban railway benefits; no Boston quest is added until a source shows one.
+data Event calendar = Railway event (4 days) | Southern Goods Arrival (1 day) | Emergency Capital Increase Assistance (at most 1 per cycle) | NPC days
+data Railway cities = Boston | Omaha | Sacramento | San Francisco
+data Excluded Nanban goods = Soft Rush | Orange Daylily | Korean Cactus | Luo Han Guo
+data Grand Festival recipes = Boston Native NA Headpiece Sewing Book | Omaha Native NA Shoe Making Book | Sacramento NA Traveler's Tool Making Book | San Francisco NA Work Clothes Sewing Book
+data Nanban benefit = Increase Tradable Nanban Goods: 5% per level, 10 levels, Lakeshore main and North River sub 1
+ref [1] resources.jp/wiki/TranscontinentalRailroad.txt | JP wiki TranscontinentalRailroad, snapshot 2026-11-26, sections #npc, #Secret, #event, #event1day, #event4days, #traveller
+ref [2] resources.fandom/pages/Railway-Events.txt | EN wiki Railway Events revision 120374, 2024 calendar and schedule notes
+ref [3] resources.fandom/pages/American-Transcontinental-Railway.txt | EN wiki revision 113502, company table rows North River Railway, Lakeshore Railway
+ref [4] resources.jp/wiki/TranscontinentalRailroad.txt | JP wiki TranscontinentalRailroad, #detail rows Increase Tradable Nanban Goods
+ref [5] resources.jp/gvdb/quests.txt | GVDB quests line 23396, Wild West west-coast access progression note
+test RailwayInvestment_should_be_refused_when_time_is_00_00_on_first_event_day
+test RailwayInvestment_should_be_accepted_when_time_is_23_59_on_day_before_event
+test RailwayEvent_should_start_effect_when_time_is_20_00_on_first_day
+test RailwayEvent_should_not_apply_effect_when_time_is_19_59_on_first_day
+test RailwaysFestival_should_charge_zero_freight_when_event_is_active
+test SouthernGoodsArrival_should_add_one_nanban_good_to_san_francisco_when_day_starts
+test SouthernGoodsArrival_should_never_pick_excluded_good_when_drawing
+test SouthernGoodsArrival_should_remove_good_when_day_ends
+test RailwayEvent_should_become_blank_day_when_sea_feud_period_is_active
+test GrandFestival_should_be_postponed_when_sea_feud_period_is_active
+test EmergencyCapitalIncrease_should_not_occur_when_sea_feud_period_is_active
+test RailwayNpc_should_still_appear_when_sea_feud_period_is_active
+test RailwaysFestival_should_not_occur_when_emergency_capital_increase_was_day_before
+test GrandFestival_should_spawn_one_traveler_per_railway_city_when_started
+open What did Gold Vein Discovery actually do in UWO? Both sources leave its effect blank.
+open Which quests, if any, required a railway day or Boston; the user remembers a Boston quest that opened East Asian goods.
+open How long is one railway cycle, and in which order do the four-day events rotate? The EN calendar shows only one month.
+open Was the Southern Goods Arrival price fixed or market-driven, and how many units were stocked?

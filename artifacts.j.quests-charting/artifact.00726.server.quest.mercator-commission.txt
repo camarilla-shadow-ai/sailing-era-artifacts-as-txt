@@ -1,0 +1,34 @@
+title Mercator charting commissions
+status undone
+depends server.chart.survey, server.chart.sky-survey, server.chart.land-survey, server.progression.port-permit
+identity 00726 server.quest.mercator-commission
+term commission = one Mercator request naming the sea regions to chart and the permit or passage it opens
+term investigation progress = current percentage of a sea region survey, limited by its maximum percentage
+fact Mercator, a geographer, lives in the Mercator estate in Amsterdam near the company district; his NPC record lists Geography, Surveying and Portuguese and reports in Geography. [1] [2]
+fact Sea region charting needs at least one finished intermediate school; Mercator first asks for the North Sea; a region is done at 100% and required actions (Recognition at coordinates or sailing some days) raise the maximum, which starts at 10%. [2]
+fact After the East Asia permit Mercator commissions sea investigations in order: Far North of Europe in two parts, West Coast of North America, North Eurasia, Far East Eurasia, Bering and Okhotsk (Northeast Passage), Greenland seas, the Northwest Passage and the Mesopotamian River Basin, granting permits on the way. [3] [2]
+fact Charting gives no discoveries but growing adventure experience and fame per completed map; a player measured about 60 more experience per map without boosts and 10,548 experience with boosts at map 100. [2]
+fact The Cartographer job adds a flat 3 points to each entry's map completion rate; it comes from the quest Investigation of Mercator (London, Geography, reward 82,000, job card Cartography Permit) or from several NPC fleets. [2] [4]
+fact Oxford professors also give land charting missions, and land re-charting maps list targets such as Lake Erie by the Niagara River. [5] [6]
+rule Offer Mercator's first request (North Sea) to a captain who finished an intermediate school; offer the commission sequence only after the East Asia permit.
+rule Offer each commission only when its predecessor in the sequence companion is complete; grant its permit when the listed seas reach 100% investigation (server.chart.survey owns progress).
+rule Add 3 percentage points to every investigation entry completed while the captain's job is Cartographer.
+rule Sailing Era choice: experience per completed chart rises linearly with the captain's completed chart count; the slope is configured and the historical slope stays open.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Resource artifacts.j.quests-charting/artifact.00726.server.quest.mercator-commission.commission-sequence.txt = Nine Mercator commissions with prerequisite, permit and seas
+data Related = sea survey artifacts.j.quests-charting/artifact.00114.server.chart.survey.txt; sky survey 00426; land survey 00430; permits artifacts.j.quests-royal-permits/artifact.00147.server.progression.port-permit.txt
+ref [1] resources.fandom/pages/Mercator.txt | EN wiki Mercator, page.id 11735, revision 42376, NPCInfo
+ref [2] resources.fandom/pages/Sea-Region-Charting.txt | EN wiki Sea Region Charting, page.id 22715, revision 122865, introduction, Unlock Regions, Adventure Experience and Fame
+ref [3] resources.fandom/pages/Port-Permits.txt | EN wiki Port Permits, revision 122141, section Mercator Commissions
+ref [4] resources.fandom/pages/Investigation-of-Mercator.txt | EN wiki Investigation of Mercator, page.id 32329, revision 112209, QuestData
+ref [5] resources.fandom/pages/Oxford-land-charting-missions.txt | EN wiki Oxford land charting missions, page.id 31878, revision 105720
+ref [6] resources.fandom/pages/Maps---Recharting-Land-Areas.txt | EN wiki Maps - Recharting Land Areas, page.id 30609, revision 101857
+test MercatorCommission_should_withhold_first_request_when_no_intermediate_school_is_finished
+test MercatorCommission_should_withhold_sequence_when_east_asia_permit_is_missing
+test MercatorCommission_should_withhold_part_2_when_one_part_1_sea_is_at_99_percent
+test MercatorCommission_should_grant_permit_when_all_listed_seas_reach_100_percent
+test MercatorCommission_should_offer_west_coast_without_far_north_when_north_sea_is_charted
+test MercatorCommission_should_add_3_points_when_job_is_cartographer
+open What permits do the Greenland seas and Mesopotamian River Basin commissions grant, if any?
+open Which seas does the West Coast of North America commission require? The EN pages give only the permit.
+open What was the base adventure experience of the first chart and the exact per-chart increase?

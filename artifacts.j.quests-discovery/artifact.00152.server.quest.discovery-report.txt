@@ -1,0 +1,13 @@
+title Discovery report
+status undone
+depends server.quest.clue-sequence
+identity 00152 server.quest.discovery-report
+fact Quest 18704 records discovery 5353, report experience 630 and report reputation 500. [1]
+rule Validate position and survey skill before registering the discovery. For the northern voyage an omitted informational conversation does not invalidate a valid survey. Reconcile existing authenticated discovery evidence according to the quest's prior-evidence policy. At a guild report the completed quest, post its configured balance and award the report experience and reputation once. Expose the durable completion flag to successor offers.
+data Evidence 1 = resources.general/nojoy/quest/18704.txt / quest.id=18704, discovery,report_experience,report_reputation,reward_money,advance_payment
+ref [1] artifacts.j.quests-core/artifact.00311.shared.catalog.quest-register.quest.nojoy[22].txt | Quests (Nojoy / quest) / quest.id=18704, discovery,report_experience,report_reputation,reward_money,advance_payment
+test DiscoveryReport_should_record_discovery_when_survey_matches_site_and_skill
+test DiscoveryReport_should_credit_630_experience_and_500_reputation_when_guild_accepts_report
+test DiscoveryReport_should_reject_report_when_discovery_is_missing
+test DiscoveryReport_should_skip_second_reward_when_report_is_replayed
+test DiscoveryReport_should_preserve_valid_survey_when_informational_npc_was_skipped

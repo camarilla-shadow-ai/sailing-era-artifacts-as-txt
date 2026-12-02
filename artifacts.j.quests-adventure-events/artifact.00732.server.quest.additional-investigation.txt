@@ -1,0 +1,43 @@
+title Inquest quests: additional investigation of known discoveries paid with Sophia
+status undone
+depends server.quest.discovery-report, server.quest.legacy-quest
+identity 00732 server.quest.additional-investigation
+term Inquest quest = an additional investigation of a discovery the captain already owns (Korean category Choo-gu, provisional reading)
+term Sophia = knowledge stored in the Book of Wisdom, earned from Legacy discoveries and spent on inquest quests and Sophia recipes
+term Sophia Rank = rank derived from accumulated Sophia; gates inquest difficulty
+term Sophia Insight = Book of Wisdom command that opens an inquest quest for an eligible discovery
+fact JP: at least 1 Legacy discovery is required before any inquest quest. [1]
+fact JP: when an existing discovery meets the conditions, the Book of Wisdom command Sophia Insight lets the captain take an inquest quest that finds a variant or alternate form of it. [1]
+fact JP: an inquest quest cannot be accepted unless Sophia Rank is at least the quest difficulty; the minimum is rank 3. [1]
+fact JP: accepting an inquest quest consumes Sophia; completion gives an Odyssey Chest. [1]
+fact JP: the inquest list has 115 quests; Sophia cost ranges 100 to 700, most often 300 or 400. [1]
+fact GVDB: 83 Inquest Quest rows; 78 give Odyssey Chest and 4 give Chasing Treasure Chest. [2]
+fact GVDB: inquest discoveries cover 15 discovery types from Historical Relic to Fossil. [2]
+fact GVDB: 69 inquest rows say no report is needed; the quest counts as reported on discovery. [2]
+fact GVDB: example ID 6548 Additional Investigation: Cool Snake costs 400 Sophia, needs prerequisite quest 6326, gives 1720 discovery experience and 860 card experience. [2]
+fact EN: every Legacy discovery gives Sophia points, used for weapons, sailor equipment, panels and discoveries of further research. [3]
+fact The Korean nojoy database lists 89 rows in the same family. [4]
+rule Show Sophia Insight only for an owned discovery that has an inquest quest, and only after the captain owns at least 1 Legacy discovery.
+rule Refuse an inquest quest when Sophia Rank is below its difficulty or below 3, or when stored Sophia is below its cost; debit the cost on acceptance.
+rule An inquest quest with the no-report flag completes on discovery; otherwise it completes on report like any discovery quest.
+rule Completion pays the listed chest and normal discovery and card experience.
+rule Sailing Era choice: Sophia spent on a quest that is cancelled is not refunded; the historical behaviour is unknown.
+data Inquest list = artifacts.j.quests-adventure-events/artifact.00732.server.quest.additional-investigation.inquest-list.txt
+data Source index = artifacts.j.quests-adventure-events/artifact.00732.server.quest.additional-investigation.source-index.txt
+data Minimum Sophia Rank = 3
+ref [1] resources.jp/wiki/Quest__Adventure__Trace.txt | JP wiki Quest/Adventure/Trace, snapshot 2026-11-26, sections #q28a9ed1, #kea6ff72, #w17fdd2e
+ref [2] resources.jp/gvdb/quests.txt | GVDB quests.csv rows with offer method Inquest Quest; ID 6548 line 6208
+ref [3] resources.fandom/pages/Legacy-Guide.txt | EN wiki Legacy Guide revision 115907, Sophia Points
+ref [4] artifacts.j.quests-adventure-events/artifact.00732.server.quest.additional-investigation.source-index.txt | nojoy rows of this family
+test InquestQuest_should_be_hidden_when_captain_has_no_legacy_discovery
+test InquestQuest_should_be_refused_when_sophia_rank_is_2
+test InquestQuest_should_be_refused_when_sophia_rank_is_below_difficulty
+test InquestQuest_should_be_accepted_when_sophia_rank_equals_difficulty
+test InquestQuest_should_be_refused_when_sophia_is_one_below_cost
+test InquestQuest_should_debit_sophia_when_accepted
+test InquestQuest_should_complete_on_discovery_when_no_report_flag_is_set
+test InquestQuest_should_pay_odyssey_chest_when_completed
+open How is Sophia Rank computed from accumulated Sophia?
+open Was Sophia refunded when an inquest quest was abandoned?
+open Why do counts differ: JP wiki 115, Korean 89, GVDB 83?
+open Is this the "event quests paid with discovery cards" the user remembers? Candidates: inquest quests (Sophia), outpost Present Discovery (cards, artifact 00730), Sea of Wonders.

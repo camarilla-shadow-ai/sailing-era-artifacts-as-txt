@@ -1,0 +1,56 @@
+title Immigration attraction quests for company colonies
+status undone
+depends server.company.colony-building
+identity 00728 server.quest.immigration-attraction
+term Immigration attraction quest = a company-colony request whose report adds immigrants to the reporting company's colony
+term Company Administration Office = office in London, Amsterdam, Lisbon, Seville, Marseille, Genoa, Tunis, Naples, Venice, Athens, Istanbul, Alexandria or Calicut
+term Develop Street Officer = the quest giver inside the company colony
+term Settlement quest = an immigration quest that brings one named NPC to live in the colony
+fact JP: from Chapter 2 of the colony content, immigration attraction quests can be accepted, and completing them attracts immigrants to the company colony. [1]
+fact JP: when more than 15 days pass after the last immigration quest report, attracted immigrants gradually leave. [1]
+fact JP: the quests use the normal quest slot; reports are accepted only at a Company Administration Office or the Develop Street Officer. [1]
+fact JP: the board lists 133 quests across 5 givers: Northern Europe office 24, Western Europe 27, Eastern Europe 23, Calicut 27, Develop Street Officer 32. [1]
+fact JP: quest types are Delivery, Geography Investigation (needs Recognition), Item Submission, Single Item Submission, Multiple Item Submission (target progress 200), Punishment, Rescue and Naval Battle. [1]
+fact JP: each quest raises one immigrant kind; the machine-translated boost names are agricultural, mining, farm and craftsman variants, some marked "upup". [1]
+fact JP: settlement quests bring named NPCs (Norman, Deborah, Ivanna, Lamballe, Reticia, Lola, Serjio, Dina, Zhang En, Ananda, Fandy, Haru, Xiuling, Denis, Hongseong, Nomad), some with a prerequisite quest. [1]
+fact JP: rewards are six Attraction Reward Vouchers: No.1 and No.2 for delivery or coordinates (difficulty 1-3 and 4-9), No.3 and No.4 for delivery (1-4 and 5-9), No.5 and No.6 for punishment, rescue or naval battle (1-4 and 5-9). [1]
+fact EN: immigration quests are offered at the Company Administration Office and the Company Colony. [2]
+fact EN: new population is the sum of the reported quest ranks (1-9), with a multiplier in a fleet; the increase per construction cycle is capped at 1% of the residence population (the square does not count). [2]
+fact EN: example: population 5900 with 100 from a square gives at most 58 new residents per cycle. [2]
+fact EN: the immigrant count and type ratio unlock colony features, trade goods and visiting NPCs; each NPC stays one day after the daily colony reset. [2]
+fact EN quoting JP, unconfirmed: a colony in quiet status may gain no population. [2]
+fact EN: Reward Ticket No.1 randomly gives Shipwreck Map Piece x1, Tow Permit x5, Landmark Ribbon x10 or Wind Beast's Charm x1. [3]
+fact GVDB lists 25 Immigration Attraction Quest rows and the Korean nojoy database 133 immigrant-recruitment rows. [4]
+rule Offer immigration quests only to captains whose company owns a colony at Chapter 2 or later.
+rule Accept a report only at a Company Administration Office or the colony's Develop Street Officer.
+rule On report add pending immigrants equal to the quest difficulty, times the fleet multiplier, to the colony's immigrant kind named by the quest.
+rule At each construction cycle move pending immigrants into the population up to 1% of the residence capacity, excluding the square.
+rule When 15 days pass after the last report, start removing immigrants gradually.
+rule Pay the reward voucher that matches the quest type and difficulty band.
+rule A settlement quest, once reported, unlocks its named NPC for the colony's daily visitor roll.
+rule Sailing Era choice: the fleet multiplier is 1.0 for one captain and +0.1 per extra member up to 1.5; the historical value is unknown.
+rule Sailing Era choice: departure after 15 idle days removes 1% of immigrants per day; the historical rate is unknown.
+data Quest board = artifacts.j.quests-colony/artifact.00728.server.quest.immigration-attraction.quest-board.txt
+data Source index = artifacts.j.quests-colony/artifact.00728.server.quest.immigration-attraction.source-index.txt
+data Voucher bands = No.1 delivery or coordinates 1-3 | No.2 delivery or coordinates 4-9 | No.3 delivery 1-4 | No.4 delivery 5-9 | No.5 combat 1-4 | No.6 combat 5-9
+ref [1] resources.jp/wiki/Quest__ImmigrationAttract.txt | JP wiki Quest/ImmigrationAttract, snapshot 2026-11-26, sections #reward, #north, #west, #east, #Calicut, #Outpost
+ref [2] resources.fandom/pages/Company-Colony__Immigration.txt | EN wiki Company Colony/Immigration revision 122638, introduction and People
+ref [3] resources.fandom/pages/Immigration-Attraction-Reward-Ticket-No.1.txt | EN wiki revision 77186, addnfo
+ref [4] artifacts.j.quests-colony/artifact.00728.server.quest.immigration-attraction.source-index.txt | GVDB offer method Immigration Attraction Quest; nojoy category Immigrant Recruitment
+test ImmigrationQuest_should_be_hidden_when_colony_is_below_chapter_2
+test ImmigrationQuest_should_be_offered_when_colony_reaches_chapter_2
+test ImmigrationReport_should_be_refused_when_reported_at_tavern
+test ImmigrationReport_should_be_accepted_when_reported_at_develop_street_officer
+test ImmigrationReport_should_add_difficulty_as_pending_immigrants_when_solo
+test ColonyGrowth_should_add_58_when_residence_population_is_5800_and_square_is_100
+test ColonyGrowth_should_cap_at_one_percent_when_pending_exceeds_cap
+test Immigrants_should_stay_when_last_report_was_15_days_ago
+test Immigrants_should_start_leaving_when_last_report_was_16_days_ago
+test ImmigrationReward_should_pay_voucher_3_when_delivery_difficulty_is_4
+test ImmigrationReward_should_pay_voucher_4_when_delivery_difficulty_is_5
+test SettlementQuest_should_unlock_named_npc_when_reported
+open What is the UWO fleet multiplier for immigration quests? EN says only "a multiplier".
+open How fast did immigrants leave after 15 days without a report?
+open Why does GVDB list only 25 immigration rows while the JP wiki and Korean data list 133? Older GVDB snapshot is a guess.
+open The boost names (Agricultural Skill, Agricultural Society, Farm, Mining Skill, Mine, Craftsman Society) are machine translations; which immigrant kinds do they map to in the English client?
+open Does a quiet colony status block population growth? EN marks the JP claim unconfirmed.

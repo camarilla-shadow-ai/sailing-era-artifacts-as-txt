@@ -1,0 +1,66 @@
+title Court rank
+status undone
+depends server.progression.port-permit
+identity 00148 server.progression.court-rank
+term merit category = one of investment, adventure (discovery report), battle, Epic Sea Feud and Royal Fleet; each holds a hidden cumulative value
+term promotion level = one threshold crossed in one merit category
+term held promotion = a promotion earned by merit but withheld because total reputation is below the next rank value
+fact Court rank 2021 records level 10 and fame 10000, with an Ottoman title variant. [1]
+fact The palace court official grants each court rank in a ceremony scene with the new title. [2]
+fact Rank is computed from the total of promotion levels in four sections (investments, discovery reports, battle achievements, Epic Sea Feud); lv2 + lv3 + lv4 + lv1 = 10 promotions gives 5th Knight when fame allows. [3]
+fact The Japanese wiki names a fifth path: Royal Fleet achievements, levels at 5000, 15000, 30000 and 50000, the same for minor and major nations. [4]
+fact Investment merit is the total amount invested in any port; port status and its relation to the nation do not matter. [3] [4]
+fact Investment levels run 100,000 / 1M / 10M / 50M / 100M / 500M, then one level per further billion: 1G at level 7, 10G at level 16, 14G at level 20 in the JP table. [3] [4]
+fact Adventure merit grows only on the first report of a discovery by the amount an adventurer gains on first discovery, whatever the reporting job, method or level cap; the home capital counts as reported from the start. [3] [4]
+fact Battle points: +1 per victory, plus per enemy ship destroyed +2 when the enemy total level is higher than yours, +1 when your level is from equal up to below twice the enemy, 0 when your level is at least twice; method of destruction does not matter. [3] [4]
+fact EN counts victories over NPC or player pirates and excludes mock battles; JP excludes player-versus-player battle points and Epic Sea Feud or event battle points. [3] [4]
+fact Epic Sea Feud merit counts every ship defeated, NPC or player, with one more point against a higher total level; EN lists 8 levels up to 2500, JP 9 levels up to 3000. [3] [4]
+fact A minor nation needs about 90% of each requirement; EN excludes Epic Sea Feud from the reduction, JP excludes Royal Fleet. [3] [4]
+fact Total reputation caps the rank: merit promotions above the cap are held, can accumulate over several stages and are granted with a notice once reputation is reached. [4]
+fact Effects: vault use from Lower 8th Knight, Royal Fleet entry from 5th Knight, name greeting by liner waiter from Lower 3rd Knight, national crest and name greeting by capital guards from Knight (rank 19), tariff waiver at ports with at least 10% national influence from Count (rank 25). [3] [4]
+fact The total reputation for rank 28 Archduke is 1,500,000 in JP and Korean data and 1,400,000 in EN; lower ranks differ widely between editions (rank 10: JP and EN 23,300, Korean 10,000). [1] [3] [4]
+fact Promotion notices name the category: investment, adventure, battle (also used for Epic Sea Feud) or Royal Fleet. [4]
+rule Offer an eligible promotion at the capital palace court official (ceremony in server.actor.royal-audience) when the configured service and fame conditions hold. Use the nation's rank title. Record rank once and consume only the pending promotion.
+rule Keep one cumulative merit value per category per captain. After every committed investment, first discovery report, battle settlement, Epic Sea Feud settlement or Royal Fleet award recompute the levels from the merit thresholds companion.
+rule Earned rank = 1 + sum of levels over all categories, capped at 28. Granted rank = the highest rank not above earned rank whose total reputation the captain meets; the difference stays as held promotions.
+rule When total reputation rises, grant every held promotion it now allows in one ceremony sequence, in rank order, with the notice of the category that crossed last.
+rule Count investment merit for any port at the full invested amount. Count adventure merit once per discovery at its first-discovery adventurer experience, regardless of job. Exclude mock battles and player-versus-player battles from battle merit.
+rule Sailing Era choice: use the Korean exact ladder for total reputation (SE column of the rank ladder); EN and JP values stay as evidence. Minor nations use 90% of every merit threshold except Royal Fleet.
+rule Sailing Era choice: use the JP merit thresholds; investment level n from 7 upward needs (n - 6) billion ducats with no cap; battle stops at level 5, Epic Sea Feud at 9, adventure at 14, Royal Fleet at 4.
+rule A rank never goes down when thresholds change; a captain above the recomputed rank receives no promotion until earned rank catches up, as in the JP report on specification changes.
+rule Apply rank effects at grant: vault at rank 3, Royal Fleet entry at rank 10, crest at rank 19, tariff waiver at rank 25 in ports where the nation holds at least 10% influence.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.general/nojoy/courtrank.txt / courtrank.id=2021, level,ottoman,royal_fleet_rank,fame
+data Resource artifacts.j.quests-court-rank/artifact.00148.server.progression.court-rank.rank-ladder.txt = 28 ranks with European, Ottoman and Royal Fleet titles, reputation by edition, vault frames and the Sailing Era threshold
+data Resource artifacts.j.quests-court-rank/artifact.00148.server.progression.court-rank.merit-thresholds.txt = Levels of investment, adventure, battle, Epic Sea Feud and Royal Fleet merit by edition, minor-nation rule and highest-rank arithmetic
+data Worked example = A major-nation captain with 10,000,000,000 ducats invested (investment level 16), 50,000 report value (adventure 5) and no battles has earned rank 22; with 120,000 total reputation (SE) the granted rank is 22 Lower Baron; with 80,000 it is 21 and one promotion is held.
+ref [1] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.court-ranks.txt | Court ranks (Nojoy / courtrank) / courtrank.id=2021, level,ottoman,royal_fleet_rank,fame
+ref [2] resources.uwo-extracted/texts/english/quests-and-events.txt | English client text dt000005.bin block 4, rows 2007 to 2025
+ref [3] resources.fandom/pages/Ranks-and-Promotions.txt | EN wiki Ranks and Promotions, page.id 4776, revision 123585, sections Conditions for Promotion, Investments, Reporting Discoveries, Battle Achievements, Epic Sea Feud, Fame
+ref [4] resources.jp/wiki/Peerage.txt | JP wiki Peerage, snapshot 2026-11-26, sections Effects by Rank (#af78d2bd), Rank Advancement Conditions (#f9efa978), Conditions List (#s3ed683c), Titles List (#j60b9993), Title Limit (#eaf9df91), Specification Changes (#ef97c4bb)
+test CourtRank_should_award_rank_when_service_and_fame_match
+test CourtRank_should_withhold_rank_when_fame_is_9999
+test CourtRank_should_show_national_title_when_ottoman_captain_is_promoted
+test CourtRank_should_add_investment_level_when_total_investment_is_100000
+test CourtRank_should_not_add_investment_level_when_total_investment_is_99999
+test CourtRank_should_add_level_17_when_total_investment_is_11000000000
+test CourtRank_should_count_investment_equally_when_port_belongs_to_another_nation
+test CourtRank_should_add_report_value_once_when_discovery_is_reported_twice
+test CourtRank_should_add_adventurer_value_when_reporter_is_a_merchant
+test CourtRank_should_add_three_battle_points_when_one_higher_level_ship_is_sunk
+test CourtRank_should_add_one_battle_point_when_own_level_is_twice_the_enemy
+test CourtRank_should_add_no_battle_points_when_battle_is_a_mock_battle
+test CourtRank_should_hold_promotion_when_total_reputation_is_one_below_next_rank
+test CourtRank_should_grant_all_held_promotions_when_reputation_reaches_their_values
+test CourtRank_should_use_90_percent_threshold_when_nation_is_minor
+test CourtRank_should_keep_full_royal_fleet_threshold_when_nation_is_minor
+test CourtRank_should_keep_rank_when_thresholds_are_raised
+test CourtRank_should_waive_tariff_when_rank_is_25_and_influence_is_10_percent
+test CourtRank_should_charge_tariff_when_rank_is_25_and_influence_is_9_percent
+test CourtRank_should_grant_archduke_when_earned_rank_is_28_and_reputation_is_1500000
+open Which total reputation ladder did each edition really use? JP gives several "or less" bounds (rank 7 at 5,000 or less, rank 17 above rank 18), EN gives estimates and Korean gives exact values that are lower from rank 7 to 21.
+open Adventure levels 2, 3 and 8 to 14 differ between JP (4,000 / 10,000 / 200,000 ... 800,000) and EN (3,000 / 7,000 / level 8 missing / 700,000 at 14); is EN off by one row?
+open Battle merit levels 2 to 5 are unverified in both wikis and nothing is documented above level 5; was battle merit capped by maximum level as a JP rumour suggests?
+open Does the minor-nation reduction exclude Epic Sea Feud (EN) or Royal Fleet (JP)?
+open Which nations count as minor in Sailing Era, and when? The sources name three great powers without a list in these pages.
+open What exact text and scene does the ceremony use per nation? Only the English client rows 2007 to 2025 are cited.

@@ -1,0 +1,40 @@
+title Epic Investment Battle
+status undone
+depends server.trade.port-investment
+identity 00191 server.competition.investment-battle
+term piece = one investment unit of 1,000,000 ducats during the battle
+term Investment Request Quest = the time-limited quest that alone permits investing in the battle target
+fact During a major investment battle, investment quests come from banks outside the target city. [1]
+fact EN: the battle is unscheduled, triggered by player action, possible every 7 days; up to 20 million per visit; up to 50 Patriot Awards per visit; the Request Investment Book cannot be used. [2]
+fact JP: occurrence is checked daily at 19:00, 20:00 and 21:00 for an ally port with enough total investment from several nations; a tendency is over 100M from several nations within one hour; none within 7 days of the last one (15 days before 2013-07-02), none during an Epic Sea Feud, academy tournament or listed live events; a historical event may override the interval. [3]
+fact The battle lasts 4 real-time hours, opened and closed by world messages; participation needs the target's port permit. [3]
+fact One quest covers one investment of 1 to 20 pieces; a completed quest blocks further investment until it is reported at a bank outside the target and taken again, any number of times within the window. [3]
+fact The nation assists each investment so influence moves by three times the invested amount; personal investment records count only the captain's own money. [3]
+fact JP: the report gives commerce experience, commerce reputation and 5 Patriot Awards per piece (100 for 20 pieces); minor nations get extra awards by national influence since 2009-02-17. [3]
+fact Deposits cannot be withdrawn at the target town's bank; an unfinished quest blocks liners and railways (for Boston) and is abandoned at the deadline, on logout or on a return voyage. [3]
+fact Reputation per investment = pieces + amount / 10,000, halved for non-merchants, and another half added above 20,000 total reputation; 20 pieces give a merchant 2,020. [3]
+rule While the battle is open offer its quest at another city's bank. Only new investments in the event target count. Close a qualifying quest with an event-scoped receipt. Reject signup at the target's own bank.
+rule Accept an investment at the target only from a captain holding an open Investment Request Quest; accept 1 to 20 whole pieces and mark the quest complete.
+rule Apply influence of three times the invested amount to the investor's nation; record only the invested amount on the captain's investment merit (server.progression.court-rank).
+rule Abandon an open quest when the 4-hour window ends, the captain logs out or makes a return voyage; refund nothing that was not yet invested.
+rule Refuse bank withdrawals at the target town while the battle is open.
+rule Run the occurrence check at 19:00, 20:00 and 21:00 for ally ports; skip it within 7 days of the last battle and during an Epic Sea Feud.
+rule Sailing Era choice: 5 Patriot Awards per piece (JP) rather than the EN cap of 50 per visit; the exact trigger thresholds are configured per world.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 43
+data Patriot Awards by pieces = 1 piece 5; 2 pieces 10; 5 pieces 25; 10 pieces 50; 20 pieces 100 (JP table)
+ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 43
+ref [2] resources.fandom/pages/Epic-Investment-Battle.txt | EN wiki Epic Investment Battle, page.id 31328, revision 104393
+ref [3] resources.jp/wiki/GreatInvestmentWar.txt | JP wiki GreatInvestmentWar, snapshot 2026-11-26, sections Participation, Conditions for occurrence, How to Participate, Basic Rules, End, Information
+test InvestmentBattle_should_offer_quest_when_bank_is_outside_target
+test InvestmentBattle_should_withhold_signup_when_at_target_bank
+test InvestmentBattle_should_refuse_investment_when_no_open_request_quest
+test InvestmentBattle_should_accept_investment_when_pieces_are_20
+test InvestmentBattle_should_refuse_investment_when_pieces_are_21
+test InvestmentBattle_should_move_influence_by_triple_amount_when_captain_invests
+test InvestmentBattle_should_record_single_amount_when_court_rank_merit_updates
+test InvestmentBattle_should_abandon_quest_when_captain_logs_out
+test InvestmentBattle_should_refuse_withdrawal_when_bank_is_in_target_town
+test InvestmentBattle_should_skip_occurrence_when_6_days_since_last_battle
+open Which total and per-nation investment amounts trigger a battle? JP calls them progression elements and only reports a 100M tendency.
+open Patriot Awards per visit: 50 (EN) or 100 for 20 pieces (JP)? Editions disagree.
+open How many extra awards do minor nations receive by influence?

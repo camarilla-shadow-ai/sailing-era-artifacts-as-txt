@@ -1,0 +1,37 @@
+title Seasonal and live event quests
+status undone
+depends server.history.limited-event
+identity 00740 server.quest.seasonal-event
+term Live event = a timed event with its own NPCs, quests and point exchange, opened between two maintenance times
+term Event points = per-event currency (Halloween Points, Alchemy Points ...) exchanged for items at event NPCs
+fact JP: the wiki has 315 live event pages, including New Year, Valentine, Easter, summer, Halloween, Thanksgiving, Christmas, anniversary and rare hunting events. [1]
+fact JP: 128 of these pages state an eligibility of total reputation 500 or more. [1]
+fact JP: events open after one regular maintenance (about 13:30) and close at a later maintenance start (about 10:30); example Halloween 2024 ran 2024-10-15 to 2024-11-05. [2]
+fact JP: Halloween 2024 eligibility included trial and internet cafe accounts, while port access or hostility could block progress. [2]
+fact JP: in Halloween 2024 the captain helps the witch Fené in Sagres once per day; a Fortune Teller blessing in one of six cities raises the points; points are exchanged with Miko, the Traveling Merchant and Jake in Sagres. [2]
+fact JP: from 2024-10-30 a Reagent Procurement Agent asks for a large delivery of Red Alchemy Ointment that pays more points than an experiment. [2]
+fact JP: Halloween 2017 ran in three parts with staggered start dates and a shared end date. [3]
+fact JP: the 2025 Rhea Hunt campaign was limited to retail accounts. [4]
+rule Open an event only between its configured start and end maintenance times; outside the window its NPCs and quests are absent.
+rule Check eligibility (total reputation threshold, account type) when the captain first talks to the event's start NPC.
+rule An event in parts opens each part at its own start time; all parts share the event end time.
+rule Daily event actions reset at the server day change; one daily action per captain.
+rule Event points are spent only at that event's exchange NPCs and expire when the exchange closes.
+rule Sailing Era choice: events are authored as data per year; the JP live event list is the reference catalog, not a schedule.
+data JP live events = artifacts.j.quests-seasonal-events/artifact.00740.server.quest.seasonal-event.live-events-jp.txt
+data Plunder events = artifacts.j.quests-plunder-events/artifact.00733.server.quest.plunder-event.txt
+data Default eligibility = total reputation 500
+ref [1] artifacts.j.quests-seasonal-events/artifact.00740.server.quest.seasonal-event.live-events-jp.txt | JP wiki LiveEvent pages, heading, period and eligibility lines
+ref [2] resources.jp/wiki/LiveEvent__Halloween2024.txt | JP wiki LiveEvent/Halloween2024, sections #bd4fd4cd, #cbae0442, #d9610a3a, #tdfe8498
+ref [3] resources.jp/wiki/LiveEvent__Halloween2017.txt | JP wiki LiveEvent/Halloween2017, section #t6f3e9de
+ref [4] resources.jp/wiki/LiveEvent__RareHunting2025Spring.txt | JP wiki Rhea Hunt Campaign, section #h2fdadb8
+test SeasonalEvent_should_be_closed_when_time_is_one_minute_before_start
+test SeasonalEvent_should_be_open_when_start_time_is_reached
+test SeasonalEvent_should_refuse_captain_when_total_reputation_is_499
+test SeasonalEvent_should_admit_captain_when_total_reputation_is_500
+test SeasonalEventPart_should_be_closed_when_part_2_start_is_not_reached
+test DailyEventAction_should_be_refused_when_already_done_today
+test DailyEventAction_should_be_allowed_when_server_day_changes
+test EventPoints_should_be_unusable_when_exchange_window_has_closed
+open Did event points or items carry over between years of the same event?
+open Which events had English client versions, and with which dates? EN event pages are not yet indexed here.

@@ -1,0 +1,52 @@
+title Supplying and developing nation outposts in Latin America and Southeast Asia
+status undone
+depends server.world.colonial-development
+identity 00730 server.quest.outpost-supply
+term Nation outpost = a development port owned by one nation or an alliance, grown by player supplies
+term Development track = Cultural, Commercial or Military value of an outpost
+term Development rank = the place (1st, 2nd, 3rd) of a captain's matching track among the outpost's three values
+fact JP: the development port supply table has nine columns: Trujillo (provisional), Panama, Grand Cayman, Cayenne (provisional), Caracas, Willemstad, Ternate, Ambon, Lima. [1]
+fact JP: town pages list Grand Cayman as England outpost, Cayenne France, Trujillo Spain, Willemstad Netherlands, Caracas Venice and Lima Alliance; Panama, Ternate and Ambon show Ally Port. [2]
+fact JP: Invest at the Town Official works like normal investment and raises the development level. [3]
+fact JP: Present Discovery at the Town Official takes discovery cards set by nation and Cultural level, refreshed every Monday, and grants adventure experience, adventure reputation and Patriot Awards; it raises Cultural. [3]
+fact JP: Donate Ship at the Shipyard Master takes a ship above a required upgrade level and raises one track by ship type. [3]
+fact JP: Supply Item at the Item Shop Owner takes tools and trade goods; acceptance depends on the nation; clothing dyed in non-basic colours is refused; each item raises one track. [3]
+fact JP: supply experience counts toward Adventure for Cultural, Soldier for Military and Merchant for Commercial. [1]
+fact JP: Patriot Award is 1 per 25 experience gained; the rank modifier counts, the halving for other professions does not. [1]
+fact JP: development rank modifies supply experience: 1st place -50%, 2nd place unchanged, 3rd place +20%. [1]
+fact JP: the supply list has 97 recorded items in Tools, Cooking, Ship Equipment, Equipment and Recipe, each with its track and per-outpost acceptance. [1]
+fact JP: the weekly check runs Monday 11:00; all three values at 40,000 or more make a Central City; otherwise the highest value gives Academic, Trade or Military City; then each value drops by 100. [3]
+fact JP: after CdS CP3 several outposts can be Central Cities at once and a Central City can stay one more week when it meets the maintenance condition. [3]
+fact JP: Central Cities sell trade goods, items, fixed recipes and archive maps found nowhere else; entering needs Port Access to Latin America. [3]
+fact JP: the outpost Dock stores 1 to 6 ships, which slowly recover maximum durability. [3]
+fact JP: whether the Arrival Progress of the nation in E Coast of Latin America raises the growth values is unverified. [3]
+rule Offer outpost development only to captains with Port Access to Latin America (or the Southeast Asia permit for Ternate and Ambon).
+rule Accept a supply item only when the outpost's acceptance mark for it is "o"; refuse non-basic dyed clothing.
+rule On supply add the item's development value to its track and pay experience to the matching profession: Cultural adventure, Commercial trade, Military battle.
+rule Multiply supply experience by 0.5 when the track is 1st at the outpost, 1.0 when 2nd, 1.2 when 3rd.
+rule Pay 1 Patriot Award per 25 experience after the rank modifier, ignoring the other-profession halving.
+rule Present Discovery accepts only this week's nation-specific card list; the list changes at 00:00 Monday.
+rule Run the weekly city type check per outpost from one snapshot, then lower each value by 100.
+rule Sailing Era choice: all nine outposts use one supply list; their nations are set in the world catalog, not here.
+data Supply list = artifacts.j.quests-nation-outposts/artifact.00730.server.quest.outpost-supply.supply-list.txt
+data Development actions = Invest (Town Official) | Present Discovery (Town Official) | Donate Ship (Shipyard Master) | Supply Item (Item Shop Owner)
+data Rank modifier = 1st x0.5 | 2nd x1.0 | 3rd x1.2
+data Patriot Award rate = 1 per 25 experience
+ref [1] resources.jp/wiki/Colony__Delivery.txt | JP wiki Colony/Delivery, snapshot 2026-11-26, header notes and sections #consumer, #dish, #shipItem, #equipmentItem, #recipe
+ref [2] resources.jp/wiki/Town__GrandCayman.txt | JP wiki town pages Grand Cayman, Cayenne, Trujillo, Willemstad, Caracas, Lima, Panama, Ternate, Ambon, Type row
+ref [3] resources.jp/wiki/Colony.txt | JP wiki Colony, snapshot 2026-11-26, sections #o4188e69, #dock, #prosperous, #k8169836
+test OutpostSupply_should_refuse_item_when_outpost_mark_is_x
+test OutpostSupply_should_accept_item_when_outpost_mark_is_o
+test OutpostSupply_should_refuse_clothing_when_dye_is_not_basic
+test OutpostSupply_should_halve_experience_when_track_is_first
+test OutpostSupply_should_add_twenty_percent_when_track_is_third
+test OutpostSupply_should_pay_no_patriot_award_when_experience_is_24
+test OutpostSupply_should_pay_one_patriot_award_when_experience_is_25
+test PresentDiscovery_should_refuse_card_when_card_is_not_on_this_week_list
+test OutpostCheck_should_make_central_city_when_all_values_are_40000
+test OutpostCheck_should_make_trade_city_when_cultural_is_39999_and_commercial_is_highest
+open Which nation owns Panama, Ternate and Ambon as outposts? Their town pages show only Ally Port.
+open Are the first and fifth supply columns Trujillo and Cayenne? The JP headers are machine-split vertical text.
+open What growth value does one supplied item add? JP guesses experience / 10.
+open Which ship upgrade level does Donate Ship require? JP leaves it as "**".
+open Is this the "Caribbean outpost farming" the user remembered, or did a separate quest series exist?

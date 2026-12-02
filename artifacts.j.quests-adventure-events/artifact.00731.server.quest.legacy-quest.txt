@@ -1,0 +1,50 @@
+title Legacy investigation with the Book of Wisdom
+status undone
+depends server.quest.discovery-report
+identity 00731 server.quest.legacy-quest
+term Book of Wisdom = journal tome given by a tavern owner; holds Legacy themes, Legacy pieces and Sophia
+term Legacy theme = one investigation of 7 Legacies, unlocked by a specific discovery or adventure quest
+term Legacy piece = knowledge fragment earned by a matching action while a theme is under investigation
+term Divine Revelation = combining 7 selected pieces to confirm one of the theme's 7 Legacies
+term Related piece = a piece that raises the chance of one specific Legacy
+fact JP: the Book of Wisdom is received by talking to a tavern owner when conditions are met; it adds a Journal menu entry. [1]
+fact EN: any barkeep or rest house master gives the Book of Wisdom after a short scene, whatever the answers. [2]
+fact JP: a Legacy theme is acquired by making specific discoveries; Chapter 1 offered 2 themes. [1]
+fact JP: an investigation must be started from the theme page; only one theme can be investigated at a time. [1]
+fact JP: Legacy pieces come from actions such as moving to an area, talking to an NPC, buying an item (not from another character), producing, and defeating NPC rogues or pirates. [1]
+fact JP: selecting 7 pieces enables Divine Revelation, which confirms one of the 7 Legacies; faster flashing shows a higher chance, not a certainty; duplicates are possible. [1]
+fact JP: after confirmation the skill Book of Wisdom points to the Legacy position; using it again there discovers the Legacy. [1]
+fact JP: a discovery gives items and Sophia; all collected pieces, selected or not, are lost; all 7 Legacies need at least 7 piece runs. [1]
+fact JP: special Legacies open a temporary special area searchable with the Search skill; one valuable item per point per visit; rediscovery allows another visit. [1]
+fact JP: Mina, after the Phantom Quest Arc, appears daily in a fixed tavern by day of month and gives one hint per day about an unacquired piece. [1]
+fact JP: the Legacy list has 14 themes. [1]
+fact JP: Ancient Civilization in the Desert is unlocked by the adventure quest Pursuing the Form of King Khufu; its 7 Legacies give 100 to 150 Sophia and the centre Legacy 500. [3]
+fact EN: the first Legacy chapters are unlocked by quests: Halicarnassus by Treasure Sleeping in Ancient City, Giza by After King Khufu, Calculators by Precise Artillery Calculator, Scent by A Fragrance Envied Even By The Home of Aroma. [2]
+fact GVDB: 91 Legacy rows; example ID 6592 Ait Benhaddou gives 250 Sophia with prerequisite quest 6585. [4]
+rule Give the Book of Wisdom once per captain at any tavern owner when the conditions are met.
+rule Grant a Legacy theme when its unlock discovery or quest is completed; allow one active theme investigation per captain.
+rule Award a Legacy piece only for a listed action of the active theme; ignore items bought from other characters.
+rule Enable Divine Revelation when exactly 7 pieces are selected; pick one of the theme's undiscovered Legacies weighted by the selected related pieces.
+rule On Legacy discovery pay its items and Sophia, then clear every collected piece of the theme.
+rule Mina appears in the tavern scheduled for the day of month, only for captains with an active theme and missing pieces, once per day.
+rule Sailing Era choice: Divine Revelation never picks an already discovered Legacy while undiscovered ones remain; UWO allowed duplicates.
+data Themes = Ancient Civilization in the Desert | Ancient City Halicarnassus | Wonders of the World's Calculators | Wisdom of Scent/Captivating Aroma | Rhodes the Port City | Ephesus the Land of Goddesses | Olympia the Land of Competitions | Wisdom and Device of the Stars | Alexandria the Light of Wisdom | Legendary Capital of Babylon | Wisdom and Legendary Regalia | Wisdom and Ancient Trade Routes | Wisdom and Heart-resonating Instruments | Wisdom of Law - Symbol of Justice
+data Mina schedule = 1,8,15,22,29 Seville | 2,9,16,23,30 Lisbon, Naples | 3,10,17,24,31 Genoa, Athens, Venice | 4,11,18,25 Marseille, Stockholm | 5,12,19,26 Amsterdam, Alexandria | 6,13,20,27 London | 7,14,21,28 Tunis, Istanbul
+data Desert Legacies = Stone Painted with Lime Mortar 130 | Khufu's Coffin 150 | Papyrus from Pharaoh Khufu's Time 130 | Bent Pyramid 150 | Imhotep's Blueprint 100 | Al-Aziz's Plans 100 | The Great Pyramid of Giza's Past 500 (Sophia)
+data Source index = artifacts.j.quests-adventure-events/artifact.00731.server.quest.legacy-quest.source-index.txt
+ref [1] resources.jp/wiki/Quest__Adventure__Legacy.txt | JP wiki Quest/Adventure/Legacy, snapshot 2026-11-26, sections #ib11980d to #List
+ref [2] resources.fandom/pages/Legacy-Guide.txt | EN wiki Legacy Guide revision 115907, Getting Book of Wisdom, Legacy Chapters, Sophia Points
+ref [3] resources.jp/wiki/Quest__Adventure__Legacy-950a7a391f.txt | JP wiki Legacy/Ancient Civilization in the Desert, sections Legacy Theme, #Legacy1-1, #Legacy1-2
+ref [4] resources.jp/gvdb/quests.txt | GVDB quests.csv offer method Legacy, ID 6592 (line 58)
+test BookOfWisdom_should_be_given_once_when_captain_talks_to_tavern_owner_twice
+test LegacyInvestigation_should_be_refused_when_another_theme_is_active
+test LegacyPiece_should_not_be_awarded_when_item_was_bought_from_another_captain
+test DivineRevelation_should_be_disabled_when_6_pieces_are_selected
+test DivineRevelation_should_be_enabled_when_7_pieces_are_selected
+test LegacyDiscovery_should_clear_all_pieces_when_legacy_is_discovered
+test LegacyDiscovery_should_add_500_sophia_when_great_pyramid_past_is_discovered
+test Mina_should_appear_in_seville_when_day_of_month_is_8
+test Mina_should_not_appear_when_no_theme_is_active
+open What exactly are the Book of Wisdom conditions at the tavern owner? JP says only "if conditions are met".
+open Which discovery or quest unlocks each of the other 10 themes? Their JP pages here hold no table.
+open How strongly does a related piece weight Divine Revelation?

@@ -12,6 +12,10 @@
                                        Moves the owner with all its companions, fixes the
                                        identity line and rewrites every reference. Dry run
                                        unless --apply.
+  artifacts.py move LISTFILE [--apply]
+                                       move many companions at once; LISTFILE holds one
+                                       "OLD NEW" path pair per line; NEW may belong to another
+                                       owner (its data Parent line is updated)
   artifacts.py new GROUP PRIORITY STABLE_ID TITLE
                                        write an undone owner skeleton; GROUP = folder or b.skills,
                                        PRIORITY = 00720 or "next"
@@ -393,6 +397,45 @@ def cmd_rename(args):
         print("moved to another group: run artifacts.py index --apply")
 
 
+def cmd_move(args):
+    """Move many companion files in one pass. LISTFILE has one 'OLD NEW' pair of companion paths
+    per line. Every reference is rewritten once; a moved file's data Parent line names the owner
+    whose stem the NEW path starts with (that owner must already exist)."""
+    apply = "--apply" in args
+    args = [a for a in args if a != "--apply"]
+    if len(args) != 1:
+        sys.exit("move LISTFILE [--apply]")
+    owners, _ = load()
+    pairs = []
+    for n, line in enumerate(Path(args[0]).read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        parts = line.split()
+        if len(parts) != 2:
+            sys.exit(f"{args[0]}:{n}: expected 'OLD NEW'")
+        old, new = (p if p.endswith(".txt") else p + ".txt" for p in parts)
+        if old[:-4] + ".txt" in owners or not (ROOT / old).is_file():
+            sys.exit(f"{args[0]}:{n}: {old} is not an existing companion")
+        if (ROOT / new).exists():
+            sys.exit(f"{args[0]}:{n}: target exists: {new}")
+        parent = resolve(owners, new[:-4])
+        if not parent or not new.startswith(parent.stem + "."):
+            sys.exit(f"{args[0]}:{n}: no owner stem matches {new}")
+        pairs.append((old, new, parent))
+    if len({p[1] for p in pairs}) != len(pairs) or len({p[0] for p in pairs}) != len(pairs):
+        sys.exit("duplicate OLD or NEW path in the list")
+    mapping = {o: n for o, n, _ in pairs}
+    edited = rewrite(lambda path, text: LINK.sub(lambda m: mapping.get(m[0], m[0]), text), apply)
+    for old, new, parent in pairs:
+        if apply:
+            (ROOT / new).parent.mkdir(exist_ok=True)
+            (ROOT / old).rename(ROOT / new)
+            text = (ROOT / new).read_text(encoding="utf-8", errors="surrogateescape")
+            text = re.sub(r"^data Parent = .*$", f"data Parent = {parent.rel}", text, count=1, flags=re.M)
+            (ROOT / new).write_text(text, encoding="utf-8", errors="surrogateescape")
+    print(f"{len(pairs)} companions moved, {len(edited)} files edited" + ("" if apply else " (dry run; add --apply)"))
+
+
 # ---------------------------------------------------------------- new
 
 def cmd_new(args):
@@ -471,7 +514,7 @@ def main():
         print(__doc__)
         return
     cmd, args = sys.argv[1], sys.argv[2:]
-    {"find": cmd_find, "check": cmd_check, "rename": cmd_rename, "new": cmd_new, "index": cmd_index,
+    {"find": cmd_find, "check": cmd_check, "rename": cmd_rename, "move": cmd_move, "new": cmd_new, "index": cmd_index,
      "show": lambda a: cmd_show(a[0] if a else sys.exit("show ID"))}.get(
         cmd, lambda a: sys.exit(f"unknown command {cmd}; see --help"))(args)
 

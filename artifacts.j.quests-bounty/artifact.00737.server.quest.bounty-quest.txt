@@ -1,0 +1,27 @@
+title Bounty quests reserved for Bounty Hunters
+status undone
+depends server.progression.change-job
+identity 00737 server.quest.bounty-quest
+term Bounty quest = a maritime quest to hunt a named reward target, offered only to captains whose current job is Bounty Hunter
+term Punitive Permit = the job card that allows the change to Bounty Hunter
+fact EN: Bounty Hunter needs battle level 20, costs 80,000 ducats and the Punitive Permit; the permit comes from The Golden Stag; expert skill Penetration. [1]
+fact JP: Bounty Hunter costs 75,000 ducats, needs battle level 20 and specialises in hunting pirates. [2]
+fact JP: the Punitive Permit comes from the quest Golden Deer (difficulty 10, reward 300,000 ducats, advance 60,000, 40 days) against a fixed fleet of 2 Heavy Galleons, 4 Battle Galleons and 2 Galleons; it can also drop from the Coliseum advanced endorsement award. [2]
+fact GVDB: Punishment of Spain's Bounty Target (4592, Santo Domingo, difficulty 7, 4 to 6 Galleons solo) is marked Bounty Hunter only. [3]
+fact GVDB: Persia Bounty Head (4543, Aden, difficulty 7, Strait of Hormuz) and Portugal Bounty Head (4536, Cape Town, difficulty 4) are marked Bounty Hunter only. [3]
+fact GVDB: Reward Target in Arabia (4600, Zanzibar, difficulty 6) is only suspected to be Bounty Hunter only; Reward target in the southern sea (4408, Calicut, difficulty 7) targets Chagos. [3]
+fact EN: Bounty for punitive action is a Secret Edict land quest to defeat 20 Lv37 Bounties in Southeast Veracruz for 160,000 ducats; it is not job-restricted. [4]
+rule Offer a bounty quest only while the captain's current job is Bounty Hunter; hide it after a job change.
+rule A bounty quest completes when its named reward-target fleet is defeated and the captain reports to the giver.
+rule Sailing Era choice: Reward Target in Arabia and Reward target in the southern sea are bounty quests too; the source only suspects or omits the restriction.
+data Bounty quests = 4592 Punishment of Spain's Bounty Target, Santo Domingo, 7 | 4543 Persia Bounty Head, Aden, 7 | 4536 Portugal Bounty Head, Cape Town, 4 | 4600 Reward Target in Arabia, Zanzibar, 6 | 4408 Reward target in the southern sea, Calicut, 7
+ref [1] resources.fandom/pages/Bounty-Hunter.txt | EN wiki Bounty Hunter revision 99437, JobsInfo
+ref [2] resources.jp/wiki/Job__Soldier.txt | JP wiki Job/Soldier, snapshot 2026-11-26, job table row Bounty Hunter and section #z0283da3
+ref [3] resources.jp/gvdb/quests.txt | GVDB quests.csv lines 4543, 4564, 4754, 4760, 4918 (IDs 4600, 4592, 4543, 4536, 4408)
+ref [4] resources.fandom/pages/Bounty-for-punitive-action.txt | EN wiki revision 117683, QuestData
+test BountyQuest_should_be_hidden_when_job_is_privateer
+test BountyQuest_should_be_offered_when_job_is_bounty_hunter
+test BountyQuest_should_be_hidden_when_captain_changes_job_away_from_bounty_hunter
+test BountyQuest_should_complete_when_target_fleet_is_defeated_and_reported
+open Were there more Bounty Hunter only quests than the 5 GVDB rows marked in notes?
+open Does an accepted bounty quest stay active when the captain changes job before reporting?

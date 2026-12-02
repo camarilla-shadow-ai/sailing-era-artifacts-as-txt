@@ -1,0 +1,25 @@
+title Combine pieces
+status undone
+depends server.treasure.collect-piece
+identity 00158 server.treasure.combine-pieces
+fact At the tavern the base must belong to the current theme and differ from the added piece. Failure loses the added piece. [1]
+rule Sailing Era uses deterministic synthesis recipes. Preview the exact selected copies, quantities, resulting clue and newly learned information. A valid confirmed recipe always produces that result; there is no random failure roll, sacrificed discovery card or hidden success bonus. Historical failure behavior remains source evidence only.
+rule A recipe names a base piece, supporting pieces and their positive quantities, result piece, result quantity and required known clues. The base must belong to the focused theme; supporting IDs must differ from the base ID. Cross-theme support is allowed only by an explicit recipe. Recipes cannot consume the player's permanent discovery history or learned clue text.
+rule Allow synthesis from the research journal outside combat. Revalidate the selected recipe version, available unreserved copies and prerequisites on confirmation. Atomically consume the listed copies, grant the result and reveal its information once. Invalid, stale, insufficient or capacity-failing attempts consume nothing; retrying a committed command returns its existing result.
+rule Explain the inference behind each meaningful clue upgrade, such as matching a date to a ship's route. Preserve source ranks in research mappings, but do not require twenty repetitive synthesis clicks merely because the source has twenty ranks. Every mandatory authored synthesis must reveal useful information or enable a distinct action.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/wiki/TreasureHunt.txt / page.title=TreasureHunt, #r9705e3a
+data Evidence 2 = resources.fandom/pages/Treasure-Hunt.txt / page.title=Treasure Hunt, revision 122499, #Assemble Clues
+data Resource artifacts.j.quests-treasure-hunting/artifact.00158.server.treasure.combine-pieces.treasure-hunt-source-notes.txt = English wiki / Treasure Hunt
+data Resource artifacts.j.quests-treasure-hunting/artifact.00158.server.treasure.combine-pieces.treasurehunt-source-notes.txt = Japanese wiki / TreasureHunt
+ref [1] artifacts.j.quests-treasure-hunting/artifact.00158.server.treasure.combine-pieces.treasurehunt-source-notes.txt | Japanese wiki / TreasureHunt / page.title=TreasureHunt, #r9705e3a
+ref [2] artifacts.j.quests-treasure-hunting/artifact.00158.server.treasure.combine-pieces.treasure-hunt-source-notes.txt | English wiki / Treasure Hunt / page.title=Treasure Hunt, revision 122499, #Assemble Clues
+ref [3] https://www.gamecity.ne.jp/dol/hangame/static/2nd_age/han_chapter1_2.htm | relic piece synthesis and success
+test CombinePieces_should_grant_higher_piece_when_combination_succeeds
+test CombinePieces_should_preserve_all_copies_when_recipe_is_invalid
+test CombinePieces_should_reject_attempt_when_base_and_support_piece_match
+test CombinePieces_should_show_exact_cost_and_result_when_recipe_is_previewed
+test CombinePieces_should_consume_once_when_confirmation_is_replayed
+test CombinePieces_should_reject_stale_preview_when_an_input_was_spent_elsewhere
+test CombinePieces_should_keep_discovery_cards_when_recipe_is_completed
+open Which reviewed deterministic recipes and clue narratives adapt every source theme? Historical synthesis probabilities remain unknown and are not required by the chosen Sailing Era rule.
