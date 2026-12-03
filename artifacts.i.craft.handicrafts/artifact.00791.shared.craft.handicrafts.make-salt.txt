@@ -1,0 +1,63 @@
+data Resource = Make salt
+data Parent = artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.txt
+data Begin = Recipe | Records 12
+data Name = Make salt
+data Primary skill = Handicrafts | Rank 7 | artifacts.c.skills/artifact.00694.shared.catalog.skills.handicrafts.txt
+data Material = Brine | Quantity 20 | artifacts.d.trade-goods.seasoning/artifact.00746.shared.trade-goods.seasoning.brine.txt
+data Product = Salt | Quantity 4 to 5 | Outcome success | artifacts.d.trade-goods.seasoning/artifact.00746.shared.trade-goods.seasoning.salt.txt
+data Product = Salt | Quantity 5 | Outcome great success (Korean edition, same native item as success) | artifacts.d.trade-goods.seasoning/artifact.00746.shared.trade-goods.seasoning.salt.txt
+data Product = Salt | Quantity 3 | Outcome failure (Korean edition, same native item as success) | artifacts.d.trade-goods.seasoning/artifact.00746.shared.trade-goods.seasoning.salt.txt
+data Source = Complete seasoning booklet | recipe book | artifacts.i.craft.books/artifact.00784.shared.craft.books.complete-seasoning-booklet.txt
+data Description = How to refine salt from seawater.
+data Access (English wiki) = Shopkeeper:; Palma
+data Conflict = product quantity: English wiki 4~5; Japanese GVDB 2019 recipe list 3; Korean Nojoy 4
+data Editions = US English client, English wiki, Japanese GVDB 2019 recipe list, Japanese GVDB 2023 export, Korean Nojoy
+data Korean match = aligned by book and skill rank; provisional
+data End = Recipe
+data Begin = US English client / recipe | Records 4
+data Native ID = 44
+data Name = Make salt
+data Text = How to refine salt from seawater.
+data Evidence = artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.english-client.txt | recipe, native IDs above
+data End = US English client / recipe
+data Begin = English wiki / recipe page 3573 / BookInfo 1 / recipe10 | Records 8
+data Native recipe key = page 3573 / BookInfo 1 / recipe10
+data Skill and rank = Handicrafts | 7
+data Access or acquisition = Shopkeeper:; Palma
+data Recipe notes and gates = How to refine salt from seawater.
+data Evidence = resources.fandom/pages/Complete-seasoning-booklet.txt | page Complete seasoning booklet | revision 52225 | recipe10
+data Ingredient = Brine | Quantity 20 | Item artifacts.d.trade-goods.seasoning/artifact.00746.shared.trade-goods.seasoning.brine.txt | Match English display name; exact variant requires review
+data Product product1 = Salt | Quantity 4~5 | Item artifacts.d.trade-goods.seasoning/artifact.00746.shared.trade-goods.seasoning.salt.txt | Match English display name; exact variant requires review
+data Outcome mapping = Yield range is not a documented success/failure probability or outcome assignment.
+data End = English wiki / recipe page 3573 / BookInfo 1 / recipe10
+data Begin = Japanese GVDB 2019 recipe list / recipe 46 / resources.jp/gvdb.recipe-kougei.txt / row 1665 | Records 6
+data Native recipe key = 46 / resources.jp/gvdb.recipe-kougei.txt / row 1665
+data Recipe row 1665 = source_file resources.jp/gvdb.recipe-kougei.txt  |  recipe_id 46  |  name Make salt  |  skills Handicrafts(7)  |  products Salt x3  |  ingredients Brine x20  |  recipe_url https://web.archive.org/web/20191206093742/https://gvdb.mydns.jp/db/module/TradeDB/action/RecipeShow?id=46
+data Evidence = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipe-books.gvdb[2].txt | row 1665
+data English label = Provisional historical translation; repeated IDs retain each observation.
+data Product = Salt | Quantity 3 | Item artifacts.d.trade-goods.seasoning/artifact.00746.shared.trade-goods.seasoning.salt.txt | Match English display name; exact variant requires review
+data Ingredient = Brine | Quantity 20 | Item artifacts.d.trade-goods.seasoning/artifact.00746.shared.trade-goods.seasoning.brine.txt | Match English display name; exact variant requires review
+data End = Japanese GVDB 2019 recipe list / recipe 46 / resources.jp/gvdb.recipe-kougei.txt / row 1665
+data Begin = Japanese GVDB 2023 export / recipe 46 / line 18631 | Records 5
+data Native recipe key = 46 / line 18631
+data Recipe row 2193 = id 46  |  name Make salt  |  book Complete Seasoning Booklet  |  product Salt  |  skills Handicrafts(7)  |  line 18631
+data Evidence = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipes.gvdb[2].txt | row 2193
+data English label = Provisional historical translation. Ingredients and yield are not present in this export.
+data Product = Salt | Quantity not explicitly recorded | Item artifacts.d.trade-goods.seasoning/artifact.00746.shared.trade-goods.seasoning.salt.txt | Match English display name; exact variant requires review
+data End = Japanese GVDB 2023 export / recipe 46 / line 18631
+data Begin = Korean Nojoy / recipe 9862 | Records 14
+data Native recipe key = 9862
+data English label = Provisional historical translation; native ID controls identity.
+data Evidence = artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[1].txt | Nojoy recipe 9862
+data Record 9862 The law of inflammation = source row 9862
+data name = The law of inflammation  |  description = How to purify salt from seawater.  |  recipe book id = 10720  |  required Skill = [{"ref": 2297, "name": "Handicrafts", "value": 7}]
+data ingredients = [{"ref": 2788, "name": "The sea", "value": 20}]  |  sophia = [not recorded]  |  era = [not recorded]  |  home production = [not recorded]
+data development = [not recorded]  |  Investment cost = [not recorded]  |  central city = [not recorded]  |  Industrial revolution = [not recorded]
+data own Industrial city = [not recorded]  |  title = [not recorded]  |  consumption contribution = [not recorded]  |  other = [not recorded]
+data success = [{"ref": 2782, "name": "The salt", "value": 4}]  |  greatsuccess = [{"ref": 2782, "name": "The salt", "value": 5}]  |  failure = [{"ref": 2782, "name": "The salt", "value": 3}]
+data Linked required Skill = Nojoy 2297 | Handicrafts | Quantity or rank 7 | artifacts.p.research/artifact.00027.shared.catalog.source-identity.record-id-index.nojoy[1].txt | source row 2297; exact native identity
+data Linked ingredients = Nojoy 2788 | The sea | Quantity or rank 20 | artifacts.d.trade-goods.seasoning/artifact.00746.shared.trade-goods.seasoning.korean-unmatched.txt | source row 2788; exact native identity
+data Linked success = Nojoy 2782 | The salt | Quantity or rank 4 | artifacts.d.trade-goods.seasoning/artifact.00746.shared.trade-goods.seasoning.salt.txt | source row 2782; exact native identity
+data Linked greatsuccess = Nojoy 2782 | The salt | Quantity or rank 5 | artifacts.d.trade-goods.seasoning/artifact.00746.shared.trade-goods.seasoning.salt.txt | source row 2782; exact native identity
+data Linked failure = Nojoy 2782 | The salt | Quantity or rank 3 | artifacts.d.trade-goods.seasoning/artifact.00746.shared.trade-goods.seasoning.salt.txt | source row 2782; exact native identity
+data End = Korean Nojoy / recipe 9862

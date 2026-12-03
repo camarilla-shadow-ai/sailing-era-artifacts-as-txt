@@ -1,0 +1,56 @@
+data Resource = Smelting gold
+data Parent = artifacts.i.craft.casting/artifact.00789.shared.craft.casting.txt
+data Begin = Recipe | Records 13
+data Name = Smelting gold
+data Primary skill = Casting | Rank 13 | artifacts.c.skills/artifact.00694.shared.catalog.skills.casting.txt
+data Material = Yellow Ore | Quantity 4 | artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.yellow-ore.txt
+data Product = gold | Quantity 0 to 2 | Outcome success | artifacts.d.trade-goods.metal/artifact.00762.shared.trade-goods.metal.gold.txt
+data Product = gold | Quantity 3 | Outcome great success (Korean edition, same native item as success) | artifacts.d.trade-goods.metal/artifact.00762.shared.trade-goods.metal.gold.txt
+data Product = gold | Quantity 0 | Outcome failure (Korean edition, same native item as success) | artifacts.d.trade-goods.metal/artifact.00762.shared.trade-goods.metal.gold.txt
+data Source = Metallurgy of precious metals | recipe book | artifacts.i.craft.books/artifact.00784.shared.craft.books.metallurgy-of-precious-metals.txt
+data Source = The Law of Treatment | recipe book | artifacts.i.craft.books/artifact.00784.shared.craft.books.the-law-of-treatment-nojoy-9385.txt
+data Description = How to extract gold from yellow ore.
+data Access (English wiki) = Town Official: Invest: Sofala: 1,500,000 Invest: Natal: 1,500,000; Shopkeeper: Period: Seville: C16 P2, C16 P3
+data Conflict = product quantity: English wiki 0~2; Korean Nojoy 1
+data Editions = US English client, English wiki, Japanese GVDB 2023 export, Korean Nojoy
+data Korean match = aligned by materials, quantities and skill ranks; provisional
+data End = Recipe
+data Begin = US English client / recipe | Records 4
+data Native ID = 66
+data Name = Smelting gold
+data Text = How to extract gold from yellow ore.
+data Evidence = artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.english-client.txt | recipe, native IDs above
+data End = US English client / recipe
+data Begin = English wiki / recipe page 5953 / BookInfo 1 / recipe2 | Records 8
+data Native recipe key = page 5953 / BookInfo 1 / recipe2
+data Skill and rank = Casting | 13
+data Access or acquisition = Town Official: Invest: Sofala: 1,500,000 Invest: Natal: 1,500,000; Shopkeeper: Period: Seville: C16 P2, C16 P3
+data Recipe notes and gates = How to extract gold from yellow ore.
+data Evidence = resources.fandom/pages/Metallurgy-of-precious-metals.txt | page Metallurgy of precious metals | revision 117684 | recipe2
+data Ingredient = Yellow Ore | Quantity 4 | Item artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.yellow-ore.txt; artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.yellow-ore.txt | Match English display name; exact variant requires review
+data Product product1 = gold | Quantity 0~2 | Item artifacts.d.trade-goods.metal/artifact.00762.shared.trade-goods.metal.gold.txt; artifacts.d.trade-goods.metal/artifact.00762.shared.trade-goods.metal.gold.txt | Match English display name; exact variant requires review
+data Outcome mapping = Yield range is not a documented success/failure probability or outcome assignment.
+data End = English wiki / recipe page 5953 / BookInfo 1 / recipe2
+data Begin = Japanese GVDB 2023 export / recipe 242 / line 18776 | Records 5
+data Native recipe key = 242 / line 18776
+data Recipe row 2338 = id 242  |  name Smelting gold  |  book Metallurgy of Precious Metals  |  product Gold  |  skills Casting(13)  |  line 18776
+data Evidence = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipes.gvdb[2].txt | row 2338
+data English label = Provisional historical translation. Ingredients and yield are not present in this export.
+data Product = Gold | Quantity not explicitly recorded | Item artifacts.d.trade-goods.metal/artifact.00762.shared.trade-goods.metal.gold.txt; artifacts.d.trade-goods.metal/artifact.00762.shared.trade-goods.metal.gold.txt | Match English display name; exact variant requires review
+data End = Japanese GVDB 2023 export / recipe 242 / line 18776
+data Begin = Korean Nojoy / recipe 9453 | Records 14
+data Native recipe key = 9453
+data English label = Provisional historical translation; native ID controls identity.
+data Evidence = artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[1].txt | Nojoy recipe 9453
+data Record 9453 The Law of Gold = source row 9453
+data name = The Law of Gold  |  description = How to extract gold from yellow minerals  |  recipe book id = 9385  |  required Skill = [{"ref": 2318, "name": "Casting", "value": 13}]
+data ingredients = [{"ref": 2745, "name": "Yellow ore", "value": 4}]  |  sophia = [not recorded]  |  era = [not recorded]  |  home production = [not recorded]
+data development = [not recorded]  |  Investment cost = [not recorded]  |  central city = [not recorded]  |  Industrial revolution = [not recorded]
+data own Industrial city = [not recorded]  |  title = [not recorded]  |  consumption contribution = [not recorded]  |  other = [not recorded]
+data success = [{"ref": 2591, "name": "Gold", "value": 1}]  |  greatsuccess = [{"ref": 2591, "name": "Gold", "value": 3}]  |  failure = [{"ref": 2591, "name": "Gold", "value": 0}]
+data Linked required Skill = Nojoy 2318 | Casting | Quantity or rank 13 | artifacts.p.research/artifact.00027.shared.catalog.source-identity.record-id-index.nojoy[1].txt | source row 2318; exact native identity
+data Linked ingredients = Nojoy 2745 | Yellow ore | Quantity or rank 4 | artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.yellow-ore.txt | source row 2745; exact native identity
+data Linked success = Nojoy 2591 | Gold | Quantity or rank 1 | artifacts.d.trade-goods.metal/artifact.00762.shared.trade-goods.metal.gold.txt | source row 2591; exact native identity
+data Linked greatsuccess = Nojoy 2591 | Gold | Quantity or rank 3 | artifacts.d.trade-goods.metal/artifact.00762.shared.trade-goods.metal.gold.txt | source row 2591; exact native identity
+data Linked failure = Nojoy 2591 | Gold | Quantity or rank 0 | artifacts.d.trade-goods.metal/artifact.00762.shared.trade-goods.metal.gold.txt | source row 2591; exact native identity
+data End = Korean Nojoy / recipe 9453

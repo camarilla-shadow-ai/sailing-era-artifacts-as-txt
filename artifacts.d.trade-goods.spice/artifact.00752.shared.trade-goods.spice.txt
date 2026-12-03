@@ -1,0 +1,15 @@
+title Spices trade goods
+status undone
+depends shared.trade-goods.catalog
+identity 00752 shared.trade-goods.spice
+fact The US English client trade_good table lists 36 goods in category 4 Spices. [1]
+fact Spice Trading: Higher purchase limit of Spices. The limit increases as the rank gets higher. [2]
+rule Every good in this folder has category Spices and uses Spice Trading for purchase limits and trade checks.
+rule This folder holds 31 goods, 31 of them with a US client record; each good is one file named by its English name.
+rule Nanban goods of this category are in the .nanban folder; how other goods are obtained is recorded in each file.
+data Resource index artifacts.d.trade-goods.spice/artifact.00752.shared.trade-goods.spice.resource-index.txt = 31 goods by English name
+data Korean register artifacts.d.trade-goods.spice/artifact.00752.shared.trade-goods.spice.korean-unmatched.txt = Korean records without a confident English match
+ref [1] resources.uwo-client/english-tables/trade_good.txt | trade_good rows whose last value is 4
+ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.spice-trading.txt | resources.jp/wiki/Skill__List.txt | row Spice Trading; red rank and red job markers read from the original page markup, gvo.2026-11-26 snapshot, page Skill/List, additional effects
+test SpiceGoods_should_use_spice_trading_limit_when_buying_good_of_this_folder
+test SpiceGoods_should_list_each_good_once_when_loading_folder

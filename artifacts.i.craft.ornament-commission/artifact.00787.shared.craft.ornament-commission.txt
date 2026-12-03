@@ -1,0 +1,61 @@
+title Ornament commissions
+status undone
+depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source
+identity 00787 shared.craft.ornament-commission
+term ornament commission = an order to a town craftsman to make an ornament from one discovery card for ducats
+term commission station = one craftsman in one town who takes ornament commissions
+term discovery ornament = furniture made from a discovery card, displayed in the quarters or lent to a museum
+term extra card = a table, vase, urn or white urn card that a variant ornament needs besides its discovery card
+term exhibition room = a quarters room bought at customization rank 5 where displayed ornaments give display effects
+fact The Lisbon Craft Shop Artisan (Korean: Blacksmith) makes the ornament Silver Candlestick (Korean translation: A hundred candles) from its discovery card for 64,000 ducats. [1]
+fact Silver Candlestick gives the installation effect Reduce Supply Consumption 1 (Korean translation: Substance reduction inhibitors). [1]
+fact The Korean records name the craftsmen Blacksmith, Carver, Mrs. Flower Seller, The flower girl and Shaman; many records give no town, cost or installation effect. [2]
+fact The Japanese wiki says discovery ornaments are crafted from discovery cards by sculptors, craft shop artisans and others for a crafting cost. An ornament is not listed while its card is not in the inventory. [3]
+fact The Japanese wiki lists flower ornaments in variants with table, vase, urn and white urn; each variant has its own cost and display effects. Irises with Vase costs 72.5k in Venice. [3]
+fact Ornaments can be displayed in the quarters, and copies of one ornament can fill several slots there. The exhibition room holds 10 pieces with no duplicates. [3]
+fact Each ornament has 1 to 5 display points. Display effect rank 1 needs 10 points, rank 2 30 and rank 3 50; at most 5 effects are active. [3]
+fact The Louvre museum in Paris accepts non-European discovery ornaments and equipment; a display raises cultural contribution and may start a trend in the exhibitor's home capital. [4]
+fact The Korean record of Greek fire names a craftsman in Alexandria that the English wiki quest calls Shaman, near the Archives. [5] [6]
+fact The client NPC type table names the Korean Carver Sculptor; the Japanese wiki names the Korean Blacksmith of the flower ornaments Craft Shop Artisan. [7] [3]
+fact The Japanese wiki names the extra cards Marble Table, The Alabaster Vase, Persian Style Vase (urn) and The Relief Vase (white urn), and names variants '<flower> with Table', 'with Vase', 'Vase on Table', 'with Urn', 'Urn on Table', 'with White Urn' and 'with White Urn on Table'. [3]
+fact The Japanese wiki names ten display effects: Skill Effect Duration Up, Dungeon Chest Reward Up, Clue Gain Up, Reduce Incidence of Attacks, Reduce Vigour Consumption, Lower The Risk of Disasters, Headache Reduction, Reduce Supply Consumption, Gained Cul. Contrib. Up and Land Speed Up. [3]
+fact A flower's variant costs a fixed step over the plain flower: Edelweiss 90k, with Table 116.1k, with Vase 98.4k, Vase on Table 124.5k, with Urn 115.7k, Urn on Table 141.8k, with White Urn 102.2k, with White Urn on Table 128.3k. [3]
+rule Offer a commission only at its craftsman in its town. Consume the named discovery card and the cost in ducats, then grant the ornament.
+rule Keep the discovery history: the commission consumes the card, not the captain's record of the discovery.
+rule A commission file states the station, actor, town, cost, consumed discovery card, product and installation effects. A station file lists every commission it takes.
+rule The Flower-selling Woman and the Flower-selling Girl in Amsterdam are two NPCs and two stations with the same commission dialogue. Korean Mrs. Flower Seller is the Woman; The flower girl is the Girl.
+rule Offer an ornament commission only while the captain carries its discovery card and every extra card the variant needs.
+rule Sailing Era choice: station actors use the client and Japanese wiki names Sculptor, Craft Shop Artisan and Shaman. The Korean names stay in the evidence blocks.
+rule Sailing Era choice: a commission matched to a Japanese wiki row by town and cost takes the Japanese wiki English name; its Korean name stays as Earlier translated name.
+rule Displaying ornaments and lending them to the museum are owned by the exhibition room and museum exhibit contracts, not by the commission.
+rule Sailing Era choice: the Korean effect names are read as the Japanese wiki effects: Skill lengthening = Skill Effect Duration Up, Increase in my treasure hunter compensation = Dungeon Chest Reward Up, Increase in the number of winners from Relic Piece = Clue Gain Up, Ambush, Reduce learning rates = Reduce Incidence of Attacks, Reduced activity suppression = Reduce Vigour Consumption, Reduced disaster incidence = Lower The Risk of Disasters, Low headache rate = Headache Reduction, Substance reduction inhibitors = Reduce Supply Consumption, Increased cultural contributions = Gained Cul. Contrib. Up, The speed of land travel is increasing = Land Speed Up.
+rule Sailing Era choice: a Korean commission with no Japanese name is named in three steps: a Japanese wiki row without a cost that has the same actor, variant and display effects; else the family name of its matched variants; else a Sailing Era design name. The file says which step named it (Naming line).
+rule Sailing Era choice: a commission with no recorded cost costs its family's plain-flower cost plus the variant step (table 26,100, vase 8,400, vase on table 34,500, urn 25,700, urn on table 51,800, white urn 12,200, white urn on table 38,300). A flower without a family cost starts at 90,000; another piece costs the median single-piece Craft Shop Artisan cost, 104,600.
+rule Sailing Era choice: a commission with no recorded town goes to the Craft Shop Artisan of the town nearest its theme: Greek and Roman pieces to Venice, American pieces to Seville, African and Indian pieces to Lisbon, Egyptian pieces to Marseille, Japanese pieces to Amsterdam, other pieces to London; flower families are spread over the six artisan towns.
+rule Sailing Era choice: a commission with no recorded effect gets one designed effect of 2 or 3 display points; a flower family follows the Irises pattern by variant.
+data Commissions = 383 files | 28 stations | 383 station links
+data Resource index = artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.resource-index.txt
+data Discovery exhibition = Museum exhibition of an ornament is a later action and is not part of the commission.
+data Exhibition room contract = artifacts.b.player-quarters/artifact.00470.server.estate.exhibition-room.txt
+data Museum exhibit contract = artifacts.k.collections/artifact.00204.server.collection.museum-exhibit.txt
+data Unmatched Japanese ornaments = artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.japanese-wiki-unmatched-ornaments.txt
+ref [1] artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.commission-silver-candlestick.txt | Ornament commission block and Korean Nojoy record 13708
+ref [2] artifacts.d.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.ornament.nojoy.txt | Korean Nojoy ornament table, crafter and city fields
+ref [3] resources.jp/wiki/Apartment__Ornaments.txt | snapshot 2026-11-26, #edbf199d Overview, #TheEffectfFOrnaments, #k81782a2, #flower rows
+ref [4] resources.jp/wiki/Museum.txt | snapshot 2026-11-26, #sa14cc18 Overview
+ref [5] resources.general/nojoy/ornament.txt | record id=3520899, crafter, city Alexandria
+ref [6] resources.fandom/pages/Greek-fire_.txt | page Greek fire, revision 93310, step1 and step2
+ref [7] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/city_npc_type.jsonl | row 13 Sculptor
+test OrnamentCommission_should_reject_silver_candlestick_when_captain_has_63999_ducats
+test OrnamentCommission_should_grant_silver_candlestick_when_captain_has_64000_ducats_and_the_card
+test OrnamentCommission_should_reject_silver_candlestick_when_discovery_card_is_missing
+test OrnamentCommission_should_keep_discovery_history_when_card_is_consumed
+test OrnamentCommission_should_reject_silver_candlestick_when_craft_shop_artisan_is_not_in_lisbon
+test OrnamentCommission_should_hide_irises_with_vase_when_vase_card_is_missing
+test OrnamentCommission_should_grant_irises_with_vase_when_captain_has_72500_ducats_and_both_cards
+test OrnamentCommission_should_reject_irises_with_vase_when_captain_has_72499_ducats
+test OrnamentCommission_should_offer_orchids_at_flower_selling_woman_when_captain_is_in_amsterdam
+test OrnamentCommission_should_not_offer_orchids_at_flower_selling_girl_when_captain_is_in_amsterdam
+test OrnamentCommission_should_charge_128300_ducats_when_cattleyas_urn_on_table_is_commissioned_in_seville
+open 82 Korean commission records give no town, cost or installation effect; their values are Sailing Era design and need review if a source appears.
+open 132 commission names are Sailing Era design names read from Korean machine translations, for example Firebirds, Gypsophila and Passion Flowers; a Japanese or English source may name them differently.

@@ -3,12 +3,27 @@ status undone
 depends server.collection.museum-exhibit, server.estate.redesign, server.estate.room-layout
 identity 00470 server.estate.exhibition-room
 fact The exhibition room is a separate rank-five purchase. Ornament points determine available effects and five can be active together. [1] [2]
+fact Display effects and their rank limits: Skill Effect Duration Up 5, Dungeon Chest Reward Up 5, Clue Gain Up 5, Reduce Incidence of Attacks 5, Reduce Vigour Consumption 4, Lower The Risk of Disasters 5, Headache Reduction 5, Reduce Supply Consumption 5, Gained Cul. Contrib. Up 5, Land Speed Up 3. [3]
+fact Effect rank 1 needs 10 display points, rank 2 30 and rank 3 50; 9 or fewer points allow no effect. Each ornament gives 1 to 5 points. [3]
+fact Reduce Vigour Consumption excludes production skills and never makes a skill cost 0. Land Speed Up does not stack with equipment; only the higher effect applies. [3]
 rule At the home bank offer the separate exhibition room at rank five for 10000000 ducats. The steward admits occupants. Exchange an eligible discovery card with its listed artisan for an ornament. Place owned ornaments in available room slots and return removed exhibits to the owner. Prevent placing one item simultaneously in the museum and home.
 rule In the exhibition room reject duplicate ornament identities. Sum installed points per effect, require the published rank threshold and explicitly activate at most five effects. Recompute eligibility when an ornament is removed.
+rule The captain composes the exhibition: choose up to 10 different ornaments, then choose up to 5 effects whose points reach rank 1.
+rule Sailing Era choice: ranks 4 and 5 need 70 and 90 points; an effect never exceeds its rank limit.
+rule Sailing Era choice: effect strength per rank. Skill Effect Duration Up +10% duration per rank. Dungeon Chest Reward Up and Clue Gain Up: 10% chance per rank of one extra item or 2 extra Relic Pieces. Reduce Incidence of Attacks, Lower The Risk of Disasters and Headache Reduction: -10% chance per rank. Reduce Supply Consumption -5% per rank. Gained Cul. Contrib. Up +5% per rank. Land Speed Up +5% per rank. Reduce Vigour Consumption -1 vigor per rank on non-production skills, never below 1.
 data Evidence 1 = resources.jp/wiki/Apartment.txt / page.title=Apartment, #p9d884ae
+data Ornament commissions = artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.txt
+data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.vigor-cost.txt
 ref [1] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / page.title=Apartment, #p9d884ae
 ref [2] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | discovery ornaments and exhibition room, figures 08 and 13 through 16
+ref [3] resources.jp/wiki/Apartment__Ornaments.txt | snapshot 2026-11-26, #TheEffectfFOrnaments, #g9be4382 effect table, #k81782a2 rank table
 test ExhibitionRoom_should_refuse_purchase_when_quarters_are_rank_four
 test ExhibitionRoom_should_refuse_second_copy_when_same_ornament_is_displayed
 test ExhibitionRoom_should_refuse_sixth_effect_when_five_are_active
 test ExhibitionRoom_should_disable_effect_when_points_fall_below_threshold
+test ExhibitionRoom_should_allow_no_effect_when_effect_has_9_points
+test ExhibitionRoom_should_allow_rank_1_when_effect_has_10_points
+test ExhibitionRoom_should_cap_land_speed_up_at_rank_3_when_points_reach_90
+test ExhibitionRoom_should_keep_casting_cost_5_when_reduce_vigour_consumption_is_active
+open What strength does each display effect rank give in UWO? The project uses its own per-rank values.
+open Which points do ranks 4 and 5 need? The Japanese wiki table stops at rank 3.

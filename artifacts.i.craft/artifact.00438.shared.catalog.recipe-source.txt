@@ -1,0 +1,64 @@
+title Crafting sources: books, town workshops, aide, farm and commissions
+status undone
+depends shared.catalog.production-book, shared.catalog.annex-record
+identity 00438 shared.catalog.recipe-source
+term source = how a captain reaches a recipe: recipe book, town recipe, aide production, private farm production, quarters alchemy station or ornament commission
+term portable book = a recipe book the captain carries; its recipes work wherever the recipe allows
+term fixed station = an NPC, machine or installation the captain must stand at
+fact The Japanese recipe list has 2041 entries and records skill, product and ingredient text by source page. [1]
+rule For a requested recipe return source-specific book, skill, ingredients, products and acquisition location from the archived listings. Distinguish a locally bound station recipe from a portable book. Keep alternative listings as observations when only their translated names match.
+rule Sailing Era choice: one file per source in the folder of its kind: recipe books in artifacts.i.craft.books, town and factory workshops and FS parts workshops in artifacts.i.craft.town-recipes, aide fleet books in artifacts.i.craft.aide-production, ornament craftsmen in artifacts.i.craft.ornament-commission, farm technicians beside the private farm, quarters alchemy stations beside the alchemy experiment.
+rule A source file lists its kind, actor, towns, acquisition and gates, then every recipe it offers with a link to the recipe file. A recipe file links back to every source.
+rule Keep book purchase, investment reward, quest reward, NPC plunder and dungeon reward as separate acquisition edges. A source that only awards a book is an 'Awarded by' line in the book file. Unknown drop chances and incomplete location bindings remain unknown.
+rule For a fixed workshop require the exact actor or installation and current access conditions. Owning a similarly named book does not bypass the station. For a portable book distinguish owning the book from a configured memorized recipe entitlement.
+rule Fixed dungeon production additionally requires the active dungeon instance, reachable room and recorded device. Leaving the instance or losing access invalidates that station session. Nojoy collection 508310 records a recovery device in a hidden room of Labyrinthos; its exact floor and room-spawn conditions remain unrecorded here.
+rule Keep Florence contribution and era requirements, company-colony development, farm resources, aide assignments, quarters equipment, pursuit unlocks and industrial eligibility attached to their own source routes. Do not classify all BookInfo templates as portable books.
+rule Show Louvre / Paris as the documented exhibition route with its commission links. The selected sources do not establish a Louvre recipe menu; leave that question explicit rather than inventing one.
+rule The town index lists every source that names a town, per town.
+data Source folder Recipe books = artifacts.i.craft.books/artifact.00784.shared.craft.books.txt
+data Source folder Town recipes and workshops = artifacts.i.craft.town-recipes/artifact.00785.shared.craft.town-recipes.txt
+data Source folder Aide fleet production = artifacts.i.craft.aide-production/artifact.00786.shared.craft.aide-production.txt
+data Source folder Ornament commissions = artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.txt
+data Town index = artifacts.i.craft.town-recipes/artifact.00785.shared.craft.town-recipes.town-index.txt
+data Private farm technicians = artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.txt
+data Quarters alchemy stations = artifacts.i.craft.alchemy.experiment/artifact.00181.server.production.alchemy-experiment.txt
+data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
+data Fixed dungeon source = artifacts.i.craft.town-recipes/artifact.00785.shared.craft.town-recipes.collection-of-ancient-secret-techniques-nojoy-508310.txt
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.jp/gvdb/recipe-list.txt / gvdb_recipe_list, all 2041 rows; recipe_id 58, cooking
+data Evidence 2 = resources.jp/gvdb/recipe-list.txt / gvdb_recipe view, all 2596 rows, ID 662, line 16439
+data Evidence 3 = resources.jp/gvdb.recipe-cyouri.txt / archived cooking list, RecipeShow ID 58
+data Evidence 4 = resources.general/source.11.03-recipe-firenze.952e8357ebe3.txt / Florentine fixed recipes, first book, get and list
+data Evidence 5 = resources.general/source.11.04-recipe-around.51a5ccc2d02a.txt / fixed location recipe list, first book, Lisbon
+data Evidence 6 = resources.general/source.11.05-material.ea0ba636e00f.txt / material list, flour after first category separator
+data Directory artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipe.published-recipes.txt = Recipes (Published recipes / recipe)
+data Part artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipe.published-recipes[1].txt = Recipes (Published recipes / recipe)  |  2 records  |  Florentine Recipes(It's the Medic/Monica, please/Aneita) through Florentine Recipes(Chamber of Commerce)
+data Part artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipe.published-recipes[2].txt = Recipes (Published recipes / recipe)  |  20 records  |  Set cooking collection number two 1 volume through How to train prey(Storage Skill)
+data Directory artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipes.gvdb.txt = Recipes (Japanese recipe data / gvdb_recipe)
+data Part artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipes.gvdb[1].txt = Recipes (Japanese recipe data / gvdb_recipe)  |  1250 records  |  1 through 1250
+data Part artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipes.gvdb[2].txt = Recipes (Japanese recipe data / gvdb_recipe)  |  1250 records  |  1251 through 2500
+data Part artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipes.gvdb[3].txt = Recipes (Japanese recipe data / gvdb_recipe)  |  96 records  |  2501 through 2596
+data Directory artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipe-books.gvdb.txt = Recipe books (Japanese recipe data / gvdb_recipe_list)
+data Part artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipe-books.gvdb[1].txt = Recipe books (Japanese recipe data / gvdb_recipe_list)  |  1173 records  |  1 through 1173
+data Part artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipe-books.gvdb[2].txt = Recipe books (Japanese recipe data / gvdb_recipe_list)  |  868 records  |  1174 through 2041
+data Directory artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.cooking-recipes.source-notes.txt = Cooking recipes (Source notes / resources.jp/gvdb.recipe-cyouri.txt)
+data Part artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.cooking-recipes.source-notes[1].txt = Cooking recipes (Source notes / resources.jp/gvdb.recipe-cyouri.txt)  |  1250 records  |  1 through 1250
+data Part artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.cooking-recipes.source-notes[2].txt = Cooking recipes (Source notes / resources.jp/gvdb.recipe-cyouri.txt)  |  423 records  |  1251 through 1673
+data Resource artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.material.txt = Material (Published recipes / material)
+ref [1] artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt | Recipe books (Japanese recipe data / gvdb_recipe_list) / gvdb_recipe_list, all 2041 rows; recipe_id 58, cooking
+ref [2] artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt | Recipes (Japanese recipe data / gvdb_recipe) / gvdb_recipe view, all 2596 rows, ID 662, line 16439
+ref [3] artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt | Cooking recipes (Source notes / resources.jp/gvdb.recipe-cyouri.txt) / archived cooking list, RecipeShow ID 58
+ref [4] artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt | Recipes (Published recipes / recipe) / Florentine fixed recipes, first book, get and list
+ref [5] artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt | Recipes (Published recipes / recipe) / fixed location recipe list, first book, Lisbon
+ref [6] artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt | Material (Published recipes / material) / material list, flour after first category separator
+test RecipeSource_should_retain_station_gate_when_florentine_recipe_is_listed
+test RecipeSource_should_keep_distinct_rows_when_translated_recipe_names_match
+test RecipeSource_should_show_book_acquisition_when_dungeon_rewards_a_recipe_book
+test RecipeSource_should_reject_remote_crafting_when_source_requires_a_fixed_town_npc
+test RecipeSource_should_keep_investment_separate_when_book_also_has_a_purchase_price
+test RecipeSource_should_show_commission_then_exhibition_when_browsing_louvre_route
+test RecipeSource_should_leave_location_unknown_when_advanced_npc_source_has_no_guaranteed_town
+test RecipeSource_should_show_empty_capture_when_source_has_no_recorded_recipes
+test RecipeSource_should_reject_stale_dungeon_station_when_character_leaves_its_instance
+test RecipeSource_should_link_every_recipe_back_when_book_file_lists_it
+open No complete live-server recipe dump is available. Resolve the missing actor, access-mode and edition mappings listed in source files; retain the separate 2019, 2023 and 2026 capture scopes.

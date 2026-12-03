@@ -1,0 +1,55 @@
+data Resource = Making saltpetre
+data Parent = artifacts.i.craft.casting/artifact.00789.shared.craft.casting.txt
+data Begin = Recipe | Records 12
+data Name = Making saltpetre
+data Primary skill = Casting | Rank 8 | artifacts.c.skills/artifact.00694.shared.catalog.skills.casting.txt
+data Material = White Ore | Quantity 1 | artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.white-ore.txt
+data Product = Saltpetre | Quantity 0 to 3 | Outcome success | artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.saltpetre.txt
+data Product = Saltpetre | Quantity 2 | Outcome great success (Korean edition, same native item as success) | artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.saltpetre.txt
+data Product = Saltpetre | Quantity 0 | Outcome failure (Korean edition, same native item as success) | artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.saltpetre.txt
+data Source = Special mineral smelting book | recipe book | artifacts.i.craft.books/artifact.00784.shared.craft.books.special-mineral-smelting-book.txt
+data Description = How to extract saltpetre from white ore.
+data Access (English wiki) = Town Official:; Invest: Abidjan: 300,000, Invest: Saint-Georges: 300,000, Invest: Jeddah: 300,000
+data Conflict = product quantity: English wiki 0~3; Korean Nojoy 1
+data Editions = US English client, English wiki, Japanese GVDB 2023 export, Korean Nojoy
+data Korean match = aligned by materials, quantities and skill ranks; provisional
+data End = Recipe
+data Begin = US English client / recipe | Records 4
+data Native ID = 70
+data Name = Make saltpetre
+data Text = How to extract saltpetre from white ore.
+data Evidence = artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.english-client.txt | recipe, native IDs above
+data End = US English client / recipe
+data Begin = English wiki / recipe page 12574 / BookInfo 1 / recipe4 | Records 8
+data Native recipe key = page 12574 / BookInfo 1 / recipe4
+data Skill and rank = Casting | 8
+data Access or acquisition = Town Official:; Invest: Abidjan: 300,000, Invest: Saint-Georges: 300,000, Invest: Jeddah: 300,000
+data Recipe notes and gates = How to extract saltpetre from white ore.
+data Evidence = resources.fandom/pages/Special-mineral-smelting-book.txt | page Special mineral smelting book | revision 105431 | recipe4
+data Ingredient = White Ore | Quantity 1 | Item artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.white-ore.txt | Match English display name; exact variant requires review
+data Product product1 = Saltpetre | Quantity 0~3 | Item artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.saltpetre.txt | Match English display name; exact variant requires review
+data Outcome mapping = Yield range is not a documented success/failure probability or outcome assignment.
+data End = English wiki / recipe page 12574 / BookInfo 1 / recipe4
+data Begin = Japanese GVDB 2023 export / recipe 240 / line 18384 | Records 5
+data Native recipe key = 240 / line 18384
+data Recipe row 1946 = id 240  |  name Make saltpetre  |  book Special Mineral Smelting Book  |  product Saltpetre  |  skills Casting(8)  |  line 18384
+data Evidence = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipes.gvdb[2].txt | row 1946
+data English label = Provisional historical translation. Ingredients and yield are not present in this export.
+data Product = Saltpetre | Quantity not explicitly recorded | Item artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.saltpetre.txt | Match English display name; exact variant requires review
+data End = Japanese GVDB 2023 export / recipe 240 / line 18384
+data Begin = Korean Nojoy / recipe 10313 | Records 14
+data Native recipe key = 10313
+data English label = Provisional historical translation; native ID controls identity.
+data Evidence = artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[2].txt | Nojoy recipe 10313
+data Record 10313 How to Make a Stone = source row 10313
+data name = How to Make a Stone  |  description = How to extract rocks from white minerals  |  recipe book id = 10178  |  required Skill = [{"ref": 2318, "name": "Casting", "value": 8}]
+data ingredients = [{"ref": 2755, "name": "It's white ore", "value": 1}]  |  sophia = [not recorded]  |  era = [not recorded]  |  home production = [not recorded]
+data development = [not recorded]  |  Investment cost = [not recorded]  |  central city = [not recorded]  |  Industrial revolution = [not recorded]
+data own Industrial city = [not recorded]  |  title = [not recorded]  |  consumption contribution = [not recorded]  |  other = [not recorded]
+data success = [{"ref": 2753, "name": "It's a stone", "value": 1}]  |  greatsuccess = [{"ref": 2753, "name": "It's a stone", "value": 2}]  |  failure = [{"ref": 2753, "name": "It's a stone", "value": 0}]
+data Linked required Skill = Nojoy 2318 | Casting | Quantity or rank 8 | artifacts.p.research/artifact.00027.shared.catalog.source-identity.record-id-index.nojoy[1].txt | source row 2318; exact native identity
+data Linked ingredients = Nojoy 2755 | It's white ore | Quantity or rank 1 | artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.white-ore.txt | source row 2755; exact native identity
+data Linked success = Nojoy 2753 | It's a stone | Quantity or rank 1 | artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.korean-unmatched.txt | source row 2753; exact native identity
+data Linked greatsuccess = Nojoy 2753 | It's a stone | Quantity or rank 2 | artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.korean-unmatched.txt | source row 2753; exact native identity
+data Linked failure = Nojoy 2753 | It's a stone | Quantity or rank 0 | artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.korean-unmatched.txt | source row 2753; exact native identity
+data End = Korean Nojoy / recipe 10313

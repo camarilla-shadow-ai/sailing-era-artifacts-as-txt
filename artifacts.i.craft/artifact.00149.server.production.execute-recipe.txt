@@ -1,0 +1,132 @@
+title Execute recipe
+status undone
+depends server.progression.learn-skill, server.storage.unit-of-work
+identity 00149 server.production.execute-recipe
+term yield range = the documented minimum and maximum quantity of a product, such as Flour 1~3
+term effective rank = the captain's skill rank including equipment, item and skill boosts
+term great-success product = a second product a recipe names for a great success, such as Master's Cannon (18)
+fact Recipe 9426 requires skill 2318 rank 6. Its inputs are one 6918, three 2756 and three 2763. Its success output is one 6914. [1]
+fact Cooking recipe 10227 mills one wheat into one flour on failure, two on success or three on great success at rank one. [2]
+fact The English and Japanese recipe lists give a one-to-three flour yield. [3] [4]
+fact The Japanese wiki lists four result grades: Minor Success (shown as Success, fewer items or a lower product), Success (two trade goods instead of one), Great Success (more items, durability or performance, or a higher-rank product) and Failure, which exists only on recipes that define it. [5]
+fact The English wiki says a great success gives more than the usual output, for example 3 feathers instead of 2 from 3 chickens, and a more durable ship part; its frequency rises with skill rank. [6]
+fact Oxford production techs raise the great-success chance by 2, 3, 4 and 6 percent. [7]
+fact The Japanese GVDB 2019 recipe list names a separate great-success product on 93 of 2041 recipes. Cannon (18) succeeds as Cannon (18) and greatly succeeds as Master's Cannon (18). [8] [9]
+fact The client text of Ultimate Stern Flare Howitzer says the product is the same even with Great Success. [10]
+fact Factory recipes charge a usage price in ducats per craft. Heavy Rapid-fire Bow Autocannons costs 2,509,200 ducats. [11]
+fact Korean ornament commissions cost 50,000 to 362,100 ducats each. [12]
+rule At an eligible production station require the recipe, all access conditions and all input quantities. On confirmation consume inputs and configured costs and publish just the selected documented outcome. Preserve inventory on validation failure.
+rule For milling, settle one wheat against exactly one of the three documented output counts. Drive the outcome selector explicitly in the acceptance fixture.
+rule A Sailing Era craft request carries an authenticated character, request ID, reviewed recipe version, source access identity and positive integer batch count. The server resolves ingredients, outputs, costs and requirements from its catalog; client-submitted names, prices or output IDs never determine settlement.
+rule Validate each skill rank, book possession or explicit memorized entitlement, station actor and interaction range, location, era, investment, development, title, contribution, farm or aide assignment and installation requirements applicable to the selected source. Portable production can use land or sea access only where that reviewed source permits it. Unrecorded source gates block publication, rather than passing as zero.
+rule Match native item variants to reviewed runtime identities before execution. Trade goods consume and occupy cargo capacity; inventory equipment, consumables, furniture and FS materials follow their own configured storage rules. Never use a same-name item as an implicit substitute.
+rule For one confirmed batch, validate total inputs, currency, vigor and contribution with checked arithmetic, reserve capacity for every possible configured result, and settle the entire batch in one storage transaction. If any ingredient, cost, capacity, source entitlement or configuration fails, consume nothing and return the failing requirement. A batch that cannot fit wholly is rejected without silently reducing its count.
+rule Select outcomes on the authoritative server using the reviewed versioned outcome policy. Record the actual output quantities, item instances and all consumed resources in the same durable production receipt. A production failure outcome may still yield a documented item; a validation failure never consumes resources.
+rule Lock or conditionally update all consumed stacks, cards, currencies and capacity reservations in the unit of work. Two simultaneous requests cannot consume the same final ingredient. If a resource changes after preview, revalidate at commit and reject without partial effects.
+rule Replaying a committed request ID returns the existing receipt without consuming resources, selecting another outcome or granting items again. Reusing that ID with different recipe, source, version or batch data returns a request-conflict error. A failed transaction may be retried without duplicate settlement.
+rule Emit item-acquisition notifications from the committed receipt through a durable outbox. Include recipe version, source, actual product variant, quantity, result category and receipt identity. Album credit, skill progress and quest progress each deduplicate by receipt and product event. A disconnect after commit must not lose the receipt or duplicate credit.
+rule Sailing Era choice (designer recollection): the quantity of a success is uniform over the documented yield range, so its average is the middle of the range.
+rule Sailing Era choice: each effective rank above the highest required rank raises the floor of the yield range by one, never above its maximum. Flour 1~3 gives 1 to 3 at the required rank, 2 to 3 one rank above, and always 3 two or more ranks above.
+rule When a recipe names a great-success product, a great success grants that product instead of the success product. Otherwise a great success grants the success product at the top of its yield range.
+rule A recipe with a usage price, commission cost, Sophia cost or contribution cost charges it once per craft in the batch. Validate the whole batch cost before settlement. A captain who cannot pay is rejected and nothing is consumed.
+rule Sailing Era choice: a recipe with no recorded cost charges no ducats. An alchemy experiment never charges ducats (designer decision).
+rule Deduct production vigor as the production vigor cost contract computes it, once per craft, and reject the craft when the captain has too little.
+rule Check the rank gate and credit production proficiency as server.production.proficiency-gain defines: shown rank for every listed skill, proficiency to the primary skill only.
+rule Select the outcome with the chances server.production.great-success-chance defines, including the ship skill yield roll and the friendly failure rule.
+data Catalog navigation = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
+data Source access navigation = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
+data Album acquisition contract = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = resources.general/nojoy/recipe.txt / recipe.id=9426, recipe_book_id,required_Skill,ingredients,success,consumption_contribution
+data Evidence 2 = resources.general/nojoy/recipe.txt / recipe.id=10227, required_Skill,ingredients,success,greatsuccess,failure
+data Evidence 3 = resources.fandom/pages/Simple-recipes.txt / page.title=Simple recipes, revision 117906
+data Evidence 4 = resources.general/source.11.02-recipe.ff4608c4d419.txt / Simple Recipes Anyone Can Make, list index 3, milling flour
+data Begin = English wiki / Simple recipes  |  Records 1
+data Section = Simple recipes
+data {{BookInfo |showrecipe={{{1|}}}
+data |bookname=Simple recipes
+data |skillreq=Cooking
+data |lv={{{lv|1~6}}}
+data |desc=Recipe book compiling simple instant dishes.
+data |price=5,000
+data |aqs=Quest: / All Major Cities: The Town's Top Gastronome / Item shop: / Bordeaux, Palma, Sagres, Oxford
+data |recipe1=Garlic and cheese dish; lv=1;
+data nfo=A dish of sliced garlic stir fried and kneaded into cheese.;
+data ingredients=Cheese\1,Garlic\1,;
+data product1=Garlic cheese\2~3;
+data |recipe2=Simple egg dish; lv=1;
+data nfo=A boiled egg garnished with salt.;
+data ingredients=Eggs\1,Salt\1;
+data product1=Boiled egg\2~3;
+data |recipe3=Milling process; lv=1;
+data nfo=How to make flour from wheat.;
+data ingredients=Wheat\1;
+data product1=Flour\1~3;
+data |recipe4=Simple mushroom saute; lv=2;
+data nfo=A dish of mushrooms stir fried in butter.;
+data ingredients=Mushrooms\1,Butter\1;
+data product1=Mushroom butter saute\2~3;
+data |recipe5=Cheese and egg dish; lv=3;
+data nfo=A dish of sliced cheese and eggs baked in milk.;
+data ingredients=Cheese\1,Eggs\1,Milk\1;
+data product1=Cheese omelette\2~3;
+data |recipe6=Consomme soup secrets; lv=3;
+data nfo=The most basic soup, simply boiling up various ingredients.;
+data ingredients=Onions\1,Poultry\1,Salt\1;
+data product1=Consomme soup\2~4;
+data |recipe7=Ham and cheese saute; lv=4;
+data nfo=A dish of cheese on ham baked with lard.;
+data ingredients=Cheese\1,Ham\1,Lard\1;
+data product1=Ham and cheese saute\2~3;
+data |recipe8=Deep-fried Potatoes; lv=6;
+data nfo=The method of making deep-fried cut potatoes.;
+data ingredients=Potatoes\1,Salt\1, Vegetable Oil\1;
+data product1=Frites\1~2;
+data }}
+data End = English wiki / Simple recipes
+data Part artifacts.i.craft/artifact.00149.server.production.execute-recipe.recipe-execute-recipe.published-recipes.txt = Recipes (Published recipes / recipe)  |  46 records  |  Meat Dishes for Treats through Soup with Spices
+data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.vigor-cost.txt
+data Production proficiency and rank gate = artifacts.i.craft/artifact.00796.server.production.proficiency-gain.txt
+data Outcome chances = artifacts.i.craft/artifact.00797.server.production.great-success-chance.txt
+ref [1] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[1].txt | Recipes (Nojoy / recipe) / recipe.id=9426, recipe_book_id,required_Skill,ingredients,success,consumption_contribution
+ref [2] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[2].txt | Recipes (Nojoy / recipe) / recipe.id=10227, required_Skill,ingredients,success,greatsuccess,failure
+ref [3] artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt | English wiki / Simple recipes / page.title=Simple recipes, revision 117906
+ref [4] artifacts.i.craft/artifact.00149.server.production.execute-recipe.recipe-execute-recipe.published-recipes.txt | Recipes (Published recipes / recipe) / Simple Recipes Anyone Can Make, list index 3, milling flour
+ref [5] resources.jp/wiki/Skill__Product.txt | snapshot 2026-11-26, #q3f0696f Overview
+ref [6] resources.fandom/pages/Great-succes.txt | page Great succes, revision 117333
+ref [7] resources.fandom/pages/Oxford__University.txt | page Oxford/University, revision 116156, Basic Prod. Tech rows
+ref [8] artifacts.i.craft.casting/artifact.00789.shared.craft.casting.cannon-18.txt | Recipe block, Product lines; Japanese GVDB 2019 recipe 2419
+ref [9] ../sailing-era-artifacts-as-txt.archieves/resources.jp/gvo.2026-11-26.sqlite3 | table gvdb_recipe_list, products containing the great-success marker
+ref [10] artifacts.i.craft.casting/artifact.00789.shared.craft.casting.ultimate-stern-flare-howitzer.txt | Recipe block, Description
+ref [11] artifacts.i.craft.casting/artifact.00789.shared.craft.casting.heavy-rapid-fire-bow-autocannons.txt | Recipe block, Usage price; resources.jp/wiki/IndustrialRevolution.txt row Heavy Rapid-fire Bow Autocannons
+ref [12] artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.txt | Korean commission Cost lines
+test ExecuteRecipe_should_produce_one_6914_when_rank_six_and_inputs_match
+test ExecuteRecipe_should_reject_rank_five_when_rank_six_is_required
+test ExecuteRecipe_should_preserve_inputs_when_third_ingredient_is_short
+test ExecuteRecipe_should_grant_one_flour_when_milling_fails
+test ExecuteRecipe_should_grant_two_flour_when_milling_succeeds
+test ExecuteRecipe_should_grant_three_flour_when_milling_greatly_succeeds
+test ExecuteRecipe_should_preserve_all_resources_when_output_capacity_is_insufficient
+test ExecuteRecipe_should_reject_wrong_station_when_recipe_is_fixed_to_another_actor
+test ExecuteRecipe_should_reject_missing_book_when_no_memorized_entitlement_exists
+test ExecuteRecipe_should_reject_rank_nine_when_second_skill_requires_ten
+test ExecuteRecipe_should_reject_unknown_item_variant_when_names_match
+test ExecuteRecipe_should_reject_batch_zero_when_confirming_production
+test ExecuteRecipe_should_reject_overflow_when_batch_cost_exceeds_integer_range
+test ExecuteRecipe_should_commit_once_when_two_requests_compete_for_last_ingredient
+test ExecuteRecipe_should_return_original_receipt_when_committed_request_is_replayed
+test ExecuteRecipe_should_reject_request_conflict_when_id_is_reused_with_different_batch
+test ExecuteRecipe_should_restore_all_inputs_when_transaction_rolls_back
+test ExecuteRecipe_should_deliver_acquisition_once_when_outbox_event_is_retried
+test ExecuteRecipe_should_yield_1_to_3_flour_when_effective_rank_equals_required_rank
+test ExecuteRecipe_should_yield_at_least_2_flour_when_effective_rank_is_1_above_required
+test ExecuteRecipe_should_yield_3_flour_when_effective_rank_is_2_above_required
+test ExecuteRecipe_should_grant_masters_cannon_18_when_cannon_18_greatly_succeeds
+test ExecuteRecipe_should_grant_cannon_18_when_cannon_18_succeeds
+test ExecuteRecipe_should_grant_ultimate_stern_flare_howitzer_when_it_greatly_succeeds
+test ExecuteRecipe_should_reject_heavy_rapid_fire_bow_autocannons_when_captain_has_2509199_ducats
+test ExecuteRecipe_should_charge_2509200_ducats_when_heavy_rapid_fire_bow_autocannons_is_crafted
+open Execute these cases in the C# server and storage implementation before marking done. Source outcome probabilities and exact runtime item mappings remain separate reviewed configuration requirements.
+open What are UWO's probabilities for minor success, success, great success and failure? No local source records them; server.production.great-success-chance holds the project's starting values.
+open How do boosts shift the yield range in UWO? The floor rule is a project choice from designer recollection.
+open Which other productions charge ducats? Sources record usage prices only for factories and costs only for ornament commissions.

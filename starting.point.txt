@@ -43,6 +43,7 @@ status undone: the specification is ahead of the code. Done means the tests ran 
 3. HOW THE FILES ARE ORGANIZED
 
 artifacts.<letter>.<topic>/   one flat folder per topic; the letter is its main group
+artifacts.<letter>.<topic>.<subtopic>/   a dotted subtopic is its own flat folder and owner
   artifact.<NNNNN>.<side>.<group>.<requirement>.txt          owner
   artifact.<NNNNN>.<side>.<group>.<requirement>.<name>.txt   companion
   artifact.<NNNNN>....resource-index.txt                      alphabetical lookup of companions
@@ -57,12 +58,19 @@ Main groups (folders sort by letter, so related topics sit together):
   c character      characters (titles, notoriety, profession skills), skills, academy,
                    aides, pets, pet-skills (job change and level-cap quests are in j)
   d items          items-equipment, items-consumables, items-inventory,
-                   items-furniture-and-ornaments, items-ship-equipment, items-fs-parts, rewards
+                   items-furniture-and-ornaments, items-ship-equipment, items-fs-parts, rewards;
+                   trade-goods (catalog) with one folder per trading skill, for example
+                   trade-goods.fabric, and its Nanban goods in trade-goods.fabric.nanban
   e ships          ships, shipbuilding, ship-skills, ship-grading
   f sailing        sailing, navigation, voyage-conditions, shipwrecks
   g transport      travel (caravans, canals), passenger-liners
-  h trade          trade (also trade goods), banking, specialist (appraisal, tarot)
-  i crafting       production, farming, gathering
+  h trade          trade (markets and prices), banking, specialist (appraisal, tarot)
+  i crafting       craft (recipe and source contracts, execution, workbench), one recipe
+                   folder per primary skill: craft.cooking, craft.casting, craft.sewing,
+                   craft.handicrafts, craft.storage, craft.alchemy, craft.linguistics;
+                   alchemy systems craft.alchemy.experiment and craft.alchemy.transmutation;
+                   sources craft.books, craft.town-recipes, craft.aide-production,
+                   craft.ornament-commission; craft.private-farm; gathering
   j quests         one folder per quest family: quests-core (engine, source register),
                    guilds, school, academy, discovery, archive maps, treasure hunting,
                    national story, historical, episodes, royal permits, charting, court

@@ -1,0 +1,88 @@
+title Alchemy experiment (advanced alchemy)
+status undone
+depends server.production.execute-recipe
+identity 00181 server.production.alchemy-experiment
+term advanced alchemy = an experiment at alchemy furniture in the captain's quarters: the captain picks a main material, an apparatus operation and a reagent
+term alchemy furniture = a test kiln or lab bench placed in the quarters; it has durability
+term experiment cell = one authored combination of main material, apparatus and reagent with its possible results
+term result category = Overreaction, No Change, Furniture Damaged, Success, Great Success or Magnificent Success
+fact The guide requires rank ten Alchemy and advanced equipment in the captain's quarters. Equipment operation and experimental medicine affect the result. [1]
+fact The Japanese tarot manipulation experiment uses three alchemist cards. Its Ignis row distinguishes the beaker and experimental lamp. [2]
+fact The Expedition guide says identical apparatus and reagent choices can give different results. [3]
+fact The Japanese wiki lists six experiment results. Overreaction occurs with wrong equipment and also destroys the main material. No Change keeps the main material. Furniture Damaged occurs only with correct equipment, keeps the main material and damages the furniture more than usual. Success, Great Success and Magnificent Success consume the main material and give an item. [5]
+fact Every result consumes the reagent and the experimental equipment. [5]
+fact The Japanese Advanced Alchemy list gives, for 19 experiments at Alchemy rank 10 to 13, the result of every reagent (Ignis, Ventus, Aqua, Terra) with every Lab Bench apparatus (8) and Test Kiln apparatus (5): red entries are great successes, blue entries rare successes, black entries successes, and grey columns are wrong apparatus that overreact. [7]
+fact John Dee in London teaches the test kilns (Alchemy 10 to 12 with Casting 10 to 12) and Paracelsus in Venice the lab benches (Alchemy 10 to 12 with Handicrafts 10 to 12). [5]
+fact Placing any laboratory or workbench makes the fixed recipe Records and Application of Alchemy available. [5]
+fact Stage apparatus are Experiment File, Funnel, Beaker, Mortar, Test Tube, Experiment Lamp, Scales and Alchemy Pot; laboratory apparatus are Crucible, Experiment Pot, Experiment Hammer, Flask and Distiller. [5]
+fact The Korean edition records three quarters stations with experiment recipes: furnace, laboratory bench and compound facility, each in London, Amsterdam, Lisbon, Marseille, Seville, Venice and Istanbul. [6]
+rule Select a listed base, apparatus operation and reagent at the installed bench. Validate rank and ingredients before committing. For tarot manipulation reserve three alchemist cards. Resolve only an authored result for that specific combination, including loss. Record the roll with its consumed inputs.
+rule Settle one experiment as one result category. Overreaction consumes reagent, apparatus and main material and grants nothing. No Change consumes reagent and apparatus only. Furniture Damaged consumes reagent and apparatus and applies the larger furniture wear. Success categories consume all three and grant the cell's item.
+rule Sailing Era choice (designer recollection): a normal experiment removes 0 or 1 durability from the furniture at random, 1 with chance one in three, so about 1 point per 3 experiments.
+rule Sailing Era choice: the experiment is the hardcore alchemy path. The captain sees only the chosen inputs and the result category; cell results are not shown before the attempt.
+rule A fixed alchemy recipe, including a town recipe and the Records and Application of Alchemy list, is not an experiment: it never rolls a result category and never wears furniture. Fixed recipes are filed in artifacts.i.craft.alchemy.
+rule A quarters alchemy station file lists the experiment cells it offers; a cell file states rank, base material, apparatus, reagent and recorded products.
+rule Each of the 19 experiment files holds a Recipe block (skills, main material, reagents, apparatus, every product with its outcome, all linked) and an Experiment grid block with one line per reagent and apparatus; the server resolves an experiment from that grid.
+rule Sailing Era choice: a Furniture Damaged result removes 1 durability for certain, instead of the random roll.
+rule Sailing Era choice: furniture at durability 0 cannot run an experiment.
+rule Sailing Era choice (designer decision): an experiment charges no ducats; it consumes only the main material, apparatus and reagent its result names.
+rule Sailing Era choice: an experiment costs 20 vigor, more than a fixed alchemy recipe (10) or a casting or handicrafts recipe (5).
+rule Sailing Era choice (tune by simulation): in a cell with several products, roll great success first with the experiment chance of great-success-chance; a great success grants the cell's great-success (red) product, or its top success product when it has none. Otherwise pick one success product: each plain (black) product weighs 3, each rare (blue) product weighs 1.
+rule Sailing Era choice: alchemy furniture durability is 30 for a basic piece, 60 for a standard piece and 100 for a modified or advanced piece.
+rule Sailing Era choice: damaged alchemy furniture is repaired at the quarters workstation menu, back to full, for 1000 ducats per missing point; it never has to be rebuilt.
+rule Sailing Era choice (friendly): a cell marked unverified is offered as recorded until simulation says otherwise.
+rule Sailing Era choice (friendly, tune by simulation): an experiment with the right apparatus first rolls failure: 20% - 1% x Alchemy rank margin, never below 10%. A failure is No Change (main material kept) three times in four and Furniture Damaged once in four. Without failure the great success and product rolls follow. Wrong apparatus still overreacts every time.
+rule Sailing Era choice: the 20% failure start is below the designer's 25% recollection on purpose, so experiments stay hard without driving players away.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = voyage_guide.jsonl / English block 4, record 26
+data Evidence 2 = resources.jp/wiki/Skill__Product__Alchemy__Higher.txt / #f6c2115d, main material and Ignis reagent row
+data Evidence 3 = resources.jp/wiki/Skill__Product__Alchemy.txt / sections Furniture for Advanced Alchemy, Experimental Equipment, Experiment Results
+data Experiment cells = 163 files | 19 US client experiments with a Recipe block and the full Japanese grid; 144 Korean Nojoy cells (127 aligned to a grid cell)
+data Resource index = artifacts.i.craft.alchemy.experiment/artifact.00181.server.production.alchemy-experiment.resource-index.txt
+data Fixed alchemy recipes = artifacts.i.craft.alchemy/artifact.00793.shared.craft.alchemy.txt
+data Furniture recipes = artifacts.i.craft.alchemy/artifact.00793.shared.craft.alchemy.building-basic-test-kiln.txt
+data Resource artifacts.i.craft.alchemy.experiment/artifact.00181.server.production.alchemy-experiment.gvo-experimental-alchemy-ja-txt.txt = Gvo experimental alchemy ja txt (Source notes / resources.jp/wiki/Skill__Product__Alchemy__Higher.txt)
+data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.vigor-cost.txt
+ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 26
+ref [2] artifacts.i.craft.alchemy.experiment/artifact.00181.server.production.alchemy-experiment.txt | Gvo experimental alchemy ja txt (Source notes / resources.jp/wiki/Skill__Product__Alchemy__Higher.txt) / #f6c2115d, main material and Ignis reagent row
+ref [3] https://www.gamecity.ne.jp/dol/hangame/static/chapter/ha_cpexexpedition_3.htm | advanced alchemy, selection of operation and reagent
+ref [4] https://w.atwiki.jp/wiki11_dol/pages/289.html | blue ore and file experiment, pre-adjustment sample of 347 trials
+ref [5] resources.jp/wiki/Skill__Product__Alchemy.txt | snapshot 2026-11-26, #a2091db5 Furniture for Advanced Alchemy, #e1bc33e7 Experimental Equipment, #w44e3865 Experiment Results
+ref [6] artifacts.i.craft.alchemy.experiment/artifact.00181.server.production.alchemy-experiment.the-use-of-a-torch-nojoy-10715.txt | Korean production NPC lines of stations 10715, 10716 and 705681
+ref [7] resources.jp/wiki/Skill__Product__Alchemy__Higher.txt | snapshot 2026-11-26, all 19 experiment sections; colours read from the raw wikitext in the archived snapshot database
+test AlchemyExperiment_should_reject_experiment_when_rank_is_nine
+test AlchemyExperiment_should_preserve_inputs_when_bench_is_missing
+test AlchemyExperiment_should_resolve_listed_cell_when_apparatus_and_reagent_match
+test AlchemyExperiment_should_destroy_main_material_when_result_is_overreaction
+test AlchemyExperiment_should_keep_main_material_when_result_is_no_change
+test AlchemyExperiment_should_wear_furniture_when_result_is_success
+test AlchemyExperiment_should_reject_experiment_when_furniture_durability_is_0
+test AlchemyExperiment_should_allow_experiment_when_furniture_durability_is_1
+test AlchemyExperiment_should_offer_records_and_application_of_alchemy_when_lab_bench_is_placed
+test AlchemyExperiment_should_not_wear_furniture_when_fixed_alchemy_recipe_is_crafted
+test AlchemyExperiment_should_remove_0_durability_when_wear_roll_misses
+test AlchemyExperiment_should_remove_1_durability_when_wear_roll_hits
+test AlchemyExperiment_should_remove_1_durability_when_result_is_furniture_damaged
+test AlchemyExperiment_should_charge_no_ducats_when_experiment_runs
+test AlchemyExperiment_should_keep_main_material_when_result_is_furniture_damaged
+test AlchemyExperiment_should_reject_experiment_when_captain_has_19_vigor
+test AlchemyExperiment_should_overreact_when_blue_ore_uses_funnel_with_ignis
+test AlchemyExperiment_should_offer_lapis_lazuli_20_as_great_success_when_blue_ore_uses_experiment_file_with_aqua
+test AlchemyExperiment_should_consume_main_material_when_result_is_overreaction
+test AlchemyExperiment_should_weigh_plain_products_three_to_one_against_rare_products_when_cell_has_both
+test AlchemyExperiment_should_grant_red_product_when_great_success_rolls
+test AlchemyFurniture_should_refuse_experiment_when_durability_is_0
+test AlchemyFurniture_should_charge_3000_ducats_when_repairing_3_missing_points
+test AlchemyExperiment_should_use_20_percent_failure_when_rank_margin_is_0
+test AlchemyExperiment_should_use_10_percent_failure_when_rank_margin_is_10
+test AlchemyExperiment_should_use_11_percent_failure_when_rank_margin_is_9
+test AlchemyExperiment_should_keep_main_material_when_failure_roll_hits
+open What were UWO's outcome weights in a multi-result cell? No source records them; the project weighs plain 3, rare 1 after a great success roll.
+open What were UWO's furniture durability values? No source records them; the project uses 30, 60 and 100 by tier.
+open Could UWO repair damaged alchemy furniture? The project repairs it for 1000 ducats per point.
+open Most Korean experiment cell names and products are machine translations ('pension' renders the Korean word for alchemy); they need review.
+open 234 Korean crafting-item files were merged into their English items through the alchemy alignment; 1746 Korean crafting-item files remain, and 6 alchemy twins stay unmerged because the alignment disagrees.
+open Grid cells marked unverified come from Japanese wiki question marks; confirm or drop them after simulation.
+open Is the wear roll really one in three per experiment? This comes from designer recollection, not a source.
+open No source records an experiment ducat cost; the designer recalls none, so the project charges none.
+open What was UWO's failure chance for an experiment with the right apparatus? The designer recalls about 25%; the project starts at 20% minus 1% per rank, minimum 10%, and splits failures 3 No Change to 1 Furniture Damaged.

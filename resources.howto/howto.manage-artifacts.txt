@@ -39,6 +39,8 @@ title. It writes an undone skeleton:
   artifacts.c.skills/artifact.00716.server.progression.skill-reset.txt
 Then fill in depends, facts, rules, data, refs, tests and open lines, and run
 artifacts.py index --apply to list it.
+A topic may have dotted subtopics, each its own flat folder with its own owner, for example
+artifacts.i.craft.cooking or artifacts.d.trade-goods.fabric.nanban. new creates a missing folder.
 A companion is created by hand: copy the owner's filename stem, add .<english-name>.txt,
 start it with "data Resource = <name>" and "data Parent = <owner path>".
 

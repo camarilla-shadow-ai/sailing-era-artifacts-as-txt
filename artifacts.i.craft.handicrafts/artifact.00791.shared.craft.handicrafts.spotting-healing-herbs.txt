@@ -1,0 +1,59 @@
+data Resource = Spotting healing herbs
+data Parent = artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.txt
+data Begin = Recipe | Records 10
+data Name = Spotting healing herbs
+data Primary skill = Handicrafts | Rank 1 | artifacts.c.skills/artifact.00694.shared.catalog.skills.handicrafts.txt
+data Material = Common Grass | Quantity 3 | artifacts.d.trade-goods.dye/artifact.00760.shared.trade-goods.dye.common-grass.txt
+data Product = Ointments | Quantity 1 to 2 | Outcome success | artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.ointments.txt
+data Source = Medical preparation book | recipe book | artifacts.i.craft.books/artifact.00784.shared.craft.books.medical-preparation-book.txt
+data Description = How to distinguish medical herbs from the grass in a field.
+data Access (English wiki) = Item Shop:; Malaga, Nantes, Syracuse
+data Conflict = product quantity: English wiki 1~2; Japanese GVDB 2019 recipe list 1; Korean Nojoy 1
+data Editions = US English client, English wiki, Japanese GVDB 2019 recipe list, Japanese GVDB 2023 export, Korean Nojoy
+data Korean match = aligned by materials, quantities and skill ranks; provisional
+data End = Recipe
+data Begin = US English client / recipe | Records 4
+data Native ID = 271
+data Name = Spotting healing herbs
+data Text = How to distinguish medical herbs from the grass in a field.
+data Evidence = artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.english-client.txt | recipe, native IDs above
+data End = US English client / recipe
+data Begin = English wiki / recipe page 4813 / BookInfo 1 / recipe1 | Records 8
+data Native recipe key = page 4813 / BookInfo 1 / recipe1
+data Skill and rank = Handicrafts | 1
+data Access or acquisition = Item Shop:; Malaga, Nantes, Syracuse
+data Recipe notes and gates = How to distinguish medical herbs from the grass in a field.
+data Evidence = resources.fandom/pages/Medical-preparation-book.txt | page Medical preparation book | revision 116950 | recipe1
+data Ingredient = Common Grass | Quantity 3 | Item artifacts.d.trade-goods.dye/artifact.00760.shared.trade-goods.dye.common-grass.txt | Match English display name; exact variant requires review
+data Product product1 = Ointments | Quantity 1~2 | Item artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.ointments.txt | Match English display name; exact variant requires review
+data Outcome mapping = Yield range is not a documented success/failure probability or outcome assignment.
+data End = English wiki / recipe page 4813 / BookInfo 1 / recipe1
+data Begin = Japanese GVDB 2019 recipe list / recipe 167 / resources.jp/gvdb.recipe-kougei.txt / row 1384 | Records 6
+data Native recipe key = 167 / resources.jp/gvdb.recipe-kougei.txt / row 1384
+data Recipe row 1384 = source_file resources.jp/gvdb.recipe-kougei.txt  |  recipe_id 167  |  name Spotting healing herbs  |  skills Handicrafts(1)  |  products Ointments x1  |  ingredients Common Grass x3  |  recipe_url https://web.archive.org/web/20191206093742/https://gvdb.mydns.jp/db/module/TradeDB/action/RecipeShow?id=167
+data Evidence = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipe-books.gvdb[2].txt | row 1384
+data English label = Provisional historical translation; repeated IDs retain each observation.
+data Product = Ointments | Quantity 1 | Item artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.ointments.txt | Match English display name; exact variant requires review
+data Ingredient = Common Grass | Quantity 3 | Item artifacts.d.trade-goods.dye/artifact.00760.shared.trade-goods.dye.common-grass.txt | Match English display name; exact variant requires review
+data End = Japanese GVDB 2019 recipe list / recipe 167 / resources.jp/gvdb.recipe-kougei.txt / row 1384
+data Begin = Japanese GVDB 2023 export / recipe 167 / line 18612 | Records 5
+data Native recipe key = 167 / line 18612
+data Recipe row 2174 = id 167  |  name Spotting healing herbs  |  book Medical Preparation Book  |  product Ointments  |  skills Handicrafts(1)  |  line 18612
+data Evidence = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipes.gvdb[2].txt | row 2174
+data English label = Provisional historical translation. Ingredients and yield are not present in this export.
+data Product = Ointments | Quantity not explicitly recorded | Item artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.ointments.txt | Match English display name; exact variant requires review
+data End = Japanese GVDB 2023 export / recipe 167 / line 18612
+data Begin = Korean Nojoy / recipe 9812 | Records 12
+data Native recipe key = 9812
+data English label = Provisional historical translation; native ID controls identity.
+data Evidence = artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[1].txt | Nojoy recipe 9812
+data Record 9812 How to distinguish herbs = source row 9812
+data name = How to distinguish herbs  |  description = In the woods I find a basic trick to herb in the grass  |  recipe book id = 9757  |  required Skill = [{"ref": 2297, "name": "Handicrafts", "value": 1}]
+data ingredients = [{"ref": 2537, "name": "The grass", "value": 3}]  |  sophia = [not recorded]  |  era = [not recorded]  |  home production = [not recorded]
+data development = [not recorded]  |  Investment cost = [not recorded]  |  central city = [not recorded]  |  Industrial revolution = [not recorded]
+data own Industrial city = [not recorded]  |  title = [not recorded]  |  consumption contribution = [not recorded]  |  other = [not recorded]
+data success = [{"ref": 5483, "name": "It's a wound medicine", "value": 1}]  |  greatsuccess = [not recorded]  |  failure = [not recorded]
+data Linked required Skill = Nojoy 2297 | Handicrafts | Quantity or rank 1 | artifacts.p.research/artifact.00027.shared.catalog.source-identity.record-id-index.nojoy[1].txt | source row 2297; exact native identity
+data Linked ingredients = Nojoy 2537 | The grass | Quantity or rank 3 | artifacts.d.trade-goods.dye/artifact.00760.shared.trade-goods.dye.korean-unmatched.txt | source row 2537; exact native identity
+data Linked success = Nojoy 5483 | It's a wound medicine | Quantity or rank 1 | artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.ointments.txt | source row 5483; exact native identity
+data End = Korean Nojoy / recipe 9812

@@ -1,0 +1,54 @@
+title Trade goods catalog
+status undone
+depends shared.catalog.market-stock, shared.catalog.skills
+identity 00743 shared.trade-goods.catalog
+term trade good = cargo bought, sold, crafted, gathered or procured and carried in the ship hold
+term trading skill = the trade skill that raises the purchase limit of one trade good category
+term nanban good = a good obtained through a Nanban trade merchant in an East Asian culture area
+fact The US English client trade_good table has 682 records; the last value of each row is a category ID from 0 to 19. [1]
+fact The trade_good_category table names the 20 categories, from 0 Foodstuffs to 19 Sundries. [2]
+fact Each of the 20 trading skills raises the purchase limit of one category, for example Food trading: Higher purchase limit of Foodstuffs. [3]
+fact The English wiki tags some goods with the acquisition value Nanban and lists Nanban goods by culture area (Japan, Taiwan, Korea, South China). [4] [5]
+fact The Korean nojoy tradegoods table has 615 records with machine-translated names and its own classification wording. [6]
+rule A trade good is filed once, in the folder of its trading skill: artifacts.d.trade-goods.<skill>/.
+rule A good obtained through a Nanban trade merchant is filed in artifacts.d.trade-goods.<skill>.nanban/; its category and trading skill do not change.
+rule Sailing Era choice: Premium East Asian goods are filed as Nanban goods beside their base good.
+rule How a good is obtained (market, crafting, collection, procurement, fishing, Nanban trade, reward) is recorded in the good file and never decides its folder.
+rule One file per English name. Editions are blocks inside it: US client, English wiki, Memorial Album identity, Korean nojoy.
+rule A Korean record joins an English good only with a confident category, name and description match; it stays marked provisional. Other Korean records stay in the korean-unmatched register of their category folder.
+rule City market prices and vendor listings stay in artifacts.h.trade (market stock); a good file holds what the good is.
+data Category 0 = Foodstuffs | Food Trading | artifacts.d.trade-goods.food/ | nanban artifacts.d.trade-goods.food.nanban/
+data Category 1 = Seasonings | Seasoning Trading | artifacts.d.trade-goods.seasoning/ | nanban artifacts.d.trade-goods.seasoning.nanban/
+data Category 2 = Alcohol | Alcohol Trading | artifacts.d.trade-goods.alcohol/ | nanban artifacts.d.trade-goods.alcohol.nanban/
+data Category 3 = Luxury Goods | Luxuries Trading | artifacts.d.trade-goods.luxuries/ | nanban artifacts.d.trade-goods.luxuries.nanban/
+data Category 4 = Spices | Spice Trading | artifacts.d.trade-goods.spice/ | nanban artifacts.d.trade-goods.spice.nanban/
+data Category 5 = Medicine | Medicine Trading | artifacts.d.trade-goods.medicine/ | nanban artifacts.d.trade-goods.medicine.nanban/
+data Category 6 = Fibres | Textile Trading | artifacts.d.trade-goods.textile/ | nanban artifacts.d.trade-goods.textile.nanban/
+data Category 7 = Fabrics | Fabric Trading | artifacts.d.trade-goods.fabric/ | nanban artifacts.d.trade-goods.fabric.nanban/
+data Category 8 = Dyes | Dye Trading | artifacts.d.trade-goods.dye/ | nanban artifacts.d.trade-goods.dye.nanban/
+data Category 9 = Precious Metals | Metal Trading | artifacts.d.trade-goods.metal/ | nanban artifacts.d.trade-goods.metal.nanban/
+data Category 10 = Ores | Mineral Trading | artifacts.d.trade-goods.mineral/ | nanban artifacts.d.trade-goods.mineral.nanban/
+data Category 11 = Fragrances | Perfume Trading | artifacts.d.trade-goods.perfume/ | nanban artifacts.d.trade-goods.perfume.nanban/
+data Category 12 = Precious Stones | Jewellry Trading | artifacts.d.trade-goods.jewellery/ | nanban artifacts.d.trade-goods.jewellery.nanban/
+data Category 13 = Livestock | Livestock Trading | artifacts.d.trade-goods.livestock/ | nanban artifacts.d.trade-goods.livestock.nanban/
+data Category 14 = Arms | Weapons Trading | artifacts.d.trade-goods.weapons/ | nanban artifacts.d.trade-goods.weapons.nanban/
+data Category 15 = Firearms | Firearms Trading | artifacts.d.trade-goods.firearms/ | nanban artifacts.d.trade-goods.firearms.nanban/
+data Category 16 = Artwork | Art Trading | artifacts.d.trade-goods.art/ | nanban artifacts.d.trade-goods.art.nanban/
+data Category 17 = Crafts | Crafts Trading | artifacts.d.trade-goods.crafts/ | nanban artifacts.d.trade-goods.crafts.nanban/
+data Category 18 = Wares | Wares Trading | artifacts.d.trade-goods.wares/ | nanban artifacts.d.trade-goods.wares.nanban/
+data Category 19 = Sundries | Sundries Trading | artifacts.d.trade-goods.sundries/ | nanban artifacts.d.trade-goods.sundries.nanban/
+data Korean tradegoods table = artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt
+data Market listings = artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt
+ref [1] resources.uwo-client/english-tables/trade_good.txt | trade_good, all 682 rows, last value = category
+ref [2] resources.uwo-client/english-tables/trade_good_category.txt | trade_good_category, 20 rows
+ref [3] artifacts.c.skills/artifact.00694.shared.catalog.skills.food-trading.txt | English wiki Food trading, additional effects
+ref [4] resources.fandom/pages/Nanban-Trade-Goods-Selling-Location.txt | EN wiki page 37416 revision 123529, tables by culture area
+ref [5] resources.fandom/pages/Nanban-Trade-System.txt | EN wiki page 13023 revision 123530, permits and contribution
+ref [6] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt | Nojoy tradegoods, all 615 records
+test TradeGoodsCatalog_should_file_good_in_skill_folder_when_category_is_known
+test TradeGoodsCatalog_should_file_good_in_nanban_folder_when_sold_by_nanban_merchant
+test TradeGoodsCatalog_should_keep_one_file_when_editions_share_english_name
+test TradeGoodsCatalog_should_keep_korean_record_in_register_when_match_is_not_confident
+test TradeGoodsCatalog_should_keep_category_when_good_is_crafted_not_bought
+open Which acquisition route gives each Premium East Asian good? The client text names no route; Sailing Era files them as Nanban goods.
+open The Korean classification wording is mapped to client categories by record counts; confirm with original Korean labels.

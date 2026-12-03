@@ -34,8 +34,9 @@ STATUSES = {"undone", "processing", "done", "rejected"}
 OWNER_NAME = re.compile(r"artifact\.(\d{5})\.((?:client|server|shared)\.[a-z0-9-]+\.[a-z0-9-]+)\.txt")
 STABLE_ID = re.compile(r"(?:client|server|shared)\.[a-z0-9-]+\.[a-z0-9-]+")
 TEST_NAME = re.compile(r"[A-Z][A-Za-z0-9]*_should_[a-z0-9_]+_when_[a-z0-9_]+")
-GROUP = re.compile(r"artifacts\.[a-z]\.[a-z0-9-]+")
-LINK = re.compile(r"artifacts\.[a-z]\.[a-z0-9-]+/artifact\.[A-Za-z0-9.\-\[\]_]+?\.txt")
+TOPIC = r"[a-z0-9-]+(?:\.[a-z0-9-]+)*"
+GROUP = re.compile(r"artifacts\.[a-z]\." + TOPIC)
+LINK = re.compile(r"artifacts\.[a-z]\." + TOPIC + r"/artifact\.[A-Za-z0-9.\-\[\]_]+?\.txt")
 CJK = re.compile(r"[぀-ヿ㐀-鿿가-힣]")
 TEXT_FILES = ["artifacts.index.txt", "map.txt", "starting.point.txt", "AGENTS.md", "current.task.txt"]
 TEXT_DIRS = ["resources.howto", "resources.tools"]
@@ -151,7 +152,7 @@ def cmd_check(args):
         folders = [g.name for g in ROOT.glob("artifacts.*") if g.is_dir()]
         for name in folders:
             if not GROUP.fullmatch(name):
-                report("bad-group-folder", name, "must be artifacts.<letter>.<topic>")
+                report("bad-group-folder", name, "must be artifacts.<letter>.<topic>[.<subtopic>]")
             elif name not in index:
                 report("group-not-in-index", name)
         if len({n.split(".")[1] for n in folders if GROUP.fullmatch(n)}) > 20:
@@ -331,7 +332,7 @@ def rename_groups(pairs, apply):
             sys.exit(f"cannot rename group {old} -> {new}: old must exist, new must be free "
                      "and look like artifacts.<letter>.<topic>")
     mapping = dict(pairs)
-    pattern = re.compile("|".join(re.escape(o) for o in sorted(mapping, key=len, reverse=True)) + r"(?![a-z0-9-])")
+    pattern = re.compile("|".join(re.escape(o) for o in sorted(mapping, key=len, reverse=True)) + r"(?![a-z0-9-]|\.[a-z0-9])")
     edited = rewrite(lambda path, text: pattern.sub(lambda m: mapping[m[0]], text), apply)
     for old, new in pairs:
         print(f"move   {old}/ -> {new}/")
@@ -353,7 +354,7 @@ def cmd_rename(args):
     owner = owners.get(old + ".txt")
     moves = []
     if owner:
-        m = re.fullmatch(r"artifacts\.[a-z]\.[a-z0-9-]+/artifact\.(\d{5})\.(" + STABLE_ID.pattern + ")", new)
+        m = re.fullmatch(r"artifacts\.[a-z]\." + TOPIC + r"/artifact\.(\d{5})\.(" + STABLE_ID.pattern + ")", new)
         if not m:
             sys.exit("new owner stem must be artifacts.<letter>.<topic>/artifact.NNNNN.side.group.requirement")
         for o in owners.values():
@@ -444,6 +445,9 @@ def cmd_new(args):
     group, priority, stable, title = args[0], args[1], args[2], " ".join(args[3:])
     folders = [g for g in ROOT.glob("artifacts.*") if g.is_dir() and GROUP.fullmatch(g.name)
                and group in (g.name, g.name.split(".", 1)[1], g.name.split(".", 2)[2])]
+    if not folders and GROUP.fullmatch("artifacts." + group.removeprefix("artifacts.")):
+        folders = [ROOT / ("artifacts." + group.removeprefix("artifacts."))]
+        folders[0].mkdir()
     if len(folders) != 1:
         sys.exit(f"unknown group {group}")
     owners, _ = load()

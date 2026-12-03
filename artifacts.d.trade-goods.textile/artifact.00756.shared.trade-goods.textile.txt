@@ -1,0 +1,15 @@
+title Fibres trade goods
+status undone
+depends shared.trade-goods.catalog
+identity 00756 shared.trade-goods.textile
+fact The US English client trade_good table lists 27 goods in category 6 Fibres. [1]
+fact Textile Trading: Higher purchase limit of Fibres. The limit increases as the rank gets higher. [2]
+rule Every good in this folder has category Fibres and uses Textile Trading for purchase limits and trade checks.
+rule This folder holds 21 goods, 20 of them with a US client record; each good is one file named by its English name.
+rule Nanban goods of this category are in the .nanban folder; how other goods are obtained is recorded in each file.
+data Resource index artifacts.d.trade-goods.textile/artifact.00756.shared.trade-goods.textile.resource-index.txt = 21 goods by English name
+data Korean register artifacts.d.trade-goods.textile/artifact.00756.shared.trade-goods.textile.korean-unmatched.txt = Korean records without a confident English match
+ref [1] resources.uwo-client/english-tables/trade_good.txt | trade_good rows whose last value is 6
+ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.textile-trading.txt | resources.jp/wiki/Skill__List.txt | row Textile Trading; red rank and red job markers read from the original page markup, gvo.2026-11-26 snapshot, page Skill/List, additional effects
+test TextileGoods_should_use_textile_trading_limit_when_buying_good_of_this_folder
+test TextileGoods_should_list_each_good_once_when_loading_folder

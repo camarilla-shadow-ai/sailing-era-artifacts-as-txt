@@ -1,0 +1,117 @@
+title Production outcome chances: great success, minor success and failure
+status undone
+depends server.production.execute-recipe, server.progression.skill-rank-cap, server.production.proficiency-gain
+identity 00797 server.production.great-success-chance
+term great success chance = the percentage chance that one craft ends as a great success
+term failure chance = the percentage chance that one craft of a recipe that defines failure ends as a failure
+term rank margin = the captain's shown rank of the primary skill minus the recipe rank; never negative, because the rank gate rejects a lower shown rank
+term chance bonus = a flat percentage added to a chance by a title, ship skill, academy tech, aide, railway, tarot or item
+term production ship skill = Workshop for Sewing, Casting and Handicrafts, Galley for Cooking and Storage
+fact Great success happens automatically; its frequency rises with the skill rank. [1]
+fact Every effect and success roll of a skill uses the shown rank, boosts included. [2]
+fact A Meister title raises the production success rate by 5% in towns only; it has no effect on land or sea maps, so it never combines with Workshop or Galley. [3]
+fact The ship skill Workshop raises the success rate of Sewing, Casting and Handicrafts at sea by 10%, also while docked. Galley significantly raises the success rate of Cooking and Storage at sea, also while docked. [4]
+fact The Oxford academy techs Increase Production Success Rate 1 to 4 raise the great success rate of Sewing, Cooking, Handicrafts, Casting and Storage by 2%, 3%, 4% and 6%. [5]
+fact An aide working as Paymaster raised the great success rate by about 5% in a 300-try test. [6]
+fact The Transcontinental Railroad perk Production Great Success (NA) raises the production success rate in North America by 1% to 10%. [7]
+fact The election title Court Alchemist increases the probability of great success in advanced alchemy. [8]
+fact The item Master's Secret guarantees a great success in production. [9]
+fact Tarot: The Magician raises the pure great success probability a little during three or four 5-minute windows in 3 hours; The Empress adds 10% to a proficiency gain of 10 or more; Temperance roughly halves the great success rate (17 in 50 against 4 in 40); The Sun may lower the boot upgrade failure rate (unverified). [10]
+fact Failure exists only on recipes that define it, such as stone cutting and boot upgrades; on failure the target item disappears. [11]
+fact Leather Boots, Riding Boots and Fur Boots can be upgraded with Craftsman's Boot Enhancement; the recipe text says the equipment is lost if it fails. [12] [13]
+fact The title Adept (Alchemy rank 13) raises the alchemy experiment success rate. [14]
+fact The elected ruler Rudolf II with the policy Support Alchemy raises the likelihood of great success in alchemy-based production. [15]
+fact The Japanese University list says Production Success Rate Up 1 to 4 (+2%, +3%, +4%, +6%, tentative) also applies to special production (Alchemy, Linguistics); the effect on advanced alchemy experiments is unverified. [16]
+rule Roll the outcome once per craft, after the rank gate and vigor check, on the authoritative server. A batch rolls each craft separately. Order: failure (only where defined), then great success, then minor success; otherwise success.
+rule Sailing Era choice (friendly start, tune by simulation): base great success chance = 10% + 2% x rank margin. Boosts raise the shown rank and so the chance; real rank alone decides proficiency.
+rule Sailing Era choice (Alchemy is meant to be hard): an alchemy experiment uses half the base, 5% + 1% x rank margin, before bonuses. Transmutation has no great success roll; its bonus occurrence rate in transmute-item takes that place.
+rule Add every active great success bonus: Meister title of the primary skill in a town +5; Workshop at sea or docked for Sewing, Casting and Handicrafts +15; Galley at sea or docked for Cooking and Storage +15; the highest learned Oxford production tech +2, +3, +4 or +6; Paymaster aide +5; North America railway perk +1 to +10 by level; Court Alchemist +5 on alchemy experiments; The Magician +5 while its window is open.
+rule Sailing Era choice: the Oxford production techs also apply to fixed Alchemy and Linguistics recipes, not to alchemy experiments. The Adept title adds +5 to alchemy experiments. Rudolf II's Support Alchemy policy adds +5 to fixed alchemy recipes and alchemy experiments of his nation's captains while it is in force.
+rule Sailing Era choice (designer recollection): while Atlantis is on the map, transmutation success gains +20 (see transmute-item); great success chances of all production, alchemy experiments included, do not change.
+rule Sailing Era choice: only the highest Oxford production tech counts; the four do not add up.
+rule Temperance halves the great success chance after all bonuses, rounded down.
+rule Sailing Era choice: the great success chance is capped at 60%. Master's Secret makes the next craft a great success regardless of the cap and is consumed.
+rule Sailing Era choice: a production ship skill matching the primary skill also rolls the success yield twice at sea or docked and keeps the higher, so most crafts land near the top of the yield range. It never changes the failure chance.
+rule Sailing Era choice: minor success chance = 10% - 2% x rank margin, never below 0. A minor success yields the bottom of the yield range or the lower product.
+rule Sailing Era choice: failure chance = 15% - 1% x rank margin, never below 5%. The Sun lowers it by 5 more, never below 3%. Ship skills, Meister and Oxford techs do not change it.
+rule Sailing Era choice (friendly): a failure consumes the materials and keeps the target equipment unchanged instead of destroying it. A recipe can opt into destruction only by an explicit flag reviewed per recipe.
+rule A great success grants the great success outcome execute-recipe defines and 1.5 times the proficiency proficiency-gain defines; The Empress adds 10% to a gain of 10 or more, rounded down.
+data Base great success chance = 10% + 2% x (shown rank - recipe rank) | alchemy experiment: 5% + 1% x margin | transmutation: see transmute-item | cap 60%
+data Great success bonus Meister = +5 | town only | primary skill title
+data Great success bonus Workshop = +15 | at sea or docked | Sewing, Casting, Handicrafts | also best of two yield rolls
+data Great success bonus Galley = +15 | at sea or docked | Cooking, Storage | also best of two yield rolls
+data Great success bonus Oxford = +2 / +3 / +4 / +6 | highest learned only | Sewing, Cooking, Handicrafts, Casting, Storage, fixed Alchemy and Linguistics recipes
+data Great success bonus Paymaster aide = +5
+data Great success bonus Transcontinental Railroad = +1 to +10 by perk level | North America only
+data Great success bonus Court Alchemist = +5 | alchemy experiments
+data Great success bonus The Magician = +5 | while its 5-minute window is open
+data Great success bonus Adept title = +5 | alchemy experiments | title needs Alchemy rank 13
+data Great success bonus Rudolf II Support Alchemy = +5 | fixed alchemy recipes and alchemy experiments | his nation, while in force
+data Atlantis appearance = no great success bonus | +20 transmutation success only, in transmute-item
+data Great success penalty Temperance = chance halved, rounded down
+data Guaranteed great success = Master's Secret | one craft
+data Minor success chance = 10% - 2% x margin | minimum 0
+data Failure chance = 15% - 1% x margin | minimum 5% | The Sun -5, minimum 3% | only recipes that define failure
+data Failure result = materials consumed, target equipment kept (Sailing Era choice)
+data Worked example = Casting rank 10 recipe, real rank 10 with +3 boost, in town as Casting Meister with Oxford tech 4: 10 + 6 + 5 + 6 = 27%
+data Worked example = Sewing rank 12 recipe at shown rank 12 on a ship with Workshop: 10 + 15 = 25% great success, yield best of two rolls
+data Worked example = Strengthen Leather boot, rank 10, at shown rank 15: failure 10%; with The Sun 5%; a failure keeps the boots
+data Worked example = boots from defence 9 to 100 in about 20 upgrades: UWO's measured 18% loss chance leaves about 2% of tries surviving all 20; the Sailing Era rule never loses the boots
+data Execute recipe contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
+data Skill rank cap and boosts = artifacts.c.skills/artifact.00701.server.progression.skill-rank-cap.txt
+data Proficiency gain = artifacts.i.craft/artifact.00796.server.production.proficiency-gain.txt
+data Tarot contract = artifacts.h.specialist/artifact.00180.server.specialist.tarot-draw.txt
+data Transmutation rates = artifacts.i.craft.alchemy.transmutation/artifact.00182.server.production.transmute-item.txt
+ref [1] resources.fandom/pages/Great-succes.txt | page Great succes, revision 117333, paragraph on frequency
+ref [2] artifacts.c.skills/artifact.00701.server.progression.skill-rank-cap.txt | rule on shown rank for effects and success rolls
+ref [3] resources.jp/wiki/Meister.txt | snapshot 2026-11-26, lines 22 and 38-40
+ref [4] resources.jp/wiki/Ship__Custom__ShipSkill.txt | snapshot 2026-11-26, rows Galley and Workshop, lines 105-106
+ref [5] resources.fandom/pages/Oxford__University.txt | page Oxford/University, revision 116156, rows Increase Production Success Rate 1-4, lines 23, 48, 59, 65
+ref [6] resources.jp/wiki/Adjutant.txt | snapshot 2026-11-26, Paymaster note, lines 100-101
+ref [7] resources.jp/wiki/TranscontinentalRailroad.txt | snapshot 2026-11-26, rows Production Great Success (NA), lines 59-60
+ref [8] resources.jp/wiki/Election.txt | snapshot 2026-11-26, row Court Alchemist, line 174
+ref [9] resources.jp/wiki/LiveEvent__AtelierOcean3.txt | snapshot 2026-11-26, row Master's Secret, line 256
+ref [10] resources.jp/wiki/Tarot.txt | snapshot 2026-11-26, rows 01 The Magician, 03 The Empress, 14 Temperance, 19 The Sun, lines 52, 54, 65, 70
+ref [11] resources.jp/wiki/Skill__Product.txt | snapshot 2026-11-26, Overview, line 21
+ref [12] resources.jp/wiki/EquipmentItem__Leg.txt | snapshot 2026-11-26, rows Leather Boots, Riding Boots, Fur Boots, lines 23, 25, 28
+ref [13] artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.strengthen-leather-boot.txt | Recipe block, Description
+ref [14] resources.jp/wiki/Appellation.txt | snapshot 2026-11-26, row Adept, line 118
+ref [15] resources.jp/wiki/Election__16th-century.txt | snapshot 2026-11-26, row Rudolf II, line 57
+ref [16] resources.jp/wiki/University.txt | snapshot 2026-11-26, rows Production Success Rate Up 1-4, lines 262-265
+test GreatSuccess_should_be_10_percent_when_shown_rank_equals_recipe_rank
+test GreatSuccess_should_be_30_percent_when_shown_rank_is_10_above_recipe_rank
+test GreatSuccess_should_be_16_percent_when_real_rank_10_has_3_boost_on_rank_10_recipe
+test GreatSuccess_should_add_5_when_casting_meister_crafts_casting_in_town
+test GreatSuccess_should_add_0_when_casting_meister_crafts_at_sea
+test GreatSuccess_should_add_15_when_sewing_at_sea_on_ship_with_workshop
+test GreatSuccess_should_add_0_when_cooking_on_ship_with_workshop
+test GreatSuccess_should_add_6_when_oxford_techs_1_to_4_are_learned
+test GreatSuccess_should_be_5_percent_when_alchemy_experiment_has_margin_0
+test GreatSuccess_should_add_5_when_adept_runs_alchemy_experiment
+test GreatSuccess_should_add_0_when_oxford_tech_4_is_learned_and_alchemy_experiment_runs
+test GreatSuccess_should_add_6_when_oxford_tech_4_is_learned_and_fixed_linguistics_recipe_runs
+test GreatSuccess_should_add_0_when_atlantis_is_on_the_map_and_alchemy_experiment_runs
+test GreatSuccess_should_add_0_when_atlantis_is_on_the_map_and_sewing_recipe_runs
+test GreatSuccess_should_halve_to_12_when_temperance_is_active_on_25_percent
+test GreatSuccess_should_be_60_percent_when_bonuses_sum_to_72
+test GreatSuccess_should_be_100_percent_when_masters_secret_is_used
+test GreatSuccess_should_roll_each_craft_when_batch_is_5
+test Yield_should_keep_higher_of_two_rolls_when_sewing_on_ship_with_workshop
+test MinorSuccess_should_be_10_percent_when_margin_is_0
+test MinorSuccess_should_be_0_percent_when_margin_is_5
+test Failure_should_be_15_percent_when_boot_upgrade_margin_is_0
+test Failure_should_be_5_percent_when_boot_upgrade_margin_is_10
+test Failure_should_be_5_percent_when_boot_upgrade_margin_is_5_and_the_sun_is_active
+test Failure_should_be_3_percent_when_boot_upgrade_margin_is_12_and_the_sun_is_active
+test Failure_should_keep_boots_and_consume_leather_and_oil_when_boot_upgrade_fails
+test Failure_should_not_change_when_workshop_is_active
+test ProficiencyGain_should_add_10_percent_when_empress_is_active_and_gain_is_10
+open What is UWO's base great success chance and how much does each rank add? Sources only say it rises with rank; the project starts at 10% + 2% per rank and will tune by simulation.
+open How much does Galley add? The source says "significantly"; a search lead says +15%. Workshop is +10% in the source; the project uses +15 for both to keep ship production worthwhile.
+open Does Workshop or Galley change the yield in UWO? The designer recalls ship production lands near the top of yield ranges; a forum lead says Workshop changes only the great success rate and not failure. The project adds a best-of-two yield roll.
+open Do the Oxford production techs add up? A search lead says all four together give at most +10%. The project uses the highest only.
+open What are UWO's minor success and failure chances? Leads measure boot upgrade failure at about 15% to 20% (70 of 382 = 18.33%) and say upgrades at sea fail more often (unverified). The project uses 15% minus 1% per rank, minimum 5%.
+open Does The Sun lower the failure rate, and The Moon lower production success? The Japanese wiki marks both as unverified. The project gives The Sun -5 and The Moon no production effect.
+open The friendly failure rule (equipment kept) departs from UWO, where the target item disappears. Revisit after simulation and economy review.
+open How much do the Adept title and Rudolf II's Support Alchemy add? Sources say only that they raise the rate; the project uses +5 each.
+open Does the University production tech affect advanced alchemy experiments? The Japanese wiki marks it unverified; the project says no.

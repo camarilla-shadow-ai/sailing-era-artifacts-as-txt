@@ -1,0 +1,15 @@
+title Luxury Goods trade goods
+status undone
+depends shared.trade-goods.catalog
+identity 00750 shared.trade-goods.luxuries
+fact The US English client trade_good table lists 41 goods in category 3 Luxury Goods. [1]
+fact Luxuries Trading: Higher purchase limit of Luxury Goods. The limit increases as the rank gets higher. [2]
+rule Every good in this folder has category Luxury Goods and uses Luxuries Trading for purchase limits and trade checks.
+rule This folder holds 37 goods, 34 of them with a US client record; each good is one file named by its English name.
+rule Nanban goods of this category are in the .nanban folder; how other goods are obtained is recorded in each file.
+data Resource index artifacts.d.trade-goods.luxuries/artifact.00750.shared.trade-goods.luxuries.resource-index.txt = 37 goods by English name
+data Korean register artifacts.d.trade-goods.luxuries/artifact.00750.shared.trade-goods.luxuries.korean-unmatched.txt = Korean records without a confident English match
+ref [1] resources.uwo-client/english-tables/trade_good.txt | trade_good rows whose last value is 3
+ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.luxuries-trading.txt | resources.jp/wiki/Skill__List.txt | row Luxuries Trading; red rank and red job markers read from the original page markup, gvo.2026-11-26 snapshot, page Skill/List, additional effects
+test LuxuriesGoods_should_use_luxuries_trading_limit_when_buying_good_of_this_folder
+test LuxuriesGoods_should_list_each_good_once_when_loading_folder

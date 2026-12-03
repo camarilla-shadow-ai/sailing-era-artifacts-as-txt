@@ -1,0 +1,55 @@
+title Town recipes and workshops
+status undone
+depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source
+identity 00785 shared.craft.town-recipes
+term town recipe = a recipe list used at a fixed NPC or machine in a town; the captain does not carry it
+term actor = the NPC or machine that offers the town recipe, for example Sawmill Craftsman or Factory Cooking Table
+term FS parts workshop = a town actor that crafts or sells free-style ship parts
+term usage price = the ducats a factory charges for each craft
+term Sea of Wonders town recipe = Production Techniques of the Great Lighthouse, Ibn's recipe list in Alexandria
+fact The Factory Cooking Table offers ten cooking recipes from Cooking rank 5 to 14, each with a Management rank 3 to 12. [1] [2]
+fact The Korean edition places the factory cooking station in Rotterdam, Le Havre, Bilbao, Portsmouth, Viana do Castelo and Cattaro. [1]
+fact The Japanese free-style parts list sells the Shipside Tank only in Ambon, Danzig, Famagusta and Portobelo, as an Honorary Mayor workshop item. [3]
+fact Factory recipes on the Japanese wiki IndustrialRevolution page charge a usage price per craft, from 800 to 3,345,600 ducats. Heavy Rapid-fire Bow Autocannons costs 2,509,200. [4] [5]
+fact English wiki NPC production entries record a cost as ducats, vigor and contribution. Fruit Bread (Apricot) costs 600 ducats and 20 contribution. [6]
+fact Ibn in Alexandria gives access to his recipes and his Paper Fragment exchange only after the captain finds the Lighthouse of Alexandria in the Sea of Wonders; the recipes are Casting, Sewing and Handicrafts rank 15 ship parts and equipment. [7] [8]
+fact The Korean edition files the same list as a fixed NPC recipe collection of Ibn (Alexandria) whose menu opens after the Alexandria lighthouse discovery. [9]
+fact The Japanese wiki lists Hyper Cannon (18) as Casting 15 from Cannon (6), Strange Cannon 5 and Set of Repair Tools. [8]
+rule Offer a town recipe only while the captain stands at its actor in one of its listed towns, in addition to every skill rank the recipe lists.
+rule A town recipe is never portable. Leaving the actor ends access.
+rule A town recipe file lists its actor, towns, extra access gates and every recipe it offers, each linked to the recipe file.
+rule Sailing Era choice: FS parts workshops are town recipes; a workshop that only sells a part records it as a vendor observation without inventing ingredients.
+rule The town index lists, per town, every recipe source that names the town; a town named in acquisition text may be a purchase place rather than a workshop.
+rule Charge a town recipe's recorded ducats, contribution and usage price once per craft, before settlement. Reject the craft without consuming anything when the captain cannot pay.
+rule Sailing Era choice: a town recipe with no recorded cost charges nothing.
+rule Sailing Era choice: a recorded vigor part is not charged on its own; production vigor follows the production vigor cost contract.
+rule Offer Production Techniques of the Great Lighthouse only at Ibn in Alexandria and only after the captain has reported the Lighthouse of Alexandria discovery. Every recipe in it still requires its own skill ranks.
+rule Sailing Era choice: the Great Lighthouse list is a town recipe, not a carried book; the English client item of the same name is the client record of that list.
+data Town recipes = 387 files | 2023 recipe links
+data Resource index = artifacts.i.craft.town-recipes/artifact.00785.shared.craft.town-recipes.resource-index.txt
+data Town index = artifacts.i.craft.town-recipes/artifact.00785.shared.craft.town-recipes.town-index.txt
+data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
+data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.vigor-cost.txt
+data Sea of Wonders town recipe = artifacts.i.craft.town-recipes/artifact.00785.shared.craft.town-recipes.production-techniques-of-the-great-lighthouse.txt
+ref [1] artifacts.i.craft.town-recipes/artifact.00785.shared.craft.town-recipes.factory-cooking-table.txt | Town recipe block: Additional access, Korean production NPC, Recipe lines
+ref [2] resources.fandom/pages/Factory-Cooking-Table.txt | page Factory Cooking Table, revision 122010, lv, addnfo2, recipe1-10
+ref [3] resources.jp/wiki/Ship__FreeStyle__ShipParts.txt | row Shipside Tank, line 155
+ref [4] resources.jp/wiki/IndustrialRevolution.txt | snapshot 2026-11-26, factory recipe tables, Usage Price column
+ref [5] artifacts.i.craft.casting/artifact.00789.shared.craft.casting.heavy-rapid-fire-bow-autocannons.txt | Recipe block, Usage price
+ref [6] artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.fruit-bread-apricot.txt | English wiki NPCprod 31 block
+ref [7] resources.fandom/pages/Sea-of-Wonders.txt | page Sea of Wonders, section Wonderful Finds, lines 87 and 104-106
+ref [8] resources.jp/wiki/Recipe__LostMemories.txt | snapshot 2026-11-26, line 29 and Hyper Cannon (18) row
+ref [9] artifacts.i.craft.town-recipes/artifact.00785.shared.craft.town-recipes.production-techniques-of-the-great-lighthouse.txt | block Korean Nojoy source, record 2148771
+test TownRecipe_should_offer_european_curry_when_captain_stands_at_factory_cooking_table_in_rotterdam
+test TownRecipe_should_reject_european_curry_when_captain_is_away_from_the_table
+test TownRecipe_should_reject_european_curry_when_town_is_not_listed
+test TownIndex_should_list_factory_cooking_table_when_reading_rotterdam
+test TownRecipe_should_reject_fruit_bread_apricot_when_captain_has_599_ducats
+test TownRecipe_should_charge_600_ducats_and_20_contribution_when_fruit_bread_apricot_is_crafted
+test TownRecipe_should_reject_hyper_cannon_18_when_captain_has_not_reported_lighthouse_of_alexandria
+test TownRecipe_should_offer_hyper_cannon_18_when_captain_reported_lighthouse_of_alexandria_and_stands_at_ibn
+test TownRecipe_should_reject_hyper_cannon_18_when_casting_is_14
+open Many town recipe sources are recorded only by the Korean edition; actor names and town lists are provisional translations.
+open FS parts workshop town lists mix towns with investment and development gates in free text; they need a structured gate per town before play.
+open Which NPC productions charge ducats? Many English wiki entries record only the middle cost part.
+open 14 Great Lighthouse recipes exist only in the Korean edition (national ram materials, Sea Monster boots); their English names are provisional translations.

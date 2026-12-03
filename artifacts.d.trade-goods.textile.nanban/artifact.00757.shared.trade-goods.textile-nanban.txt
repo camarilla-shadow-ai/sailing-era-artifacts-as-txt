@@ -1,0 +1,17 @@
+title Fibres trade goods from Nanban trade
+status undone
+depends shared.trade-goods.catalog
+identity 00757 shared.trade-goods.textile-nanban
+fact The US English client trade_good table lists 27 goods in category 6 Fibres. [1]
+fact Textile Trading: Higher purchase limit of Fibres. The limit increases as the rank gets higher. [2]
+fact The English wiki lists Nanban goods by culture area and tags them with the acquisition value Nanban. [3]
+rule Every good in this folder has category Fibres and uses Textile Trading for purchase limits and trade checks.
+rule This folder holds 6 goods, 6 of them with a US client record; each good is one file named by its English name.
+rule A good here is bought only from a Nanban trade merchant at a permitted East Asian port; selling follows the normal market rules.
+data Resource index artifacts.d.trade-goods.textile.nanban/artifact.00757.shared.trade-goods.textile-nanban.resource-index.txt = 6 goods by English name
+ref [1] resources.uwo-client/english-tables/trade_good.txt | trade_good rows whose last value is 6
+ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.textile-trading.txt | resources.jp/wiki/Skill__List.txt | row Textile Trading; red rank and red job markers read from the original page markup, gvo.2026-11-26 snapshot, page Skill/List, additional effects
+ref [3] resources.fandom/pages/Nanban-Trade-Goods-Selling-Location.txt | EN wiki page 37416 revision 123529
+test TextileNanbanGoods_should_use_textile_trading_limit_when_buying_good_of_this_folder
+test TextileNanbanGoods_should_list_each_good_once_when_loading_folder
+test TextileNanbanGoods_should_refuse_purchase_when_port_has_no_nanban_permit

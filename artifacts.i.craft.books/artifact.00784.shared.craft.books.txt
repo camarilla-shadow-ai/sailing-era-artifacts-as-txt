@@ -1,0 +1,28 @@
+title Recipe books
+status undone
+depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source
+identity 00784 shared.craft.books
+term recipe book = a portable inventory item that teaches a list of recipes while the captain carries it
+term acquisition = how the captain gets the book: shop purchase, investment reward, quest, dungeon or other reward
+fact Elaborate Scandinavian cuisine is a Cooking book sold by the Shopkeeper in Riga for 50,000 and lists four recipes, among them Beef and pork stew at rank 10. [1] [2]
+fact The Korean sale record of the same book in Riga adds a development requirement of 15,000. [1]
+fact Expert craftsman's training book is gained from the Town Official after investing 300,000 in Jaffa. [3]
+rule One file per book. A book recorded by several editions under different names is one file when its recipes align; each edition stays an evidence block.
+rule A book file lists its book item, acquisition, price, sale records and every recipe it teaches, each linked to the recipe file.
+rule Offer a book recipe only while the captain carries that book, in addition to every skill rank the recipe lists.
+rule Sailing Era choice: a book's purchase gates (price, development, investment) apply when the book is bought, not when a recipe is crafted.
+rule A source that only awards a book is recorded as an 'Awarded by' line in the book file, not as its own source file.
+data Books = 605 files | 3555 recipe links
+data Resource index = artifacts.i.craft.books/artifact.00784.shared.craft.books.resource-index.txt
+data Town index = artifacts.i.craft.town-recipes/artifact.00785.shared.craft.town-recipes.town-index.txt
+data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
+ref [1] artifacts.i.craft.books/artifact.00784.shared.craft.books.elaborate-scandinavian-cuisine.txt | Recipe book block: Acquisition, Price, Book purchase, Recipe lines
+ref [2] resources.fandom/pages/Elaborate-Scandinavian-cuisine.txt | page Elaborate Scandinavian cuisine, revision 74937, aqs, price, recipe1-4
+ref [3] resources.fandom/pages/Expert-craftsman-s-training-book.txt | page Expert craftsman's training book, revision 100605, aqs
+test RecipeBook_should_offer_beef_and_pork_stew_when_captain_carries_elaborate_scandinavian_cuisine
+test RecipeBook_should_hide_beef_and_pork_stew_when_book_is_not_carried
+test RecipeBook_should_reject_purchase_when_captain_has_49999_ducats
+test RecipeBook_should_sell_book_when_captain_has_50000_ducats_and_riga_development_is_met
+test RecipeBook_should_list_four_recipes_when_elaborate_scandinavian_cuisine_is_opened
+open Some books are recorded only by Korean or Japanese editions; their names are provisional translations and their acquisition is often unrecorded.
+open Is the Korean development requirement on book sales a purchase gate in the Sailing Era market, and which development measure does it use?

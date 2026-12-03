@@ -1,0 +1,17 @@
+title Spices trade goods from Nanban trade
+status undone
+depends shared.trade-goods.catalog
+identity 00753 shared.trade-goods.spice-nanban
+fact The US English client trade_good table lists 36 goods in category 4 Spices. [1]
+fact Spice Trading: Higher purchase limit of Spices. The limit increases as the rank gets higher. [2]
+fact The English wiki lists Nanban goods by culture area and tags them with the acquisition value Nanban. [3]
+rule Every good in this folder has category Spices and uses Spice Trading for purchase limits and trade checks.
+rule This folder holds 5 goods, 5 of them with a US client record; each good is one file named by its English name.
+rule A good here is bought only from a Nanban trade merchant at a permitted East Asian port; selling follows the normal market rules.
+data Resource index artifacts.d.trade-goods.spice.nanban/artifact.00753.shared.trade-goods.spice-nanban.resource-index.txt = 5 goods by English name
+ref [1] resources.uwo-client/english-tables/trade_good.txt | trade_good rows whose last value is 4
+ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.spice-trading.txt | resources.jp/wiki/Skill__List.txt | row Spice Trading; red rank and red job markers read from the original page markup, gvo.2026-11-26 snapshot, page Skill/List, additional effects
+ref [3] resources.fandom/pages/Nanban-Trade-Goods-Selling-Location.txt | EN wiki page 37416 revision 123529
+test SpiceNanbanGoods_should_use_spice_trading_limit_when_buying_good_of_this_folder
+test SpiceNanbanGoods_should_list_each_good_once_when_loading_folder
+test SpiceNanbanGoods_should_refuse_purchase_when_port_has_no_nanban_permit

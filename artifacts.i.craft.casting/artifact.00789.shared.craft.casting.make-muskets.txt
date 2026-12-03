@@ -1,0 +1,62 @@
+data Resource = Make muskets
+data Parent = artifacts.i.craft.casting/artifact.00789.shared.craft.casting.txt
+data Begin = Recipe | Records 14
+data Name = Make muskets
+data Primary skill = Casting | Rank 9 | artifacts.c.skills/artifact.00694.shared.catalog.skills.casting.txt
+data Material = Coal | Quantity 2 | artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.coal.txt
+data Material = Iron | Quantity 3 | artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.iron.txt
+data Material = Steel | Quantity 1 | artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.steel.txt
+data Product = Muskets | Quantity 1 to 3 | Outcome success | artifacts.d.trade-goods.firearms/artifact.00774.shared.trade-goods.firearms.muskets.txt
+data Product = Muskets | Quantity 3 | Outcome great success (Korean edition, same native item as success) | artifacts.d.trade-goods.firearms/artifact.00774.shared.trade-goods.firearms.muskets.txt
+data Product = Muskets | Quantity 1 | Outcome failure (Korean edition, same native item as success) | artifacts.d.trade-goods.firearms/artifact.00774.shared.trade-goods.firearms.muskets.txt
+data Source = Firearms techniques | recipe book | artifacts.i.craft.books/artifact.00784.shared.craft.books.firearms-techniques.txt
+data Description = Techniques for making the new style of Spanish gun.
+data Access (English wiki) = Shop Keepers:; Ceuta, Barcelona
+data Conflict = product quantity: English wiki 1~3; Korean Nojoy 2
+data Editions = US English client, English wiki, Japanese GVDB 2023 export, Korean Nojoy
+data Korean match = aligned by materials, quantities and skill ranks; provisional
+data End = Recipe
+data Begin = US English client / recipe | Records 4
+data Native ID = 135
+data Name = Make muskets
+data Text = Techniques for making the new style of Spanish gun.
+data Evidence = artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.english-client.txt | recipe, native IDs above
+data End = US English client / recipe
+data Begin = English wiki / recipe page 4868 / BookInfo 1 / recipe5 | Records 10
+data Native recipe key = page 4868 / BookInfo 1 / recipe5
+data Skill and rank = Casting | 9
+data Access or acquisition = Shop Keepers:; Ceuta, Barcelona
+data Recipe notes and gates = Techniques for making the new style of Spanish gun.
+data Evidence = resources.fandom/pages/Firearms-techniques.txt | page Firearms techniques | revision 63321 | recipe5
+data Ingredient = Coal | Quantity 2 | Item artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.coal.txt; artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.coal.txt | Match English display name; exact variant requires review
+data Ingredient = Iron | Quantity 3 | Item artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.iron.txt | Match English display name; exact variant requires review
+data Ingredient = Steel | Quantity 1 | Item artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.steel.txt; artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.steel.txt; artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.steel.txt | Match English display name; exact variant requires review
+data Product product1 = Muskets | Quantity 1~3 | Item artifacts.d.trade-goods.firearms/artifact.00774.shared.trade-goods.firearms.muskets.txt | Match English display name; exact variant requires review
+data Outcome mapping = Yield range is not a documented success/failure probability or outcome assignment.
+data End = English wiki / recipe page 4868 / BookInfo 1 / recipe5
+data Begin = Japanese GVDB 2023 export / recipe 78 / line 17228 | Records 5
+data Native recipe key = 78 / line 17228
+data Recipe row 790 = id 78  |  name Make muskets  |  book Firearms Techniques  |  product Muskets  |  skills Casting(9)  |  line 17228
+data Evidence = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipes.gvdb[1].txt | row 790
+data English label = Provisional historical translation. Ingredients and yield are not present in this export.
+data Product = Muskets | Quantity not explicitly recorded | Item artifacts.d.trade-goods.firearms/artifact.00774.shared.trade-goods.firearms.muskets.txt | Match English display name; exact variant requires review
+data End = Japanese GVDB 2023 export / recipe 78 / line 17228
+data Begin = Korean Nojoy / recipe 9622 | Records 17
+data Native recipe key = 9622
+data English label = Provisional historical translation; native ID controls identity.
+data Evidence = artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[1].txt | Nojoy recipe 9622
+data Record 9622 How to make a musket gun = source row 9622
+data name = How to make a musket gun  |  description = The technique of making the new Spanish rifle.  |  recipe book id = 9408  |  required Skill = [{"ref": 2318, "name": "Casting", "value": 9}]
+data ingredients = [{"ref": 2756, "name": "Steel", "value": 1}, {"ref": 2770, "name": "The iron", "value": 3}, {"ref": 2763, "name": "Coal", "value": 2}]
+data sophia = [not recorded]  |  era = [not recorded]  |  home production = [not recorded]  |  development = [not recorded]
+data Investment cost = [not recorded]  |  central city = [not recorded]  |  Industrial revolution = [not recorded]  |  own Industrial city = [not recorded]
+data title = [not recorded]  |  consumption contribution = [not recorded]  |  other = [not recorded]  |  success = [{"ref": 2685, "name": "Musket gun", "value": 2}]
+data greatsuccess = [{"ref": 2685, "name": "Musket gun", "value": 3}]  |  failure = [{"ref": 2685, "name": "Musket gun", "value": 1}]
+data Linked required Skill = Nojoy 2318 | Casting | Quantity or rank 9 | artifacts.p.research/artifact.00027.shared.catalog.source-identity.record-id-index.nojoy[1].txt | source row 2318; exact native identity
+data Linked ingredients = Nojoy 2756 | Steel | Quantity or rank 1 | artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.steel.txt | source row 2756; exact native identity
+data Linked ingredients = Nojoy 2770 | The iron | Quantity or rank 3 | artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.iron.txt | source row 2770; exact native identity
+data Linked ingredients = Nojoy 2763 | Coal | Quantity or rank 2 | artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.coal.txt | source row 2763; exact native identity
+data Linked success = Nojoy 2685 | Musket gun | Quantity or rank 2 | artifacts.d.trade-goods.firearms/artifact.00774.shared.trade-goods.firearms.muskets.txt | source row 2685; exact native identity
+data Linked greatsuccess = Nojoy 2685 | Musket gun | Quantity or rank 3 | artifacts.d.trade-goods.firearms/artifact.00774.shared.trade-goods.firearms.muskets.txt | source row 2685; exact native identity
+data Linked failure = Nojoy 2685 | Musket gun | Quantity or rank 1 | artifacts.d.trade-goods.firearms/artifact.00774.shared.trade-goods.firearms.muskets.txt | source row 2685; exact native identity
+data End = Korean Nojoy / recipe 9622

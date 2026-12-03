@@ -1,0 +1,69 @@
+title Alchemy recipes
+status undone
+depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source, shared.catalog.skills, shared.trade-goods.catalog
+identity 00793 shared.craft.alchemy
+term primary skill = the first skill a recipe requires; it decides the recipe folder
+term required skill = every further skill a recipe requires, each with its own minimum rank
+term rank = the captain's current rank in one skill, an integer; a recipe gate is a minimum rank
+term outcome = success, great success or failure; each outcome has its own product and quantity
+term edition = one capture of a recipe: US English client, English wiki, Japanese GVDB 2019 recipe list, Japanese GVDB 2023 export, Japanese FS parts list or Korean Nojoy
+term source = how a captain reaches a recipe: recipe book, town recipe, aide production, private farm production or quarters alchemy station
+term alchemy recipe = a fixed recipe whose primary skill is Alchemy, made from a recipe book or at a town workshop; it is not an alchemy experiment
+term alchemy experiment = advanced alchemy at a quarters bench: the captain picks a base, an apparatus operation and a reagent; see the experiment owner
+term transmutation = Sophia awakening and transmutation alchemy: an owned item is transformed for skill and Sophia cost; see the transmutation owner
+fact Building Basic Test Kiln requires Alchemy rank 10 and Casting rank 10 and consumes Sand 50, Clay 30 and Caustic lime. It is in John Dee's alchemy, learned from John Dee in London. [1] [2]
+fact The Korean edition records the same copying recipe twice: from the book Basic Alchemy-Secrets it consumes paper 4, from the Paracelsus town collection paper 2. [3] [4] [5]
+fact The Japanese Ancient Technology page lists Prayer for Guidance at the Acropolis Priest in 8 rows: Alchemy 10 with Gold Dust 100, Explorer's Household Medicine 50 and Element of Wisdom 30, then 7 Alchemy 12 rows each ending in one Legacy reward stone; every row makes a Damaged Notebook. [6]
+fact The untranslated Japanese table names Emerald and Sapphire in Prayer for Guidance rows 7 and 8; the machine translation renders them as crew titles. [7]
+fact A Japanese player log reports Prayer for Guidance costs no Sophia and that the Damaged Notebook is restored by Sophia Awakening into a Seeker's Memo. [8]
+rule Every recipe whose first required skill is Alchemy is a companion of this owner.
+rule A recipe file states, in this order, the primary skill with its minimum rank, every other required skill with its minimum rank, every material with its quantity, the product of each outcome with its quantity, every source and every edition conflict.
+rule Offer the craft only when the captain meets every listed skill rank at once. A missing second skill blocks the craft even when the primary rank is high enough.
+rule Consume the listed materials and grant the product of the selected outcome as defined in server.production.execute-recipe. A great success or failure line counts only when an edition records it.
+rule Sailing Era choice: a recipe is filed once, under its primary skill. Other required skills reach it through their folder resource index section 'Also requires'.
+rule Sailing Era choice: one file holds one recipe. Editions that agree on skills, ranks, materials and products share the file as evidence blocks; a missing quantity or skill in one edition is filled from the others and the file says so.
+rule Sailing Era choice: editions that record different consumption or different ranks stay in separate files, even under the same name. A book recipe and a town recipe with different quantities are two recipes.
+rule Keep a quantity the editions disagree on visible in a Conflict line. Do not publish the recipe for play until the conflict is reviewed.
+rule A Korean-only or Japanese-only recipe keeps its translated name marked provisional. The native ID decides identity, not the name.
+rule A recipe with an unknown product, an unrecorded quantity or no recorded source stays visible for research and is not playable.
+rule Sailing Era choice: a book alchemy recipe and a town alchemy recipe with different consumption are separate files and separate recipes; the captain pays the amount of the source used.
+rule A town alchemy recipe is a fixed recipe. It never rolls an experiment result and never wears an alchemy bench.
+rule Alchemy experiments live in artifacts.i.craft.alchemy.experiment and transmutation in artifacts.i.craft.alchemy.transmutation; this folder holds only fixed alchemy recipes.
+rule Sailing Era choice: a value marked Sailing Era design, or a Resolution line, counts as reviewed; such a recipe is playable. Simulation may retune it. This lifts the research-only status of rule 'unrecorded quantity' for these files.
+rule Sailing Era choice (friendly): when editions disagree, the recipe uses the widest product range, the lower material quantity, and no skill that only one edition lists. The Conflict line stays as evidence.
+rule Sailing Era choice: a missing quantity is designed from other recipes: a material takes the median quantity other recipes use; equipment, ship parts, furniture and a product without a recorded yield take 1; anything else takes 5.
+rule Sailing Era choice: weapon training consumes the chosen weapon of its class and returns the same weapon trained; on failure the weapon is lost, as the client text says.
+rule Sailing Era choice: test kilns use Caustic lime 1, as the client and Japanese editions record; the English wiki omits it.
+data Skill = Alchemy | artifacts.c.skills/artifact.00694.shared.catalog.skills.alchemy.txt
+data Recipes = 233 files | 110 need a second skill | 68 Korean-only | 18 with an edition conflict | 22 with an unnamed or unlinked product | 0 without a recorded source
+data Resource index = artifacts.i.craft.alchemy/artifact.00793.shared.craft.alchemy.resource-index.txt
+data Recipe file = data Resource, data Parent, then the Recipe block (Name, Primary skill, Required skill, Material, Product, Source, Description, Access, Conflict, Editions), then one block per edition with its native key and evidence
+data Execution contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
+data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
+data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
+data Design coverage = 230 recipe files: 98 designed quantities, 18 friendly conflict resolutions, 8 Prayer for Guidance variants from the Japanese table, 3 condensing-element recipes filled from their Korean twins, 3 Korean recipes read from their raw ingredients
+ref [1] artifacts.i.craft.alchemy/artifact.00793.shared.craft.alchemy.building-basic-test-kiln.txt | Recipe block, Building Basic Test Kiln
+ref [2] resources.fandom/pages/John-Dee-s-alchemy.txt | page John Dee's alchemy, revision 80937, aqs and recipe16
+ref [3] artifacts.i.craft.alchemy/artifact.00793.shared.craft.alchemy.a-copy-of-a-valuable-book-nojoy-10403.txt | Recipe block, book source
+ref [4] artifacts.i.craft.alchemy/artifact.00793.shared.craft.alchemy.a-copy-of-a-valuable-book-nojoy-187967.txt | Recipe block, town source
+ref [5] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[2].txt | Nojoy recipe 10403; artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[5].txt, Nojoy recipe 187967
+ref [6] resources.jp/wiki/AncientTechnology.txt | snapshot 2026-11-26, section Production, Priest table, 8 rows
+ref [7] ../sailing-era-artifacts-as-txt.archieves/resources.jp/gvo.2026-11-26.sqlite3 | page.title=AncientTechnology, raw wikitext, Priest table rows 7 and 8; page.title=Skill/Product/Alchemy/Sophia/table12, rows 2 and 3
+ref [8] ../sailing-era-artifacts-as-txt.archieves/resources.jp/gvo.2026-11-26.sqlite3 | page.title=AncientTechnology/log, raw wikitext, comments dated 2022-08-23 14:39:06 and 14:51:33 (the translated copy resources.jp/wiki/AncientTechnology__log.txt is empty)
+test AlchemyRecipe_should_reject_basic_test_kiln_when_casting_is_9_and_alchemy_is_10
+test AlchemyRecipe_should_allow_basic_test_kiln_when_casting_is_10_and_alchemy_is_10
+test AlchemyRecipe_should_consume_4_paper_when_copy_is_made_from_book
+test AlchemyRecipe_should_consume_2_paper_when_copy_is_made_at_town_collection
+test AlchemyRecipe_should_keep_bench_durability_when_town_recipe_is_crafted
+test AlchemyCatalog_should_file_recipe_here_when_alchemy_is_first_required_skill
+test AlchemyCatalog_should_list_recipe_under_also_requires_when_alchemy_is_second_required_skill
+test FixedAlchemy_should_use_lower_cinnabar_quantity_when_editions_disagree
+test FixedAlchemy_should_return_the_trained_sword_when_sword_training_succeeds
+test FixedAlchemy_should_lose_the_sword_when_sword_training_fails
+test PrayerForGuidance_should_require_alchemy_12_when_variant_uses_sun_gemstone
+test PrayerForGuidance_should_refuse_when_alchemy_is_11_and_variant_needs_12
+test PrayerForGuidance_should_consume_emerald_100_when_variant_uses_gemstone_of_wisdom
+open UWO's success, great success and failure chances for fixed recipes are not recorded; the project uses server.production.great-success-chance (10% + 2% x rank margin) until simulation.
+open Korean names and Korean-to-English matches are machine-aligned and provisional; each 'Korean match' line needs review before the Korean values are used for play.
+open The 8 Prayer for Guidance client records share one text; pairing them with the Japanese rows in table order is provisional.
+open The 98 designed quantities and the friendly conflict choices need a balance pass after simulation.

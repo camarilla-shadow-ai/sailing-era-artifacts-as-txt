@@ -1,0 +1,99 @@
+title Production proficiency gain and rank requirements
+status undone
+depends server.production.execute-recipe, server.progression.rank-training, server.progression.skill-rank-cap
+identity 00796 server.production.proficiency-gain
+term primary skill = the skill a recipe belongs to and trains, for example Handicrafts for Make 3 deck, medium hull
+term required skill = another skill and rank the recipe needs as a gate only, for example Shipbuilding 11 for Make 3 deck, medium hull; crafting never trains it
+term recipe rank = the rank of the primary skill the recipe lists
+term rank gap = recipe rank minus the captain's real rank of the primary skill
+term items made = the quantity one craft produces; an unstackable product (equipment, ship part) counts as 8
+term shown rank = real rank plus all active boosts, as server.progression.skill-rank-cap computes it
+fact Production proficiency has a base gain set per product type. Producing below the skill rank lowers the gain, producing above it raises the gain, and producing far below the skill rank can give no gain. [1]
+fact A great success generally gives more proficiency than a success; a failure, on recipes that define one, gives more than a great success. [1] [2]
+fact Rank-dependent proficiency always uses the real rank; boosts are ignored. Skills stored in Skill Notes gain 20% more. [1]
+fact Boosts raise the shown rank to at most 20, or 21 for a skill cleared through the epilogue. [3]
+fact A large single gain, such as 100 productions at a low rank, is limited to 26,000 surplus proficiency. [4]
+fact Farm technician production needs no player skill and gives no proficiency. [5]
+fact Recipes list one primary skill and can list required skills with their own ranks: Make 3 deck, medium hull is Handicrafts 5 and needs Shipbuilding 11. [6] [7]
+fact Some recipe lists record rank 0, such as Arabian dessert recipe with Cooking(0) in Florentine Recipes (Cooking craftsman). [8]
+fact Shipbuilding proficiency comes from building ships: Shipbuilding rank x required days x 0.525. The college skill Efficient Ship Construction halves both the days and the gain. [9]
+fact Advanced alchemy proficiency varies with the experiment result; when the item left (the product on success, the materials on failure) cannot stack, the gain tends to be higher. [10]
+fact The Casting table gives Minion Cannon (4), a rank 2 ship part, 10 / 6 / 5 / 4 / 3 / 2 / 2 / 2 / 2 / 1 on success and 15 / 9 / 7 / 6 / 4 / 3 / 3 / 3 / 3 / 1 on great success at real ranks 1 to 10. [11]
+fact The Handicrafts table gives Stone Statue, rank 10, 1 item on success and 2 on great success: 4/7 at real rank 6, 3/6 at 9, 2/4 at 10 and 1/3 at 15; Sherry, rank 8, gives 8 / 10 / 18 for minor success, success and great success at real rank 3. [12]
+fact The Alchemy table gives Simple Laboratory Table, rank 10, 100 / 66 / 50 / 40 / 32 / 28 / 24 / 22 / 20 / 18 / 16 / 14 / 14 / 12 at real ranks 1 to 14. [13]
+fact The Alchemy table gives the Alchemy Pot recipe, rank 3, 4 / 3 / 2 / 1 for 1 item at real ranks 1 to 4 and 0 from real rank 9; with 2 items on great success 9 / 6 / 4 / 3 at real ranks 1 to 4. [13]
+fact The Handicrafts table gives Leather Boots enhancement, rank 10, about two thirds of the success gain on failure: 10/15, 8/12, 6/9. [12]
+fact The Handicrafts and Casting tables (2016) note that boosts reached at most +5 and +4 then: job, equipment, aide and mentor. [12] [11]
+fact Management Technique gains only when a product greatly succeeds at sea on a moving ship with option or exclusive ship skills: recipe rank x (ship skills + 2) / (Management Technique rank + 3), three times that for an unstackable product, rounded down; quantity does not matter and a product far below the rank can give nothing. [14]
+rule A captain may produce a recipe only when the shown rank of its primary skill reaches the recipe rank and the shown rank of every required skill reaches its listed rank. One skill short rejects the craft and consumes nothing.
+rule A recipe rank of 0 needs the skill learned, with no minimum rank.
+rule Boosts have no total limit of their own; only the shown rank limit of 20, or 21 after the epilogue, applies. Equipment, aide, job, refinement and other boosts add up, so a captain with real rank 3 and +12 in boosts makes rank 15 recipes.
+rule Only the primary skill gains production proficiency. No recipe trains a required skill: Shipbuilding gains only from building and upgrading ships, never from crafting. Management Technique is the one exception: it gains from great successes at sea by its own formula.
+rule Gain per craft = recipe rank x (2 + items made) / (real rank + 1), rounded down. An unstackable product counts as 8 items. This formula reproduces the Casting, Handicrafts and Alchemy table rows exactly; the Alchemy table shows twice the value.
+rule The gap works through the divisor: a recipe far above the real rank gives many times the gain of an equal-rank recipe, and overskill shrinks the gain until rounding leaves 0. Sailing Era choice: recipe rank 0 counts as 1.
+rule A minor success and a success use the items they actually made. A great success uses its items and then multiplies by 1.5, rounded down. Sailing Era choice: a failure on a recipe that defines failure gives two thirds of the success gain, rounded down.
+rule Compute the gain from real rank, never shown rank. Credit each craft of a batch with the real rank it was made at, so a batch can cross a rank and continue with the smaller gain.
+rule Apply the Skill Notes bonus, favoured doubling, rank advance and the 26,000 surplus limit through server.progression.rank-training.
+rule Farm technician production credits no proficiency.
+rule Shipbuilding proficiency follows the ship construction rule: real Shipbuilding rank x required days x 0.525, halved with Efficient Ship Construction. The shipyard owns the action; rank training credits it.
+rule Management Technique gains floor(recipe rank x (ship skills + 2) / (rank + 3)), three times that for an unstackable product, only on a great success at sea on a moving ship with option or exclusive ship skills.
+rule Fixed Alchemy recipes, alchemy experiments and transmutation follow the production formula (designer confirmation). An experiment uses its cell's required Alchemy rank as recipe rank and the item left (product on success, materials on failure) as items made, 8 when it cannot stack.
+rule Every recipe file names a primary skill with a rank. A file whose editions give no rank carries a Sailing Era design rank and says so; farm-technician-only recipes carry "Rank none".
+data Gain formula = floor(recipe rank x (2 + items made) / (real rank + 1)) | unstackable = 8 items | great success x1.5 rounded down | failure x2/3 rounded down
+data Worked example = rank 15 ship part at real rank 3: 15 x 10 / 4 = 37 per craft; at real rank 15: 15 x 10 / 16 = 9
+data Worked example = Minion Cannon (4), rank 2: 10 at real rank 1, 1 at real rank 10; great success 15 and 1
+data Worked example = Carpentry Tools, rank 1, 2 items on success: 1 at real rank 3, 0 at real rank 4
+data Worked example = Sherry, rank 8, real rank 3: minor success 2 items 8, success 3 items 10, great success 4 items 18
+data Recipe ranks = 4,302 recipe files; 74 farm-technician-only recipes carry Rank none; 54 carry a Sailing Era design rank; 819 list at least one required skill
+data Required skills most listed = Management Technique 279 | Shipbuilding 195 | Handicrafts 119 | Casting 72 | Art 50 | Sewing 34 | Accounts 29 | Alchemy 25
+data Shipbuilding gain = Shipbuilding rank x required days x 0.525 | resources.jp/wiki/Ship__Shipbuilding.txt lines 27-28
+data Management Technique gain = floor(recipe rank x (ship skills + 2) / (rank + 3)) | x3 unstackable | great success at sea only
+data Execute recipe contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
+data Rank training contract = artifacts.c.skills/artifact.00332.server.progression.rank-training.txt
+data Skill rank cap contract = artifacts.c.skills/artifact.00701.server.progression.skill-rank-cap.txt
+data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.vigor-cost.txt
+data Great success chance = artifacts.i.craft/artifact.00797.server.production.great-success-chance.txt
+ref [1] resources.jp/wiki/Skill.txt | snapshot 2026-11-26, How to Increase Skill Proficiency, lines 55-56 and 89-92
+ref [2] resources.jp/wiki/Skill__Product.txt | snapshot 2026-11-26, Overview, lines 20-22
+ref [3] resources.jp/wiki/Skill__List.txt | snapshot 2026-11-26, header notes, line 18
+ref [4] artifacts.c.skills/artifact.00332.server.progression.rank-training.txt | fact on surplus proficiency capped at 26,000
+ref [5] resources.jp/wiki/Privatefarm__Recipe.txt | snapshot 2026-11-26, lines 11-12
+ref [6] artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.make-3-deck-medium-hull.txt | Recipe block, Primary skill and Required skill lines
+ref [7] resources.fandom/pages/Shipbuilding__Hull---II.txt | page Shipbuilding/Hull - II, revision 88925, recipe3 Handicrafts 5, Shipbuilding 11
+ref [8] artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.arabian-dessert-recipe.txt | Japanese GVDB 2023 export block, skills Cooking(0)
+ref [9] resources.jp/wiki/Ship__Shipbuilding.txt | snapshot 2026-11-26, lines 27-28
+ref [10] resources.jp/wiki/Skill__Product__Alchemy__Higher.txt | snapshot 2026-11-26, lines 9-10
+ref [11] https://wikiwiki.jp/gvonline/%E9%8B%B3%E9%80%A0 | Japanese fan wiki "Efficiency and Ability Verification Wiki*", page Casting, Last-modified 2016-11-17, proficiency quick table, row Minion Cannon (4) and header note
+ref [12] https://wikiwiki.jp/gvonline/%E5%B7%A5%E8%8A%B8 | Japanese fan wiki "Efficiency and Ability Verification Wiki*", page Handicrafts, Last-modified 2016-11-20, proficiency quick table, rows Stone Statue, Sherry, Leather Boots enhancement and header note
+ref [13] https://wikiwiki.jp/gvonline/%E9%8C%AC%E9%87%91%E8%A1%93 | Japanese fan wiki "Efficiency and Ability Verification Wiki*", page Alchemy, Last-modified 2016-11-20, proficiency quick table, rows Simple Laboratory Table and Fool's Hands training
+ref [14] https://wikiwiki.jp/gvonline/%E7%AE%A1%E7%90%86%E6%8A%80%E8%A1%93 | Japanese fan wiki "Efficiency and Ability Verification Wiki*", page Management Technique, Last-modified 2016-11-20, formula section and body notes
+test RecipeGate_should_reject_3_deck_medium_hull_when_shipbuilding_is_10
+test RecipeGate_should_allow_3_deck_medium_hull_when_handicrafts_is_5_and_shipbuilding_is_11
+test RecipeGate_should_reject_3_deck_medium_hull_when_handicrafts_is_4
+test RecipeGate_should_reject_rank_15_recipe_when_real_rank_3_has_11_boost
+test RecipeGate_should_allow_rank_15_recipe_when_real_rank_3_has_12_boost
+test RecipeGate_should_allow_rank_20_recipe_when_real_rank_3_has_17_boost
+test RecipeGate_should_allow_rank_0_recipe_when_skill_is_rank_1
+test RecipeGate_should_reject_rank_0_recipe_when_skill_is_not_learned
+test ProficiencyGain_should_credit_10_when_real_rank_1_makes_minion_cannon_4
+test ProficiencyGain_should_credit_15_when_real_rank_1_greatly_succeeds_minion_cannon_4
+test ProficiencyGain_should_credit_1_when_real_rank_10_makes_minion_cannon_4
+test ProficiencyGain_should_credit_1_when_real_rank_3_makes_2_carpentry_tools
+test ProficiencyGain_should_credit_0_when_real_rank_4_makes_2_carpentry_tools
+test ProficiencyGain_should_credit_37_when_real_rank_3_makes_rank_15_ship_part
+test ProficiencyGain_should_credit_9_when_real_rank_15_makes_rank_15_ship_part
+test ProficiencyGain_should_credit_18_when_real_rank_3_greatly_succeeds_sherry_with_4_items
+test ProficiencyGain_should_credit_6_when_rank_10_enhancement_fails_with_success_gain_9
+test ProficiencyGain_should_use_real_rank_when_boost_raises_shown_rank
+test ProficiencyGain_should_credit_handicrafts_only_when_3_deck_medium_hull_is_built
+test ProficiencyGain_should_credit_0_to_shipbuilding_when_3_deck_medium_hull_is_built
+test ProficiencyGain_should_credit_0_when_farm_technician_produces
+test ProficiencyGain_should_count_8_items_when_alchemy_experiment_leaves_an_unstackable_item
+test ProficiencyGain_should_credit_0_when_real_rank_9_makes_1_alchemy_pot
+test ManagementTechnique_should_credit_0_when_product_succeeds_without_great_success
+test ManagementTechnique_should_credit_15_when_rank_1_greatly_succeeds_rank_10_stackable_on_ship_with_4_skills
+open The production formula is fitted to 2016 fan tables; a direct formula page (atwiki "Skill Efficiency and Ability Verification Wiki", w.atwiki.jp/wiki11_dol pages 45 and 110) refused automated fetches (HTTP 403). Recheck against it, and whether later updates changed gains.
+open Failure gain: the Japanese wiki says failure gives more than a great success, the Handicrafts table shows about two thirds of success, and a search lead quotes x0.5. The project uses two thirds.
+open Designer recollection: overskill costs far more gain than the formula shows, at least for Alchemy. Designer decision: keep the plain formula for now and adjust later; Alchemy is meant to be hard. The 2016 tables fit the plain formula (Alchemy Pot gives 0 from 6 ranks above, Simple Laboratory Table still 12 of 100 at 4 ranks above).
+open 54 recipe ranks are Sailing Era design; recheck them when a source records the rank.
+open Does recipe rank 0 give any proficiency? The formula gives 0; the project counts it as 1.

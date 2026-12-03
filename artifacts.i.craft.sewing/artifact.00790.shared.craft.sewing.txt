@@ -1,0 +1,41 @@
+title Sewing recipes
+status undone
+depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source, shared.catalog.skills, shared.trade-goods.catalog
+identity 00790 shared.craft.sewing
+term primary skill = the first skill a recipe requires; it decides the recipe folder
+term required skill = every further skill a recipe requires, each with its own minimum rank
+term rank = the captain's current rank in one skill, an integer; a recipe gate is a minimum rank
+term outcome = success, great success or failure; each outcome has its own product and quantity
+term edition = one capture of a recipe: US English client, English wiki, Japanese GVDB 2019 recipe list, Japanese GVDB 2023 export, Japanese FS parts list or Korean Nojoy
+term source = how a captain reaches a recipe: recipe book, town recipe, aide production, private farm production or quarters alchemy station
+fact Making a Factory Worker Hat at the Factory Loom requires Sewing rank 5 and Management rank 3. It consumes Cotton Fabric 10, Embroidery Thread 5 and Suede 3. [1] [2]
+fact The English wiki names the product Unknown; the aligned Korean record names it the walking cap (production), quantity 1. [2] [3]
+rule Every recipe whose first required skill is Sewing is a companion of this owner.
+rule A recipe file states, in this order, the primary skill with its minimum rank, every other required skill with its minimum rank, every material with its quantity, the product of each outcome with its quantity, every source and every edition conflict.
+rule Offer the craft only when the captain meets every listed skill rank at once. A missing second skill blocks the craft even when the primary rank is high enough.
+rule Consume the listed materials and grant the product of the selected outcome as defined in server.production.execute-recipe. A great success or failure line counts only when an edition records it.
+rule Sailing Era choice: a recipe is filed once, under its primary skill. Other required skills reach it through their folder resource index section 'Also requires'.
+rule Sailing Era choice: one file holds one recipe. Editions that agree on skills, ranks, materials and products share the file as evidence blocks; a missing quantity or skill in one edition is filled from the others and the file says so.
+rule Sailing Era choice: editions that record different consumption or different ranks stay in separate files, even under the same name. A book recipe and a town recipe with different quantities are two recipes.
+rule Keep a quantity the editions disagree on visible in a Conflict line. Do not publish the recipe for play until the conflict is reviewed.
+rule A Korean-only or Japanese-only recipe keeps its translated name marked provisional. The native ID decides identity, not the name.
+rule A recipe with an unknown product, an unrecorded quantity or no recorded source stays visible for research and is not playable.
+data Skill = Sewing | artifacts.c.skills/artifact.00694.shared.catalog.skills.sewing.txt
+data Recipes = 989 files | 43 need a second skill | 136 Korean-only | 82 with an edition conflict | 40 with an unnamed or unlinked product | 13 without a recorded source
+data Resource index = artifacts.i.craft.sewing/artifact.00790.shared.craft.sewing.resource-index.txt
+data Recipe file = data Resource, data Parent, then the Recipe block (Name, Primary skill, Required skill, Material, Product, Source, Description, Access, Conflict, Editions), then one block per edition with its native key and evidence
+data Execution contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
+data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
+data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
+ref [1] artifacts.i.craft.sewing/artifact.00790.shared.craft.sewing.making-a-factory-worker-hat.txt | Recipe block, Making a Factory Worker Hat
+ref [2] resources.fandom/pages/Factory-Loom.txt | page Factory Loom, revision 100764, recipe2
+ref [3] artifacts.i.craft.sewing/artifact.00790.shared.craft.sewing.making-a-factory-worker-hat.txt | Korean Nojoy block, Linked success 1016770
+test SewingRecipe_should_reject_factory_worker_hat_when_management_is_2_and_sewing_is_5
+test SewingRecipe_should_allow_factory_worker_hat_when_management_is_3_and_sewing_is_5
+test SewingRecipe_should_reject_factory_worker_hat_when_sewing_is_4
+test SewingRecipe_should_block_publication_when_product_is_only_named_by_korean_edition
+test SewingCatalog_should_file_recipe_here_when_sewing_is_first_required_skill
+test SewingCatalog_should_list_recipe_under_also_requires_when_sewing_is_second_required_skill
+open Outcome probabilities for success, great success and failure are not recorded in any edition. The server needs a reviewed outcome policy before play.
+open Korean names and Korean-to-English matches are machine-aligned and provisional; each 'Korean match' line needs review before the Korean values are used for play.
+open The English name of the factory worker hat product is unknown; the Korean name is a provisional translation.

@@ -4,6 +4,7 @@ depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00305 shared.catalog.market-stock
 fact The US English client trade_good table contains 683 records. [1]
 fact The npcsale table has 13562 rows grouped under 1030 distinct IDs. Rows 1 and 2 share ID 147954 and city 11650 but offer different items. [7]
+rule A trade good itself (category, trading skill, nanban, description, acquisition) is defined in the trade goods catalog; this artifact owns where and at what price it is sold.
 rule Return dated local listings with cost, currency, trading class and access requirements. Preserve separate selling and buying terms and cultural specialties.
 rule The same purchase category covers wheat and chickens with different trading skills. Keep a vendor listing distinct from a trade-good definition.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
@@ -57,16 +58,16 @@ data Part artifacts.h.trade/artifact.00305.shared.catalog.market-stock.goods-sol
 data Part artifacts.h.trade/artifact.00305.shared.catalog.market-stock.goods-sold-by-vendors.nojoy[16].txt = Vendor inventories (Nojoy / npcsale)  |  756 records  |  1017002 through 1567119
 data Part artifacts.h.trade/artifact.00305.shared.catalog.market-stock.goods-sold-by-vendors.nojoy[17].txt = Vendor inventories (Nojoy / npcsale)  |  791 records  |  1567119 through 3590812
 data Part artifacts.h.trade/artifact.00305.shared.catalog.market-stock.goods-sold-by-vendors.nojoy[18].txt = Vendor inventories (Nojoy / npcsale)  |  60 records  |  3590812 through 3590848
-data Part artifacts.h.trade/artifact.00305.shared.catalog.market-stock.trade-goods.nojoy.txt = Trade goods (Nojoy / tradegoods)  |  615 records  |  2533 The paper through 3558132 Dalhest
-data Part artifacts.h.trade/artifact.00305.shared.catalog.market-stock.trade-good.english-client.txt = Trade goods (US client / trade_good)  |  683 records  |  1600001 Red Beans through 1601136 Premium Japanese Paper
+data Part artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt = Trade goods (Nojoy / tradegoods)  |  615 records  |  2533 The paper through 3558132 Dalhest
+data Part artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-good.english-client.txt = Trade goods (US client / trade_good)  |  683 records  |  1600001 Red Beans through 1601136 Premium Japanese Paper
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Reading a quote = The four price columns in this historical export have no published headers. Read them in source order. A dash marks an unrecorded value.
-data Resource index artifacts.h.trade/artifact.00305.shared.catalog.market-stock.resource-index.txt = 859 named and source files in alphabetical order
-data Native crafting item directory = artifacts.h.trade/artifact.00305.shared.catalog.market-stock.crafting-item-index.txt
-data Crafting ingredient and product routes = artifacts.i.production/artifact.00313.shared.catalog.production-book.item-index.txt
-ref [1] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.trade-good.english-client.txt | Trade goods (US client / trade_good) / English block 4, trade_good, all rows, native key at array offset 0, 683 records, native IDs 1600001 to 1601136
+data Resource index artifacts.h.trade/artifact.00305.shared.catalog.market-stock.resource-index.txt = 214 port price lists and market files; trade goods are in artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.txt
+data Trade goods catalog = artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.txt
+data Crafting ingredient and product routes = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
+ref [1] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-good.english-client.txt | Trade goods (US client / trade_good) / English block 4, trade_good, all rows, native key at array offset 0, 683 records, native IDs 1600001 to 1601136
 ref [2] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt | Trade good category (US client / trade_good_category) / English block 4, trade_good_category, all rows, native key at array offset 0, 20 records, native IDs 0 to 19
-ref [3] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / Korean Nojoy, tradegoods, all rows, key=id, 615 records, native IDs 2533 to 3558132
+ref [3] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / Korean Nojoy, tradegoods, all rows, key=id, 615 records, native IDs 2533 to 3558132
 ref [4] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt | Vendor inventories (Nojoy / npcsale) / Korean Nojoy, npcsale, all rows, occurrence key=snapshot and rowid, grouping field=id, 13562 records, native IDs 147954 to 3590848
 ref [5] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.culture.txt | Culture (Nojoy / culture) / Korean Nojoy, culture, all rows, key=id, 30 records, native IDs 36003 to 241085
 ref [6] artifacts.p.research/artifact.00436.shared.catalog.annex-record.txt | Item names, categories and vendors (GVDB) / CP932, IDs 1 and 2, trade goods whiskey and beer

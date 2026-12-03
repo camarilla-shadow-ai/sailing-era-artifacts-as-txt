@@ -1,0 +1,63 @@
+data Resource = Milling process
+data Parent = artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.txt
+data Begin = Recipe | Records 12
+data Name = Milling process
+data Primary skill = Cooking | Rank 1 | artifacts.c.skills/artifact.00694.shared.catalog.skills.cooking.txt
+data Material = Wheat | Quantity 1 | artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.flour.txt
+data Product = Flour | Quantity 1 to 3 | Outcome success | artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.flour.txt
+data Product = Flour | Quantity 3 | Outcome great success (Korean edition, same native item as success) | artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.flour.txt
+data Product = Flour | Quantity 1 | Outcome failure (Korean edition, same native item as success) | artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.flour.txt
+data Source = Simple recipes | recipe book | artifacts.i.craft.books/artifact.00784.shared.craft.books.simple-recipes.txt
+data Description = How to make flour from wheat.
+data Access (English wiki) = Quest:; All Major Cities: The Town's Top Gastronome; Item shop:; Bordeaux, Palma, Sagres, Oxford
+data Conflict = product quantity: English wiki 1~3; Japanese GVDB 2019 recipe list 2; Korean Nojoy 2
+data Editions = US English client, English wiki, Japanese GVDB 2019 recipe list, Japanese GVDB 2023 export, Korean Nojoy
+data Korean match = aligned by materials, quantities and skill ranks; provisional
+data End = Recipe
+data Begin = US English client / recipe | Records 4
+data Native ID = 232
+data Name = Milling process
+data Text = How to make flour from wheat.
+data Evidence = artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.english-client.txt | recipe, native IDs above
+data End = US English client / recipe
+data Begin = English wiki / recipe page 3057 / BookInfo 1 / recipe3 | Records 8
+data Native recipe key = page 3057 / BookInfo 1 / recipe3
+data Skill and rank = Cooking | 1
+data Access or acquisition = Quest:; All Major Cities: The Town's Top Gastronome; Item shop:; Bordeaux, Palma, Sagres, Oxford
+data Recipe notes and gates = How to make flour from wheat.
+data Evidence = resources.fandom/pages/Simple-recipes.txt | page Simple recipes | revision 117906 | recipe3
+data Ingredient = Wheat | Quantity 1 | Item artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.flour.txt; artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.wheat.txt; artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.wheat.txt | Match English display name; exact variant requires review
+data Product product1 = Flour | Quantity 1~3 | Item artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.flour.txt | Match English display name; exact variant requires review
+data Outcome mapping = Yield range is not a documented success/failure probability or outcome assignment.
+data End = English wiki / recipe page 3057 / BookInfo 1 / recipe3
+data Begin = Japanese GVDB 2019 recipe list / recipe 1 / resources.jp/gvdb.recipe-cyouri.txt / row 380 | Records 6
+data Native recipe key = 1 / resources.jp/gvdb.recipe-cyouri.txt / row 380
+data Recipe row 380 = source_file resources.jp/gvdb.recipe-cyouri.txt  |  recipe_id 1  |  name Milling process  |  skills Cooking(1)  |  products Flour x2  |  ingredients Wheat x1  |  recipe_url https://web.archive.org/web/20191215170415/https://gvdb.mydns.jp/db/module/TradeDB/action/RecipeShow?id=1
+data Evidence = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipe-books.gvdb[1].txt | row 380
+data English label = Provisional historical translation; repeated IDs retain each observation.
+data Product = Flour | Quantity 2 | Item artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.flour.txt | Match English display name; exact variant requires review
+data Ingredient = Wheat | Quantity 1 | Item artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.flour.txt; artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.wheat.txt; artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.wheat.txt | Match English display name; exact variant requires review
+data End = Japanese GVDB 2019 recipe list / recipe 1 / resources.jp/gvdb.recipe-cyouri.txt / row 380
+data Begin = Japanese GVDB 2023 export / recipe 1 / line 18633 | Records 5
+data Native recipe key = 1 / line 18633
+data Recipe row 2195 = id 1  |  name Milling process  |  book Simple Recipes  |  product Flour  |  skills Cooking(1)  |  line 18633
+data Evidence = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.recipes.gvdb[2].txt | row 2195
+data English label = Provisional historical translation. Ingredients and yield are not present in this export.
+data Product = Flour | Quantity not explicitly recorded | Item artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.flour.txt | Match English display name; exact variant requires review
+data End = Japanese GVDB 2023 export / recipe 1 / line 18633
+data Begin = Korean Nojoy / recipe 10227 | Records 14
+data Native recipe key = 10227
+data English label = Provisional historical translation; native ID controls identity.
+data Evidence = artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[2].txt | Nojoy recipe 10227
+data Record 10227 Legal Notice = source row 10227
+data name = Legal Notice  |  description = How to Make Wheat and Flour  |  recipe book id = 10160  |  required Skill = [{"ref": 2316, "name": "Cooking", "value": 1}]
+data ingredients = [{"ref": 2824, "name": "Wheat", "value": 1}]  |  sophia = [not recorded]  |  era = [not recorded]  |  home production = [not recorded]
+data development = [not recorded]  |  Investment cost = [not recorded]  |  central city = [not recorded]  |  Industrial revolution = [not recorded]
+data own Industrial city = [not recorded]  |  title = [not recorded]  |  consumption contribution = [not recorded]  |  other = [not recorded]
+data success = [{"ref": 2545, "name": "Wheat", "value": 2}]  |  greatsuccess = [{"ref": 2545, "name": "Wheat", "value": 3}]  |  failure = [{"ref": 2545, "name": "Wheat", "value": 1}]
+data Linked required Skill = Nojoy 2316 | Cooking | Quantity or rank 1 | artifacts.p.research/artifact.00027.shared.catalog.source-identity.record-id-index.nojoy[1].txt | source row 2316; exact native identity
+data Linked ingredients = Nojoy 2824 | Wheat | Quantity or rank 1 | artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.wheat.txt | source row 2824; exact native identity
+data Linked success = Nojoy 2545 | Wheat | Quantity or rank 2 | artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.flour.txt | source row 2545; exact native identity
+data Linked greatsuccess = Nojoy 2545 | Wheat | Quantity or rank 3 | artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.flour.txt | source row 2545; exact native identity
+data Linked failure = Nojoy 2545 | Wheat | Quantity or rank 1 | artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.flour.txt | source row 2545; exact native identity
+data End = Korean Nojoy / recipe 10227

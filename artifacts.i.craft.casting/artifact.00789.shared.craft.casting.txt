@@ -1,0 +1,52 @@
+title Casting recipes
+status undone
+depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source, shared.catalog.skills, shared.trade-goods.catalog
+identity 00789 shared.craft.casting
+term primary skill = the first skill a recipe requires; it decides the recipe folder
+term required skill = every further skill a recipe requires, each with its own minimum rank
+term rank = the captain's current rank in one skill, an integer; a recipe gate is a minimum rank
+term outcome = success, great success or failure; each outcome has its own product and quantity
+term edition = one capture of a recipe: US English client, English wiki, Japanese GVDB 2019 recipe list, Japanese GVDB 2023 export, Japanese FS parts list or Korean Nojoy
+term source = how a captain reaches a recipe: recipe book, town recipe, aide production, private farm production or quarters alchemy station
+fact Superior iron plate hardening requires Casting rank 13 and Wares Trading rank 5. It consumes Steel 8 and Iron plating 1 and yields Hardened Iron plating 1. [1] [2]
+fact The English wiki NPC production list records the cost ';5;' for this recipe. Its parts are ducats, vigor and contribution, so only the middle part, 5, is recorded. [2] [3]
+fact Of 1091 casting recipes, 33 name a different item for a great success; 26 of those give a Master's version, such as Master's Cannon (18) from Cannon (18). [4] [5]
+fact Pursuit casting recipes such as Ultimate Stern Flare Howitzer state that a great success gives the same item. [6]
+rule Every recipe whose first required skill is Casting is a companion of this owner.
+rule A recipe file states, in this order, the primary skill with its minimum rank, every other required skill with its minimum rank, every material with its quantity, the product of each outcome with its quantity, every source and every edition conflict.
+rule Offer the craft only when the captain meets every listed skill rank at once. A missing second skill blocks the craft even when the primary rank is high enough.
+rule Consume the listed materials and grant the product of the selected outcome as defined in server.production.execute-recipe. A great success or failure line counts only when an edition records it.
+rule Sailing Era choice: a recipe is filed once, under its primary skill. Other required skills reach it through their folder resource index section 'Also requires'.
+rule Sailing Era choice: one file holds one recipe. Editions that agree on skills, ranks, materials and products share the file as evidence blocks; a missing quantity or skill in one edition is filled from the others and the file says so.
+rule Sailing Era choice: editions that record different consumption or different ranks stay in separate files, even under the same name. A book recipe and a town recipe with different quantities are two recipes.
+rule Keep a quantity the editions disagree on visible in a Conflict line. Do not publish the recipe for play until the conflict is reviewed.
+rule A Korean-only or Japanese-only recipe keeps its translated name marked provisional. The native ID decides identity, not the name.
+rule A recipe with an unknown product, an unrecorded quantity or no recorded source stays visible for research and is not playable.
+rule A great success on a casting recipe that names a great-success product grants that product; the rule is in execute-recipe.
+rule Sailing Era choice: the vigor part of an NPC production cost is the skill vigor and is charged by the production vigor cost contract, not stored per recipe.
+data Skill = Casting | artifacts.c.skills/artifact.00694.shared.catalog.skills.casting.txt
+data Recipes = 1143 files | 256 need a second skill | 358 Korean-only | 52 with an edition conflict | 115 with an unnamed or unlinked product | 45 without a recorded source
+data Resource index = artifacts.i.craft.casting/artifact.00789.shared.craft.casting.resource-index.txt
+data Recipe file = data Resource, data Parent, then the Recipe block (Name, Primary skill, Required skill, Material, Product, Source, Description, Access, Conflict, Editions), then one block per edition with its native key and evidence
+data Execution contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
+data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
+data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
+data Execute recipe contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
+data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.vigor-cost.txt
+ref [1] artifacts.i.craft.casting/artifact.00789.shared.craft.casting.superior-iron-plate-hardening.txt | Recipe block, Superior iron plate hardening
+ref [2] resources.fandom/pages/NPC-Productions__Basic__Casting.txt | page NPC Productions/Basic/Casting, revision 120072, NPCprod Superior iron plate hardening
+ref [3] artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.fruit-bread-apricot.txt | English wiki NPCprod 31 block: Ducats 600, Contribution 20; Japanese published recipe memo 'Contributions 20 Consumption'
+ref [4] artifacts.i.craft.casting/artifact.00789.shared.craft.casting.cannon-18.txt | Recipe block, Product lines
+ref [5] artifacts.i.craft.casting/artifact.00789.shared.craft.casting.resource-index.txt | recipes listed by file; count of Product lines with Outcome great success naming another item file
+ref [6] artifacts.i.craft.casting/artifact.00789.shared.craft.casting.ultimate-stern-flare-howitzer.txt | Recipe block, Description
+test CastingRecipe_should_reject_iron_plate_hardening_when_wares_trading_is_4_and_casting_is_13
+test CastingRecipe_should_allow_iron_plate_hardening_when_wares_trading_is_5_and_casting_is_13
+test CastingRecipe_should_reject_iron_plate_hardening_when_casting_is_12_and_wares_trading_is_5
+test CastingRecipe_should_consume_8_steel_and_1_iron_plating_when_craft_succeeds
+test CastingCatalog_should_file_recipe_here_when_casting_is_first_required_skill
+test CastingCatalog_should_list_recipe_under_also_requires_when_casting_is_second_required_skill
+test CastingRecipe_should_grant_masters_cannon_18_when_cannon_18_greatly_succeeds
+test CastingRecipe_should_grant_ultimate_stern_flare_howitzer_when_it_greatly_succeeds
+open Outcome probabilities for success, great success and failure are not recorded in any edition. The server needs a reviewed outcome policy before play.
+open Korean names and Korean-to-English matches are machine-aligned and provisional; each 'Korean match' line needs review before the Korean values are used for play.
+open The English wiki template that names the NPC production cost parts is not in the local snapshot. The project reads the middle part as skill vigor because it equals the Casting vigor 5.

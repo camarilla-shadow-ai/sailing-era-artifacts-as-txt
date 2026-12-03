@@ -1,0 +1,90 @@
+title Production vigor cost
+status undone
+depends server.production.execute-recipe, shared.catalog.skills, server.production.meister-apprentice
+identity 00795 server.production.vigor-cost
+term vigor = the captain's pool spent to use a skill; the Japanese wiki calls it Action Points, Mobility or Stamina
+term skill vigor = the vigor one use of a skill costs, listed per skill in the skill catalog
+term base production cost = the sum of the skill vigor of every skill a recipe requires
+term production reduction = a source that lowers the vigor a production costs: Meister title, aide Production Assistance, My Recipe, The High Priestess
+fact The English skill catalog gives Cooking, Casting, Sewing, Handicrafts, Storage and Linguistics a vigor of 5. [1]
+fact Alchemy costs 10 vigor in the English skill catalog and 20 in the Japanese skill list. [2]
+fact A recipe that needs two production skills, such as a JB part or gold dust to gold, costs 10 vigor; the Meister reduction makes it 8. [3]
+fact The Meister title reduces production vigor by 20% in towns only: a cost of 5 becomes 4 and a cost of 10 becomes 8. It has no effect on land or sea maps. [3]
+fact Meister, aide production support and My Recipe stack: two of them reduce a cost of 5 by 2, all three by 3, so a cost of 5 becomes 2. [3]
+fact The tarot card The High Priestess gives the same 20% reduction, but production cost never falls below half the base, rounded down: 5 to 2, 10 to 5, 20 to 10. [3] [4]
+fact An aide with Production Assistance for Cooking, Sewing, Casting or Handicrafts lowers that skill's production cost from 5 to 4. [5]
+fact The sailor manual Sailors' Basics on Production Assistance makes the aide Production Assistance reduction greater. [6]
+fact Recipes called from My Recipe cost 20% less vigor, for example 10 to 8; the same recipe called from the normal recipe list costs the full amount. [7]
+fact The court titles Imperial Engineer Chief, Court Tailor and Court Artist allow Casting, Sewing and Handicrafts production without vigor. [8]
+fact The election policy Improve Production Efficiency gives a chance to produce without vigor. [9]
+fact Potential gem rank 4 lowers production skill vigor by 1 with a 5% chance; rank 5 with a 7% chance. [10]
+fact The ship skill New Alchemy Method reduces the vigor of Alchemy-primary production, alchemy experiments and transmutation. [11]
+fact The ornament display effect Reduce Vigour Consumption, the 2160-day Legend reward and the 2009 net cafe bonus reduce skill vigor except for production. [12] [13] [14]
+fact Maximum vigor = (adventure level + trade level + combat level) x 5 + 30; a total level of 1 gives 35. The cap is 1,485. [15]
+fact Taverns and dining halls restore vigor; food and drink ordered together restore twice as much. A course meal restores vigor completely and is offered only when maximum vigor is at least 200. [16] [17]
+fact Farm technicians need no player skill but their production costs vigor, reduced by Meister and aide production assistance as usual. [18]
+rule Sailing Era choice: production vigor belongs to the skill, not the recipe. A recipe costs the sum of the skill vigor of its primary and required skills; recipe files carry no vigor value.
+rule Sailing Era choice: every production skill costs 5. A fixed Alchemy recipe costs 10; an alchemy experiment and a transmutation cost 20 each.
+rule Sailing Era choice: each production reduction removes 20% of the base cost rounded down, at least 1. Reductions add up. Production never costs less than 1 unless a free-production source applies.
+rule The Meister reduction applies only in a town and only when the captain holds the Meister title of the primary skill.
+rule The aide reduction applies only when the captain's aide has Production Assistance for the primary skill.
+rule The My Recipe reduction applies only when the recipe is called from My Recipe.
+rule While The High Priestess is active, the cost never falls below half the base cost, rounded down.
+rule Sailing Era choice: the ship skill New Alchemy Method counts as one production reduction for Alchemy-primary recipes, experiments and transmutation.
+rule Sailing Era choice: Sailors' Basics on Production Assistance raises the aide reduction from 20% to 40% of the base cost.
+rule A court title for the primary skill makes that production cost 0 vigor.
+rule Sailing Era choice: Improve Production Efficiency makes one production cost 0 vigor with a 10% chance; a potential gem removes 1 more vigor with its listed chance.
+rule Ornament, Legend and net cafe vigor reductions never apply to production.
+rule Reject a production when the captain has less vigor than its final cost. Deduct the cost once per craft, before the outcome is rolled.
+rule Sailing Era choice: production itself charges no ducats. Ducats are charged only by a town facility usage price, an NPC production cost or an ornament commission. Alchemy experiments charge none.
+data Skill vigor Cooking = 5 | artifacts.c.skills/artifact.00694.shared.catalog.skills.cooking.txt
+data Skill vigor Casting = 5 | artifacts.c.skills/artifact.00694.shared.catalog.skills.casting.txt
+data Skill vigor Sewing = 5 | artifacts.c.skills/artifact.00694.shared.catalog.skills.sewing.txt
+data Skill vigor Handicrafts = 5 | artifacts.c.skills/artifact.00694.shared.catalog.skills.handicrafts.txt
+data Skill vigor Storage = 5 | artifacts.c.skills/artifact.00694.shared.catalog.skills.storage.txt
+data Skill vigor Linguistics = 5 | artifacts.c.skills/artifact.00694.shared.catalog.skills.linguistics.txt
+data Skill vigor Alchemy = 10 for a fixed recipe, 20 for an experiment or a transmutation | artifacts.c.skills/artifact.00694.shared.catalog.skills.alchemy.txt
+data Worked example = Casting recipe, base 5: Meister in town 4; plus aide 3; plus My Recipe 2
+data Worked example = Casting and Handicrafts recipe, base 10: Meister in town 8; plus aide 6; plus My Recipe 4
+data Worked example = base 10 with The High Priestess and all three reductions: 2 by the reductions, raised to the floor 5
+data Execute recipe contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
+data Meister contract = artifacts.i.craft/artifact.00384.server.production.meister-apprentice.txt
+data Tarot contract = artifacts.h.specialist/artifact.00180.server.specialist.tarot-draw.txt
+ref [1] artifacts.c.skills/artifact.00694.shared.catalog.skills.casting.txt | block English skill costs, levels and effects, field Vigor; same field in cooking, sewing, handicrafts, storage and linguistics
+ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.alchemy.txt | field Vigor in the English skill costs block (10) and the Japanese skill list block (20)
+ref [3] resources.jp/wiki/Meister.txt | snapshot 2026-11-26, lines 23-29 and 38-44
+ref [4] artifacts.h.specialist/artifact.00180.server.specialist.tarot-draw.tarot-source-notes.txt | row 02 The High Priestess
+ref [5] resources.jp/wiki/Adjutant__Skill.txt | snapshot 2026-11-26, Paymaster Production Assistance rows, lines 85-88
+ref [6] resources.jp/wiki/ShipItem__Sailor__table.txt | snapshot 2026-11-26, row Sailors' Basics on Production Assistance, line 109
+ref [7] resources.jp/wiki/Recipe.txt | snapshot 2026-11-26, My Recipe note, line 73
+ref [8] resources.jp/wiki/Election.txt | snapshot 2026-11-26, rows Imperial Engineer Chief, Court Tailor, Court Artist, lines 163-165
+ref [9] resources.jp/wiki/Election__15th-century.txt | snapshot 2026-11-26, Improve Production Efficiency rows, lines 27 and 71
+ref [10] resources.jp/wiki/Status__PotentialGem__table2.txt | snapshot 2026-11-26, rank 4 and rank 5 rows, lines 27 and 42
+ref [11] resources.jp/wiki/Ship__Custom__ShipSkill.txt | snapshot 2026-11-26, row New Alchemy Method, line 225
+ref [12] resources.jp/wiki/Apartment__Ornaments.txt | snapshot 2026-11-26, row Reduce Vigour Consumption, line 54
+ref [13] resources.jp/wiki/Skill.txt | snapshot 2026-11-26, 2160 days Legend row, line 163
+ref [14] resources.jp/wiki/NetCafe.txt | snapshot 2026-11-26, August 2009 bonus, line 117
+ref [15] resources.jp/wiki/Status.txt | snapshot 2026-11-26, Stamina, lines 100-103
+ref [16] resources.jp/wiki/Bar.txt | snapshot 2026-11-26, lines 10, 27 and 32
+ref [17] resources.jp/wiki/Bar__Course.txt | snapshot 2026-11-26, lines 12 and 16
+ref [18] resources.jp/wiki/Privatefarm__Recipe.txt | snapshot 2026-11-26, line 11
+test VigorCost_should_cost_5_when_recipe_requires_only_casting
+test VigorCost_should_cost_10_when_recipe_requires_casting_and_handicrafts
+test VigorCost_should_cost_10_when_fixed_alchemy_recipe_is_produced
+test VigorCost_should_cost_20_when_alchemy_experiment_runs
+test VigorCost_should_cost_4_when_casting_meister_produces_casting_recipe_in_town
+test VigorCost_should_cost_5_when_casting_meister_produces_outside_a_town
+test VigorCost_should_cost_5_when_sewing_meister_produces_casting_recipe
+test VigorCost_should_cost_2_when_meister_aide_and_my_recipe_reduce_cost_5
+test VigorCost_should_cost_8_when_meister_produces_two_skill_recipe_in_town
+test VigorCost_should_cost_5_when_high_priestess_and_three_reductions_apply_to_cost_10
+test VigorCost_should_cost_0_when_court_tailor_sews
+test VigorCost_should_cost_5_when_reduce_vigour_consumption_ornament_is_active
+test VigorCost_should_reject_production_when_captain_has_4_vigor_and_cost_is_5
+test VigorCost_should_produce_when_captain_has_5_vigor_and_cost_is_5
+test VigorPool_should_hold_35_when_total_level_is_1
+open How much more does Sailors' Basics on Production Assistance reduce aide production vigor? The project uses 40% of the base.
+open How much does New Alchemy Method reduce alchemy vigor? The project counts it as one 20% reduction.
+open What chance does Improve Production Efficiency give? The project uses 10%.
+open Do alchemy experiments and transmutation cost the Japanese 20 or the English 10 vigor? The project uses 20 for both and 10 for fixed alchemy recipes, following the designer's recollection that alchemy costs more.
+open Does a Meister reduction need the title of the primary skill, or any production Meister title? The project requires the primary skill.

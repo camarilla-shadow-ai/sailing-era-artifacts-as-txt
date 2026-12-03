@@ -1,0 +1,17 @@
+title Crafts trade goods from Nanban trade
+status undone
+depends shared.trade-goods.catalog
+identity 00779 shared.trade-goods.crafts-nanban
+fact The US English client trade_good table lists 29 goods in category 17 Crafts. [1]
+fact Crafts Trading: Higher purchase limit of Crafts. The limit increases as the rank gets higher. [2]
+fact The English wiki lists Nanban goods by culture area and tags them with the acquisition value Nanban. [3]
+rule Every good in this folder has category Crafts and uses Crafts Trading for purchase limits and trade checks.
+rule This folder holds 8 goods, 8 of them with a US client record; each good is one file named by its English name.
+rule A good here is bought only from a Nanban trade merchant at a permitted East Asian port; selling follows the normal market rules.
+data Resource index artifacts.d.trade-goods.crafts.nanban/artifact.00779.shared.trade-goods.crafts-nanban.resource-index.txt = 8 goods by English name
+ref [1] resources.uwo-client/english-tables/trade_good.txt | trade_good rows whose last value is 17
+ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.crafts-trading.txt | resources.jp/wiki/Skill__List.txt | row Crafts Trading; red rank and red job markers read from the original page markup, gvo.2026-11-26 snapshot, page Skill/List, additional effects
+ref [3] resources.fandom/pages/Nanban-Trade-Goods-Selling-Location.txt | EN wiki page 37416 revision 123529
+test CraftsNanbanGoods_should_use_crafts_trading_limit_when_buying_good_of_this_folder
+test CraftsNanbanGoods_should_list_each_good_once_when_loading_folder
+test CraftsNanbanGoods_should_refuse_purchase_when_port_has_no_nanban_permit

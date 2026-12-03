@@ -1,0 +1,46 @@
+title Cooking recipes
+status undone
+depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source, shared.catalog.skills, shared.trade-goods.catalog
+identity 00788 shared.craft.cooking
+term primary skill = the first skill a recipe requires; it decides the recipe folder
+term required skill = every further skill a recipe requires, each with its own minimum rank
+term rank = the captain's current rank in one skill, an integer; a recipe gate is a minimum rank
+term outcome = success, great success or failure; each outcome has its own product and quantity
+term edition = one capture of a recipe: US English client, English wiki, Japanese GVDB 2019 recipe list, Japanese GVDB 2023 export, Japanese FS parts list or Korean Nojoy
+term source = how a captain reaches a recipe: recipe book, town recipe, aide production, private farm production or quarters alchemy station
+fact Beef and pork stew requires Cooking rank 10 and consumes Beef 2, Onions 1 and Pork 2. It yields Karelian Stew 1-2. [1] [2]
+fact The Korean record of Beef and pork stew yields 1 on success and 2 on great success. [3]
+fact Cooking European-style Curry at the Factory Cooking Table requires Cooking rank 8 and Management rank 6 and consumes Wetland Rice 2, Onions 1 and Curry Powder 1. [4] [5]
+rule Every recipe whose first required skill is Cooking is a companion of this owner.
+rule A recipe file states, in this order, the primary skill with its minimum rank, every other required skill with its minimum rank, every material with its quantity, the product of each outcome with its quantity, every source and every edition conflict.
+rule Offer the craft only when the captain meets every listed skill rank at once. A missing second skill blocks the craft even when the primary rank is high enough.
+rule Consume the listed materials and grant the product of the selected outcome as defined in server.production.execute-recipe. A great success or failure line counts only when an edition records it.
+rule Sailing Era choice: a recipe is filed once, under its primary skill. Other required skills reach it through their folder resource index section 'Also requires'.
+rule Sailing Era choice: one file holds one recipe. Editions that agree on skills, ranks, materials and products share the file as evidence blocks; a missing quantity or skill in one edition is filled from the others and the file says so.
+rule Sailing Era choice: editions that record different consumption or different ranks stay in separate files, even under the same name. A book recipe and a town recipe with different quantities are two recipes.
+rule Keep a quantity the editions disagree on visible in a Conflict line. Do not publish the recipe for play until the conflict is reviewed.
+rule A Korean-only or Japanese-only recipe keeps its translated name marked provisional. The native ID decides identity, not the name.
+rule A recipe with an unknown product, an unrecorded quantity or no recorded source stays visible for research and is not playable.
+data Skill = Cooking | artifacts.c.skills/artifact.00694.shared.catalog.skills.cooking.txt
+data Recipes = 624 files | 36 need a second skill | 151 Korean-only | 284 with an edition conflict | 38 with an unnamed or unlinked product | 1 without a recorded source
+data Resource index = artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.resource-index.txt
+data Recipe file = data Resource, data Parent, then the Recipe block (Name, Primary skill, Required skill, Material, Product, Source, Description, Access, Conflict, Editions), then one block per edition with its native key and evidence
+data Execution contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
+data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
+data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
+ref [1] artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.beef-and-pork-stew.txt | Recipe block, Beef and pork stew
+ref [2] resources.fandom/pages/Elaborate-Scandinavian-cuisine.txt | page Elaborate Scandinavian cuisine, revision 74937, recipe4
+ref [3] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[5].txt | Nojoy recipe 44932, success and greatsuccess
+ref [4] artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.cooking-european-style-curry.txt | Recipe block, Cooking European-style Curry
+ref [5] resources.fandom/pages/Factory-Cooking-Table.txt | page Factory Cooking Table, revision 122010, recipe6
+test CookingRecipe_should_reject_beef_and_pork_stew_when_cooking_is_9
+test CookingRecipe_should_allow_beef_and_pork_stew_when_cooking_is_10
+test CookingRecipe_should_grant_2_karelian_stew_when_great_success_is_selected
+test CookingRecipe_should_reject_european_curry_when_management_is_5_and_cooking_is_8
+test CookingRecipe_should_allow_european_curry_when_management_is_6_and_cooking_is_8
+test CookingRecipe_should_preserve_materials_when_onions_are_missing
+test CookingCatalog_should_file_recipe_here_when_cooking_is_first_required_skill
+test CookingCatalog_should_list_recipe_under_also_requires_when_cooking_is_second_required_skill
+open Outcome probabilities for success, great success and failure are not recorded in any edition. The server needs a reviewed outcome policy before play.
+open Korean names and Korean-to-English matches are machine-aligned and provisional; each 'Korean match' line needs review before the Korean values are used for play.
+open The English wiki gives Karelian Stew 1-2 and the Japanese and Korean editions give 1 on success. Which edition sets the Sailing Era success quantity?

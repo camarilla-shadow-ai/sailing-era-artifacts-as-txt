@@ -7,7 +7,9 @@ Read `starting.point.txt` for context. These rules are strict. Exemplar group: `
 - Everything is plain text (`.txt`, UTF-8, LF, final newline, English). No spreadsheets, JSON, generators
   or links as a substitute for data. Short facts, one statement per line. No prose paragraphs.
 - Group folder: `artifacts.<letter>.<topic>/`; the letter is the main group (a foundation ... p research),
-  listed at the top of `artifacts.index.txt`. At most 20 main groups.
+  listed at the top of `artifacts.index.txt`. At most 20 main groups. A topic may have dotted
+  subtopics, each its own flat folder with its own owner: `artifacts.i.craft.cooking/`,
+  `artifacts.d.trade-goods.fabric.nanban/`.
 - Owner: `artifacts.<letter>.<topic>/artifact.<NNNNN>.<client|server|shared>.<group>.<requirement>.txt`.
   Stable ID = `<side>.<group>.<requirement>`. Priority `NNNNN` is unique; a prerequisite has a lower
   priority than its dependents. IDs never change silently: rename only with the tool.

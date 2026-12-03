@@ -1,0 +1,42 @@
+title Handicrafts recipes
+status undone
+depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source, shared.catalog.skills, shared.trade-goods.catalog
+identity 00791 shared.craft.handicrafts
+term primary skill = the first skill a recipe requires; it decides the recipe folder
+term required skill = every further skill a recipe requires, each with its own minimum rank
+term rank = the captain's current rank in one skill, an integer; a recipe gate is a minimum rank
+term outcome = success, great success or failure; each outcome has its own product and quantity
+term edition = one capture of a recipe: US English client, English wiki, Japanese GVDB 2019 recipe list, Japanese GVDB 2023 export, Japanese FS parts list or Korean Nojoy
+term source = how a captain reaches a recipe: recipe book, town recipe, aide production, private farm production or quarters alchemy station
+fact Make distillers requires Handicrafts rank 10 and Alchemy rank 3 and consumes Glasswork 2. The English wiki gives Distiller 0~2. [1] [2]
+fact The aligned Korean record gives 1 on success, 3 on great success and 0 on failure. [3]
+fact Expert craftsman's training book is gained from the Town Official after investing in Jaffa, 300,000. [2]
+rule Every recipe whose first required skill is Handicrafts is a companion of this owner.
+rule A recipe file states, in this order, the primary skill with its minimum rank, every other required skill with its minimum rank, every material with its quantity, the product of each outcome with its quantity, every source and every edition conflict.
+rule Offer the craft only when the captain meets every listed skill rank at once. A missing second skill blocks the craft even when the primary rank is high enough.
+rule Consume the listed materials and grant the product of the selected outcome as defined in server.production.execute-recipe. A great success or failure line counts only when an edition records it.
+rule Sailing Era choice: a recipe is filed once, under its primary skill. Other required skills reach it through their folder resource index section 'Also requires'.
+rule Sailing Era choice: one file holds one recipe. Editions that agree on skills, ranks, materials and products share the file as evidence blocks; a missing quantity or skill in one edition is filled from the others and the file says so.
+rule Sailing Era choice: editions that record different consumption or different ranks stay in separate files, even under the same name. A book recipe and a town recipe with different quantities are two recipes.
+rule Keep a quantity the editions disagree on visible in a Conflict line. Do not publish the recipe for play until the conflict is reviewed.
+rule A Korean-only or Japanese-only recipe keeps its translated name marked provisional. The native ID decides identity, not the name.
+rule A recipe with an unknown product, an unrecorded quantity or no recorded source stays visible for research and is not playable.
+data Skill = Handicrafts | artifacts.c.skills/artifact.00694.shared.catalog.skills.handicrafts.txt
+data Recipes = 1070 files | 305 need a second skill | 226 Korean-only | 144 with an edition conflict | 73 with an unnamed or unlinked product | 35 without a recorded source
+data Resource index = artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.resource-index.txt
+data Recipe file = data Resource, data Parent, then the Recipe block (Name, Primary skill, Required skill, Material, Product, Source, Description, Access, Conflict, Editions), then one block per edition with its native key and evidence
+data Execution contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
+data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
+data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
+ref [1] artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.make-distillers.txt | Recipe block, Make distillers
+ref [2] resources.fandom/pages/Expert-craftsman-s-training-book.txt | page Expert craftsman's training book, revision 100605, aqs and recipe8
+ref [3] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[1].txt | Nojoy recipe 9735, success, greatsuccess and failure
+test HandicraftsRecipe_should_reject_distiller_when_alchemy_is_2_and_handicrafts_is_10
+test HandicraftsRecipe_should_allow_distiller_when_alchemy_is_3_and_handicrafts_is_10
+test HandicraftsRecipe_should_grant_no_distiller_and_consume_glasswork_when_failure_is_selected
+test HandicraftsRecipe_should_grant_3_distillers_when_great_success_is_selected
+test HandicraftsCatalog_should_file_recipe_here_when_handicrafts_is_first_required_skill
+test HandicraftsCatalog_should_list_recipe_under_also_requires_when_handicrafts_is_second_required_skill
+open Outcome probabilities for success, great success and failure are not recorded in any edition. The server needs a reviewed outcome policy before play.
+open Korean names and Korean-to-English matches are machine-aligned and provisional; each 'Korean match' line needs review before the Korean values are used for play.
+open The Korean product of Make distillers is translated 'The steam engine' under native item 6083. Confirm it is the Distiller before using the Korean quantities.

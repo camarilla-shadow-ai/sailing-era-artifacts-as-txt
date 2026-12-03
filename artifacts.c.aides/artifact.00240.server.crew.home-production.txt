@@ -4,7 +4,15 @@ depends server.estate.quarters, server.production.execute-recipe
 identity 00240 server.crew.home-production
 fact An aide waiting at home can produce an assigned recipe when real time crosses midnight. [1]
 fact Home production takes ingredients from farm storage, then home storage, then the product store. Completed items go to the product store. Its limits are ten kinds and 5000 per stack of consumables or trade goods. [2] [3]
+fact The aide's production skill rank comes from the Total of Attributes divided by 6 and is at most R12. Production Skill +1 adds 5 ranks to that skill; 600 attributes with Casting +1 gives Casting R15. [5]
+fact The aide's production rank must meet the recipe rank. [6]
+fact Up to 6 productions a day come from the Total of Attributes. Production Assistance doubles the count; 600 attributes with Casting Assistance gives 10 castings. [4]
+fact Home production can achieve great success like regular production. [2]
+fact A recipe is offered when the character has reached or holds its rank, or when the aide has the production assignment skill. Some recipes also need a World Clock era. [7]
 rule Reserve an available home aide and choose an eligible home recipe and daily quantity. At the world's configured midnight settle up to the ordered quantity, the aide daily limit and available materials in source order. Stop on cancellation, shortage or full store. If a final successful yield overflows a stack, discard only its excess. Use one settlement per aide and date.
+rule Gate a home recipe by the aide's own production rank: Total of Attributes divided by 6, at most 12, plus 5 for Production Skill +1.
+rule Sailing Era choice: home production uses the same outcome and yield rules as the captain's production, at the aide's rank. The aide gets no extra bonus or penalty.
+rule Allow up to 6 home productions a day by the Total of Attributes, doubled by Production Assistance.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Adjutant__Sidejob.txt / page.title=Adjutant/Sidejob, #c149811a
 data Evidence 2 = resources.jp/wiki/Adjutant__Sidejob.txt / page.title=Adjutant/Sidejob, #tff01843
@@ -15,8 +23,15 @@ ref [1] artifacts.c.aides/artifact.00240.server.crew.home-production.adjutant-si
 ref [2] artifacts.c.aides/artifact.00240.server.crew.home-production.adjutant-sidejob-source-notes.txt | Japanese wiki / Adjutant/Sidejob / page.title=Adjutant/Sidejob, #tff01843
 ref [3] artifacts.c.aides/artifact.00240.server.crew.home-production.adjutant-sidejob-source-notes.txt | Japanese wiki / Adjutant/Sidejob / page.title=Adjutant/Sidejob, #fe308de4
 ref [4] artifacts.c.aides/artifact.00240.server.crew.home-production.adjutant-sidejob-source-notes.txt | Japanese wiki / Adjutant/Sidejob / page.title=Adjutant/Sidejob, #y5f3136a
+ref [5] resources.jp/wiki/Adjutant__Sidejob.txt | snapshot 2026-11-26, #n7fc9706 Aide Officer Production Skill Rank
+ref [6] resources.jp/wiki/Adjutant__Sidejob.txt | snapshot 2026-11-26, #r853c639 Producible Recipes
+ref [7] resources.jp/wiki/Adjutant__Sidejob.txt | snapshot 2026-11-26, #Recipe Displayed Recipes
 test HomeProduction_should_complete_batch_when_midnight_passes
 test HomeProduction_should_stop_without_consumption_when_storage_is_full
 test HomeProduction_should_use_farm_first_when_multiple_stores_have_inputs
 test HomeProduction_should_discard_only_final_excess_when_stack_reaches_5000
 test HomeProduction_should_deliver_once_when_midnight_settlement_retries
+test HomeProduction_should_reject_rank_13_recipe_when_aide_rank_is_12
+test HomeProduction_should_allow_rank_15_casting_when_aide_has_600_attributes_and_casting_plus_1
+test HomeProduction_should_allow_10_castings_when_aide_has_600_attributes_and_casting_assistance
+open What Total of Attributes gives each number of daily productions? The rank table rows are not yet copied.

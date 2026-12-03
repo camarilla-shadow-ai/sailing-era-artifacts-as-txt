@@ -1,0 +1,20 @@
+title Aide fleet production
+status undone
+depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source
+identity 00786 shared.craft.aide-production
+term aide production book = a recipe list an aide fleet uses for production, obtained from the Company Admin Officer
+fact Aide Fleet Production - Africa Sewing Book comes from the Company Admin Officer (Aide Fleet) and lists Making Female African Clothes and Making Male African Clothes. [1] [2]
+fact Home production by an aide in the quarters uses the aide's own production rank, at most R12, plus 5 with Production Skill +1. [3]
+rule An aide production source is used by an assigned aide fleet, not by the captain at a workshop. The recipe still states the skills and ranks it needs.
+rule An aide production file lists its acquisition and every recipe it offers, each linked to the recipe file.
+rule Sailing Era choice: aide fleet production uses the aide's own production rank and the same outcome rules as home production.
+data Aide production books = 22 files | 111 recipe links
+data Resource index = artifacts.i.craft.aide-production/artifact.00786.shared.craft.aide-production.resource-index.txt
+data Related home production = artifacts.c.aides/artifact.00240.server.crew.home-production.txt
+data Home production contract = artifacts.c.aides/artifact.00240.server.crew.home-production.txt
+ref [1] artifacts.i.craft.aide-production/artifact.00786.shared.craft.aide-production.aide-fleet-production-africa-sewing-book.txt | Aide production block
+ref [2] resources.fandom/pages/Aide-Fleet-Production---Africa-Sewing-Book.txt | page Aide Fleet Production - Africa Sewing Book, revision 70640
+ref [3] artifacts.c.aides/artifact.00240.server.crew.home-production.txt | facts on aide production rank
+test AideProduction_should_offer_african_clothes_when_aide_fleet_holds_africa_sewing_book
+test AideProduction_should_reject_african_clothes_when_no_aide_fleet_is_assigned
+open Whose skill ranks gate aide fleet production? Home production uses the aide's own rank; no source states the rule for aide fleets.

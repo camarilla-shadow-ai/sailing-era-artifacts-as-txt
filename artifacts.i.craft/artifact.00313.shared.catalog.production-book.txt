@@ -1,0 +1,108 @@
+title Recipe catalog: one file per recipe, filed by primary skill
+status undone
+depends shared.catalog.era-eligibility, shared.catalog.localized-record
+identity 00313 shared.catalog.production-book
+term recipe file = one companion text file per recipe in the folder of its primary skill
+term primary skill = the first skill a recipe requires
+term edition = one capture of a recipe: US English client, English wiki, Japanese GVDB 2019 recipe list, Japanese GVDB 2023 export, Japanese FS parts list or Korean Nojoy
+term register = a list of names that could not be placed, kept for research
+fact The US English client recipe table contains 3458 records. [1]
+fact Of 3006 Korean recipes, 2893 have neither industrial flag set and 113 have at least one set. [5]
+rule List recipes available in the selected book, installation or NPC workshop. Show inputs, quantity and separate success, great success and failure outcomes. Preserve rank, investment and era gates.
+rule Apply individual era and access checks to all candidate recipes. Hold the 113 industrial-flagged rows for review.
+rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule Sailing Era choice: one file per recipe, filed under artifacts.i.craft.<primary skill>. Editions that agree on skills, ranks, materials and products share one file as evidence blocks; editions with different consumption or ranks stay separate files. Equal translated names alone do not establish equal recipes.
+rule Every recipe file states the primary skill and rank, every other required skill and rank, every material and quantity, the product of each recorded outcome, every source and every edition conflict, before the edition evidence blocks.
+rule Keep Cooking, Casting, Sewing, Handicrafts, Storage, Alchemy, Linguistics and Shipbuilding independently browsable. A multi-skill recipe is filed under its primary skill and listed in every other skill's index; it requires all listed ranks.
+rule Link trade goods to the trade goods catalog, FS construction materials to Shipbuilding, fitted ship parts to Ship Equipment, personal equipment to Equipment, and other products to their typed catalogs. A source-native item file preserves the exact native ID even while its English client mapping remains unresolved.
+rule Keep text-only client records and incomplete recipes visible for research, with a specific missing-field explanation. Do not enable production until source access, all consumed resources, all possible outcomes, exact runtime item variants and outcome-selection configuration have been reviewed.
+rule Preserve missing quantities and uncertain values, including question marks and source zeroes. A missing quantity does not imply one; an omitted cost does not imply free; a yield range does not supply success probabilities. Header-like or unfinished historical rows remain evidence, not usable item identities.
+rule Alchemy experiments and transmutation are separate systems with their own owners; a fixed alchemy recipe is never an experiment.
+rule Sailing Era choice: a client recipe that no edition describes is designed from the closest recorded recipe. It copies that recipe's skills, ranks, materials and sources, takes the item its name names as the product, and says Editions = US English client, Sailing Era design with a Design line naming the template.
+rule Sailing Era choice: designed families follow one pattern each. Weapon training: Alchemy rank 4, 8 or 12, Red Alchemy Ointment 5 plus the weapon. Ultimate training, reforging and recrafting: Casting rank 13, Steel 10 plus the weapon. Cannons (20): the (18) recipe with materials x20/18 and primary rank +1. Deluxe and improved ship parts: the base part recipe with materials x1.5 and primary rank +2.
+rule Sailing Era choice: a recipe whose editions give no primary rank carries a design rank from the same product, the same source list or the same materials; a farm-technician-only recipe carries Rank none. Rank gate and proficiency follow server.production.proficiency-gain.
+data Recipes = 4302 recipe files, 284 of them Sailing Era design
+data Skill folder Cooking = 624 recipes | artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.txt
+data Skill folder Casting = 1143 recipes | artifacts.i.craft.casting/artifact.00789.shared.craft.casting.txt
+data Skill folder Sewing = 989 recipes | artifacts.i.craft.sewing/artifact.00790.shared.craft.sewing.txt
+data Skill folder Handicrafts = 1070 recipes | artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.txt
+data Skill folder Storage = 199 recipes | artifacts.i.craft.storage/artifact.00792.shared.craft.storage.txt
+data Skill folder Alchemy = 233 recipes | artifacts.i.craft.alchemy/artifact.00793.shared.craft.alchemy.txt
+data Skill folder Linguistics = 44 recipes | artifacts.i.craft.linguistics/artifact.00794.shared.craft.linguistics.txt
+data Skill folder Shipbuilding = no own folder; FS hull and part recipes are filed under their primary skill and listed in the resource index section Recipes by other required skill
+data Source folder Recipe books = artifacts.i.craft.books/artifact.00784.shared.craft.books.txt
+data Source folder Town recipes and workshops = artifacts.i.craft.town-recipes/artifact.00785.shared.craft.town-recipes.txt
+data Source folder Aide fleet production = artifacts.i.craft.aide-production/artifact.00786.shared.craft.aide-production.txt
+data Source folder Ornament commissions = artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.txt
+data Alchemy experiment = artifacts.i.craft.alchemy.experiment/artifact.00181.server.production.alchemy-experiment.txt
+data Transmutation = artifacts.i.craft.alchemy.transmutation/artifact.00182.server.production.transmute-item.txt
+data Private farm production = artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.txt
+data Execution contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
+data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
+data Trade goods catalog = artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.txt
+data Register designed recipes = artifacts.i.craft/artifact.00313.shared.catalog.production-book.designed-recipes.txt | 284 US client recipes completed by Sailing Era design
+data Register missing items = artifacts.i.craft/artifact.00313.shared.catalog.production-book.missing-items.txt | material and product names without an item file
+data Resource index = artifacts.i.craft/artifact.00313.shared.catalog.production-book.resource-index.txt
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data Evidence 1 = recipe.jsonl / English block 4, recipe, all rows, native key at array offset 0, 3458 records, native IDs 1 to 3458
+data Evidence 2 = experiment_furnace.jsonl / English block 4, experiment_furnace, all rows, native key at array offset 0, 19 records, native IDs 1 to 19
+data Evidence 3 = transmutation_alchemy.jsonl / English block 4, transmutation_alchemy, all rows, native key at array offset 0, 282 records, native IDs 1 to 282
+data Evidence 4 = pursuit_production.jsonl / English block 4, pursuit_production, all rows, native key at array offset 0, 7 records, native IDs 1 to 7
+data Evidence 5 = resources.general/nojoy/recipe.txt / Korean Nojoy, recipe, all rows, key=id, 3006 records, native IDs 9426 to 3686512
+data Evidence 6 = resources.general/nojoy/recipebook.txt / Korean Nojoy, recipebook, all rows, key=id, 532 records, native IDs 9376 to 3620888
+data Evidence 7 = resources.general/nojoy/transmutation.txt / Korean Nojoy, transmutation, all rows, key=id, 235 records, native IDs 729410 to 3924962
+data Begin = Pursuit production (US client / pursuit_production)  |  Records 7
+data pursuit_production 1 = Armor-piercing Explosive Cannons
+data Text = It penetrates the ship's armor and explodes inside. It will continue to damage the ship with the blast and fire. Pursue the composition of Armor-piercing Explosive Shells and the gunpowder technologies.
+data pursuit_production 2 = Fracturing Explosive Cannons
+data Text = The shells are crushed by the pressure of the explosion of gunpowder. The debris scatters around and causes damage. Pursue the composition of Fracturing Explosive Shells and the gunpowder technologies.
+data pursuit_production 3 = Chairs
+data Text = When you discovered an ancient seated statue you started to hold admiration for the throne which is a symbol of authority. If there's no throne you can make one. Authority can be felt when sitting in it.
+data pursuit_production 4 = Bonfires
+data Text = A torch on a Colossus apparently repelled enemies with its flames. However looking at the flames makes you feel calm. Let's find out the reason behind it.
+data pursuit_production 5 = Phonographs
+data Text = The Phonograph's music draws forward memories of sailing out to the great expanse of the sea. Adventures to uncover the mysteries of the world, trades to get a hold of enormous fortune, battles that raged over the vast seas... These are the grand memories of voyage at sea.
+data pursuit_production 6 = Aether
+data Text = Aristotle proposed that in addition to the four classical elements, there was a fifth heavenly element known as 'Aether'. In 'Book of Spirits', Paracelsus claims that four great spirits made entirely of Aether control the elements of Fire, Water, Air and Earth. It is said that they appear by adding this 'Aether' to four classical elements...
+data pursuit_production 7 = Local Cuisines
+data Text = After traveling the seas, a voyager arrives at a town. They stop by a tavern and are mesmerized by the unfamiliar menu. They learned that there are still many delicious dishes yet to try in the world. Full of wanderlust and with an empty stomach, the voyager travels the seas.
+data End = Pursuit production (US client / pursuit_production)
+data Directory artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy.txt = Recipes (Nojoy / recipe)
+data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[1].txt = Recipes (Nojoy / recipe)  |  468 records  |  9426 Reinforcement of the single blade-It's illegal through 9972 How to make a lunar tube
+data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[2].txt = Recipes (Nojoy / recipe)  |  442 records  |  9973 How to Make a Flower Garden through 10549 It's a very tasty whole-wheat yoghurt, cotton swab
+data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[3].txt = Recipes (Nojoy / recipe)  |  428 records  |  10550 Fried beans - Tohojo's cooking code through 11081 How do you make women's hats?
+data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[4].txt = Recipes (Nojoy / recipe)  |  428 records  |  11082 How do you make sailing hats for men? through 32120 The Law on the Wrapping of Handcuffs
+data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[5].txt = Recipes (Nojoy / recipe)  |  439 records  |  32129 The Law of the Hat through 529470 Experimental using processed iron materials
+data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[6].txt = Recipes (Nojoy / recipe)  |  420 records  |  529495 Experimental using processed iron materials through 1852682 The almond rice
+data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[7].txt = Recipes (Nojoy / recipe)  |  381 records  |  1852684 Tart cooking with fish through 3686512 Testaroli's conservation policy
+data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe-books.nojoy.txt = Recipe books (Nojoy / recipebook)  |  532 records  |  9376 The swordsmanship is high through 3620888 How to make artistic tools
+data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.transmutation.nojoy.txt = Transmutation (Nojoy / transmutation)  |  235 records  |  729410 Weird gold specials through 3924962 Anchor Sophia is alert
+data Directory artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.english-client.txt = Recipes (US client / recipe)
+data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.english-client[1].txt = Recipes (US client / recipe)  |  1250 records  |  1 Beef recipes through 1250 Mass produce fish meat
+data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.english-client[2].txt = Recipes (US client / recipe)  |  1250 records  |  1251 Mass produce lumber through 2500 Salmon and Bagel Sandwich
+data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.english-client[3].txt = Recipes (US client / recipe)  |  958 records  |  2501 Making Transmutation Alchemy Equipment through 3458 Shennong's Elixir Making Techniques
+ref [1] artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt | Recipes (US client / recipe) / English block 4, recipe, all rows, native key at array offset 0, 3458 records, native IDs 1 to 3458
+ref [2] artifacts.i.craft/artifact.00313.shared.catalog.production-book.experiment-furnace.txt | Experiment furnace (US client / experiment_furnace) / English block 4, experiment_furnace, all rows, native key at array offset 0, 19 records, native IDs 1 to 19
+ref [3] artifacts.i.craft/artifact.00313.shared.catalog.production-book.transmutation-alchemy.txt | Transmutation alchemy (US client / transmutation_alchemy) / English block 4, transmutation_alchemy, all rows, native key at array offset 0, 282 records, native IDs 1 to 282
+ref [4] artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt | Pursuit production (US client / pursuit_production) / English block 4, pursuit_production, all rows, native key at array offset 0, 7 records, native IDs 1 to 7
+ref [5] artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt | Recipes (Nojoy / recipe) / Korean Nojoy, recipe, all rows, key=id, 3006 records, native IDs 9426 to 3686512
+ref [6] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe-books.nojoy.txt | Recipe books (Nojoy / recipebook) / Korean Nojoy, recipebook, all rows, key=id, 532 records, native IDs 9376 to 3620888
+ref [7] artifacts.i.craft/artifact.00313.shared.catalog.production-book.transmutation.nojoy.txt | Transmutation (Nojoy / transmutation) / Korean Nojoy, transmutation, all rows, key=id, 235 records, native IDs 729410 to 3924962
+test ProductionBook_should_exclude_industrial_recipes_when_loading_sailing_era_book
+test ProductionBook_should_find_flour_in_trade_when_reading_milling_recipe
+test ProductionBook_should_link_shipbuilding_material_when_product_is_processed_lumber
+test ProductionBook_should_keep_two_sources_when_same_product_has_book_and_npc_recipes
+test ProductionBook_should_preserve_all_outcomes_when_native_recipe_records_failure_success_and_great_success
+test ProductionBook_should_require_both_skills_when_fs_hull_requires_handicrafts_and_shipbuilding
+test ProductionBook_should_block_runtime_publication_when_quantity_or_item_variant_is_unknown
+test ProductionBook_should_keep_native_ids_distinct_when_translated_names_match
+test RecipeCatalog_should_keep_one_file_when_two_editions_agree_on_skills_materials_and_products
+test RecipeCatalog_should_keep_two_files_when_book_and_town_editions_consume_different_quantities
+test RecipeCatalog_should_file_recipe_under_handicrafts_when_handicrafts_is_first_required_skill
+test RecipeCatalog_should_list_recipe_in_alchemy_index_when_alchemy_is_second_required_skill
+test RecipeCatalog_should_mark_design_edition_when_client_recipe_has_no_recorded_data
+test RecipeCatalog_should_require_casting_17_when_designing_cannon_20_from_cannon_18_at_casting_16
+open Complete the explicitly listed item mappings and source-text-only execution fields before claiming playable coverage. Individual file coverage is not runtime implementation or proof of exhaustive current UWO content.
+open 284 US client recipes have only a name and text in every edition; their skills, ranks, materials, products and sources are Sailing Era design. Recheck them when a Japanese wiki lead (Ship/Investment, AncientTechnology, Update, Company/LocalFleet) is parsed.
+open Material and product names without an item file are listed in the missing-items register; many are machine-translated names of existing items.
+open 113 designed recipes make a product with no item file yet, for example Sword, Sachertorte and Spanish Paneling. They are in the missing-items register (238 names) and need item files before production.

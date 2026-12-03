@@ -6,6 +6,7 @@ term real rank cap = the highest trained rank a skill can reach for the current 
 term shown rank = real rank plus all active boosts
 term boost = a rank bonus from equipment, refinement (+2), an expert skill (+1) or another listed effect
 term skill maximum = the maximum real rank in the skill's Japanese skill list block
+term equipment slot = one of weapon or item, head, body, hands, feet and accessory; each holds one item
 fact A skill the current job does not favour can reach rank 10; a favoured skill can reach rank 15. [1][2][3]
 fact An advanced job has one expert skill; it is a favoured skill with +1 rank and can reach rank 16. [1][2][3]
 fact Job-specific effects can raise an expert skill to 17, and the Boston Academic Association job research raises applicable skills to 17. [1]
@@ -14,21 +15,41 @@ fact Boosts can raise the shown rank to at most 20; a skill cleared through the 
 fact A refined skill keeps a permanent +2 boost. [5]
 fact A skill at rank 11 whose job stops favouring it is capped at rank 10; returning to a favouring job restores rank 11 and all proficiency. [2]
 fact A trial account cannot pass rank 5 (shown as 5 (+1) for expert skills, never above 6). [1]
+fact Equipment boosts each production skill by slot, up to a listed maximum per slot: Storage +12 (weapon or item 3, head 2, body 3, hands 1, feet 1, accessory 2); Handicrafts +12 (3, 2, 3, none, 1, 3); Cooking +11 (2, 3, 2, 1, none, 3); Alchemy +11 (2, 3, 2, 1, 1, 2); Sewing +8 (2, 2, 3, none, none, 1); Casting +7 (3, 1, 2, none, none, 1). [6]
+fact One item can boost several skills at once, for example Chef's Coat: Cooking +2 and Food Trading +2. [6]
+fact An apprentice near the Meister can produce one rank above the skill rank in a city; the +1 is not displayed and does not apply from rank 15. [7]
+fact The ship skill Special Lab raises the Linguistics and Alchemy ranks by 1, never above 20. [8]
+fact The company outpost building Manufacture Control raises Cooking, Storage, Casting, Sewing, Handicrafts, Alchemy, Linguistics and Shipbuilding by 1 in its town, capped at 20 with bonuses. [9]
+fact Alchemist's Secret Book, Twin Sisters' Alchemy Book and Liza's Reference Book raise Alchemy by 3 for a while when used; The Philosopher's Stone raises it by 5. [10]
 rule Real rank cap = the lowest of the skill maximum and the job cap. The job cap is 10 when the skill is not favoured, 15 when favoured and 16 when it is the job's expert skill.
 rule Raise the job cap to 17 only when the skill maximum is 17 and an applicable academic job research or job effect is active.
 rule When the job cap falls below the stored real rank, show and use the capped rank but keep the stored rank and proficiency. Restore them when the cap rises again.
-rule Shown rank = capped real rank + expert +1 + refinement +2 + equipment and other boosts, limited to 20, or to 21 when the skill's epilogue is cleared.
+rule Shown rank = capped real rank + expert +1 + refinement +2 + the boost of the item in each equipment slot + aide, apprentice and other listed boosts, limited to 20, or to 21 when the skill's epilogue is cleared. Boosts from different slots and sources add up.
 rule Every effect, success roll and discovery check uses the shown rank. Learning prerequisites and proficiency formulas use real rank.
 rule Display real rank, each boost source and the cap that currently limits the skill.
 rule Sailing Era choice: there are no trial accounts, so no rank 5 limit.
+rule An equipment slot holds one item, so each slot adds at most one boost value per skill. An item that boosts several skills applies to each of them.
+rule The apprentice +1 counts only for the production rank gate, only in a city near the Meister and only below rank 15; it is not shown and changes no other roll.
+rule Sailing Era choice (designer decision): Alchemy keeps the Japanese maximum: 15 when favoured, 16 as the Master Alchemist expert skill.
+rule Special Lab adds +1 Alchemy and Linguistics while the captain is aboard the ship that has it, at sea or docked. Manufacture Control adds +1 to the listed skills only in its town.
+rule Sailing Era choice: a temporary alchemy book or The Philosopher's Stone lasts 30 minutes; temporary consumable boosts of one skill do not stack, only the highest counts.
 data Per-skill maximum = each skill companion's "Japanese skill list" block, line Maximum real rank; expert jobs are on line Expert skill of jobs
 data Job caps = not favoured 10 | favoured 15 | expert 16 | expert or academic with skill maximum 17: 17
 data Shown rank limit = 20 | 21 when the epilogue for that skill is cleared
+data Production rank gate = artifacts.i.craft/artifact.00796.server.production.proficiency-gain.txt
+data Equipment boost maximum by slot = Storage 12 | Handicrafts 12 | Cooking 11 | Alchemy 11 | Sewing 8 | Casting 7 | slots weapon or item, head, body, hands, feet, accessory; per-slot values in the equipment boost fact
+data Other production boosts = Special Lab ship skill +1 Alchemy and Linguistics aboard | Manufacture Control +1 Cooking, Storage, Casting, Sewing, Handicrafts, Alchemy, Linguistics, Shipbuilding in its town | alchemy books +3 and The Philosopher's Stone +5 for 30 minutes, highest only
+data Great success chance = artifacts.i.craft/artifact.00797.server.production.great-success-chance.txt
 ref [1] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, header notes
 ref [2] resources.fandom/pages/New-to-Uncharted-Waters-Online.txt | EN wiki revision 122962, favoured and expert skills paragraph
 ref [3] resources.fandom/pages/Intermediate-Merchant.txt | EN wiki revision 117658, lecture "Regarding jobs and skills"
 ref [4] artifacts.c.skills/artifact.00146.server.progression.learn-skill.skill-tree.txt | Current adventure, trade and battle skill trees, max rank fields
 ref [5] artifacts.c.skills/artifact.00332.server.progression.rank-training.skill-source-notes.txt | Japanese wiki / Skill / #h6b7199c
+ref [6] resources.jp/wiki/BoostItem__mer3.txt | snapshot 2026-11-26, Boost maximum value lists of Storage, Cooking, Handicrafts, Sewing, Casting and Alchemy (lines 9-16, 188-195, 245-252, 330-337, 399-406, 477-484) and row Chef's Coat
+ref [7] resources.jp/wiki/Meister.txt | snapshot 2026-11-26, Apprentice Benefits, lines 33-34
+ref [8] resources.jp/wiki/Ship__Custom__ShipSkill.txt | snapshot 2026-11-26, row Special Lab, line 134
+ref [9] resources.jp/wiki/Company__Outpost.txt | snapshot 2026-11-26, row Manufacture Control, line 117
+ref [10] resources.jp/wiki/Item__Consumer__alllist.txt | snapshot 2026-11-26, rows Alchemist's Secret Book to The Philosopher's Stone, lines 388-391
 test SkillRankCap_should_stop_at_10_when_skill_is_not_favoured
 test SkillRankCap_should_allow_11_when_skill_is_favoured
 test SkillRankCap_should_stop_at_15_when_skill_is_favoured_but_not_expert
@@ -44,8 +65,20 @@ test SkillRankCap_should_show_17_when_expert_rank_16_has_expert_bonus
 test SkillRankCap_should_show_20_when_boosts_would_reach_22
 test SkillRankCap_should_show_21_when_epilogue_is_cleared_and_boosts_reach_22
 test SkillRankCap_should_use_real_rank_for_prerequisite_when_shown_rank_is_higher
+test SkillRankCap_should_show_15_when_real_rank_3_has_12_boost_from_equipment_aide_and_job
+test SkillRankCap_should_show_22_capped_to_20_when_real_rank_10_has_handicrafts_equipment_12
+test SkillRankCap_should_count_one_boost_when_two_items_compete_for_the_head_slot
+test SkillRankCap_should_allow_rank_11_recipe_when_apprentice_rank_10_is_in_town_near_meister
+test SkillRankCap_should_reject_rank_11_recipe_when_apprentice_rank_10_is_at_sea
+test SkillRankCap_should_stop_alchemy_at_16_when_job_is_master_alchemist
+test SkillRankCap_should_add_1_alchemy_when_captain_is_aboard_ship_with_special_lab
+test SkillRankCap_should_add_0_alchemy_when_captain_is_in_town_and_special_lab_ship_is_docked_elsewhere
+test SkillRankCap_should_add_5_alchemy_when_philosophers_stone_and_secret_book_are_both_active
+test SkillRankCap_should_add_1_sewing_when_crafting_in_town_with_manufacture_control
 open Which job effects raise a skill to 17, and which skills the Boston Academic Association research applies to, must be linked from Academy (artifacts.c.academy) and Characters (artifacts.c.characters).
 open What "cleared through the epilogue" means for each skill is unrecorded in the captured sources.
 open The English wiki gives other maxima for 36 skills (mostly 16 where the Japanese list says 15). Confirm whether English counted the expert +1 or used another edition.
-open Whether the expert +1 counts inside the 20 limit is assumed (it is a boost) and needs a source.
+open Whether the expert +1 counts inside the 20 limit is assumed (it is a boost) and needs a source. Aide and mentor boost sizes are not yet linked here.
 open Whether the expert cap of 16 is a real rank (the Japanese requirement table lists a rank 16 step) or 15 plus the expert +1 is unclear; this artifact treats 16 as real rank.
+open Alchemy maximum: the English wiki gives 13, the Japanese skill list 16 for the Master Alchemist expert (15 favoured). The designer chose 16; recheck if Alchemy proves too easy.
+open How long do the temporary alchemy books and The Philosopher's Stone last? No source records it; the project uses 30 minutes.
