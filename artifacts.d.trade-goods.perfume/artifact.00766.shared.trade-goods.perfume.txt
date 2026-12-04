@@ -5,9 +5,10 @@ identity 00766 shared.trade-goods.perfume
 fact The US English client trade_good table lists 32 goods in category 11 Fragrances. [1]
 fact Perfume Trading: Higher purchase limit of Fragrances. The limit increases as the rank gets higher. [2]
 rule Every good in this folder has category Fragrances and uses Perfume Trading for purchase limits and trade checks.
-rule This folder holds 27 goods, 27 of them with a US client record; each good is one file named by its English name.
+rule This folder holds 27 goods, all with a US client record; each good is one file named by its English name.
 rule Nanban goods of this category are in the .nanban folder; how other goods are obtained is recorded in each file.
 data Resource index artifacts.d.trade-goods.perfume/artifact.00766.shared.trade-goods.perfume.resource-index.txt = 27 goods by English name
+data Market purchase summary = yes 24, no 2, not recorded 1
 data Korean register artifacts.d.trade-goods.perfume/artifact.00766.shared.trade-goods.perfume.korean-unmatched.txt = Korean records without a confident English match
 ref [1] resources.uwo-client/english-tables/trade_good.txt | trade_good rows whose last value is 11
 ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.perfume-trading.txt | resources.jp/wiki/Skill__List.txt | row Perfume Trading; red rank and red job markers read from the original page markup, gvo.2026-11-26 snapshot, page Skill/List, additional effects

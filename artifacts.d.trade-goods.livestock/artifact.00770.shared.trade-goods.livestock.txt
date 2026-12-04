@@ -5,9 +5,10 @@ identity 00770 shared.trade-goods.livestock
 fact The US English client trade_good table lists 18 goods in category 13 Livestock. [1]
 fact Livestock Trading: Higher purchase limit of Livestock. The limit increases as the rank gets higher. [2]
 rule Every good in this folder has category Livestock and uses Livestock Trading for purchase limits and trade checks.
-rule This folder holds 13 goods, 13 of them with a US client record; each good is one file named by its English name.
+rule This folder holds 13 goods, all with a US client record; each good is one file named by its English name.
 rule Nanban goods of this category are in the .nanban folder; how other goods are obtained is recorded in each file.
 data Resource index artifacts.d.trade-goods.livestock/artifact.00770.shared.trade-goods.livestock.resource-index.txt = 13 goods by English name
+data Market purchase summary = yes 7, no 6
 data Korean register artifacts.d.trade-goods.livestock/artifact.00770.shared.trade-goods.livestock.korean-unmatched.txt = Korean records without a confident English match
 ref [1] resources.uwo-client/english-tables/trade_good.txt | trade_good rows whose last value is 13
 ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.livestock-trading.txt | resources.jp/wiki/Skill__List.txt | row Livestock Trading; red rank and red job markers read from the original page markup, gvo.2026-11-26 snapshot, page Skill/List, additional effects

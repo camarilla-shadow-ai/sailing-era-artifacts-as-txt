@@ -5,11 +5,25 @@ identity 00743 shared.trade-goods.catalog
 term trade good = cargo bought, sold, crafted, gathered or procured and carried in the ship hold
 term trading skill = the trade skill that raises the purchase limit of one trade good category
 term nanban good = a good obtained through a Nanban trade merchant in an East Asian culture area
-fact The US English client trade_good table has 682 records; the last value of each row is a category ID from 0 to 19. [1]
+fact The US English client trade_good table has 683 records; the last value of each row is a category ID from 0 to 19. [1]
+fact Record 1600575 (category 10 Ores) has the name ※ in the US, Japanese and Korean clients; only the Korean client gives it a text, a large rock fragment with gold mixed in. [1] [7]
+fact The Japanese and Korean clients have the same 683 trade_good IDs and categories as the US client. [7]
+fact Icon archive sc/4035df64cf565f203ca8 keys group 0 by trade_good ID: 683 blocks, one per record, none shared with another group; the Japanese and Korean archives hold byte-identical pictures for the same IDs. [8]
+fact The JP wiki pages TradeItem/ByKind1 to 4 list each trade good with the cities that sell it by region and its other sources (Collection, Procurement, Farm, Fishing, crafting skill and rank, Eastern Trade Merchant ...); fish share one row, Various Fish, Fishing. [9]
+fact TradeItem/ByKind4 has three Precious Stones rows named First Mate, Quartermaster and Grand Master of the Seas; their cities match the EN wiki buy cities of Sapphire, Emerald and Opal. [9]
+fact The Premium East Asian goods appear in TradeItem/ByKind only at the Eastern Trade Merchant in Xi'an, who exchanges East Asian goods for Eastern specialties. [9] [10]
+fact GVDB tradeinfo rows for Beef carry value 5 or 6 at Copenhagen, Bordeaux and Buenos Aires, which the EN wiki lists as buying cities, and value 7 or 8 at Amsterdam, Marseille and Lisbon, which it lists as selling cities. [11]
+fact Fifteen EN wiki trade good pages use a title that is not the client name, for example Tumeric for Turmeric, Cashews for Cashew Nuts and Raden Lacquerware for Mother-of-pearl Lacquerware; their descriptions match the client record. [4]
 fact The trade_good_category table names the 20 categories, from 0 Foodstuffs to 19 Sundries. [2]
 fact Each of the 20 trading skills raises the purchase limit of one category, for example Food trading: Higher purchase limit of Foodstuffs. [3]
 fact The English wiki tags some goods with the acquisition value Nanban and lists Nanban goods by culture area (Japan, Taiwan, Korea, South China). [4] [5]
 fact The Korean nojoy tradegoods table has 615 records with machine-translated names and its own classification wording. [6]
+fact The Japanese client trade_good text has a name for 667 of 683 records; the 16 with the name ※ are Corn Oil, Sesame Oil, Consomme soup, Sichuan Pepper, Liquorice, Ox Gallstones, Rhubarb, Aconite, Ephedra, Bear Gall Bladders, Dragon Bone, Deer Antlers, Annatto, Sappanwood, Nard Oil and 1600575. [12]
+fact The Korean client names all of these except 1600575, for example Sappanwood as damok, Ephedra as mahwang and Deer Antlers as nogyong (romanized). [7]
+fact Twelve icon pictures in archive group 0 are shared by more than one trade good; ten of them pair a good with no recorded route with an older good: Sesame Oil = Almond Oil, Corn Oil = Olive Oil, Bear Gall Bladders = Cummin, Dragon Bone = Cloves, Ephedra and Deer Antlers = Pepper, Ox Gallstones = Aniseed, Rhubarb and Aconite = Belladonna, Liquorice = Myrrh, Sappanwood = Pomegranate, Nard Oil = Frankincense. [8]
+fact The EN wiki pages Liquorice, Ox Gallstones, Corn Oil and Sesame Oil, all created 2012-06-03, carry the client name and text with empty Buying and Selling rows. [13]
+fact The fan site UWO-HQ (US edition, posts of 2018-11-05 and 2018-11-06) lists Aconite, Bear Gall Bladders, Deer Antlers, Dragon Bone, Ephedra, Liquorice, Ox Gallstones, Rhubarb and Sesame Oil with Buy locations: Not available in any city and Made by: Unknown; Annatto, Sappanwood, Breadfruit, Nard Oil and Corn Oil are not on its master list. [14]
+fact The goods those icons are borrowed from (Pepper, Cloves, Cummin, Aniseed, Belladonna, Myrrh, Pomegranate, Frankincense, Olive Oil, Almond Oil) have city market rows in every source and their own good files. [9]
 rule A trade good is filed once, in the folder of its trading skill: artifacts.d.trade-goods.<skill>/.
 rule A good obtained through a Nanban trade merchant is filed in artifacts.d.trade-goods.<skill>.nanban/; its category and trading skill do not change.
 rule Sailing Era choice: Premium East Asian goods are filed as Nanban goods beside their base good.
@@ -17,6 +31,15 @@ rule How a good is obtained (market, crafting, collection, procurement, fishing,
 rule One file per English name. Editions are blocks inside it: US client, English wiki, Memorial Album identity, Korean nojoy.
 rule A Korean record joins an English good only with a confident category, name and description match; it stays marked provisional. Other Korean records stay in the korean-unmatched register of their category folder.
 rule City market prices and vendor listings stay in artifacts.h.trade (market stock); a good file holds what the good is.
+rule Every US client record of a good has a data Icon = trade_good <id> | <block path> line in the good file, read from icon archive group 0.
+rule Each good file states data Market purchase = yes when any source names a city that sells it: JP wiki TradeItem/ByKind, EN wiki buy rows, GVDB tradeinfo value 5 or 6, Korean nojoy npcsale.
+rule Market purchase = no when no source names a selling city and a source records another route (Can't be bought, fishing, collection, procurement, crafting, exchange, salvage, drop); not recorded when no source records any route.
+rule The Acquisition line lists every recorded route; market purchase is listed only when Market purchase = yes.
+rule Sailing Era choice: GVDB tradeinfo value 5 and 6 are read as buying prices and value 7 and 8 as selling prices.
+rule An EN wiki page whose title differs from the client name joins the client good file as a second wiki block with data Also named; no file exists for a wiki title alone.
+rule Sailing Era choice: record 1600575 is filed under Gold Nugget as a provisional sixth variant until its name is known.
+rule Sailing Era choice: the 14 goods with no route in any UWO source get a provisional route in their data Sailing Era route line; their category and trading skill stay as the client sets them (Medicine, Dyes, Fragrances, Seasonings, Foodstuffs), even where the icon shows a spice.
+rule Sailing Era choice: Sappanwood is obtained only by collection, following a player recollection; Market purchase stays not recorded until a source confirms it.
 data Category 0 = Foodstuffs | Food Trading | artifacts.d.trade-goods.food/ | nanban artifacts.d.trade-goods.food.nanban/
 data Category 1 = Seasonings | Seasoning Trading | artifacts.d.trade-goods.seasoning/ | nanban artifacts.d.trade-goods.seasoning.nanban/
 data Category 2 = Alcohol | Alcohol Trading | artifacts.d.trade-goods.alcohol/ | nanban artifacts.d.trade-goods.alcohol.nanban/
@@ -39,16 +62,40 @@ data Category 18 = Wares | Wares Trading | artifacts.d.trade-goods.wares/ | nanb
 data Category 19 = Sundries | Sundries Trading | artifacts.d.trade-goods.sundries/ | nanban artifacts.d.trade-goods.sundries.nanban/
 data Korean tradegoods table = artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt
 data Market listings = artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt
+data Icon archive = resources.uwo-extracted/groups/images/sc/4035df64cf565f203ca8/ | group 0 = trade_good | 683 blocks, block-00000 = 1600001 Red Beans to block-00682 = 1601136 Premium Japanese Paper
+data Market purchase totals = yes 452, no 210, not recorded 14 | 676 good files, 683 client records
+data Route words = market purchase, Nanban trade, Eastern exchange (Xi'an), fishing, collection, procurement, search, private farm, crafting (<skill>), map or note discovery, shipwreck salvage, battle drop, dungeon chest, plunder, quest reward, gold vein digging (Gold Rush), gemstone excavation (Kimberley Mine)
+data Eastern exchange = artifacts.h.trade/artifact.00200.server.trade.eastern-exchange.txt
+data Name corrections in JP wiki TradeItem/ByKind4 = First Mate = Sapphire | Quartermaster = Emerald | Grand Master of the Seas = Opal (provisional, matched by cities)
 ref [1] resources.uwo-client/english-tables/trade_good.txt | trade_good, all 682 rows, last value = category
 ref [2] resources.uwo-client/english-tables/trade_good_category.txt | trade_good_category, 20 rows
 ref [3] artifacts.c.skills/artifact.00694.shared.catalog.skills.food-trading.txt | English wiki Food trading, additional effects
 ref [4] resources.fandom/pages/Nanban-Trade-Goods-Selling-Location.txt | EN wiki page 37416 revision 123529, tables by culture area
 ref [5] resources.fandom/pages/Nanban-Trade-System.txt | EN wiki page 13023 revision 123530, permits and contribution
 ref [6] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt | Nojoy tradegoods, all 615 records
+ref [7] ../sailing-era-artifacts-as-txt.archieves/resources.uwo-extracted.kr/groups/tables/0000/local/dt000001.bin/1775d57f5b1458046326/text/1/trade_good.jsonl | Korean client trade_good, 683 rows, row 1600575; Japanese client same table text/0 in resources.uwo-extracted.jp
+ref [8] resources.uwo-extracted/groups/images/sc/4035df64cf565f203ca8/manifest.json | outputs group_and_id with group 0, 683 blocks; sha256 compared with the sc manifests of the Japanese and Korean extractions
+ref [9] resources.jp/wiki/TradeItem__ByKind1.txt | JP wiki TradeItem/ByKind1 to ByKind4, snapshot 2026-11-26, all rows; ByKind4 rows First Mate, Quartermaster, Grand Master of the Seas and the Premium rows
+ref [10] resources.jp/wiki/EasternTrade.txt | JP wiki EasternTrade, snapshot 2026-11-26, section #e4747883
+ref [11] resources.jp/gvdb/tradeinfo.txt | GVDB tradeinfo.csv rows with item Beef, fields value 5 to value 8; EN wiki Beef revision 118689 buy and sell rows
+ref [12] ../sailing-era-artifacts-as-txt.archieves/resources.uwo-extracted.jp/groups/tables/0000/local/dt000001.bin/356d2ad4152351e76983/text/0/trade_good.jsonl | Japanese client trade_good text/0, 683 rows, name field; 16 rows named ※
+ref [13] resources.fandom/pages/Liquorice.txt | EN wiki Liquorice revision 38274, Ox Gallstones 38281, Corn Oil 38298, Sesame Oil 38300, TGnfo buy and sell fields
+ref [14] https://uwo-hq.blogspot.com/2022/11/master-trade-goods-list-and-guide.html | UWO-HQ Master Trade Goods List, 2022-11-01, section 1; item posts such as https://uwo-hq.blogspot.com/2018/11/deer-antlers.html, Buy locations and Made by fields
 test TradeGoodsCatalog_should_file_good_in_skill_folder_when_category_is_known
 test TradeGoodsCatalog_should_file_good_in_nanban_folder_when_sold_by_nanban_merchant
 test TradeGoodsCatalog_should_keep_one_file_when_editions_share_english_name
 test TradeGoodsCatalog_should_keep_korean_record_in_register_when_match_is_not_confident
 test TradeGoodsCatalog_should_keep_category_when_good_is_crafted_not_bought
-open Which acquisition route gives each Premium East Asian good? The client text names no route; Sailing Era files them as Nanban goods.
+test TradeGoodsCatalog_should_link_one_icon_when_client_record_is_loaded
+test TradeGoodsCatalog_should_mark_market_purchase_yes_when_any_source_names_a_selling_city
+test TradeGoodsCatalog_should_mark_market_purchase_no_when_only_other_routes_are_recorded
+test TradeGoodsCatalog_should_mark_market_purchase_not_recorded_when_no_route_is_recorded
+test TradeGoodsCatalog_should_omit_market_purchase_route_when_market_purchase_is_not_yes
+test TradeGoodsCatalog_should_merge_wiki_title_when_description_matches_client_record
+test TradeGoodsCatalog_should_offer_sappanwood_only_by_collection_when_sailing_era_route_is_loaded
+test TradeGoodsCatalog_should_keep_medicine_category_when_icon_is_shared_with_a_spice
+open Is the Eastern Trade Merchant exchange the only route for the 20 Premium goods, or were some also given by events or rewards? JP wiki TradeItem/ByKind names only Xi'an.
+open 14 goods have no route in any local source and carry only provisional Sailing Era routes: Annatto, Sappanwood, Breadfruit, Nard Oil, Aconite, Bear Gall Bladders, Deer Antlers, Dragon Bone, Ephedra, Liquorice, Ox Gallstones, Rhubarb, Corn Oil, Sesame Oil. Were they ever obtainable in the Korean edition? In the US edition UWO-HQ found no city for 9 of them, the JP client has no name for 13 and 12 reuse an older icon: they look like records that were never released.
+open What are the GVDB tradeinfo fields value 5 to value 8 exactly? The buy and sell reading rests on the Beef comparison and the city pattern.
+open What is trade_good 1600575? It has no name in any client; its Korean text and icon suggest a large gold nugget.
 open The Korean classification wording is mapped to client categories by record counts; confirm with original Korean labels.

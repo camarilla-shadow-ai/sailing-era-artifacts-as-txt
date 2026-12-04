@@ -6,9 +6,11 @@ fact The US English client trade_good table lists 38 goods in category 18 Wares.
 fact Wares Trading: Higher purchase limit of Industrial Materials. The limit increases as the rank gets higher. [2]
 fact The English wiki lists Nanban goods by culture area and tags them with the acquisition value Nanban. [3]
 rule Every good in this folder has category Wares and uses Wares Trading for purchase limits and trade checks.
-rule This folder holds 5 goods, 5 of them with a US client record; each good is one file named by its English name.
+rule This folder holds 5 goods, all with a US client record; each good is one file named by its English name.
 rule A good here is bought only from a Nanban trade merchant at a permitted East Asian port; selling follows the normal market rules.
+rule Premium Japanese Paper is the exception: it is filed here by Sailing Era choice and obtained only by exchange with the Eastern Trade Merchant in Xi'an (artifacts.h.trade/artifact.00200.server.trade.eastern-exchange.txt).
 data Resource index artifacts.d.trade-goods.wares.nanban/artifact.00781.shared.trade-goods.wares-nanban.resource-index.txt = 5 goods by English name
+data Market purchase summary = yes 4, no 1
 ref [1] resources.uwo-client/english-tables/trade_good.txt | trade_good rows whose last value is 18
 ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.wares-trading.txt | resources.jp/wiki/Skill__List.txt | row Wares Trading; red rank and red job markers read from the original page markup, gvo.2026-11-26 snapshot, page Skill/List, additional effects
 ref [3] resources.fandom/pages/Nanban-Trade-Goods-Selling-Location.txt | EN wiki page 37416 revision 123529

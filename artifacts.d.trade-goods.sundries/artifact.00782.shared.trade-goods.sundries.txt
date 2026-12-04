@@ -5,9 +5,10 @@ identity 00782 shared.trade-goods.sundries
 fact The US English client trade_good table lists 10 goods in category 19 Sundries. [1]
 fact Sundries Trading: Higher purchase limit of Sundries. The limit increases as the rank gets higher. [2]
 rule Every good in this folder has category Sundries and uses Sundries Trading for purchase limits and trade checks.
-rule This folder holds 3 goods, 3 of them with a US client record; each good is one file named by its English name.
+rule This folder holds 3 goods, all with a US client record; each good is one file named by its English name.
 rule Nanban goods of this category are in the .nanban folder; how other goods are obtained is recorded in each file.
 data Resource index artifacts.d.trade-goods.sundries/artifact.00782.shared.trade-goods.sundries.resource-index.txt = 3 goods by English name
+data Market purchase summary = yes 1, no 2
 data Korean register artifacts.d.trade-goods.sundries/artifact.00782.shared.trade-goods.sundries.korean-unmatched.txt = Korean records without a confident English match
 ref [1] resources.uwo-client/english-tables/trade_good.txt | trade_good rows whose last value is 19
 ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.sundries-trading.txt | resources.jp/wiki/Skill__List.txt | row Sundries Trading; red rank and red job markers read from the original page markup, gvo.2026-11-26 snapshot, page Skill/List, additional effects

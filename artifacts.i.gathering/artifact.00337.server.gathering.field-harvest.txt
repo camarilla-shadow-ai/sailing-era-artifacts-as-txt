@@ -3,8 +3,16 @@ status undone
 depends server.world.landing-site, server.progression.learn-skill
 identity 00337 server.gathering.field-harvest
 fact The Korean field record separates searching, gathering and procurement by method and rank. At rank one the gathering list includes logs 2772. [1]
+fact The JP wiki lists what Collection gathers in each sea area: Brine, Shrimp, Logs almost everywhere, Seaweed in 95 sea areas (not the North Sea group), and Crabs, Oysters, Mussels, Pearl Shells, Coral, Ambergris, Gold Dust or Lumber by region. [2]
+fact Seaweed needs Collection rank 1 and is a material of the Handicrafts stomach medicine and sobriety remedy. [3]
 rule Resolve the selected method at the captain's current site. Filter candidates by required rank and method, then draw a configured result if inventory has space. Keep an unknown yield unavailable until reviewed.
+rule Collection used in a sea area draws only from the goods that area lists, filtered by the required Collection rank; each such good has a sea-collection companion here.
+data Sea collection index = artifacts.i.gathering/artifact.00337.server.gathering.field-harvest.sea-collection.resource-index.txt | 12 goods
 data Evidence 1 = resources.general/nojoy/field.txt / field.id=11785, gatherable
 ref [1] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[1].txt | Landing sites (Nojoy / field) / field.id=11785, gatherable
+ref [2] resources.jp/wiki/Skill__Collect__Collection__Sea.txt | JP wiki Skill/Collect/Collection/Sea, snapshot 2026-11-26, section #ecdad77a, all rows
+ref [3] resources.jp/wiki/Skill__Collect__Collection.txt | JP wiki Skill/Collect/Collection, snapshot 2026-11-26, section #r66da078, row Seaweed
 test FieldHarvest_should_allow_logs_when_rank_one_gatherer_uses_matching_field
 test FieldHarvest_should_exclude_procurement_only_item_when_searching
+test SeaCollection_should_give_seaweed_when_rank_one_collector_is_in_listed_sea_area
+test SeaCollection_should_not_give_seaweed_when_sea_area_is_north_sea

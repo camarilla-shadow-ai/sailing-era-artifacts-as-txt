@@ -5,9 +5,10 @@ identity 00776 shared.trade-goods.art
 fact The US English client trade_good table lists 14 goods in category 16 Artwork. [1]
 fact Art Trading: Higher purchase limit of Artwork. The limit increases as the rank gets higher. [2]
 rule Every good in this folder has category Artwork and uses Art Trading for purchase limits and trade checks.
-rule This folder holds 10 goods, 9 of them with a US client record; each good is one file named by its English name.
+rule This folder holds 8 goods, all with a US client record; each good is one file named by its English name.
 rule Nanban goods of this category are in the .nanban folder; how other goods are obtained is recorded in each file.
-data Resource index artifacts.d.trade-goods.art/artifact.00776.shared.trade-goods.art.resource-index.txt = 10 goods by English name
+data Resource index artifacts.d.trade-goods.art/artifact.00776.shared.trade-goods.art.resource-index.txt = 8 goods by English name
+data Market purchase summary = yes 7, no 1
 data Korean register artifacts.d.trade-goods.art/artifact.00776.shared.trade-goods.art.korean-unmatched.txt = Korean records without a confident English match
 ref [1] resources.uwo-client/english-tables/trade_good.txt | trade_good rows whose last value is 16
 ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.art-trading.txt | resources.jp/wiki/Skill__List.txt | row Art Trading; red rank and red job markers read from the original page markup, gvo.2026-11-26 snapshot, page Skill/List, additional effects
