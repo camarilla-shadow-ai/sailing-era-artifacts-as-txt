@@ -17,12 +17,24 @@ data Evidence = English wiki / Mizzen Royal Staysail / revision 89871
 data End = Items (English reference entries / iteminfo)
 data Begin = Named English client aux_sail records | Records 1
 data Client record = aux_sail 601110 | Name Mizzen Royal Staysail
+data Icon = aux_sail 601110 | resources.uwo-extracted/groups/images/sb/b758fd9a61d9dc1b381e/block-06585.png
 data Description = Used to harness crosswinds more effectively. Three fore-and-aft rigged sails attached to the mizzen-mast.
 data Remaining source fields in order = 1 | 20 | 1 | 90
 data End = Named English client aux_sail records
 data Evidence = resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/aux_sail.jsonl | native keys listed above; source field order is retained without inventing undecoded stat meanings
 data Identity scope = Same-name client variants remain separate records in this file. Exact runtime variant, category, acquisition and effect mappings require review; source presence does not make an item obtainable.
-data Begin = Crafting links | Records 2
+data Begin = Korean Nojoy / native item 9033 | Records 7
+data Match = local model identity check: description, item kind and shared numbers agree; embedding retrieval rank 1, candidate choice and strict same-item check agree (qwen3-embedding 0.6b, qwen3 30b-a3b instruct, 2026-12-04); provisional; native ID controls identity
+data Native identity = Korean Nojoy 9033
+data Evidence = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.studdingsail.nojoy.txt | source record 9033
+data Identity policy = This file preserves the exact native item. English wording is provisional; no equivalence to a client variant is inferred.
+data Record 9033 The Mezzan Royal Steakhouse = source row 66
+data name = The Mezzan Royal Steakhouse  |  description = There are three screws on the rear mast to make effective use of the side wind.  |  category = Fore-and-aft sail  |  durability = 90
+data vertical sail = 20  |  horizontal sail = 1  |  maneuverability = -1  |  features = [not recorded]
+data End = Korean Nojoy / native item 9033
+data Begin = Crafting links | Records 3
 data Made by = Sew 3 Staysails | Sewing Rank 10 | success | Quantity not recorded | artifacts.i.craft.sewing/artifact.00790.shared.craft.sewing.sew-3-staysails.txt
 data Used in = Mizzen Full Rigged | Quantity 1 | Sewing Rank 13 | artifacts.i.craft.sewing/artifact.00790.shared.craft.sewing.mizzen-full-rigged.txt
+data Used in = The Mezzan League is coming together | Quantity 1 | Sewing Rank 13 | artifacts.i.craft.sewing/artifact.00790.shared.craft.sewing.the-mezzan-league-is-coming-together-nojoy-10103.txt
 data End = Crafting links
+data Icon check = EN wiki File:Mizzen royal staysail.png shows the same picture as aux_sail 601110 (mean pixel difference 0.0 of 255)

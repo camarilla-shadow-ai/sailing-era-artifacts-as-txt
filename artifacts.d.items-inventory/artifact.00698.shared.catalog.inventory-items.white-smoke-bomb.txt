@@ -2,10 +2,23 @@ data Resource = White Smoke Bomb
 data Parent = artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.txt
 data Begin = Named English client item records | Records 1
 data Client record = item 1500031 | Name White Smoke Bomb
+data Icon = item 1500031 | resources.uwo-extracted/groups/images/sb/b758fd9a61d9dc1b381e/block-07142.png
 data Description = Melee battle item. Covers the enemy ship in smoke and reduces the probability of hit.
 data End = Named English client item records
 data Evidence = resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | native keys listed above; source field order is retained without inventing undecoded stat meanings
 data Identity scope = Same-name client variants remain separate records in this file. Exact runtime variant, category, acquisition and effect mappings require review; source presence does not make an item obtainable.
-data Begin = Crafting links | Records 1
+data Begin = Korean Nojoy / native item 5513 | Records 8
+data Match = local model identity check: description, item kind and shared numbers agree; embedding retrieval rank 1, candidate choice and strict same-item check agree (qwen3-embedding 0.6b, qwen3 30b-a3b instruct, 2026-12-04); provisional; native ID controls identity
+data Native identity = Korean Nojoy 5513
+data Evidence = artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.consumable.nojoy[1].txt | source record 5513
+data Identity policy = This file preserves the exact native item. English wording is provisional; no equivalence to a client variant is inferred.
+data Record 5513 It's a white coal = source row 5513
+data type = Consumable  |  name = It's a white coal  |  additional Name = [empty]  |  description = It's a smallpox weapon. It covers the red line with smoke to reduce attack gravity.
+data category = Battle (The Battle of the Sea)  |  usage Effect = [{"ref": 1417, "name": "It's a firecracker"}]  |  features = [empty]  |  Item = [empty]
+data Duplicate = [empty]
+data End = Korean Nojoy / native item 5513
+data Begin = Crafting links | Records 2
 data Made by = Balancing White firework ingredients | Alchemy Rank 10 | success | Quantity 2 | artifacts.i.craft.alchemy.experiment/artifact.00181.server.production.alchemy-experiment.balancing-white-firework-ingredients-client-13.txt
+data Made by = A flame of water(It's white) Coordinate the composition | Alchemy Rank 10 | success | Quantity 2 | artifacts.i.craft.alchemy.experiment/artifact.00181.server.production.alchemy-experiment.a-flame-of-water-its-white-coordinate-the-composition-nojoy-2564160.txt
 data End = Crafting links
+data Icon check = EN wiki File:White Smoke Bomb.png shows the same picture as item 1500031 (mean pixel difference 0.0 of 255)

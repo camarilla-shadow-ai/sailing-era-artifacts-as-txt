@@ -3,9 +3,16 @@ status undone
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00307 shared.catalog.item-inspection
 fact The US English client item table contains 5933 records. [1]
+fact The client chooses an inventory icon by native ID: icon group = native ID / 100000, which equals the item minor category (0-5 personal equipment, 6 studding sail, 7 cannon, 8 extra armouring, 9 special equipment, 10 figurehead, 11 crest, 19 treasure map, 23 furniture, 25 ship decor, 26 sailor equipment). [12] [13] [4]
+fact The US client icon archive holds 9914 48x48 pictures for 18615 native IDs; same-name colour variants are separate IDs with separate pictures. [13]
+fact 2969 icon IDs have no English name in the US client tables. 961 of them carry a name in another language slot of the same table (slot 0 Japanese, 1 Korean, 2 Traditional Chinese, 3 Chinese). Of their 1486 distinct pictures, 267 have such a native name and 1219 have no name in any slot. [13] [1] [2]
+fact 3103 EN wiki item uploads show the same picture as the linked client icon; 54 differ and 177 are not 48x48 inventory icons. [14]
 rule Inspect a selected owned item and report its class, active use effect, equipped effect and requirements independently. An item description never authorizes an undocumented effect.
 rule English equipment 0 denotes no equipment. It must not become a purchasable object.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule Sailing Era choice: the playable item set is the item files that link a client icon reference (data Icon) and resolve to one English client name. Other item files stay as evidence and are not offered.
+rule Sailing Era choice: a Korean or Japanese record joins an English item only through a recorded data Match line inside that item file. Unmatched records stay outside the playable set.
+rule Client icons are reference pictures for original Sailing Era art. They are never shipped.
 data Catalog Consumables = artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.txt | Named records now belong to this separate catalog
 data Catalog Inventory items = artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.txt | Named records now belong to this separate catalog
 data Catalog Ship equipment = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.txt | Named records now belong to this separate catalog
@@ -107,4 +114,15 @@ ref [8] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspectio
 ref [9] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.itemeffect.nojoy.txt | Itemeffect (Nojoy / itemeffect) / Korean Nojoy, itemeffect, all rows, key=id, 400 records, native IDs 1357 to 3919231
 ref [10] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equippedeffect.txt | Equippedeffect (Nojoy / equippedeffect) / Korean Nojoy, equippedeffect, all rows, key=id, 58 records, native IDs 707579 to 3935063
 ref [11] artifacts.p.research/artifact.00436.shared.catalog.annex-record.txt | Historical port market prices (GVDB) / CP932, ID 26814, Portobelo provider and cannon casting book
+ref [12] resources.uwo-decompiled/c/005654a0.c | function 005654a0 returns native ID / 100000; c/00565470.c packs (ID / 100000, ID) into the icon key
+ref [13] resources.uwo-extracted/groups/images/sb/b758fd9a61d9dc1b381e/manifest.json | outputs, field group_and_id per picture block, US client archive 0010/0001/sb000001.bin
+ref [14] resources.fandom/images.index.txt | verified uploads named after the item; mean pixel difference of the inner 32x32 with shift up to 3; results on data Icon check lines in each item file
 test ItemInspection_should_keep_empty_slot_when_equipment_id_is_zero
+test ItemCatalog_should_offer_item_when_icon_reference_and_english_name_exist
+test ItemCatalog_should_withhold_item_when_no_icon_reference
+test ItemCatalog_should_withhold_korean_record_when_no_match_line
+test ItemCatalog_should_offer_merged_korean_record_as_english_item_when_match_line_exists
+open 1201 Korean crafting-item files have no English match (local model check, 2026-12-04) and none matched the 267 native-named pictures. Are their pictures among the 1219 pictures with no name in any slot of the US client? Korean client tables or nojoy item pages would tell.
+open 546 Korean records joined English items by the local model check only; each data Match line needs editorial confirmation.
+open 54 EN wiki pictures disagree with the linked icon (data Icon check lines ending in review): wiki upload error, other-table same-name item, or wrong link?
+open 480 item files without a client record or icon (tavern menu and treat pages, unresolved variants, Japanese-only names): keep as evidence or rewrite?

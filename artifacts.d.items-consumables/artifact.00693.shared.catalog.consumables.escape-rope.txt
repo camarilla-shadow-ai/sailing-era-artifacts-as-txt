@@ -14,10 +14,23 @@ data Evidence = English wiki / Escape Rope / revision 75539
 data End = Items (English reference entries / iteminfo)
 data Begin = Named English client item records | Records 1
 data Client record = item 1500742 | Name Escape Rope
+data Icon = item 1500742 | resources.uwo-extracted/groups/images/sb/b758fd9a61d9dc1b381e/block-07183.png
 data Description = Usable during dungeon battles. Rank: 20 Necessary gauge: 50
 data End = Named English client item records
 data Evidence = resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | native keys listed above; source field order is retained without inventing undecoded stat meanings
 data Identity scope = Same-name client variants remain separate records in this file. Exact runtime variant, category, acquisition and effect mappings require review; source presence does not make an item obtainable.
-data Begin = Crafting links | Records 1
+data Begin = Korean Nojoy / native item 69859 | Records 8
+data Match = local model identity check: description, item kind and shared numbers agree; embedding retrieval rank 1, candidate choice and strict same-item check agree (qwen3-embedding 0.6b, qwen3 30b-a3b instruct, 2026-12-04); provisional; native ID controls identity
+data Native identity = Korean Nojoy 69859
+data Evidence = artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.consumable.nojoy[2].txt | source record 69859
+data Identity policy = This file preserves the exact native item. English wording is provisional; no equivalence to a client variant is inferred.
+data Record 69859 Escape rope = source row 69859
+data type = Consumable  |  name = Escape rope  |  additional Name = [empty]  |  description = Used in battle at Dungeons. Rank:20 I need it:50
+data category = Battle (Land battle)  |  usage Effect = [{"ref": 69861, "name": "Withdrawal from the Battle of Dungeon"}]  |  features = [empty]  |  Item = [empty]
+data Duplicate = [empty]
+data End = Korean Nojoy / native item 69859
+data Begin = Crafting links | Records 2
 data Made by = Making an Escape Rope for Ruins | Sewing Rank 6 | success | Quantity 30 | artifacts.i.craft.sewing/artifact.00790.shared.craft.sewing.making-an-escape-rope-for-ruins.txt
+data Made by = How to make rope for theft | Sewing Rank 6 | success | Quantity 30 | artifacts.i.craft.sewing/artifact.00790.shared.craft.sewing.how-to-make-rope-for-theft-nojoy-542229.txt
 data End = Crafting links
+data Icon check = EN wiki File:Escape Rope.png shows the same picture as item 1500742 (mean pixel difference 0.0 of 255)

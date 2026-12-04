@@ -13,6 +13,7 @@ data Evidence = English wiki / Reinforcement Order / revision 83224
 data End = Items (English reference entries / iteminfo)
 data Begin = Named English client item records | Records 1
 data Client record = item 1500001 | Name Reinforcement Order
+data Icon = item 1500001 | resources.uwo-extracted/groups/images/sb/b758fd9a61d9dc1b381e/block-07114.png
 data Description = Used in sea battle. Allows reinforcement request to an admiral in the vicinity.
 data End = Named English client item records
 data Evidence = resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | native keys listed above; source field order is retained without inventing undecoded stat meanings
@@ -27,6 +28,17 @@ data type = Consumable  |  name = Wongyuncheongsseo  |  additional Name = [empty
 data category = Battle (The Battle of the Sea)  |  usage Effect = [{"ref": 2337, "name": "Request Reinforcements"}]  |  features = [empty]  |  Item = [empty]
 data Duplicate = [empty]
 data End = Korean Nojoy / native item 5461
-data Begin = Crafting links | Records 1
+data Begin = Korean Nojoy / native item 5447 | Records 8
+data Match = local model identity check: description, item kind and shared numbers agree; embedding retrieval rank 1, candidate choice and strict same-item check agree (qwen3-embedding 0.6b, qwen3 30b-a3b instruct, 2026-12-04); provisional; native ID controls identity
+data Native identity = Korean Nojoy 5447
+data Evidence = artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.consumable.nojoy[1].txt | source record 5447
+data Identity policy = This file preserves the exact native item. English wording is provisional; no equivalence to a client variant is inferred.
+data Record 5447 The order notice = source row 5447
+data type = Consumable  |  name = The order notice  |  additional Name = [empty]  |  description = You can reintroduce the union's mandate.
+data category = Items received  |  usage Effect = [{"ref": 1493, "name": "Company Profile"}]  |  features = [empty]  |  Item = [empty]
+data Duplicate = [empty]
+data End = Korean Nojoy / native item 5447
+data Begin = Crafting links | Records 2
 data Made by = Drawing up a reinforcement order | Handicrafts Rank 5 | success | Quantity 1 to 2 | artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.drawing-up-a-reinforcement-order.txt
+data Made by = The Tarot manipulation | Alchemy Rank 10 | success | Quantity 3 | artifacts.i.craft.alchemy.experiment/artifact.00181.server.production.alchemy-experiment.the-tarot-manipulation-nojoy-10990.txt
 data End = Crafting links

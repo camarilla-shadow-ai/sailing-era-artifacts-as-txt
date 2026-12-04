@@ -14,10 +14,23 @@ data Evidence = English wiki / Medicine Pot / revision 98967
 data End = Items (English reference entries / iteminfo)
 data Begin = Named English client item records | Records 1
 data Client record = item 1500480 | Name Medicine Pot
+data Icon = item 1500480 | resources.uwo-extracted/groups/images/sb/b758fd9a61d9dc1b381e/block-07179.png
 data Description = Pot filled with nutrional supplement. Max Stamina Restore +10
 data End = Named English client item records
 data Evidence = resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | native keys listed above; source field order is retained without inventing undecoded stat meanings
 data Identity scope = Same-name client variants remain separate records in this file. Exact runtime variant, category, acquisition and effect mappings require review; source presence does not make an item obtainable.
-data Begin = Crafting links | Records 1
+data Begin = Korean Nojoy / native item 6151 | Records 8
+data Match = local model identity check: description, item kind and shared numbers agree; embedding retrieval rank 1, candidate choice and strict same-item check agree (qwen3-embedding 0.6b, qwen3 30b-a3b instruct, 2026-12-04); provisional; native ID controls identity
+data Native identity = Korean Nojoy 6151
+data Evidence = artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.consumable.nojoy[1].txt | source record 6151
+data Identity policy = This file preserves the exact native item. English wording is provisional; no equivalence to a client variant is inferred.
+data Record 6151 The pharmacy = source row 6151
+data type = Consumable  |  name = The pharmacy  |  additional Name = [empty]  |  description = It's just that there is a lot of herbal medicine in it. Maximum recovery+10
+data category = Battle (Land battle)  |  usage Effect = [{"ref": 1556, "name": "Maximum recovery", "value": 10}]  |  features = [empty]  |  Item = [empty]
+data Duplicate = [empty]
+data End = Korean Nojoy / native item 6151
+data Begin = Crafting links | Records 2
 data Made by = Making a Medicine Pot | Handicrafts Rank 13 | success | Quantity 1 | artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.making-a-medicine-pot.txt
+data Made by = How to Make a Dress | Handicrafts Rank 13 | success | Quantity 1 | artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.how-to-make-a-dress-nojoy-1438408.txt
 data End = Crafting links
+data Icon check = EN wiki File:Medicine Pot.png shows the same picture as item 1500480 (mean pixel difference 0.0 of 255)

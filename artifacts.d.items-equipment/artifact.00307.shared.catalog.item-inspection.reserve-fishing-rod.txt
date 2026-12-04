@@ -14,12 +14,26 @@ data Evidence = English wiki / Reserve fishing rod / revision 122564
 data End = Items (English reference entries / iteminfo)
 data Begin = Named English client equipment records | Records 1
 data Client record = equipment 527203 | Name Reserve Fishing Rod
+data Icon = equipment 527203 | resources.uwo-extracted/groups/images/sb/b758fd9a61d9dc1b381e/block-06421.png
 data Description = Fishing rod that can be used on land and at sea. Keep them at the private farm. +2 Fishing Skills
 data Remaining source fields in order = 5 | 0 | 0 | 0 | 0 | 60 | 4294967295
 data End = Named English client equipment records
 data Evidence = resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/equipment.jsonl | native keys listed above; source field order is retained without inventing undecoded stat meanings
 data Identity scope = Same-name client variants remain separate records in this file. Exact runtime variant, category, acquisition and effect mappings require review; source presence does not make an item obtainable.
 data Private farm use = artifacts.i.craft.private-farm/artifact.00706.server.estate.farm-tools.txt | farm development tool; values, durability and acquisition in artifacts.i.craft.private-farm/artifact.00706.server.estate.farm-tools.tool-catalog.txt
-data Begin = Crafting links | Records 1
+data Begin = Korean Nojoy / native item 7441 | Records 9
+data Match = local model identity check: description, item kind and shared numbers agree; embedding retrieval rank 1, candidate choice and strict same-item check agree (qwen3-embedding 0.6b, qwen3 30b-a3b instruct, 2026-12-04); provisional; native ID controls identity
+data Native identity = Korean Nojoy 7441
+data Evidence = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.equipment.nojoy[2].txt | source record 7441
+data Identity policy = This file preserves the exact native item. English wording is provisional; no equivalence to a client variant is inferred.
+data Record 7441 Supplemental fishing toothbrush = source row 7441
+data name = Supplemental fishing toothbrush  |  description = Fishing and landing. Replenished with private farms. Fishing technology is on the rise 2  |  type = Equipment  |  classification = Accessory
+data attack power = [not recorded]  |  defense power = [not recorded]  |  durability = 60  |  attire = [not recorded]
+data disguise = [not recorded]  |  skills = [{"id": 2275, "name": "Fishing", "value": 1}]  |  use effect = [not recorded]  |  equipped effect = [not recorded]
+data requirements = [not recorded]
+data End = Korean Nojoy / native item 7441
+data Begin = Crafting links | Records 2
 data Made by = Producing fishing gear | Handicrafts Rank 10 | success | Quantity not recorded | artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.producing-fishing-gear.txt
+data Made by = How to make a fishing rod set | Handicrafts Rank 10 | success | Quantity 1 | artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.how-to-make-a-fishing-rod-set-nojoy-146690.txt
 data End = Crafting links
+data Icon check = EN wiki File:Reserve fishing rod.png shows the same picture as equipment 527203 (mean pixel difference 0.0 of 255)

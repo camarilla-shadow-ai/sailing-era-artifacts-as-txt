@@ -58,6 +58,18 @@ models/named-characters/*.glb, models/meshes/    character and object meshes
 ships/*.obj                 ship meshes
 terrain/, world/            height grids, sailing grid, coordinates.tsv, npc-evidence.tsv
 groups/                     raw archive groups: tables (.jsonl), images (.png), audio (.ogg)
+groups/images/sb/b758fd9a61d9dc1b381e/   inventory icons, 48x48; manifest.json maps each
+                            block to (group, native ID); group 0-5 equipment, 6 aux_sail,
+                            7 cannon, 8 additional_armor, 9 special_equipment, 10 figurehead,
+                            11 emblem, 19 map, 23 decoration, 25 ship_decoration,
+                            26 crew_equipment, the rest item. Same-name colour variants are
+                            separate native IDs with separate blocks. The client keys an icon by
+                            (id / 100000, id % 100000): resources.uwo-decompiled/c/005654a0.c and
+                            c/00565470.c. No file names exist; names come from the item tables.
+                            Item companions cite them as data Icon = <table> <id> | <block path>.
+item-icons/<artifact folder>/<companion name>.<table>-<id>.png   the same icons as named
+                            hard links grouped by artifact folder; unlinked.<table>/ holds
+                            icons no companion uses; index.tsv lists every link
 Models open in Blender (File > Import > glTF or Wavefront OBJ) or any glTF viewer. Blender is
 not installed yet. Text tables: grep or rg, for example
   grep -ril --include='*.jsonl' 'caravel' resources.uwo-extracted/groups

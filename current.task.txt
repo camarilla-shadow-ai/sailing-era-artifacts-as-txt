@@ -1,0 +1,47 @@
+CURRENT TASK | ITEM ICONS AND JP/KR CLIENT NAMES
+
+Goal: a playable item set where every item has a real client icon and a resolved name
+(rule in artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt).
+
+Next step: extract the Japanese and Korean clients and join them by native ID.
+Plan: ../sailing-era-artifacts-as-txt.archieves/extract.jp.kr.txt (read it first).
+Clients: ../sailing-era-artifacts-as-txt.archieves/resources.game.uwo.jp/ and resources.games.uwo.kr/
+
+
+DONE (2026-12-03/04, not committed: 12782 files modified, 546 deleted)
+
+- Item files link US client icons: data Icon = <table> <id> | <picture path>, 15237 links in
+  12016 files; data Icon match (name or stat match) and data Icon check (EN wiki picture compare).
+- Archive-map client section: 1249 data Icon lines.
+- 546 Korean nojoy crafting-item files folded into their English item files by a local model
+  check (data Match line, provisional); 757 files relinked; the Korean files deleted.
+- Owner 00307: facts, rules, tests and open lines for the icon set.
+- resources.howto/howto.game-uwo-client.txt: icon archive and key explained.
+- artifacts.py check: 0 problems on the whole corpus.
+
+
+WHERE THINGS ARE
+
+resources.uwo-extracted/item-icons/README.txt    named icon copies and the review folders
+  review/0  883 unnamed IDs that reuse a named item's picture
+  review/1  1219 pictures with no name in any language slot of the US client
+  review/2  267 pictures named only in Japanese, Korean or Chinese (native-names.tsv)
+  review/3  53 wiki pictures that disagree with the linked icon
+  review/4  1201 Korean records without an English match
+  review/5  482 other item files without an icon
+Scripts and data: ../sailing-era-artifacts-as-txt.archieves/resources.tools/script.link-sb-item-icons/
+  sbmap.py (loaders), plan/apply/mirror (icon links), krdata/embed/judge/verify/merge (Korean
+  matching), native/translate/review/native_match (unnamed IDs), *.json and *.jsonl results.
+Python: system python3 has Pillow, not numpy. For embed/judge/verify/wikicheck/review create
+  a venv (python3 -m venv <dir>; <dir>/bin/pip install numpy pillow) outside the repository.
+Local models (Ollama): qwen3:30b-a3b-instruct-2507-q4_K_M, qwen3-embedding:0.6b.
+  qwen3-vl:8b was pulled but not used; remove with ollama rm qwen3-vl:8b if not needed.
+
+
+OPEN
+
+- Commit the work above when the user approves.
+- After the JP/KR join: names for the 1219 + 267 pictures, icons for the 1201 Korean records,
+  confirm or refute the 546 model matches by exact Korean name.
+- 53 wiki disagreements need review.
+Delete this file when the task ends; move a short brief to resources.history/.

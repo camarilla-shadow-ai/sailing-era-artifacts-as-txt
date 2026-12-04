@@ -14,10 +14,25 @@ data Evidence = English wiki / Shipwreck Map Piece / revision 100871
 data End = Items (English reference entries / iteminfo)
 data Begin = Named English client item records | Records 1
 data Client record = item 1500004 | Name Shipwreck Map Piece
+data Icon = item 1500004 | resources.uwo-extracted/groups/images/sb/b758fd9a61d9dc1b381e/block-07117.png
 data Description = Map fragment of shipwreck. Collecting fragments leads to full map of sunken ship.
 data End = Named English client item records
 data Evidence = resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | native keys listed above; source field order is retained without inventing undecoded stat meanings
 data Identity scope = Same-name client variants remain separate records in this file. Exact runtime variant, category, acquisition and effect mappings require review; source presence does not make an item obtainable.
-data Begin = Crafting links | Records 1
+data Begin = Korean Nojoy / native item 5831 | Records 9
+data Match = local model identity check: description, item kind and shared numbers agree; embedding retrieval rank 1, candidate choice and strict same-item check agree (qwen3-embedding 0.6b, qwen3 30b-a3b instruct, 2026-12-04); provisional; native ID controls identity
+data Native identity = Korean Nojoy 5831
+data Evidence = artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.consumable.nojoy[1].txt | source record 5831
+data Identity policy = This file preserves the exact native item. English wording is provisional; no equivalence to a client variant is inferred.
+data Record 5831 Shipwreck Map Piece = source row 5831
+data type = Consumable  |  name = Shipwreck Map Piece  |  additional Name = [empty]
+data description = Shipwreck Map Piece. A few pieces together, and the map of the sinking ship is complete. * Fishing\, Collection\, Deal with the dealer\, On land and sea NPC And you can get it randomly through combat and so on.
+data category = Other  |  usage Effect = [{"ref": 1480, "name": "Maps of the sinking ship, etc"}]  |  features = [empty]  |  Item = [empty]
+data Duplicate = [empty]
+data End = Korean Nojoy / native item 5831
+data Begin = Crafting links | Records 3
 data Used in = Develop Potential: Divider to Divider EX | Quantity 30 | Alchemy Rank 9 | artifacts.i.craft.alchemy.transmutation/artifact.00182.server.production.transmute-item.develop-potential-divider-to-divider-ex-nojoy-794998.txt
+data Made by = The Tarot manipulation | Alchemy Rank 10 | great success (Korean edition) | Quantity 3 | artifacts.i.craft.alchemy.experiment/artifact.00181.server.production.alchemy-experiment.the-tarot-manipulation-nojoy-10995.txt
+data Made by = The Tarot manipulation | Alchemy Rank 10 | great success | Quantity 3 | artifacts.i.craft.alchemy.experiment/artifact.00181.server.production.alchemy-experiment.the-tarot-manipulation-nojoy-10995.txt
 data End = Crafting links
+data Icon check = EN wiki File:Shipwreck Map Piece.png shows the same picture as item 1500004 (mean pixel difference 0.0 of 255)

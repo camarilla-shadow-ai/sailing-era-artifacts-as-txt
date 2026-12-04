@@ -28,6 +28,7 @@ data Evidence = English wiki / Life Boat / revision 87268
 data End = Items (English reference entries / iteminfo)
 data Begin = Named English client item records | Records 1
 data Client record = item 2200019 | Name Life Boat
+data Icon = item 2200019 | resources.uwo-extracted/groups/images/sb/b758fd9a61d9dc1b381e/block-08843.png
 data Description = Lifeboat for the purpose of rescuing sailors.
 data End = Named English client item records
 data Evidence = resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | native keys listed above; source field order is retained without inventing undecoded stat meanings
@@ -42,6 +43,25 @@ data Route = Craft | artifacts.i.craft.handicrafts/artifact.00791.shared.craft.h
 data Route = Sailing Era FS supplier | 35,000 ducats each at every FS port supplier | Sailing Era catalogue quote
 data Acquisition class = Craftable
 data End = Acquisition routes
-data Begin = Crafting links | Records 1
+data Begin = Boost when installed (Korean Nojoy 8693)  |  Records 2
+data Boost = durability +20 to +40
+data Boost source = Korean Nojoy shipmaterial record 8693 in this file
+data End = Boost when installed (Korean Nojoy 8693)
+data Begin = Korean Nojoy / native item 8693 | Records 10
+data Match = local model identity check: description, item kind and shared numbers agree; embedding retrieval rank 1, candidate choice and strict same-item check agree (qwen3-embedding 0.6b, qwen3 30b-a3b instruct, 2026-12-04); provisional; native ID controls identity
+data Native identity = Korean Nojoy 8693
+data Evidence = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.shipmaterial.nojoy.txt | source record 8693
+data Identity policy = This file preserves the exact native item. English wording is provisional; no equivalence to a client variant is inferred.
+data Record 8693 Lifeboat = source row 84
+data name = Lifeboat  |  extraname = [not recorded]  |  description = A boat for the purpose of piloting.  |  material type = General
+data availability = The whole thing  |  durability = 20 ~ 40  |  armor = [not recorded]  |  cabin = [not recorded]
+data base ship material = [not recorded]  |  cargo = [not recorded]  |  wave resistance = [not recorded]  |  maneuverability = [not recorded]
+data rowing power = [not recorded]  |  features = [not recorded]  |  vertical sail = [not recorded]  |  horizontal sail = [not recorded]
+data gunport = [not recorded]
+data End = Korean Nojoy / native item 8693
+data Begin = Crafting links | Records 3
 data Made by = Building a life boat | Handicrafts Rank 5 | success | Quantity not recorded | artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.building-a-life-boat.txt
+data Made by = How to Make a Survival Judgment | Handicrafts Rank 5 | success | Quantity 1 | artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.how-to-make-a-survival-judgment-nojoy-10858.txt
+data Made by = Make Lifeboat | Handicrafts Rank 5 | success | Quantity 1 | artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.make-lifeboat-gvdb-90.txt
 data End = Crafting links
+data Icon check = EN wiki File:Life Boat.png is closest to item 2200019 among all 9914 client icons (mean pixel difference 10.6 of 255; frame, count or crop differ)

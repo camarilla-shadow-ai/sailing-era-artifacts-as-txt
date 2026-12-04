@@ -15,11 +15,24 @@ data Evidence = English wiki / Seaweed and Miso Soup / revision 79475
 data End = Items (English reference entries / iteminfo)
 data Begin = Named English client item records | Records 1
 data Client record = item 1505159 | Name Seaweed and Miso Soup
+data Icon = item 1505159 | resources.uwo-extracted/groups/images/sb/b758fd9a61d9dc1b381e/block-07901.png
 data Description = Dish flavoured by melting miso over boiled seaweed and tofu. Vigour +65
 data End = Named English client item records
 data Evidence = resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | native keys listed above; source field order is retained without inventing undecoded stat meanings
 data Identity scope = Same-name client variants remain separate records in this file. Exact runtime variant, category, acquisition and effect mappings require review; source presence does not make an item obtainable.
-data Begin = Crafting links | Records 2
+data Begin = Korean Nojoy / native item 6202 | Records 8
+data Match = local model identity check: description, item kind and shared numbers agree; embedding retrieval rank 1, candidate choice and strict same-item check agree (qwen3-embedding 0.6b, qwen3 30b-a3b instruct, 2026-12-04); provisional; native ID controls identity
+data Native identity = Korean Nojoy 6202
+data Evidence = artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.consumable.nojoy[1].txt | source record 6202
+data Identity policy = This file preserves the exact native item. English wording is provisional; no equivalence to a client variant is inferred.
+data Record 6202 The seaweed and the two-horned rhinoceros = source row 6202
+data type = Consumable  |  name = The seaweed and the two-horned rhinoceros  |  additional Name = [empty]  |  description = And a boiling pot of seaweed, and two pieces of corn.
+data category = Food  |  usage Effect = [{"ref": 1378, "name": "Rehabilitation", "value": 65}]  |  features = [empty]  |  Item = [empty]
+data Duplicate = [empty]
+data End = Korean Nojoy / native item 6202
+data Begin = Crafting links | Records 3
 data Made by = Seaweed and Tofu Soup | Cooking Rank 11 | great success (Korean edition, same native item as success) | Quantity 2 | artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.seaweed-and-tofu-soup.txt
 data Made by = Seaweed and Tofu Soup | Cooking Rank 11 | success | Quantity 1 to 2 | artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.seaweed-and-tofu-soup.txt
+data Made by = A boiled pot with seaweed and two parts | Cooking Rank 11 | success | Quantity 1 | artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.a-boiled-pot-with-seaweed-and-two-parts-nojoy-46710.txt
 data End = Crafting links
+data Icon check = EN wiki File:Seaweed and Miso Soup.png shows the same picture as item 1505159 (mean pixel difference 1.9 of 255, inner 32x32, shift up to 3)
