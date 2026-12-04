@@ -37,6 +37,7 @@ data Identity scope = Same-name client variants remain separate records in this 
 
 data Begin = Planner FS part record (DOL ShipMaker, Chinese edition)  |  Records 1
 data Planner part = part 54 | Recreation Room | client item 2200056 | category 3 | sail, oared, steam, small, medium, large | cabin 2-6; hold -4-0
+data Planner item note = the planner image field gives picture 2200056 (Admiral's Cabin) for every category 3 cabin part, not the native item; this part is client item 2200058 by its client name, and all these items share one picture
 data Planner evidence = https://maker.dolshipmaker.vip/api/parts | part 54 | captured 2026-12-01
 data End = Planner FS part record (DOL ShipMaker, Chinese edition)
 data Begin = Acquisition routes  |  Records 3
@@ -50,12 +51,12 @@ data Boost = crew cabin +2 to +6  |  hold -4 to 0
 data Boost source = Korean Nojoy shipmaterial record 8674 in this file
 data End = Boost when installed (Korean Nojoy 8674)
 data Begin = Korean Nojoy / native item 8674 | Records 10
-data Match = local model identity check: description, item kind and shared numbers agree; embedding retrieval rank 1, candidate choice and strict same-item check agree (qwen3-embedding 0.6b, qwen3 30b-a3b instruct, 2026-12-04); provisional; native ID controls identity
+data Match = exact Korean name: Nojoy shipmaterial 8674 has the same Korean name as Korean client item 2200058 (GVOnline.bin 1.16.0.0, Korean slot) | ../sailing-era-artifacts-as-txt.archieves/resources.uwo-extracted.kr/groups/tables/0000/local/dt000001.bin/1775d57f5b1458046326/text/1/item.jsonl
 data Native identity = Korean Nojoy 8674
 data Evidence = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.shipmaterial.nojoy.txt | source record 8674
-data Identity policy = This file preserves the exact native item. English wording is provisional; no equivalence to a client variant is inferred.
-data Record 8674 The living room = source row 231
-data name = The living room  |  extraname = [not recorded]  |  description = A bedroom to entertain sailors.  |  material type = General
+data Identity policy = The Korean name of this native item matches the Korean client record named in the Match line; the English name comes from the US client record with the same native ID.
+data Record 8674 Recreation Room = source row 8674
+data name = Recreation Room  |  extraname = [not recorded]  |  description = A bedroom to entertain sailors.  |  material type = General
 data availability = The whole thing  |  durability = [not recorded]  |  armor = [not recorded]  |  cabin = 2 ~ 6
 data base ship material = [not recorded]  |  cargo = -4 ~ 0  |  wave resistance = [not recorded]  |  maneuverability = [not recorded]
 data rowing power = [not recorded]  |  features = [not recorded]  |  vertical sail = [not recorded]  |  horizontal sail = [not recorded]

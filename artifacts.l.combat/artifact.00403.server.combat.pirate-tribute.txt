@@ -3,7 +3,18 @@ status undone
 depends server.encounter.regional-fleet, server.combat.retreat
 identity 00403 server.combat.pirate-tribute
 fact The wealthy merchants in Lisbon and London list player-pirate tributes by ship size and a separate regional pirate tribute for NPCs. [1]
+fact The US client has four tribute goods: Tribute Goods for Brigands (item 1500258) for NPC pirates, and Fine Tribute Goods (Small Ships) 1500256, (Mid-size Ships) 1500255 and (Large Ships) 1500254 for pirate players. [2]
+fact A fifth record, Temporary Tribute Goods for Brigands (item 1510051), has the same description as the NPC goods; the starter pack Novice Merchant's Items (item 1510605) gives 5 of them with other Temporary items. [2] [5]
+fact Fine Tribute Goods are offered together with half of the ducats the player carries. Small Ships covers light-size ships or smaller, Mid-size Ships covers standard-size ships or smaller, Large Ships states no size limit. [2]
+fact Tribute Goods for Brigands cannot be used by the attacker; the offer can fail in lawless waters and always succeeds elsewhere (Korean Nojoy consumable 5675, translated). [3]
+fact Item effect 1410 hands the goods to the attacker and releases the payer, player battles only; item effect 1411 does the same against NPC pirates (Korean Nojoy itemeffect). [3]
+fact All four goods are crafted with the Storage skill: the NPC goods at Storage rank 5, each Fine Tribute Goods at Storage rank 6 with Accounts. [4]
 rule During a tribute-eligible encounter validate opponent type and the payer's ship size against the offer. Consume one matching item and end hostilities on acceptance, with one receipt for both sides.
+rule A tribute item is a consumable carried in inventory. It is consumed only when the payer offers it during a tribute-eligible encounter; owning it has no other effect.
+rule Tribute Goods for Brigands are accepted only from the defender against NPC pirates. Fine Tribute Goods are accepted only from the defender against a pirate player, and the payer also loses half of the ducats carried.
+rule Sailing Era choice (2026-12-04, project owner): the flagship size decides. Fine Tribute Goods (Small Ships) fit a light-size or smaller flagship, (Mid-size Ships) a standard-size or smaller flagship, (Large Ships) any flagship.
+rule Sailing Era choice (2026-12-04, project owner recollection): in lawless waters an NPC tribute offer fails with 20% chance and the item is still consumed; elsewhere it always succeeds.
+rule Sailing Era choice: Temporary Tribute Goods for Brigands works as Tribute Goods for Brigands, comes only from a starter pack, cannot be traded or sold, and is removed when it expires.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Trader.txt / page.title=Trader, #WealthyMerchant
 data Begin = Japanese wiki / Trader  |  Records 13
@@ -42,5 +53,23 @@ data Section = Sculptor [#j68009e6]
 data -Figurehead>ShipItem/Figurehead
 data End = Japanese wiki / Trader
 ref [1] artifacts.l.combat/artifact.00403.server.combat.pirate-tribute.txt | Japanese wiki / Trader / page.title=Trader, #WealthyMerchant
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | rows 1500254, 1500255, 1500256, 1500258, 1510051 (name and description)
+ref [3] artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.tribute-goods-for-brigands.txt | Korean Nojoy / native item 5675 (description and usage effect 1411); fine-tribute-goods-small-ships.txt and fine-tribute-goods-mid-size-ships.txt hold Nojoy 5722, 5723 with effect 1410
+ref [4] artifacts.i.craft.storage/artifact.00792.shared.craft.storage.making-fine-tribute-goods-for-small-ship.txt | Recipe (Storage 6, Accounts 1); the Crafting links sections of the four item files list every recipe
+ref [5] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.novice-merchant-s-items.txt | item 1510605 description (US client item.jsonl)
 test PirateTribute_should_reject_npc_tribute_when_opponent_is_player
 test PirateTribute_should_end_encounter_when_eligible_tribute_is_accepted
+test PirateTribute_should_reject_player_tribute_when_opponent_is_npc
+test PirateTribute_should_reject_tribute_when_payer_is_attacker
+test PirateTribute_should_take_half_carried_ducats_when_player_tribute_is_accepted
+test PirateTribute_should_accept_large_ships_tribute_when_flagship_is_heavy_size
+test PirateTribute_should_keep_tribute_item_in_inventory_when_no_encounter_occurs
+test PirateTribute_should_reject_small_ships_tribute_when_flagship_is_standard_size
+test PirateTribute_should_accept_small_ships_tribute_when_flagship_is_light_size_and_escort_is_heavy
+test PirateTribute_should_fail_npc_offer_and_consume_item_when_lawless_roll_is_below_20_percent
+test PirateTribute_should_accept_npc_offer_when_lawless_roll_is_20_percent
+test PirateTribute_should_accept_temporary_goods_when_opponent_is_npc
+test PirateTribute_should_remove_temporary_goods_when_expiry_passes
+open UWO size class of each Fine Tribute Goods size, and whether UWO checked the flagship or the whole fleet, is not recorded; the flagship rule is a project choice.
+open UWO failure chance of an NPC tribute offer in lawless waters is not recorded; 20% is the project owner's recollection.
+open Expiry period of Temporary Tribute Goods for Brigands is not recorded.

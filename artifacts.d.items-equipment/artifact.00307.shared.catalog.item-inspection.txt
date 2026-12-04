@@ -6,13 +6,28 @@ fact The US English client item table contains 5933 records. [1]
 fact The client chooses an inventory icon by native ID: icon group = native ID / 100000, which equals the item minor category (0-5 personal equipment, 6 studding sail, 7 cannon, 8 extra armouring, 9 special equipment, 10 figurehead, 11 crest, 19 treasure map, 23 furniture, 25 ship decor, 26 sailor equipment). [12] [13] [4]
 fact The US client icon archive holds 9914 48x48 pictures for 18615 native IDs; same-name colour variants are separate IDs with separate pictures. [13]
 fact 2969 icon IDs have no English name in the US client tables. 961 of them carry a name in another language slot of the same table (slot 0 Japanese, 1 Korean, 2 Traditional Chinese, 3 Chinese). Of their 1486 distinct pictures, 267 have such a native name and 1219 have no name in any slot. [13] [1] [2]
+fact The Japanese client (GVOnline.bin 12.38.0.0) and the Korean client (1.16.0.0) use the US table layouts and language slot order; the Japanese client fills slot 0, the Korean client slots 1 and 0. [15] [16]
+fact By native ID, 18526 Japanese and 18495 Korean icons show the same picture as the US icon; 72 Japanese and 3 Korean differ; 555 Japanese and 57 Korean icon IDs are not in the US client and have no US table row. [15] [16] [17]
+fact The Japanese client names 623 records and the Korean client 220 records that no slot of the US client names (Japanese: equipment 218, item 175, discovery 65, map 23). [15] [16] [17]
+fact The Korean name of a nojoy item equals a Korean client record name for 2942 nojoy records held in English item files (2607 exact, 335 after removing the version note nojoy adds in brackets, such as crafted, Florence crafted or Sophia Awakening); 194 earlier joins had put the record in another item, for example Fore instead of Mizzen sails and Bow instead of Stern guns. [16] [17]
+fact The SC icon archive keys pictures by (group, record ID), not by native ID / 100000: group 0 trade goods, 1 ships, 2 armour textures, 5 tavern menu, 9 tarot cards, 11 discoveries, 13 pets, 17 colony buildings, 18 colony decorations, 25 treasure relics, 32 legacy information. Groups were matched by record count and ID range and checked by picture. [18]
+fact Icon test 2026-12-04 (final pass): every item file links a client icon or, for 3 items no client has, a marked reference picture; none fail. 16 table catalogs are not item files; 2 Sailing Era original parts are exempt. [19]
+fact The DOL ShipMaker planner field image holds a picture ID, not the native item: every category 3 cabin part shows image 2200056 (Admiral's Cabin), and its parts 151 and 152 (Special Improved Wooden and Metallic Materials Paneling, Chinese edition) show the Nocturnal paneling pictures 2200159 and 2200160. No US, Japanese or Korean client has those two parts. [20]
+fact The 36 Korean nojoy records joined only by recipe alignment or a local model were checked by hand on 2026-12-04: 16 were right, 20 sat in the wrong file (15 cannons in all-sizes pages instead of size files; Naksin in Batik, Buccaneer Justaucorps in Cassador Coat, Jao Chai Sua in Siamese Nobles' Clothes, Bata de Cola in Western Dress) and were moved. [19]
+fact The Japanese wiki Sophia product Order of Fighting Spirit differs by one kanji from the Japanese client name of equipment 536924 Order of the Warrior, which follows Broken Order of Merit 536923. [21]
 fact 3103 EN wiki item uploads show the same picture as the linked client icon; 54 differ and 177 are not 48x48 inventory icons. [14]
 rule Inspect a selected owned item and report its class, active use effect, equipped effect and requirements independently. An item description never authorizes an undocumented effect.
 rule English equipment 0 denotes no equipment. It must not become a purchasable object.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
-rule Sailing Era choice: the playable item set is the item files that link a client icon reference (data Icon) and resolve to one English client name. Other item files stay as evidence and are not offered.
+rule Sailing Era choice: the playable item set is the item files that link a client icon reference (data Icon) and resolve to one English client name, or, for an item no English client has, to one Japanese or Korean client record with a provisional English name. Other item files stay as evidence and are not offered.
 rule Sailing Era choice: a Korean or Japanese record joins an English item only through a recorded data Match line inside that item file. Unmatched records stay outside the playable set.
+rule Sailing Era choice: every item file links at least one client icon (SB or SC archive of the US, Japanese or Korean client). An item file without one is a wrong mapping, a duplicate, a wiki group page or a table catalog, and fails the catalog check; only a part marked as a Sailing Era original is exempt.
+rule Sailing Era choice: an item that no client has (wiki-only or Chinese-planner-only) may link a reference picture instead, marked data Icon = wiki picture or planner picture; it passes the icon check and is redrawn before release.
+rule Sailing Era choice: tavern menu food and drink are tavern service entries (owner 00245), not inventory items.
+rule Sailing Era choice: an exact Korean name match to a Korean client record decides which English item file holds a Korean nojoy record; it overrides an earlier model or recipe-alignment join.
 rule Client icons are reference pictures for original Sailing Era art. They are never shipped.
+rule Sailing Era choice (2026-12-04, as for premium ships in shared.catalog.ship-register): a premium item (cash shop, lottery payout, UWC, Astro, NC or event-shop variant) keeps its look, name and art, but each stat, skill bonus and effect is at most that of one named earnable counterpart of the same slot and type, at common level. It comes only from quest chains and other in-game rewards, never from real money or a random draw.
+rule Sailing Era choice (2026-12-04, project owner): Sophia Points stay; they are a counter kept in the Book of Wisdom, not an inventory item, and pay for Sophia Awakening (panelings, ship parts, equipment). The two Special Improved Materials Panelings stay with the Nocturnal Wooden and Metal Paneling client pictures their planner record names. All three are redrawn.
 data Catalog Consumables = artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.txt | Named records now belong to this separate catalog
 data Catalog Inventory items = artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.txt | Named records now belong to this separate catalog
 data Catalog Ship equipment = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.txt | Named records now belong to this separate catalog
@@ -117,12 +132,30 @@ ref [11] artifacts.p.research/artifact.00436.shared.catalog.annex-record.txt | H
 ref [12] resources.uwo-decompiled/c/005654a0.c | function 005654a0 returns native ID / 100000; c/00565470.c packs (ID / 100000, ID) into the icon key
 ref [13] resources.uwo-extracted/groups/images/sb/b758fd9a61d9dc1b381e/manifest.json | outputs, field group_and_id per picture block, US client archive 0010/0001/sb000001.bin
 ref [14] resources.fandom/images.index.txt | verified uploads named after the item; mean pixel difference of the inner 32x32 with shift up to 3; results on data Icon check lines in each item file
+ref [15] ../sailing-era-artifacts-as-txt.archieves/resources.uwo-extracted.jp/README.txt | Japanese client extraction 2026-12-04, GVOnline.bin 12.38.0.0, source SHA-256 list; item-icons/index.tsv per icon ID
+ref [16] ../sailing-era-artifacts-as-txt.archieves/resources.uwo-extracted.kr/README.txt | Korean client extraction 2026-12-04, GVOnline.bin 1.16.0.0, source SHA-256 list; item-icons/index.tsv per icon ID
+ref [17] resources.uwo-extracted/item-icons/review/6.jp-kr-join/README.txt | join by (table, native ID) of the US, Japanese and Korean clients; c.korean-nojoy-by-exact-name.tsv per nojoy record
+ref [18] resources.uwo-extracted/groups/images/sc/4035df64cf565f203ca8/manifest.json | outputs, field group_and_id per picture block, US client archive 0010/0001/sc000001.bin; group to table by record count, ID range and picture
+ref [19] resources.uwo-extracted/item-icons/review/7.item-files-without-icon-in-any-client.tsv | every item file without a data Icon line, by kind; hand-checked plans 7.curated2.tsv, 7.curated3.tsv and 6.jp-kr-join/c2.korean-checked-by-hand.tsv
+ref [20] ../sailing-era-artifacts-as-txt.archieves/resources.dolshipmaker/raw/api/parts.json | parts 151, 152 and the category 3 cabins, field image; captured 2026-12-01
+ref [21] ../sailing-era-artifacts-as-txt.archieves/resources.jp/gvo.2026-11-26.sqlite3 | page Skill/Product/Alchemy/Sophia/table, row Broken Order of Merit with crafting 16; Japanese client equipment 536923 and 536924, GVOnline.bin 12.38.0.0
 test ItemInspection_should_keep_empty_slot_when_equipment_id_is_zero
 test ItemCatalog_should_offer_item_when_icon_reference_and_english_name_exist
 test ItemCatalog_should_withhold_item_when_no_icon_reference
 test ItemCatalog_should_withhold_korean_record_when_no_match_line
 test ItemCatalog_should_offer_merged_korean_record_as_english_item_when_match_line_exists
-open 1201 Korean crafting-item files have no English match (local model check, 2026-12-04) and none matched the 267 native-named pictures. Are their pictures among the 1219 pictures with no name in any slot of the US client? Korean client tables or nojoy item pages would tell.
-open 546 Korean records joined English items by the local model check only; each data Match line needs editorial confirmation.
+test ItemCatalog_should_offer_japanese_only_item_with_provisional_name_when_japanese_client_icon_exists
+test ItemCatalog_should_withhold_japanese_only_item_when_no_japanese_client_record
+test ItemCatalogCheck_should_fail_when_item_file_has_no_client_icon_in_any_client
+test ItemCatalogCheck_should_pass_when_icon_comes_from_sc_archive_group_and_record_id
+test ItemCatalogCheck_should_pass_when_part_is_marked_sailing_era_original
+test ItemCatalogCheck_should_pass_when_item_without_client_record_links_marked_reference_picture
+test ItemCatalogCheck_should_fail_when_reference_picture_is_unmarked
+test ItemCatalog_should_clamp_premium_item_stats_to_counterpart_when_edition_value_is_higher
+test ItemCatalog_should_refuse_real_money_and_random_draw_routes_when_premium_item_is_granted
+open 32 Korean files were joined by hand (spelling variants, and same-name variants chosen by stats or gender). Two are Sailing Era choices between variants with identical stats: crafted Bata de Cola (red 8800 or black 8801) and crafted Pangkak (131100 or 131103). Which variant does the crafted item give?
+open Order of Fighting Spirit is joined to Order of the Warrior 536924 by a one-kanji spelling difference; a Japanese server screenshot of the product would confirm it.
+open 623 Japanese-only and 220 Korean-only client records are not in the artifacts. Add one only when a source places it in a quest, recipe or shop?
 open 54 EN wiki pictures disagree with the linked icon (data Icon check lines ending in review): wiki upload error, other-table same-name item, or wrong link?
-open 480 item files without a client record or icon (tavern menu and treat pages, unresolved variants, Japanese-only names): keep as evidence or rewrite?
+open The album slots Shipwreck Route Map (Northern and Southern Britain; rank 1) are joined to map 1900207 and 1900209 Pirates Notes by place and rank and by the Korean album; the Japanese wiki name says shipwreck map. Is the Japanese wiki name an error?
+open No list of premium items exists yet: which item files are cash, lottery-payout, UWC or Astro items, and which earnable counterpart caps each?

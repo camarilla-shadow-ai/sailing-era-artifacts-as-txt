@@ -3,10 +3,13 @@ status undone
 depends shared.catalog.item-inspection, shared.catalog.consumables, shared.catalog.pets, shared.catalog.furniture-and-ornaments
 identity 00698 shared.catalog.inventory-items
 fact The English client item text table contains 5933 records. Its text fields do not provide a complete authoritative item-to-category join. [1]
+fact 293 US client item records describe a random payout (lottery ticket, raffle ticket, grab bag, Commander's Ticket). 296 shop items list such tickets among their contents: 290 gift bags, boxes and ticket chests (items 1561xxx) name nothing else except unnamed "valuable items", and 6 packs (Vittoria, Amalia, Premium, Guardian, Sentinel and Champion of the Sea) also list named real items. [2] [3]
 rule Provide a named file for every named item in this selected text table, routing established consumables, shipbuilding materials, pet deeds and other typed objects to their catalog owners. Preserve remaining records here until the subtype is reviewed.
 rule Keep physical recipe books, treasure maps, endorsements, deeds, tickets and other inventory objects distinct from the actions or skills they unlock. A recipe row is not an acquired recipe-book item.
 rule Keep native variants and original field order. Unnamed placeholders remain in source coverage and never become fabricated purchasable objects.
 rule One named file may hold multiple explicit source variants or editions. This grouping is for lookup only; runtime identity and Memorial Album slot matching require a reviewed exact variant.
+rule Sailing Era choice: no gacha. Lottery, raffle and grab-bag items (an item that pays out a random item) and bundles that pay out only such items are not in the game; their files were removed. Items they paid out stay in the catalog as premium items at common level and come from quests, events and other rewards instead (premium item rule in shared.catalog.item-inspection). [2]
+rule Sailing Era choice (2026-12-04, project owner): the 290 ticket gift bags, boxes and ticket chests are removed. Bags with a function of their own (such as a storage or capacity expansion) are not gift bags and stay. The 6 packs stay without their lottery tickets; their named items follow the premium item rule.
 data Equipment = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt
 data Consumables = artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.txt
 data Ship equipment = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.txt
@@ -23,8 +26,13 @@ data Part artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-it
 data Part artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.item.english-client[4].txt = Items (US client / item)  |  1250 records  |  1561186 Special Knight Bag through 2000007 Voyager's Treasure Chest
 data Part artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.item.english-client[5].txt = Items (US client / item)  |  933 records  |  2000008 Adventurer's Treasure Chest through 2400118 Horse (Black Brown)
 ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | all 5933 rows; item major/minor label tables are separate
+ref [2] ../sailing-era-artifacts-as-txt.archieves/resources.history/removed.gacha-items.2026-12-04.tsv | 288 files moved to the archive 2026-12-04 with their paths; client item descriptions say lottery, raffle, randomly win or let fate decide
+ref [3] ../sailing-era-artifacts-as-txt.archieves/resources.history/removed.shop-ticket-bags.2026-12-04.tsv | 290 records in 287 files moved to the archive 2026-12-04 with their paths and US client descriptions
 test InventoryCatalog_should_resolve_each_named_source_key_when_loading_selected_capture
 test InventoryCatalog_should_preserve_unknown_subtype_when_only_item_text_is_available
 test InventoryCatalog_should_keep_recipe_action_distinct_when_names_match_inventory_book
 test InventoryCatalog_should_exclude_placeholder_when_source_name_is_unavailable
+test InventoryCatalog_should_reject_item_when_use_pays_out_random_item
+test InventoryCatalog_should_reject_bundle_when_only_named_contents_are_lottery_tickets
+test InventoryCatalog_should_grant_pack_items_without_lottery_tickets_when_pack_is_opened
 open Complete type joins, item effects and acquisition routes for unresolved records. Text presence and name matches are not runtime availability.

@@ -3,6 +3,8 @@ status undone
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00303 shared.catalog.fitting-list
 fact The US English client additional_armor table contains 130 records. [1]
+fact All 560 Korean nojoy cannon records sit in the size file of their client cannon (2026-12-04): Korean name equal to the Korean client name after spelling normalisation (Exploder, Culverin, Caprice, Draconis and Enfer vowels; the word for cannon), checked by penetration (gun ports x piercing per port) and range; 13 records differ in those stats from client 4.084 and keep their Korean edition values. [20]
+fact 12 client cannons have only Japanese or Korean names and now have files with provisional English names: Phantom (18) and (20), Superior Perrier (20), Bow and Stern Seraphim, and Refitted, Deluxe, Special or Improved Superior Exploder, Cannon, Seraphim and Carronade (18). [20]
 rule List the parts compatible with a named hull slot and direction. Preserve modifiers, wear and decorative positions as different fields.
 rule A bow-only slot cannot list a side-only gun. A decorative crest cannot change penetration.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
@@ -87,6 +89,8 @@ ref [16] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-
 ref [17] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.crest.txt | Crest (Nojoy / crest) / Korean Nojoy, crest, all rows, key=id, 125 records, native IDs 9287 to 3925147
 ref [18] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.sails.ship-planner.txt | Sails (Ship planner / ressails) / 29 keyed entries, 022000213 Delphin Gaff Sail, string ID retained
 ref [19] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.gunports.ship-planner.txt | Gunports (Ship planner / resgunports) / 10 keyed entries, 022000513 Augmented Gun Port, string ID retained
+ref [20] ../sailing-era-artifacts-as-txt.archieves/resources.tools/script.link-sb-item-icons/cannonkr.py | plan in cannonkr.plan.json, new files by cannonnew.py in the same folder; Korean client cannon.jsonl (GVOnline.bin 1.16.0.0) and Japanese client cannon.jsonl (12.38.0.0)
 test FittingList_should_exclude_side_mount_when_browsing_bow_slot
 test FittingList_should_preserve_stats_when_listing_a_decorative_crest
 test FittingList_should_return_armour_and_sailing_speed_when_plate_is_rolled_iron_plating
+test FittingList_should_hold_korean_cannon_record_in_size_file_when_korean_name_and_stats_match_client_cannon

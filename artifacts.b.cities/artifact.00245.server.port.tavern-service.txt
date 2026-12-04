@@ -4,6 +4,7 @@ depends server.world.facility-entry
 identity 00245 server.port.tavern-service
 fact The guide doubles action-point recovery when food and drink are ordered together. [1]
 rule At the tavern list the local menu and confirm affordable food, drink or a pair. Debit the quoted price and restore action points up to the captain's maximum. Apply the pair bonus only to a qualifying meal.
+data Resource index artifacts.b.cities/artifact.00245.server.port.tavern-service.resource-index.txt = 201 tavern menu files (food and drink served at the tavern, not inventory items), each with its client tavern_menu record and icon
 data Evidence 1 = resources.jp/wiki/Bar.txt / page.title=Bar, #dc410d77
 ref [1] artifacts.j.quests-core/artifact.00246.server.quest.tavern-report.bar-source-notes.txt | Japanese wiki / Bar / page.title=Bar, #dc410d77
 test TavernService_should_double_recovery_when_food_and_drink_are_paired

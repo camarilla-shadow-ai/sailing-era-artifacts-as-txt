@@ -37,6 +37,7 @@ data Identity scope = Same-name client variants remain separate records in this 
 
 data Begin = Planner FS part record (DOL ShipMaker, Chinese edition)  |  Records 1
 data Planner part = part 56 | Infirmary | client item 2200056 | category 3 | sail, oared, steam, small, medium, large | cabin 2-6; hold -4-0
+data Planner item note = the planner image field gives picture 2200056 (Admiral's Cabin) for every category 3 cabin part, not the native item; this part is client item 2200060 by its client name, and all these items share one picture
 data Planner evidence = https://maker.dolshipmaker.vip/api/parts | part 56 | captured 2026-12-01
 data End = Planner FS part record (DOL ShipMaker, Chinese edition)
 data Begin = Acquisition routes  |  Records 3
@@ -45,8 +46,25 @@ data Route = Craft | artifacts.i.craft.handicrafts/artifact.00791.shared.craft.h
 data Route = Sailing Era FS supplier | 20,000 ducats each at every FS port supplier | Sailing Era catalogue quote
 data Acquisition class = Craftable
 data End = Acquisition routes
-data Begin = Crafting links | Records 2
+data Begin = Boost when installed (Korean Nojoy 8676) | Records 2
+data Boost = crew cabin +2 to +6  |  hold -4 to 0
+data Boost source = Korean Nojoy shipmaterial record 8676 in this file
+data End = Boost when installed (Korean Nojoy 8676)
+data Begin = Korean Nojoy / native item 8676 | Records 10
+data Match = exact Korean name: Nojoy shipmaterial 8676 has the same Korean name as Korean client item 2200060 (GVOnline.bin 1.16.0.0, Korean slot) | ../sailing-era-artifacts-as-txt.archieves/resources.uwo-extracted.kr/groups/tables/0000/local/dt000001.bin/1775d57f5b1458046326/text/1/item.jsonl
+data Native identity = Korean Nojoy 8676
+data Evidence = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.shipmaterial.nojoy.txt | source record 8676
+data Identity policy = The Korean name of this native item matches the Korean client record named in the Match line; the English name comes from the US client record with the same native ID.
+data Record 8676 Infirmary = source row 8676
+data name = Infirmary  |  extraname = [not recorded]  |  description = A bedroom to heal the wounds of sailors.  |  material type = General
+data availability = The whole thing  |  durability = [not recorded]  |  armor = [not recorded]  |  cabin = 2 ~ 6
+data base ship material = [not recorded]  |  cargo = -4 ~ 0  |  wave resistance = [not recorded]  |  maneuverability = [not recorded]
+data rowing power = [not recorded]  |  features = [not recorded]  |  vertical sail = [not recorded]  |  horizontal sail = [not recorded]
+data gunport = [not recorded]
+data End = Korean Nojoy / native item 8676
+data Begin = Crafting links | Records 3
 data Made by = Build Doctor's office | Handicrafts Rank 13 | success | Quantity not recorded | artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.build-doctors-office.txt
 data Made by = Make Infirmary | Handicrafts Rank 13 | success | Quantity 1 | artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.make-infirmary-gvdb-101.txt
+data Made by = How to Make a Courthouse | Handicrafts Rank 13 | success | Quantity 1 | artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.how-to-make-a-courthouse-nojoy-28261.txt
 data End = Crafting links
 data Icon check = EN wiki File:Infirmary.png shows the same picture as item 2200060 (mean pixel difference 0.0 of 255)
