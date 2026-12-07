@@ -20,6 +20,8 @@ fact Korean Exploration rows include landing sites, outskirts, second fields, to
 fact The US collectibles register identifies each item and nearby port by ID. Some rows name a second port or outskirts. Its trade-good category rank does not give the Search requirement. [9] [10]
 fact The English wiki distinguishes Stone and Estoc in its SearchTable from Rocks and Rusted Estoc in other records. [2] [8] [11]
 fact The Japanese wiki also reports using Search to recover player-dropped goods at the original spot after making space in the hold. [1]
+fact Korean item 2541 is Rock in nojoy and matches the client name Rocks, while the Stone trade-good companion also lists this ID. [17] [18]
+fact Korean item 1521372 is Platinum Ore in nojoy, while the White Ore trade-good companion also lists this ID. [17] [19]
 rule Search resolves finds through server.gathering.field-harvest using only the Search list at the captain's land site.
 rule Search grants the listed item or trade good through its catalog identity. A treasure-shaped find grants no discovery credit from this action.
 rule Sailing Era choice: apply the recorded minimum rank for the current place. An unranked report can corroborate a ranked report at that place. Withhold a result when its place, identity or minimum rank remains unresolved.
@@ -56,6 +58,9 @@ ref [13] resources.jp/sources.txt | gvo.2026-11-26.sqlite3, page Skill/Collect/S
 ref [14] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[1].txt | field.id=11959, sea and coordinates; source IDs in part 1
 ref [15] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[2].txt | field.id=12079, entrance and field type; source IDs in part 2
 ref [16] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[3].txt | field.id=3430457, Ishtar Gate, entrance and gatherable rows; source IDs in part 3
+ref [17] resources.general/nojoy/tradegoods.txt | tradegoods.id=2541 and tradegoods.id=1521372, names and descriptions
+ref [18] artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.stone.txt | Korean Nojoy / tradegoods block, native ID 2541, versus US Stone key 1600907 and Rocks key 1600926
+ref [19] artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.white-ore.txt | Korean Nojoy / tradegoods block, native ID 1521372, versus US White Ore key 1600562 and Platinum Ore key 1600584
 test Search_should_exclude_viking_mail_when_effective_rank_is_nine_at_gulf_of_bothnia_west_coast
 test Search_should_offer_viking_mail_when_effective_rank_is_ten_at_gulf_of_bothnia_west_coast
 test Search_should_exclude_viking_mail_when_collection_is_used_at_gulf_of_bothnia_west_coast
@@ -143,3 +148,5 @@ open Which individual place companion should represent Temple of Artemis of Ephe
 open Which individual place companion should represent Temple of Zeus in Olympia?
 open Which individual place companion should represent The Hanging Gardens of Babylon?
 open Which individual place companion should represent Vinland Cape?
+open Should the Stone catalog move Korean native ID 2541 to Rocks after reviewing the Korean client name and item description?
+open Should the White Ore catalog move Korean native ID 1521372 to Platinum Ore after reviewing the Korean client name and item description?
