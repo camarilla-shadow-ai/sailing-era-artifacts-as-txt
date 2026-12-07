@@ -2,5 +2,38 @@ title Procurement
 status undone
 depends server.gathering.field-harvest
 identity 00801 server.gathering.procurement
-rule <input> <condition> <observable result>
-test Procurement_should_<expected>_when_<condition>
+term Ship supply = water, food or repair material carried for the voyage.
+term Place rank = minimum effective Procurement rank for the named good at that place.
+fact The Japanese skill table lists three ship supplies and a separate table of trade goods spanning ranks 0 to 10. [1]
+fact Water is available from rank 1 on land and at sea during rain or snow. [1]
+fact Food and repair material are listed on land. [1]
+fact On land Procurement can renew automatically and costs 5 vigour per use. [2]
+fact The English skill page lists Adventure level 7, Provisions rank 1 and 6,000 ducats to learn Procurement. [2]
+fact The Japanese job list includes Surveyor, Biologist, Fisher, Cartographer, Hunter, Treasure Hunter, Ranger, Guerilla, Breeder, Viking, Chef, Arms Dealer, Pastry Chef, Artificer, Tea Merchant, Caravanner and Pharmacist. [1]
+fact The English training section names the Adventure Guild Master and the Duchess of Berry. [2]
+fact A Justaucorps adds 1 Procurement rank and an Admiral Justaucorps adds 2. [3]
+fact At the British Isles South Coast, the Korean record lists Crickets at Procurement rank 4 and Black Ore under Harvesting at rank 2. [4]
+rule On land the shared harvest action may draw a trade good only from the Procurement list for the current place at or above its place rank.
+rule Sailing Era choice: use a ranked Korean Procurement row for that field first, then an explicit English place rank, then the Japanese good rank, then the English good rank.
+rule Sailing Era choice: keep a place with unresolved identity or a good with no established rank unavailable until reviewed.
+rule At sea Procurement can refill ship water from rank 1 during rain or snow.
+rule At sea in dry weather Procurement gives no water.
+rule Land Procurement can yield ship water, food or repair material in the corresponding ship supply compartment.
+data Skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.procurement.txt
+ref [1] resources.jp/wiki/Skill__Collect__Procurement.txt | JP wiki Skill/Collect/Procurement, snapshot 2026-11-26, lines 8-85
+ref [2] resources.fandom/pages/Procurement.txt | EN wiki Procurement revision 111172, SkillInfo, Training and Procurement Items by Type
+ref [3] resources.fandom/pages/Procurement-booster.txt | EN wiki Procurement booster revision 99584, Body Equipment, Justaucorps and Admiral Justaucorps
+ref [4] resources.general/nojoy/field.txt | KR field.id=11785, gatherable[6] through gatherable[10], item, method and rank
+test Procurement_should_exclude_crickets_when_effective_rank_is_three_at_british_isles_south_coast
+test Procurement_should_include_crickets_when_effective_rank_is_four_at_british_isles_south_coast
+test Procurement_should_exclude_alpacas_when_using_british_isles_south_coast
+test Procurement_should_exclude_black_ore_when_only_collection_lists_it_at_british_isles_south_coast
+test Procurement_should_withhold_good_when_place_or_rank_is_unresolved
+test Procurement_should_exclude_ship_water_when_rank_is_zero_at_sea_in_rain
+test Procurement_should_allow_ship_water_when_rank_is_one_at_sea_in_rain
+test Procurement_should_allow_ship_water_when_snow_falls_at_sea
+test Procurement_should_yield_no_water_when_weather_is_dry_at_sea
+test Procurement_should_credit_ship_supply_when_land_procurement_yields_provisions
+open What determines the volume of water obtained at sea for a given ship and Procurement rank?
+open What determines the choice and quantity of land ship supplies versus trade goods?
+open What are the per-place selection weights and the interval between automatic land activations?
