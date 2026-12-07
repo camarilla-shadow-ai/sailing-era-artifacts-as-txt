@@ -1,6 +1,132 @@
-title Biology
+title Biology identification of discoveries
 status undone
-depends server.gathering.recognition, server.quest.discovery-report
+depends server.gathering.recognition, server.quest.discovery-report, server.progression.skill-rank-cap, server.progression.rank-training, server.gathering.search, server.gathering.fishing
 identity 00804 server.gathering.biology
-rule <input> <condition> <observable result>
-test Biology_should_<expected>_when_<condition>
+term Biology rank = effective scholarship rank including applicable equipment boosts
+term route = the quest, treasure map or fishing event that leads to a discovery
+term survey = the active skill used at the discovery site
+term site rank = klankamakazee's R field for a discovery, with no skill identified
+term discovery difficulty = the Korean discovery table's difficulty field, distinct from the linked quest skills or map required_skill
+term discovery grade = the stars in the Japanese discovery lists, distinct from the numerical skill requirement
+fact Biology is a passive Adventure skill costing 5,000 ducats to learn at Adventure level 3 with Ecological Research 1. [1]
+fact Biology identifies discovered plants and animals and allows maps to be obtained by reading Biology books. [1]
+fact Higher Biology rank permits rarer discoveries. [1]
+fact The English additional effect increases fame for reporting an academic discovery and reduces the chance of an archive headache. [1]
+fact The Japanese refinement lists Adventure Reputation from quest reports and fewer archive headaches. [2]
+fact Biologist, Fisher, Hunter, Archaeologist, Naturalist, Adventurer Mentor, Court Gardener and Great Adventurer favour Biology and Ranger has it as an expert skill. [2] [3]
+fact The English Breeder job lists Biology as favoured. [4]
+fact The English booster list gives Raven Doublet +1, Paiwan Tribe Festival Clothes +2 and John Tradescant's Favorite Outfit +3. [5]
+fact Skills required for a discovery gain proficiency on successful discovery. [6]
+fact Scholarship requires its listed minimum on quests and maps even when the active survey can be attempted below its listed rank. [7]
+fact The Japanese archive groups Fossil, Plant, Insect, Bird, Small Creature, Medium Sized Creature, Large Creature and Marine Life under Biology. [8]
+fact The Giant Egg Shaped Stone map requires Search and Biology at rank 1 outside Tunis. [9]
+fact The Spectacled Bear quest requires Biology 8 and Ecological Research 6 at Northeast Lima. [10]
+fact The Mako Shark discovery route lists Fishing 5 as its sole required skill. [11]
+fact Korean nojoy uses Zoology for the passive appraisal skill, and Eco Survey and Zoology for the Picui Ground Dove map. [12] [13] [14]
+fact The Seal beginner quest lists Ecological Research alone even though its English quest type is Biology. [15]
+fact The Korean Reef Manta Ray quest's skill fields specify Recognition 6 and Archaeology 8, while its final guide step names Eco Survey. [16]
+fact The Japanese Reef Manta Ray quest lists Ecological Research 6 and Biology 8 for the Java Sea survey. [17]
+fact The Japanese Fishing discovery table records the contributor's Fishing rank and invites reports of lower successful ranks. [18]
+fact The Lion's Mane Jellyfish archive map lists Ecological Research and Biology at rank 21. [19]
+fact The Japanese skill list allows shown rank 21 after the skill's epilogue. [2]
+rule Sailing Era choice: evaluate Biology when a discovery route explicitly requires the scholarship and the active survey succeeds at the named site.
+rule If the captain's effective Biology rank falls below the route's Biology requirement, withhold identification and Biology proficiency.
+rule When effective Biology meets the requirement, identify the discovery and credit Biology proficiency through server.progression.rank-training.
+rule A route specifying Recognition calls server.gathering.recognition for its survey result before identification.
+rule A route specifying Search uses server.gathering.search for its survey and a route specifying Ecological Research uses the Ecological Research survey.
+rule A Fishing-only discovery follows server.gathering.fishing without a Biology check or Biology proficiency award.
+rule A discovery outside the eight catalogued categories passes to its owning discovery method without a Biology check.
+rule Sailing Era choice: keep a route unavailable while its required rank, survey, site or conflicting requirements await binding.
+rule Forward successful identification to server.quest.discovery-report for discovery registration and report credit.
+rule Resolve effective Biology through server.progression.skill-rank-cap, including the Biology epilogue for rank 21.
+rule A route listing Ecological Research alone, including the beginner Seal quest, can succeed without Biology and grants no Biology proficiency.
+rule Reading a Biology book uses the archive map's Biology requirement to determine map eligibility.
+rule Apply the configured Biology refinement bonus when the qualifying academic discovery report is credited.
+rule Sailing Era choice: passive identification consumes no separate vigour, occupies no cargo or inventory slot and awards one discovery event for the successful route.
+rule Sailing Era choice: retain distinct native discovery IDs under the same displayed name and evaluate the selected variant's route.
+rule Sailing Era choice: a category-only or site-only candidate stays unavailable until its acquisition route is verified.
+data Skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.biology.txt
+data Resource index artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.resource-index.txt = 1,167 distinct displayed names
+data Biology scope = 1,080 names with an explicit Biology rank including one with a separate fishing variant
+data Other routes = 75 names with Fishing-only variants including Electric Catfish | 1 beginner Seal | 12 candidates without a verified route
+data Category counts = 70 Fossil | 218 Plant | 93 Insect | 179 Bird | 139 Small Creature | 156 Medium Sized Creature | 94 Large Creature | 218 Marine Life
+data Client identity = 1,154 named US discovery records across 1,152 names | 1,155 names with a matched JP client key including 7 newer JP map results
+data Korean coverage = 1,089 nojoy discovery records across 1,087 names | 688 Quest | 326 Treasure Map | 75 Fishing
+data Korean map keys = 312 maps with a matching treasuremap row | 14 missing linked map records retain the discovery-side route
+data Japanese coverage by name = 1,078 GVDB discoveries | 1,069 with GVDB routes | 931 wiki category entries | 412 in Discovery/List1 through List4 | 336 in the eight Library/Biology tables
+data Japanese supplementary coverage by name = 43 update map entries | 75 Fishing discovery entries | 8 selected quest entries
+data English coverage by name = 708 klankamakazee | 637 EN discovery pages | 404 EN quest pages | 244 EN map pages | 1,134 in the Maris workbook | 35 DBGames detail pages
+data Cross-edition names = all 1,087 Korean nojoy names matched US and JP client records | 1,148 named US discoveries have a matching JP name and client key
+data Place counts by discovery name = 521 landing site | 232 outskirts | 105 inland area | 298 sea area | 49 town
+data Rank evidence = 54 fishing discoveries with differing player observations or source requirements | Japanese Crane has distinct Biology 4 and Biology 7 map variants
+data Place coverage = 1,205 discovery and place pairs | 22 names without a verified final site
+data Discovery catalog = artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.txt
+data Reporting = artifacts.j.quests-discovery/artifact.00152.server.quest.discovery-report.txt
+data Astronomy = artifacts.j.quests-discovery/artifact.00155.server.adventure.celestial-observation.txt
+data Fishing = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.txt
+data Recognition = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.txt
+data Rank cap = artifacts.c.skills/artifact.00701.server.progression.skill-rank-cap.txt
+data US and JP English-name evidence = resources.uwo-client/english-tables/discovery.txt | US text/4 native key and description matched with the Japanese text/0 entry
+data JP native ID evidence = ../sailing-era-artifacts-as-txt.archieves/resources.uwo-extracted.jp/groups/tables/0000/local/dt000001.bin/356d2ad4152351e76983/text/0/discovery.jsonl | native discovery key and category
+data KR native ID evidence = ../sailing-era-artifacts-as-txt.archieves/resources.uwo-extracted.kr/groups/tables/0000/local/dt000001.bin/1775d57f5b1458046326/text/1/discovery.jsonl | original nojoy name or description matched to the Korean client discovery key
+data Klankamakazee source = resources.klankamakazee/discoveries.txt | uwo_discoveries ID, type, R and description | type labels from resources.klankamakazee/lookups.txt
+data JP route source = resources.jp/gvdb/quests.txt | quests.csv ID, offer method, required skills, discovery and notes
+data JP discovery source = resources.jp/gvdb/discovery_items.txt | discovery_items.csv ID, type and related quest
+data KR route source = resources.general/nojoy/discovery.txt | discovery_location points to quests, treasure maps or fishing locations according to discovery_method
+data KR map source = resources.general/nojoy/treasuremap.txt | matched discovery and destination, required_skill
+data Maris worksheet cells = resources.quests/workbooks/source.06.01-edit.40b37fbb1062/ | numbered sheet files contain original cell coordinates
+data Maris source = resources.general/source.06.01-edit.40b37fbb1062.txt | numbered category and update worksheets, original worksheet row or cell as cited
+data Reading guide = Place rank means required Biology at that site when that source supplies it | Fishing ranks and player observations are named separately
+data Reading guide = A quest issuer, archive port or habitat mentioned in a description does not by itself establish the final site
+data Reading guide = Source-index links identify a specific GVDB row | map title groups may contain other discoveries | copied wiki and workbook records can share evidence
+ref [1] resources.fandom/pages/Biology.txt | revision 99259, SkillInfo
+ref [2] resources.jp/wiki/Skill__List.txt | Skill/List, snapshot 2026-11-26, Biology row
+ref [3] artifacts.c.skills/artifact.00694.shared.catalog.skills.biology.txt | Japanese skill list, favoured and expert job fields
+ref [4] resources.fandom/pages/Breeder.txt | revision 87973, JobsInfo.favorskl
+ref [5] resources.fandom/pages/Biology-booster.txt | revision 108518, Body Equipment
+ref [6] resources.jp/wiki/Skill.txt | Skill, snapshot 2026-11-26, training section, skills required for discovery
+ref [7] resources.jp/wiki/Discovery.txt | Discovery, snapshot 2026-11-26, section a695b6ba, skill rank requirements for quests and maps
+ref [8] resources.jp/wiki/Discovery__Contents.txt | Discovery/Contents, snapshot 2026-11-26, By Method, Archives / Maps
+ref [9] resources.jp/wiki/Library__Biology__Fossil.txt | snapshot 2026-11-26, line 9, Bizarre Stone Map, Giant Egg Shaped Stone
+ref [10] resources.jp/gvdb/quests.txt | quests.csv line 1737, ID 1791, required skills, discovery and note 5
+ref [11] resources.jp/gvdb/quests.txt | quests.csv line 6350, ID 1534, offer method and required skills
+ref [12] resources.general/nojoy/skill.txt | skill.id=2281, description and action_point
+ref [13] resources.general/nojoy/treasuremap.txt | treasuremap.id=946175, required_skill and discovery
+ref [14] resources.jp/wiki/Library__Biology__Bird.txt | snapshot 2026-11-26, line 14, Picui Ground Dove
+ref [15] resources.fandom/pages/Sea-beast-with-black-eyes.txt | revision 93341, QuestData.type and reqSkills
+ref [16] resources.general/nojoy/quest/3619136.txt | discovery 3620520, guide step 3, skills.2284 and skills.2270
+ref [17] resources.jp/gvdb/quests.txt | quests.csv ID 6739, discovery Reef Manta Ray, required skills and note 3
+ref [18] resources.jp/wiki/Skill__Collect__Fish__Discovery.txt | snapshot 2026-11-26, lines 7 to 9, Fishing R definition
+ref [19] resources.jp/wiki/Quest__Adventure__Polaris__Table.txt | snapshot 2026-11-26, line 206, Map of the Long-tentacled Creature
+test Biology_should_withhold_spectacled_bear_when_effective_rank_is_seven
+test Biology_should_identify_spectacled_bear_when_effective_rank_is_eight_and_survey_succeeds
+test Biology_should_delegate_survey_when_route_requires_recognition
+test Biology_should_require_search_when_giant_egg_shaped_stone_map_is_used
+test Biology_should_withhold_identification_when_ecological_survey_fails
+test Biology_should_withhold_proficiency_when_ecological_survey_fails
+test Biology_should_pass_celestial_body_to_its_owner_when_category_is_astronomy
+test Biology_should_skip_scholarship_when_mako_shark_is_discovered_by_fishing
+test Biology_should_withhold_identification_when_site_is_unbound
+test Biology_should_withhold_identification_when_source_ranks_conflict_on_the_same_route
+test Biology_should_forward_discovery_for_reporting_when_identification_succeeds
+test Biology_should_skip_scholarship_when_seal_quest_lists_only_ecological_research
+test Biology_should_withhold_jellyfish_map_identification_when_shown_rank_is_twenty
+test Biology_should_identify_lions_mane_jellyfish_when_shown_rank_is_twenty_one_and_survey_succeeds
+test Biology_should_offer_eligible_map_when_biology_book_is_read
+test Biology_should_apply_configured_refinement_bonus_when_academic_report_is_credited
+test Biology_should_preserve_hold_space_when_passive_identification_succeeds
+test Biology_should_select_fishing_route_when_electric_catfish_variant_is_1582
+test Biology_should_require_biology_fourteen_when_electric_catfish_variant_is_3598
+test Biology_should_withhold_discovery_when_only_a_site_rank_is_known
+open What are the refinement's separate fame and headache modifiers, and which reports qualify across editions?
+open How much Biology proficiency does each successful discovery award at a given real rank?
+open Which historical routes explicitly pair Recognition with Biology at the discovery site?
+open Which survey and scholarship did the Reef Manta Ray quest actually enforce in the Korean edition?
+open Which final sites apply to the ten named Inquest Quest variants with no verified discovery position?
+open Which playable routes, if any, belong to US records Okapi, Mangrove Jack, Small Round Stone and Stone Shaped like a Beast?
+open Which client identities or playable routes correspond to the eight site-only records labelled with a klankamakazee site ID?
+open Where are the omitted Korean treasuremap records for the fourteen discovery_location keys without a corresponding map row?
+open Which named sea-chart companions cover the 25 distinct places marked no place file?
+open Which Fishing rank differences between nojoy, GVDB and the Japanese player observations describe different minima across editions?
+open Which Maris quest names in the four Route conflict rows belong to Caracal, Flamegold, Long Horned Cowfish and Brown Guitarfish?
+open What are the official English names for the seven later Japanese map discoveries without a named US catalog record?
