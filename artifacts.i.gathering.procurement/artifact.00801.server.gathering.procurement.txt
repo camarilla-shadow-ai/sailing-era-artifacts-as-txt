@@ -1,0 +1,121 @@
+title Procurement
+status undone
+depends server.gathering.field-harvest
+identity 00801 server.gathering.procurement
+term Ship supply = water, food or repair material carried for the voyage.
+term Place rank = minimum effective Procurement rank for the named good at that place.
+fact The Japanese skill table lists three ship supplies and trade goods spanning ranks 0 to 10. [1]
+fact Water is available from rank 1 on land and at sea during rain or snow. [1]
+fact Food and repair material are listed on land. [1]
+fact On land Procurement can renew automatically and costs 5 vigour per use. [2]
+fact The English skill page lists Adventure level 7, Provisions rank 1 and 6,000 ducats to learn Procurement. [2]
+fact The Japanese job list includes Surveyor, Biologist, Fisher, Cartographer, Hunter, Treasure Hunter, Ranger, Guerilla, Breeder, Viking, Chef, Arms Dealer, Pastry Chef, Artificer, Tea Merchant, Caravanner and Pharmacist. [1]
+fact The Adventure Guild Masters in Genoa and Tunis and the Duchess of Berry in Calais teach Procurement. [5]
+fact A Justaucorps adds 1 Procurement rank and an Admiral Justaucorps adds 2. [3]
+fact At the British Isles South Coast, the Korean record lists Crickets at Procurement rank 4 and Black Ore under Harvesting at rank 2. [4]
+fact The Japanese skill list also names Court Gardener among the preferred jobs. [6]
+fact The English rank 1 list includes Common Grass, Rocks and Sand, which the Japanese table lists at rank 0. [1] [7]
+fact The Korean Caucasus row groups Onions, Red Beans and Olives at rank 1. [4]
+fact The English Java Island Interior Procurement list includes Logs at rank 1. [8]
+fact The Korean Java Island Interior record lists Logs under Harvesting and omits them from Procurement. [4]
+rule On land the shared harvest action may draw a trade good only from the Procurement list for the current place at or above its place rank.
+rule Sailing Era choice: use a ranked Korean Procurement row for that field first, then an explicit English landinfo rank, then the English ProcurementTable place rank, then the Japanese good rank, then the English rank page, then the English by-type rank, then the English trade-good acquisition rank.
+rule Sailing Era choice: withhold a good at a site when its rank is unknown or its only site identification is provisional.
+rule Sailing Era choice: keep the disputed Procurement rows for Hemp at Taiwan Southeast Coast, Rubber at South America Northwest Coast, Logs at Java Island Interior, Stone at Africa South-Southeast Coast, Nickel Ore at West Siberian Plain and Salt at The Sahara unavailable pending method confirmation.
+rule At sea Procurement can yield only ship water from rank 1 during rain or snow.
+rule At sea in dry weather Procurement gives no water.
+rule Land Procurement credits ship water, food or repair material to its matching supply balance when the shared harvest action awards that supply.
+rule A land Procurement action can renew automatically while the shared harvest action permits another use.
+rule Apply the captain's effective Procurement rank including equipment bonuses to the place rank check.
+data Skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.procurement.txt
+data Resource index = artifacts.i.gathering.procurement/artifact.00801.server.gathering.procurement.resource-index.txt
+data Resources = 54 trade goods and 3 ship supplies.
+data JP wiki = 44 named table rows, including 3 ship supplies and 279 named trade-good and place pairs.
+data EN wiki by type = 43 named rows for 42 distinct resources, including 3 ship supplies.
+data EN wiki by rank = 33 distinct trade goods in 10 rank pages.
+data EN wiki ProcurementTable = 243 ranked entries across 108 nonempty places for 7 trade goods.
+data EN wiki landinfo = 613 named Procurement entries across 162 page records for 44 trade goods.
+data EN trade-good pages = 42 named acquisition entries, including Blueberries, Nickel Ore and Salt.
+data EN coverage = 51 distinct resources across the by-type, rank, place table, landinfo and trade-good pages.
+data JP GVDB = 13 livestock, medicine or food trade-good rows with a Procurement source, including Peafowl.
+data JP coverage = 45 distinct resources across the skill table and the GVDB source field.
+data KR nojoy = 403 Procurement rank rows naming 691 good and field pairs across 177 fields for 46 trade goods.
+data US klankamakazee = 344 Procurement rows across 111 primary port records for 40 trade goods and 112 gathering places.
+data Source overlap = 38 names in all four source sets, 3 in three, 5 in two and 11 in one.
+data Place coverage = 742 named good and place pairs across 178 named places.
+data Landing sites = 323 pairs across 71 places.
+data Outskirts = 242 pairs across 50 places.
+data Inland areas = 175 pairs across 56 places, including KR Legacy fields.
+data Towns = 2 provisional pairs at Athens in the EN by-type table.
+data Sea areas = water is weather-dependent at sea without a named sea-area restriction.
+data Supply scope = Water, Food and Timber have general location conditions and zero named places.
+data Rank scope = the first rank on a Place line follows the rule above. Each following rank belongs to its cited source.
+data Source scope = US category ranks describe categories. US collectible rows supply no Procurement rank.
+data Edition scope = EN rank, by-type and landinfo pages can share a source. A repeated page or translated row adds no independent confirmation.
+ref [1] resources.jp/wiki/Skill__Collect__Procurement.txt | JP wiki Skill/Collect/Procurement, snapshot 2026-11-26, lines 8-85
+ref [2] resources.fandom/pages/Procurement.txt | EN wiki Procurement revision 111172, SkillInfo, Training and Procurement Items by Type
+ref [3] resources.fandom/pages/Procurement-booster.txt | EN wiki Procurement booster revision 99584, Body Equipment, Justaucorps and Admiral Justaucorps
+ref [4] resources.general/nojoy/field.txt | KR field.id=11785, gatherable[5], [7] and [8], item, method and rank. Other cited rows include field.id=509808 gatherable[6] and field.id=12083 gatherable[5] and [9]
+ref [5] resources.klankamakazee/skills.txt | US uwo_skills ID=11, learn at rows for ports 18, 24 and 28
+ref [6] resources.jp/wiki/Skill__List.txt | JP skill list, snapshot 2026-11-26, line 39 Procurement, preferred jobs
+ref [7] resources.fandom/pages/Procurement__R1.txt | EN wiki Procurement/R1 revision 50059, Category 2
+ref [8] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.java-island-interior.txt | EN wiki Java Island Interior revision 121593, landinfo procure, Logs
+ref [9] resources.fandom/pages/ProcurementTable.txt | EN wiki ProcurementTable page 17213 revision 63618, place and good rows
+ref [10] https://unchartedwaters.fandom.com/wiki/Special:PermanentLink/63618 | ProcurementTable, original template argument after each good gives the required place rank
+ref [11] resources.klankamakazee/collectibles.by-port.txt | US capture 2026-12-04, Procurement rows, primary P and named secondary port
+ref [12] resources.klankamakazee/ports.txt | uwo_ports ID=206, 236, 237 and 239, UWOID field for repeated African coast names
+ref [13] resources.uwo-client/english-tables/suburb.txt | US suburb rows 1001-1133, especially 1022, 1052, 1053, 1055 and 1108
+ref [14] resources.general/nojoy/tradegoods.txt | KR goods descriptions and classes, especially IDs 2541, 2762, 2771, 2814, 2872, 2892 and 2962900
+ref [15] resources.jp/gvdb/items.txt | JP GVDB items.csv, item IDs and line numbers in each trade-good companion
+ref [16] resources.jp/wiki/Map__AsiaEast.txt | JP wiki Map/AsiaEast line 46, Taiwan Southeast Coast, Collection and Procurement
+ref [17] resources.jp/wiki/Map__AmericaMidAndCarib.txt | JP wiki Map/AmericaMidAndCarib line 95, South America Northwest Coast, Collection and Procurement
+ref [18] resources.jp/wiki/Map__AsiaSouthEast.txt | JP wiki Map/AsiaSouthEast line 59, Interior of Java Island, Collection and Procurement
+ref [19] resources.fandom/pages/Rubber.txt | EN wiki Rubber revision 119210, acquisition field
+ref [20] resources.uwo-client/english-tables/map.txt | US map records 1900830, 1900909-1900911, 1900919 and 1900920, named inland destinations
+ref [21] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/0/item.jsonl | Japanese-language client item keys 1400100, 1400200 and 1400300, supply names and descriptions
+ref [22] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/0/trade_good.jsonl | Japanese-language client trade_good key 1600623, Moonstone
+ref [23] resources.fandom/pages/Blueberries.txt | EN wiki Blueberries revision 122754, acquisition template, rank 6 and North America West Coast
+ref [24] resources.fandom/pages/Nickel-Ore.txt | EN wiki Nickel Ore revision 120117, acquisition template, uncertain rank at West Siberian Plain
+ref [25] resources.fandom/pages/Salt.txt | EN wiki Salt revision 120508, acquisition template questions Procurement at The Sahara
+ref [26] resources.jp/wiki/Map__EuropeWest.txt | JP wiki Map/EuropeWest line 68, The Sahara, Collection and Procurement
+ref [27] resources.jp/wiki/Map__EuropeNorth.txt | JP wiki Map/EuropeNorth line 96, West Siberian Plain, Collection and Procurement
+ref [28] resources.general/nojoy2/allData.txt | KR allData.id=2973, trade item Peacock
+ref [29] artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.make-paper-hemp.txt | KR recipe.id=9837, ingredient 2555, three units of Hemp for paper
+test Procurement_should_exclude_crickets_when_effective_rank_is_three_at_british_isles_south_coast
+test Procurement_should_include_crickets_when_effective_rank_is_four_at_british_isles_south_coast
+test Procurement_should_exclude_alpacas_when_using_british_isles_south_coast
+test Procurement_should_exclude_black_ore_when_only_collection_lists_it_at_british_isles_south_coast
+test Procurement_should_use_field_rank_one_when_the_caucasus_lists_olives_below_the_general_rank
+test Procurement_should_use_english_table_rank_when_the_place_has_no_ranked_korean_or_landinfo_row
+test Procurement_should_withhold_good_when_the_required_rank_is_unresolved
+test Procurement_should_withhold_good_when_athens_has_no_confirmed_gathering_site
+test Procurement_should_withhold_logs_when_the_java_interior_method_is_disputed
+test Procurement_should_include_crickets_when_justaucorps_boosts_rank_three_to_four
+test Procurement_should_exclude_ship_water_when_rank_is_zero_at_sea_in_rain
+test Procurement_should_allow_ship_water_when_rank_is_one_at_sea_in_rain
+test Procurement_should_allow_ship_water_when_snow_falls_at_sea
+test Procurement_should_yield_no_water_when_weather_is_dry_at_sea
+test Procurement_should_credit_ship_supply_when_land_procurement_yields_provisions
+test Procurement_should_renew_on_land_when_automatic_procurement_remains_enabled
+test Procurement_should_exclude_trade_goods_when_activated_at_sea
+open Do the Japanese rank 0 rows represent a different skill threshold from the rank 1 rows for Common Grass, Rocks and Sand?
+open Do the lower Korean ranks for Onions at Yellow River Downstream, Onions, Red Beans and Olives at Caucasus, and Rye at West Siberian Plain reflect local exceptions?
+open Which Athens location did the EN by-type table mean for Rocks and Berries?
+open Does the EN by-type entry for Upland Rice refer to Black Sea Northwest Coast?
+open What Procurement rank, if any, produces Hemp on Taiwan Southeast Coast?
+open What Procurement rank, if any, produces Rubber on South America Northwest Coast?
+open What Procurement rank, if any, produces Salt in The Sahara?
+open What Procurement rank, if any, produces Nickel Ore at West Siberian Plain?
+open Which site and rank produce Peafowl in the JP GVDB Procurement entry?
+open Can Procurement produce Logs in Java Island Interior and Stone on Africa South-Southeast Coast at rank 1 as the English place pages report?
+open Does Inland Zimbabwe Landing revision 119651 use an incorrect previous field for the Inland Zimbabwe site?
+open Does the southwest direction in JP and KR for the Chongqing outskirts denote the same site as US suburb 1108, Chongqing Southeast?
+open Which preferred jobs in the Procurement page and the Japanese skill list apply to the same game edition?
+open Which Procurement ranks allow land Food and Timber?
+open Which land sites award each ship supply?
+open Which Korean nojoy records identify the three ship supplies?
+open What determines the volume of water obtained at sea for a given ship and Procurement rank?
+open What determines the choice and quantity of land ship supplies versus trade goods?
+open What are the per-place selection weights for land Procurement?
+open How long is the interval between automatic land activations?
+open Which dedicated place files correspond to the 15 named fields linked only through their KR nojoy field records?

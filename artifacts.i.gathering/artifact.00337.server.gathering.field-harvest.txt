@@ -14,13 +14,13 @@ fact Above 600 activations of Search, Collection and Procurement in one real-tim
 fact Search is cancelled with "Cannot carry any more items; skill use has been interrupted." when the inventory is full and with "No space available in cargo hold; skill use has been interrupted." when the cargo hold is full. [4]
 fact The JP wiki derives required rank from experience: for Search the experience of one find divided by 5; for Collection and Procurement the experience of gathering 2 or 3 pieces on an adventure job. [2] [3] [4]
 rule Resolve the selected method at the captain's current site. Filter candidates by required rank and method, then draw a configured result if inventory has space. Keep an unknown yield unavailable until reviewed.
-rule The method owner decides which goods a place offers: artifacts.i.gathering/artifact.00798.server.gathering.search.txt, artifact.00799.server.gathering.collection.txt, artifact.00800.server.gathering.sea-collection.txt, artifact.00801.server.gathering.procurement.txt, artifact.00802.server.gathering.pet-search.txt.
+rule The method owner decides which goods a place offers: artifacts.i.gathering.search/artifact.00798.server.gathering.search.txt, artifacts.i.gathering.collection/artifact.00799.server.gathering.collection.txt, artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.txt, artifacts.i.gathering.procurement/artifact.00801.server.gathering.procurement.txt, artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.txt, artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.txt.
 rule A good is a candidate only when its rank margin is 0 or more.
 rule Sailing Era choice: Collection, Sea collection and Procurement give exactly the quantity of the step table for the rank margin, plus Field Activities, at most 5.
 rule Any method stops before rolling when the inventory or the cargo hold has no space for the result and shows the matching message; nothing is consumed.
 rule Count activations per captain per real-time day across Search, Collection and Procurement; from activation 601 the gain gives no adventure experience but still trains the skill.
 rule Sailing Era choice: the day counter resets at 00:00 server time.
-rule When Collection, Sea collection or Procurement resolves, pass the action, captain, method and resolved landing site or sea area once to artifacts.i.gathering/artifact.00802.server.gathering.pet-search.txt; a stopped action passes nothing.
+rule When Collection, Sea collection or Procurement resolves, pass the action, captain, method and resolved landing site or sea area once to artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.txt; a stopped action passes nothing.
 data Quantity steps = margin 0: 1 | margin 1: 2 | margin 4: 3 | margin 6: 4 | margin 9: 5 | Field Activities 1: +1 | Field Activities 2: +2 | maximum 5
 data Daily activation limit = 600 | Search, Collection and Procurement together
 data Field Activities = artifacts.c.skills/artifact.00694.shared.catalog.skills.field-activities-1.txt | artifacts.c.skills/artifact.00694.shared.catalog.skills.field-activities-2.txt
