@@ -1,0 +1,16 @@
+title Sea collection
+status undone
+depends server.gathering.field-harvest, server.world.sea-boundary
+identity 00800 server.gathering.sea-collection
+fact The JP wiki lists what Collection gathers in each sea area: Brine, Shrimp, Logs almost everywhere, Seaweed in 95 sea areas (not the North Sea group), and Crabs, Oysters, Mussels, Pearl Shells, Coral, Ambergris, Gold Dust or Lumber by region. [1]
+fact Seaweed needs Collection rank 1 and is a material of the Handicrafts stomach medicine and sobriety remedy. [2]
+fact The Korean sea table lists Seaweed under Harvesting (sea collection) at rank 1 in 76 of 127 sea area records. Like the JP wiki it binds Seaweed to a whole sea area, never to a point or coordinate. [3]
+rule Collection used in a sea area draws only from the goods that area lists, filtered by the required Collection rank; each such good has a sea-collection companion here.
+data Sea collection index = artifacts.i.gathering/artifact.00800.server.gathering.sea-collection.resource-index.txt | 12 goods
+ref [1] resources.jp/wiki/Skill__Collect__Collection__Sea.txt | JP wiki Skill/Collect/Collection/Sea, snapshot 2026-11-26, section #ecdad77a, all rows
+ref [2] resources.jp/wiki/Skill__Collect__Collection.txt | JP wiki Skill/Collect/Collection, snapshot 2026-11-26, section #r66da078, row Seaweed
+ref [3] resources.general/nojoy/sea.txt | nojoy / sea / gatherable Harvesting, rank 1, item Seaweed, 76 of 127 records
+test SeaCollection_should_give_seaweed_when_rank_one_collector_is_in_listed_sea_area
+test SeaCollection_should_not_give_seaweed_when_sea_area_is_north_sea
+open Is Seaweed collected more often near land than in open water inside the same sea area? A player recalls it; JP wiki Collection/Sea, the Korean sea table and the klankamakazee capture give no rates.
+open Which sea areas give Seaweed in one edition but not the other? JP wiki lists 95 of 126 areas, the Korean sea table 76 of 127; the area names are not yet matched.
