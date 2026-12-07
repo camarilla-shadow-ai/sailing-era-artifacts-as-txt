@@ -7,6 +7,7 @@ term Direct discovery = a catalog discovery whose source method is Recognition.
 term Flotsam = an existing item or cargo lost or discarded at sea.
 term Map find = physical treasure at a named destination accessible with the matching map.
 fact Recognition locates historical relics at sea, identifies shores and ruins, and can recover another player's lost property. [1]
+fact Higher Recognition rank helps find harder discoveries. [1]
 fact The skill costs 3,000 ducats to learn, requires Adventure level 3 and Search rank 1, and costs 5 vigour to use. [1]
 fact The English skill page gives rank 16 and the Japanese skill list gives expert rank 17. [1] [2]
 fact Ocean Explorer has expert Recognition. [2]
@@ -25,17 +26,38 @@ fact Korean map 14831 requires Recognition 5 and Lockpicking 5 for physical carg
 fact Korean Whirlpool has difficulty 2 and a separate discovery_rank of Recognition 6. [13]
 fact The Japanese Whirlpool observation reports insufficient rank at 5 and lists Recognition 6 west of Sakai. [14]
 fact A sailor can alert the captain to a nearby phenomenon that can be observed with Recognition before it expires. [15]
+fact The English client uses Lenticular Cloud for two discoveries with different IDs. [17]
+fact The Japanese location table distinguishes the cloud near Edo from Shaded Cloud on the Korean Peninsula West Coast. [14]
+fact Japanese GVDB lists Recognition 7 for Fibratus and Recognition 9 for Horseshoe Cloud. [18]
+fact The US discovery site defines R as the stored rank and T as the discovery type. Its type list has no weather category. [19] [20]
+fact The US Baltic Sea map for Broad Felt Hat gives rank 1, while the Korean and Japanese maps require Recognition 12 and Unlock 12. [21] [22] [23]
+fact The Japanese map west of Manchester lists Search and Recognition at rank 6, while the US and Korean maps list Recognition and Unlock at rank 6. [21] [22] [23]
+fact The Japanese South Calais map lists Silver and a Silver Hand Mirror at Recognition 4 and Unlock 4. [23]
+fact The Korean South Caribbean treasure map lists 40 units of trade good 2612. Its translated name is Pumpkin but its description is a yellow jewel containing an insect. The US and Japanese maps name Amber. [21] [22] [23] [24]
 rule Resolve a weather target by discovery record and current place. Pass a rank-qualified observation to server.adventure.weather-discovery for its range, time, active weather and registration checks.
 rule Sailing Era choice: use the numerical Korean discovery_rank for a weather target. Where it is absent, require a reviewed explicit skill minimum before enabling the target.
 rule Record the discovery only once per observation through the weather owner. Give no inventory item for a weather observation.
 rule Route celestial observations to server.adventure.celestial-observation and survey steps to server.chart.survey.
 rule Route a shore, ruin or relic identified by a quest or discovery map through that quest or map with its prerequisites.
 rule Resolve physical map finds only with the matching map, destination and required skills. An unheld map supplies no candidates.
+rule Sailing Era choice: use the Korean map's required skills when matched editions disagree, including Recognition 12 and Unlock 12 for Broad Felt Hat.
+rule Sailing Era choice: keep a reward supported only by an unlabelled US map field unavailable until the association is confirmed.
 rule At sea, consider only recoverable drops present at the captain's location. Check the receiving inventory or hold through server.gathering.field-harvest before claiming the drop.
 rule Sailing Era choice: transfer the recorded item or stack and remove the drop in the same successful claim. A failed claim preserves the drop.
 rule Flotsam Search invokes sea-drop recovery automatically. Its activation cannot register a weather discovery or consume a map.
 rule An area with no eligible observation, map find or recoverable drop returns no find.
 rule A successful discovery trains Recognition. Apply the discovery experience bonus and fatigue recovery only when Recognition is refined.
+data Resource index = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.resource-index.txt
+data Named finds = 203 | 76 weather discoveries | 126 physical map finds | 1 observed flotsam fitting
+data Physical kinds = 43 trade goods | 50 equipment | 23 consumables | 7 treasure chests | 2 recipe books | 2 ship equipment
+data Places = 80 distinct | 39 sea areas | 17 landing sites | 10 inland areas | 10 towns | 4 outskirts
+data Weather names = 77 records in each of KR nojoy, JP Discovery/Weather and the US client | 76 displayed names in the US client | 33 EN wiki observation pages
+data Weather minimum = 75 Korean discovery_rank values with a number | 2 Japanese GVDB skill minima used where the Korean row gives only the skill name
+data Map finds = 61 Korean maps naming 123 finds | 62 US maps listing 125 finds | 42 Japanese map rows naming 82 finds | 6 English wiki map variants naming 8 finds
+data Shared map finds = 122 names in both the Korean and US map records | 82 also in Japanese map records
+data Index rank = span of numerical ranks on the place rows, including competing map requirements and separate variants
+data Recovery log = 1 Japanese observation naming Falcon (2) outside Naples
+data Weather registration = artifacts.j.quests-discovery/artifact.00154.server.adventure.weather-discovery.txt
 data Skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.recognition.txt
 data Ship skill = artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.flotsam-search.txt
 data Korean direct discoveries = 130 Recognition records | 77 weather phenomena | 53 astronomy records
@@ -54,9 +76,17 @@ ref [10] resources.fandom/pages/Flotsam-search.txt | EN page 18439 revision 1049
 ref [11] resources.fandom/pages/Shipwreck-Route-Map.txt | EN page 13074 revision 120996, mapnfo1 and mapnfo1acqr
 ref [12] resources.general/nojoy/treasuremap.txt | KR treasuremap.id=14831 destination, required_skill and reward_item fields
 ref [13] resources.general/nojoy/discovery.txt | KR discovery.id=1268875 difficulty, discovery_location, discovery_method and discovery_rank
-ref [14] resources.jp/wiki/Discovery__Weather.txt | JP Discovery/Weather 2026-11-26, Discoveries at Sea, Whirlpool line 32
+ref [14] resources.jp/wiki/Discovery__Weather.txt | JP Discovery/Weather 2026-11-26, Lenticular Cloud line 29, Whirlpool line 32 and Shaded Cloud line 64
 ref [15] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | US voyage guide, English block 4 record 5
 ref [16] resources.general/nojoy/field.txt | survey rows with Type Recognition, including field.id=11959 survey[3], [8] and [11]
+ref [17] resources.uwo-client/english-tables/discovery.txt | US client discovery IDs 3045 and 3697, names and descriptions
+ref [18] resources.jp/gvdb/quests.txt | quests.csv line 4432 ID 6741 and line 4461 ID 6697, required skills
+ref [19] resources.klankamakazee/discoveries.txt | 2026-12-04 capture, uwo_discoveries field guide T and R
+ref [20] resources.klankamakazee/lookups.txt | discovery type rows 0 through 15
+ref [21] resources.klankamakazee/items.treasure-map.txt | US map IDs 5962, 5418 and 5607, description and It or Tr associations
+ref [22] resources.general/nojoy/treasuremap.txt | KR map IDs 15362, 14912 and 15000, destination, required_skill and reward_item
+ref [23] resources.jp/gvdb/quests.txt | quests.csv ID 3235 line 4228, ID 2970 line 4219, ID 841 line 3980 and ID 6283 line 3986, required skills, items and notes
+ref [24] resources.general/nojoy/tradegoods.txt | KR tradegoods.id=2612, translated name and jewel description
 test Recognition_should_exclude_whirlpool_when_effective_rank_is_five
 test Recognition_should_offer_whirlpool_west_of_sakai_when_effective_rank_is_six
 test Recognition_should_return_no_find_when_area_has_no_eligible_target
@@ -71,10 +101,20 @@ test Recognition_should_offer_map_cargo_when_matching_map_site_and_skills_are_pr
 test Recognition_should_train_skill_when_weather_owner_confirms_discovery
 test Recognition_should_apply_refinement_effect_when_refined_skill_makes_discovery
 test Recognition_should_leave_proficiency_unchanged_when_recovering_a_discarded_item
-open What chance, search radius and lifetime govern an eligible flotsam drop at sea?
+test Recognition_should_exclude_broad_felt_hat_when_recognition_is_eleven_and_unlock_is_twelve
+test Recognition_should_offer_broad_felt_hat_when_both_required_skills_are_twelve
+test Recognition_should_withhold_provisional_map_reward_when_only_an_unlabelled_association_exists
+open What is the recovery chance for an eligible flotsam drop?
+open How close must the captain be to recover a drop?
+open How long does a lost or discarded stack remain recoverable?
 open Which trade-good categories survive loss at sea as recoverable flotsam?
 open How frequently does Flotsam Search check for a nearby drop?
 open Does Recognition rank change how much of a lost cargo stack is recovered?
 open Does UWO cap daily experience from Recognition flotsam recovery?
 open What experience bonus and fatigue reduction does refinement 67439 give per discovery?
-open What minimum Recognition ranks apply to Horseshoe Cloud and Fibratus, whose Korean discovery_rank names only the skill?
+open Which weather rank and observation-window discrepancies reflect edition differences?
+open What do the US It and Tr fields formally denote for a treasure map?
+open Which independent reward rows confirm Master's Frango (6), Caribbean hunter and Schweitzer Sabre?
+open Is the US rank 1 Baltic Sea entry a different Broad Felt Hat variant?
+open Which companion skill is required on the map west of Manchester in each edition?
+open Which Japanese map destinations can be verified independently where only the matching US map supplies a destination?
