@@ -2,15 +2,81 @@ title Sea collection
 status undone
 depends server.gathering.field-harvest, server.world.sea-boundary
 identity 00800 server.gathering.sea-collection
-fact The JP wiki lists what Collection gathers in each sea area: Brine, Shrimp, Logs almost everywhere, Seaweed in 95 sea areas (not the North Sea group), and Crabs, Oysters, Mussels, Pearl Shells, Coral, Ambergris, Gold Dust or Lumber by region. [1]
-fact Seaweed needs Collection rank 1 and is a material of the Handicrafts stomach medicine and sobriety remedy. [2]
-fact The Korean sea table lists Seaweed under Harvesting (sea collection) at rank 1 in 76 of 127 sea area records. Like the JP wiki it binds Seaweed to a whole sea area, never to a point or coordinate. [3]
-rule Collection used in a sea area draws only from the goods that area lists, filtered by the required Collection rank; each such good has a sea-collection companion here.
-data Sea collection index = artifacts.i.gathering/artifact.00800.server.gathering.sea-collection.resource-index.txt | 12 goods
-ref [1] resources.jp/wiki/Skill__Collect__Collection__Sea.txt | JP wiki Skill/Collect/Collection/Sea, snapshot 2026-11-26, section #ecdad77a, all rows
-ref [2] resources.jp/wiki/Skill__Collect__Collection.txt | JP wiki Skill/Collect/Collection, snapshot 2026-11-26, section #r66da078, row Seaweed
-ref [3] resources.general/nojoy/sea.txt | nojoy / sea / gatherable Harvesting, rank 1, item Seaweed, 76 of 127 records
+term Sea collection = the Collection skill used by a ship in a sea area, called Harvesting in the Korean sea table.
+term Place rank = the Collection rank required for one good in one sea area in Sailing Era.
+fact JP lists Brine and Shrimp in all 126 sea areas and Logs in 124, with Lumber in Western East Asia and Eastern East Asia. [1]
+fact The JP Collection table gives Seaweed rank 1 and lists it as a Handicrafts material for stomach medicine and a sobriety remedy. [2]
+fact KR lists 127 sea areas, of which 125 have Harvesting entries. Northeast Pacific Ocean and Strange Sea have none. [3]
+fact All 126 JP sea areas have KR counterparts. Strange Sea is the extra KR record. [1] [3] [7] [8]
+fact JP and KR each list the same 12 trade goods across their sea areas. [1] [3] [4] [5] [6]
+fact KR item 2720, translated as Dragon's Blood Incense, is Ambergris according to the KR and JP descriptions of a fragrance from a whale's intestine. [4] [5]
+fact KR item 2874 is Mussels, identified by the long dark purple shell. The KR sea translation also uses Clam for Oysters, item 2801. [3] [4] [5]
+fact The English translation of KR sea.id 242667 labels item 2799 Shrimp at rank 1. The native row lists Crabs 2799 at rank 1 and Shrimp 2837 at rank 2. [3] [4] [18]
+fact JP lists Seaweed in 95 areas and KR lists it at rank 1 in 76. Both list it in 75 areas. [1] [2] [3] [7]
+fact Bay of Biscay is the only area where KR alone lists Seaweed. [1] [3] [7]
+fact Only JP lists Seaweed in Balearic Islands, Open Sea / Adriatic Sea / The Gulf of Mexico / Argentine Sea Basin / Georgian Sea Basin. [1] [3] [7]
+fact Only JP lists Seaweed in India, South Coast / The Gulf of Thailand / West Caroline Sea Basin / South Pacific Ocean North Basin / West Australian Sea Basin. [1] [3] [7]
+fact Only JP lists Seaweed in Central Pacific Ocean Basin / The Gulf of Guayaquil / The Gulf of Panama / Galapagos Islands, Open Sea / San Francisco, Open Sea. [1] [3] [7]
+fact Only JP lists Seaweed in Alexander Archipelago, Open Sea / Northeast Pacific Ocean / Hudson Strait / North Greenland Sea / South Greenland Sea. [1] [3] [7]
+fact The other KR-only listings in the sea-area tables are Ambergris in Bay of Biscay, Crabs in Cape Cod, Open Sea and Pearl Shells in Madeira, Open Sea. [1] [3] [7]
+fact The JP rank table also names Bay of Biscay for Ambergris, although the JP sea-area row omits it. [1] [2]
+fact The US Southwest Indian Ocean polygon matches KR sea.id 3160, but the US charting points for that area lie in the KR Southeast Indian Ocean rectangle, sea.id 3192. [3] [7]
+fact JP ranks Brine at 0, Shrimp at 2, Crabs at 4, Ambergris at 11 and Coral at 12. [2]
+fact KR ranks Brine at 1, Shrimp at 1 or 2, Crabs at 1, 3 or 4, Ambergris at 11 or 12 and Coral at 11 or 12 according to area. [3] [4]
+fact The US by-port capture keys all 567 Collection rows to port or landing records and identifies no sea area for Collection. [9] [10]
+fact The EN wiki names sea Collection goods in the Ionian Sea, Newfoundland Waters and Cape Cod, Open Sea. [11] [12] [13]
+fact The EN skill page describes automatic renewal while sailing and higher chances of rare materials with higher Collection rank. [14]
+fact The JP skill list gives Collection a cost of 5 vigour and requires Adventure level 7 and Search rank 2 to learn it. [15]
+fact The JP Collection page lists Fisher and Explorer among preferred adventure jobs and Chef and Blacksmith among preferred trade jobs. [2]
+fact The EN booster list gives Iron Axe +1 Collection and Surveyor's Gloves +1 Collection. [16]
+fact A player reports collecting Seaweed just north of Nantes and suggests staying close to land. The report gives no offshore comparison. [17]
+rule Resolve the ship's sea area through the sea-boundary owner and pass only its listed goods and place ranks to the shared harvest action.
+rule Sailing Era choice: include a good once per area if either the JP Collection sea row or the KR Harvesting row lists it.
+rule Sailing Era choice: use the JP required rank where the JP sea row lists the good. For a KR-only listing in that area use its local KR rank.
+rule A good becomes eligible when the collector's effective Collection rank reaches its place rank.
+rule An area with no listed goods returns no sea collection candidates.
+data Sea collection index = artifacts.i.gathering/artifact.00800.server.gathering.sea-collection.resource-index.txt | 12 trade goods
+data Sea area matches = artifacts.i.gathering/artifact.00800.server.gathering.sea-collection.sea-area-match.txt | 126 matched areas and 1 KR-only area
+data Chart links = 78 named Seainfo files and 48 US ocean records for the 126 matched areas
+data Chart comparison = US site pixel (column, row) gives game x = (4 * (column - 1906)) modulo 16384 and game y = 4 * row | North Sea US chart ID 31 and KR sea.id 3134
+data KR-only chart link = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.sea.nojoy.txt | Strange Sea record 3100759
+data Collection skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.collection.txt
+data JP Collection = 126 areas | 12 goods | 717 area and good pairs
+data KR Harvesting = 127 areas | 125 with goods | 12 goods | 611 area and good pairs
+data JP and KR coverage = 607 shared pairs | 110 JP-only pairs | 4 KR-only pairs
+data Places = sea area | 126 distinct places | 721 distinct area and good pairs
+data EN wiki named yields = 3 sea areas | 7 goods | 13 area and good pairs
+data US by-port Collection = 113 port or landing records | 567 Collection rows | 0 sea-area yields
+ref [1] resources.jp/wiki/Skill__Collect__Collection__Sea.txt | JP wiki Skill/Collect/Collection/Sea, snapshot 2026-11-26, section #ecdad77a, lines 8 to 133
+ref [2] resources.jp/wiki/Skill__Collect__Collection.txt | JP wiki Skill/Collect/Collection, snapshot 2026-11-26, preferred occupations lines 21 to 27 and required rank rows 35, 39, 41 to 45, 94, 98, 151, 164 and 169
+ref [3] resources.general/nojoy/sea.txt | nojoy sea, 127 records, name, boundary and gatherable.Harvesting rank and item.id, including sea.id 3137, 3140, 3158, 3174, 3178, 241105, 242667 and 3100759
+ref [4] resources.general/nojoy/tradegoods.txt | nojoy tradegoods, name, description and classification for IDs 2534, 2592, 2602, 2720, 2772, 2788, 2799, 2801, 2837, 2857, 2869 and 2874
+ref [5] resources.jp/gvdb/items.txt | GVDB items.csv, trade-good name, ID and description for each named good, including Ambergris ID 101 and Mussels ID 876
+ref [6] resources.klankamakazee/items.trade-goods.txt | US uwo_items, capture 2026-12-04, name, UWOID and description for the 12 trade goods
+ref [7] resources.klankamakazee/sea-areas.txt | US uwo_seaareas, capture 2026-12-04, named polygon and charting locations for each matched JP area
+ref [8] resources.uwo-client/english-tables/ocean.txt | US client ocean table, text/4, native ocean IDs and names for the 126 JP areas
+ref [9] resources.klankamakazee/collectibles.by-port.txt | US uwo_collectibles, capture 2026-12-04, Collection rows and their P keys
+ref [10] resources.klankamakazee/ports.txt | US uwo_ports, capture 2026-12-04, site id and name for the 113 P keys with Collection rows
+ref [11] resources.fandom/pages/Ionian-Sea.txt | EN wiki Ionian Sea, page 3948 revision 122121, SeaInfo collect
+ref [12] resources.fandom/pages/Newfoundland-Waters.txt | EN wiki Newfoundland Waters, page 36920 revision 122134, SeaInfo collect
+ref [13] resources.fandom/pages/Cape-Cod-Open-Sea.txt | EN wiki Cape Cod, Open Sea, page 36928 revision 121681, SeaInfo collect
+ref [14] resources.fandom/pages/Collection.txt | EN wiki Collection, page 2978 revision 115729, SkillInfo addnfo
+ref [15] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, Collection row 38, required levels, Search and vigour
+ref [16] resources.fandom/pages/Collection-booster.txt | EN wiki Collection booster, page 29822 revision 99356, Hand Equipment and Weapon Equipment
+ref [17] https://skyrims.blog.jp/archives/1052456353.html | JP player gmskch, Seeking Stomach Medicine, 2016-02-20, Seaweed collection north of Nantes before image 03
+ref [18] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.sea.nojoy.txt | same nojoy source, record 242667, Collection ranks 1 and 2 and item IDs 2799 and 2837, checked against the original Korean sea.gatherable field
 test SeaCollection_should_give_seaweed_when_rank_one_collector_is_in_listed_sea_area
 test SeaCollection_should_not_give_seaweed_when_sea_area_is_north_sea
-open Is Seaweed collected more often near land than in open water inside the same sea area? A player recalls it; JP wiki Collection/Sea, the Korean sea table and the klankamakazee capture give no rates.
-open Which sea areas give Seaweed in one edition but not the other? JP wiki lists 95 of 126 areas, the Korean sea table 76 of 127; the area names are not yet matched.
+test SeaCollection_should_exclude_gold_dust_when_effective_rank_is_13_in_ionian_sea
+test SeaCollection_should_offer_gold_dust_when_effective_rank_is_14_in_ionian_sea
+test SeaCollection_should_offer_seaweed_when_only_kr_lists_it_in_bay_of_biscay
+test SeaCollection_should_offer_seaweed_when_only_jp_lists_it_in_hudson_strait
+test SeaCollection_should_exclude_coral_when_rank_is_11_in_south_caribbean_sea
+test SeaCollection_should_offer_coral_when_rank_is_12_in_south_caribbean_sea
+test SeaCollection_should_exclude_pearl_shells_when_rank_is_4_off_madeira
+test SeaCollection_should_offer_pearl_shells_when_rank_is_5_off_madeira
+test SeaCollection_should_offer_one_log_entry_when_both_editions_list_logs_in_north_sea
+test SeaCollection_should_return_no_candidates_when_area_has_no_harvest_listing
+open Is Seaweed collected more often near land than in open water inside the same sea area?
+open What were the per-good selection probabilities at a given Collection rank within a sea area?
+open How many seconds elapsed between automatic sea Collection attempts in UWO?
