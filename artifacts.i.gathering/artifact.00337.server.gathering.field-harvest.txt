@@ -2,9 +2,48 @@ title Field harvest
 status undone
 depends server.world.landing-site, server.progression.learn-skill
 identity 00337 server.gathering.field-harvest
+term gathering method = Search, Collection, Sea collection, Procurement or Pet area search; each has its own owner and one companion per good
+term required rank = lowest rank of the method's skill at which a good can be gathered at a place
+term rank margin = shown skill rank minus required rank
+term activation = one use of Search, Collection or Procurement
 fact The Korean field record separates searching, gathering and procurement by method and rank. At rank one the gathering list includes logs 2772. [1]
+fact Collection gathers at most 1 item at rank margin 0, 2 at margin 1, 3 at margin 4, 4 at margin 6 and 5 at margin 9; Field Activities 1 adds 1 and Field Activities 2 adds 2, never above 5. [2]
+fact Procurement uses the same quantity steps by rank margin as Collection and the JP wiki calls its basic mechanics identical to Collection. [3]
+fact Collection and Procurement double the experience when 4 or more pieces are gathered at once. [2] [3]
+fact Above 600 activations of Search, Collection and Procurement in one real-time day (about 1 hour of nonstop use) item and trade good gains no longer give adventure experience; skill training is not affected. [2]
+fact Search is cancelled with "Cannot carry any more items; skill use has been interrupted." when the inventory is full and with "No space available in cargo hold; skill use has been interrupted." when the cargo hold is full. [4]
+fact The JP wiki derives required rank from experience: for Search the experience of one find divided by 5; for Collection and Procurement the experience of gathering 2 or 3 pieces on an adventure job. [2] [3] [4]
 rule Resolve the selected method at the captain's current site. Filter candidates by required rank and method, then draw a configured result if inventory has space. Keep an unknown yield unavailable until reviewed.
+rule The method owner decides which goods a place offers: artifacts.i.gathering/artifact.00798.server.gathering.search.txt, artifact.00799.server.gathering.collection.txt, artifact.00800.server.gathering.sea-collection.txt, artifact.00801.server.gathering.procurement.txt, artifact.00802.server.gathering.pet-search.txt.
+rule A good is a candidate only when its rank margin is 0 or more.
+rule Sailing Era choice: Collection, Sea collection and Procurement give exactly the quantity of the step table for the rank margin, plus Field Activities, at most 5.
+rule Any method stops before rolling when the inventory or the cargo hold has no space for the result and shows the matching message; nothing is consumed.
+rule Count activations per captain per real-time day across Search, Collection and Procurement; from activation 601 the gain gives no adventure experience but still trains the skill.
+rule Sailing Era choice: the day counter resets at 00:00 server time.
+data Quantity steps = margin 0: 1 | margin 1: 2 | margin 4: 3 | margin 6: 4 | margin 9: 5 | Field Activities 1: +1 | Field Activities 2: +2 | maximum 5
+data Daily activation limit = 600 | Search, Collection and Procurement together
+data Field Activities = artifacts.c.skills/artifact.00694.shared.catalog.skills.field-activities-1.txt | artifacts.c.skills/artifact.00694.shared.catalog.skills.field-activities-2.txt
 data Evidence 1 = resources.general/nojoy/field.txt / field.id=11785, gatherable
 ref [1] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[1].txt | Landing sites (Nojoy / field) / field.id=11785, gatherable
+ref [2] resources.jp/wiki/Skill__Collect__Collection.txt | JP wiki Skill/Collect/Collection, snapshot 2026-11-26, section #ia635e9d Overview
+ref [3] resources.jp/wiki/Skill__Collect__Procurement.txt | JP wiki Skill/Collect/Procurement, snapshot 2026-11-26, section #t87508a9 Overview
+ref [4] resources.jp/wiki/Skill__Collect__Search.txt | JP wiki Skill/Collect/Search, snapshot 2026-11-26, section #jf033394 Overview
 test FieldHarvest_should_allow_logs_when_rank_one_gatherer_uses_matching_field
 test FieldHarvest_should_exclude_procurement_only_item_when_searching
+test FieldHarvest_should_exclude_good_when_rank_margin_is_minus_one
+test FieldHarvest_should_include_good_when_rank_margin_is_zero
+test FieldHarvest_should_give_one_piece_when_rank_margin_is_zero
+test FieldHarvest_should_give_two_pieces_when_rank_margin_is_one
+test FieldHarvest_should_give_two_pieces_when_rank_margin_is_three
+test FieldHarvest_should_give_three_pieces_when_rank_margin_is_four
+test FieldHarvest_should_give_four_pieces_when_rank_margin_is_six
+test FieldHarvest_should_give_five_pieces_when_rank_margin_is_nine
+test FieldHarvest_should_not_exceed_five_pieces_when_field_activities_two_adds_to_margin_nine
+test FieldHarvest_should_stop_with_inventory_message_when_inventory_is_full
+test FieldHarvest_should_stop_with_hold_message_when_cargo_hold_is_full
+test FieldHarvest_should_give_adventure_experience_when_activation_is_600
+test FieldHarvest_should_give_no_adventure_experience_but_train_skill_when_activation_is_601
+open Does Search also give more pieces at a higher rank margin? The JP wiki gives the step table only for Collection and Procurement.
+open Do Sea collection and pet area search count toward the 600 daily activations? The JP wiki names only Search, Collection and Procurement.
+open When does the 600 activation day reset in UWO? The JP wiki says "real-time day" without an hour.
+open Does each extra piece roll separately or is the quantity fixed by the step table? The sources give only the maximum.
