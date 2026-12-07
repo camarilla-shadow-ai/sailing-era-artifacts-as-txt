@@ -1,6 +1,59 @@
-title Biology
+title Biology identification of discoveries
 status undone
 depends server.gathering.recognition, server.quest.discovery-report
 identity 00804 server.gathering.biology
-rule <input> <condition> <observable result>
-test Biology_should_<expected>_when_<condition>
+term Biology rank = effective scholarship rank including applicable equipment boosts
+term route = the quest, treasure map or fishing event that leads to a discovery
+term survey = the active skill used at the discovery site
+fact Biology is a passive Adventure skill costing 5,000 ducats to learn at Adventure level 3 with Ecological Research 1. [1]
+fact Biology identifies discovered plants and animals and allows maps to be obtained by reading Biology books. [1]
+fact Higher Biology rank permits rarer discoveries. [1]
+fact The English additional effect increases fame for reporting an academic discovery and reduces the chance of an archive headache. [1]
+fact The Japanese refinement lists Adventure Reputation from quest reports and fewer archive headaches. [2]
+fact Biologist, Fisher, Hunter, Archaeologist, Naturalist, Adventurer Mentor, Court Gardener and Great Adventurer favour Biology and Ranger has it as an expert skill. [2] [3]
+fact The English Breeder job lists Biology as favoured. [4]
+fact The English booster list gives Raven Doublet +1, Paiwan Tribe Festival Clothes +2 and John Tradescant's Favorite Outfit +3. [5]
+fact Skills required for a discovery gain proficiency on successful discovery. [6]
+fact Scholarship requires its listed minimum on quests and maps even when the active survey can be attempted below its listed rank. [7]
+fact The Japanese archive groups Fossil, Plant, Insect, Bird, Small Creature, Medium Sized Creature, Large Creature and Marine Life under Biology. [8]
+fact The Giant Egg Shaped Stone map requires Search and Biology at rank 1 outside Tunis. [9]
+fact The Spectacled Bear quest requires Biology 8 and Ecological Research 6 at Northeast Lima. [10]
+fact The Mako Shark discovery route lists Fishing 5 as its sole required skill. [11]
+fact Korean nojoy uses Zoology for the passive appraisal skill, and Eco Survey and Zoology for the Picui Ground Dove map. [12] [13] [14]
+rule Sailing Era choice: evaluate Biology when a discovery route explicitly requires the scholarship and the active survey succeeds at the named site.
+rule If the captain's effective Biology rank falls below the route's Biology requirement, withhold identification and Biology proficiency.
+rule When effective Biology meets the requirement, identify the discovery and credit Biology proficiency through rank training.
+rule A route specifying Recognition calls server.gathering.recognition for its survey result before identification.
+rule A route specifying Search uses the Search survey and a route specifying Ecological Research uses the Ecological Research survey.
+rule A Fishing-only discovery follows server.gathering.fishing without a Biology check or Biology proficiency award.
+rule A discovery outside the eight catalogued categories passes to its owning discovery method without a Biology check.
+rule Sailing Era choice: keep a route unavailable while its required rank, survey, site or conflicting requirements await binding.
+rule Forward successful identification to server.quest.discovery-report for discovery registration and report credit.
+data Skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.biology.txt
+ref [1] resources.fandom/pages/Biology.txt | revision 99259, SkillInfo
+ref [2] resources.jp/wiki/Skill__List.txt | Skill/List, snapshot 2026-11-26, Biology row
+ref [3] artifacts.c.skills/artifact.00694.shared.catalog.skills.biology.txt | Japanese skill list, favoured and expert job fields
+ref [4] resources.fandom/pages/Breeder.txt | revision 87973, JobsInfo.favorskl
+ref [5] resources.fandom/pages/Biology-booster.txt | revision 108518, Body Equipment
+ref [6] resources.jp/wiki/Skill.txt | Skill, snapshot 2026-11-26, training section, skills required for discovery
+ref [7] resources.jp/wiki/Discovery.txt | Discovery, snapshot 2026-11-26, section a695b6ba, skill rank requirements for quests and maps
+ref [8] resources.jp/wiki/Discovery__Contents.txt | Discovery/Contents, snapshot 2026-11-26, By Method, Archives / Maps
+ref [9] resources.jp/wiki/Library__Biology__Fossil.txt | snapshot 2026-11-26, line 9, Bizarre Stone Map, Giant Egg Shaped Stone
+ref [10] resources.jp/gvdb/quests.txt | quests.csv line 1737, ID 1791, required skills, discovery and note 5
+ref [11] resources.jp/gvdb/quests.txt | quests.csv line 6350, ID 1534, offer method and required skills
+ref [12] resources.general/nojoy/skill.txt | skill.id=2281, description and action_point
+ref [13] resources.general/nojoy/treasuremap.txt | treasuremap.id=946175, required_skill and discovery
+ref [14] resources.jp/wiki/Library__Biology__Bird.txt | snapshot 2026-11-26, line 14, Picui Ground Dove
+test Biology_should_withhold_spectacled_bear_when_effective_rank_is_seven
+test Biology_should_identify_spectacled_bear_when_effective_rank_is_eight_and_survey_succeeds
+test Biology_should_delegate_survey_when_route_requires_recognition
+test Biology_should_require_search_when_giant_egg_shaped_stone_map_is_used
+test Biology_should_withhold_proficiency_when_ecological_survey_fails
+test Biology_should_pass_celestial_body_to_its_owner_when_category_is_astronomy
+test Biology_should_skip_scholarship_when_mako_shark_is_discovered_by_fishing
+test Biology_should_withhold_identification_when_site_is_unbound
+test Biology_should_withhold_identification_when_source_ranks_conflict_on_the_same_route
+test Biology_should_forward_discovery_for_reporting_when_identification_succeeds
+open What are the refinement's separate fame and headache modifiers, and which reports qualify across editions?
+open How much Biology proficiency does each successful discovery award at a given real rank?
+open Which historical routes explicitly pair Recognition with Biology at the discovery site?
