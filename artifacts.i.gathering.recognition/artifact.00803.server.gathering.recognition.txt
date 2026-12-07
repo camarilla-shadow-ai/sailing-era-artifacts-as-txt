@@ -1,6 +1,80 @@
 title Recognition
 status undone
-depends server.gathering.field-harvest, server.world.sea-boundary
+depends server.gathering.field-harvest, server.world.sea-boundary, server.adventure.weather-discovery, server.adventure.celestial-observation, server.chart.survey
 identity 00803 server.gathering.recognition
-rule <input> <condition> <observable result>
-test Recognition_should_<expected>_when_<condition>
+term Recognition rank = effective skill rank after equipment boosts.
+term Direct discovery = a catalog discovery whose source method is Recognition.
+term Flotsam = an existing item or cargo lost or discarded at sea.
+term Map find = physical treasure at a named destination accessible with the matching map.
+fact Recognition locates historical relics at sea, identifies shores and ruins, and can recover another player's lost property. [1]
+fact The skill costs 3,000 ducats to learn, requires Adventure level 3 and Search rank 1, and costs 5 vigour to use. [1]
+fact The English skill page gives rank 16 and the Japanese skill list gives expert rank 17. [1] [2]
+fact Ocean Explorer has expert Recognition. [2]
+fact The Japanese skill list names Explorer, Surveyor, Missionary, Historian, Cartographer, Hunter, Archaeologist, Ranger, Helmsperson, Folklorist, Great Adventurer and High Seeker as other favoured jobs. [2]
+fact The Japanese skill list names the adventure guilds in Lisbon, Amsterdam and Venice and Robert Boyle in Oxford as teachers. [2]
+fact A Telescope adds one rank and a Galileo-style telescope adds two ranks. [3]
+fact The English skill page calls increased discovery experience and fatigue recovery an additional effect. [1]
+fact Korean skill 2284 assigns increased adventure experience and fatigue recovery on discovery to refinement effect 67439. [4] [5]
+fact Finding a discovery trains Recognition, while recovering someone else's lost property at sea gives no proficiency. [6]
+fact The October 2005 update assigns sea drops to Recognition and items discarded in town or lost in land combat to Search. [7]
+fact A player recovered a dropped two-gun Falcon outside Naples using Recognition. [8]
+fact A player reported recovering Nanban trade goods off Africa with Flotsam Search. [9]
+fact Flotsam Search automatically searches at sea and requires Navigation 6 and Management 6. [10]
+fact A Shipwreck Route Map can yield Wine Barrel of Diversion and Dull Longsword in the Strait of Gibraltar at Recognition rank 1. [11]
+fact Korean map 14831 requires Recognition 5 and Lockpicking 5 for physical cargo in the Gulf of Guinea. [12]
+fact Korean Whirlpool has difficulty 2 and a separate discovery_rank of Recognition 6. [13]
+fact The Japanese Whirlpool observation reports insufficient rank at 5 and lists Recognition 6 west of Sakai. [14]
+fact A sailor can alert the captain to a nearby phenomenon that can be observed with Recognition before it expires. [15]
+rule Resolve a weather target by discovery record and current place. Pass a rank-qualified observation to server.adventure.weather-discovery for its range, time, active weather and registration checks.
+rule Sailing Era choice: use the numerical Korean discovery_rank for a weather target. Where it is absent, require a reviewed explicit skill minimum before enabling the target.
+rule Record the discovery only once per observation through the weather owner. Give no inventory item for a weather observation.
+rule Route celestial observations to server.adventure.celestial-observation and survey steps to server.chart.survey.
+rule Route a shore, ruin or relic identified by a quest or discovery map through that quest or map with its prerequisites.
+rule Resolve physical map finds only with the matching map, destination and required skills. An unheld map supplies no candidates.
+rule At sea, consider only recoverable drops present at the captain's location. Check the receiving inventory or hold through server.gathering.field-harvest before claiming the drop.
+rule Sailing Era choice: transfer the recorded item or stack and remove the drop in the same successful claim. A failed claim preserves the drop.
+rule Flotsam Search invokes sea-drop recovery automatically. Its activation cannot register a weather discovery or consume a map.
+rule An area with no eligible observation, map find or recoverable drop returns no find.
+rule A successful discovery trains Recognition. Apply the discovery experience bonus and fatigue recovery only when Recognition is refined.
+data Skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.recognition.txt
+data Ship skill = artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.flotsam-search.txt
+data Korean direct discoveries = 130 Recognition records | 77 weather phenomena | 53 astronomy records
+data Celestial observations = artifacts.j.quests-discovery/artifact.00155.server.adventure.celestial-observation.txt | 53 Korean astronomy records | JP Discovery/Astronomy/Recogn and Skill/Collect/CelestialObjects
+data Survey steps = artifacts.j.quests-charting/artifact.00114.server.chart.survey.txt | 529 Korean field survey rows of type Recognition
+ref [1] resources.fandom/pages/Recognition.txt | EN page 2952 revision 99294, SkillInfo
+ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.recognition.txt | JP Skill/List Recognition row, 2026-11-26, preferred and expert job markers
+ref [3] resources.fandom/pages/Recognition-booster.txt | EN page 29890 revision 99592, Weapon Equipment
+ref [4] resources.general/nojoy/skill.txt | KR skill.id=2284 refinement_effect
+ref [5] resources.general/nojoy/skillrefinementeffect.txt | KR skillrefinementeffect.id=67439 description
+ref [6] https://kamurai.fan.coocan.jp/skill/skill-bouken.htm | JP Adventure skills, Recognition, proficiency section
+ref [7] https://www.gamecity.ne.jp/dol/developer/new_updata2005_10.htm | official JP October 2005 update, sea and land dropped items
+ref [8] https://ameblo.jp/amberlife/entry-10004122973.html | JP Amber Life, recognition and acquisition log outside Naples, two-gun Falcon
+ref [9] https://w.atwiki.jp/wiki11_dol/pages/198.html | JP Flotsam Search, player observation dated 2024-01-14
+ref [10] resources.fandom/pages/Flotsam-search.txt | EN page 18439 revision 104970, SkillInfo
+ref [11] resources.fandom/pages/Shipwreck-Route-Map.txt | EN page 13074 revision 120996, mapnfo1 and mapnfo1acqr
+ref [12] resources.general/nojoy/treasuremap.txt | KR treasuremap.id=14831 destination, required_skill and reward_item fields
+ref [13] resources.general/nojoy/discovery.txt | KR discovery.id=1268875 difficulty, discovery_location, discovery_method and discovery_rank
+ref [14] resources.jp/wiki/Discovery__Weather.txt | JP Discovery/Weather 2026-11-26, Discoveries at Sea, Whirlpool line 32
+ref [15] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | US voyage guide, English block 4 record 5
+ref [16] resources.general/nojoy/field.txt | survey rows with Type Recognition, including field.id=11959 survey[3], [8] and [11]
+test Recognition_should_exclude_whirlpool_when_effective_rank_is_five
+test Recognition_should_offer_whirlpool_west_of_sakai_when_effective_rank_is_six
+test Recognition_should_return_no_find_when_area_has_no_eligible_target
+test Recognition_should_delegate_celestial_body_once_when_target_is_astronomical
+test Recognition_should_forward_survey_step_when_field_chart_requests_recognition
+test Recognition_should_preserve_drop_when_shared_action_stops_on_full_inventory
+test Recognition_should_preserve_cargo_when_shared_action_stops_on_full_hold
+test Recognition_should_transfer_drop_once_when_two_captains_recover_it_concurrently
+test Recognition_should_search_for_drops_when_flotsam_search_activates_at_sea
+test Recognition_should_exclude_map_cargo_when_matching_map_is_absent
+test Recognition_should_offer_map_cargo_when_matching_map_site_and_skills_are_present
+test Recognition_should_train_skill_when_weather_owner_confirms_discovery
+test Recognition_should_apply_refinement_effect_when_refined_skill_makes_discovery
+test Recognition_should_leave_proficiency_unchanged_when_recovering_a_discarded_item
+open What chance, search radius and lifetime govern an eligible flotsam drop at sea?
+open Which trade-good categories survive loss at sea as recoverable flotsam?
+open How frequently does Flotsam Search check for a nearby drop?
+open Does Recognition rank change how much of a lost cargo stack is recovered?
+open Does UWO cap daily experience from Recognition flotsam recovery?
+open What experience bonus and fatigue reduction does refinement 67439 give per discovery?
+open What minimum Recognition ranks apply to Horseshoe Cloud and Fibratus, whose Korean discovery_rank names only the skill?
