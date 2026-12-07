@@ -4,6 +4,9 @@ depends server.gathering.field-harvest
 identity 00798 server.gathering.search
 term Search = land gathering skill called Exploration in the translated Korean field records.
 term Required rank = minimum effective Search rank at the specified place.
+term Place count = distinct named land sites or town buildings per good, including associations reported by the US port register.
+term Places record = one place and one rank observation, with all source rows that give that rank at that place.
+term Rank unknown = the source names the find without a usable minimum rank.
 fact The Japanese wiki describes Search in towns and outskirts and lists excavated trade goods, accessories, weapons, clothing and ship fittings. [1]
 fact The English wiki lists Viking Mail at Gulf of Bothnia West Coast at Search rank 10. [2]
 fact Korean field 11959 lists Viking Mail at Exploration rank 10 and Fishing Gear at rank 2 in separate equipment rows. [3]
@@ -13,11 +16,30 @@ fact Naturalist is the expert Search job. Favoured jobs include Excavator, Archa
 fact The Japanese wiki uses Adventure experience divided by five to infer a find's required rank while in an Adventure job. [1]
 fact The Japanese skill guide gives successful discovery as the proficiency trigger for discovery skills. [7]
 fact Both a full personal inventory and a full cargo hold independently interrupt Search with a storage-specific log message. [1]
+fact Korean Exploration rows include landing sites, outskirts, second fields, town buildings, ruin interiors and Legacy areas. [3] [8]
+fact The US collectibles register identifies each item and nearby port by ID. Some rows name a second port or outskirts. Its trade-good category rank does not give the Search requirement. [9] [10]
+fact The English wiki distinguishes Stone and Estoc in its SearchTable from Rocks and Rusted Estoc in other records. [2] [8] [11]
+fact The Japanese wiki also reports using Search to recover player-dropped goods at the original spot after making space in the hold. [1]
 rule Search resolves finds through server.gathering.field-harvest using only the Search list at the captain's land site.
 rule Search grants the listed item or trade good through its catalog identity. A treasure-shaped find grants no discovery credit from this action.
 rule Sailing Era choice: apply the recorded minimum rank for the current place. An unranked report can corroborate a ranked report at that place. Withhold a result when its place, identity or minimum rank remains unresolved.
 rule Sailing Era choice: withhold a place and good combination with conflicting minimum ranks until the rank for that place is reviewed.
 rule Search uses the shared storage check before drawing a find. A full personal inventory cancels Search with the inventory-full message and a full hold cancels Search with the hold-full message.
+rule A provisional rank alone does not unlock a find. A port association alone does not establish an excavation point.
+rule Apply documented equipment boosts to the effective Search rank before testing the local minimum.
+data Resource index artifacts.i.gathering/artifact.00798.server.gathering.search.resource-index.txt = 366 Search finds in English name order
+data Japanese wiki = 168 item rows and 168 distinct finds | 117 individually matched Japanese client keys | 51 rows without a resolved client variant | Odysseus and Rameses II have no Japanese place
+data English wiki = SearchTable revision 63788 contains 12 ranked entries for 9 names at 6 places | 156 named landinfo page revisions contain 1208 item entries for 233 names | union 235 names
+data Korean nojoy = 1078 Exploration rows in 240 of 556 field records | 1712 item occurrences | 359 native item IDs | 356 names
+data US klankamakazee = 1035 Search rows | 314 UWOIDs | 272 names | 113 distinct P keys | 111 distinct printed P labels | 114 places after resolving P2 and suburb IDs
+data Evidence overlap = 300 names occur in multiple source families | 131 occur in all four | 298 occur in multiple editions when the US register and English wiki are counted together
+data Find kinds = 29 trade goods | 277 equipment items | 46 figureheads | 5 ship decorations | 4 crew equipment items | 3 consumables | 1 crest | 1 extra armour
+data Place kinds = 41 town buildings | 51 outskirts | 72 landing sites | 81 inland areas | 0 sea areas
+data Place coverage = 245 distinct places | 2043 distinct good and place pairs | 3277 place and rank rows | 39 places lack an individual chart companion
+data Rank differences = 55 goods have more than one definite numeric minimum across sites or sources | 28 goods have conflicting numeric requirements at 78 identical named sites
+data Place identity = town buildings use their port directory file | Korean places retain the field ID and row | US P is the register heading and P2 is the associated site when shown
+data Edition keys = Japanese client keys come from the original item name and table | Korean nojoy IDs use a separate namespace | US UWOIDs identify variants | English wiki numbered name suffixes remain in the source tags
+data Source reading = a blank wiki template rank gives no minimum | a question mark leaves the rank provisional | a struck-through Japanese rank is superseded | empty example templates give no finds
 ref [1] resources.jp/wiki/Skill__Collect__Search.txt | Skill/Collect/Search, 2026-11-26 snapshot, Overview lines 8-17 and tables under Exploration Discoveries
 ref [2] resources.fandom/pages/SearchTable.txt | SearchTable revision 63788, Gulf of Bothnia West Coast, Viking Mail template parameter in original page markup
 ref [3] resources.general/nojoy/field.txt | field.id=11959, gatherable[3] and gatherable[5], method, item, type and rank
@@ -25,6 +47,15 @@ ref [4] resources.fandom/pages/Search.txt | Search revision 115613, SkillInfo vi
 ref [5] resources.fandom/pages/Search-booster.txt | Search booster revision 99635, Weapon Equipment and Accessory Equipment rows
 ref [6] artifacts.c.skills/artifact.00694.shared.catalog.skills.search.txt | Japanese skill list, Favoured by jobs and Expert skill of jobs
 ref [7] resources.jp/wiki/Skill.txt | training section, line 60, skills required for discovery
+ref [8] resources.general/nojoy/field.txt | nojoy field table, all gatherable[n].method = Exploration, fieldtype, item IDs and rank; each place tag gives field.id and n
+ref [9] resources.klankamakazee/collectibles.by-port.txt | 2026-12-04 capture, uwo_collectibles, Search rows by P, P2 where printed, item and UWOID
+ref [10] resources.klankamakazee/ports.txt | uwo_ports site ID and UWOID fields for each Search P and P2, including P=206 and P=239
+ref [11] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.gulf-of-bothnia-west-coast.txt | Gulf of Bothnia West Coast revision 107597, landinfo Search slot; other EN place tags name their corresponding wiki page and revision
+ref [12] resources.fandom/sources.txt | pages.sqlite3 page.id=17221, revision 63788, wikitext SearchTable template arguments
+ref [13] resources.jp/sources.txt | gvo.2026-11-26.sqlite3, page Skill/Collect/Search, wikitext item name, Exploration R and places cells, including strikethroughs
+ref [14] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[1].txt | field.id=11959, sea and coordinates; source IDs in part 1
+ref [15] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[2].txt | field.id=12079, entrance and field type; source IDs in part 2
+ref [16] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[3].txt | field.id=3430457, Ishtar Gate, entrance and gatherable rows; source IDs in part 3
 test Search_should_exclude_viking_mail_when_effective_rank_is_nine_at_gulf_of_bothnia_west_coast
 test Search_should_offer_viking_mail_when_effective_rank_is_ten_at_gulf_of_bothnia_west_coast
 test Search_should_exclude_viking_mail_when_collection_is_used_at_gulf_of_bothnia_west_coast
@@ -33,6 +64,82 @@ test Search_should_cancel_with_cargo_message_when_hold_is_full
 test Search_should_grant_only_the_item_when_a_treasure_item_is_found
 test Search_should_withhold_find_when_site_rank_is_unknown
 test Search_should_withhold_find_when_site_ranks_disagree
+test Search_should_offer_viking_mail_when_equipment_raises_effective_rank_to_ten
+test Search_should_withhold_find_when_only_a_provisional_rank_is_recorded
+test Search_should_require_site_confirmation_when_only_a_nearby_port_is_recorded
 open How do effective rank and the local search point affect the probability and quantity of each find?
 open How long does each automatically renewed Search take?
 open Which ordinary item finds award Search proficiency without a discovery?
+open What are the minimum ranks for Ducks, Jewellery, Longsword and Elite's karabela at their listed places?
+open Which exact client variants correspond to the 51 Japanese rows marked with an unknown native ID?
+open Which Japanese sites yield Odysseus and Rameses II?
+open Which English building corresponds to Korean field 12079, whose temple label repeats field 12050 but whose entrance is Siem Reap Outskirts?
+open Does the Japanese Sand row's west bank of Cairo refer to the landing site called Cairo Opposite Shore?
+open Which US port associations identify the actual excavation point for finds reported only near that port?
+open Which reported Search rank applies to Agal at North Beirut (2, 3)?
+open Which reported Search rank applies to Aromatic oil at Antwerp Church (1, 3), Istanbul Mosque (1, 3), North Beirut (1, 3), Persian Gulf North Coast (1, 3)?
+open Which reported Search rank applies to Cat ornament at Central Nile (2, 6), Red Sea West Coast (2, 6), Southeast Jaffa (2, 6)?
+open Which reported Search rank applies to Chador at Southeast Cairo (3, 5)?
+open Which reported Search rank applies to Dull cutlass at Africa South-Southeast Coast (1, 2)?
+open Which reported Search rank applies to Dull scimitar at Africa South-Southeast Coast (1, 2)?
+open Which reported Search rank applies to Emperor Ashoka at Konark (12, 13)?
+open Which reported Search rank applies to Extravagant necklace at Australia Northwest Coast (5, 6), Galapagos Islands Interior (5, 6), Island of Java North Coast (5, 6), Island of New Guinea South Coast (5, 6), North Hobart (5, 6), Northwest Gia Dinh (5, 6), Pagan (5, 6), Siem Reap Outskirts (5, 6), Siem Reap Temple Interior (5, 6), Ur (5, 6), West Wanganui (5, 6)?
+open Which reported Search rank applies to Fishing gear at Africa South-Southeast Coast (1, 2)?
+open Which reported Search rank applies to Goat skin tambourine at Africa South-Southeast Coast (1, 3)?
+open Which reported Search rank applies to Great warrior's spear at Pagan (5, 7)?
+open Which reported Search rank applies to Hunter's spear at Amazon River Upstream (4, 7), Gulf of Mexico Southwest Coast (4, 7), Island of Java North Coast (4, 7), Island of New Guinea South Coast (4, 7), Madagascar West Coast (4, 7), Mayan Lowlands (4, 7), Northeast Lima (4, 7), Northeast Panama (4, 7), Northwest Copiapo (4, 7), Northwest Gia Dinh (4, 7), Southeast Brunei (4, 7), Southeast Veracruz (4, 7), Southwest Merida (4, 7), West Wanganui (4, 7)?
+open Which reported Search rank applies to Iron axe at Boyne Valley (5, 7), Knossos Ruins Interior (5, 7), Nagasaki North (5, 7)?
+open Which reported Search rank applies to Iron-wire Hunting net at Africa North Coast South Mediterranean Sea (2, 3), Bay of Biscay South Coast (2, 3), Boyne Valley (2, 3), Egypt North Coast (2, 3), Galapagos Islands Interior (2, 3), Madagascar West Coast (2, 3), North Lima (2, 3), Northeast Lima (2, 3), Northwest Copiapo (2, 3), South Calais (2, 3)?
+open Which reported Search rank applies to Ivory Work at Kuh-e Rahmat (12, 14)?
+open Which reported Search rank applies to Jangdo at Songsanri Ruins Interior (9, 10)?
+open Which reported Search rank applies to Matchlock rifle at British Isles South Coast (1, 2)?
+open Which reported Search rank applies to Napo's club at Amazon River Upstream (11, 15)?
+open Which reported Search rank applies to Nun's Habit at Lisbon Cathedral (1, 2)?
+open Which reported Search rank applies to Prospector's dowsing rod at Arabian Sea Northeast Coast (1, 2), France Northwest Coast (1, 2), Island of New Guinea South Coast (1, 2), South America Northwest Coast (1, 2), South Calais (1, 2), West Candia (1, 2)?
+open Which reported Search rank applies to Roc at Red Sea West Coast (7, 8)?
+open Which reported Search rank applies to Schweitzer Sabre at East Ceylon (4, 5), Konark (4, 5)?
+open Which reported Search rank applies to Scimitar at East Ceylon (3, 4), North Beirut (3, 4), Persian Gulf North Coast (3, 4), South Pondicherry (3, 4)?
+open Which reported Search rank applies to Sea Turtle at Africa West Coast (1, 8)?
+open Which reported Search rank applies to Silver hand mirror at Red Sea West Coast (5, 8)?
+open Which reported Search rank applies to Snaplock rifle at Baltic Sea South-East (3, 5), East Tripoli (3, 5), West Tunis (3, 5)?
+open Which reported Search rank applies to Telescope at Africa South-Southeast Coast (1, 2)?
+open Which reported Search rank applies to Zulu Warrior at Africa South-Southeast Coast (1, 5)?
+open Which individual place companion should represent Boyne Valley Ruins Interior?
+open Which individual place companion should represent Brihadeeswarar Temple Interior?
+open Which individual place companion should represent Carthage Ruins Interior?
+open Which individual place companion should represent Ceuta East Coast?
+open Which individual place companion should represent Copan River North Shore?
+open Which individual place companion should represent Foot of the Colossus of Rhodes?
+open Which individual place companion should represent Fort San Domingo Ruins Interior?
+open Which individual place companion should represent Galapagos Islands Interior?
+open Which individual place companion should represent Great Pyramid of Giza?
+open Which individual place companion should represent Halicarnassus?
+open Which individual place companion should represent Head of the Colossus of Rhodes?
+open Which individual place companion should represent Inside the Azuchi Ruins?
+open Which individual place companion should represent Inside the Luxor Temple?
+open Which individual place companion should represent Inside the Ur Ruins?
+open Which individual place companion should represent Inside the Vergina Ruins?
+open Which individual place companion should represent Interior of the Cappadocia Ruins?
+open Which individual place companion should represent Ishtar Gate?
+open Which individual place companion should represent Island of Pharos?
+open Which individual place companion should represent Kimberley Mine?
+open Which individual place companion should represent Knossos Ruins Interior?
+open Which individual place companion should represent Konark Temple Interior?
+open Which individual place companion should represent L'Anse aux Meadows Ruins Interior?
+open Which individual place companion should represent Lake Baikal Area?
+open Which individual place companion should represent Leshan Giant Buddha Ruins Interior?
+open Which individual place companion should represent Lighthouse of Alexandria?
+open Which individual place companion should represent Loess Plateau?
+open Which individual place companion should represent Mayan Lowlands?
+open Which individual place companion should represent North Gongju?
+open Which individual place companion should represent Northern Ethiopia Ruins Interior?
+open Which individual place companion should represent Pohnpei Island Interior?
+open Which individual place companion should represent Rapa Nui Interior?
+open Which individual place companion should represent Ruins of Zimbabwe Interior?
+open Which individual place companion should represent Sea of Okhotsk West Coast?
+open Which individual place companion should represent Siem Reap Temple Interior?
+open Which individual place companion should represent Songsanri Ruins Interior?
+open Which individual place companion should represent Temple of Artemis of Ephesus?
+open Which individual place companion should represent Temple of Zeus in Olympia?
+open Which individual place companion should represent The Hanging Gardens of Babylon?
+open Which individual place companion should represent Vinland Cape?
