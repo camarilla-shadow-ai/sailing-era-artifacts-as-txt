@@ -1,9 +1,11 @@
-title Ecological research
+title Ecological Research discovery survey
 status undone
 depends server.gathering.field-harvest, server.world.landing-site, server.world.sea-boundary
 identity 00805 server.gathering.ecological-research
 term Survey rank = the Ecological Research rank printed on the selected quest or map.
 term Survey site = the discovery spot in the final clue of that route.
+term Discovery grade = the rating on a discovery card, independent of the survey rank on its route.
+term Inquest = a further investigation of an earlier discovery that has its own survey route and reward.
 fact Ecological Research surveys flora and fauna in their habitat and higher rank allows harder discoveries. [1]
 fact The skill costs 3,000 ducats to learn at Adventure level 3 and uses 5 vigour per activation. [1] [2]
 fact Seville, London and Venice teach Ecological Research at the Adventurer Guild. [3]
@@ -15,16 +17,55 @@ fact The Spectacled Bear quest lists survey rank 6 and Biology rank 8 near the g
 fact The JP skill-testing wiki reports occasional success as far as two ranks below the route requirement and failures at the printed rank. [4]
 fact A successful discovery trains the survey skill. The JP skill-testing wiki gives proficiency as (100 times discovery level plus 20) divided by (skill rank plus 1). [4]
 fact Refining the skill adds fatigue recovery and increased adventure experience on discovery. The JP skill-testing wiki reports a 5% experience bonus. [2] [4] [8]
+fact The current JP GVDB lists 1,049 quest and map records requiring Ecological Research for a named discovery. [9] [19]
+fact The current JP GVDB lists Search for 67 distinct fossils and Recognition for zero named discoveries in the eight biological categories reviewed. [9]
+fact Two EN fossil summaries name Ecological Research, while the Bizarre Stone Map variants require Search for Stone with a Grass Pattern and Bones of a Lizard with Two Legs. [10] [11] [12] [13]
+fact The Giant Pirarucu quest requires Fishing 12 for the tavern clue and Ecological Research 10 for the final survey in the Amazon River. [14]
+fact The English client displays Japanese Crane for two birds found with different maps, one at sea at rank 7 and one outside Edo at rank 4. [15] [16]
+fact Map of a Red Fruit is obtained in Venice and requires Ecological Research 21 near the northern lone cedar on the Japanese Archipelago Southeast Coast. [9] [17]
+fact The inquest list distinguishes the prerequisite discovery from the new discovery sought with the survey. [18] [9]
 rule Resolve the selected discovery only for an active quest or map whose final survey is Ecological Research and whose clue points to the captain's current spot.
 rule Require the selected route's separate Biology check when the route lists Biology.
 rule Sailing Era choice: an eligible survey succeeds at the printed rank or higher using the shown rank with equipment boosts, and fails below it.
+rule Use the rank and site of the selected edition, route and native discovery ID when several records share a display name.
+rule Sailing Era choice: for the current JP edition use the most recently revised GVDB route rank when an archived source or undated quest table disagrees.
+rule Verify quest steps before the survey when an earlier step requires another skill.
+rule Consume 5 vigour per survey activation and reject the activation if the captain has less than 5 vigour.
 rule A successful survey records one discovery for the route and grants survey proficiency once.
 rule Sailing Era choice: on successful discovery with refined Ecological Research add 5% of base discovery experience rounded down and recover one fatigue point down to zero.
 rule Return no discovery, training or refinement reward when the survey fails.
 rule Keep a route unavailable until its survey spot and required skill rank have been verified for the selected edition.
 data Skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.ecological-research.txt
 data Identification = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.txt
+data Pruning Shears = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.pruning-shears.txt
+data Love Flute = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.love-flute.txt
 data Archive map use = artifacts.j.quests-archive-maps/artifact.00153.server.adventure.library-map.txt
+data Resource index artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.resource-index.txt = 1,032 discoveries by English display name
+data Catalog = 716 quest discoveries and 316 archive map discoveries
+data Categories = 213 Plant, 182 Bird, 158 Medium-sized Creature, 145 Marine Creature, 141 Small Creature, 97 Insect, 96 Large Creature
+data Current JP GVDB = 1,049 routes, 1,033 distinct native discovery names, 1,032 distinct English display names
+data Excluded surveys in the eight reviewed categories = 67 Search discoveries and 0 Recognition discoveries in current JP GVDB
+data Archived JP GVDB = 933 discoveries in 949 route rows
+data Current JP GVDB additions or revised ranks against archived rows = 103 discoveries in 103 route rows
+data JP wiki route evidence = 445 discoveries in 447 adventure quest rows, 301 in 302 Biology library rows, 63 in 63 inquest rows, 78 in 78 additional Polaris rows
+data EN wiki route evidence = 386 discoveries in 389 quest rows, 169 in 169 map variants, 588 in 591 discovery summary entries
+data EN workbook route evidence = 35 discoveries in 52 rows with explicit survey ranks
+data KR nojoy route evidence = 934 discoveries in 961 quest and map rows
+data US map route evidence = 291 discoveries in 292 English client map rows, 188 discoveries in 189 klankamakazee map rows
+data Identity coverage = 1,032 JP GVDB, 1,008 US client, 952 KR nojoy, 608 US klankamakazee
+data Matched identities = 952 English display names in JP GVDB, US client and KR nojoy
+data Places = 236 named places across 1,038 discovery and place pairs
+data Place kinds by distinct discovery and place pair = 484 landing site, 230 outskirts, 190 sea area, 94 inland area, 40 town
+data Place coverage = 17 named places have no dedicated place file across 32 discoveries
+data Route variants = Japanese Crane ranks 4 and 7 on separate maps, Pygmy Hippopotamus ranks 9 and 11 on separate quests
+data Rank disagreements = Great Frigatebird 13 and 15, Puff Adder 9 and 7, Red Wolf 5 and 7, Whooping Crane 2 and 5
+data Discovery catalog coverage = 1,008 named companions link to 00724 rows, 24 use provisional English names and native JP GVDB discovery IDs
+data Route catalog coverage = 29 quest discoveries and 6 map discoveries have external or local source records pending a route companion
+data JP evidence keys = quests.csv and discovery_items.csv use GVDB IDs, JP wiki page names use double underscores in resources.jp/wiki filenames
+data EN wiki evidence keys = page ID, revision and template field or numbered map variant in the original wikitext
+data KR evidence keys = resources.general/nojoy/discovery.txt and treasuremap.txt use record IDs, quest files use quest/<id>.txt and survey skill field skills.2283
+data US evidence keys = resources.klankamakazee/items.treasure-map.txt uses item site ID, map UWOID and discovery Di, resources.uwo-client/english-tables/map.txt uses map.id
+data Inquest acceptance = artifacts.j.quests-adventure-events/artifact.00732.server.quest.additional-investigation.txt
 ref [1] resources.fandom/pages/Ecological-Research.txt | EN wiki page 2981 revision 99269, SkillInfo
 ref [2] resources.general/nojoy/skill.txt | KR nojoy skill 2283, action_point, acquire_cost, acquire_requirement and refinement_effect
 ref [3] resources.jp/wiki/Skill__List.txt | JP wiki snapshot 2026-11-26, Adventure rows Ecological Research and Biology
@@ -33,6 +74,17 @@ ref [5] resources.fandom/pages/Ecological-Research-booster.txt | EN wiki page 29
 ref [6] resources.fandom/pages/A-bear-wearing-glasses.txt | EN wiki page 33780 revision 109268, discovery, reqSkills and stepfinal
 ref [7] resources.jp/gvdb/quests.txt | JP GVDB quests.csv line 1737 ID 1791, required skills and final step 5
 ref [8] resources.general/nojoy/skillrefinementeffect.txt | KR nojoy skillrefinementeffect 67439, description and automatic effect
+ref [9] https://gvdb.mydns.jp/csv/quests.csv | named discovery, type and required skills across 1,049 survey routes, including 1212, 2372, 2426, 3329, 3847, 5311, 6134 and 7023
+ref [10] resources.jp/wiki/Library__Biology__Fossil.txt | Bizarre Stone Map rows 15 and 34, required skill, rank and discovery
+ref [11] resources.fandom/pages/Stone-with-a-Grass-Pattern.txt | EN wiki page 27573 revision 91989, aqs
+ref [12] resources.fandom/pages/Bones-of-a-Lizard-With-Two-Legs.txt | EN wiki page 33364 revision 108191, aqs
+ref [13] artifacts.j.quests-archive-maps/artifact.00725.shared.catalog.archive-maps.bizarre-stone-map.txt | map entries for Africa South Coast and South America Southwest Coast, rank 3 and rank 7
+ref [14] resources.jp/gvdb/quests.txt | archived quests.csv line 2917 ID 1212, required skills and quest steps 5 and 7
+ref [15] resources.uwo-client/english-tables/discovery.txt | discovery IDs 1768 and 1775, English display names and descriptions
+ref [16] resources.uwo-client/english-tables/map.txt | map IDs 1900653 and 1900656, survey rank and place description
+ref [17] resources.jp/wiki/Quest__Adventure__Polaris__Table.txt | line 210, Venice, map clue and rank, original JP discovery name in snapshot page Quest/Adventure/Polaris/Table
+ref [18] resources.jp/wiki/Quest__Adventure__Trace.txt | section w17fdd2e, prerequisites, 63 Ecological Research route rows
+ref [19] https://gvdb.mydns.jp/csv/discovery_items.csv | native discovery IDs, names, descriptions and related quest IDs, including plant 4029 and quest 7023
 test EcologicalResearch_should_miss_spectacled_bear_when_shown_rank_is_five_at_quest_spot
 test EcologicalResearch_should_find_spectacled_bear_when_shown_rank_is_six_and_other_quest_checks_pass
 test EcologicalResearch_should_miss_discovery_when_captain_surveys_outside_route_spot
@@ -44,6 +96,16 @@ test EcologicalResearch_should_grant_extra_experience_when_refined_survey_makes_
 test EcologicalResearch_should_withhold_refinement_reward_when_survey_fails
 test EcologicalResearch_should_withhold_refinement_reward_when_successful_skill_is_unrefined
 test EcologicalResearch_should_withhold_route_when_survey_spot_is_unverified
+test EcologicalResearch_should_reject_activation_when_vigour_is_four
+test EcologicalResearch_should_spend_five_vigour_when_vigour_is_five
+test EcologicalResearch_should_use_current_rank_when_archive_disagrees_for_same_jp_route
+test EcologicalResearch_should_find_sea_variant_when_elegant_bird_map_targets_japanese_crane
+test EcologicalResearch_should_require_tavern_clue_when_giant_pirarucu_quest_lists_fishing
 open How much fatigue does UWO recover per discovery with refined Ecological Research?
 open How does UWO vary survey success probability with distance and rank margin?
 open How does UWO round fractional survey proficiency and refinement experience?
+open What is the survey route, if any, for US client Okapi discovery 474?
+open Which 00724 catalog rows will carry the 24 JP discoveries beyond the US and KR snapshots?
+open Which quest and map companions will carry the 35 discoveries currently supported only by source route records?
+open Which dedicated chart files identify the 17 named places still recorded as no place file?
+open Which game revision explains the Whooping Crane rank 5 listing against rank 2 on GVDB quest 3847?
