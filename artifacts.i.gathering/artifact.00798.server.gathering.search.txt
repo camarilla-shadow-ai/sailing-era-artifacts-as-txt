@@ -2,5 +2,37 @@ title Search
 status undone
 depends server.gathering.field-harvest
 identity 00798 server.gathering.search
-rule <input> <condition> <observable result>
-test Search_should_<expected>_when_<condition>
+term Search = land gathering skill called Exploration in the translated Korean field records.
+term Required rank = minimum effective Search rank at the specified place.
+fact The Japanese wiki describes Search in towns and outskirts and lists excavated trade goods, accessories, weapons, clothing and ship fittings. [1]
+fact The English wiki lists Viking Mail at Gulf of Bothnia West Coast at Search rank 10. [2]
+fact Korean field 11959 lists Viking Mail at Exploration rank 10 and Fishing Gear at rank 2 in separate equipment rows. [3]
+fact Search costs 5 vigour and renews automatically on land. Higher rank makes valuable finds easier to obtain. [4]
+fact An Explorer's pickaxe gives +2 Search and a Maasai circlet gives +1 Search. [5]
+fact Naturalist is the expert Search job. Favoured jobs include Excavator, Archaeologist, Thief and Artificer. [6]
+fact The Japanese wiki uses Adventure experience divided by five to infer a find's required rank while in an Adventure job. [1]
+fact The Japanese skill guide gives successful discovery as the proficiency trigger for discovery skills. [7]
+fact Both a full personal inventory and a full cargo hold independently interrupt Search with a storage-specific log message. [1]
+rule Search resolves finds through server.gathering.field-harvest using only the Search list at the captain's land site.
+rule Search grants the listed item or trade good through its catalog identity. A treasure-shaped find grants no discovery credit from this action.
+rule Sailing Era choice: apply the recorded minimum rank for the current place. An unranked report can corroborate a ranked report at that place. Withhold a result when its place, identity or minimum rank remains unresolved.
+rule Sailing Era choice: withhold a place and good combination with conflicting minimum ranks until the rank for that place is reviewed.
+rule Search uses the shared storage check before drawing a find. A full personal inventory cancels Search with the inventory-full message and a full hold cancels Search with the hold-full message.
+ref [1] resources.jp/wiki/Skill__Collect__Search.txt | Skill/Collect/Search, 2026-11-26 snapshot, Overview lines 8-17 and tables under Exploration Discoveries
+ref [2] resources.fandom/pages/SearchTable.txt | SearchTable revision 63788, Gulf of Bothnia West Coast, Viking Mail template parameter in original page markup
+ref [3] resources.general/nojoy/field.txt | field.id=11959, gatherable[3] and gatherable[5], method, item, type and rank
+ref [4] resources.fandom/pages/Search.txt | Search revision 115613, SkillInfo vigour and addnfo
+ref [5] resources.fandom/pages/Search-booster.txt | Search booster revision 99635, Weapon Equipment and Accessory Equipment rows
+ref [6] artifacts.c.skills/artifact.00694.shared.catalog.skills.search.txt | Japanese skill list, Favoured by jobs and Expert skill of jobs
+ref [7] resources.jp/wiki/Skill.txt | training section, line 60, skills required for discovery
+test Search_should_exclude_viking_mail_when_effective_rank_is_nine_at_gulf_of_bothnia_west_coast
+test Search_should_offer_viking_mail_when_effective_rank_is_ten_at_gulf_of_bothnia_west_coast
+test Search_should_exclude_viking_mail_when_collection_is_used_at_gulf_of_bothnia_west_coast
+test Search_should_cancel_with_inventory_message_when_personal_inventory_is_full
+test Search_should_cancel_with_cargo_message_when_hold_is_full
+test Search_should_grant_only_the_item_when_a_treasure_item_is_found
+test Search_should_withhold_find_when_site_rank_is_unknown
+test Search_should_withhold_find_when_site_ranks_disagree
+open How do effective rank and the local search point affect the probability and quantity of each find?
+open How long does each automatically renewed Search take?
+open Which ordinary item finds award Search proficiency without a discovery?
