@@ -2,5 +2,58 @@ title Pet area search
 status undone
 depends server.gathering.field-harvest, server.world.sea-boundary, shared.catalog.pet-skills
 identity 00802 server.gathering.pet-search
-rule <input> <condition> <observable result>
-test PetSearch_should_<expected>_when_<condition>
+term Area Search = an automatic pet support ability triggered by the captain's gathering action
+term place = the specific land field or sea area occupied when the captain gathers
+fact A land pet can find an additional item after the captain uses Collection or Procurement on land. [1] [4] [5]
+fact At sea both Collection and Procurement can trigger the sea ability. [2] [4] [5]
+fact The combined ability works in either environment and the chance of a find increases with intimacy. [3] [4]
+fact The Korean field records group Pet rewards by field, independently of the captain's gathering method and rank. [6]
+fact The Korean sea records give Pet its own list of equipment or consumables for each recorded area, without an item rank. [7]
+fact A Japanese player recorded the land success message with the pet's name, the item name and the quantity found. [8]
+fact The Japanese Pet guide records Pet Training proficiency during navigation and support skill activation. [4]
+fact A Japanese player reports one ordinary item per find and six while using the Master Breeder title, with enhanced equipment possible under that title. [9]
+rule Use the selected pet's unlocked Area Search ability from the pet skill catalog.
+rule After Collection or Procurement resolves on land, use Area Search (Land) or Area Search (Land & Sea) at the current field.
+rule After Collection or Procurement resolves at sea, use Area Search (Sea) or Area Search (Land & Sea) in the current sea area.
+rule Sailing Era choice: make one pet attempt per resolved qualifying action, including an action that yields nothing for the captain.
+rule A cancelled action, Fishing, Search or an ability for the other environment gives no pet attempt.
+rule Select only rewards listed for the current place. A place with no listed reward gives no find.
+rule Sailing Era choice: use a configured intimacy-dependent chance and item weights. With no reviewed configuration or a failed roll, grant nothing.
+rule Sailing Era choice: award one unit of the selected item to personal inventory if it fits, including room in an existing stack.
+rule Sailing Era choice: if the item cannot fit, report full inventory and skip the pet reward. Preserve the captain's gathering result.
+rule A successful inventory grant reports the pet name, item name and quantity.
+data Land ability = artifacts.c.pet-skills/artifact.00696.shared.catalog.pet-skills.area-search-land.txt
+data Sea ability = artifacts.c.pet-skills/artifact.00696.shared.catalog.pet-skills.area-search-sea.txt
+data Combined ability = artifacts.c.pet-skills/artifact.00696.shared.catalog.pet-skills.area-search-land-sea.txt
+ref [1] resources.fandom/pages/Area-Search-Land.txt | EN page 26637 revision 91134, SkillInfo description
+ref [2] resources.fandom/pages/Area-Search-Sea.txt | EN page 27974 revision 93425, SkillInfo description
+ref [3] resources.fandom/pages/Area-Search-Land-Sea.txt | EN page 36039 revision 116160, SkillInfo description
+ref [4] resources.jp/wiki/Pet.txt | JP snapshot 2026-11-26, 2025 addendum line 16, support skill rows 58-60 and Items Pet Finds lines 148-166
+ref [5] resources.general/nojoy/skill.txt | KR skill.id=1532828 and 1536097, description and action_point
+ref [6] resources.general/nojoy/field.txt | KR field.id and gatherable index on each place row, method Pet, item and type
+ref [7] resources.general/nojoy/sea.txt | KR sea.id on each place row, gatherable Pet group, item and type
+ref [8] https://hiyoko-maru1116.hatenablog.com/entry/2017/07/30/235824 | JP player field survey dated 2017-07-30, explanation of Area Search (Land) before Northern Europe
+ref [9] https://biwa777.muragon.com/entry/66.html | JP player report dated 2026-10-05, Master Breeder title and Area Search reward quantity
+test PetSearch_should_award_listed_item_when_land_collection_triggers_successful_land_roll
+test PetSearch_should_roll_land_reward_when_land_procurement_resolves_with_combined_ability
+test PetSearch_should_roll_sea_reward_when_collection_resolves_at_sea_with_combined_ability
+test PetSearch_should_roll_sea_reward_when_sea_procurement_resolves_with_sea_ability
+test PetSearch_should_grant_nothing_when_current_place_lists_no_rewards
+test PetSearch_should_exclude_other_places_rewards_when_resolving_current_place
+test PetSearch_should_skip_land_action_when_only_sea_ability_is_unlocked
+test PetSearch_should_skip_sea_action_when_only_land_ability_is_unlocked
+test PetSearch_should_skip_attempt_when_selected_pet_lacks_unlocked_ability
+test PetSearch_should_skip_attempt_when_captain_uses_unrelated_skill
+test PetSearch_should_skip_attempt_when_captain_action_is_cancelled
+test PetSearch_should_attempt_once_when_completed_gathering_yields_nothing
+test PetSearch_should_grant_nothing_when_probability_configuration_is_missing
+test PetSearch_should_grant_nothing_when_activation_roll_fails
+test PetSearch_should_preserve_captain_result_and_report_full_inventory_when_pet_item_cannot_fit
+test PetSearch_should_add_one_to_stack_when_inventory_slots_are_full_but_stack_has_room
+test PetSearch_should_report_pet_item_and_quantity_when_inventory_grant_succeeds
+open What activation probability corresponds to each intimacy value?
+open How are item weights set within each place?
+open Can an unsuccessful but completed gathering action activate the pet in UWO?
+open Does UWO impose a pet-specific cooldown or daily activation limit?
+open What message or fallback does UWO use when personal inventory cannot accept the item?
+open Which item types and title conditions change the quantity or quality of a find across editions?
