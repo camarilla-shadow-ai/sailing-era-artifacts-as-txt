@@ -20,6 +20,7 @@ rule Sailing Era choice: Collection, Sea collection and Procurement give exactly
 rule Any method stops before rolling when the inventory or the cargo hold has no space for the result and shows the matching message; nothing is consumed.
 rule Count activations per captain per real-time day across Search, Collection and Procurement; from activation 601 the gain gives no adventure experience but still trains the skill.
 rule Sailing Era choice: the day counter resets at 00:00 server time.
+rule When Collection, Sea collection or Procurement resolves, pass the action, captain, method and resolved landing site or sea area once to artifacts.i.gathering/artifact.00802.server.gathering.pet-search.txt; a stopped action passes nothing.
 data Quantity steps = margin 0: 1 | margin 1: 2 | margin 4: 3 | margin 6: 4 | margin 9: 5 | Field Activities 1: +1 | Field Activities 2: +2 | maximum 5
 data Daily activation limit = 600 | Search, Collection and Procurement together
 data Field Activities = artifacts.c.skills/artifact.00694.shared.catalog.skills.field-activities-1.txt | artifacts.c.skills/artifact.00694.shared.catalog.skills.field-activities-2.txt
@@ -43,6 +44,7 @@ test FieldHarvest_should_stop_with_inventory_message_when_inventory_is_full
 test FieldHarvest_should_stop_with_hold_message_when_cargo_hold_is_full
 test FieldHarvest_should_give_adventure_experience_when_activation_is_600
 test FieldHarvest_should_give_no_adventure_experience_but_train_skill_when_activation_is_601
+test FieldHarvest_should_pass_nothing_to_pet_search_when_action_stops_on_full_hold
 open Does Search also give more pieces at a higher rank margin? The JP wiki gives the step table only for Collection and Procurement.
 open Do Sea collection and pet area search count toward the 600 daily activations? The JP wiki names only Search, Collection and Procurement.
 open When does the 600 activation day reset in UWO? The JP wiki says "real-time day" without an hour.
