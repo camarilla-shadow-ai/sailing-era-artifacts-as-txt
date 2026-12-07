@@ -2,5 +2,30 @@ title Collection on land
 status undone
 depends server.gathering.field-harvest
 identity 00799 server.gathering.collection
-rule <input> <condition> <observable result>
-test Collection_should_<expected>_when_<condition>
+term Harvesting = the Korean field method corresponding to Collection on land.
+term place rank = the minimum Collection rank reported for one good at one land place.
+fact Collection renews automatically on land and costs 5 vigour per use. [1]
+fact The English guide names stacked boulders and large trees as productive landmarks and recommends an aide on Lookout duty to reduce failures. [1]
+fact The English guide lists Adventure level 7, Search rank 2 and a learning cost of 4,000 ducats. [1]
+fact The English training list names the Adventure Guild Master, Nzinga Mbemba, Gesualdo the Musician and Leo Africanus. [1]
+fact The Japanese Collection page lists Explorer, Biologist, Fisher, Hunter, Ranger, Guerilla, Breeder and Viking as preferred adventure jobs. [2]
+fact The same page lists Chef, Pastry Chef, Blacksmith, Artisan, Artificer, Tea Merchant, Caravanner and Pharmacist as preferred trade jobs. [2]
+fact The English equipment list gives Iron Axe +1 and Ceremonial Rhyton +2 Collection. [3]
+fact West Tunis lists Red Ore at Collection rank 2 and lists Eggs under Procurement. [4]
+rule For Collection at a resolved land place, submit only goods with a Collection entry for that place to the shared field harvest action.
+rule A good listed solely for Procurement at the current place is ineligible for Collection there.
+rule Sailing Era choice: use the explicit English place rank first, then the Korean rank at the same place, then the Japanese good rank, then the English good rank. When equal-priority ranks disagree, leave eligibility unresolved until reviewed.
+rule Sailing Era choice: an unverified place match or a good with no resolved rank stays unavailable at that place.
+ref [1] resources.fandom/pages/Collection.txt | Collection revision 115729, SkillInfo and Training
+ref [2] resources.jp/wiki/Skill__Collect__Collection.txt | Skill/Collect/Collection snapshot 2026-11-26, Preferred Occupation lines 21 to 27
+ref [3] resources.fandom/pages/Collection-booster.txt | Collection booster revision 99356, Weapon Equipment
+ref [4] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.west-tunis.txt | West Tunis revision 107343, collect and procure rows
+test LandCollection_should_exclude_red_ore_when_rank_one_at_west_tunis
+test LandCollection_should_admit_red_ore_when_rank_two_at_west_tunis
+test LandCollection_should_exclude_almonds_when_place_has_no_almonds_entry
+test LandCollection_should_exclude_eggs_when_west_tunis_lists_them_only_for_procurement
+test LandCollection_should_withhold_good_when_place_match_is_provisional
+test LandCollection_should_withhold_good_when_rank_is_unresolved
+open What are the per-good draw weights at each land place and landmark?
+open By how much does Lookout duty reduce a failed land Collection attempt?
+open Which land places, if any, yield Seaweed when collecting near the shore?
