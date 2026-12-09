@@ -17,6 +17,15 @@ fact After a crash ends the rate of that category often stays low, so repeated c
 fact Selling a moderate quantity of some goods may be followed by a higher price and the message that the good is gaining popularity. [3]
 fact Hosehead (US, 2011-2012) says prices fluctuate wildly and are often good for a day or less, and recommends day trading in a loop of 3 or 4 nearby ports. [4]
 fact The Unprecedented Prosperity event (JP, 2013-01-08 to 2013-01-21, daily 20:00 to 24:00) made one category in one Adriatic town surge and stay between 200% and 250%, for example Wares in Venice until 2013-01-14; 39 such boom events are recorded. [5]
+fact On 2012-10-18 one US player posted the best regional average sale price of 26 East Asia nanban goods: 20 averaged 49,000 to 53,400 in a European region, Wuxu Porcelain 59,200 (British Isles) and Huzhou Brush 60,300 (Turkey, Iberia), while Water Buffalo (15,400, Indo-China), Donkey (33,600, North Africa), Orange Daylily (40,300, North America) and Water Caltrop (46,000, West Africa) peaked outside Europe. [6]
+fact Two US players reported that East Asia nanban sale prices fell by 20-30% (about 25%) when 2nd Age chapter 1 arrived in 2014; Woven Hemp went from about 50,000 to 30,000-35,000, and Taiwan Mijiu averaged 31,000 in the British Isles in February 2014 against 50,000 in 2012. [7] [8] [9]
+fact On 2017-06-24 one US player gave the 100% sale price without tax penalty: Saori 43,600, Huzhou Brush 44,500, Wuxu Porcelain 46,900, Paper Lantern 43,000; the JP wiki puts the top nanban tier at about 43,000 at a 100% allied port after the 2nd Age, 60,000 before. [10] [11]
+fact An Ottoman captain sold Ramie at 29,500 at 116% in Germany where the page listed 36,984 (2015-11-28); another US player guessed a non-allied tax of about 10% unless the captain holds the top court rank (2014-09-15). [12] [7]
+fact US players reported sale rates of 148% (Chinese Brocade, Istanbul, 41,000, 2015-02-02) and 135% (Deerskin, Porto, 49,500 for 2,040 units, 2022-12-03), above the usual 145% turn-down. [13] [14]
+fact A US player reported Taiwanese Woodcarving at Seville selling for 55,000-75,000 after 30 minutes to 3 hours without sales, with the rate dropping fast once selling starts (2013-11-22). [15]
+fact On 2014-02-03 five US players reported European goods selling in Southeast Asia: Feathers about 1,000, Flannel about 2,600, Glasswork about 2,700, Velvet and European Armour about 5,500. [16]
+fact Pepper sale reports in Europe moved from about 5,000 at Venice (2012-06-20) to 13,000-15,000 (2014-02-03) and 10,000 on average at Venice (2014-02-26). [17]
+fact Japanese-style Painting sold at Marseille for about 57,000 at 125% after two successful haggles (2014-02-20) and 43,000 at 100% after two successful haggles (2014-02-21). [18]
 rule Store separate local price state per goods class and period. On a scheduled boom or slump version the affected quotes, apply configured class and port multipliers and show the condition. Other classes retain their price. Expiry returns to the baseline profile.
 rule Sailing Era choice: each port keeps a rate per good, a direction and a step; every hour on the hour one tick moves each rate one step in its direction.
 rule Sailing Era choice: the step is per good, default 5%, gold 9%, Tanegashima 2%; goods marked stable (fished fish) stay at 100% in Welcome status.
@@ -27,12 +36,27 @@ rule While a port is in any anomaly, no other category there can crash or surge,
 rule Sailing Era choice (friendly): natural anomalies happen with probability 1% per port per tick, may spread to adjacent ports of the same culture sphere, never across spheres.
 rule An authored boom event holds one category at one port between its configured bounds during its scheduled hours, then hands the rate back to the normal tick. The prosperity hunt is owned by server.trade.prosperity-event.
 rule The Market Clerk line shows the port status of the category asked about, using the five UWO statuses with Sailing Era wording.
+rule Sailing Era choice: player reports are dated evidence for calibration; no single report sets a base price, a step or a cap.
 data Evidence 1 = resources.jp/wiki/TradeItem.txt / page.title=TradeItem, #k6ceaea4
+data Player reports = 91 dated Ivyro player reports on 56 goods (2012-2023), block "Player reports (Ivyro comments)" in each goods file of artifacts.d.trade-goods*
 ref [1] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #k6ceaea4
 ref [2] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #k6ceaea4 (Market Rate Fluctuations and Status)
 ref [3] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #exchange (production location, gaining popularity message)
 ref [4] resources.googledrive/ports-and-services-hosehead/sheet.03.notes.txt | Hosehead UWO Port Guide, tab 3 Notes, rows 17 to 21 (Day Trading)
 ref [5] resources.jp/wiki/LiveEvent__EconomicBoom1.txt | JP wiki LiveEvent/EconomicBoom1, snapshot 2026-11-26, sections Implementation, Event Procedure, Progression; pages EconomicBoom1 to 39
+ref [6] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600082.txt | Ivyro dhodb 01600082 (Dried Mullet Roe), comment by Montador 10-18-2012; same author and date on 25 more East Asia goods pages (list in the goods files, block Player reports)
+ref [7] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600187.txt | Ivyro dhodb 01600187 (Awkeotsang), comment by ReaD 09-15-2014
+ref [8] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600480.txt | Ivyro dhodb 01600480 (Woven Hemp), comments by McFarlane 05-24-2014 and BIakeC 05-25-2014
+ref [9] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600088.txt | Ivyro dhodb 01600088 (Taiwan Mijiu), comments by Montador 10-18-2012 and johannus 02-12-2014
+ref [10] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600671.txt | Ivyro dhodb 01600671, 01600672, 01600673, 01600758 (Saori, Huzhou Brush, Wuxu Porcelain, Paper Lantern), comments by H.-Gazi 06-24-2017
+ref [11] resources.jp/wiki/NanbanTrade.txt | JP wiki NanbanTrade, snapshot 2026-11-26, lines 102-104 (sell price tiers at a 100% allied port)
+ref [12] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600321.txt | Ivyro dhodb 01600321 (Ramie), comment by YoGolan 11-28-2015
+ref [13] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600473.txt | Ivyro dhodb 01600473 (Chinese Brocade), comment by YoGolan 02-02-2015
+ref [14] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600323.txt | Ivyro dhodb 01600323 (Deerskin), comment by Greekmeta 12-03-2022
+ref [15] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600711.txt | Ivyro dhodb 01600711 (Taiwanese Woodcarving), comment by Atriatum 11-22-2013
+ref [16] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600303.txt | Ivyro dhodb 01600303 (Feathers), comment by George 02-03-2014; same date on 01600464 Flannel, 01600651 Glasswork, 01600466 Velvet, 01600804 European Armour
+ref [17] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600207.txt | Ivyro dhodb 01600207 (Pepper), comments by Cao Wei 06-20-2012, Erda 02-03-2014, Holfina 02-26-2014
+ref [18] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600709.txt | Ivyro dhodb 01600709 (Japanese-style Painting), comments by Sakura 02-20-2014 and Hans 02-21-2014
 test PriceFluctuation_should_invalidate_existing_quote_when_local_class_booms
 test PriceFluctuation_should_preserve_other_class_when_one_class_slumps
 test PriceFluctuation_should_move_rate_one_step_when_hour_ticks
@@ -47,7 +71,10 @@ test PriceFluctuation_should_block_second_crash_when_another_category_is_crashed
 test PriceFluctuation_should_return_to_welcome_after_four_ticks_when_crash_started
 test PriceFluctuation_should_not_spread_crash_when_neighbour_is_in_another_culture_sphere
 test PriceFluctuation_should_hold_rate_between_200_and_250_percent_when_boom_event_runs
+test PriceFluctuation_should_exceed_145_percent_only_when_great_surge_runs
 open What quantity starts an artificial crash or surge in UWO, and how deep does a crash push the rate?
 open How often do natural anomalies happen, and how far do they spread?
 open What are the per-good steps beyond the five recorded (lanterns, Saori, Wuxu Porcelain, Huzhou Brushes, gold, Tanegashima)?
 open Does the gaining-popularity message raise the rate of that good, and by how much?
+open Was the 148% Chinese Brocade rate at Istanbul (2015) a Great Surge, a typo, or a higher ceiling in the US edition?
+open Did the US 2nd Age cut lower every East Asia nanban good by the same factor (60,000 to 43,000 is -28%), or per tier?
