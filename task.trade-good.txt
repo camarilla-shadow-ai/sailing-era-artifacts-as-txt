@@ -1,0 +1,106 @@
+Task: trade goods and markets, prices and how prices change
+Started 2026-12-10. Read CLAUDE.md and starting.point.txt first. Replaces group 2 of task.drain-by-group.txt
+(that file's method and rules still apply; add its Progress line when this task closes).
+
+Goal
+Trade goods are already catalogued and linked: 676 trade-good files in artifacts.d.trade-goods.* (category,
+trading skill, nanban, acquisition, route links), 235 market-stock files in artifacts.h.trade (00305).
+What is missing is the price layer:
+  1. the base price of each good at each port, buy side and sell side, for the US (English) edition;
+  2. the rules that move a price away from base and back: price rate %, quantity, market rank,
+     taxes, negotiation, local specialty and distance, booms and slumps, recovery over time, nerfs by patch.
+Every fact cites a ref; every number the project picks is a "rule Sailing Era choice"; gaps stay as open lines.
+
+What the corpus already holds (do not redo)
+- Goods files: English wiki "data Buy = <region> | <port> <price> (<rate>%)" rows in 539 of 676 files
+  (observed prices at one moment, mixed dates); JP wiki and GVDB "sold at" port lists; US client name and text.
+- artifacts.h.trade/artifact.00305.shared.catalog.market-stock.<port>.txt: Japanese GVDB historical quotes
+  "Price fields 1-4 (ducats)" with dates 2005-2014 (field meaning not yet proven; see step 1).
+- Price mechanics owners are thin, status undone, one fact each:
+  00026 market-quote, 00243 price-fluctuation, 00428 negotiate-quote, 00417 port-tariff, 00418 specialty-sale,
+  00419 nearby-prices, 00101 settle-cargo, 00100 purchase-skill-match, 00242 pedlar-buyback, 00205 rare-goods,
+  00200 eastern-exchange, 00144 nanban-permit, 00143 port-investment, 00361 client market-panel.
+  b.cities 00389 dish-vendor (buy back at 2/3; clerk restock fact from the CPC guide).
+- No file cites klankamakazee, Ivyro, Hosehead or WalkerPedia for prices yet (grep returns 0).
+
+Sources (all local, git-ignored; families for the majority rule in brackets)
+US family (English edition):
+- klankamakazee  resources.klankamakazee/market.prices-by-good.txt (353 goods) and market.prices-by-port.txt.
+  Maris server. Per port and good: base price Ma, observed rate PC %, purchase amount PA, investment IV,
+  development D, buy side (M=1) or sell side (M=0). Shown price = round(Ma / 100 x PC). Header explains fields.
+  Earlier lead (history/2026-12-09.task.drain.klankamakazee.txt): site base = 0.875 x GVDB price field 1
+  (Abidjan Palm Oil 184/210, Gold 3936/4490); test on all cities before trusting it.
+- Ivyro goods pages resources.ivyro/text/*.eg.*id=016xxxxx.txt: 350 goods, 330 with a port list "Port {id 100xxxxx}"
+  followed by a price "268D"; 169 pages carry dated player comments (2011-2025) with regional sell averages
+  ("Best prices are in Northern Europe (49.8k average)"), observed rates ("San Francisco at 116% for 29,000",
+  "120% Portsmouth with haggle 15,000") and patch changes ("all EA nanban goods were nerfed 20-30% when 2nd Age
+  chapter 1 arrived"). Comments are player reports: date them, cite as player reports, never as client data.
+- Ivyro lists id=141 (90 eg captures, one chp per category) and nanban pages 85000032-44 (172 captures).
+- Hosehead's UWO Port Guide resources.googledrive/ports-and-services-hosehead/ (US 2012): sheet 2 "Full"
+  1298 rows of port x good with OS (on sale) and TS (to sell) prices, "P-" = the 100% price, I=/D= investment and
+  development gates, local specialties; sheet 3 notes explain day trading and colour legend (read cell fills from
+  the .xlsx in the archive if needed).
+- WalkerPedia resources.walkerpedia/sheet.68.trade-profits.txt (buy price, sell price, profit by good) and
+  sheet.69.non-euro-ports.txt (development, investment, specialties per port).
+- CPC guides resources.googledrive/docs/*-for-profit.txt (crafted goods prices, clerk prices; prices there are
+  player market, not NPC; use only mechanics).
+- English wiki resources.fandom/pages: <Port>__Market.txt (177 pages, mostly "(see X)" links), Local-Specialties-*
+  (by region and type), Estimated-Goods-Price (player bazaar ranges), RTG__Prices (rare trade goods),
+  Tax-Substitution, Renegotiation-demand, skill pages (Skilled Price Negotiations, Accounting).
+Japanese family:
+- resources.jp/wiki/TradeItem*.txt (25 pages): market rates and customs duty, quantity discount
+  "about 3 x ln(quantity) % for 2 or more", popularity after selling, specialty maps (SPMap), rare goods history;
+  LiveEvent__EconomicBoom1..39 (boom events); GVDB quotes already in 00305.
+Korean family:
+- Nojoy price fields inside goods and market files (already imported, check what they mean before use).
+
+Steps (most value first; each step ends with check 0 problems and a commit; never commit resources.*)
+1. Price fields. Prove what GVDB "Price fields 1-4" mean (buy at 100%? sell? tax?) by joining 00305 rows with
+   klankamakazee Ma and Ivyro port prices on the same good and port; test the 0.875 lead across every city.
+   Write the finding as facts in 00305; keep the field meaning provisional until two families agree.
+2. US base prices. One block per port companion in 00305 ("data Begin = US klankamakazee / port <id>"):
+   good, side, base, rate seen, amount, investment, development. Witness rows from Ivyro (port price) and Hosehead
+   (P- price, OS/TS) in the same companion. Add a short "data US base price = <good> | buy <n> | sell <n> | ..."
+   line per good to the goods file top block (catalog stays the single place a client reads).
+   Conflicts: US majority wins, tie goes to the friendlier price (cheaper to buy, dearer to sell), cite every side.
+3. Unlock gates. Investment and development thresholds (klankamakazee IV/D, Hosehead I=/D=, WalkerPedia 69) into
+   00143 port-investment facts and the port companions; conflicts as above.
+4. Price movement rules. Collect every mechanic with its source into the owners:
+   - 00026 market-quote: base x rate x tax; rounding; buy/sell spread; what Accounting shows.
+   - 00243 price-fluctuation: how a sale or purchase moves the rate, how fast it recovers, booms and slumps
+     (JP EconomicBoom events, "gaining popularity" message), day-trading notes (Hosehead), patch nerfs (Ivyro).
+   - 00428 negotiate-quote: haggle and Skilled Price Negotiations effects (Ivyro comments, EN skill pages).
+   - 00417 port-tariff: customs duty by allegiance and nation (TradeItem, Tax-Substitution).
+   - 00418 specialty-sale: local specialty and distance bonus (Local-Specialties pages, SPMap, Ivyro averages).
+   - 00100 purchase-skill-match / 00101 settle-cargo: purchase amount by trade skill and rank (PA field).
+   Where no source gives a number, write a rule Sailing Era choice (friendly, tune by simulation) plus an open.
+5. Player price reports. Ivyro comments (169 pages): extract dated price and rate reports and regional averages
+   into the goods files as "data Player report = <date> | <port or region> | <price or rate> | <source line>";
+   summarize patterns as facts in 00243 (for example the 2nd Age nanban nerf).
+6. Nanban and rare goods prices: Ivyro 85000032-44, RTG__Prices, TradeItem__Rare* into 00144, 00205, 00200.
+7. Optional: WalkerPedia 68 profit table as a check on step 2 (flag rows that disagree by more than 10%).
+8. Close: Progress line here and in task.drain-by-group.txt, archive scripts with ARCHIVE.index lines,
+   move this file to resources.history/ when done.
+
+Rules for this task
+- English edition first: US values (klankamakazee, Ivyro, Hosehead, WalkerPedia, English wiki) set what Sailing Era
+  uses; Japanese and Korean values stay as Conflict lines. Within the US family, majority of independent sources;
+  shared ancestry counts once (Hosehead and WalkerPedia may copy each other; check).
+- Unsure: the fairer, more player-friendly option, written as "rule Sailing Era choice ...", and the open stays.
+- Player reports are evidence with a date, never client truth; a single report caps nothing by itself.
+- Prices change over the years: keep the date of every number; prefer the latest US capture for "current",
+  keep older values as history lines.
+- Plain text only, no CJK, translate Korean or Japanese labels (mark provisional), cite file and row or line.
+- One-off scripts go to ../sailing-era-artifacts-as-txt.archieves/ (same relative path) with ARCHIVE.index.txt lines.
+- Finish each step with python3 resources.tools/artifacts.py check (0 problems). Commits allowed; message ends
+  with the Co-Authored-By line from the session.
+
+Open questions to answer along the way
+- What are GVDB price fields 1-4, and is klankamakazee Ma the 100% buy price?
+- How much does one transaction move the rate, and how fast does it return to 100%?
+- Is the sell price a fixed share of the buy price, or a separate base per port?
+- How do taxes differ for allies, enemies and neutral captains, and for nanban goods?
+- When did the 2nd Age nerf apply and to which goods?
+
+Progress
+(one line per finished step: date, step, counts)
