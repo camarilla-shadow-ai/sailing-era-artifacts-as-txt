@@ -16,6 +16,8 @@ fact John Dee in London teaches the test kilns (Alchemy 10 to 12 with Casting 10
 fact Placing any laboratory or workbench makes the fixed recipe Records and Application of Alchemy available. [5]
 fact Stage apparatus are Experiment File, Funnel, Beaker, Mortar, Test Tube, Experiment Lamp, Scales and Alchemy Pot; laboratory apparatus are Crucible, Experiment Pot, Experiment Hammer, Flask and Distiller. [5]
 fact The Korean edition records three quarters stations with experiment recipes: furnace, laboratory bench and compound facility, each in London, Amsterdam, Lisbon, Marseille, Seville, Venice and Istanbul. [6]
+fact The US Ivyro Alchemy Experiment list names the same 19 experiments with US IDs 88880801 to 88880819 and English descriptions; it flags Restore an Ancient Hat and Restore Ancient Clothes and notes that some entries were not yet applied on the US server in 2022. [8]
+fact The US Ivyro Advanced Alchemy page lists the 17 base items of the experiments; a 2012 player reply there says the advanced recipes work once an alchemy bench or kiln is placed, answering whether the Master Alchemist job is needed. [9]
 rule Select a listed base, apparatus operation and reagent at the installed bench. Validate rank and ingredients before committing. For tarot manipulation reserve three alchemist cards. Resolve only an authored result for that specific combination, including loss. Record the roll with its consumed inputs.
 rule Settle one experiment as one result category. Overreaction consumes reagent, apparatus and main material and grants nothing. No Change consumes reagent and apparatus only. Furniture Damaged consumes reagent and apparatus and applies the larger furniture wear. Success categories consume all three and grant the cell's item.
 rule Sailing Era choice (designer recollection): a normal experiment removes 0 or 1 durability from the furniture at random, 1 with chance one in three, so about 1 point per 3 experiments.
@@ -50,6 +52,8 @@ ref [4] https://w.atwiki.jp/wiki11_dol/pages/289.html | blue ore and file experi
 ref [5] resources.jp/wiki/Skill__Product__Alchemy.txt | snapshot 2026-11-26, #a2091db5 Furniture for Advanced Alchemy, #e1bc33e7 Experimental Equipment, #w44e3865 Experiment Results
 ref [6] artifacts.i.craft.alchemy.experiment/artifact.00181.server.production.alchemy-experiment.the-use-of-a-torch-nojoy-10715.txt | Korean production NPC lines of stations 10715, 10716 and 705681
 ref [7] resources.jp/wiki/Skill__Product__Alchemy__Higher.txt | snapshot 2026-11-26, all 19 experiment sections; colours read from the raw wikitext in the archived snapshot database
+ref [8] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=65.id=172.txt | US Ivyro Lists, Alchemy Experiment tab, captured 2022-12-24
+ref [9] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000025.txt | US Ivyro Advanced Alchemy Skill page and player comments 06-01-2012, captured 2025-04-04
 test AlchemyExperiment_should_reject_experiment_when_rank_is_nine
 test AlchemyExperiment_should_preserve_inputs_when_bench_is_missing
 test AlchemyExperiment_should_resolve_listed_cell_when_apparatus_and_reagent_match
@@ -86,3 +90,4 @@ open Grid cells marked unverified come from Japanese wiki question marks; confir
 open Is the wear roll really one in three per experiment? This comes from designer recollection, not a source.
 open No source records an experiment ducat cost; the designer recalls none, so the project charges none.
 open What was UWO's failure chance for an experiment with the right apparatus? The designer recalls about 25%; the project starts at 20% minus 1% per rank, minimum 10%, and splits failures 3 No Change to 1 Furniture Damaged.
+open Did Restore an Ancient Hat and Restore Ancient Clothes ever reach the US server? The US Ivyro list flags them in 2022.
