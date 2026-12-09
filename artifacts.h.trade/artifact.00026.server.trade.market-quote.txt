@@ -16,12 +16,13 @@ rule Request a buy or sell quote by port, good and direction at the local market
 rule Sailing Era choice: a buy quote is base x rate / 100, then x (1 + customs duty), then x (1 - haggle discount), then x (1 - quantity discount), rounded to the nearest ducat and never below 1.
 rule Sailing Era choice: a sell quote is sell base x rate / 100, then x (1 - customs duty), then x (1 + haggle increase), rounded to the nearest ducat; the quantity discount never applies to sales.
 rule Sailing Era choice: the quantity discount is 3 x ln(quantity) percent for 2 or more units bought in one order, capped at 20 percent.
-rule A good prohibited by the port's culture quotes 0 and the market refuses to buy it, so a captain never sells cargo for nothing by mistake.
+rule A good prohibited by the port's culture quotes 0 and the market refuses to buy it, so a captain never sells cargo for nothing by mistake. The prohibition list is owned by server.trade.cultural-restriction.
 rule The rate shown to a captain is the rate after customs duty, as in UWO; a captain without the Accounts skill sees prices but no rates.
-rule With the Accounts skill at rank r, the sell screen shows the rates of the r nearest discovered towns that list the good.
+rule With the Accounts skill at rank r, the sell screen shows the rates of the r nearest discovered towns that list the good. The nearby view is owned by server.trade.nearby-prices.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Town__Seville.txt / page.title=Town/Seville, #q01e3da0 Wheat
 data Resource artifacts.h.trade/artifact.00026.server.trade.market-quote.town-seville-source-notes.txt = Japanese wiki / Town/Seville
+data Title touching this = Cranio Espada | artifacts.c.titles/artifact.00810.shared.catalog.titles.cranio-espada.txt
 ref [1] artifacts.h.trade/artifact.00026.server.trade.market-quote.town-seville-source-notes.txt | Japanese wiki / Town/Seville / page.title=Town/Seville, #q01e3da0 Wheat
 ref [2] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #exchange (Market: rates, quantity, purchase price)
 ref [3] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #c6160c69 (Neighboring Town Market Rates)

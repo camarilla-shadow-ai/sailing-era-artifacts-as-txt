@@ -1,0 +1,34 @@
+title Title catalog: conditions and effects
+status undone
+depends none
+identity 00810 shared.catalog.titles
+term Title = a name a captain may select in character information; while selected it grants its effects to the holder and, for some titles, to nearby apprentices
+term Title condition = what a captain must reach or keep to select a title (level, fame, deposit, contribution, quest, event, office)
+fact The US English client title table holds 92 records, 0 No Title to 91 The All-Knowing Voyager, each with a name and a text. [1]
+fact Some US title texts state effects, for example Legendary Tycoon: Increases the effect of Haggling (Sell). Will also apply to nearby Apprentices. [1]
+fact The JP wiki lists titles by type with selectable condition, bonus and notes: memorial album, training school, episode, historical event, level, honorary mayor, national trade license, battle campaign, ganador, pirate, bounty hunter, pursuit production and skills. [2]
+fact Ivyro (US, capture 2022-12-24) gives Legendary Tycoon the conditions Merchant level 87, merchant fame 370K, bank deposit 800M and 40K contribution with all four East Asia nations, and the effect haggling up to 30% for the holder and a nearby mentee, plus the right to wear the Millionaire Suit. [3]
+fact A US player reports (2019-12-05) that Legendary Tycoon needs 800M in the bank at all times; below it the title becomes inactive until the deposit is back. [3]
+fact The JP wiki gives Fortune Maker a 30% maximum boost with apprentice effect, and its Legendary Tycoon row a different bonus in machine translation; US players note the two titles share the same effect. [2] [3]
+rule Each title companion holds the US client name and text, every effect and condition found with its source, who it applies to, and a Trade link line for each trade or bank owner its condition or effect touches.
+rule A title effect applies only while the title is selected and its keep conditions hold (for example the Legendary Tycoon deposit); it returns as soon as they hold again.
+rule The trade owner named in a Trade link line implements the effect; the title only switches it on.
+rule Sailing Era choice: every title is earned in play; none is sold.
+rule A title effect that names nearby apprentices applies to the holder's apprentices in the same fleet or port.
+data Title files = artifacts.c.titles/artifact.00810.shared.catalog.titles.resource-index.txt
+data JP titles without a US match = artifacts.c.titles/artifact.00810.shared.catalog.titles.jp-unmatched.txt
+data Equip and switch titles = artifacts.c.titles/artifact.00248.server.progression.equip-title.txt
+data US client source table = artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.title.english-client.txt
+data Coverage (2026-12-10) = 91 US titles | 55 with a JP wiki row | 1 with Ivyro conditions | 45 JP rows without a US name match | trade links: investment 5, honorary mayor 4, bank deposit 3, nanban 2, haggling 2, market prices 1
+data Build script = ../sailing-era-artifacts-as-txt.archieves/resources.tools/trade-step4/titles_build.py
+ref [1] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.title.english-client.txt | US client title table, records 0 to 91
+ref [2] resources.jp/wiki/Appellation.txt | JP wiki Appellation, snapshot 2026-11-26, section Title Type and the tables under it
+ref [3] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=88880581.txt | Ivyro US Legendary Tycoon, capture 2022-12-24, Required Conditions, Effect, comment 2019-12-05 (CABlakeC)
+test TitleCatalog_should_list_91_titles_when_us_client_table_is_loaded
+test TitleEffect_should_raise_haggle_cap_to_30_percent_when_legendary_tycoon_is_selected
+test TitleEffect_should_suspend_legendary_tycoon_when_deposit_falls_below_800_million
+test TitleEffect_should_restore_legendary_tycoon_when_deposit_returns_to_800_million
+test TitleEffect_should_apply_to_apprentice_when_effect_names_nearby_apprentices
+open 36 US titles have no condition in local sources; which US source lists them (Ivyro title pages beyond 88880581, the English wiki)?
+open 45 JP title rows do not match a US name; which are the same titles under another translation?
+open Is the JP Legendary Tycoon bonus (machine translated as a dodge rate) a translation error for the haggling bonus?
