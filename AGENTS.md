@@ -1,5 +1,7 @@
 # Sailing Era artifacts: rules
 
+Do not use subagents but codex when it available. Economy tokens. Don't eat it all on this project.
+
 Read `starting.point.txt` for context. These rules are strict. Exemplar group: `artifacts.c.skills/`.
 
 ## What an artifact is
