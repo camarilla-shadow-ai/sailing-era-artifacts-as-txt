@@ -2,23 +2,136 @@ title Nanban permit
 status undone
 depends server.trade.settle-cargo
 identity 00144 server.trade.nanban-permit
+term Gift points = value of goods offered to a city official for a nanban permit; 1,000 needed
+term Culture contribution = per-player points in one East Asian culture area (South China, Taiwan, Korea, Japan) that open more ports and specialty goods
+term Backstock = a nanban city's stock level of one goods category, shown as a percentage
+term Town status = the current situation of a nanban city (Normal, War, Plague, Drought, Flood Damage, Cold Damage, Recession, Boom, Build ship Special order, Festival)
+term Exchange value = the value the US guide gives a good brought into one culture area
 fact The English guide describes gifts to an East Asian city official to obtain a trade permit before exchange with a Nanban merchant. [1]
 fact The US official Nanban Trade Guide lists two useful items: New Nanban Permit Bill (item 1510014, effect Retrade Nanban Trade) makes nanban trade available again, and Nanban Purveyor Certificate (item 1510015, effect Increase Nanban Reward) triples the nanban reward. [2]
 fact US Ivyro marks both items $$$, sold for real money; player comments (2012-2015) say the certificate's best rate is 1:3 but can fall to 1:5 or 1:6, recession blocks it, and it stacks with Nanban Trade Preference and the matching trading skill. [2] [3]
 fact The US client describes Nanban Trade Bill as raising the exchange rate x1.5. [4]
+fact The US guide says the nanban permit is applied for at the City Official of Macau (South China), Tamsui (Taiwan), Pohang (Korea) or Nagasaki (Japan), needs 1,000 gift points, and depends on backstock and on whether the good is a local specialty. [5]
+fact The JP wiki says gifts are one goods type in one transaction, excess points above 1,000 are not refunded, the needed amount varies with town status and stock, and specialties from far East Asian areas need fewer units. [6]
+fact The US guide lists the culture contribution that opens each port and specialty good: from 0 for the first port to 40,000 for Chongqing, Busan and Edo, and 26,000 to 46,000 for the 13 specialty goods. [5]
+fact The JP wiki says trading goods of a low-stock category may raise culture contribution and high-stock categories may lower it. [6]
+fact The JP wiki says one trade exchanges goods of one category only, goods with a stock below 50 cannot be traded, each culture area has a base exchange rate, the rate depends on the stock of the good brought in and the good taken, and bringing goods the area already stocks gives a poor rate and may lower contribution. [6]
+fact The JP wiki says nanban trade cannot be repeated at once at the same city: the captain must dock elsewhere or sail until the city leaves the compass. [6]
+fact The JP wiki says a trading skill of the received good's type adds 2% amount per rank (rank 10 adds 20%) and the Nanban Trade bonus ship skill adds 20% (needs Management rank 10 and Sailing rank 3); a US player (2015) adds that both stack with the Purveyor Certificate and that fleet members can borrow the skill. [6] [7]
+fact The JP wiki says the October 2013 update removed the rate cut for many trades in one day and gave received goods a purchase price based on the goods brought in. [6]
+fact The US guide lists 10 town statuses, each with a merchant line and bonus categories, and three nearby areas per city that the status names. [5]
+fact The US backstock pages give each of the 13 cities a baseline backstock per category (24% to 74%) and a step per town status from -8 to +3; in Chongqing every step is negative except some in Recession, and a US player (2015) says Chongqing never reaches a 1:1 exchange. [8] [9]
+fact US players report that backstock refreshes every 12 minutes and town status every 2 hours (2012-10-26, 2014-01-13). [10]
+fact US players warn against trading in Recession (2012) and say the Purveyor Certificate cannot reach 1:1 in Recession (2013-08-12); one calls the 3-in-1-out exchange a nerf (2013-03-15). [11] [12]
+fact A US player received 696 points for 870 Sulphur from Kuching at Tamsui in Normal status (2012-10-25). [13]
+fact The US Market Rates pages give the sale price of 93 East Asia goods in 24 regions (error within 1,000) with high-price marks; the 2026 capture equals the 2012 capture, so the values predate the 2nd Age. [14]
+fact In the US guide most East Asia goods top out at about 48,000 to 53,000 in their marked regions; 10 of the 13 specialties top out at 46,000 to 61,000 and Orange Daylily, Korean Black Raspberry and Korean Cactus at about 40,000 to 41,000, while all 13 sell for 2,500 to 9,300 in most regions. [14]
+fact The JP wiki gives sale tiers at a 100% allied port of about 43,000, 38,000 and 28,000 after the 2nd Age (60,000, 50,000 and 40,000 before); US players reported 43,000 to 46,900 in 2017 against 58,960 to 60,368 in the US guide, a ratio of 0.71 to 0.79. [6] [15]
+fact Sake, Andong Soju, Taiwan Mijiu and Wild Boar sell for 0 in Turkey, the Near East, North Africa, Arabia, Persia, India and Southeast Asia in the US guide; the JP wiki says 0 in the Islamic region. [14] [6]
+fact The US Short distance pages list an exchange value for goods brought into each culture area, ranked within each category, with a local specialty bonus for goods from nearby regions such as India and Indo-China. [16]
+fact The JP wiki says stock can be checked with the Accounts skill from a trade merchant in East Asian cities and at Manila, Jakarta, Calicut and Lop Buri. [6]
 rule At an eligible official offer an owned gift bundle meeting that city's requirement. Consume the bundle and issue that city's permit once. At its merchant trade eligible foreign specialty cargo for the offered local bundle only with a current quote and that permit.
 rule Sailing Era choice (designer decision 2026-12-10): there is no cash shop. Nanban Purveyor Certificate (x3 reward), Nanban Trade Bill (x1.5 exchange rate) and New Nanban Permit Bill (trade again at the same merchant without visiting another port) are quest rewards; each use consumes one item.
+rule Sailing Era choice (friendly): the permit screen shows the gift points of the offered goods and takes only the units needed to reach 1,000.
+rule A permit opens the first port of its culture area; more ports and specialty goods open when the captain's contribution in that area reaches the US thresholds above.
+rule Sailing Era choice: each nanban city keeps a backstock per category starting at the US baseline; every 12 minutes it moves by the US step of the current town status in percentage points, within 0% to 100%.
+rule Sailing Era choice: town status is redrawn every 2 hours per city; the merchant line hints the next status, as in the US guide.
+rule One exchange takes one category and at least 50 units; the received amount grows with the backstock of the category taken, the exchange value of the goods brought and any status bonus; constants are set in the model rules.
+rule After an exchange the captain must dock at another port or leave the city's sea area before trading there again, unless a New Nanban Permit Bill is used.
+rule Sailing Era choice: received amount bonuses add: +2% per rank of the best matching trading skill in the fleet, +20% for the Nanban Trade Preference ship skill.
+rule Received goods carry a purchase price equal to the purchase price of the goods brought in, spread over the units received; there is no daily trade count penalty.
+rule Sailing Era choice (friendly): East Asia goods sell at 0.8 of the US guide 2012 region price (the mild end of the reported 20-30% cut); the 2012 values stay as history.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 22
 data Title touching this = Fortune Maker | artifacts.c.titles/artifact.00810.shared.catalog.titles.fortune-maker.txt
 data Title touching this = Legendary Tycoon | artifacts.c.titles/artifact.00810.shared.catalog.titles.legendary-tycoon.txt
+data Culture contribution = South China | Macau (port) | 0
+data Culture contribution = South China | Quanzhou (port) | 10,000
+data Culture contribution = South China | Hangzhou (port) | 20,000
+data Culture contribution = South China | Yuntaishan (port) | 30,000
+data Culture contribution = South China | Luo Han Guo (specialty) | 31,000
+data Culture contribution = South China | Wuxu Porcelain (specialty) | 33,000
+data Culture contribution = South China | Gumo Ink (specialty) | 37,000
+data Culture contribution = South China | Huzhou Brush (specialty) | 40,000
+data Culture contribution = South China | Chongqing (port) | 40,000
+data Culture contribution = South China | Mianzhu nian hua (specialty) | 44,000
+data Culture contribution = Taiwan | Tamsui (port) | 0
+data Culture contribution = Taiwan | Anping (port) | 20,000
+data Culture contribution = Taiwan | Orange Daylily (specialty) | 26,000
+data Culture contribution = Taiwan | Water Caltrop (specialty) | 46,000
+data Culture contribution = Korea | Pohang (port) | 0
+data Culture contribution = Korea | Hanyang (port) | 5,000
+data Culture contribution = Korea | Yangju Chestnut (specialty) | 32,000
+data Culture contribution = Korea | Korean Black Raspberry (specialty) | 37,000
+data Culture contribution = Korea | Busan (port) | 40,000
+data Culture contribution = Korea | Korean Cactus (specialty) | 43,000
+data Culture contribution = Japan | Nagasaki (port) | 0
+data Culture contribution = Japan | Sakai (port) | 5,000
+data Culture contribution = Japan | Soft Rush (specialty) | 34,000
+data Culture contribution = Japan | Edo (port) | 40,000
+data Culture contribution = Japan | Paper lantern (specialty) | 43,000
+data Culture contribution = Japan | Saori (specialty) | 45,000
+data Town status bonus = Normal | none
+data Town status bonus = War | Medicine, Fibres, Arms
+data Town status bonus = Plague | Foodstuffs, Livestock, Luxury Goods
+data Town status bonus = Drought | Dyes, Fragrances, Spices
+data Town status bonus = Flood Damage | Precious Metals, Arms, Firearms
+data Town status bonus = Cold Damage | Foodstuffs, Seasonings, Luxury Goods
+data Town status bonus = Recession | none
+data Town status bonus = Boom | all categories
+data Town status bonus = Build ship Special order | Fibres, Fabrics, Wares
+data Town status bonus = Festival | Alcohol, Foodstuffs, Luxury Goods
+data City backstock = Anping | artifacts.h.trade/artifact.00144.server.trade.nanban-permit.anping.txt
+data City backstock = Busan | artifacts.h.trade/artifact.00144.server.trade.nanban-permit.busan.txt
+data City backstock = Chongqing | artifacts.h.trade/artifact.00144.server.trade.nanban-permit.chongqing.txt
+data City backstock = Edo | artifacts.h.trade/artifact.00144.server.trade.nanban-permit.edo.txt
+data City backstock = Hangzhou | artifacts.h.trade/artifact.00144.server.trade.nanban-permit.hangzhou.txt
+data City backstock = Hanyang | artifacts.h.trade/artifact.00144.server.trade.nanban-permit.hanyang.txt
+data City backstock = Macau | artifacts.h.trade/artifact.00144.server.trade.nanban-permit.macau.txt
+data City backstock = Nagasaki | artifacts.h.trade/artifact.00144.server.trade.nanban-permit.nagasaki.txt
+data City backstock = Pohang | artifacts.h.trade/artifact.00144.server.trade.nanban-permit.pohang.txt
+data City backstock = Quanzhou | artifacts.h.trade/artifact.00144.server.trade.nanban-permit.quanzhou.txt
+data City backstock = Sakai | artifacts.h.trade/artifact.00144.server.trade.nanban-permit.sakai.txt
+data City backstock = Tamsui | artifacts.h.trade/artifact.00144.server.trade.nanban-permit.tamsui.txt
+data City backstock = Yuntaishan | artifacts.h.trade/artifact.00144.server.trade.nanban-permit.yuntaishan.txt
+data East Asia sale prices = block "US nanban sale prices (Ivyro official guide, 2012 values)" in 93 East Asia goods files of artifacts.d.trade-goods.*.nanban
+data Nanban exchange values = block "US nanban exchange value (Ivyro official guide)" in 258 goods files of artifacts.d.trade-goods*
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 22
 ref [2] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000040.txt | US Nanban Trade Official Guide, section 6 Useful Items (lines 214-220) and comments lines 694-705, 864-900
 ref [3] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=01510015.txt | US Ivyro item page $$$Nanban Purveyor Certificate; id=01510014 for $$$New Nanban Permit Bill
 ref [4] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.nanban-trade-bill.txt | Named English client item records, Description
+ref [5] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000040.txt | US Nanban Trade Official Guide, sections 2 Permit, 3 Culture Area Contribution Rate, 4 Town Status (lines 41-119)
+ref [6] resources.jp/wiki/NanbanTrade.txt | JP wiki NanbanTrade, snapshot 2026-11-26, sections Gifts, Cultural Zone Contribution, Nanban Trade, Trade goods, Stock
+ref [7] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000040.txt | comment by H.-Gazi 11-16-2015 (lines 868-872)
+ref [8] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=85000032.txt | US guide Korea Backstock, capture 2012-11-11; Japan, South China, Taiwan at ids 85000033-35
+ref [9] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000040.txt | comments 11-22-2015 to 11-24-2015 (lines 900-919)
+ref [10] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000040.txt | comment by DB 10-26-2012 (lines 291-294) and reply 01-13-2014 (lines 771-774)
+ref [11] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000040.txt | comments 10-24-2012 (line 272) and 08-12-2013 (lines 696-704)
+ref [12] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000040.txt | comment 03-15-2013 (lines 584-586)
+ref [13] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000040.txt | comment 10-25-2012 (line 287)
+ref [14] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000036.txt | US guide Korea Market Rates, capture 2026-01-30, compared with uwodbmirror capture 2012-11-11; Japan, South China, Taiwan at ids 85000037-39
+ref [15] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600671.txt | Ivyro Saori, comment by H.-Gazi 06-24-2017; same on 01600672, 01600673, 01600758
+ref [16] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=1.id=85000041.txt | US guide Korea Short distance, category pages chp=1-20, capture 2012-11-11; Japan, South China, Taiwan at ids 85000042-44
 test NanbanPermit_should_grant_local_permit_when_qualifying_gift_is_present
 test NanbanPermit_should_reject_exchange_when_permit_is_for_another_city
 test NanbanPermit_should_exchange_goods_when_local_permit_and_quote_match
 test NanbanPermit_should_triple_reward_when_purveyor_certificate_is_used
 test NanbanPermit_should_allow_second_trade_at_same_merchant_when_new_permit_bill_is_used
 test NanbanPermit_should_refuse_second_trade_at_same_merchant_when_no_permit_bill_is_used
+test NanbanPermit_should_refuse_permit_when_gift_points_are_999
+test NanbanPermit_should_grant_permit_when_gift_points_reach_1000
+test NanbanPermit_should_keep_quanzhou_closed_when_south_china_contribution_is_9999
+test NanbanPermit_should_open_quanzhou_when_south_china_contribution_reaches_10000
+test NanbanPermit_should_refuse_exchange_when_49_units_are_offered
+test NanbanPermit_should_accept_exchange_when_50_units_are_offered
+test NanbanPermit_should_refuse_exchange_when_categories_differ
+test NanbanPermit_should_move_backstock_by_status_step_when_12_minutes_pass
+test NanbanPermit_should_redraw_town_status_when_2_hours_pass
+test NanbanPermit_should_add_20_percent_when_fleet_has_rank_10_matching_trading_skill
+test NanbanPermit_should_carry_purchase_price_when_goods_are_received
+test NanbanPermit_should_sell_at_80_percent_of_guide_price_when_east_asia_good_is_sold
 open Which quests give the Nanban Purveyor Certificate, Nanban Trade Bill and New Nanban Permit Bill, how many, and how often? Decide in the quests group; tune the nanban model so trading works with and without them.
+open What formula turns backstock, exchange value and town status into the received amount? No US or JP source gives it; the model rules of step 6b set it.
+open Does the 50-unit minimum apply to the goods the captain offers or to the city stock? The JP text is ambiguous.
+open Is one backstock arrow step one percentage point per 12-minute refresh, or something else?
+open Were the 696 points for 870 Sulphur gift points or culture contribution?
+open Is 0.8 the right post-2nd Age sale factor? No US official table after 2012 was found; reports give 0.71 to 0.79.

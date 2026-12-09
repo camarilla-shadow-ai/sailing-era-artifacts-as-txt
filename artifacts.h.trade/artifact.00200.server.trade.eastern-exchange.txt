@@ -3,7 +3,16 @@ status undone
 depends server.travel.caravan-leg
 identity 00200 server.trade.eastern-exchange
 fact In Xian the eastern merchant exchanges East Asian goods for selected products and credits land trade contribution. [1]
+fact The JP wiki says the Eastern Trade Merchant at the left end of Xi'an exchanges East Asian goods for Eastern special goods that sell for more, and each exchange grants land trade contribution. [2]
+fact The JP wiki says an exchange is better when the goods brought are low in Xi'an stock and the goods taken are high; the Accounts skill shows stock, and stock changes with deliveries and on a regular cycle. [2]
+fact The JP wiki says the merchant needs a caravan rank and East Asian culture contribution above set levels (values not given). [2]
+fact The JP wiki says exchanges are home world only, exclude goods on the Bazaar, take one category, need at least 50 units, cannot repeat until the captain visits another town (not Yuntaishan) and returns, and are limited to 5 per day. [2]
+fact The JP table gives sale values of 20 Eastern special goods at a 100% allied port in 22 regions: 17 reach 72,800 to 78,450 in one to four regions and sell for about 46,000 to 60,000 elsewhere in Europe; Premium Gumo Ink reaches 86,555; Premium Yangzhou Chestnut (65,052) and Premium Luo Han Guo (46,500) sell for about 22,000 elsewhere; Premium Shaoxing Wine sells for 0 in 8 regions. [3]
 rule At Xian quote a stock-sensitive exchange between eligible classes. On confirmation revalidate both stocks and the offered cargo, then post received units, city stocks and contribution together. Refresh an obsolete quote.
+rule One Xi'an exchange takes one category of East Asian goods and at least 50 units from the captain's hold, not from the Bazaar.
+rule After an exchange the captain must dock at another town other than Yuntaishan before the next exchange at Xi'an.
+rule Sailing Era choice: at most 5 Xi'an exchanges per captain per day, counted from 00:00 server time.
+rule Sailing Era choice: Eastern special goods use the JP sale values per region until US values are found; the values sit in each goods file.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/EasternTrade.txt / page.title=EasternTrade, #e4747883
 data Begin = Japanese wiki / EasternTrade  |  Records 8
@@ -39,6 +48,18 @@ data Xi'an, the eastern merchant(The left end of the city map)
 data #table_edit(EasternTrade/table1)
 data >Direct editing>EasternTrade/table1 (If you only want to update the price, please click on the edit button at the right end. Never worry about breaking the table. )~
 data End = Japanese wiki / EasternTrade
+data Sale values = block "JP Eastern special good sale values (JP wiki)" in the 20 Premium goods files of artifacts.d.trade-goods.*.nanban
 ref [1] artifacts.h.trade/artifact.00200.server.trade.eastern-exchange.txt | Japanese wiki / EasternTrade / page.title=EasternTrade, #e4747883
+ref [2] resources.jp/wiki/EasternTrade.txt | JP wiki EasternTrade, snapshot 2026-11-26, sections Overview, Check Inventory, Prerequisites, Condition
+ref [3] resources.jp/wiki/EasternTrade__table1.txt | JP wiki EasternTrade/table1, snapshot 2026-11-26, List of Eastern Special Goods (20 rows)
 test EasternExchange_should_grant_contribution_when_exchange_settles
 test EasternExchange_should_preserve_cargo_when_stock_quote_is_stale
+test EasternExchange_should_refuse_exchange_when_49_units_are_offered
+test EasternExchange_should_accept_exchange_when_50_units_are_offered
+test EasternExchange_should_refuse_second_exchange_when_no_other_town_was_visited
+test EasternExchange_should_refuse_second_exchange_when_only_yuntaishan_was_visited
+test EasternExchange_should_allow_fifth_exchange_when_four_were_made_today
+test EasternExchange_should_refuse_sixth_exchange_when_five_were_made_today
+open What caravan rank and East Asian contribution open the Xi'an merchant?
+open No US source for Xi'an exchange or Eastern special good prices was found; are US values lower like the 2nd Age nanban cut?
+open How does Xi'an stock set the received amount? Same open as the nanban exchange formula (server.trade.nanban-permit).

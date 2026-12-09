@@ -2,9 +2,38 @@ title Rare goods
 status undone
 depends server.trade.market-quote
 identity 00205 server.trade.rare-goods
+term Rare price level = one of five sale levels of a rare trade good: Spike, High, Medium, Low, Bottom (US names; JP Surge, High Price, Mid-value, Low Price, Low-value)
+term Rotation = the change of the set of rare trade goods in one world
 fact The guide gives clues to the current rare trade good at markets and reports higher profits when it is sold. [1]
+fact The English wiki says rare trade goods came with Order of the Prince Chapter 2; the Market Keeper gives the description of one current rare good, all keepers of one culture sphere give the same, ten goods are rare per cycle, and a good is not rare in a town that sells it or is too close to its source. [2]
+fact The English wiki says the rare sale price updates every 10 minutes, a large sale can drop it within 1 minute, it falls as more captains sell and otherwise rises to the top of High, then plummets or goes into Spike; the sale screen shows the good in blue with its level and a trend arrow. [2]
+fact The JP wiki says the price changes every 10 minutes on the minute, a sale is cancelled if the price changes while the sale screen is open, and in Surge or High a large sale can turn the arrow down and drop the price to Low-value at the next change. [3]
+fact The JP wiki says the rare goods change every 7 to 9 days, a good not sold even once since the last change stays rare, a world message announces the change 1 hour before, and since 2020-03-31 shop goods can be rare and goods sold too close to their source cannot. [3]
+fact The JP 2026 rotation table records 82 changes in two worlds with intervals of 8 days (37 times), 9 days (24) and 7 days (19); each change names one good for each of 10 groups of culture spheres. [4]
+fact The English wiki RTG/Prices page gives Seville sale prices for 43 rare goods in five bands, for example Herb Oil 55,500, 30,000-15,000, 10,300-2,660, 2,320-1,490 and 1,400-828; the bands match the five levels in order (provisional, the table header is not in the local copy). [5]
 rule Select a good and eligibility region for each configured market period. Show clues before identification. Apply its rarity bonus only to qualifying sell quotes before expiry and store the period on the receipt.
+rule Sailing Era choice: each world draws 10 rare goods, one per group of culture spheres, every 8 days plus or minus 1 day at a random hour; a world message warns 1 hour before; a good not sold since the last draw stays rare.
+rule A good is never rare at a port that sells it or within its source region; the Market Keeper hint gives the description of the rare good of the port's group.
+rule Sailing Era choice: the rare price level moves every 10 minutes on the minute; it rises one level per tick while fewer than 100 units were sold in the world in that tick and falls one level per 100 units sold; after 3 ticks at High it goes to Spike or Bottom with equal chance.
+rule Sailing Era choice: the price within a level is drawn from the US Seville band of that level, scaled by the port's distance from the source.
+rule Sailing Era choice (friendly): if the level changes while the sale screen is open, the sale is not lost; the new quote is shown for confirmation.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 33
+data Rotation register = artifacts.h.trade/artifact.00205.server.trade.rare-goods.rotation-2026.txt
+data Rare price bands = block "US rare trade good prices (English wiki)" in 43 goods files of artifacts.d.trade-goods*
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 33
+ref [2] resources.fandom/pages/Rare-Trade-Goods.txt | English wiki Rare Trade Goods, revision 122708 (2026-07-01), paragraphs Selling price, Market Update, Area
+ref [3] resources.jp/wiki/TradeItem__Rare.txt | JP wiki TradeItem/Rare, snapshot 2026-11-26, sections Price Fluctuation, How to Read the Sell Price, Rare Trade Goods History
+ref [4] resources.jp/wiki/TradeItem__Rare__2026.txt | JP wiki TradeItem/Rare/2026, snapshot 2026-11-26, table Market Rates Information for 2026 (82 rows)
+ref [5] resources.fandom/pages/RTG__Prices.txt | English wiki RTG/Prices, revision 123218 (2026-09-23), all sections, prices checked in Seville
 test RareGoods_should_raise_sell_price_when_rare_good_and_period_match
 test RareGoods_should_preserve_base_price_when_period_ends
+test RareGoods_should_keep_set_when_7_days_have_passed_and_draw_is_set_for_day_8
+test RareGoods_should_draw_new_set_when_rotation_time_arrives
+test RareGoods_should_keep_good_rare_when_none_was_sold_since_last_draw
+test RareGoods_should_not_mark_good_rare_when_port_sells_it
+test RareGoods_should_rise_one_level_when_99_units_sell_in_a_tick
+test RareGoods_should_fall_one_level_when_100_units_sell_in_a_tick
+test RareGoods_should_show_new_quote_when_level_changes_while_sale_screen_is_open
+open What are the exact rules for the level moves (units per step, how long High lasts, chance of Spike)? Sources give only the behaviour.
+open What does "too close to its source" mean in distance or regions?
+open No US rotation history was found; only the JP 2026 and 2018-2025 tables exist locally.
