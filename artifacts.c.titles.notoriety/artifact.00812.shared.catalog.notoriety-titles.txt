@@ -1,0 +1,46 @@
+title Pirate and bounty hunter titles: ranks, effects and nicknames
+status undone
+depends server.progression.equip-title, server.progression.notoriety
+identity 00812 shared.catalog.notoriety-titles
+term Notoriety title = one of 10 titles in the separate client table pirate_title (IDs 201 to 210); 5 for pirates, 5 for bounty hunters
+term Title rank = the level of a notoriety title; its effect and the nickname words it unlocks grow with rank
+term Infamy = the pirate score; Valor = the bounty hunter score (JP wiki terms, machine translated; the US client says Notoriety and Honor)
+fact The US English client pirate_title table holds 10 records: 201 Toradore, 202 Duellist, 203 Invador, 204 Plunderore, 205 Suppressore for pirates and 206 Exilio, 207 Almirante, 208 Pacifista, 209 Campeon, 210 Sancion for bounty hunters. [1]
+fact The client texts give each title one effect: ship speed up but turn speed down (201, 206); Notoriety or Honor gain in PvP up but decay faster (202, 207); plunder rate against sea pirates up (203, 208); the opponent cannot leave the battle area, longer at higher rank (204, 209); water state changes more often (205, 210). [1]
+fact The pirate effects apply in battles against bounty hunters; the bounty hunter effects apply against pirates and Wanted targets. [1]
+fact Every client text says the effect improves with higher ranks. [1]
+fact Ivyro (US) lists the same 10 titles with IDs 88885201 to 88885210; its 203 Invador text says the Notoriety gain rate against bounty hunters rises, unlike the client text (plunder rate), and it notes some entries were not yet applied on the US service. [2]
+fact The JP wiki lists the 10 titles under Pirate and Bounty Hunter with the same effects and the note From Gran Atlas; it gives no condition for holding them. [3]
+fact The JP wiki says holding a pirate title lets the captain choose a nickname, and bounty hunters could show a nickname from 2013-12-03. [3]
+fact The JP wiki pairs each title rank with three nickname first words and three second words, for example Toradore R1 Great, Creepy, Dark with Chicken, Lying, Hell. [3]
+fact The US client nickname tables code these words with group byte 04 (pirate) and 05 (bounty hunter) and one bit each; in record order each 3 words are one bit, and 15 bits per group give 5 titles with 3 ranks each (Toradore R1 = records 1 to 3, R2 = 4 to 6, R3 = 7 to 9; Exilio R1 = records 46 to 48). [4] [3]
+fact The JP status page says Infamy rises by defeating some PCs or same-nation NPCs, shows PIRATES or WANTED from 1000, decays by 4 to 1 point per day by band, and Valor rises by fighting Wanted players and turns the name blue past a threshold. [5]
+fact The equippable title table (00810) holds two related titles outside this table: 11 Cassador (defeated many pirates) and 26 Cranio Espada (pirates, switched only at Pirate Island). [6]
+rule A captain can hold a pirate title only while marked as a pirate and a bounty hunter title only while marked as a bounty hunter (notoriety 00367).
+rule A notoriety title has ranks 1, 2 and 3; each rank unlocks its three first words and three second words for the nickname (00427) and raises the title effect.
+rule The effect applies only in the battle kind its text names and only while the title is selected (00248).
+rule Sailing Era choice: until the open below is decided, rank 1, 2 and 3 are reached at pirate Notoriety or bounty hunter Honor of 1000, 3000 and 6000, and a rank is lost when the score falls below it.
+rule Sailing Era choice: nickname words already claimed stay with the captain after the rank is lost, as the JP wiki says for nicknames that are not time-limited.
+data Title records = artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.english-client.txt
+data Nickname word codes = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-prefix.txt | artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-suffix.txt
+data Rank to nickname records = pirate group 04 records 1 to 45 | bounty hunter group 05 records 46 to 90 | i = record - first record of the group; title = i div 9 (0 Toradore or Exilio ... 4 Suppressore or Sancion), rank = (i div 3) mod 3 + 1
+data Linked owners = artifacts.c.characters/artifact.00367.server.progression.notoriety.txt | artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.txt | artifacts.c.titles/artifact.00810.shared.catalog.titles.txt
+ref [1] artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.english-client.txt | US client pirate_title table (text/4), records 201 to 210
+ref [2] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.chp=71.id=172.txt | Ivyro US Wanted/Bounty Hunter list, capture 2026-03-02, ids 88885201 to 88885210
+ref [3] resources.jp/wiki/Appellation.txt | JP wiki Appellation, snapshot 2026-11-26, sections Pirate, Bounty Hunter, Pirate Title, Bounty Hunter Title
+ref [4] artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-prefix.txt | US client title_prefix records 1 to 90, code field
+ref [5] resources.jp/wiki/Status.txt | JP wiki Status, snapshot 2026-11-26, Pirate War Faction, Infamy and Valor lines
+ref [6] artifacts.c.titles/artifact.00810.shared.catalog.titles.english-client.txt | US client title table, records 11 and 26
+test NotorietyTitles_should_list_5_pirate_and_5_bounty_hunter_titles_when_table_is_loaded
+test NotorietyTitles_should_refuse_pirate_title_when_captain_is_not_a_pirate
+test NotorietyTitles_should_stay_unranked_when_notoriety_is_999
+test NotorietyTitles_should_reach_rank_1_when_notoriety_is_1000
+test NotorietyTitles_should_stay_rank_2_when_notoriety_is_5999
+test NotorietyTitles_should_reach_rank_3_when_notoriety_is_6000
+test NotorietyTitles_should_apply_toradore_speed_only_when_battle_is_against_bounty_hunter
+test NotorietyTitles_should_unlock_great_creepy_dark_when_toradore_reaches_rank_1
+test NotorietyTitles_should_keep_claimed_nickname_when_rank_is_lost
+open What score or deed raised a notoriety title from rank 1 to 2 to 3 in UWO (Infamy, Valor, PvP wins), and what was needed to hold one at all?
+open What were the effect sizes per rank (speed, turn penalty, gain rate, plunder rate, lock duration, water change rate)?
+open Is Invador's effect the plunder rate (US client) or a Notoriety gain rate (Ivyro US)?
+open Which name colours did UWO show for pirates, Wanted and bounty hunters, and at which scores (the JP wiki says only that Valor turns the name blue past a threshold)?

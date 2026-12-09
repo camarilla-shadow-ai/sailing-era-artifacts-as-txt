@@ -1,0 +1,39 @@
+title Stage titles: account stages and their bonuses
+status undone
+depends none
+identity 00811 shared.catalog.stage-titles
+term Stage = an account milestone reached after a number of cumulative valid account days; each stage has a name and a fixed bonus
+term Stage title = the stage name shown in account information; it is not selected like an equippable title (00810)
+fact The US English client stage_title table holds 16 records, 1 Deck Swabber to 16 Legend, each with a name, a bonus text and one 16-bit little-endian value. [1]
+fact The 16 client values read as 30, 60, 90, 180, 270, 360, 540, 720, 900, 1080, 1260, 1440, 1620, 1800, 1980 and 2160. [1]
+fact The JP wiki Stage Bonus list gives the same 16 thresholds in cumulative valid days of a paid (Product Version) account and the same bonuses in the same order. [2]
+fact The JP wiki says stage bonuses stack, a higher stage never removes a lower one, stages are kept when the account lapses and resume when it is reactivated. [2]
+fact The JP wiki says days added by play tickets or serial numbers count, bonuses started 2013-12-03 and days count from extensions made after 2013-09-11. [2]
+fact The JP wiki says enabled stage bonuses are shown in Account Information in the system command. [2]
+fact Conflict: the JP wiki names stages 3, 5 and 7 Silver, Gold and Platinum (machine translated); the US client names them Captain's Shoe Shiner, Star Charter and Watchkeeper. [1] [2]
+fact Conflict: the JP wiki adds Shared Storage (Special) at 90 days and one Ship Inventory Expansion item at 360 and at 720 days; the US client texts do not mention them. [1] [2]
+fact Conflict: the US English wiki says the Deck Swabber milestone is reached by sailing 5 million kilometres, not by account days. [3]
+rule A captain's stage is the highest stage whose threshold is less than or equal to the captain's counted days; every bonus of that stage and all lower stages is active.
+rule A stage once reached is never lost; a counted day is never removed.
+rule Sailing Era choice: no stage is reached through paid account time; paid time does not exist (no cash shop).
+rule Sailing Era choice: the four skill slot bonuses (stages 9, 10, 15, 16) are not granted by stages; skill capacity follows 00702, which already replaces them with gameplay grants.
+rule Sailing Era choice: until the open below is decided, a stage counts days on which the captain played (at least one login on that server day), using the 16 historical thresholds.
+rule Each bonus is applied by the owner of the system it changes; the stage only switches it on (bank interest 00141, skill slots 00702).
+data Stage records = artifacts.c.titles.stage/artifact.00811.shared.catalog.stage-titles.english-client.txt
+data Bonus kinds = bank interest x10 cap 50,000 | check and tow permit fee -50% | guild quest consumable reward x2 | aide EXP +50% | European city talk without language skill | +1 dock mooring slot | tow permits returned except 1 | +1 each quarters storage | +1 skill slot (x4) | archive and quest language waiver for 6 nations | Aide Bazaar 48 h and traits 40+ | aide trust 50, land attack and defense +30, Aide Bazaar 60 h | auto navigation bonus speed | skill book storage days 25% of rank, minimum 1 | skill Vigour cost -4, minimum 1
+data Linked owners = artifacts.h.banking/artifact.00141.server.bank.interest-payment.txt | artifacts.c.skills/artifact.00702.server.progression.skill-slot-capacity.txt
+ref [1] artifacts.c.titles.stage/artifact.00811.shared.catalog.stage-titles.english-client.txt | US client stage_title table (text/4), records 1 to 16, name, text, remaining field
+ref [2] resources.jp/wiki/Privilege.txt | JP wiki Privilege, snapshot 2026-11-26, section Stage Bonus and Stage Bonus List
+ref [3] resources.fandom/pages/Player-Inventory-and-Storage.txt | EN wiki page id=37347 revision 123049, section Bank
+test StageTitles_should_list_16_stages_when_us_client_table_is_loaded
+test StageTitles_should_stay_at_stage_0_when_counted_days_are_29
+test StageTitles_should_reach_deck_swabber_when_counted_days_are_30
+test StageTitles_should_stay_at_wind_master_when_counted_days_are_2159
+test StageTitles_should_reach_legend_when_counted_days_are_2160
+test StageTitles_should_keep_lower_stage_bonuses_when_higher_stage_is_reached
+test StageTitles_should_keep_stage_when_captain_is_away_for_a_year
+test StageTitles_should_not_add_skill_slot_when_quartermaster_is_reached
+test StageTitles_should_count_one_day_when_captain_logs_in_twice_on_the_same_day
+open Should Sailing Era keep stages at all, and count played days, sailed distance (the US wiki 5 million km for Deck Swabber) or another play measure?
+open Which stage, if any, gave the US edition its Shared Storage (Special) and Ship Inventory Expansion items, as the JP edition did at 90, 360 and 720 days?
+open What distance thresholds, if any, did the US edition use for stages 2 to 16?

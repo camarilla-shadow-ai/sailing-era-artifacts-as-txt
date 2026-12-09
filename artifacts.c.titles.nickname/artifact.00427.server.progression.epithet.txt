@@ -1,0 +1,46 @@
+title Epithet: nickname words and how they unlock
+status undone
+depends server.progression.equip-title
+identity 00427 server.progression.epithet
+term Nickname = a two-part name shown with the captain: one first word (title_prefix) and one second word (title_suffix)
+term Unlock group = the client code shared by the words one deed unlocks; group byte plus one bit
+fact The US English client has two nickname tables, title_prefix and title_suffix, with 271 records each, IDs 1 to 271; record N of both tables carries the same code. [1] [2]
+fact Each code is a group byte 04 to 08 followed by one 4-byte bit; 82 distinct codes exist. [1] [3]
+fact Group 04 (records 1 to 45) and 05 (46 to 90) are the pirate and bounty hunter titles, 3 words per rank, 3 ranks, 5 titles each (00812). [3] [4]
+fact Group 06 holds deeds and events (new celestial body, Epic Sea Feud MVP, Discovery Academy top finisher, Trendsetter, Imperial Election, Honorary Mayor, Gold Rush, Labyrinth, Railway top investor, Epic Pirate Feud winning side) and the Nickname Issuing Documents. [3] [5]
+fact Group 07 holds the records of Seven Wonders chapters and similar history themes (Ancient Egypt, Colossus, Olympic Games, Babylon ...). [3] [5]
+fact Group 08 holds 20 single-word pairs; the first 18 follow the JP list of discovery categories, unlocked by finding all discoveries of that category (from the 2023-09-19 update). [3] [5]
+fact The JP wiki says a claimed nickname stays when the eligibility is lost, except a nickname combined with a time-limited title, which is removed. [5]
+fact The JP wiki says the nickname is changed in Character Information, Title List, Nickname Change. [6]
+fact The JP wiki says pirates could first claim nicknames, bounty hunters from 2013-12-03, celestial discoverers from 2014-04-01, and six more deeds from 2017-04-04. [5] [6]
+fact The JP wiki says Nickname Issuing Documents (No.1 to No.5) were items traded for Navigation Coins, some for a limited time. [5]
+fact The guide lists new celestial discovery and named competition distinctions among routes to an epithet. [5]
+rule A captain may choose any first word and any second word from the unlock groups the captain has earned; the two need not come from the same group.
+rule An unlock group is earned once by its deed and is kept after the deed's status ends, except a group tied to a time-limited title, which is removed when that title expires.
+rule The chosen nickname is saved with the captain and shown in character information and over the captain's head.
+rule Sailing Era choice: Nickname Issuing Documents are earned in play (quest or event reward), never sold.
+rule Sailing Era choice: we write our own nickname words; the client words stay as evidence and as the count of words per group.
+data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
+data First words = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-prefix.txt
+data Second words = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-suffix.txt
+data Unlock groups = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.nickname-groups.txt
+data JP source notes = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.nickname-source-notes.txt
+data Linked owners = artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.txt | artifacts.c.titles/artifact.00810.shared.catalog.titles.txt
+ref [1] artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-prefix.txt | US client title_prefix (text/4), records 1 to 271, code field
+ref [2] artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-suffix.txt | US client title_suffix (text/4), records 1 to 271, code field
+ref [3] artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.nickname-groups.txt | codes decoded from [1] and [2], matched to JP rows by shared words
+ref [4] artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.txt | rank to nickname records
+ref [5] resources.jp/wiki/Nickname.txt | JP wiki Nickname, snapshot 2026-11-26, all sections
+ref [6] resources.jp/wiki/Appellation.txt | JP wiki Appellation, snapshot 2026-11-26, section Nickname
+test Epithet_should_offer_epithet_when_celestial_distinction_is_earned
+test Epithet_should_clear_timed_combination_when_title_expires
+test Epithet_should_list_271_first_and_271_second_words_when_tables_are_loaded
+test Epithet_should_allow_words_from_two_groups_when_both_are_earned
+test Epithet_should_refuse_word_when_its_group_is_not_earned
+test Epithet_should_keep_group_when_pirate_status_ends
+test Epithet_should_unlock_plant_group_when_last_plant_discovery_is_found
+open Which deed unlocks group 06 code 0600000020 (Battle-Scarred, Steady, Outstanding / Undercover Agent, Operative, Skill Holder)?
+open Which discovery categories, if any, unlock the last two group 08 codes (Bewitching / The Magician, Omniscient / Philosopher)?
+open Are the five provisional group matches in the unlock group file right (0608 Trendsetter, 0620 Honorary Mayor, 0600000001 Document No.5, 0701 Ancient Egypt, 0704 Study of Numbers)?
+open Did the US edition have all 82 groups, and when did each go live there?
+open What colour or glow, if any, did UWO give a nickname or title in the name display?

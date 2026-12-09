@@ -3,18 +3,16 @@ status undone
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00323 shared.catalog.personal-effects
 fact The US English client tarot_card table contains 22 records. [1]
-rule Resolve a selected social action, title component or timed benefit by its own source key. Return its verified trigger, display name and scope.
+rule Resolve a selected social action or timed benefit by its own source key. Return its verified trigger, display name and scope.
 rule The Lovers is a tarot effect and stand is an emote. Reusing an integer in both catalogs cannot start an effect when the emote plays.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = tarot_card.jsonl / English block 4, tarot_card, all rows, native key at array offset 0, 22 records, native IDs 1 to 22
 data Evidence 2 = daily_dialogue.jsonl / English block 4, daily_dialogue, all rows, native key at array offset 0, 82 records, native IDs 1 to 229
 data Evidence 3 = action_emotion.jsonl / English block 4, action_emotion, all rows, native key at array offset 0, 27 records, native IDs 1 to 124
-data Evidence 4 = title_prefix.jsonl / English block 4, title_prefix, all rows, native key at array offset 0, 271 records, native IDs 1 to 271
-data Evidence 5 = title_suffix.jsonl / English block 4, title_suffix, all rows, native key at array offset 0, 271 records, native IDs 1 to 271
-data Evidence 6 = mentor_guide.jsonl / English block 4, mentor_guide, all rows, native key at array offset 0, 4 records, native IDs 1 to 4
-data Evidence 7 = resources.general/nojoy/tarotcard.txt / Korean Nojoy, tarotcard, all rows, key=id, 22 records, native IDs 8611 to 8632
-data Evidence 8 = resources.general/nojoy/protection.txt / Korean Nojoy, protection, all rows, key=id, 5 records, native IDs 876567 to 879375
+data Evidence 4 = mentor_guide.jsonl / English block 4, mentor_guide, all rows, native key at array offset 0, 4 records, native IDs 1 to 4
+data Evidence 5 = resources.general/nojoy/tarotcard.txt / Korean Nojoy, tarotcard, all rows, key=id, 22 records, native IDs 8611 to 8632
+data Evidence 6 = resources.general/nojoy/protection.txt / Korean Nojoy, protection, all rows, key=id, 5 records, native IDs 876567 to 879375
 data Begin = Protection (Nojoy / protection)  |  Records 5
 data Record 876567 The Guards of Poseidon = source row 3
 data name = The Guards of Poseidon  |  description = If you go to the temple that has Poseidon, you can be protected by Poseidon. 1 days 1 Just one memory.  |  effect = For a certain period of time, the vessel can move through channels and land routes with a small amount of merchandise depending on its rank. (When to use 1 The time-effect velocity, It's repeatable, it can be used multiple times a day)
@@ -82,14 +80,10 @@ data End = Tarot card (US client / tarot_card)
 data Resource artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.action-emotion.txt = Action emotion (US client / action_emotion)
 data Resource artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.daily-dialogue.txt = Daily dialogue (US client / daily_dialogue)
 data Resource artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.tarotcard.txt = Tarotcard (Nojoy / tarotcard)
-data Resource artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.title-prefix.txt = Title prefix (US client / title_prefix)
-data Resource artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.title-suffix.txt = Title suffix (US client / title_suffix)
 ref [1] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.txt | Tarot card (US client / tarot_card) / English block 4, tarot_card, all rows, native key at array offset 0, 22 records, native IDs 1 to 22
 ref [2] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.daily-dialogue.txt | Daily dialogue (US client / daily_dialogue) / English block 4, daily_dialogue, all rows, native key at array offset 0, 82 records, native IDs 1 to 229
 ref [3] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.action-emotion.txt | Action emotion (US client / action_emotion) / English block 4, action_emotion, all rows, native key at array offset 0, 27 records, native IDs 1 to 124
-ref [4] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.title-prefix.txt | Title prefix (US client / title_prefix) / English block 4, title_prefix, all rows, native key at array offset 0, 271 records, native IDs 1 to 271
-ref [5] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.title-suffix.txt | Title suffix (US client / title_suffix) / English block 4, title_suffix, all rows, native key at array offset 0, 271 records, native IDs 1 to 271
-ref [6] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.txt | Mentor guide (US client / mentor_guide) / English block 4, mentor_guide, all rows, native key at array offset 0, 4 records, native IDs 1 to 4
-ref [7] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.tarotcard.txt | Tarotcard (Nojoy / tarotcard) / Korean Nojoy, tarotcard, all rows, key=id, 22 records, native IDs 8611 to 8632
-ref [8] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.txt | Protection (Nojoy / protection) / Korean Nojoy, protection, all rows, key=id, 5 records, native IDs 876567 to 879375
+ref [4] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.txt | Mentor guide (US client / mentor_guide) / English block 4, mentor_guide, all rows, native key at array offset 0, 4 records, native IDs 1 to 4
+ref [5] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.tarotcard.txt | Tarotcard (Nojoy / tarotcard) / Korean Nojoy, tarotcard, all rows, key=id, 22 records, native IDs 8611 to 8632
+ref [6] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.txt | Protection (Nojoy / protection) / Korean Nojoy, protection, all rows, key=id, 5 records, native IDs 876567 to 879375
 test PersonalEffects_should_preserve_effect_state_when_emote_shares_a_numeric_key

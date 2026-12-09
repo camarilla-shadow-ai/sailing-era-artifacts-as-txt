@@ -18,10 +18,12 @@ rule A title effect that names nearby apprentices applies to the holder's appren
 data Title files = artifacts.c.titles/artifact.00810.shared.catalog.titles.resource-index.txt
 data JP titles without a US match = artifacts.c.titles/artifact.00810.shared.catalog.titles.jp-unmatched.txt
 data Equip and switch titles = artifacts.c.titles/artifact.00248.server.progression.equip-title.txt
-data US client source table = artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.title.english-client.txt
+data US client source table = artifacts.c.titles/artifact.00810.shared.catalog.titles.english-client.txt
+data Korean source table = artifacts.c.titles/artifact.00810.shared.catalog.titles.nojoy.txt
+data Other title sets in the client = pirate and bounty hunter titles 201 to 210: artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.txt | account stages 1 to 16: artifacts.c.titles.stage/artifact.00811.shared.catalog.stage-titles.txt | nickname words 1 to 271: artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.txt | court ranks: rank table, outside titles
 data Coverage (2026-12-10) = 91 US titles | 55 with a JP wiki row | 1 with Ivyro conditions | 45 JP rows without a US name match | trade links: investment 5, honorary mayor 4, bank deposit 3, nanban 2, haggling 2, market prices 1
 data Build script = ../sailing-era-artifacts-as-txt.archieves/resources.tools/trade-step4/titles_build.py
-ref [1] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.title.english-client.txt | US client title table, records 0 to 91
+ref [1] artifacts.c.titles/artifact.00810.shared.catalog.titles.english-client.txt | US client title table, records 0 to 91
 ref [2] resources.jp/wiki/Appellation.txt | JP wiki Appellation, snapshot 2026-11-26, section Title Type and the tables under it
 ref [3] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=88880581.txt | Ivyro US Legendary Tycoon, capture 2022-12-24, Required Conditions, Effect, comment 2019-12-05 (CABlakeC)
 test TitleCatalog_should_list_91_titles_when_us_client_table_is_loaded
