@@ -16,6 +16,13 @@ fact The earlier lead that klankamakazee base is 0.875 x GVDB price field 1 hold
 fact At the port that sells a good, GVDB sale is half the allied base price (107 of 162 pairs at 0.500, median 0.500) and sale when allied is also half (37 of 57 pairs); Porto Wine 376 buys back at 188 in both columns. [9] [10]
 fact Sale and sale when allied entered in the same GVDB record differ freely (ratio median 1.05 over 806 records above 1,000 ducats) because they were observed at different market rates; only the purchase pair keeps a fixed ratio. [9]
 fact klankamakazee and Ivyro both list allied base prices: their numbers match GVDB purchase when allied and not GVDB purchase. [9] [10] [11]
+fact Hosehead's US port guide (2011-2012) marks OS as the price the Market Keeper offers, P-<n> as the 100% sales price at that port rather than the price seen that day, TS as the price paid to the player, neon yellow cells as local specialties and neon green cells as investment goods with I- and D- gates. [12]
+fact Hosehead warns that prices fluctuate wildly and are often good for a day or less, and recommends day trading in a loop of 3 or 4 nearby ports, carrying one unit of each good to learn the local price before buying in bulk. [12]
+fact Hosehead P- prices divided by the klankamakazee base cluster by port: 1.00 at 13 ports, 1.07 at 8, 1.08 at 20, 1.14 at 2 (ports with 2 or more joined goods); over goods 90 are at 1.00, 177 at 1.06 to 1.08 and 14 at 1.14, so a P- price includes the customs duty its observer paid at that port. [13] [10]
+fact English wiki buy rows (price at a shown rate) divided back to 100% and compared with the klankamakazee base give 188 pairs at 1.00, 107 at 1.07, 149 at 1.09 and 276 at 1.14 out of 1132, so most wiki prices also include customs duty. [14] [10]
+fact klankamakazee and Ivyro disagree by more than 0.5% on 23 of the joined port and good pairs, for example Pepper at Alexandria 4608 on klankamakazee and 4500 on Ivyro (capture 2012-09-03). [15] [11]
+fact The JP GVDB allied purchase disagrees with the US base on 61 port and good pairs, for example Pepper at Alexandria 8960 (2018-09-08) against 5504 for the US. [15]
+fact klankamakazee lists some goods with amount 0 and a high development gate at double the usual base, for example Cotton at Copenhagen 536 with development 70000 against 268 at producing ports; the English wiki also shows Copenhagen Cotton at 536 at 100%. [10] [14]
 rule A trade good itself (category, trading skill, nanban, description, acquisition) is defined in the trade goods catalog; this artifact owns where and at what price it is sold.
 rule Return dated local listings with cost, currency, trading class and access requirements. Preserve separate selling and buying terms and cultural specialties.
 rule The same purchase category covers wheat and chickens with different trading skills. Keep a vendor listing distinct from a trade-good definition.
@@ -24,6 +31,10 @@ rule Stage each relation row by pinned database snapshot and SQLite rowid. Retai
 rule Sailing Era choice: the base price of a good at a port is the US allied base price (klankamakazee Ma, Ivyro port price, GVDB purchase when allied, in that order of preference); the non-allied price is the base with customs duty applied by the port tariff rule (server.trade.port-tariff).
 rule Load GVDB purchase and sale columns only as dated non-allied observations; never load them as a base price.
 rule Sailing Era choice: selling a good back at a port that sells it pays half its base price at 100% rate.
+rule Each port companion holds one block US prices (English edition): one buy row per good with the chosen base and every witness (klankamakazee, Ivyro, Hosehead, English wiki, JP GVDB when it disagrees), and one sell row per observed sale; each trade-good file repeats the chosen base per port in its block US base prices.
+rule When US witnesses disagree on a base, the majority of klankamakazee, Ivyro and a duty-free third witness (Hosehead P- at a port whose duty factor is 1.00, or an English wiki price divided by its rate) wins; a tie keeps the cheaper purchase price.
+rule Hosehead and English wiki prices are duty-inclusive observations: they witness a base only at a duty-free port and are never loaded as a base on their own.
+rule Sell rows are observations only; no sell base is loaded until the sell price model is decided (server.trade.specialty-sale and server.trade.market-quote).
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = trade_good.jsonl / English block 4, trade_good, all rows, native key at array offset 0, 683 records, native IDs 1600001 to 1601136
 data Evidence 2 = trade_good_category.jsonl / English block 4, trade_good_category, all rows, native key at array offset 0, 20 records, native IDs 0 to 19
@@ -83,6 +94,8 @@ data Crafting ingredient and product routes = artifacts.i.craft/artifact.00313.s
 data GVDB price columns = tradeinfo.csv column 5 purchase | 6 purchase when allied | 7 sale | 8 sale when allied | site estimates in parentheses are not exported
 data Price field join (2026-12-10) = allied purchase vs klankamakazee 785 of 852 | Ivyro vs klankamakazee 554 of 586 | Ivyro vs allied purchase 415 of 423 | purchase / allied purchase median 1.139 over 564 | buy-back at selling port 0.500 over 162
 data Price field join script = ../sailing-era-artifacts-as-txt.archieves/resources.tools/script.join-price-fields.py
+data US price join (2026-12-10) = 1290 buy rows in 180 port companions | 13285 sell observations | 351 trade-good files with US base lines | 23 US conflicts (20 tie, cheaper kept; 3 settled by a third witness) | 61 JP GVDB disagreements
+data US price builder scripts = ../sailing-era-artifacts-as-txt.archieves/resources.tools/script.us-prices-gather.py and script.us-prices-build.py
 ref [1] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-good.english-client.txt | Trade goods (US client / trade_good) / English block 4, trade_good, all rows, native key at array offset 0, 683 records, native IDs 1600001 to 1601136
 ref [2] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt | Trade good category (US client / trade_good_category) / English block 4, trade_good_category, all rows, native key at array offset 0, 20 records, native IDs 0 to 19
 ref [3] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / Korean Nojoy, tradegoods, all rows, key=id, 615 records, native IDs 2533 to 3558132
@@ -94,11 +107,21 @@ ref [8] https://web.archive.org/web/20191211210049/https://gvdb.mydns.jp/db/modu
 ref [9] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.porto.txt | GVDB tradeinfo quotes 7271 Tin Ore, 16141 Wine, 21980 Fur, 14607 Mace; all 211 port companions joined by port and good name
 ref [10] resources.klankamakazee/market.prices-by-port.txt | klankamakazee uwo_pricematrix, Maris, captured 2026-12-04, header (Ma, PC, M) and buy here rows, e.g. Abidjan Cotton base 268
 ref [11] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600557.txt | Ivyro US goods page Saltpetre, capture 2026-02-05, Obtained Info Machilipatnam 1448D; all 480 id=016 pages joined by port and good name
+ref [12] resources.googledrive/ports-and-services-hosehead/sheet.03.notes.txt | Hosehead's UWO Port Guide, tab 3 Notes, rows 12 to 21 (abbreviations, cell colours, day trading)
+ref [13] resources.googledrive/ports-and-services-hosehead/sheet.02.full.txt | Hosehead's UWO Port Guide, tab 2 Full, rows 7 to 353 (visit dates, port columns OS and TS, Market Keeper goods)
+ref [14] artifacts.d.trade-goods.textile/artifact.00756.shared.trade-goods.textile.cotton.txt | English wiki Cotton revision 120758, Buy rows (Abidjan 292 at 109%, Copenhagen 536 at 100%); same reading for all goods files
+ref [15] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.alexandria.txt | block US prices (English edition), rows US buy Pepper
 test MarketStock_should_select_foodstuffs_when_wheat_and_chickens_share_purchase_category
 test MarketStock_should_return_both_items_when_vendor_key_147954_repeats
 test MarketStock_should_return_allied_base_268_when_cotton_is_quoted_at_abidjan
 test MarketStock_should_reject_gvdb_purchase_column_when_loading_base_prices
 test MarketStock_should_pay_half_base_when_good_is_sold_back_at_a_port_that_sells_it
+test MarketStock_should_keep_cheaper_base_4500_when_klankamakazee_and_ivyro_tie_on_pepper_at_alexandria
+test MarketStock_should_reject_hosehead_price_as_base_when_port_duty_factor_is_not_1
 open Which customs duty produced the GVDB non-allied purchase (about +14% over the allied base): a fixed non-allied markup, the duty of a strong nation, or the pre-December-2005 rule? Cross-check with server.trade.port-tariff.
 open Does the half-price buy-back at a selling port change with market rate, customs duty or local specialty status?
 open What does klankamakazee Ma mean on the sell side (M=0): 77 joined rows give Ma / GVDB sale when allied median 1.07, too noisy to call.
+open Which goods and ports are these unmatched US names: klankamakazee Batik and Ramie Cloth; Hosehead Batik, Cumin, Curved Blades, Muslim Books, Pacific Linen, Shell; Hosehead ports Caribibite and Lib Colony?
+open How old are the klankamakazee Maris prices (site captured 2026-12-04, no longer developed) compared with Ivyro captures from 2012 to 2026, and which should count as current where they differ?
+open What are the klankamakazee rows with amount 0, a high development gate and a doubled base (Copenhagen Cotton 536): investment stock at a premium, or a site error?
+open No US market data joined for 31 ports: Acropolis of Atlantis, Anping, Busan, Chongqing, Cusco, Edo, Florence, Frankfurt, Gabon, Gothenburg, Great Plains, Hangzhou, Hanyang, Macau, Machu Picchu, Manama, Nagasaki, Omaha, Oxford, Paris, Pohang, Port Royal, Quanzhou, Rome, Sacramento, Sakai, Tamsui, Tenochtitlan, Xanadu, Yanbu, Yuntaishan; which US source covers them?
