@@ -1,0 +1,44 @@
+title Prosperity event (hidden boom town)
+status undone
+depends server.trade.market-quote, server.trade.price-fluctuation
+identity 00809 server.trade.prosperity-event
+term Prosperity town = the one town where a prosperity event boosts one category on a given day
+term Event window = the daily hours in which the boost runs, Japan time in the source (20:00 to 24:00)
+fact In the first recorded event (JP, 2013-01-08 to 2013-01-21, daily 20:00 to 24:00) the market rate of one category in one Adriatic town surged and stayed between 200% and 250%; players had to find the town in person, by trading information or by watching the reactions of market staff. [1]
+fact Wares surged in Venice on every server from 2013-01-08 to 2013-01-14, then Precious Stones and Fibres in Ragusa from 2013-01-15 after maintenance. [1]
+fact In the 2023 Iberia event one category in one town of the Iberia culture sphere held 250% to 300% daily from 20:00 to 23:59; selling the boosted goods there made the Market Owner give a hint about the next day's town or category. [2]
+fact The 2023 schedule repeated weekly: Gijon Precious Stones on 4/18, 4/25 and 5/02, Faro Medicine on 4/19, 4/26 and 5/03, and so on through Valencia, Madeira, Lisbon and Seville. [2]
+fact Sale examples on 2023-04-18 at Gijon: Amethyst 72,700 (252%) against about 32,000 normally; Taiwan Sapphire 59,100 (257%); White Nephrite 71,800 (260%). [2]
+fact In every prosperity event the selling price before the markup is capped at 100,000, so selling two nanban goods can pay more than one Eastern special item. [3]
+fact Goods the town normally trades also surge (Pepper and Parsley in Venice); the event town is not always the best price (Mianzhu Nian Hua sells higher in Amsterdam normally than in Istanbul during prosperity). [3]
+fact The hint is given the next day even if the sale made a loss; when rare trade goods and prosperity hit the same place, the goods count as rare trade goods. [3]
+fact 37 JP events are recorded from 2013 to 2026 across the Adriatic, Northern Europe, Italy and Southern France, Iberia, the British Isles, Industrial Revolution cities and the Balkans, some exclusive to one world and many tied to seasonal campaigns. [3] [4]
+fact The English wiki and the Ivyro US pages mention a once-in-a-lifetime economic boom only as a nanban town status; no US record of a prosperity hunt was found. [5]
+rule An event has a start, an end, a daily window, a culture sphere, a rate range and one prosperity town with one category for each day; outside the window the town follows the normal market tick.
+rule During the window the sell rate of the boosted category at the prosperity town is drawn each tick within the range; Sailing Era choice: 250% to 300%, as in the later JP events.
+rule The boosted sale price is min(the normal sale price at 100%, 100,000) x the event rate, then customs duty and haggling apply as for any sale.
+rule Every captain who sells at least one boosted unit at the prosperity town during the window gets a hint the next day about the next town or the next category, even after a loss.
+rule Sailing Era choice (fair): the prosperity town and category are drawn by the server before the event, the same for every captain in a world; no item, service or payment reveals them.
+rule Sailing Era choice: within one event a week of seven town and category pairs repeats, as in the 2023 JP events, so a captain who missed a day can still use the hints.
+rule Rare trade goods take precedence when they coincide with a prosperity town.
+rule Sailing Era choice: run at least one prosperity event each season, rotating the culture sphere; no event is ever sold.
+data Event register = artifacts.h.trade/artifact.00809.server.trade.prosperity-event.event-register.txt
+data Default rate range = 250% to 300%
+data Sale cap before markup = 100,000 ducats per unit
+data Default daily window = 20:00 to 23:59 server time
+ref [1] resources.jp/wiki/LiveEvent__EconomicBoom1.txt | JP wiki LiveEvent/EconomicBoom1, snapshot 2026-11-26, sections Implementation, Event Procedure, Progression
+ref [2] resources.jp/wiki/LiveEvent__EconomicBoom30.txt | JP wiki LiveEvent/EconomicBoom30, snapshot 2026-11-26, lines 21-30 (rule, hint, daily table)
+ref [3] resources.jp/wiki/LiveEvent__EconomicBoom__List.txt | JP wiki LiveEvent/EconomicBoom/List, snapshot 2026-11-26, Prosperity Event Common Features and event list
+ref [4] artifacts.h.trade/artifact.00809.server.trade.prosperity-event.event-register.txt | one line per JP event page EconomicBoom1 and 5 to 40
+ref [5] resources.fandom/pages/Nanban-Trade-System.txt | EN wiki Nanban Trade System, line 130 (town status Boom); Ivyro 85000040 line 109 says the same
+test ProsperityEvent_should_hold_rate_between_250_and_300_percent_when_window_is_open
+test ProsperityEvent_should_use_normal_tick_when_window_is_closed
+test ProsperityEvent_should_cap_price_before_markup_at_100000_when_good_is_worth_more
+test ProsperityEvent_should_give_next_day_hint_when_sale_makes_a_loss
+test ProsperityEvent_should_give_no_hint_when_captain_sold_nothing_boosted
+test ProsperityEvent_should_pick_same_town_for_every_captain_when_world_is_shared
+test ProsperityEvent_should_repeat_town_after_seven_days_when_event_lasts_two_weeks
+test ProsperityEvent_should_price_as_rare_trade_good_when_both_apply
+open Did the US edition ever run a prosperity hunt, and with which rate range and hint text?
+open How did UWO choose the prosperity town and category: fixed by schedule, or drawn at random each day?
+open Did the boost also change purchase prices or stock at the prosperity town?

@@ -25,7 +25,7 @@ rule Sailing Era choice: within one hour at one port, selling 1,000 or more unit
 rule Sailing Era choice: a Great Crash sets that category's rates to 80% of their value (never below 60%) for 2 ticks, then Overstock for 2 ticks with rates recovering one step per tick, then Welcome; a Great Surge mirrors it at 120% (never above 160%) from purchases of 5,000 units of one category within one hour by all captains.
 rule While a port is in any anomaly, no other category there can crash or surge, as in UWO.
 rule Sailing Era choice (friendly): natural anomalies happen with probability 1% per port per tick, may spread to adjacent ports of the same culture sphere, never across spheres.
-rule An authored boom event holds one category at one port between its configured bounds (200% to 250% by default) during its scheduled hours, then hands the rate back to the normal tick.
+rule An authored boom event holds one category at one port between its configured bounds during its scheduled hours, then hands the rate back to the normal tick. The prosperity hunt is owned by server.trade.prosperity-event.
 rule The Market Clerk line shows the port status of the category asked about, using the five UWO statuses with Sailing Era wording.
 data Evidence 1 = resources.jp/wiki/TradeItem.txt / page.title=TradeItem, #k6ceaea4
 ref [1] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #k6ceaea4
