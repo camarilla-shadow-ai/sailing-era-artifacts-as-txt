@@ -7,6 +7,7 @@ term Title condition = what a captain must reach or keep to select a title (leve
 fact The US English client title table holds 92 records, 0 No Title to 91 The All-Knowing Voyager, each with a name and a text. [1]
 fact Some US title texts state effects, for example Legendary Tycoon: Increases the effect of Haggling (Sell). Will also apply to nearby Apprentices. [1]
 fact The JP wiki lists titles by type with selectable condition, bonus and notes: memorial album, training school, episode, historical event, level, honorary mayor, national trade license, battle campaign, ganador, pirate, bounty hunter, pursuit production and skills. [2]
+fact The JP wiki row Keeper of Time is the family row of the 24 Adept of Ages titles: complete the Chrono Quest and submit a report; the holder can use the elements of the era named on the title whatever era the World Clock shows. [2]
 fact Ivyro (US, capture 2022-12-24) gives Legendary Tycoon the conditions Merchant level 87, merchant fame 370K, bank deposit 800M and 40K contribution with all four East Asia nations, and the effect haggling up to 30% for the holder and a nearby mentee, plus the right to wear the Millionaire Suit. [3]
 fact A US player reports (2019-12-05) that Legendary Tycoon needs 800M in the bank at all times; below it the title becomes inactive until the deposit is back. [3]
 fact The JP wiki gives Fortune Maker a 30% maximum boost with apprentice effect, and its Legendary Tycoon row a different bonus in machine translation; US players note the two titles share the same effect. [2] [3]
@@ -24,11 +25,11 @@ rule The trade owner named in a Trade link line implements the effect; the title
 rule Sailing Era choice: every title is earned in play; none is sold.
 rule A title effect that names nearby apprentices applies to the holder's apprentices in the same fleet or port.
 data Title files = artifacts.c.titles/artifact.00810.shared.catalog.titles.resource-index.txt
-data JP titles without a US match = artifacts.c.titles/artifact.00810.shared.catalog.titles.jp-unmatched.txt
+data JP rows placed outside this catalog (2026-12-10) = Keeper of Time is the Adept of Ages family row (added to the 24 Adept of Ages files) | 10 pirate and bounty hunter rows: artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.jp-wiki.txt | 34 nickname unlock rows: artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.jp-wiki-titles.txt
 data Equip and switch titles = artifacts.c.titles/artifact.00248.server.progression.equip-title.txt
 data US client source table = artifacts.c.titles/artifact.00810.shared.catalog.titles.english-client.txt
 data Korean source table = artifacts.c.titles/artifact.00810.shared.catalog.titles.nojoy.txt
-data Coverage (2026-12-10) = 91 US titles | 91 with at least one condition line | 55 with a JP wiki row | about 45 with an Ivyro US player report | 89 with a nojoy KR row | 45 JP rows without a US name match | trade links: investment 5, honorary mayor 4, bank deposit 3, nanban 2, haggling 2, market prices 1
+data Coverage (2026-12-10) = 91 US titles | 91 with at least one condition line | 79 with a JP wiki row (55 by name, 24 Adept of Ages by the family row) | about 45 with an Ivyro US player report | 89 with a nojoy KR row | 0 JP rows without a place | trade links: investment 5, honorary mayor 4, bank deposit 3, nanban 2, haggling 2, market prices 1
 data Nojoy record to US title = by row order; 1935-1957 are titles 1-5, 8-14; 1961-1985 titles 15-25, 27; 1987 is 26; 28687 29, 29116 30, 29119 28; 586974 is 6 (Alchemist Meister); 104925-104935 pirate titles 201, 202, 203, 205, 204; 62015-62021 and 1972566 bounty hunter titles 206, 207, 209, 210, 208
 data Other title sets in the client = pirate and bounty hunter titles 201 to 210: artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.txt | account stages 1 to 16: artifacts.c.titles.stage/artifact.00811.shared.catalog.stage-titles.txt | nickname words 1 to 271: artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.txt | court ranks: rank table, outside titles
 data Build script = ../sailing-era-artifacts-as-txt.archieves/resources.tools/trade-step4/titles_build.py
@@ -45,7 +46,6 @@ test TitleEffect_should_raise_haggle_cap_to_30_percent_when_legendary_tycoon_is_
 test TitleEffect_should_suspend_legendary_tycoon_when_deposit_falls_below_800_million
 test TitleEffect_should_restore_legendary_tycoon_when_deposit_returns_to_800_million
 test TitleEffect_should_apply_to_apprentice_when_effect_names_nearby_apprentices
-open 45 JP title rows do not match a US name; which are the same titles under another translation?
 open Is the JP Legendary Tycoon bonus (machine translated as a dodge rate) a translation error for the haggling bonus?
 open Ivyro US shows only titles 0 to 27; which US source gives conditions for the Adept of Ages titles beyond 14th century (each era quest), Linguist Meister, Ruler of the Sea and The All-Knowing Voyager?
 open Marechal: 50 or 100 Battle Campaign wins on the US service?
