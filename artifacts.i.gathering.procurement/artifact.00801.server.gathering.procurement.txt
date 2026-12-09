@@ -18,9 +18,23 @@ fact The English rank 1 list includes Common Grass, Rocks and Sand, which the Ja
 fact The Korean Caucasus row groups Onions, Red Beans and Olives at rank 1. [4]
 fact The English Java Island Interior Procurement list includes Logs at rank 1. [8]
 fact The Korean Java Island Interior record lists Logs under Harvesting and omits them from Procurement. [4]
+fact The Ivyro US database Procurement page 85000066 lists 412 good and place rows at 111 places, ranked except Rocks, Sand and Common Grass. [30]
+fact The 2012-04-08, 2014-05-03 and 2025-04-03 Ivyro captures hold the same 412 rows; the 2025 capture no longer shows the rank digits. [30] [31]
+fact Of the Ivyro rows that match a place in this catalogue, 222 give the same place rank and none a different one. [30]
+fact Ivyro lists Earthworms at Australia Northwest Coast at rank 6; a 2016-06-29 comment says the land chart crops list there no longer includes Earthworms. [30] [31]
+fact Player comments from 2012 to 2018 report Water from land Procurement at seven named places, Timber at four and Food at North America Southeast Coast, including Timber at Morocco West Coast with rank 2. [31]
+fact Players report Mice at Northwest Athens and West Famagusta from Procurement rank 6 in repeated comments from 2012 to 2013. [31]
+fact 2018-10-03 and 2018-10-04 comments with Field Activities I and II report about 5 units of each good per find and 16 to 40 Water. [31]
+fact A 2018-10-03 comment lists Hemp from Collection rank 9 at Taiwan Southeast Coast and no Hemp from Procurement there. [31] [32]
+fact A 2015-01-28 comment reports the message You have become tired from using a skill; gathering continues without adventure experience until the player leaves the land and returns. [31]
+fact WalkerPedia tab 35 lists Procurement goods without ranks for 23 North and Central American landings; it adds Berries at 8 places and Stone at 10 places, and names Nuts, which matches no catalogue good. [33]
 rule On land the shared harvest action may draw a trade good only from the Procurement list for the current place at or above its place rank.
-rule Sailing Era choice: use a ranked Korean Procurement row for that field first, then an explicit English landinfo rank, then the English ProcurementTable place rank, then the Japanese good rank, then the English rank page, then the English by-type rank, then the English trade-good acquisition rank.
-rule Sailing Era choice: withhold a good at a site when its rank is unknown or its only site identification is provisional.
+rule Sailing Era choice, fair and friendly: each source family votes once for a place rank: the Japanese wiki, the English sources together with the Ivyro list, the Korean nojoy rows and first-hand US player reports. The rank with the most votes wins; a tie goes to the lower rank.
+rule Sailing Era choice: a family votes with its most frequent rank at that place, a tie going to the lower rank; a rank 0 counts only for Rocks, Sand and Common Grass.
+rule Sailing Era choice: when a US player reports finding the good at that place with a lower effective rank than the chosen rank, use the player's rank.
+rule Sailing Era choice: when no source ranks the good at that place, use the good's most frequent required rank, a tie going to the lower rank.
+rule Sailing Era choice: withhold a good at a site when no source ranks it anywhere or its only site identification is provisional.
+rule Sailing Era choice, the friendlier reading: Food and Timber at a named land place need Procurement rank 1, like Water.
 rule Sailing Era choice: keep the disputed Procurement rows for Hemp at Taiwan Southeast Coast, Rubber at South America Northwest Coast, Logs at Java Island Interior, Stone at Africa South-Southeast Coast, Nickel Ore at West Siberian Plain and Salt at The Sahara unavailable pending method confirmation.
 rule At sea Procurement can yield only ship water from rank 1 during rain or snow.
 rule At sea in dry weather Procurement gives no water.
@@ -42,16 +56,19 @@ data JP coverage = 45 distinct resources across the skill table and the GVDB sou
 data KR nojoy = 403 Procurement rank rows naming 691 good and field pairs across 177 fields for 46 trade goods.
 data US klankamakazee = 344 Procurement rows across 111 primary port records for 40 trade goods and 112 gathering places.
 data Source overlap = 38 names in all four source sets, 3 in three, 5 in two and 11 in one.
-data Place coverage = 742 named good and place pairs across 178 named places.
-data Landing sites = 323 pairs across 71 places.
-data Outskirts = 242 pairs across 50 places.
-data Inland areas = 175 pairs across 56 places, including KR Legacy fields.
+data Place coverage = 776 named good and place pairs across 178 named places.
+data Landing sites = 341 pairs across 71 places.
+data Outskirts = 252 pairs across 50 places.
+data Inland areas = 181 pairs across 56 places, including KR Legacy fields.
 data Towns = 2 provisional pairs at Athens in the EN by-type table.
 data Sea areas = water is weather-dependent at sea without a named sea-area restriction.
-data Supply scope = Water, Food and Timber have general location conditions and zero named places.
+data Supply scope = Water has 7 named land places, Timber 4 and Food 1, all from dated US player reports; other land places stay general.
 data Rank scope = the first rank on a Place line follows the rule above. Each following rank belongs to its cited source.
 data Source scope = US category ranks describe categories. US collectible rows supply no Procurement rank.
 data Edition scope = EN rank, by-type and landinfo pages can share a source. A repeated page or translated row adds no independent confirmation.
+data Ivyro list = 412 rows at 111 places; 222 ranked pairs agree with this catalogue and none differ; new pairs are Earthworms at Australia Northwest Coast, Eggs at Central Nile and Rocks at Mayan Lowlands.
+data Player reports = dated comments under the Ivyro lists, 2012-03-10 to 2018-10-04, cited on Place lines as US Ivyro comment with the date and the reporting player's rank.
+data WalkerPedia = tab 35 Landings, 23 American landings, goods without ranks, cited on Place lines by row.
 ref [1] resources.jp/wiki/Skill__Collect__Procurement.txt | JP wiki Skill/Collect/Procurement, snapshot 2026-11-26, lines 8-85
 ref [2] resources.fandom/pages/Procurement.txt | EN wiki Procurement revision 111172, SkillInfo, Training and Procurement Items by Type
 ref [3] resources.fandom/pages/Procurement-booster.txt | EN wiki Procurement booster revision 99584, Body Equipment, Justaucorps and Admiral Justaucorps
@@ -81,13 +98,17 @@ ref [26] resources.jp/wiki/Map__EuropeWest.txt | JP wiki Map/EuropeWest line 68,
 ref [27] resources.jp/wiki/Map__EuropeNorth.txt | JP wiki Map/EuropeNorth line 96, West Siberian Plain, Collection and Procurement
 ref [28] resources.general/nojoy2/allData.txt | KR allData.id=2973, trade item Peacock
 ref [29] artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.make-paper-hemp.txt | KR recipe.id=9837, ingredient 2555, three units of Hemp for paper
+ref [30] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=85000066.txt | Ivyro Procurement list, capture 2012-04-08, lines 8 to 530; Place lines cite the line of each good; the 2014-05-03 capture uwodbmirror.ivyro.net.eg.main.php.main.php.id=85000066.txt has the same lines
+ref [31] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000066.txt | same list without rank digits, capture 2025-04-03; player comments lines 532 to 799 by date; Collection page comments in dhodb.ivyro.net.eg.main.php.id=85000065.txt lines 756 to 1349
+ref [32] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000065.txt | comment dated 10-03-2018, Taiwan Southeast Coast, R9 Collection
+ref [33] resources.walkerpedia/sheet.35.landings.txt | WalkerPedia tab 35 Landings, rows 2 to 24, column F Procurement
 test Procurement_should_exclude_crickets_when_effective_rank_is_three_at_british_isles_south_coast
 test Procurement_should_include_crickets_when_effective_rank_is_four_at_british_isles_south_coast
 test Procurement_should_exclude_alpacas_when_using_british_isles_south_coast
 test Procurement_should_exclude_black_ore_when_only_collection_lists_it_at_british_isles_south_coast
 test Procurement_should_use_field_rank_one_when_the_caucasus_lists_olives_below_the_general_rank
 test Procurement_should_use_english_table_rank_when_the_place_has_no_ranked_korean_or_landinfo_row
-test Procurement_should_withhold_good_when_the_required_rank_is_unresolved
+test Procurement_should_withhold_good_when_no_source_ranks_it_anywhere
 test Procurement_should_withhold_good_when_athens_has_no_confirmed_gathering_site
 test Procurement_should_withhold_logs_when_the_java_interior_method_is_disputed
 test Procurement_should_include_crickets_when_justaucorps_boosts_rank_three_to_four
@@ -98,6 +119,10 @@ test Procurement_should_yield_no_water_when_weather_is_dry_at_sea
 test Procurement_should_credit_ship_supply_when_land_procurement_yields_provisions
 test Procurement_should_renew_on_land_when_automatic_procurement_remains_enabled
 test Procurement_should_exclude_trade_goods_when_activated_at_sea
+test Procurement_should_use_rank_six_for_rye_when_japanese_and_english_outvote_the_korean_rank_one_at_west_siberian_plain
+test Procurement_should_allow_water_when_rank_one_at_north_america_east_coast
+test Procurement_should_allow_timber_when_rank_one_at_morocco_west_coast
+test Procurement_should_use_the_berries_rank_when_walkerpedia_lists_berries_at_southwest_merida_without_a_rank
 open Do the Japanese rank 0 rows represent a different skill threshold from the rank 1 rows for Common Grass, Rocks and Sand?
 open Do the lower Korean ranks for Onions at Yellow River Downstream, Onions, Red Beans and Olives at Caucasus, and Rye at West Siberian Plain reflect local exceptions?
 open Which Athens location did the EN by-type table mean for Rocks and Berries?
@@ -119,3 +144,6 @@ open What determines the choice and quantity of land ship supplies versus trade 
 open What are the per-place selection weights for land Procurement?
 open How long is the interval between automatic land activations?
 open Which dedicated place files correspond to the 15 named fields linked only through their KR nojoy field records?
+open Which good does WalkerPedia tab 35 mean by Nuts at four American places?
+open Can Procurement yield Stone at the ten American places where only WalkerPedia lists it?
+open Which update removed Earthworms from Australia Northwest Coast?

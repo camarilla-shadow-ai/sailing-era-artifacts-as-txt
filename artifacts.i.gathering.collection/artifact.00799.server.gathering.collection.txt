@@ -25,18 +25,32 @@ fact The original Japanese Pearl Shells row describes stopping the ship just ins
 fact The English Agate page names Collection and the English rank list gives rank 9, with neither page identifying a land field. [19] [20]
 fact The English rank 1 page also records rank 0 for Rocks, Sand and Common Grass in its separate ground-material table. [21]
 fact The English Peacock Feathers acquisition row gives rank 5 at West Indian Coast, while the English rank list and Korean field give rank 4. [5] [10] [22]
+fact The Ivyro US database Collection page 85000065 lists 636 good and place rows with a rank for every good except Rocks, Sand and Common Grass. [24]
+fact The 2012-04-08, 2014-05-03 and 2025-04-03 Ivyro captures hold the same 636 rows at 111 places; the 2012 capture marks 34 inland place names as uncertain, the 2014 capture drops the marks and renames 24 of them, and the 2025 capture no longer shows the rank digits. [24] [25] [26]
+fact Of the Ivyro rows that match a place in this catalogue, 422 give the same place rank and 16 give a different one; in all 16 the Ivyro rank equals the Japanese and English rank against the Korean rank. [24]
+fact Ivyro lists Agate at Egypt North Coast at rank 9; player comments from 2012-07-17 to 2013-07-19 report no Agate there, and one says it was removed because farming it was too easy. [24] [26]
+fact Player comments report Saltpetre from Collection at Egypt North Coast with ranks 8 and 9 in 2013. [26]
+fact A 2016-06-11 comment reports that Fennel, Stone and Lilac can no longer be collected at East Havana and that the land chart crops list omits them. [26]
+fact A 2017-04-22 comment names the new ores: Bauxite at Baltic Sea North, Nickel Ore at West Siberian Plain entered from Baltic Sea North, and Chrome Ore at Gulf of Bothnia West Coast; a 2017-08-04 comment puts the minimum at Collection rank 12. [26]
+fact Players report different goods at different landmarks of one place, for example at Northwest Portobelo on 2014-03-16 and at Island of Celebes East Coast on 2024-08-13. [26]
+fact A 2013-12-30 comment estimates that the first three goods at North America Southeast Coast make about 75% of finds. [26]
+fact A 2013-06-27 comment reports Rubber, rarely, from Collection rank 10 at South America Northwest Coast. [26]
+fact WalkerPedia tab 35 lists Collection goods without ranks for 23 North and Central American landings; it adds Stone at 5 places and names Clay, which matches no catalogue good. [27]
 rule For Collection at a resolved land place, submit only goods with a Collection entry for that place to the shared field harvest action.
 rule A good listed solely for Procurement at the current place is ineligible for Collection there.
 rule Compare the effective Collection rank, including equipment boosts, with the selected place rank.
-rule Sailing Era choice: take the first explicit rank from the Korean field row, English place page, English CollectionTable, Japanese good row, English good page or English rank list, in that order.
-rule Sailing Era choice: when sources at the selected priority disagree, leave the rank unresolved.
-rule Sailing Era choice: withhold a good when its rank is unresolved or every match at the current place is provisional.
+rule Sailing Era choice, fair and friendly: each source family votes once for a place rank: the Japanese wiki, the English sources together with the Ivyro list, the Korean nojoy rows and first-hand US player reports. The rank with the most votes wins; a tie goes to the lower rank.
+rule Sailing Era choice: a family votes with its most frequent rank at that place, a tie going to the lower rank; a rank 0 counts only for Rocks, Sand and Common Grass.
+rule Sailing Era choice: when a US player reports finding the good at that place with a lower effective rank than the chosen rank, use the player's rank.
+rule Sailing Era choice: when no source ranks the good at that place, use the good's most frequent required rank, a tie going to the lower rank.
+rule Sailing Era choice: withhold a good when no source ranks it anywhere or every match at the current place is provisional.
+rule Sailing Era choice, the friendlier reading: Egypt North Coast offers Agate at Collection rank 9 as Ivyro lists it, so Agate keeps one land place.
 rule A US vicinity row alone cannot authorize a draw at the port, its outskirts or an adjoining inland field.
 rule A rank without a named land place cannot authorize a draw.
 data Resource index artifacts.i.gathering.collection/artifact.00799.server.gathering.collection.resource-index.txt = Land Collection goods, observed rank ranges and distinct land places
-data Scope = 134 named trade goods, including Agate with a reported rank and no identified land place.
+data Scope = 134 named trade goods.
 data Places = 179 distinct fields, comprising 71 landing sites, 50 outskirts and 58 inland areas including 7 legacy fields.
-data Place rows = 1,214 good and place pairs, comprising 481 landing site pairs, 350 outskirts pairs and 383 inland pairs.
+data Place rows = 1,223 good and place pairs, comprising 487 landing site pairs, 353 outskirts pairs and 383 inland pairs.
 data Towns = 0 confirmed town-interior places in the reviewed Collection sources.
 data Japanese wiki = 112 land goods with a required rank and 701 named place mentions before aliases merge.
 data English rank lists = 98 land good mentions covering 95 names across the 13 archived Collection rank pages.
@@ -51,6 +65,9 @@ data English sources = the rank lists, CollectionTable, land pages and good page
 data Item identity = US IDs are client trade_good keys, JP IDs are GVDB item database keys and KR IDs are nojoy item keys.
 data Skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.collection.txt
 data Boost examples = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.iron-axe.txt | artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.ceremonial-rhyton.txt
+data Ivyro list = 636 rows at 111 places; 422 ranked pairs agree with this catalogue and 16 differ; Rocks, Sand and Common Grass carry no rank; the only new pair is Agate at Egypt North Coast.
+data Player reports = dated comments under the Ivyro list, 2012-03-10 to 2024-08-13, cited on Place lines as US Ivyro comment with the date and the reporting player's rank.
+data WalkerPedia = tab 35 Landings, 23 American landings, goods without ranks, cited on Place lines by row.
 ref [1] resources.fandom/pages/Collection.txt | Collection revision 115729, SkillInfo and Training
 ref [2] resources.jp/wiki/Skill__Collect__Collection.txt | Skill/Collect/Collection snapshot 2026-11-26, Preferred Occupation lines 21 to 27 and Collection Items lines 32 to 171
 ref [3] resources.fandom/pages/Collection-booster.txt | Collection booster revision 99356, Weapon Equipment
@@ -74,15 +91,24 @@ ref [20] resources.fandom/pages/Collection__R9.txt | revision 48103, Category 4 
 ref [21] resources.fandom/pages/Collection__R1.txt | revision 50147, category lists and the separate Rank needed table
 ref [22] resources.fandom/pages/Peacock-Feathers.txt | revision 122558, acquisition rank at West Indian Coast
 ref [23] resources.jp/wiki/Skill__List.txt | Skill/List snapshot 2026-11-26, Collection row line 38, favoured jobs and teachers
+ref [24] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=85000065.txt | Ivyro Collection list, capture 2012-04-08, lines 8 to 754; Place lines cite the line of each good
+ref [25] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.main.php.id=85000065.txt | same list, capture 2014-05-03, same line numbers, renamed inland places
+ref [26] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000065.txt | same list without rank digits, capture 2025-04-03; player comments lines 756 to 1349 by date
+ref [27] resources.walkerpedia/sheet.35.landings.txt | WalkerPedia tab 35 Landings, rows 2 to 24, column E Collection
 test LandCollection_should_exclude_red_ore_when_rank_one_at_west_tunis
 test LandCollection_should_admit_red_ore_when_rank_two_at_west_tunis
 test LandCollection_should_exclude_almonds_when_place_has_no_almonds_entry
 test LandCollection_should_exclude_eggs_when_west_tunis_lists_them_only_for_procurement
 test LandCollection_should_withhold_good_when_place_match_is_provisional
-test LandCollection_should_withhold_good_when_rank_is_unresolved
+test LandCollection_should_withhold_good_when_no_source_ranks_it_anywhere
 test LandCollection_should_admit_red_ore_when_a_rank_one_collector_equips_a_plus_one_iron_axe_at_west_tunis
-test LandCollection_should_use_rank_six_for_crystal_when_korean_and_english_madagascar_rows_disagree
-test LandCollection_should_withhold_agate_when_only_its_good_rank_is_known
+test LandCollection_should_use_rank_seven_for_crystal_when_three_families_outvote_the_korean_rank_six_at_madagascar_west_coast
+test LandCollection_should_exclude_agate_when_rank_eight_at_egypt_north_coast
+test LandCollection_should_admit_agate_when_rank_nine_at_egypt_north_coast
+test LandCollection_should_exclude_white_ore_when_rank_one_at_east_ceylon
+test LandCollection_should_admit_white_ore_when_rank_two_at_east_ceylon_although_the_korean_row_says_four
+test LandCollection_should_admit_white_ore_when_rank_two_at_lake_baikal_region_where_japanese_and_korean_ranks_tie
+test LandCollection_should_admit_japanese_lacquer_when_a_player_found_it_with_rank_eight_at_china_southeast_coast
 open What are the per-good draw weights at each land place and landmark?
 open By how much does Lookout duty reduce a failed land Collection attempt?
 open Which land places, if any, yield Seaweed when collecting near the shore?
@@ -97,3 +123,6 @@ open Does the Japanese Oysters location before Bilbao identify any field ashore?
 open Which edition or update accounts for the differences between the two Japanese preferred-job lists?
 open Which dedicated sea-chart place files should bind the 17 fields recorded as no place file in this catalog?
 open Crickets (GVDB items source Collection) and Dandelions (trade-good acquisition "collection") have no Collection place in the JP, EN, KR or US gathering tables: where, if anywhere, are they collected? Their trade-good route links point at this owner until a place is found.
+open Was Agate removed from Egypt North Coast in the US edition, as players reported in 2013, and in which update?
+open Which good does WalkerPedia tab 35 mean by Clay at Northeast Guatemala?
+open Which update removed Fennel, Stone and Lilac from East Havana Collection?
