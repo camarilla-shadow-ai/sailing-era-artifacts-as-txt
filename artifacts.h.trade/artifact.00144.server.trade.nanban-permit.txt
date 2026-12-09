@@ -3,9 +3,20 @@ status undone
 depends server.trade.settle-cargo
 identity 00144 server.trade.nanban-permit
 fact The English guide describes gifts to an East Asian city official to obtain a trade permit before exchange with a Nanban merchant. [1]
+fact The US official Nanban Trade Guide lists two useful items: New Nanban Permit Bill (item 1510014, effect Retrade Nanban Trade) makes nanban trade available again, and Nanban Purveyor Certificate (item 1510015, effect Increase Nanban Reward) triples the nanban reward. [2]
+fact US Ivyro marks both items $$$, sold for real money; player comments (2012-2015) say the certificate's best rate is 1:3 but can fall to 1:5 or 1:6, recession blocks it, and it stacks with Nanban Trade Preference and the matching trading skill. [2] [3]
+fact The US client describes Nanban Trade Bill as raising the exchange rate x1.5. [4]
 rule At an eligible official offer an owned gift bundle meeting that city's requirement. Consume the bundle and issue that city's permit once. At its merchant trade eligible foreign specialty cargo for the offered local bundle only with a current quote and that permit.
+rule Sailing Era choice (designer decision 2026-12-10): there is no cash shop. Nanban Purveyor Certificate (x3 reward), Nanban Trade Bill (x1.5 exchange rate) and New Nanban Permit Bill (trade again at the same merchant without visiting another port) are quest rewards; each use consumes one item.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 22
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 22
+ref [2] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000040.txt | US Nanban Trade Official Guide, section 6 Useful Items (lines 214-220) and comments lines 694-705, 864-900
+ref [3] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=01510015.txt | US Ivyro item page $$$Nanban Purveyor Certificate; id=01510014 for $$$New Nanban Permit Bill
+ref [4] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.nanban-trade-bill.txt | Named English client item records, Description
 test NanbanPermit_should_grant_local_permit_when_qualifying_gift_is_present
 test NanbanPermit_should_reject_exchange_when_permit_is_for_another_city
 test NanbanPermit_should_exchange_goods_when_local_permit_and_quote_match
+test NanbanPermit_should_triple_reward_when_purveyor_certificate_is_used
+test NanbanPermit_should_allow_second_trade_at_same_merchant_when_new_permit_bill_is_used
+test NanbanPermit_should_refuse_second_trade_at_same_merchant_when_no_permit_bill_is_used
+open Which quests give the Nanban Purveyor Certificate, Nanban Trade Bill and New Nanban Permit Bill, how many, and how often? Decide in the quests group; tune the nanban model so trading works with and without them.
