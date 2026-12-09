@@ -27,6 +27,7 @@ fact The US English database lists 15 Phantom Steel Paneling Sophia Awakening re
 fact Sophia Points are gained from Legacy quests (Giza, Halicarnassus) and spent on Sophia Awakening. [13]
 fact A Japanese player log records a Sophia Awakening of the Damaged Notebook: Alchemy 10, Handicrafts 11, Rare Books 5, Graphite 30, 10000 Sophia, 100% success, product Seeker's Memo. [14]
 fact The Monarchy Sophia Awakening workbook (a Korean-server compilation with an English tab) lists 62 Sophia Awakening recipes with skills, ranks, Sophia Points, three materials and the product; 58 match a recipe file and agree except Phantom Paneling Sophia Points (800 against 2700) and Banner of the Lion Heart (1 against 2). [15]
+fact The US Ivyro Advanced Alchemy list gives one material set per transmutation policy: Special Purchase Bond 5, Check (10 million) 5 and a policy reagent (for example Terra Extract 10 for Improve Defence Power); Special Refining takes Mysterious Gold 1, Gold 10 and Gaseous Drug 5 for Orichalcum 3; Recover Durability needs Alchemy 5 and Handicrafts 5. [16]
 rule At a transmutation installation choose an owned base and unlocked policy. Confirm the exact skill and point costs. Consume these and replace the base according to the server-selected result. Reject an incompatible base or insufficient points before rolling.
 rule Require the transmuting character's own rank in every listed skill; fleet skill support does not count.
 rule Transmutation is not an alchemy experiment and not a fixed recipe: it changes one owned base item by policy and never wears alchemy furniture unless a source records it.
@@ -47,6 +48,7 @@ rule Sailing Era choice: transmutation is available once the captain has Alchemy
 rule Sailing Era choice (tune by simulation): a bonus adds one more step to an improve or convert policy; for a repair policy it restores durability to the maximum and raises the maximum by 1; for Develop Potential, Transformation and Sophia Awakening it returns half of the non-base materials, rounded down.
 rule Sailing Era choice: a bonus on a durability policy also grants Poseidon's Blessing: equipped items and installed ship parts recover 1 durability per in-game day for 7 days.
 rule Before the captain confirms, the transmutation screen always shows the success rate, the failure rate (100% minus success), the material loss rate and the bonus occurrence rate, with every bonus already applied. The roll uses exactly the shown rates.
+rule Sailing Era choice, the friendlier reading: transmutation policies keep the Japanese material sets; the US sets that consume Special Purchase Bonds and 10-million checks stay as Conflict lines. Ranks follow the English edition (Recover Durability at Alchemy 5 and Handicrafts 5).
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.general/nojoy/transmutation.txt / transmutation.id=2726445, base_material,policy,requirements,products
 data Evidence 2 = resources.jp/wiki/Skill__Product__Alchemy__Sophia.txt / page.title=Skill/Product/Alchemy/Sophia, #i3b60f60
@@ -100,6 +102,7 @@ ref [12] https://web.archive.org/web/20221216204044/http://uwodbmirror.ivyro.net
 ref [13] resources.fandom/pages/Sophia-Points.txt | EN fandom page id 35871, revision 115172, ItemInfo aqs Legacy(Giza), Legacy(Halicarnassus)
 ref [14] ../sailing-era-artifacts-as-txt.archieves/resources.jp/gvo.2026-11-26.sqlite3 | page.title=AncientTechnology/log, raw wikitext, comments dated 2022-08-23 14:39:06 and 14:51:33 (the translated copy resources.jp/wiki/AncientTechnology__log.txt is empty)
 ref [15] resources.googledrive/sophia-awakening-monarchy/sheet.02.sophia-eng.txt | tab Sophia (Eng), rows 3 to 64, last update 20 December
+ref [16] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.chp=98.id=152.txt | US Ivyro recipe list chp=98, books 01885164 to 01885178, captured 2025-09-27
 test TransmuteItem_should_grant_one_2726433_when_policy_succeeds
 test TransmuteItem_should_refuse_attempt_when_sophia_is_1399
 test TransmuteItem_should_reject_policy_when_only_a_fleet_member_has_the_sub_skill
@@ -132,6 +135,8 @@ test TransmuteItem_should_refuse_damaged_notebook_policy_when_sophia_is_9999
 test TransmuteItem_should_make_seekers_memo_when_perception_of_explorer_row_with_blank_product_succeeds
 test TransmuteItem_should_show_50_percent_failure_when_success_rate_is_50
 test TransmuteItem_should_show_0_percent_failure_when_book_of_uroboros_is_used
+test TransmuteItem_should_allow_recover_durability_when_alchemy_and_handicrafts_are_rank_5
+test TransmuteItem_should_refuse_recover_durability_when_alchemy_is_rank_4
 open Which quest step unlocked transmutation in UWO? The project opens it at Alchemy 5 with the equipment installed and keeps the episode quest as the story route.
 open Which US client id (transmutation_alchemy 154 to 236, 241 to 262, 264 to 281) belongs to each Sophia Awakening recipe? The 123 records carry only generic text, no reachable source lists them with their recipes, and the Japanese order does not fit (9 national Phantom Steel Paneling recipes are one Japanese row). They are archived in ../sailing-era-artifacts-as-txt.archieves/artifacts.i.craft.alchemy.transmutation/sophia-awakening-us-client-text/; Sailing Era identifies Sophia recipes by their own files, so play does not need the ids.
 open Japanese wiki row 39 (Mycenaean Soldier's Foot Armour to EX) names Alchemy without a rank and no second skill; the project uses Alchemy 7 from the sibling clothes row.
@@ -142,3 +147,4 @@ open How large is the national Ancient Technology research bonus? The source say
 open What did a UWO transmutation bonus grant per policy, and how often did Poseidon's Blessing trigger? The project's values are designed (extra step, half materials back, blessing on durability bonuses).
 open 95 Japanese rows were matched to Korean records by item names and skill ranks (score of at least 1.25); material quantities differ between editions, so the Japanese quantities are used. 14 newer Japanese items have only provisional English names and no item file.
 open The Japanese table leaves Sophia and product blank on 5 Perception of Explorer rows; the project uses Seeker's Memo and 8000 Sophia from the filled rows.
+open Is a US Special Purchase Bond an in-game reward or a cash-shop item? If it is earned in play, should the US transmutation material sets replace the Japanese ones?
