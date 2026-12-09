@@ -194,3 +194,9 @@ Progress
   00205: rare goods facts (EN and JP), 5 rules, JP 2026 rotation register (82 rows, 7-9 day cycle confirmed),
   Seville price bands in 43 goods files, 7 tests, 3 opens. 00200: Xi'an facts and rules, JP sale values in the
   20 Premium goods files, 6 tests, 3 opens. Exchange formula left to 6b.
+2026-12-10 step 6b: model rules written and replayed by a one-off simulator (archive trade-step6b/simulate.py):
+  23 of 23 checks pass (seeds 7, 11, 99). 00243: rise for 7-11 ticks then fall to floor max(60%, 100% - 5 x step)
+  replaces the 110-130% turn point (5% goods: 75% to about 120%, cycle about 18 h; recheck the two renamed tests).
+  00144: exchange model (q = 0.4 x V/2,500 x g x h x S x skills x M, cap 1:1, 1:1.5 in Recession), backstock pull
+  0.25 toward baseline, contribution n x V x g / 2,300, gift tiers by origin; sale factor 0.8 -> 0.78 (all four
+  2017 reports within 10%). 00205: rare level checks. Model check lines in each owner; 13 tests, 4 opens added.

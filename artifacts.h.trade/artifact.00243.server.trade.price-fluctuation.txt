@@ -29,7 +29,7 @@ fact Japanese-style Painting sold at Marseille for about 57,000 at 125% after tw
 rule Store separate local price state per goods class and period. On a scheduled boom or slump version the affected quotes, apply configured class and port multipliers and show the condition. Other classes retain their price. Expiry returns to the baseline profile.
 rule Sailing Era choice: each port keeps a rate per good, a direction and a step; every hour on the hour one tick moves each rate one step in its direction.
 rule Sailing Era choice: the step is per good, default 5%, gold 9%, Tanegashima 2%; goods marked stable (fished fish) stay at 100% in Welcome status.
-rule Sailing Era choice: a rising rate turns down when it passes a turn point drawn uniformly from 110% to 130% at each turn, never above 145%; a falling rate turns up at 75%.
+rule Sailing Era choice (model 6b): a rising rate keeps rising for a number of ticks drawn from 7 to 11, never above 145%, then falls until it reaches the good's floor, the larger of 60% and 100% minus 5 x step, and rises again; a 5% good therefore swings between 75% and about 120% in about 18 hours.
 rule Sailing Era choice: within one hour at one port, selling 1,000 or more units of one category where no listed good shares that category starts a Great Crash of that category, if the port status is Welcome.
 rule Sailing Era choice: a Great Crash sets that category's rates to 80% of their value (never below 60%) for 2 ticks, then Overstock for 2 ticks with rates recovering one step per tick, then Welcome; a Great Surge mirrors it at 120% (never above 160%) from purchases of 5,000 units of one category within one hour by all captains.
 rule While a port is in any anomaly, no other category there can crash or surge, as in UWO.
@@ -39,6 +39,13 @@ rule The Market Clerk line shows the port status of the category asked about, us
 rule Sailing Era choice: player reports are dated evidence for calibration; no single report sets a base price, a step or a cap.
 data Evidence 1 = resources.jp/wiki/TradeItem.txt / page.title=TradeItem, #k6ceaea4
 data Player reports = 91 dated Ivyro player reports on 56 goods (2012-2023), block "Player reports (Ivyro comments)" in each goods file of artifacts.d.trade-goods*
+data Model check = rate cycle lantern 5% within 16-24 h (JP TradeItem) | mean cycle 18.2 h, peak mean 121%, peak max 130%, trough mean 75% | pass (simulator, seed 7)
+data Model check = rate cycle gold 9% within 16-24 h (JP TradeItem) | mean cycle 17.6 h, peak mean 137%, peak max 145%, trough mean 60% | pass (simulator, seed 7)
+data Model check = rate cycle Tanegashima 2% within 16-24 h (JP TradeItem) | mean cycle 18.3 h, peak mean 108%, peak max 112%, trough mean 90% | pass (simulator, seed 7)
+data Model check = lantern floor 75% and turn-down about 120%, at most 145% (JP TradeItem) | trough min 75%, peak mean 118.7%, peak max 130% | pass (simulator, seed 7)
+data Model check = crash recovers to Welcome within about 4 hours (JP TradeItem) | 4 ticks to Welcome | pass (simulator, seed 7)
+data Model check = quantity discount about 3 x ln(q)% (JP TradeItem) | q=100 13.8%, q=786 20.0%, q=1000 20.0% | pass (simulator, seed 7)
+data Simulator = ../sailing-era-artifacts-as-txt.archieves/resources.tools/trade-step6b/simulate.py | one-off replay of the model rules; run from the repository root
 ref [1] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #k6ceaea4
 ref [2] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #k6ceaea4 (Market Rate Fluctuations and Status)
 ref [3] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #exchange (production location, gaining popularity message)
@@ -60,8 +67,8 @@ ref [18] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600709.txt | Ivyr
 test PriceFluctuation_should_invalidate_existing_quote_when_local_class_booms
 test PriceFluctuation_should_preserve_other_class_when_one_class_slumps
 test PriceFluctuation_should_move_rate_one_step_when_hour_ticks
-test PriceFluctuation_should_turn_up_when_falling_rate_reaches_75_percent
-test PriceFluctuation_should_turn_down_when_rate_passes_turn_point
+test PriceFluctuation_should_turn_up_when_falling_5_percent_rate_reaches_75_percent
+test PriceFluctuation_should_turn_down_when_drawn_rise_count_is_reached
 test PriceFluctuation_should_never_exceed_145_percent_when_rising
 test PriceFluctuation_should_keep_fished_fish_at_100_when_status_is_welcome
 test PriceFluctuation_should_stay_normal_when_999_units_of_one_category_sell_in_an_hour
@@ -72,9 +79,13 @@ test PriceFluctuation_should_return_to_welcome_after_four_ticks_when_crash_start
 test PriceFluctuation_should_not_spread_crash_when_neighbour_is_in_another_culture_sphere
 test PriceFluctuation_should_hold_rate_between_200_and_250_percent_when_boom_event_runs
 test PriceFluctuation_should_exceed_145_percent_only_when_great_surge_runs
+test PriceFluctuation_should_keep_rising_when_one_tick_of_the_drawn_rise_count_remains
+test PriceFluctuation_should_turn_up_at_60_percent_when_9_percent_gold_falls
+test PriceFluctuation_should_turn_up_at_90_percent_when_2_percent_tanegashima_falls
 open What quantity starts an artificial crash or surge in UWO, and how deep does a crash push the rate?
 open How often do natural anomalies happen, and how far do they spread?
 open What are the per-good steps beyond the five recorded (lanterns, Saori, Wuxu Porcelain, Huzhou Brushes, gold, Tanegashima)?
 open Does the gaining-popularity message raise the rate of that good, and by how much?
 open Was the 148% Chinese Brocade rate at Istanbul (2015) a Great Surge, a typo, or a higher ceiling in the US edition?
 open Did the US 2nd Age cut lower every East Asia nanban good by the same factor (60,000 to 43,000 is -28%), or per tier?
+open Does UWO use a floor per step size (75% for 5% goods) as the model does? Only the 5% goods floor is recorded.

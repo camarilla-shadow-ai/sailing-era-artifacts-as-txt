@@ -20,6 +20,10 @@ rule Sailing Era choice (friendly): if the level changes while the sale screen i
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 33
 data Rotation register = artifacts.h.trade/artifact.00205.server.trade.rare-goods.rotation-2026.txt
 data Rare price bands = block "US rare trade good prices (English wiki)" in 43 goods files of artifacts.d.trade-goods*
+data Model check = rare rotation every 7-9 days (JP 2026 table: 7 d 19x, 8 d 37x, 9 d 24x) | drawn gaps [7, 8, 9] | pass (simulator, seed 7)
+data Model check = unsold rare good climbs to High, then Spike or a plunge (EN wiki) | levels seen: ['Bottom', 'High', 'Low', 'Medium', 'Spike'] | pass (simulator, seed 7)
+data Model check = a large sale drops the level at the next tick (EN and JP wiki) | level after 500 units: Bottom | pass (simulator, seed 7)
+data Simulator = ../sailing-era-artifacts-as-txt.archieves/resources.tools/trade-step6b/simulate.py | one-off replay of the model rules; run from the repository root
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 33
 ref [2] resources.fandom/pages/Rare-Trade-Goods.txt | English wiki Rare Trade Goods, revision 122708 (2026-07-01), paragraphs Selling price, Market Update, Area
 ref [3] resources.jp/wiki/TradeItem__Rare.txt | JP wiki TradeItem/Rare, snapshot 2026-11-26, sections Price Fluctuation, How to Read the Sell Price, Rare Trade Goods History

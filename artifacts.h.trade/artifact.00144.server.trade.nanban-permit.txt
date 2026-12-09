@@ -7,6 +7,7 @@ term Culture contribution = per-player points in one East Asian culture area (So
 term Backstock = a nanban city's stock level of one goods category, shown as a percentage
 term Town status = the current situation of a nanban city (Normal, War, Plague, Drought, Flood Damage, Cold Damage, Recession, Boom, Build ship Special order, Festival)
 term Exchange value = the value the US guide gives a good brought into one culture area
+term Exchange quote q = units received per unit brought before the cap
 fact The English guide describes gifts to an East Asian city official to obtain a trade permit before exchange with a Nanban merchant. [1]
 fact The US official Nanban Trade Guide lists two useful items: New Nanban Permit Bill (item 1510014, effect Retrade Nanban Trade) makes nanban trade available again, and Nanban Purveyor Certificate (item 1510015, effect Increase Nanban Reward) triples the nanban reward. [2]
 fact US Ivyro marks both items $$$, sold for real money; player comments (2012-2015) say the certificate's best rate is 1:3 but can fall to 1:5 or 1:6, recession blocks it, and it stacks with Nanban Trade Preference and the matching trading skill. [2] [3]
@@ -30,17 +31,28 @@ fact The JP wiki gives sale tiers at a 100% allied port of about 43,000, 38,000 
 fact Sake, Andong Soju, Taiwan Mijiu and Wild Boar sell for 0 in Turkey, the Near East, North Africa, Arabia, Persia, India and Southeast Asia in the US guide; the JP wiki says 0 in the Islamic region. [14] [6]
 fact The US Short distance pages list an exchange value for goods brought into each culture area, ranked within each category, with a local specialty bonus for goods from nearby regions such as India and Indo-China. [16]
 fact The JP wiki says stock can be checked with the Accounts skill from a trade merchant in East Asian cities and at Manila, Jakarta, Calicut and Lop Buri. [6]
+fact The JP wiki gift tables give rough units for 1,000 gift points: European goods such as Feathers, Velvet and Glasswork under 250 to 300, Muskets under 500, American and African goods under 750, Pepper and Taro under 1,000, Saltpetre, Musk and Potatoes 1,000 or more. [17]
+fact A US player traded 150 and 641 units (791) and received 242 East Asia goods, about 3.3 in for 1 out (Ivyro guide comment). [18]
 rule At an eligible official offer an owned gift bundle meeting that city's requirement. Consume the bundle and issue that city's permit once. At its merchant trade eligible foreign specialty cargo for the offered local bundle only with a current quote and that permit.
 rule Sailing Era choice (designer decision 2026-12-10): there is no cash shop. Nanban Purveyor Certificate (x3 reward), Nanban Trade Bill (x1.5 exchange rate) and New Nanban Permit Bill (trade again at the same merchant without visiting another port) are quest rewards; each use consumes one item.
 rule Sailing Era choice (friendly): the permit screen shows the gift points of the offered goods and takes only the units needed to reach 1,000.
 rule A permit opens the first port of its culture area; more ports and specialty goods open when the captain's contribution in that area reaches the US thresholds above.
-rule Sailing Era choice: each nanban city keeps a backstock per category starting at the US baseline; every 12 minutes it moves by the US step of the current town status in percentage points, within 0% to 100%.
+rule Sailing Era choice (model 6b): each nanban city keeps a backstock b per category starting at the US baseline; every 12 minutes b becomes b + step + 0.25 x (baseline - b), within 0% to 100%, where step is the US step of the current town status; a status therefore settles at baseline + 4 x step.
 rule Sailing Era choice: town status is redrawn every 2 hours per city; the merchant line hints the next status, as in the US guide.
-rule One exchange takes one category and at least 50 units; the received amount grows with the backstock of the category taken, the exchange value of the goods brought and any status bonus; constants are set in the model rules.
+rule One exchange takes one category and at least 50 units.
 rule After an exchange the captain must dock at another port or leave the city's sea area before trading there again, unless a New Nanban Permit Bill is used.
 rule Sailing Era choice: received amount bonuses add: +2% per rank of the best matching trading skill in the fleet, +20% for the Nanban Trade Preference ship skill.
 rule Received goods carry a purchase price equal to the purchase price of the goods brought in, spread over the units received; there is no daily trade count penalty.
-rule Sailing Era choice (friendly): East Asia goods sell at 0.8 of the US guide 2012 region price (the mild end of the reported 20-30% cut); the 2012 values stay as history.
+rule Sailing Era choice (friendly, model 6b): East Asia goods sell at 0.78 of the US guide 2012 region price, within 10% of every post-2nd Age US report (0.71 to 0.79 of the guide); the 2012 values stay as history.
+rule Sailing Era choice (model 6b): units received = floor(n x min(q, cap)), where n is the units brought, cap is 1 (one for one) or 1/1.5 while the town is in Recession.
+rule Sailing Era choice (model 6b): q = 0.4 x (V / 2,500) x g x h x S x (1 + 0.02 x skill rank + 0.2 with the Nanban Trade Preference ship skill) x M.
+rule Sailing Era choice (model 6b): V is the exchange value of the brought good in that culture area (goods file block "US nanban exchange value"); a good without a value counts 500; East Asian goods of the same culture area cannot be brought.
+rule Sailing Era choice (model 6b): g = (100 - b_in) / 50 within 0.2 to 1.8 for the backstock b_in of the brought category, and 0.2 when b_in is 80% or more (overstock).
+rule Sailing Era choice (model 6b): h = (b_out - 5) / 45 within 0.1 to 1.8 for the backstock b_out of the category taken.
+rule Sailing Era choice (model 6b): S = 1.2 when the brought category is a bonus category of the town status, else 1; M = 3 with the Nanban Purveyor Certificate, 1.5 with the Nanban Trade Bill, else 1.
+rule Sailing Era choice (model 6b): after an exchange b_in rises by 1 point per 100 units brought and b_out falls by 1 point per 100 units received.
+rule Sailing Era choice (model 6b): culture contribution gained = round(n x V x g / 2,300); when b_in is 80% or more the captain loses round(n x V / 4,600) instead.
+rule Sailing Era choice (model 6b): gift points per unit by origin of the good: Europe 4.0; Turkey, Near East, North Africa 3.0; West and East Africa, Arabia, Persia, the Americas 1.5; India, Southeast Asia, Indo-China, Oceania 1.0; times g / 1.2 for the city backstock of that category; origin is the region of the good's cheapest US purchase port.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 22
 data Title touching this = Fortune Maker | artifacts.c.titles/artifact.00810.shared.catalog.titles.fortune-maker.txt
 data Title touching this = Legendary Tycoon | artifacts.c.titles/artifact.00810.shared.catalog.titles.legendary-tycoon.txt
@@ -95,6 +107,21 @@ data City backstock = Tamsui | artifacts.h.trade/artifact.00144.server.trade.nan
 data City backstock = Yuntaishan | artifacts.h.trade/artifact.00144.server.trade.nanban-permit.yuntaishan.txt
 data East Asia sale prices = block "US nanban sale prices (Ivyro official guide, 2012 values)" in 93 East Asia goods files of artifacts.d.trade-goods.*.nanban
 data Nanban exchange values = block "US nanban exchange value (Ivyro official guide)" in 258 goods files of artifacts.d.trade-goods*
+data Model check = typical trade about 3 in for 1 out (US players 2013: "3-1", 791 in for 242 out) | median 3.15 in per 1 out, middle half 2.51-3.92 | pass (simulator, seed 7)
+data Model check = Purveyor Certificate makes good trades 1:1 (US players 2013: "next trade will be at 1:1") | 45% of category pairs reach 1:1 with the certificate | pass (simulator, seed 7)
+data Model check = Recession never reaches 1:1 even with the certificate (US player 2013) | best case in Recession 666 out for 1000 in | pass (simulator, seed 7)
+data Model check = Chongqing never 1:1 for Artwork even with Musk, Boom, certificate and ship skill (US player 2015) | 650 Artwork out for 1000 Musk in | pass (simulator, seed 7)
+data Model check = matching trading skill rank 10 adds 20% (JP NanbanTrade) | 586 -> 704 | pass (simulator, seed 7)
+data Model check = 870 Sulphur at Tamsui Normal gives about 696 points (US player 2012) | 699 points (Tamsui Wares equilibrium 45%) | pass (simulator, seed 7)
+data Model check = gift: Feathers (Europe) under 300 units, US player gave 280 (JP NanbanTrade gift tables) | 250 units at backstock 40% | pass (simulator, seed 7)
+data Model check = gift: Muskets (Europe) under 500 (JP NanbanTrade gift tables) | 250 units at backstock 40% | pass (simulator, seed 7)
+data Model check = gift: Tequila (Americas) under 750 (JP NanbanTrade gift tables) | 667 units at backstock 40% | pass (simulator, seed 7)
+data Model check = gift: Saltpetre (India) 1000 or more (JP NanbanTrade gift tables) | 1000 units at backstock 40% | pass (simulator, seed 7)
+data Model check = Saori sells at 0.78 x guide within 10% of the 2017 report | 45,989 vs reported 43,600 (+5.5%) | pass (simulator, seed 7)
+data Model check = Huzhou Brush sells at 0.78 x guide within 10% of the 2017 report | 47,087 vs reported 44,500 (+5.8%) | pass (simulator, seed 7)
+data Model check = Wuxu Porcelain sells at 0.78 x guide within 10% of the 2017 report | 46,179 vs reported 46,900 (-1.5%) | pass (simulator, seed 7)
+data Model check = Paper lantern sells at 0.78 x guide within 10% of the 2017 report | 46,931 vs reported 43,000 (+9.1%) | pass (simulator, seed 7)
+data Simulator = ../sailing-era-artifacts-as-txt.archieves/resources.tools/trade-step6b/simulate.py | one-off replay of the model rules; run from the repository root
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 22
 ref [2] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000040.txt | US Nanban Trade Official Guide, section 6 Useful Items (lines 214-220) and comments lines 694-705, 864-900
 ref [3] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=01510015.txt | US Ivyro item page $$$Nanban Purveyor Certificate; id=01510014 for $$$New Nanban Permit Bill
@@ -111,6 +138,8 @@ ref [13] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000040.txt | comm
 ref [14] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000036.txt | US guide Korea Market Rates, capture 2026-01-30, compared with uwodbmirror capture 2012-11-11; Japan, South China, Taiwan at ids 85000037-39
 ref [15] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600671.txt | Ivyro Saori, comment by H.-Gazi 06-24-2017; same on 01600672, 01600673, 01600758
 ref [16] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=1.id=85000041.txt | US guide Korea Short distance, category pages chp=1-20, capture 2012-11-11; Japan, South China, Taiwan at ids 85000042-44
+ref [17] resources.jp/wiki/NanbanTrade.txt | JP wiki NanbanTrade, snapshot 2026-11-26, section Gifts, tables Japan, Taiwan, Korea, South China
+ref [18] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000040.txt | US Nanban Trade Official Guide, comment at line 610
 test NanbanPermit_should_grant_local_permit_when_qualifying_gift_is_present
 test NanbanPermit_should_reject_exchange_when_permit_is_for_another_city
 test NanbanPermit_should_exchange_goods_when_local_permit_and_quote_match
@@ -128,10 +157,20 @@ test NanbanPermit_should_move_backstock_by_status_step_when_12_minutes_pass
 test NanbanPermit_should_redraw_town_status_when_2_hours_pass
 test NanbanPermit_should_add_20_percent_when_fleet_has_rank_10_matching_trading_skill
 test NanbanPermit_should_carry_purchase_price_when_goods_are_received
-test NanbanPermit_should_sell_at_80_percent_of_guide_price_when_east_asia_good_is_sold
+test NanbanPermit_should_sell_at_78_percent_of_guide_price_when_east_asia_good_is_sold
+test NanbanPermit_should_give_400_units_when_1000_goods_of_value_2500_meet_50_percent_backstock_on_both_sides
+test NanbanPermit_should_give_1000_units_when_quote_exceeds_one_for_one
+test NanbanPermit_should_give_666_units_when_quote_exceeds_cap_in_recession
+test NanbanPermit_should_use_overstock_factor_when_brought_category_backstock_is_80_percent
+test NanbanPermit_should_use_normal_factor_when_brought_category_backstock_is_79_percent
+test NanbanPermit_should_grant_699_contribution_when_870_sulphur_arrive_at_45_percent_wares_backstock
+test NanbanPermit_should_need_250_european_units_for_1000_gift_points_when_backstock_is_40_percent
+test NanbanPermit_should_settle_backstock_at_baseline_plus_4_steps_when_status_holds
 open Which quests give the Nanban Purveyor Certificate, Nanban Trade Bill and New Nanban Permit Bill, how many, and how often? Decide in the quests group; tune the nanban model so trading works with and without them.
-open What formula turns backstock, exchange value and town status into the received amount? No US or JP source gives it; the model rules of step 6b set it.
+open UWO's exchange formula was never published; the model is fitted to four player reports (about 3 in for 1 out, 1:1 with the certificate, never 1:1 in Recession, never 1:1 for Artwork at Chongqing). Recheck it when more US reports are found.
 open Does the 50-unit minimum apply to the goods the captain offers or to the city stock? The JP text is ambiguous.
 open Is one backstock arrow step one percentage point per 12-minute refresh, or something else?
 open Were the 696 points for 870 Sulphur gift points or culture contribution?
-open Is 0.8 the right post-2nd Age sale factor? No US official table after 2012 was found; reports give 0.71 to 0.79.
+open Is 0.78 the right post-2nd Age sale factor? No US official table after 2012 was found; reports give 0.71 to 0.79.
+open Every constant of the exchange model (0.4, 2,500, the g and h bounds, the 0.25 pull, 2,300, the gift tiers) is a Sailing Era fit; UWO server constants are unknown.
+open US players also describe the certificate as "best 1:3, can fall to 1:5 or 1:6"; the model reads it as x3 on the quote capped at 1:1. Is that what they meant?
