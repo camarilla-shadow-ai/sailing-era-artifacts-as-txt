@@ -6,7 +6,11 @@ term goods class = commodity type used to match a trading skill
 fact Food Trading (Korean skill 2311) passively increases the amount of foodstuffs a player can buy. [1]
 fact Wheat (2824) and chickens (2613) both have category 1. Their classes are foodstuffs and livestock, respectively. [2]
 fact Japanese patch 1.006 distinguishes the trading skill's extra quantity from the base purchase limit. [3]
+fact klankamakazee records a purchase amount per port and good (for example Abidjan Cotton 63, Goa Cotton 126) without the skill rank of the observer. [5]
+fact Trading proficiency gained by buying is the purchase quantity divided by the skill rank, rounded down, counted per category. [6]
+fact The buyable quantity grows with trading skills, investment, city development and alliance relations. [7]
 rule Apply a learned trading skill's purchase bonus only when its goods class matches the good's class.
+rule Sailing Era choice: the purchase limit is the port amount x (1 + 10% per rank of the matching trading skill), +20% at an allied or own-nation port, rounded down.
 data Evidence 1 = resources.general/nojoy/skill.txt / skill.id=2311 | description, action_point
 data Evidence 2 = resources.general/nojoy/tradegoods.txt / tradegoods.id IN (2824, 2613) | name, category, classification
 data Evidence 4 = resources.trade/source.koei.f4918db09aff.txt / feature changes, version 1.006, 2005-03-30
@@ -15,6 +19,13 @@ ref [1] artifacts.c.skills/artifact.00694.shared.catalog.skills.skill.nojoy.txt 
 ref [2] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / tradegoods.id IN (2824, 2613) | name, category, classification
 ref [3] https://www.gamecity.ne.jp/dol/news/body_0180.htm | 2005-03-30, Ver.1.006, feature changes | snapshot f4918db09aff
 ref [4] artifacts.h.trade/artifact.00100.server.trade.purchase-skill-match.txt | Source koei f4918db09aff html (Source notes / resources.trade/source.koei.f4918db09aff.txt) / feature changes, version 1.006, 2005-03-30
+ref [5] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.abidjan.txt | block US prices (English edition), klankamakazee amount field; same in every port companion
+ref [6] resources.jp/wiki/Skill.txt | JP wiki Skill, snapshot 2026-11-26, line 86 (general trade proficiency)
+ref [7] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #exchange (Buyable Quantity)
 test FoodTrading_should_raise_wheat_purchase_limit_when_skill_is_learned
 test FoodTrading_should_leave_chicken_purchase_limit_unchanged_when_skill_is_learned
 test FoodTrading_should_add_no_wheat_purchase_bonus_when_skill_is_unlearned
+test PurchaseLimit_should_be_port_amount_when_captain_lacks_matching_skill
+test PurchaseLimit_should_add_50_percent_when_matching_skill_rank_is_5
+test PurchaseLimit_should_add_20_percent_when_port_is_allied
+open What skill rank and modifiers stand behind the klankamakazee purchase amounts, and what was the UWO bonus per trading skill rank outside nanban trade?

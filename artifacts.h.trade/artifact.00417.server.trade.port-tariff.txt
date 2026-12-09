@@ -3,8 +3,36 @@ status undone
 depends server.trade.market-quote, server.history.world-effects
 identity 00417 server.trade.port-tariff
 fact Foreign ports can apply tariffs to both buys and sells. The captain's own national territories and allied ports are exempt. [1]
+fact Customs duty applies at another nation's major city, territory or outpost and at a port allied to another nation; none applies at your own nation's major city, territory, outpost or allied port (since 2005-12-14, version 1.022 to 1.023). [2]
+fact Customs duty applies both to buying and selling. [2]
+fact The duty differs by 14 percent between the most and the least powerful nation; the more powerful the nation, the higher the duty. [2]
+fact At another nation's major city, territory or outpost the duty also varies with hostility, from -5% at alliance through 0% at normal to +5% at the worst hostility; at an allied port it does not vary with hostility. [2]
+fact A captain of Count rank or higher pays no duty at ports where their nation's influence is 10% or more. [2]
+fact The top five investors of a port get duty reductions of 10, 8, 6, 4 and 2 percent; a company base gives 8 percent, but none where the company sits in its own nation's port. [2] [3]
+fact US observations of the 100% price divided by the US base cluster by port at 1.00 (13 ports), 1.07 (8), 1.08 (20) and 1.14 (2) in Hosehead's guide (2011-2012), and at 1.00, 1.07, 1.09 and 1.14 in English wiki rows: the duties US captains paid. [4]
+fact GVDB records the non-allied purchase at about 1.14 x the allied purchase over 564 records, and estimates the allied sale at about 1.167 x the non-allied sale. [5]
 rule Resolve current ownership, alliance, captain nationality and active tariff modifiers at quote time. Store the applied rate and rounded total on the quote. Requote after allegiance changes.
+rule Sailing Era choice: duty is 0 at a port of the captain's nation or allied to it; elsewhere it is a power term from 0% for the least powerful nation to 14% for the most powerful (linear in the owner nation's power rank), plus the hostility term (-5% to +5%) at that nation's own cities, clamped to 0% to 14%.
+rule A buy price is multiplied by (1 + duty); a sale price by (1 - duty).
+rule Investor rank reductions (10, 8, 6, 4, 2 points), the company reduction (8 points) and the Count waiver lower the duty, never below 0; reductions do not stack beyond 0.
+rule Store the applied duty with the quote; a change of allegiance, alliance, rank or hostility makes the next quote use the new duty.
 data Evidence 1 = resources.jp/wiki/TradeItem.txt / page.title=TradeItem, #i0968ec1
 ref [1] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #i0968ec1
+ref [2] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #i0968ec1 (Customs Duty)
+ref [3] resources.jp/wiki/Investment.txt | JP wiki Investment, snapshot 2026-11-26, section #c02d031c (benefits of investment rankers)
+ref [4] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt | facts on Hosehead P- and English wiki duty factors, 2026-12-10
+ref [5] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.porto.txt | GVDB quotes and Porto town page (2019-12-11 capture), purchase and sale columns
 test PortTariff_should_apply_zero_tariff_when_port_is_allied
 test PortTariff_should_requote_when_allegiance_changes_before_settlement
+test PortTariff_should_charge_no_duty_when_port_belongs_to_captain_nation
+test PortTariff_should_charge_14_percent_when_owner_is_most_powerful_and_relation_is_normal
+test PortTariff_should_clamp_duty_to_14_percent_when_hostility_adds_5
+test PortTariff_should_clamp_duty_to_0_when_alliance_subtracts_5_from_least_powerful_owner
+test PortTariff_should_lower_sale_price_by_duty_when_selling
+test PortTariff_should_waive_duty_when_count_sells_where_nation_influence_is_10_percent
+test PortTariff_should_keep_duty_when_count_sells_where_nation_influence_is_9_percent
+test PortTariff_should_subtract_10_points_when_captain_is_first_investor
+test PortTariff_should_requote_with_new_duty_when_alliance_changes
+open How did UWO measure nation power for the duty, and how often did it update?
+open Did the hostility term add to the power term, and what did the US edition cap the total at (US observations never exceed about 1.14)?
+open Is the sale duty symmetric with the purchase duty? GVDB estimates use 1.14 on purchases and about 1.167 on sales.

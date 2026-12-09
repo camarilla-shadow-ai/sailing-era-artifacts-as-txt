@@ -26,6 +26,8 @@ rule Sailing Era choice: before that, the good is listed for a captain whose per
 rule A captain ranked 1st to 5th in a port's investment adds 5000, 4000, 3000, 2000 or 1000 to the development used for listing gates, never for fixed recipe gates.
 rule The cost of one investment share is INT(total invested by the captain in that port / 200,000) x 1,000 + 3,000 ducats.
 rule Sailing Era choice: where US sources disagree on a gate, the lower gate applies.
+rule Sailing Era choice (designer, 2026-12-10: fair and player-friendly): city development never decreases, and a good once unlocked for a captain by personal investment or by rank stays unlocked for that captain even if the rank is lost.
+rule Sailing Era choice: a range gate in the sources (for example I-120-150K) uses its lower end.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Town__Lisbon.txt / page.title=Town/Lisbon, #q3693fda
 data Evidence 3 = resources.fandom/pages/Special-Shipbuilding.txt / page.title=Special Shipbuilding, revision 120468
@@ -63,6 +65,8 @@ test PortInvestment_should_ignore_rank_bonus_when_gate_belongs_to_fixed_recipe
 test PortInvestment_should_charge_3000_per_share_when_captain_total_is_199999
 test PortInvestment_should_charge_4000_per_share_when_captain_total_reaches_200000
 test PortInvestment_should_apply_lower_gate_when_us_sources_disagree
+test PortInvestment_should_keep_unlock_when_captain_drops_out_of_top_five
+test PortInvestment_should_keep_development_when_no_investment_arrives_for_a_month
 open What is the Hosehead I- ladder (60K to 720K): fixed steps in the game's investment menu, or the guide author's rounding?
 open Which development gate is right where Hosehead and klankamakazee disagree (12 of 20 pairs, for example Kaffa Iron Ore 18000 or 60000)?
 open What do the WalkerPedia 69 item prefixes mean (6-diamond, c-lumber, cc-lumber, 1c-silver, 1v-silver*)?

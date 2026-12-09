@@ -2,9 +2,52 @@ title Price fluctuation
 status undone
 depends server.trade.market-quote
 identity 00243 server.trade.price-fluctuation
+term Tick = one market fluctuation step at a port, about hourly
+term Market status = Welcome (normal), Great Surge, Sell Now, Overstock or Great Crash, as the Market Clerk says it
 fact The market guide documents changing price levels and market conditions. [1]
+fact Market rates change about every hour with a cycle of roughly 16 to 24 hours; heavy buying or selling shortens the interval and speeds the cycle. [2]
+fact Outside crashes and surges a rate moves by a fixed step that seems fixed per good: paper lanterns, Saori, Wuxu Porcelain and Huzhou Brushes 5%, gold 9%, Tanegashima 2%; some goods such as fished fish stay at 100% in normal times. [2]
+fact A rate keeps rising, turns down at a threshold that looks random, keeps falling and turns up again near a floor; for lanterns, Saori, Wuxu Porcelain and Huzhou Brushes the floor is 75% and the turn-down averages about 120%, at most about 145%. [2]
+fact Rates seem to rise more where demand is high, but this is not proven. [2]
+fact The Market Clerk or Apprentice tells the status in five lines: Great Surge, Sell Now, Welcome, Overstock, Great Crash; surges and crashes start only from Welcome. [2]
+fact An artificial crash runs Great Crash for 2 ticks, then Overstock for 2 ticks, then Welcome; a surge runs Great Surge, Sell Now, Welcome the same way, so recovery takes up to about 4 hours; natural ones may start at Sell Now or Overstock. [2]
+fact Selling a large quantity of one good at once can crash its category at that city, except where the city itself sells a good of that category (crash resistance); buying a lot in a short time can cause a surge but needs many captains. [2]
+fact Only one anomaly can run in a city at a time: while one category is crashed or surging no other category there can crash or surge, which players use to sell safely after crashing a cheap category first (crash adjustment). [2]
+fact After a crash ends the rate of that category often stays low, so repeated crashes of the same category are hard; natural crashes may spread to nearby ports but reportedly not across culture spheres. [2]
+fact Selling a moderate quantity of some goods may be followed by a higher price and the message that the good is gaining popularity. [3]
+fact Hosehead (US, 2011-2012) says prices fluctuate wildly and are often good for a day or less, and recommends day trading in a loop of 3 or 4 nearby ports. [4]
+fact The Unprecedented Prosperity event (JP, 2013-01-08 to 2013-01-21, daily 20:00 to 24:00) made one category in one Adriatic town surge and stay between 200% and 250%, for example Wares in Venice until 2013-01-14; 39 such boom events are recorded. [5]
 rule Store separate local price state per goods class and period. On a scheduled boom or slump version the affected quotes, apply configured class and port multipliers and show the condition. Other classes retain their price. Expiry returns to the baseline profile.
+rule Sailing Era choice: each port keeps a rate per good, a direction and a step; every hour on the hour one tick moves each rate one step in its direction.
+rule Sailing Era choice: the step is per good, default 5%, gold 9%, Tanegashima 2%; goods marked stable (fished fish) stay at 100% in Welcome status.
+rule Sailing Era choice: a rising rate turns down when it passes a turn point drawn uniformly from 110% to 130% at each turn, never above 145%; a falling rate turns up at 75%.
+rule Sailing Era choice: within one hour at one port, selling 1,000 or more units of one category where no listed good shares that category starts a Great Crash of that category, if the port status is Welcome.
+rule Sailing Era choice: a Great Crash sets that category's rates to 80% of their value (never below 60%) for 2 ticks, then Overstock for 2 ticks with rates recovering one step per tick, then Welcome; a Great Surge mirrors it at 120% (never above 160%) from purchases of 5,000 units of one category within one hour by all captains.
+rule While a port is in any anomaly, no other category there can crash or surge, as in UWO.
+rule Sailing Era choice (friendly): natural anomalies happen with probability 1% per port per tick, may spread to adjacent ports of the same culture sphere, never across spheres.
+rule An authored boom event holds one category at one port between its configured bounds (200% to 250% by default) during its scheduled hours, then hands the rate back to the normal tick.
+rule The Market Clerk line shows the port status of the category asked about, using the five UWO statuses with Sailing Era wording.
 data Evidence 1 = resources.jp/wiki/TradeItem.txt / page.title=TradeItem, #k6ceaea4
 ref [1] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #k6ceaea4
+ref [2] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #k6ceaea4 (Market Rate Fluctuations and Status)
+ref [3] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #exchange (production location, gaining popularity message)
+ref [4] resources.googledrive/ports-and-services-hosehead/sheet.03.notes.txt | Hosehead UWO Port Guide, tab 3 Notes, rows 17 to 21 (Day Trading)
+ref [5] resources.jp/wiki/LiveEvent__EconomicBoom1.txt | JP wiki LiveEvent/EconomicBoom1, snapshot 2026-11-26, sections Implementation, Event Procedure, Progression; pages EconomicBoom1 to 39
 test PriceFluctuation_should_invalidate_existing_quote_when_local_class_booms
 test PriceFluctuation_should_preserve_other_class_when_one_class_slumps
+test PriceFluctuation_should_move_rate_one_step_when_hour_ticks
+test PriceFluctuation_should_turn_up_when_falling_rate_reaches_75_percent
+test PriceFluctuation_should_turn_down_when_rate_passes_turn_point
+test PriceFluctuation_should_never_exceed_145_percent_when_rising
+test PriceFluctuation_should_keep_fished_fish_at_100_when_status_is_welcome
+test PriceFluctuation_should_stay_normal_when_999_units_of_one_category_sell_in_an_hour
+test PriceFluctuation_should_crash_category_when_1000_units_sell_in_an_hour
+test PriceFluctuation_should_not_crash_when_port_lists_a_good_of_that_category
+test PriceFluctuation_should_block_second_crash_when_another_category_is_crashed
+test PriceFluctuation_should_return_to_welcome_after_four_ticks_when_crash_started
+test PriceFluctuation_should_not_spread_crash_when_neighbour_is_in_another_culture_sphere
+test PriceFluctuation_should_hold_rate_between_200_and_250_percent_when_boom_event_runs
+open What quantity starts an artificial crash or surge in UWO, and how deep does a crash push the rate?
+open How often do natural anomalies happen, and how far do they spread?
+open What are the per-good steps beyond the five recorded (lanterns, Saori, Wuxu Porcelain, Huzhou Brushes, gold, Tanegashima)?
+open Does the gaining-popularity message raise the rate of that good, and by how much?

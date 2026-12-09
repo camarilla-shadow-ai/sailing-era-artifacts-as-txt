@@ -3,7 +3,13 @@ status undone
 depends server.trade.settle-cargo, server.progression.learn-skill
 identity 00418 server.trade.specialty-sale
 fact A profitable sale of at least fifty each of two or more qualifying specialty goods grants bonus experience and fame. [1]
+fact Each culture sphere has specialty goods bought in its towns or nearby landing points; some towns sell specialties of a neighbouring sphere or, in some eras, of a distant one. [3]
+fact Selling specialty goods from a distant culture sphere gives extra trade fame and experience; the distance between spheres is a table from 0 (adjacent) to 16. [3]
+fact The distance does not decide the sale price: some goods sell high only in certain regions, and Near East specialties may sell cheaply in Arabia, Persia and India. [3]
+fact Selling 50 or more of each specialty with at least one successful price raise gives a purchase order; units received = specialties sold + raise attempts - 2. [4]
 rule Settle the whole sale using recorded acquisition costs and origin cultures. Count distinct qualifying lines after combining stacks. Award the configured distance-based bonus once with a profitable receipt.
+rule The distance table and each good's home sphere are catalog data; the specialty bonus changes fame and experience only, never the sale price.
+rule A sale of 50 or more each of two or more specialty goods with at least one successful raise grants a purchase order of a random category, count = specialty lines sold + raise attempts - 2, at least 1 (Sailing Era floor).
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/TradeItem.txt / page.title=TradeItem, #qaf7dbc1
 data Evidence 2 = resources.general/source.09.01-edit.e092e2204182.txt / Local Specialties Trade Goods, A1:H1, commodity and regional prices
@@ -12,6 +18,11 @@ data Resource artifacts.h.trade/artifact.00418.server.trade.specialty-sale.local
 data Resource artifacts.h.trade/artifact.00418.server.trade.specialty-sale.regular-trade-goods.txt = Regular Trade Goods (source.09.01 worksheet / Regular Trade Goods)
 ref [1] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #qaf7dbc1
 ref [2] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.txt | Local Specialties Trade Goods (source.09.01 worksheet / Local Specialties Trade Goods) / Local Specialties Trade Goods, A1:H1, commodity and regional prices
+ref [3] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, sections #SPMap and #qaf7dbc1 (culture spheres, distance table)
+ref [4] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #ta11a3e7 (purchase order via sale)
 test SpecialtySale_should_award_combo_when_two_specialties_sell_fifty_each
 test SpecialtySale_should_exclude_line_when_only_forty_nine_units_sell
 test SpecialtySale_should_reject_bonus_when_sale_breaks_even
+test SpecialtySale_should_leave_price_unchanged_when_distance_is_high
+test SpecialtySale_should_grant_purchase_order_when_two_lines_of_fifty_sell_after_one_raise
+open Does the specialty bonus scale linearly with distance, and where is its ceiling?

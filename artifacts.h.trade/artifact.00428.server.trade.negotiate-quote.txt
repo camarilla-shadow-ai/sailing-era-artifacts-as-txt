@@ -3,12 +3,46 @@ status undone
 depends server.trade.market-quote, server.progression.learn-skill
 identity 00428 server.trade.negotiate-quote
 fact Kamurai reports sell increases of Accounting rank plus three percent and buy reductions of rank plus five percent per success, capped at twenty percent of baseline. A failure resets the price. [1]
-rule Keep the baseline, side, accepted negotiations and remaining attempts on one captain's quote. Apply the documented adjustments against baseline and round whole ducats down. Reset the quote on failure and check its version again at settlement.
+fact Since the update of 2006-08-30, consecutive haggles change the price by a direct percentage: discount INT((Accounts rank + 5) x 2 / 3) percent, increase INT((Accounts rank + 3) x 2 / 3) percent; haggling stops at 20% either way. [3]
+fact The JP table of single-step change by Accounts rank runs from -4% and +2% at rank 1 to -17% and +15% at rank 20. [3]
+fact The number of consecutive haggles depends on the nation's influence in the city: 1 at 0-9%, 2 at 10-19% ... 10 at 90-99%, 11 at 100%; then the log says further negotiation at this price is impossible. [3]
+fact Proficiency is gained only when a haggle succeeds and the deal closes: 3 for one success, 5 for two, 7 for three. [3]
+fact A Renegotiation demand item lets a captain negotiate again at the market. [4]
+fact Accounts rank raises the success rate and the effect; Sociability reduces the effect of a failed negotiation. [5]
+fact Skill texts: Accounting Support keeps a failed raise from affecting prices; Forced Negotiations guarantees success both ways; Skilled Price Negotiations gives advantageous lowering; Negotiation Techniques widens the raising range and cannot be shared with the fleet. [6]
+fact US players (Ivyro Sociability page, capture 2025-09-27) report that the cap is 20% reached in 2 or 3 haggles depending on Accounts rank, that the number of haggles depends on the nation's influence and possibly personal investment, and that Sociability raises the success chance. [7]
+fact The US title Legendary Tycoon raises the haggling cap to 30% for the holder and a nearby mentee; Negotiation Techniques adds 11%, for a total of 141% of the baseline. [8] [9]
+rule Keep the baseline, side, accepted negotiations and remaining attempts on one captain's quote. Apply the documented adjustments against baseline and round whole ducats down. Apply the failure rule below and check the quote version again at settlement.
+rule Sailing Era choice: each successful haggle changes the quote by INT((Accounts rank + 5) x 2 / 3) percent down when buying or INT((Accounts rank + 3) x 2 / 3) percent up when selling, added against the baseline, capped at 20% (30% with Legendary Tycoon, plus 11% raise with Negotiation Techniques).
+rule A captain may haggle 1 + INT(own nation influence in the port / 10) times per transaction, at most 11; a Renegotiation demand item resets the count once.
+rule Sailing Era choice: success chance is 50% + 3% per Accounts rank + 2% per Sociability rank, at most 95%; Forced Negotiations makes it 100%.
+rule Sailing Era choice (friendly): a failed haggle ends haggling for this transaction; it returns a raised sale price to baseline unless Accounting Support is active, and keeps a lowered purchase price.
+rule A deal closed after 1, 2 or 3 or more successes gives 3, 5 or 7 Accounts proficiency.
 data Evidence 1 = kamurai.skill-skill-syounin.htm.998e4fbe0443.html / CP932 merchant skills, Accounting, price negotiation examples and limit
 data Evidence 2 = resources.trade/source.kamurai.998e4fbe0443.txt / Accounting section, byte-identical to whole-site CP932 copy
 data Part artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant-skills.source-notes.txt = Merchant skills (Source notes / kamurai.skill-skill-syounin.htm.998e4fbe0443.html)  |  984 records  |  1 through 984
 data Part artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant-skill-notes.source-notes.txt = Merchant skill notes (Source notes / resources.trade/source.kamurai.998e4fbe0443.txt)  |  984 records  |  1 through 984
 ref [1] artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant-skills.source-notes.txt | Merchant skills (Source notes / kamurai.skill-skill-syounin.htm.998e4fbe0443.html) / CP932 merchant skills, Accounting, price negotiation examples and limit
 ref [2] artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant-skill-notes.source-notes.txt | Merchant skill notes (Source notes / resources.trade/source.kamurai.998e4fbe0443.txt) / Accounting section, byte-identical to whole-site CP932 copy
+ref [3] resources.jp/wiki/Skill__Merchant.txt | JP wiki Skill/Merchant, snapshot 2026-11-26, section Accounts #mskill-k (after 2006-08-30, rank table, influence table, messages)
+ref [4] resources.fandom/pages/Renegotiation-demand.txt | EN wiki Renegotiation demand, revision 121523, ItemInfo
+ref [5] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, rows Accounts and Sociability
+ref [6] artifacts.c.skills/artifact.00694.shared.catalog.skills.accounting-support.txt | US client texts of Accounting Support, Forced Negotiations, Skilled Price Negotiations, Negotiation Techniques (same folder)
+ref [7] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=30000079.txt | Ivyro US Sociability page, capture 2025-09-27, player comments lines 570-633
+ref [8] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=88880581.txt | Ivyro US title Legendary Tycoon, capture 2022-12-24, Effect line 1
+ref [9] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=70003188.txt | Ivyro US page, line 178 (Negotiation Techniques 11% max, total 141%)
 test NegotiateQuote_should_cap_sale_increase_when_successes_exceed_twenty_percent
-test NegotiateQuote_should_restore_baseline_when_negotiation_fails
+test NegotiateQuote_should_restore_sale_baseline_when_raise_fails
+test NegotiateQuote_should_keep_lowered_buy_price_when_discount_fails
+test NegotiateQuote_should_lower_buy_price_by_6_percent_when_accounts_rank_is_5
+test NegotiateQuote_should_raise_sell_price_by_5_percent_when_accounts_rank_is_5
+test NegotiateQuote_should_stop_at_20_percent_when_successes_exceed_cap
+test NegotiateQuote_should_stop_at_30_percent_when_captain_holds_legendary_tycoon
+test NegotiateQuote_should_allow_one_haggle_when_influence_is_9_percent
+test NegotiateQuote_should_allow_two_haggles_when_influence_is_10_percent
+test NegotiateQuote_should_allow_eleven_haggles_when_influence_is_100_percent
+test NegotiateQuote_should_always_succeed_when_forced_negotiations_is_used
+test NegotiateQuote_should_keep_raised_price_when_accounting_support_is_active_and_haggle_fails
+test NegotiateQuote_should_give_7_proficiency_when_deal_closes_after_three_successes
+open What was the real haggle success chance and how much did Sociability and personal investment add?
+open The older Kamurai values (rank + 3 and rank + 5 percent per success) predate the 2006-08-30 change; did the US edition launch with the newer 2/3 values?

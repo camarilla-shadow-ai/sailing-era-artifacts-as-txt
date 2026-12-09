@@ -2,12 +2,42 @@ title Market quote
 status undone
 depends server.port.arrival, server.storage.catalog-provider
 identity 00026 server.trade.market-quote
+term Market rate = percent of the port's base price at which a good is quoted now; 100% is the base
+term Quote = unit price in ducats for one captain, port, good and side (buy or sell), with the rate, duty, haggle and quantity terms that produced it
 fact The Japanese Seville market lists wheat at a tax-exclusive base price of 39. [1]
+fact The market rate shown in percent is based on the base price in the current city with customs duty applied on top; the Accounts skill is needed to see it. [2]
+fact Buying one unit leaves the price unchanged; buying two or more together lowers the price by about 3 x ln(quantity) percent. [2]
+fact The purchase price of cargo is shown in red when the sale value is lower; this also applies to plundered goods. [2]
+fact With the Accounts skill, the Neighboring Town Market Rates button shows rates of discovered nearby towns while selling: rank 1 shows 1 town, rank 2 shows 2 towns, and so on. [3]
+fact Goods prohibited by local culture have their transaction value set to 0: pigs, pork, wild boar and all alcohol in North Africa, Turkey, the Near East, the Red Sea, Arabia, Persia and Southeast Asia; beef as well in India; all alcohol in Oceania. [4]
+fact klankamakazee computes the shown price as round(base / 100 x rate). [5]
+fact The US base price is the allied purchase price at 100%; the non-allied GVDB purchase is about 1.14 x base; a port buys back a good it sells at half the base. [6]
 rule Request a buy or sell quote by port, good and direction at the local market. Return an expiring versioned unit price in ducats and maximum units. For the baseline use an authored sell price and zero tax. A missing listing gives no buy quote.
+rule Sailing Era choice: a buy quote is base x rate / 100, then x (1 + customs duty), then x (1 - haggle discount), then x (1 - quantity discount), rounded to the nearest ducat and never below 1.
+rule Sailing Era choice: a sell quote is sell base x rate / 100, then x (1 - customs duty), then x (1 + haggle increase), rounded to the nearest ducat; the quantity discount never applies to sales.
+rule Sailing Era choice: the quantity discount is 3 x ln(quantity) percent for 2 or more units bought in one order, capped at 20 percent.
+rule A good prohibited by the port's culture quotes 0 and the market refuses to buy it, so a captain never sells cargo for nothing by mistake.
+rule The rate shown to a captain is the rate after customs duty, as in UWO; a captain without the Accounts skill sees prices but no rates.
+rule With the Accounts skill at rank r, the sell screen shows the rates of the r nearest discovered towns that list the good.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Town__Seville.txt / page.title=Town/Seville, #q01e3da0 Wheat
 data Resource artifacts.h.trade/artifact.00026.server.trade.market-quote.town-seville-source-notes.txt = Japanese wiki / Town/Seville
 ref [1] artifacts.h.trade/artifact.00026.server.trade.market-quote.town-seville-source-notes.txt | Japanese wiki / Town/Seville / page.title=Town/Seville, #q01e3da0 Wheat
+ref [2] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #exchange (Market: rates, quantity, purchase price)
+ref [3] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #c6160c69 (Neighboring Town Market Rates)
+ref [4] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #p3329c22 (trading prohibited by religion and customs)
+ref [5] resources.klankamakazee/market.prices-by-port.txt | klankamakazee header, shown price formula from UWO_Basics.js, captured 2026-12-04
+ref [6] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt | facts on GVDB price columns and the US allied base, 2026-12-10
 test MarketQuote_should_quote_39_ducats_when_baseline_seville_lists_wheat
 test MarketQuote_should_withhold_buy_quote_when_good_is_unlisted
 test MarketQuote_should_distinguish_buy_and_sell_when_prices_differ
+test MarketQuote_should_charge_base_when_one_unit_is_bought_at_100_percent_with_no_duty
+test MarketQuote_should_discount_by_3_ln_2_percent_when_two_units_are_bought
+test MarketQuote_should_cap_quantity_discount_at_20_percent_when_order_is_very_large
+test MarketQuote_should_skip_quantity_discount_when_selling
+test MarketQuote_should_quote_zero_and_refuse_sale_when_alcohol_is_offered_in_arabia
+test MarketQuote_should_show_two_nearby_rates_when_accounts_rank_is_2
+test MarketQuote_should_hide_rate_when_captain_lacks_accounts
+open In which order did UWO apply rate, duty, haggle and quantity discount, and how did it round?
+open Was the UWO quantity discount capped, and did it apply to sales?
+open What is the sell base of a good at a port that does not sell it? No US source gives one; step 4 of the trade task keeps sell rows as observations.
