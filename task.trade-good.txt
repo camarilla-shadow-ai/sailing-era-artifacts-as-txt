@@ -78,6 +78,23 @@ Steps (most value first; each step ends with check 0 problems and a commit; neve
    into the goods files as "data Player report = <date> | <port or region> | <price or rate> | <source line>";
    summarize patterns as facts in 00243 (for example the 2nd Age nanban nerf).
 6. Nanban and rare goods prices: Ivyro 85000032-44, RTG__Prices, TradeItem__Rare* into 00144, 00205, 00200.
+   Nanban model sources: resources.jp/wiki/NanbanTrade.txt (394 lines: regional base exchange rate, stock of the
+   item brought in and of the item taken, duplicates lower rate and contribution, trading skill +2% amount per rank,
+   ship bonus +20%, daily-count penalty removed October 2013, purchase price inherited, sell tiers at a 100% ally
+   port 43k / 38k / 28k, before 2nd Age 60k / 50k / 40k, price 0 for sake and wild boar in the Islamic region),
+   NanbanTrade__log*, NanbanTrade__OceanLiner, EasternTrade* (Xi'an barter: stock-based, 50 minimum, 5 per day,
+   visit another town between trades). Ivyro comments report the same 2nd Age cut (20-30%): cross-check.
+6b. Model, not formula. UWO's real constants are server-side and were never published; nobody recovered them,
+   and we will not either. Sailing Era needs a model that reproduces every recorded behaviour with US numbers:
+   write the market and nanban models as rules (state, tick, triggers, bounds), each constant a Sailing Era choice
+   with an open, then a one-off simulator (archive) that replays them and checks the recorded facts:
+   market rate ticks about hourly, cycle 16-24 h, fixed step per good (lanterns 5%, gold 9%, Tanegashima 2%),
+   floor 75%, ceiling about 120% (up to 145%), direction keeps until a threshold turn; surge/crash state machine
+   (Great Surge or Crash, 2 ticks, Sell Now or Overstock, 2 ticks, Welcome; at most about 4 h); a crash hits one
+   category only and not where that good is sold locally; quantity discount about 3 x ln(quantity) %; customs
+   duty -5% to +5% by nation power and hostility (14% spread), waived for Count and above where the nation holds
+   10% influence, investor rank reductions 10/8/6/4/2%, company port 8%; source resources.jp/wiki/TradeItem.txt
+   #k6ceaea4 and #i0968ec1. Calibrate base prices and nanban sell tiers from the US sources of steps 2 and 5.
 7. Optional: WalkerPedia 68 profit table as a check on step 2 (flag rows that disagree by more than 10%).
 8. Close: Progress line here and in task.drain-by-group.txt, archive scripts with ARCHIVE.index lines,
    move this file to resources.history/ when done.
