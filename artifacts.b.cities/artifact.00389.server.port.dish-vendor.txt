@@ -3,10 +3,13 @@ status undone
 depends server.actor.scene-interaction, server.storage.command-receipt
 identity 00389 server.port.dish-vendor
 fact Food sellers stock different dishes by town and buy them back for two thirds of their sale price. [1]
+fact A US player guide says a tavern clerk pays a better price for a dish the clerk also sells, and that the clerk's dish stock refills by a random amount about every 5 minutes. [2]
 rule Display the local food seller's eligible dishes and quantities. Quote buyback in whole ducats rounded down, then remove sold portions and credit the quoted amount atomically.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/DishesSales.txt / page.title=DishesSales, #p0b3b025
 data Resource artifacts.b.cities/artifact.00389.server.port.dish-vendor.dishessales-source-notes.txt = Japanese wiki / DishesSales
 ref [1] artifacts.b.cities/artifact.00389.server.port.dish-vendor.dishessales-source-notes.txt | Japanese wiki / DishesSales / page.title=DishesSales, #p0b3b025
+ref [2] resources.googledrive/docs/cooking-for-profit.txt | CPC money making guide, Cooking, lines 73 and 721
 test DishVendor_should_credit_twenty_when_portion_sells_at_thirty
 test DishVendor_should_hide_dish_when_local_vendor_does_not_stock_it
+open What does a tavern clerk pay for a dish the clerk does not sell, and how large is the 5-minute restock? The US guide gives neither number.

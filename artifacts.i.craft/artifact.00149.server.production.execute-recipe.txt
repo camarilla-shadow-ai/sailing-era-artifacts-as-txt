@@ -15,6 +15,8 @@ fact The Japanese GVDB 2019 recipe list names a separate great-success product o
 fact The client text of Ultimate Stern Flare Howitzer says the product is the same even with Great Success. [10]
 fact Factory recipes charge a usage price in ducats per craft. Heavy Rapid-fire Bow Autocannons costs 2,509,200 ducats. [11]
 fact Korean ornament commissions cost 50,000 to 362,100 ducats each. [12]
+fact A US player guide says hull and fitting recipes that need Shipbuilding (for example Medium flush deck, Shipbuilding 9, and Marine sweeper, Shipbuilding 13) can be made by a captain who has the rank or who is in a fleet with a Shipbuilder of that rank. [13]
+fact The same guide series says a great success raises crafted armour defence: Plate Armour 50 base reaches 66. [14]
 rule At an eligible production station require the recipe, all access conditions and all input quantities. On confirmation consume inputs and configured costs and publish just the selected documented outcome. Preserve inventory on validation failure.
 rule For milling, settle one wheat against exactly one of the three documented output counts. Drive the outcome selector explicitly in the acceptance fixture.
 rule A Sailing Era craft request carries an authenticated character, request ID, reviewed recipe version, source access identity and positive integer batch count. The server resolves ingredients, outputs, costs and requirements from its catalog; client-submitted names, prices or output IDs never determine settlement.
@@ -33,6 +35,7 @@ rule Sailing Era choice: a recipe with no recorded cost charges no ducats. An al
 rule Deduct production vigor as the production vigor cost contract computes it, once per craft, and reject the craft when the captain has too little.
 rule Check the rank gate and credit production proficiency as server.production.proficiency-gain defines: shown rank for every listed skill, proficiency to the primary skill only.
 rule Select the outcome with the chances server.production.great-success-chance defines, including the ship skill yield roll and the friendly failure rule.
+rule Sailing Era choice, the friendlier reading: a required Shipbuilding rank on a crafting recipe is met when the captain or any member of the captain's fleet has that rank; every other required skill must be the captain's own.
 data Catalog navigation = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Source access navigation = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
 data Album acquisition contract = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
@@ -100,6 +103,8 @@ ref [9] ../sailing-era-artifacts-as-txt.archieves/resources.jp/gvo.2026-11-26.sq
 ref [10] artifacts.i.craft.casting/artifact.00789.shared.craft.casting.ultimate-stern-flare-howitzer.txt | Recipe block, Description
 ref [11] artifacts.i.craft.casting/artifact.00789.shared.craft.casting.heavy-rapid-fire-bow-autocannons.txt | Recipe block, Usage price; resources.jp/wiki/IndustrialRevolution.txt row Heavy Rapid-fire Bow Autocannons
 ref [12] artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.txt | Korean commission Cost lines
+ref [13] resources.googledrive/docs/handicrafts-for-profit.txt | CPC money making guide, Handicrafts, lines 345 and 640 (Medium flush deck, Marine sweeper)
+ref [14] resources.googledrive/docs/casting-for-profit.txt | CPC money making guide, Casting, line 479 (Plate Armour)
 test ExecuteRecipe_should_produce_one_6914_when_rank_six_and_inputs_match
 test ExecuteRecipe_should_reject_rank_five_when_rank_six_is_required
 test ExecuteRecipe_should_preserve_inputs_when_third_ingredient_is_short
@@ -126,7 +131,10 @@ test ExecuteRecipe_should_grant_cannon_18_when_cannon_18_succeeds
 test ExecuteRecipe_should_grant_ultimate_stern_flare_howitzer_when_it_greatly_succeeds
 test ExecuteRecipe_should_reject_heavy_rapid_fire_bow_autocannons_when_captain_has_2509199_ducats
 test ExecuteRecipe_should_charge_2509200_ducats_when_heavy_rapid_fire_bow_autocannons_is_crafted
+test ExecuteRecipe_should_allow_marine_sweeper_when_a_fleet_member_has_shipbuilding_13
+test ExecuteRecipe_should_refuse_marine_sweeper_when_no_fleet_member_has_shipbuilding_13
 open Execute these cases in the C# server and storage implementation before marking done. Source outcome probabilities and exact runtime item mappings remain separate reviewed configuration requirements.
 open What are UWO's probabilities for minor success, success, great success and failure? No local source records them; server.production.great-success-chance holds the project's starting values.
 open How do boosts shift the yield range in UWO? The floor rule is a project choice from designer recollection.
 open Which other productions charge ducats? Sources record usage prices only for factories and costs only for ornament commissions.
+open Did UWO let a fleet member's Shipbuilding rank cover a crafting recipe? Only the US CPC guide says so; the skill owners still say the captain meets every rank.
