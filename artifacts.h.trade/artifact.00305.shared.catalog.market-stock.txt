@@ -24,6 +24,10 @@ fact klankamakazee and Ivyro disagree by more than 0.5% on 23 of the joined port
 fact The JP GVDB allied purchase disagrees with the US base on 61 port and good pairs, for example Pepper at Alexandria 8960 (2018-09-08) against 5504 for the US. [15]
 fact klankamakazee lists some goods with amount 0 and a high development gate at double the usual base, for example Cotton at Copenhagen 536 with development 70000 against 268 at producing ports; the English wiki also shows Copenhagen Cotton at 536 at 100%. [10] [14]
 fact In East Asia the market is replaced by Market Keepers who run Nanban Trade: goods from outside East Asia are exchanged for East Asia goods when the conditions are met. [16]
+fact WalkerPedia tab 68 (Trade Profits) gives a buy and a sell price for 25 goods; 23 of them have US port bases: 7 buy prices are within 10% of a US port base, 15 are 16% below to 62% above the nearest base, inside the market rate and duty range, and Tumbaga at 10,100 is twice its only US base (5,004). [17]
+fact All 8 WalkerPedia sell prices with a klankamakazee sell base agree within 10% (Nutmeg 26,300 against 24,831, Pearl 10,700 against 11,890). [17]
+fact Distinctive WalkerPedia buy prices (5,290 Inca Rose, 10,100 Tumbaga, 5,253 Sapphire, 2,756 Cat's Eye, 5,700 Pearl) do not occur in Hosehead sheet 2, and Hosehead gives Tumbaga P-5404; WalkerPedia tab 68 is not copied from Hosehead. [17] [18]
+fact The US bases for Pepper include Venice 5,504 and Alexandria 4,500 next to 256 in Calicut and Banda Aceh; a US player wrote in 2012 that in Europe only Venice sells pepper, at about 5,000. [19]
 rule A trade good itself (category, trading skill, nanban, description, acquisition) is defined in the trade goods catalog; this artifact owns where and at what price it is sold.
 rule Return dated local listings with cost, currency, trading class and access requirements. Preserve separate selling and buying terms and cultural specialties.
 rule The same purchase category covers wheat and chickens with different trading skills. Keep a vendor listing distinct from a trade-good definition.
@@ -37,6 +41,7 @@ rule Sailing Era choice (designer, 2026-12-10): klankamakazee is the oldest US s
 rule East Asia ports have no ducat purchase listing; their goods are obtained only through the nanban exchange (server.trade.nanban-permit).
 rule Hosehead and English wiki prices are duty-inclusive observations: they witness a base only at a duty-free port and are never loaded as a base on their own.
 rule Sell rows are observations only; no sell base is loaded until the sell price model is decided (server.trade.specialty-sale and server.trade.market-quote).
+rule Sailing Era choice: WalkerPedia tab 68 changes no base price; its buy prices fit the US bases times rate and duty, and its sell prices agree, so the step 2 US bases stay.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = trade_good.jsonl / English block 4, trade_good, all rows, native key at array offset 0, 683 records, native IDs 1600001 to 1601136
 data Evidence 2 = trade_good_category.jsonl / English block 4, trade_good_category, all rows, native key at array offset 0, 20 records, native IDs 0 to 19
@@ -99,6 +104,7 @@ data Price field join script = ../sailing-era-artifacts-as-txt.archieves/resourc
 data US development (WalkerPedia 69) = one line after the US prices block in 86 port companions: development, top 5 investors in million ducats, region, sheet row
 data US price join (2026-12-10) = 1290 buy rows in 180 port companions | 13285 sell observations | 351 trade-good files with US base lines | 23 klankamakazee and Ivyro conflicts, Ivyro kept as newer | 61 JP GVDB disagreements
 data US price builder scripts = ../sailing-era-artifacts-as-txt.archieves/resources.tools/script.us-prices-gather.py and script.us-prices-build.py
+data WalkerPedia 68 check = block "WalkerPedia 68 check" in 24 goods files of artifacts.d.trade-goods*
 ref [1] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-good.english-client.txt | Trade goods (US client / trade_good) / English block 4, trade_good, all rows, native key at array offset 0, 683 records, native IDs 1600001 to 1601136
 ref [2] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt | Trade good category (US client / trade_good_category) / English block 4, trade_good_category, all rows, native key at array offset 0, 20 records, native IDs 0 to 19
 ref [3] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / Korean Nojoy, tradegoods, all rows, key=id, 615 records, native IDs 2533 to 3558132
@@ -115,6 +121,9 @@ ref [13] resources.googledrive/ports-and-services-hosehead/sheet.02.full.txt | H
 ref [14] artifacts.d.trade-goods.textile/artifact.00756.shared.trade-goods.textile.cotton.txt | English wiki Cotton revision 120758, Buy rows (Abidjan 292 at 109%, Copenhagen 536 at 100%); same reading for all goods files
 ref [15] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.alexandria.txt | block US prices (English edition), rows US buy Pepper
 ref [16] resources.jp/wiki/NanbanTrade.txt | JP wiki NanbanTrade, snapshot 2026-11-26, lines 9-10 (Market Keepers in East Asia)
+ref [17] resources.walkerpedia/sheet.68.trade-profits.txt | WalkerPedia tab 68 Trade Profits, rows 2-26, columns A-E
+ref [18] resources.googledrive/ports-and-services-hosehead/sheet.02.full.txt | Hosehead UWO Port Guide, sheet 2 Full, row 320 (Tumbega P-5404)
+ref [19] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600207.txt | Ivyro Pepper, comment by Cao Wei 06-20-2012
 test MarketStock_should_select_foodstuffs_when_wheat_and_chickens_share_purchase_category
 test MarketStock_should_return_both_items_when_vendor_key_147954_repeats
 test MarketStock_should_return_allied_base_268_when_cotton_is_quoted_at_abidjan
@@ -130,3 +139,6 @@ open Which goods and ports are these unmatched US names: klankamakazee Batik and
 open When were the klankamakazee Maris prices recorded? The site gives only a change counter (TimeMod 1773); the designer judges them very old.
 open What are the klankamakazee rows with amount 0, a high development gate and a doubled base (Copenhagen Cotton 536): investment stock at a premium, or a site error?
 open No US market data joined for 17 ports outside East Asia: Acropolis of Atlantis, Cusco, Florence, Frankfurt, Gabon, Gothenburg, Great Plains, Machu Picchu, Manama, Omaha, Oxford, Paris, Port Royal, Rome, Sacramento, Tenochtitlan, Yanbu; do they have a market, and which US source covers them? (The 14 East Asia ports without data trade by nanban exchange.)
+open Why does WalkerPedia give Tumbaga a buy price of 10,100 when the US base is 5,004 and Hosehead shows 5,404?
+open Tourmaline has no US port base; WalkerPedia gives buy 2,000 and sell 8,000. Which port sells it in the US edition?
+open WalkerPedia tab 68 lists Batik, which has no trade good file; is it a US-only name for another good?
