@@ -8,6 +8,10 @@ term edition = one capture of a recipe: US English client, English wiki, Japanes
 term register = a list of names that could not be placed, kept for research
 fact The US English client recipe table contains 3458 records. [1]
 fact Of 3006 Korean recipes, 2893 have neither industrial flag set and 113 have at least one set. [5]
+fact The US Ivyro database lists 541 recipe books (US item IDs 018xxxxx) and 2701 recipes with skills, ranks, materials, products and US item IDs; 1724 recipes come from book pages and the rest from the recipe lists. [8]
+fact US Ivyro recipe book pages and the recipe lists agree on 1192 of 1337 shared recipes; the other 145 differ only in letter case or product display name. [8]
+fact US Ivyro names an acquisition for 368 recipe books: shops and craft shops, port investment amounts, NPC drops and town NPC recipes. [8]
+fact US Ivyro lists Arabic rank 1 as a second skill for the ancient alchemy seal recipes, which the Japanese GVDB edition also lists. [8]
 rule List recipes available in the selected book, installation or NPC workshop. Show inputs, quantity and separate success, great success and failure outcomes. Preserve rank, investment and era gates.
 rule Apply individual era and access checks to all candidate recipes. Hold the 113 industrial-flagged rows for review.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
@@ -21,6 +25,10 @@ rule Alchemy experiments and transmutation are separate systems with their own o
 rule Sailing Era choice: a client recipe that no edition describes is designed from the closest recorded recipe. It copies that recipe's skills, ranks, materials and sources, takes the item its name names as the product, and says Editions = US English client, Sailing Era design with a Design line naming the template.
 rule Sailing Era choice: designed families follow one pattern each. Weapon training: Alchemy rank 4, 8 or 12, Red Alchemy Ointment 5 plus the weapon. Ultimate training, reforging and recrafting: Casting rank 13, Steel 10 plus the weapon. Cannons (20): the (18) recipe with materials x20/18 and primary rank +1. Deluxe and improved ship parts: the base part recipe with materials x1.5 and primary rank +2.
 rule Sailing Era choice: a recipe whose editions give no primary rank carries a design rank from the same product, the same source list or the same materials; a farm-technician-only recipe carries Rank none. Rank gate and proficiency follow server.production.proficiency-gain.
+rule Sailing Era choice: recipe values follow the English edition (US Ivyro, English wiki, US English client). When English sources disagree, the value most of them give wins; a tie goes to the friendlier value: lower rank, fewer materials, larger yield. Japanese and Korean values stay in Conflict lines.
+rule A Conflict line that ends with the value Sailing Era uses is reviewed and does not block play; a Conflict line without that ending still blocks the recipe.
+rule A US Ivyro block fills a quantity, a material list or a second skill that the recipe file does not record, and the file says so on its Filled from US Ivyro line.
+rule Sailing Era choice: a designed recipe whose skills, ranks and materials US Ivyro confirms drops the design edition and keeps its design lines as history.
 data Recipes = 4302 recipe files, 284 of them Sailing Era design
 data Skill folder Cooking = 624 recipes | artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.txt
 data Skill folder Casting = 1143 recipes | artifacts.i.craft.casting/artifact.00789.shared.craft.casting.txt
@@ -81,6 +89,7 @@ data Directory artifacts.i.craft/artifact.00313.shared.catalog.production-book.r
 data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.english-client[1].txt = Recipes (US client / recipe)  |  1250 records  |  1 Beef recipes through 1250 Mass produce fish meat
 data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.english-client[2].txt = Recipes (US client / recipe)  |  1250 records  |  1251 Mass produce lumber through 2500 Salmon and Bagel Sandwich
 data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.english-client[3].txt = Recipes (US client / recipe)  |  958 records  |  2501 Making Transmutation Alchemy Equipment through 3458 Shennong's Elixir Making Techniques
+data US Ivyro drain = 2149 recipe files with a US Ivyro block (2010 with value checks, 139 evidence only); fills: product quantity 357, material quantity 114, material list 115, second skill 67; conflicts: rank 107, material quantity 158, product quantity 117, material list 56; 12 designs superseded; 423 book files with a US Ivyro block
 ref [1] artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt | Recipes (US client / recipe) / English block 4, recipe, all rows, native key at array offset 0, 3458 records, native IDs 1 to 3458
 ref [2] artifacts.i.craft/artifact.00313.shared.catalog.production-book.experiment-furnace.txt | Experiment furnace (US client / experiment_furnace) / English block 4, experiment_furnace, all rows, native key at array offset 0, 19 records, native IDs 1 to 19
 ref [3] artifacts.i.craft/artifact.00313.shared.catalog.production-book.transmutation-alchemy.txt | Transmutation alchemy (US client / transmutation_alchemy) / English block 4, transmutation_alchemy, all rows, native key at array offset 0, 282 records, native IDs 1 to 282
@@ -88,6 +97,7 @@ ref [4] artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt | Pu
 ref [5] artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt | Recipes (Nojoy / recipe) / Korean Nojoy, recipe, all rows, key=id, 3006 records, native IDs 9426 to 3686512
 ref [6] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe-books.nojoy.txt | Recipe books (Nojoy / recipebook) / Korean Nojoy, recipebook, all rows, key=id, 532 records, native IDs 9376 to 3620888
 ref [7] artifacts.i.craft/artifact.00313.shared.catalog.production-book.transmutation.nojoy.txt | Transmutation (Nojoy / transmutation) / Korean Nojoy, transmutation, all rows, key=id, 235 records, native IDs 729410 to 3924962
+ref [8] resources.ivyro/text/ | US Ivyro recipe book pages eg main.php?id=018xxxxx and 01885xxx, recipe lists eg main.php?id=152 chp tabs, captures 2011 to 2025-10-08
 test ProductionBook_should_exclude_industrial_recipes_when_loading_sailing_era_book
 test ProductionBook_should_find_flour_in_trade_when_reading_milling_recipe
 test ProductionBook_should_link_shipbuilding_material_when_product_is_processed_lumber
@@ -102,7 +112,14 @@ test RecipeCatalog_should_file_recipe_under_handicrafts_when_handicrafts_is_firs
 test RecipeCatalog_should_list_recipe_in_alchemy_index_when_alchemy_is_second_required_skill
 test RecipeCatalog_should_mark_design_edition_when_client_recipe_has_no_recorded_data
 test RecipeCatalog_should_require_casting_17_when_designing_cannon_20_from_cannon_18_at_casting_16
+test RecipeCatalog_should_use_fewer_materials_when_english_wiki_and_us_ivyro_disagree
+test RecipeCatalog_should_require_arabic_rank_1_when_making_mystical_seal
+test RecipeCatalog_should_consume_two_fine_peacock_feather_work_when_sewing_fine_ladys_hats_vol_1
 open Complete the explicitly listed item mappings and source-text-only execution fields before claiming playable coverage. Individual file coverage is not runtime implementation or proof of exhaustive current UWO content.
 open 284 US client recipes have only a name and text in every edition; their skills, ranks, materials, products and sources are Sailing Era design. Recheck them when a Japanese wiki lead (Ship/Investment, AncientTechnology, Update, Company/LocalFleet) is parsed.
 open Material and product names without an item file are listed in the missing-items register; many are machine-translated names of existing items.
 open 113 designed recipes make a product with no item file yet, for example Sword, Sachertorte and Spanish Paneling. They are in the missing-items register (238 names) and need item files before production.
+open Tie decisions assume the recipe file's current value is the English wiki value; a file whose value came from another edition may need its English wiki block rechecked.
+open 66 US Ivyro recipes match two or more recipe files equally and got no block; 11 match none (advanced alchemy policies Improve Attack Power and kin, Develop Potential variants, Ultimate staff training).
+open 485 matched recipes name their product differently in US Ivyro (for example Angel and Angel Figurehead); the product item links were not changed.
+open 118 US Ivyro books map to no book file: pseudo-books (Quarters Production, Florentine Recipe lists, advanced alchemy pages) and 64 books whose recipes the captures do not list.
