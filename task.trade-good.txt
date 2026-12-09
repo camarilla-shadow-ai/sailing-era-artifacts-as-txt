@@ -15,7 +15,7 @@ What the corpus already holds (do not redo)
 - Goods files: English wiki "data Buy = <region> | <port> <price> (<rate>%)" rows in 539 of 676 files
   (observed prices at one moment, mixed dates); JP wiki and GVDB "sold at" port lists; US client name and text.
 - artifacts.h.trade/artifact.00305.shared.catalog.market-stock.<port>.txt: Japanese GVDB historical quotes
-  "Price fields 1-4 (ducats)" with dates 2005-2014 (field meaning not yet proven; see step 1).
+  "Purchase / purchase when allied / sale / sale when allied (ducats)" with dates 2005-2023 (meaning proven in step 1).
 - Price mechanics owners are thin, status undone, one fact each:
   00026 market-quote, 00243 price-fluctuation, 00428 negotiate-quote, 00417 port-tariff, 00418 specialty-sale,
   00419 nearby-prices, 00101 settle-cargo, 00100 purchase-skill-match, 00242 pedlar-buyback, 00205 rare-goods,
@@ -156,7 +156,8 @@ Rules for this task
   with the Co-Authored-By line from the session.
 
 Open questions to answer along the way
-- What are GVDB price fields 1-4, and is klankamakazee Ma the 100% buy price?
+- (answered step 1) GVDB columns 5-8 = purchase, purchase when allied, sale, sale when allied; klankamakazee Ma =
+  Ivyro port price = allied purchase at 100% (no duty). Open: what duty makes non-allied purchase about +14%.
 - How much does one transaction move the rate, and how fast does it return to 100%?
 - Is the sell price a fixed share of the buy price, or a separate base per port?
 - How do taxes differ for allies, enemies and neutral captains, and for nanban goods?
@@ -164,3 +165,5 @@ Open questions to answer along the way
 
 Progress
 (one line per finished step: date, step, counts)
+2026-12-10 step 1: GVDB labels from archived TownShow page; joins 785/852 (allied vs klank), 554/586 (Ivyro vs klank),
+  415/423 (Ivyro vs allied); purchase/allied 1.139 (564); buy-back 0.500 (162); 211 port companions relabelled; 00305 facts.
