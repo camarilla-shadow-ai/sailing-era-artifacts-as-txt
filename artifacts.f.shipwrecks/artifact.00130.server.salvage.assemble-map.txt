@@ -7,6 +7,7 @@ rule Credit each qualifying piece award once. When the selected wreck map reache
 rule Pin the wreck ID, destination sea area, point and fragment target on the first accepted fragment. Use the published fragment count where available. Sailing Era defaults to difficulty + 2 fragments (3 through 11). For a row without coordinates, select an accessible water cell in the named sea area using the persisted map seed and the ordered navigable cell IDs, excluding port, land and transition cells. Every subsequent clue and salvage attempt uses that same point.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 4
 data Evidence 2 = resources.general/nojoy/shipwreck.txt / Korean Nojoy, shipwreck, all rows, key=id, 285 records, native IDs 20019 to 3701190
+data Title touching this = Shipwreck Hunter | artifacts.c.titles/artifact.00810.shared.catalog.titles.shipwreck-hunter.txt
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 4
 ref [2] artifacts.f.shipwrecks/artifact.00103.shared.catalog.shipwrecks.resource-index.txt | Shipwrecks (Nojoy / shipwreck) / Korean Nojoy, shipwreck, all rows, key=id, 285 records, native IDs 20019 to 3701190
 test AssembleMap_should_reveal_search_region_when_last_piece_is_added

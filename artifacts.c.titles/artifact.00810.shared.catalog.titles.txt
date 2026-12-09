@@ -19,11 +19,24 @@ fact US players report time-bound titles: Gold Dreamer follows the San Francisco
 fact Ivyro US gives Grande the conditions: hold Desafiante, defeat every Grande Ganador up to Pizzaro, speak to Spy. [6]
 fact A US player tested International Chef at Cooking R5 with Sophia R2 after quest Disappearance of Something Existed Before. [7]
 fact The Korean nojoy title table holds 99 records with name, description, requirements and effect fields; 97 match US titles 1 to 91 and pirate or bounty hunter titles; Linguist Meister and STEAM Explorer have no row. [8]
+fact The Ivyro US title equipment list (capture 2022-12-24) gives titles 1 to 90 the Ivyro IDs 88880501 to 88880590 (client ID + 88880500) with the client texts and no conditions; 91 The All-Knowing Voyager is absent. [9]
 rule Each title companion holds the US client name and text, every effect and condition found with its source, who it applies to, and a Trade link line for each trade or bank owner its condition or effect touches.
 rule A title effect applies only while the title is selected and its keep conditions hold (for example the Legendary Tycoon deposit); it returns as soon as they hold again.
 rule The trade owner named in a Trade link line implements the effect; the title only switches it on.
 rule Sailing Era choice: every title is earned in play; none is sold.
 rule A title effect that names nearby apprentices applies to the holder's apprentices in the same fleet or port.
+rule Each title companion has Effect link and Condition link lines; the linked owner implements that effect or measures that condition, and lists the title in a "Title touching this" line.
+rule A title becomes selectable as soon as its condition holds and stays selectable for good, except the status titles below.
+rule Status titles are selectable and active only while their status holds: Student (enrolled), Superior Company Membership (company rank 4 or higher), the four Honorary Mayor titles (in office), Gold Dreamer (large gold nugget ranking), Seeker of the Unknown (Labyrinth ranking), Master of Ancient Technologies (nation research), Railway King (railway ranking), Ruler of the Sea (pirate ranking), the three Agent titles (license rank), Fortune Maker and Legendary Tycoon (deposit).
+rule When a status ends while its title is selected, the title stays selected but has no effect until the status returns; the captain can switch to another title at any time.
+rule A skill rank condition is checked against the base rank, without equipment or item boosts.
+rule Sailing Era choice: Adept needs base Alchemy R13 and Fuigo Bellows base Alchemy R8; Meister titles need base R15 in their skill.
+rule Sailing Era choice: Marechal needs 50 Battle Campaign wins (the lower US report) and Vainqueur 200.
+rule Sailing Era choice: Cassador needs 50 pirates defeated at sea, Shipwreck Hunter 100 shipwrecks raised, Relic Hunter 500 and Relic Chaser 1000 ruin exploration points, Cultural Contributor 30,000 cultural contribution, Professor of Voyages 100 theses.
+rule Sailing Era choice: Deepseeker is earned when floor 10 of an endless dungeon is cleared, not when it is reached.
+rule Sailing Era choice: World Class Adventurer, Fortune Maker and Veteran Admiral need level 80 and fame 360,000 in their career, plus 2,000 discoveries, or 800 million deposit and 40,000 contribution with the four East Asia nations, or 100 upper-tier Ganador wins; World Traverser, Legendary Tycoon and Battle-scarred Hero need level 87, fame 370,000 and the lower title.
+rule Sailing Era choice: STEAM Explorer (a store launch promotion, later removed in UWO) is not offered.
+rule Sailing Era choice: a title whose effect has no owner yet (Solar Barge use, steamship fuel) is offered only when that owner exists and its tests pass.
 data Title files = artifacts.c.titles/artifact.00810.shared.catalog.titles.resource-index.txt
 data JP rows placed outside this catalog (2026-12-10) = Keeper of Time is the Adept of Ages family row (added to the 24 Adept of Ages files) | 10 pirate and bounty hunter rows: artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.jp-wiki.txt | 34 nickname unlock rows: artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.jp-wiki-titles.txt
 data Equip and switch titles = artifacts.c.titles/artifact.00248.server.progression.equip-title.txt
@@ -33,6 +46,9 @@ data Coverage (2026-12-10) = 91 US titles | 91 with at least one condition line 
 data Nojoy record to US title = by row order; 1935-1957 are titles 1-5, 8-14; 1961-1985 titles 15-25, 27; 1987 is 26; 28687 29, 29116 30, 29119 28; 586974 is 6 (Alchemist Meister); 104925-104935 pirate titles 201, 202, 203, 205, 204; 62015-62021 and 1972566 bounty hunter titles 206, 207, 209, 210, 208
 data Other title sets in the client = pirate and bounty hunter titles 201 to 210: artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.txt | account stages 1 to 16: artifacts.c.titles.stage/artifact.00811.shared.catalog.stage-titles.txt | nickname words 1 to 271: artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.txt | court ranks: rank table, outside titles
 data Build script = ../sailing-era-artifacts-as-txt.archieves/resources.tools/trade-step4/titles_build.py
+data Effect kinds = production 7 | apprentices 13 | haggling 2 | discovery 2 | NPC critical 2 | supplies 1 | company 1 | guild offers 4 | shipwreck 1 | alchemy 2 | barmaid 1 | ruins 3 | Labyrinth 2 | trend 1 | culture 1 | Ganador 2 | era 24 | mayor 4 | gold nugget 1 | railway 1 | pet 1 | pursuit 7 | trade license 3 | NPC plunder 1 | exclusive equipment 15
+data Condition kinds = skill rank 10 | level and fame 7 | notoriety 3 | deposit 2 | Battle Campaign 2 | Academy 4 | company rank 1 | shipwrecks 1 | ruin points and floors 4 | Labyrinth ranking 1 | culture 1 | theses 1 | historical events 3 | chrono quest 24 | memorial album 3 | Ganador wins 2 | mayor 4 | gold ranking 1 | railway ranking 1 | trade license 3 | pursuit recipe 7
+data Ivyro US title ID = client ID + 88880500, for client IDs 1 to 90
 ref [1] artifacts.c.titles/artifact.00810.shared.catalog.titles.english-client.txt | US client title table, records 0 to 91
 ref [2] resources.jp/wiki/Appellation.txt | JP wiki Appellation, snapshot 2026-11-26, section Title Type and the tables under it
 ref [3] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=88880581.txt | Ivyro US Legendary Tycoon, capture 2022-12-24, Required Conditions, Effect, comment 2019-12-05 (CABlakeC)
@@ -41,13 +57,42 @@ ref [5] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=88880509.txt | Ivyro
 ref [6] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=88880587.txt | Ivyro US Grande, capture 2022-12-24, unlock conditions
 ref [7] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=88880590.txt | Ivyro US International Chef, capture 2022-12-16, comments 2022-12-06 and 2022-12-09
 ref [8] artifacts.c.titles/artifact.00810.shared.catalog.titles.nojoy.txt | Korean nojoy title table, 99 records, requirements and effect fields
+ref [9] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=38.id=172.txt | Ivyro US title list id=172 chp=38, capture 2022-12-24, 90 entries
 test TitleCatalog_should_list_91_titles_when_us_client_table_is_loaded
 test TitleEffect_should_raise_haggle_cap_to_30_percent_when_legendary_tycoon_is_selected
 test TitleEffect_should_suspend_legendary_tycoon_when_deposit_falls_below_800_million
 test TitleEffect_should_restore_legendary_tycoon_when_deposit_returns_to_800_million
 test TitleEffect_should_apply_to_apprentice_when_effect_names_nearby_apprentices
+test TitleCondition_should_refuse_adept_when_base_alchemy_is_r12
+test TitleCondition_should_grant_adept_when_base_alchemy_is_r13
+test TitleCondition_should_refuse_adept_when_alchemy_reaches_r13_only_with_boosts
+test TitleCondition_should_refuse_fuigo_bellows_when_base_alchemy_is_r7
+test TitleCondition_should_grant_fuigo_bellows_when_base_alchemy_is_r8
+test TitleCondition_should_refuse_chef_meister_when_base_cooking_is_r14
+test TitleCondition_should_grant_chef_meister_when_base_cooking_is_r15
+test TitleCondition_should_refuse_marechal_when_battle_campaign_wins_are_49
+test TitleCondition_should_grant_marechal_when_battle_campaign_wins_are_50
+test TitleCondition_should_refuse_vainqueur_when_battle_campaign_wins_are_199
+test TitleCondition_should_grant_vainqueur_when_battle_campaign_wins_are_200
+test TitleCondition_should_refuse_shipwreck_hunter_when_99_shipwrecks_are_raised
+test TitleCondition_should_grant_shipwreck_hunter_when_100_shipwrecks_are_raised
+test TitleCondition_should_refuse_relic_hunter_when_ruin_points_are_499
+test TitleCondition_should_grant_relic_hunter_when_ruin_points_are_500
+test TitleCondition_should_refuse_cultural_contributor_when_contribution_is_29999
+test TitleCondition_should_grant_cultural_contributor_when_contribution_is_30000
+test TitleCondition_should_refuse_deepseeker_when_floor_10_is_reached_but_not_cleared
+test TitleCondition_should_grant_deepseeker_when_floor_10_is_cleared
+test TitleCondition_should_refuse_world_class_adventurer_when_adventure_level_is_79
+test TitleCondition_should_grant_world_class_adventurer_when_level_80_fame_360000_and_2000_discoveries
+test TitleCondition_should_keep_adept_when_alchemy_rank_later_drops
+test TitleStatus_should_remove_student_when_all_three_courses_are_complete
+test TitleStatus_should_suspend_superior_company_membership_when_captain_leaves_company
+test TitleStatus_should_suspend_honorary_mayor_when_office_is_lost
+test TitleCatalog_should_hide_steam_explorer_when_titles_are_listed
 open Is the JP Legendary Tycoon bonus (machine translated as a dodge rate) a translation error for the haggling bonus?
 open Ivyro US shows only titles 0 to 27; which US source gives conditions for the Adept of Ages titles beyond 14th century (each era quest), Linguist Meister, Ruler of the Sea and The All-Knowing Voyager?
 open Marechal: 50 or 100 Battle Campaign wins on the US service?
 open Adept: base Alchemy R13 (three US reports) or R15 (one US report)?
 open The nojoy requirement and effect texts are poor machine translations; which numbers (Cultural Contributor 3, Fortune Maker 36 and 8) are 30,000, 360,000 and 800 million?
+open Which owner will run the Solar Barge (Master of Ancient Technologies) and steamship fuel use (Master of Steam)?
+open Is Fortune Maker, like Legendary Tycoon, suspended when the deposit falls below 800 million?

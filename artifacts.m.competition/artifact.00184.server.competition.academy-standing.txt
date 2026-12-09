@@ -5,6 +5,10 @@ identity 00184 server.competition.academy-standing
 fact An Academy tournament ranks victories from debates at a host city. [1]
 rule Register eligible entrants during the host city's event. Add one win for a settled tournament match. Exclude practice debates and repeated result IDs. Freeze standings and award the configured tier at close.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 42
+data Title touching this = Adventurer Graduate | artifacts.c.titles/artifact.00810.shared.catalog.titles.adventurer-graduate.txt
+data Title touching this = Merchant Graduate | artifacts.c.titles/artifact.00810.shared.catalog.titles.merchant-graduate.txt
+data Title touching this = Maritime Graduate | artifacts.c.titles/artifact.00810.shared.catalog.titles.maritime-graduate.txt
+data Title touching this = Student | artifacts.c.titles/artifact.00810.shared.catalog.titles.student.txt
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 42
 test AcademyStanding_should_credit_win_when_registered_match_finishes
 test AcademyStanding_should_exclude_result_when_debate_is_practice

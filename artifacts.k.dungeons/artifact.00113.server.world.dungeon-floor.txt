@@ -5,6 +5,10 @@ identity 00113 server.world.dungeon-floor
 fact Tier 34528 spans floors 4 through 8 and distinguishes boss-floor discovery from hidden-room chest discovery. [1]
 rule Completing the authored encounter objective unlocks its exit. Killing all ordinary enemies alone cannot bypass an unsolved gate. At the tier endpoint issue the boss-clear discovery once. Opening a hidden chest grants only its own configured result. Key cleared rooms and opened chests by instance.
 data Evidence 1 = resources.general/nojoy/dungeon.txt / dungeon.id=34528, floors,discoveries,acquisition_items
+data Title touching this = Relic Hunter | artifacts.c.titles/artifact.00810.shared.catalog.titles.relic-hunter.txt
+data Title touching this = Relic Chaser | artifacts.c.titles/artifact.00810.shared.catalog.titles.relic-chaser.txt
+data Title touching this = The Keeper of Secrets | artifacts.c.titles/artifact.00810.shared.catalog.titles.the-keeper-of-secrets.txt
+data Title touching this = Deepseeker | artifacts.c.titles/artifact.00810.shared.catalog.titles.deepseeker.txt
 ref [1] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.dungeon.nojoy.txt | Dungeon sites and tiers (Nojoy / dungeon) / dungeon.id=34528, floors,discoveries,acquisition_items
 test DungeonFloor_should_unlock_exit_when_floor_is_cleared
 test DungeonFloor_should_grant_boss_discovery_when_floor_eight_is_cleared
