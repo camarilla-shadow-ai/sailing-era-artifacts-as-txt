@@ -2,9 +2,19 @@ title Ship skills and activation
 status undone
 depends server.shipyard.install-skill, server.shipyard.grade-bonus
 identity 00447 server.ship.activate-skill
+fact WalkerPedia tab 64 and the JP skill table give original-selection shipbuilding ranks above 1: High Lookout 7, Deck Barrier 12, Cooking Room, Food Storage, Manufacture Lab and Special Lab 5, Melee Room, Shooting Room and Swordplay Training Room 12. [1] [6] [7]
+fact Gunboat Refit, Armoured Ship Refit and Melee Battle Ship Refit need Arms 5, and Exploration Ship Refit needs Navigation 5. [1] [6]
+fact WalkerPedia and the US Ivyro skill pages give Roaring Sea Mine Management 2 and Arms 3, Improved Sea Mine an active use for 30 vigor, Secret Blast 25 vigor and Sail Sewing Skill 10 Spare Sails; the JP table gives Management 3 and Arms 2, an automatic effect, 50 vigor and 5 Spare Sails. [1] [6] [7]
+fact Only the US Ivyro skill pages give Deck Barrier Navigation 5 and Management 8, and Lifeboat Management 6 and Arms 8; WalkerPedia and the JP table give Navigation 5 and Arms 8, and Navigation 8 and Management 6. [1] [6] [7]
+fact The JP table gives Steam Engine, client skill 2132: Navigation 12, Management 12, 30 vigor, original-selection rank 15, 3 permits, a Double-acting Cylinder, a Separate Condenser and a Planetary Gear Mechanism, for large sailing ships only. [1]
+fact klankamakazee offers one original-selection pool per size and propulsion class, not per ship; it includes 13 skills WalkerPedia and the JP table do not allow and leaves out 15 they allow. [1] [6] [8]
+fact The US client lists ship skills 2500 to 2505, 2800 to 2861 and the ship-exclusive skills 2140 to 2164 (such as Improved Deck and Queen's Protection); Ivyro lists 15 of them on named ships, and none has an effect, rank or recipe in WalkerPedia or the JP table. [6] [7] [9]
 rule Resolve each installed skill against its edition-specific ship skill row. Use the actual ship state, scope, Navigation, Management and Arms ranks, active or passive flag, vigor cost, trigger and documented effect. Apply a passive only during its documented condition; debit an active use once only after validating the context and target. A duplicate skill source cannot stack its effect. Use play_effect and the published duration and recast columns. Sailing Era defaults timed active buffs to 30 seconds and successful active recasts to 30 seconds. An instant effect resolves once. A passive has no activation cooldown. Record each chance outcome once per qualifying event.
 rule For Enhance Ship Handling, require Navigation 2, an installed skill, sea combat and 20 vigor. Repair Support reads Navigation 3 and Management 2, is passive and affects allied repairs during naval combat under its documented scope. Read optional, inherited, dedicated and grade-granted skills on the active hull after switching ships.
 rule Track captain technology proficiency separately. Navigation credits distance sailed on a qualifying improved hull upon port return. Management credits qualifying great-success production while under way; Arms credits qualifying NPC sinkings from naval combat with an optional-skill ship. Preserve the row-specific training conditions and award each encounter or production receipt once.
+rule Sailing Era choice: ship skill ranks, vigor and original-selection parts follow the English edition (WalkerPedia, US Ivyro, English wiki, US client). Where English sources disagree, use the value most of them give; a tie goes to the friendlier value.
+rule Sailing Era choice: original-selection eligibility is decided per skill by its Dedicated fitting line; the klankamakazee class pools are not used.
+rule Sailing Era choice: Steam Engine is catalogued with its JP recipe but not offered until steam technology is in scope, like the steam hulls.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #op_skill
 data Evidence 2 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #tech_skill
@@ -15,7 +25,7 @@ data Part artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship
 data Part artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.skill-row.ship-mechanics.txt = Skill row (Ship mechanics / skill-row)  |  69 records  |  68 through 147
 data Part artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.japanese-wiki.txt = Japanese wiki / Ship/FreeStyle/ShipSkill  |  6 records  |  Ship/FreeStyle/ShipSkill through List of skills materials [#op_skill]
 data Part artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.ship-planner.txt = Ship skills (Ship planner / resskills)  |  74 records  |  00002007 through 00002024
-data Resource index artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.resource-index.txt = 88 named files in alphabetical order
+data Resource index artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.resource-index.txt = 89 named files in alphabetical order
 data Installation directory = artifacts.e.shipbuilding/artifact.00338.server.shipyard.install-skill.resource-index.txt
 data Grading = artifacts.e.ship-grading/artifact.00033.server.shipyard.grade-bonus.txt | Skill inheritance, extra slots and conversion restrictions
 data Resource artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.nojoy.txt = Historical Korean ship-skill records
@@ -24,8 +34,23 @@ ref [2] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-s
 ref [3] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.nojoy.txt | Ship skills (Nojoy / shipskill) / Korean Nojoy, shipskill, all rows, key=id, 87 records, native IDs 14099 to 3595645
 ref [4] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.txt | Ship skills (Ship mechanics / resskills) / all source skill effects, ranks, costs, scope and dedicated recipes; planner flags identify install modes
 ref [5] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.txt | Ship skill effects / all skill IDs with application, timing and scope
+ref [6] resources.walkerpedia/sheet.64.skills.txt | WalkerPedia tab 64 Skills, rows 2 to 73, columns D to M
+ref [7] resources.ivyro/text/ | US Ivyro skill pages id=30002010, 30002014, 30002061, 30002123, 30002125 and the ship-skill list eg chp=54 id=172
+ref [8] resources.klankamakazee/shipbuilding.ships.txt | 2026-12-04 capture, UWOToolData Ships skills and other skills
+ref [9] artifacts.c.skills/artifact.00694.shared.catalog.skills.txt | US client skill table, ship skill IDs 2140 to 2164, 2500 to 2505 and 2800 to 2861
 test ActivateShipSkill_should_spend_twenty_vigor_when_navigation_two_uses_handling_in_battle
 test ActivateShipSkill_should_refuse_handling_without_debit_when_outside_battle
 test ActivateShipSkill_should_enable_allied_repair_passive_when_both_technology_ranks_are_met
 test ActivateShipSkill_should_skip_management_training_when_crafting_ship_is_stationary
 test ActivateShipSkill_should_apply_wonders_light_bonus_when_active_hull_enters_sea_of_wonders
+test DedicatedFitting_should_refuse_high_lookout_when_shipbuilding_rank_is_six
+test DedicatedFitting_should_allow_high_lookout_when_shipbuilding_rank_is_seven
+test ActivateShipSkill_should_refuse_gunboat_refit_when_arms_is_four
+test ActivateShipSkill_should_spend_twenty_five_vigor_when_secret_blast_is_used
+test DedicatedFitting_should_withhold_steam_engine_when_steam_is_out_of_scope
+open Which original-selection shipbuilding rank applies to Detonate Fire Ship, Evade Collision Attack, Monster Battle Armament and Ship Lights in Foggy Seas, now recorded as rank 1 without a source?
+open Does the JP edition differ from the US edition for Roaring Sea Mine, Improved Sea Mine, Secret Blast and Sail Sewing Skill, or is one source wrong?
+open Are the US Ivyro ranks for Deck Barrier and Lifeboat an error or a US edition change?
+open Should Steam Engine be offered on large sailing ships in Sailing Era?
+open Which effects, ranks and recipes belong to the US ship skills 2140 to 2164, 2500 to 2505 and 2800 to 2861, and are they in scope?
+open Is the klankamakazee class pool an older original-selection rule or a tool error?

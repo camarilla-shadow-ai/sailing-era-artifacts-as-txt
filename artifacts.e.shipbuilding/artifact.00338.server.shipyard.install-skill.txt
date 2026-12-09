@@ -3,11 +3,13 @@ status undone
 depends server.shipyard.improve-hull, server.shipyard.grade-bonus
 identity 00338 server.shipyard.install-skill
 fact Hull 14168 lists ship skill 14099 with material references 8635 and 8641. [1]
+fact The JP skill page says original selection at shipbuilding rank 15 or higher also needs city investment of an unknown amount, and that some original-selection skills are not offered because of the city's investment level. [3]
 rule At the yard select an available optional or dedicated skill. Verify hull-compatible mode, free slot, materials and any ship-skill prerequisites. Consume inputs once and attach the skill to the hull instance. Reject incompatible recipes before consuming parts.
 rule Match native optional skill recipes to actual FS parts and the hull compatibility list. Allow two ordinary optional slots before grade slot expansion. Keep inherited and dedicated skills separately identified. Grant a dedicated skill in its single replaceable slot at a home-capital master, with the recipe rank, earnable permits, material quantities and eligible ship class. One permit costs 200 national contribution awards at the clerk. Charge the original base price and building duration. A dedicated fit at the FS star cap remains possible and grants no part stat roll or durability restoration.
 rule Select the exact recipe by hull, skill and source row occurrence. Preserve all 3189 planner and 3805 Korean hull-to-skill combinations, including alternative inputs and absent slots. Read required sail, gunport and armament IDs from the chosen row. Resolve caps, installation and activation independently. Filter excluded hulls and paid-only inputs before offering any combination.
 rule Use the published ship and skill recipe with exact component quantities. Components such as tools in bundles are consumable ingredients. Only actual sail, gunport and armament components occupy fitting slots. When a specific documented installation names a component, the recipe authorizes that component for this hull. Validate the final skill capacity and charge once.
 rule Skill recipes follow the English edition. Where another edition uses a different recipe for the same ship and skill (often three parts instead of two, mainly Improved Gun Port), keep the English recipe. A skill listed for a ship only in another edition is added only after its own review. The edition-differences resource lists the 35 recipe differences and the 50 one-sided skills from the 2026-12-01 check against DOL ShipMaker (https://maker.dolshipmaker.vip/). Decided 2026-12-01.
+rule Sailing Era choice: original selection at shipbuilding rank 15 or higher is offered at a home-capital yard without an investment gate until the amount is known.
 data Evidence 1 = resources.general/nojoy/ship.txt / ship.id=14168, ship_skills
 data Evidence 2 = resources.general/source.03.03-resskills.103c18d07e37.txt / 74 keyed entries, 00002007 Aide's Cabin, string ID retained
 data Evidence 3 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #option
@@ -39,3 +41,4 @@ test InstallSkill_should_refuse_install_when_optional_slots_are_full
 test InstallSkill_should_allow_dedicated_slot_when_all_fs_stars_are_used
 test InstallSkill_should_require_200_national_awards_when_exchanging_for_one_permit
 test InstallSkill_should_use_hull_specific_recipe_when_two_variants_share_a_skill_name
+open Which city investment unlocks original selection at shipbuilding rank 15 or higher, and which skills does a city's investment level hide?
