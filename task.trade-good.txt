@@ -84,6 +84,31 @@ Steps (most value first; each step ends with check 0 problems and a commit; neve
    port 43k / 38k / 28k, before 2nd Age 60k / 50k / 40k, price 0 for sake and wild boar in the Islamic region),
    NanbanTrade__log*, NanbanTrade__OceanLiner, EasternTrade* (Xi'an barter: stock-based, 50 minimum, 5 per day,
    visit another town between trades). Ivyro comments report the same 2nd Age cut (20-30%): cross-check.
+   US official Nanban Trade Guide on Ivyro (the richest source; nothing in the corpus cites it yet):
+   - 85000032-35 Backstock (Korea, Japan, South China, Taiwan): per city and category a baseline % (e.g.
+     Yuntaishan Foodstuffs 49%) and a modifier arrow per town status (-6 .. +n) for Normal, War, Plague, Drought,
+     Flood Damage, Cold Damage, Recession, Boom, Build ship Special order, Festival; bonus cells marked.
+   - 85000040 (main guide): permits, gift points (1,000), culture contribution thresholds per port and specialty
+     (e.g. South China: Quanzhou 10,000, Hangzhou 20,000, Huzhou Brush 40,000, Mianzhu nian hua 44,000), town
+     status texts and bonus categories (War: Medicine/Fibres/Arms; Plague: Foodstuffs/Livestock/Luxury;
+     Drought: Dyes/Fragrances/Spices; Flood: Precious Metals/Arms/Firearms; Cold: Foodstuffs/Seasonings/Luxury;
+     Boom: all; Shipbuilding order: Fibres/Fabrics/Wares; Festival: Alcohol/Foodstuffs/Luxury), gifts;
+     906 lines of dated player comments (2012-2017): backstock refreshes every 12 minutes, town status every
+     2 hours; trade the lowest-backstock category in, take the highest; recession blocks 1:1; Chongqing never
+     reaches 1:1 for artwork; points earned per delivery (e.g. 870 sulphur -> 696 points at Tamsui, normal).
+   - 85000036-39 Market Rates: sell price of each nanban good in each European region (limit of error +-1,000),
+     high and very high price regions marked (e.g. Shaoxing wine 49,820 in Northern Europe and British Isles,
+     38,540 elsewhere).
+   - 85000041-44 Short distance: value of each good brought in per culture area (e.g. South China: Musk 3,879,
+     Jade 2,520 with local-specialty bonus).
+   Market crash adjustment (the trick of crashing one category to sell another safely):
+   resources.jp/wiki/TradeItem.txt lines 70-82: a big single-category sale crashes that category; while one
+   category is in Great Crash or Surge no other category in that city can crash or surge, so players crash e.g.
+   spices or seasonings first, then sell their main good safely until the state ends (about 4 h for the
+   sequence, about 1 h to the next tick); no crash where the good is sold locally ("crash resistance"); a crashed
+   category stays low after recovery, so repeat crashes are hard; natural crashes may spread to nearby ports but
+   not across culture spheres. Ivyro comments confirm crashes in practice (Saori and Huzhou Brush, Cairo pearls).
+   Write these as facts in 00243 and 00144, then as model rules in 6b.
 6b. Model, not formula. UWO's real constants are server-side and were never published; nobody recovered them,
    and we will not either. Sailing Era needs a model that reproduces every recorded behaviour with US numbers:
    write the market and nanban models as rules (state, tick, triggers, bounds), each constant a Sailing Era choice
