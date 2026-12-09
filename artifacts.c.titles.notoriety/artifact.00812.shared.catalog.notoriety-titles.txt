@@ -16,6 +16,8 @@ fact The JP wiki pairs each title rank with three nickname first words and three
 fact The US client nickname tables code these words with group byte 04 (pirate) and 05 (bounty hunter) and one bit each; in record order each 3 words are one bit, and 15 bits per group give 5 titles with 3 ranks each (Toradore R1 = records 1 to 3, R2 = 4 to 6, R3 = 7 to 9; Exilio R1 = records 46 to 48). [4] [3]
 fact The JP status page says Infamy rises by defeating some PCs or same-nation NPCs, shows PIRATES or WANTED from 1000, decays by 4 to 1 point per day by band, and Valor rises by fighting Wanted players and turns the name blue past a threshold. [5]
 fact The equippable title table (00810) holds two related titles outside this table: 11 Cassador (defeated many pirates) and 26 Cranio Espada (pirates, switched only at Pirate Island). [6]
+fact The Korean nojoy title table has rows for all 10 titles (records 104925 to 104935 pirate; 62015 to 62021 and 1972566 bounty hunter); only Pacifista has a requirement, machine translated as "name 8000", probably a score of 8000 (provisional). [7]
+fact Ivyro US player reports say Cranio Espada needs notoriety 10,000 and keeps notoriety from falling below 10,000 while held. [8]
 rule A captain can hold a pirate title only while marked as a pirate and a bounty hunter title only while marked as a bounty hunter (notoriety 00367).
 rule A notoriety title has ranks 1, 2 and 3; each rank unlocks its three first words and three second words for the nickname (00427) and raises the title effect.
 rule The effect applies only in the battle kind its text names and only while the title is selected (00248).
@@ -31,6 +33,8 @@ ref [3] resources.jp/wiki/Appellation.txt | JP wiki Appellation, snapshot 2026-1
 ref [4] artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-prefix.txt | US client title_prefix records 1 to 90, code field
 ref [5] resources.jp/wiki/Status.txt | JP wiki Status, snapshot 2026-11-26, Pirate War Faction, Infamy and Valor lines
 ref [6] artifacts.c.titles/artifact.00810.shared.catalog.titles.english-client.txt | US client title table, records 11 and 26
+ref [7] artifacts.c.titles/artifact.00810.shared.catalog.titles.nojoy.txt | Korean nojoy title table, records 62015, 62016, 62020, 62021, 104925 to 104935, 1972566
+ref [8] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000024.txt | Ivyro US title list, capture 2026-03-02, comments 2012-06-17 and 2014-03-19
 test NotorietyTitles_should_list_5_pirate_and_5_bounty_hunter_titles_when_table_is_loaded
 test NotorietyTitles_should_refuse_pirate_title_when_captain_is_not_a_pirate
 test NotorietyTitles_should_stay_unranked_when_notoriety_is_999
