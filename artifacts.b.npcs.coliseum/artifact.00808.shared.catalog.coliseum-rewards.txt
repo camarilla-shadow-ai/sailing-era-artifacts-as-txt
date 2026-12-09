@@ -1,0 +1,45 @@
+title Coliseum missions, opponents and coin awards
+status undone
+depends shared.catalog.land-enemies, server.competition.coliseum-mission
+identity 00808 shared.catalog.coliseum-rewards
+term Rome coin = the Coliseum currency, earned in missions and land battles and exchanged for award chests
+term award = a chest item bought with Rome coins at the Coliseum exchange
+term pattern = one of four weekly award lineups (A to D) shown beside the fixed awards
+fact Players enter the Coliseum through the Coliseum Guide west of Rome and take missions from Reception, alone or as a fleet. [1]
+fact A mission is cleared by defeating as many enemies as there are party members within 3 minutes, or by meeting its special victory condition. [1]
+fact Enemy strength follows the player's Maritime Level, enemy weapons are random, and difficulty runs from 5 to 18. [1]
+fact Score is doubled on clear. Rome coins equal the score divided by 80, rounded down, with a maximum of 250 per mission. [1]
+fact A player can hold at most 50,000 Rome coins. [1]
+fact Each normal land battle victory gives a fixed number of coins, for example 10 for Janissary Lv17. A sea battle win against a higher-ranked enemy may give 1 coin. [1]
+fact The award lineup is the fixed awards plus one of Patterns A to D. It changes every Monday at 0:00, and the wiki's prediction table is marked under verification. [1]
+fact Wallenstein offers advanced missions against stronger named NPCs. Each clear allows one trade with the Exchange Clerk; the wiki lists nine such missions. [1]
+fact Aide co-op missions can give an exclusive chest, and the participating aides must be aide-captains. [1]
+fact Coliseum entrance 1 has an Exchange Broker, a Facilitator, a Receptionist, Wallenstein and two clerks who sell land battle items. The wiki says the Coliseum has five entrances. [2]
+fact A US guide says Coliseum fights can teach rank 1 to rank 4 techniques, with a low chance at ranks 3 and 4. [3]
+fact The US client describes the Land Battle Advanced Award as a treasure chest that can be exchanged for Roman coins. [4]
+rule Look up what the Coliseum gives by award, mission or NPC. Show the coin price, the contents and the source line.
+rule List the fixed awards always, and show which pattern supplies the rest of the weekly lineup.
+rule Keep award contents as the source wrote them. Link an award to its client item record when one exists.
+rule Sailing Era choice: this catalog is evidence only. Mission flow stays in 00187 coliseum mission, and the land battle rework decides which rewards Sailing Era keeps.
+data Coin awards (fixed and Patterns A to D) = artifacts.b.npcs.coliseum/artifact.00808.shared.catalog.coliseum-rewards.coin-awards.txt
+data Pattern calendar = artifacts.b.npcs.coliseum/artifact.00808.shared.catalog.coliseum-rewards.pattern-calendar.txt
+data Advanced missions and their exchanges = artifacts.b.npcs.coliseum/artifact.00808.shared.catalog.coliseum-rewards.advanced-missions.txt
+data Aide co-op chests = artifacts.b.npcs.coliseum/artifact.00808.shared.catalog.coliseum-rewards.aide-co-op-chests.txt
+data Score and coin table = artifacts.b.npcs.coliseum/artifact.00808.shared.catalog.coliseum-rewards.score-table.txt
+data NPCs and clerk shops = artifacts.b.npcs.coliseum/artifact.00808.shared.catalog.coliseum-rewards.english-wiki-npcs-and-shops.txt
+data Mission flow = artifacts.m.competition/artifact.00187.server.competition.coliseum-mission.txt
+data Land enemies that also give coins = artifacts.b.npcs.land/artifact.00806.shared.catalog.land-enemies.txt
+ref [1] resources.jp/wiki/Colosseum.txt | Colosseum: Overview #o123e372, Coin Exchange #Trade, Pattern Prediction Table #l5970aac, Aide Co-op Missions #Adjutant, Advanced Missions #Senior
+ref [2] resources.fandom/pages/Rome__Coliseum.txt | EN wiki Rome/Coliseum page id=14916 revision 117886
+ref [3] resources.googledrive/docs/techs-heroforever.txt | HeroForEver's Techs guide, How to obtain techs
+ref [4] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.land-battle-advanced-award.txt | client item 1500527 description
+test ColiseumRewards_should_give_250_coins_when_score_is_20000_or_more
+test ColiseumRewards_should_give_249_coins_when_score_is_19999
+test ColiseumRewards_should_show_fixed_awards_and_pattern_b_when_the_week_uses_pattern_b
+test ColiseumRewards_should_allow_one_exchange_when_cook_the_glutton_mission_is_cleared
+test ColiseumRewards_should_link_client_item_1500527_when_land_battle_advanced_award_is_shown
+open Opponent rosters for normal missions are not listed; the source says only that strength follows Maritime Level and weapons are random.
+open Chest contents give no rates; it is unknown whether an award gives all listed items or a random pick.
+open The other four Coliseum entrances are not described in any local source.
+open No Korean or US-edition Coliseum table is available locally; only the Japanese and English wikis.
+open Rome coins per land battle victory are known for one enemy only (Janissary Lv17, 10 coins).

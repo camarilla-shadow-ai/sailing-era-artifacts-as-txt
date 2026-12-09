@@ -1,0 +1,62 @@
+title Land enemies, their drops and the techniques they teach
+status undone
+depends shared.catalog.combat-techniques
+identity 00806 shared.catalog.land-enemies
+term land enemy = an NPC fought in a land battle at a landing site, outside a city or on another open field; dungeon enemies are in 00807
+term technique used = a land battle technique the enemy uses in combat; UWO players learned techniques from enemies that used them
+term drop = an item a defeated enemy can give; rare drop = the Japanese wiki column for uncommon drops
+fact The first Korean export has 554 land NPC records. Each gives name, level, fields with native field IDs, techniques with weapon type, technique type and rank, and possible drops with item ID and category. [1]
+fact Its drop lines split into 1,103 trade goods, 556 consumables, 164 equipment, 34 treasure maps and 3 recipe books. 419 of the 560 Korean IDs list at least one drop. [1] [2]
+fact 21 Korean records are marked Rare in the feature field. [1]
+fact The second Korean export has 558 records. Six IDs appear only there, and 157 shared records list at least one drop the first export lacks. [2]
+fact Korean technique types are Power, Quick, Paint, Adventure, Merchant, Elemental and Non. Weapon types are sword, spear, axe, club, staff, gun, pistol, revolver, bow, crossbow and throwing knife. [1]
+fact The English technique table has the columns Quick, Feint and Power, so the Korean type Paint is a mistranslation of Feint. [5]
+fact The Korean field table classifies fields as Landing Site, Outside City, 2nd Field, Legacy, Building within City and Ruins Interior. [10]
+fact Five Japanese regional pages list 372 land enemy rows with name, level, HP, techniques, items used in battle, ducats, drops, rare drops and places. [3]
+fact The English wiki Land Battle NPC page lists 128 rows of landing point, enemy name, level and weapon. [4]
+fact The English technique page says rank 1 and rank 2 techniques can be learned anywhere when the requirements are met. Higher ranks name the NPCs and places that teach them. [5]
+fact A US guide says a battle technique is learned by fighting an NPC until it uses that technique and then defeating it. The same guide says this can take hours or days. [8]
+fact The same guide says some techniques come only from rare NPCs. It says Finesse Acquisition Instructions raise the low chance. [8]
+fact The same guide says Coliseum fights can also teach rank 1 to rank 4 techniques, with a low chance at ranks 3 and 4. [8]
+fact WalkerPedia tab 45 lists 138 techniques with skill requirements and where to obtain them. Tab 35 lists 70 enemy entries for landings in the Americas. [6] [7]
+fact A normal land battle victory gives a fixed number of Rome coins; the Japanese wiki example is 10 coins for Janissary Lv17. [9]
+rule Look up a land enemy by name, level, place, drop or technique. Show every source record on its own, with its native ID or wiki row, and never merge two sources into one record.
+rule Sailing Era choice: a Korean record goes to the land catalog when none of its places is a dungeon floor or Ruins Interior field; otherwise it goes to 00807.
+rule Keep the item names of each source. Join items across editions only through a cited item crosswalk.
+rule When two Korean exports disagree, show both and mark the line from the second export.
+rule Record techniques as used by the enemy. The playable way to learn techniques is decided by the land battle rework in 00442 learn technique, not here.
+rule Sailing Era choice: this catalog is evidence only. No enemy, drop or teaching goes live until a land battle owner selects and reworks it.
+data Every file = artifacts.b.npcs.land/artifact.00806.shared.catalog.land-enemies.resource-index.txt
+data Everything obtainable, by item = artifacts.b.npcs.land/artifact.00806.shared.catalog.land-enemies.drop-index.txt
+data Techniques and who uses or teaches them = artifacts.b.npcs.land/artifact.00806.shared.catalog.land-enemies.technique-index.txt
+data Enemies by place and level = artifacts.b.npcs.land/artifact.00806.shared.catalog.land-enemies.place-index.txt
+data Technique teachers (English wiki, WalkerPedia) = artifacts.b.npcs.land/artifact.00806.shared.catalog.land-enemies.technique-teachers.txt
+data English wiki roster = artifacts.b.npcs.land/artifact.00806.shared.catalog.land-enemies.english-wiki-landing-roster.txt
+data WalkerPedia Americas landings = artifacts.b.npcs.land/artifact.00806.shared.catalog.land-enemies.walkerpedia-americas-landings.txt
+data Dungeon enemies and chest loot = artifacts.b.npcs.dungeon/artifact.00807.shared.catalog.dungeon-enemies.txt
+data Raw Korean transcription = artifacts.l.combat/artifact.00309.shared.catalog.fleet-enemies.land-enemies.nojoy.txt
+data Counts = 766 enemy files: 394 Korean records and 372 Japanese rows. The drop index has 3,157 lines for 718 item names. The place index has 1,385 lines.
+data Builder = ../sailing-era-artifacts-as-txt.archieves/resources.tools/script.build-npc-land-dungeon.py (one-off, 2026-12-08)
+ref [1] resources.general/nojoy/landnpc.txt | landnpc records, fields name, level, fields, techniques, drop_items, feature, description, ps
+ref [2] resources.general/nojoy2/landnpc.txt | second Korean export, fields lv, fieldname, technique, item_id, additionalname
+ref [3] resources.jp/wiki/ | page.title=LandingEnemy/EuropeMed, AfricaInd, AsiaPacific, America, Arctic; one file per enemy row with anchor and line
+ref [4] resources.fandom/pages/Land-Battle-NPC.txt | EN wiki page id=13175 revision 116002
+ref [5] ../sailing-era-artifacts-as-txt.archieves/resources.fandom/pages.sqlite3 | page.id=23765 LandBattle/Techs revision 123174 wikitext; page.id=23764 Template:TechTable/Start revision 119357 column headers
+ref [6] resources.walkerpedia/sheet.45.techs.txt | tab 45 TECHS, columns A name, B rank, H required to obtain, I where to obtain
+ref [7] resources.walkerpedia/sheet.35.landings.txt | tab 35 Landings, column H Enemy
+ref [8] resources.googledrive/docs/techs-heroforever.txt | HeroForEver's Techs guide, sections How to obtain techs and Battle
+ref [9] resources.jp/wiki/Colosseum.txt | Colosseum #Trade Coin Exchange, line 52
+ref [10] resources.general/nojoy/field.txt | field.fieldtype
+test LandEnemies_should_show_both_korean_exports_when_tortuga_bandit_12258_is_opened
+test LandEnemies_should_return_viking_12357_when_drop_index_is_searched_for_map_of_animal_habitats
+test LandEnemies_should_show_unrecorded_drop_when_a_record_has_no_drop_list
+test LandEnemies_should_label_feint_when_korean_technique_type_is_paint
+test LandEnemies_should_send_record_to_dungeon_catalog_when_one_place_is_a_ruins_interior
+test LandEnemies_should_keep_japanese_and_korean_rows_apart_when_name_and_level_match
+open Drop chance, drop quantity and ducats per enemy are unrecorded in every source; only the Japanese rows give ducats.
+open Spawn count, respawn time and rare-spawn condition per landing site are unrecorded.
+open No source links a land enemy to a client model, texture or portrait; appearance assets are unknown.
+open Korean IDs, Japanese rows and English rows are not crosswalked; machine-translated names differ between editions.
+open Korean item IDs are not yet resolved to English client item names, so the drop index lists some items twice under different spellings.
+open The English Land Battle techs guide (Google doc 10qipYILpICUg1nphroLM3pr6LuDVn5_Zl3K2UTiIwIo) is private and unread.
+open Chance to learn a technique per fight, and the effect of Finesse Acquisition Instructions, are unrecorded.

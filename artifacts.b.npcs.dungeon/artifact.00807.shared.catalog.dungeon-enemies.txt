@@ -1,0 +1,46 @@
+title Dungeon enemies, chest loot and hidden-passage sales
+status undone
+depends shared.catalog.combat-techniques, shared.catalog.dungeon-directory, shared.catalog.land-enemies
+identity 00807 shared.catalog.dungeon-enemies
+term dungeon enemy = an NPC fought on a dungeon floor or in a ruins interior
+term chest loot = items found in floor chests, boss-floor chests, clear rewards and hidden-room chests
+term Rome coin sale = an item sold for Rome coins in a dungeon's hidden passage (Japanese wiki)
+fact 166 of the 560 Korean land NPC IDs stand on a dungeon floor or in a Ruins Interior field. Each record gives level, techniques with weapon, type and rank, and possible drops with item ID. [1] [2]
+fact 6 of those Korean dungeon records are marked Rare. [1]
+fact The Korean dungeon table has 35 tier records, each with floors, rank, boarding passes, requirements and discoveries. Chest contents come with item IDs and type. [3]
+fact The Korean chest labels are normal-floor chest or box, boss-floor chest, box or completion, and hidden-room chest or box. They give 1,758 item lines across the 35 tiers. [3]
+fact The Japanese Dungeon/Enemy page lists 138 enemy rows across 12 dungeons with level, HP, techniques, items used, ducats, drops and floor notes. [4]
+fact The Japanese dungeon pages give 33 tiers. Each tier lists chest goods, items for clearing, enemies, traps, exits and hidden passages. [5]
+fact 9 Japanese tiers list Rome coin sales in the hidden passage. [5]
+fact Seven English wiki dungeon pages list chests per floor, enemies with level, HP, techniques, ducats and drops, and traps. Their tables are irregular, so their rows are kept as written. [6]
+fact The Korean names Great Buddha of Laksan, Siracusa Church and Hongmaoqing (Red Maoqing Ruins) are machine translations of Leshan Giant Buddha, Syracuse Church and Fort San Domingo. [3] [5]
+rule Look up a dungeon enemy by name, level, dungeon floor, drop or technique. Show every source record on its own.
+rule Look up loot by dungeon. Show the Korean tiers with item IDs, then the Japanese tiers, then the English rows, without merging them.
+rule Search the drop index by item. It must return enemy drops, chest items, clear rewards, discoveries and Rome coin sales, each with its source and file.
+rule Sailing Era choice: the Korean dungeon names Laksan, Siracusa and Hongmaoqing join the Leshan, Syracuse and Fort San Domingo loot files. Labyrinthos, Temple of Poseidon, Titan of Rhodes Island and Alexandria Lighthouse keep their own files.
+rule Sailing Era choice: this catalog is evidence only. The dungeon rework decides which enemies, chests and rewards Sailing Era keeps, and nothing goes live until that owner selects it.
+data Every file = artifacts.b.npcs.dungeon/artifact.00807.shared.catalog.dungeon-enemies.resource-index.txt
+data Everything obtainable, by item = artifacts.b.npcs.dungeon/artifact.00807.shared.catalog.dungeon-enemies.drop-index.txt
+data Techniques and who uses them = artifacts.b.npcs.dungeon/artifact.00807.shared.catalog.dungeon-enemies.technique-index.txt
+data Enemies by dungeon and level = artifacts.b.npcs.dungeon/artifact.00807.shared.catalog.dungeon-enemies.place-index.txt
+data Loot of one dungeon = artifacts.b.npcs.dungeon/artifact.00807.shared.catalog.dungeon-enemies.pyramids-of-giza-loot.txt (one file per dungeon, 16 files, listed in the resource index)
+data Sites, tiers and Sailing Era expedition designs = artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.txt
+data Land enemies and technique teachers = artifacts.b.npcs.land/artifact.00806.shared.catalog.land-enemies.txt
+data Counts = 304 enemy files: 166 Korean records and 138 Japanese rows. 16 loot files. The drop index has 3,475 lines for 1,344 item names.
+data Builder = ../sailing-era-artifacts-as-txt.archieves/resources.tools/script.build-npc-land-dungeon.py (one-off, 2026-12-08)
+ref [1] resources.general/nojoy/landnpc.txt | landnpc records whose fields are dungeon tiers or Ruins Interior fields
+ref [2] resources.general/nojoy/field.txt | field.fieldtype = Ruins Interior
+ref [3] resources.general/nojoy/dungeon.txt | dungeon records: name, floors, dungeon_rank, boarding_pass, requirements, discoveries, acquisition_items
+ref [4] resources.jp/wiki/Dungeon__Enemy.txt | Dungeon/Enemy, Enemy NPC List, one section per dungeon
+ref [5] resources.jp/wiki/ | page.title=Dungeon/<site> (12 files Dungeon-<hash>.txt), tier tables Item | Content
+ref [6] resources.fandom/pages/ | Dungeons/Abu, Bordeaux, Giza, Lima, Luxor, Palenque, Syracuse (revision in each loot file)
+test DungeonEnemies_should_list_hobu_of_thoth_7723_and_thoth_talisman_apart_when_no_item_crosswalk_exists
+test DungeonEnemies_should_put_laksan_tiers_in_leshan_file_when_loot_is_built
+test DungeonEnemies_should_list_rome_coin_sales_when_giza_middle_level_is_opened
+test DungeonEnemies_should_show_unrecorded_drop_when_a_record_has_no_drop_list
+test DungeonEnemies_should_keep_english_rows_as_written_when_the_table_is_irregular
+open Drop and chest rates, chest refresh and quantity per chest are unrecorded in every source.
+open Dungeon guide drop tables exist only as pictures (resources.googledrive/docs/dungeon-guide.txt, section Items droplist [#17], imgur links); they are not transcribed.
+open Korean item IDs are not yet resolved to English client item names; the drop index can list one item under two spellings.
+open No source links a dungeon enemy or boss to a client model or texture.
+open Dungeons with Korean data only (Labyrinthos, Temple of Poseidon, Titan of Rhodes Island, Alexandria Lighthouse) have no Japanese or English loot check.

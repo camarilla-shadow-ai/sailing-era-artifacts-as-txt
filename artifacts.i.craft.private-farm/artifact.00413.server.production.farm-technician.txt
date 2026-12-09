@@ -12,12 +12,20 @@ fact A recipe cannot be used while its product remains in the warehouse; the sou
 fact The five technicians teach 87 recipes: Tailor 23, Store Master 19, Casting Expert 16, Artisan 15 and Chef 14. Some recipes are offered only on listed islands. [2] [3] [4] [5] [6]
 fact Korean gate notes name the land of each gate (farm-land, mine or ranch technology) and supply some missing yields and outputs, such as Master Craftsman's Carpentry Tools 50 from White Ore, Iron and Lumber 50 each with Iron Ore produced from a Mine. [9]
 fact The English client lists the five Secret Notes books as items 1800274 to 1800278 with Cooking, Sewing, Casting, Handicrafts and Storage rank text. [7]
+fact The US English database Ivyro (Wayback capture 2025-09-27) lists the five Secret Notes books with 83 technician recipes: Store Master 19, Artisan 14, Casting Expert 16, Tailor 20 and Chef 14. Each row gives ingredients, the skill icon, product and an amount. [11]
+fact 79 Ivyro recipes agree with the Japanese wiki list on product, amount and ingredients, and Ivyro gives 27 amounts the Japanese list leaves unrecorded, for example Rum 100, Ceasefire Agreement 100, Muskets 100 and Corduroy 50. [11]
+fact Ivyro differs four times: Mass produce flour gives 25 (Japanese list 50), Make strengthened haul rope gives 2-3 (1-3), and Mass produce cannonballs and Mass produce cannons use Iron Ore 100 and Iron Ore 80 instead of Iron. [11]
+fact Ivyro names the woollen cloth recipe Mass produce silk cloth, the dye refinement products Sail Paint Type 2 to 9 (client Sail Paint (No.2) to (No.9)) and the kangaroo crest product Kangaroo. [11]
+fact Ivyro lists no Mass produce Paper (sisal), Mass produce Embroidery Thread, or the two feather-work mass production recipes. [11]
 rule On the captain's own farm show each technician. A recipe is visible when its required output table has appeared in at least one completed facility of the farm, the technology of the recipe's land (Farm, Mine, Fishery or Ranch) is at least the recipe value and the completed facility count is at least the recipe value. Recompute visibility after every farm state change.
 rule A recipe with a value marked not recorded stays hidden until its gate is reviewed.
 rule Offer a recipe only on the islands its companion lists. "All five islands" means every farm.
 rule Resolve a technician recipe through server.production.execute-recipe with ingredients from the captain's cargo and inventory, action points as the cost and no skill check. Do not award proficiency. Pass the aide's paymaster attribute to the outcome policy for great success; recipes with a ranged yield give the upper value on great success.
 rule Do not draw ingredients from the farm warehouse and do not block a recipe because the warehouse holds its product (Sailing Era reading of the ambiguous note). Deliver the product to the captain's cargo or inventory.
 rule Refuse technician production at any bank and away from the farm.
+rule Sailing Era choice: a product amount the Japanese list leaves unrecorded takes Ivyro's amount, read as the number without dashes (-1 gives 1). Such a recipe is no longer hidden for its amount; any other value marked not recorded still hides it.
+rule Sailing Era choice, the friendlier reading where sources disagree: Mass produce flour gives 50 Flour for 25 Wheat; Make strengthened haul rope gives 2-3 Improved Haul Rope; Mass produce cannonballs and Mass produce cannons take Iron Ore (100 and 80) instead of Iron.
+rule Keep every technician recipe of the Japanese list, including the four Ivyro does not show. Show client item names, for example Sail Paint (No.2), not Ivyro's names.
 data Resource artifacts.i.craft.private-farm/artifact.00413.server.production.farm-technician.tailor.txt = Tailor recipes, 23
 data Resource artifacts.i.craft.private-farm/artifact.00413.server.production.farm-technician.store-master.txt = Store Master recipes, 19
 data Resource artifacts.i.craft.private-farm/artifact.00413.server.production.farm-technician.casting-expert.txt = Casting Expert recipes, 16
@@ -40,6 +48,7 @@ ref [7] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm
 ref [8] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.modifier-index.txt | Technician recipe books
 ref [9] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Korean Nojoy recipe gate notes
 ref [10] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | US client mass-production recipe block 2304 to 2320
+ref [11] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.chp=86.id=152.txt | Ivyro Private Farm recipe list, books 01800274 to 01800278; per-recipe comparison on each technician companion's recipe lines
 test FarmTechnician_should_enable_recipe_when_three_farm_gates_match
 test FarmTechnician_should_exclude_unfinished_facility_when_counting_gate
 test FarmTechnician_should_hide_recipe_when_ranch_technology_is_199_of_200
@@ -53,8 +62,14 @@ test FarmTechnician_should_spend_action_points_without_skill_check_when_recipe_r
 test FarmTechnician_should_award_no_proficiency_when_recipe_succeeds
 test FarmTechnician_should_refuse_production_when_captain_is_at_bank
 test FarmTechnician_should_hide_recipe_when_gate_value_is_not_recorded
+test FarmTechnician_should_give_50_flour_when_mass_produce_flour_uses_25_wheat
+test FarmTechnician_should_take_100_iron_ore_when_mass_produce_cannonballs_runs
+test FarmTechnician_should_give_2_to_3_improved_haul_rope_when_make_strengthened_haul_rope_succeeds
+test FarmTechnician_should_show_dye_refinement_red_with_1_copper_red_dye_when_farm_is_owned
 open What does "cannot use the recipe while products remain in the warehouse" mean? Sailing Era ignores warehouse stock; the alternative reading blocks the recipe while the warehouse holds its product.
 open How many action points does each technician recipe cost? Sailing Era takes the cost from the matching client recipe when execute-recipe reviews it.
 open Does required technology depend on character level or island, as one unconfirmed report says?
 open What technology and facility gates does Mass produce Master Craftsman's Carpentry Tools (client 2319) need? It stays hidden until they are set, although Ascension, Saint Lucia and Savai'i offer it and it feeds furniture, alchemy benches and ship panelings.
 open Client recipes 2305, 2306, 2309, 2310, 2315, 2316, 2317, 2318 and 2320 (mass production of fine and exquisite velvet, fur and ruby, Master's Smithy Tools, peacock feathers and Legendary Craftsman's Carpentry Tools) are farm mass-production recipes without ingredient or gate records here. Which technician teaches each and with what gates?
+open Ivyro shows amounts as raw text such as -50, 1-2 - and -1. Does -1 mean an amount of 1 or an unknown amount? It is the only amount Ivyro gives for the dye refinement recipes; Sailing Era reads it as 1.
+open Which flour yield and cannonball and cannon ingredient did the US live game use? The Japanese wiki says Flour 50 and Iron; Ivyro says Flour 25 and Iron Ore. Sailing Era uses Flour 50 and Iron Ore.

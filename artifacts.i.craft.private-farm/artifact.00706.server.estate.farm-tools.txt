@@ -14,6 +14,7 @@ fact The official manual says durability falls by 1 at each production, and with
 fact Twelve Reserve tools exist, three per land with values 1, 2 and 3 and durability 30, 60 and 15. The English client marks each "Store it at the private farm". [1] [2]
 fact Value 1 tools are sold in Faro, Cochin, Jakarta, Panama, Lima and Acapulco. Value 2 tools are Handicrafts rank 10 crafts taught by the Gijon city manor owner. Value 3 tools come from plunder and a seasonal box. [1] [3]
 fact The command table charges nothing to refill tools on the farm and 150K per run at a capital bank. [4]
+fact The US English database Ivyro (Wayback capture 2025-09-27) lists the book Making Cultivation Tools at the Gijon City Manor Owner with four Handicrafts rank 10 recipes: Reserve Spade, Reserve Mining Mittens, Reserve Fishing Rod and Reserve Brush, with the same ingredients as the tool catalog. [10]
 rule Show three tool slots on the farm board. Loading moves one Reserve tool from the captain's inventory into an empty slot or replaces the tool in an occupied slot. The replaced tool is destroyed (Sailing Era choice: loading is one-way). Accept only items listed in the tool catalog.
 rule Load free of charge on the farm. At a capital bank charge 150,000 ducats per load command before the move and refuse the command when the captain cannot pay. Refuse loading at a non-capital bank.
 rule Develop and Maintain add 10 + 6 x matching tool sum to the technology of the developed land, floor 80% at a bank. Tools of other lands add nothing to that run. Compute the sum from the tools present at that moment.
@@ -39,6 +40,7 @@ ref [6] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm
 ref [7] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Player blog, 2007-08-27 / Blog 3
 ref [8] resources.uwo-client/english-tables/equipment.txt | rows 300310, 407900 to 408400, 527200 to 527204
 ref [9] resources.jp/wiki/Privatefarm.txt | #folze452d development tools and #q7f56cd1 Gijon recipes
+ref [10] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.chp=86.id=152.txt | Ivyro Private Farm recipe list, book Making Cultivation Tools (Ivyro 01800279), first four recipe rows
 test FarmTools_should_add_34_technology_when_hoe_spade_and_hoe_are_loaded_and_develop_runs_on_site
 test FarmTools_should_add_10_technology_when_no_tool_is_loaded_and_develop_runs_on_site
 test FarmTools_should_add_22_technology_when_slot_sum_is_3_and_develop_runs_at_bank

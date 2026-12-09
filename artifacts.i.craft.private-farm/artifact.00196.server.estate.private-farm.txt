@@ -24,6 +24,12 @@ fact The US client names the farm commands Possess / Relocate, Private Farm and 
 fact Technology is kept per land: each Develop raises the technology of the developed land, a tool favors its own land, and player reports and Korean gate notes name farm-land, mine, fishery and ranch technology separately. [11] [12] [13]
 fact The first claim leaves one Reserve Hoe already installed on the farm. [14]
 fact Capital-only bank commands work in every nation's capital regardless of nationality, including Istanbul, Genoa, Stockholm and Saint Petersburg, but not Frankfurt. The US client lists Frankfurt as the Holy Roman Empire capital and Genoa and Stockholm as major cities. [1] [10]
+fact The US English database Ivyro, saved by the Wayback Machine on 2011-10-06 and 2012-11-18, lists four farm islands: Ascension, Saint Lucia, Diego Garcia and Savaii. Each page gives land, facility and products with initial yields. Ivyro has no Unalaska Island page. [15]
+fact Ivyro gives 119 island lineages. 118 match a Japanese wiki lineage: 78 agree and 40 differ. One Savaii orchard lineage (Berries 48, Beehives 48, Logs 90) has no Japanese wiki match. [15]
+fact Where the Japanese wiki and Nojoy give different yields for the same product, Ivyro gives the Nojoy yield 16 times and the Japanese wiki yield 9 times, and lacks the product once (Savaii Mandrake). [15]
+fact Ivyro lists Ascension's wharf lineage Salt 90, Sardine 60, which the Japanese editors marked unverified and Nojoy lacks. It has no lineage matching the unverified Ascension farm lineage ASC-FARM-2. [15]
+fact Ivyro shows some products without a yield (written as 0), for example Saint Lucia Oregano and Chicken. It lists no Mandrake in any island's herb lineage. [15]
+fact The Ivyro farm page quotes the claim dialogue: the captain announces dominion, the home nation approves and sends a manager and technicians, and the manager warns that repeated production depletes the soil unless the produce or facility changes. [16]
 rule Offer Possess / Relocate on a farm island's landing site. Possess creates the captain's farm on that island at no charge when the captain owns none. Reject Unalaska Island when the captain lacks the East Bering Sea permit. Do not require the permit of any other farm sea area.
 rule Keep farms private per captain. Two captains may own farms on the same island without sharing facilities, technology, tools or warehouse.
 rule Relocate only after explicit confirmation that names the loss. In one unit of work delete every facility, tool slot, warehouse row, pending boost and all four land technology levels, then bind the farm to the new island. Charge nothing. A cancelled or failed relocation keeps the old farm unchanged.
@@ -35,6 +41,8 @@ rule On the owned island let the captain rest to restore action points without c
 rule Log out a captain idle inside the farm after 30 minutes, warning at 10 and 20 minutes, as outside towns.
 rule Accept a farm as the start or end of auto navigation. Reject it as a return-voyage point and reject tow-and-logout started there.
 rule Delegate development, tools, daily output, output change, warehouse, bank access, boost items and technicians to the owners listed in the farm resource index. Each daily step reads and writes this farm state only.
+rule Sailing Era choice, the friendlier reading: when the Japanese wiki, Nojoy and Ivyro give different initial yields for a product of the same lineage, use the highest. Keep each lineage's product list from the Japanese wiki; a product missing from one source stays in the lineage.
+rule Sailing Era choice: Savaii offers Ivyro's extra orchard lineage SAV-ORCH-5 (Berries 48, Beehives 48, Logs 90) as a fifth orchard lineage. Its required land technology follows the lineage position rule of farm development.
 data Commands = US client command 206 Possess / Relocate | command 207 Private Farm | command 208 Warehouse
 data Begin = Farm islands  |  Records 5
 data Reading guide = Island | sea area | Sailing Era chart position from the Japanese wiki | Farm, Mine, Fishery and Ranch facility limit / required development | permit gate | island companion
@@ -67,6 +75,8 @@ ref [11] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-far
 ref [12] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm, original wording / Original 1, 2
 ref [13] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki player reports / 2007-09-14, 2007-12-14; Korean Nojoy recipe gate notes
 ref [14] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Player blog, 2007-08-27 / Blog 1
+ref [15] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Ivyro US English database, Wayback captures / Ivyro 1 to 7; per-lineage comparison on each island companion's lineage lines
+ref [16] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.main.php.id=85000010.txt | Ivyro Private Farm page, Wayback capture 2014-05-03, dialogue lines 10825 to 10832
 test PrivateFarmClaim_should_create_farm_when_captain_without_farm_possesses_saint_lucia
 test PrivateFarmClaim_should_accept_ascension_when_gold_coast_permit_is_missing
 test PrivateFarmClaim_should_reject_unalaska_when_east_bering_permit_is_missing
@@ -87,7 +97,13 @@ test PrivateFarmIdle_should_log_out_captain_when_idle_reaches_30_minutes
 test PrivateFarmAutoNavigation_should_reject_return_voyage_point_when_target_is_private_farm
 test CapitalBank_should_include_stockholm_when_captain_is_spanish
 test CapitalBank_should_exclude_frankfurt_when_bank_is_entered
+test PrivateFarmLineage_should_yield_120_olives_when_ascension_orch_1_sources_give_108_and_120
+test PrivateFarmLineage_should_keep_mandrake_when_ivyro_omits_it_from_a_herb_lineage
+test PrivateFarmLineage_should_offer_savaii_orch_5_when_savaii_orchard_technology_reaches_250
 open May a captain who does not own the farm rest and resupply on a farm island? The sources describe only the owned island.
 open Which server time zone defines 00:00 for Sailing Era farm days?
 open The English client labels every farm "Private Farm" and every port "Uninhabited Island Port, <sea area>". Which island names should the Sailing Era interface show? Unalaska is a tentative Japanese wiki name.
 open Do non-owners see another captain's farm island as claimable, and is a sea area with two players' farms one shared map node? The sources do not describe multi-owner presentation.
+open When the Japanese wiki and Nojoy give different yields, which value did the US live game use? Ivyro gives the Nojoy value in 16 of 26 conflicts. Sailing Era uses the highest value until this is settled.
+open Ivyro's Saint Lucia mine lineage Iron Ore 108, Graphite 60 fits LUC-MINE-1 (Iron Ore 120, Graphite 60, Green Ore 12, Yellow Ore 12) or LUC-MINE-2 (Iron Ore 90, Graphite 42) equally; it is compared with LUC-MINE-2, the lineage with no extra products.
+open Is Ivyro's Savaii orchard lineage Berries 48, Beehives 48, Logs 90 a real lineage, absent from the Japanese wiki and Nojoy, or a capture or editing error? Sailing Era offers it as SAV-ORCH-5.
