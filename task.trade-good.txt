@@ -109,6 +109,25 @@ Steps (most value first; each step ends with check 0 problems and a commit; neve
    category stays low after recovery, so repeat crashes are hard; natural crashes may spread to nearby ports but
    not across culture spheres. Ivyro comments confirm crashes in practice (Saori and Huzhou Brush, Cairo pearls).
    Write these as facts in 00243 and 00144, then as model rules in 6b.
+   Nanban items and helpers: link them from 00144 and from the model rules (the item files exist; add the
+   US evidence to each item file and the effect to the owner):
+   - Nanban Purveyor Certificate, item 1510015, players call it "NPC": exchange rate x3 (client text; official
+     guide "Increase Nanban Reward", effect id 30000752; players: max rate 1:3, can still fall to 1:5 or 1:6,
+     recession blocks it) | artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.nanban-purveyor-certificate.txt
+   - New Nanban Permit Bill, item 1510014: trade again without visiting another port (effect "Retrade Nanban
+     Trade", id 30000751) | artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.new-nanban-permit-bill.txt
+   - Nanban Trade Bill: exchange rate x1.5 (client text) | artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.nanban-trade-bill.txt
+   - Nanban Trade Preference ship skill 2131: +20% | artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.nanban-trade-preference.txt
+   - Trading skill of the good taken: +2% amount per rank; fleet members can borrow ("leech") the skill;
+     stacks with the certificate and the ship skill (Ivyro 85000040 comments 2015, JP NanbanTrade).
+   - E. Asia Nanban Trade Ship Hold (FS part) | artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.e-asia-nanban-trade-ship-hold.txt
+   - Nanban Goods Catalogue | artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.nanban-goods-catalogue.txt (check its effect)
+   Evidence: resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000040.txt section 6 Useful Items (lines 214-220),
+   comments lines 694-705, 759, 864-900; Ivyro item pages id=01510014 and 01510015 mark both "$$$" (US cash shop).
+   Players: "no one does nanban without NPC"; on the F2P server the certificate set the real exchange rates.
+   Open for the designer (no cash-shop stance is written in the corpus yet; ask): decide how a player gets the x3 and retrade effects
+   (quest reward, contribution reward, craft, or fold into the base rate) and tune the model so trading works
+   without them; record the choice as a rule Sailing Era choice.
 6b. Model, not formula. UWO's real constants are server-side and were never published; nobody recovered them,
    and we will not either. Sailing Era needs a model that reproduces every recorded behaviour with US numbers:
    write the market and nanban models as rules (state, tick, triggers, bounds), each constant a Sailing Era choice
