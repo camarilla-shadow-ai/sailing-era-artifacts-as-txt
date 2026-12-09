@@ -1,0 +1,45 @@
+TASK | TITLES: CONDITIONS, EFFECTS AND LINKS
+
+Goal
+Every US title in artifacts.c.titles has its condition (how it is earned, how it is lost), its full effect with
+numbers, who it applies to, and a link to each owner it touches. English edition first; JP and KR stay as Conflict
+lines. Unsure: the fairer, more player-friendly option, written as "rule Sailing Era choice ...", and the open stays.
+
+State at start (2026-12-10)
+- artifacts.c.titles/artifact.00810.shared.catalog.titles.txt: owner (status undone), 91 title companions,
+  resource-index, jp-unmatched (45 rows). Each companion: Name, US client text, Effect or Description, Applies to,
+  Condition and Effect lines from the JP wiki (55 titles) and Ivyro (Legendary Tycoon only), Trade link lines.
+- artifacts.c.titles/artifact.00248.server.progression.equip-title.txt: equip rule (moved from c.characters).
+- Back-links "data Title touching this" in 00026, 00140, 00143, 00144, 00370, 00428 (trade and bank only).
+- Opens in 00810: 36 US titles without conditions; 45 JP rows unmatched; JP Legendary Tycoon "dodge rate"
+  probably a mistranslation of the haggling bonus.
+- Source of the client table: artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.title.english-client.txt
+
+Sources (all local, git-ignored)
+US family:
+- Ivyro title list id=85000024: dhodb capture 2026-03-02 (899 lines, 226 dated player comments) and uwodbmirror
+  captures 2011 and 2014; numbered entries "[Name] N. Name" with description and ability lines. Not yet read.
+- Ivyro id=150 (title equipment category, Male/Female/Court/Notoriety) and 21 single title pages id=8888xxxx
+  (only 88880581 Legendary Tycoon is cited so far).
+- English wiki resources.fandom/pages/Titles.txt (17 lines) and Advanced-alchemist-s-title.txt.
+- klankamakazee skills.txt and items.* mention titles (check what for).
+Japanese family:
+- resources.jp/wiki/Appellation.txt (226 lines, machine translated); artifact 00248 appellation-source-notes.
+Korean family:
+- Nojoy title fields if any (check).
+
+Steps (each ends with check 0 problems and a commit)
+1. Read Ivyro 85000024 and the 21 title pages: fill US Condition and Effect lines in each title file; mark which
+   of the 36 condition gaps close. Player comments: dated, cited as player reports.
+2. Match the 45 JP unmatched rows to US names (same effect, same condition, ID if any); move matched rows into the
+   title files as JP Conflict or witness lines; leave the rest in jp-unmatched with a reason.
+3. Effects as rules: one rule per distinct effect kind (production, haggling, investment, nanban, bank, combat,
+   apprentices nearby), each with the owner that applies it; add back-links beyond trade (crafting, combat, ships,
+   academy) where an effect touches them.
+4. Conditions as rules: how each title is earned and lost (equipping, stat or skill thresholds, deposits, quests);
+   thresholds get tests for the last failing and the first passing value.
+5. Close: Progress line here and in task.drain-by-group.txt, archive scripts with ARCHIVE.index lines,
+   move this file to resources.history/.
+
+Progress
+(one line per finished step: date, step, counts)
