@@ -17,6 +17,7 @@ fact The English equipment list gives Iron Axe +1 and Ceremonial Rhyton +2 Colle
 fact West Tunis lists Red Ore at Collection rank 2 and lists Eggs under Procurement. [4]
 fact The Korean Harvesting rows distinguish landing sites, fields outside cities, second fields reached through another field, and legacy sites. [5]
 fact The US register gives the port marker and sometimes a second place marker for each good. [6]
+fact For each of the 79 goods and places that only the US register lists, its port marker or second place marker is that landing site, outskirts or inland field itself, 8 of them under a variant spelling. [6]
 fact The US marker records distinguish two places displayed as Africa Southeast Coast by their English client suburb IDs 1022 and 1055. [7] [8]
 fact The Japanese table names Lake Baikal for Shrimp and Crabs and lists Logs, Lumber and Gold Dust on land and at sea. [2]
 fact The English CollectionTable and the Korean Harvesting row at Madagascar West Coast give different ranks for Crystal, 7 and 6 respectively. [5] [9]
@@ -45,7 +46,7 @@ rule Sailing Era choice: when a US player reports finding the good at that place
 rule Sailing Era choice: when no source ranks the good at that place, use the good's most frequent required rank, a tie going to the lower rank.
 rule Sailing Era choice: withhold a good when no source ranks it anywhere or every match at the current place is provisional.
 rule Sailing Era choice, the friendlier reading: Egypt North Coast offers Agate at Collection rank 9 as Ivyro lists it, so Agate keeps one land place.
-rule A US vicinity row alone cannot authorize a draw at the port, its outskirts or an adjoining inland field.
+rule Sailing Era choice, the friendlier reading: a US vicinity row whose port marker or second place marker names the landing site, outskirts or inland field authorizes a draw there; a marker naming only a nearby port does not.
 rule A rank without a named land place cannot authorize a draw.
 data Resource index artifacts.i.gathering.collection/artifact.00799.server.gathering.collection.resource-index.txt = Land Collection goods, observed rank ranges and distinct land places
 data Scope = 134 named trade goods.
@@ -59,7 +60,7 @@ data English landinfo = 981 named good mentions covering 120 names on 164 land p
 data English good pages = 105 Collection acquisition entries for catalog goods and 227 named land place mentions.
 data Korean Harvesting = 571 ranked field groups containing 1,034 item entries and 118 different goods.
 data US Collection = 567 port rows covering 102 goods with no Collection skill rank in the register.
-data Unverified fields = 79 good and place pairs have only a US vicinity record.
+data US register only = 79 good and place pairs rest on a US vicinity row that names the place; they use the good's most frequent required rank.
 data Source rank = a Required rank line cites one row per distinct value from each source; each Place line retains the local witnesses and their reported ranks.
 data English sources = the rank lists, CollectionTable, land pages and good pages are parts of the same community wiki.
 data Item identity = US IDs are client trade_good keys, JP IDs are GVDB item database keys and KR IDs are nojoy item keys.
@@ -109,6 +110,7 @@ test LandCollection_should_exclude_white_ore_when_rank_one_at_east_ceylon
 test LandCollection_should_admit_white_ore_when_rank_two_at_east_ceylon_although_the_korean_row_says_four
 test LandCollection_should_admit_white_ore_when_rank_two_at_lake_baikal_region_where_japanese_and_korean_ranks_tie
 test LandCollection_should_admit_japanese_lacquer_when_a_player_found_it_with_rank_eight_at_china_southeast_coast
+test LandCollection_should_offer_beehives_when_only_the_us_register_names_naples_outskirts
 open What are the per-good draw weights at each land place and landmark?
 open By how much does Lookout duty reduce a failed land Collection attempt?
 open Which land places, if any, yield Seaweed when collecting near the shore?

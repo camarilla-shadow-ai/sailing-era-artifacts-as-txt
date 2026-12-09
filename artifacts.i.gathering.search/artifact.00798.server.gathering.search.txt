@@ -22,10 +22,19 @@ fact The English wiki distinguishes Stone and Estoc in its SearchTable from Rock
 fact The Japanese wiki also reports using Search to recover player-dropped goods at the original spot after making space in the hold. [1]
 fact Korean item 2541 is Rock in nojoy and matches the client name Rocks, while the Stone trade-good companion also lists this ID. [17] [18]
 fact Korean item 1521372 is Platinum Ore in nojoy, while the White Ore trade-good companion also lists this ID. [17] [19]
+fact WalkerPedia tab 35 lists Search finds without ranks for 19 North, Central and South American landings, under loose names such as Cutlass Blade, Gorgeous Necklace and Club of Napo. [20]
+fact WalkerPedia gives 91 Search citations at places this catalogue lists: 61 name a find already listed there, 42 exactly and 19 by a clear variant; 27 match a listed find only provisionally; 3 add a new place. [20]
+fact WalkerPedia lists Adventurer's Notes at North America East Coast and North America Southeast Coast, and Common Grass at Gulf of Mexico Southwest Coast, where no other source lists them. [20]
+fact WalkerPedia names Cutlass Blade at North America East Coast, Iron Spear at North America Southeast Coast, Warrior Spear at South Veracruz and Lance at South America Northwest Coast, and none matches a find listed at that place. [20]
+fact All 78 Search rank conflicts at one place set two source families against each other, one rank each; none has a third family. [3] [8] [13]
 rule Search resolves finds through server.gathering.field-harvest using only the Search list at the captain's land site.
 rule Search grants the listed item or trade good through its catalog identity. A treasure-shaped find grants no discovery credit from this action.
-rule Sailing Era choice: apply the recorded minimum rank for the current place. An unranked report can corroborate a ranked report at that place. Withhold a result when its place, identity or minimum rank remains unresolved.
-rule Sailing Era choice: withhold a place and good combination with conflicting minimum ranks until the rank for that place is reviewed.
+rule Sailing Era choice, fair and friendly: each source family votes once for a place rank: the Japanese wiki, the English sources together with the Ivyro list, the Korean nojoy rows and first-hand US player reports. The rank with the most votes wins; a tie goes to the lower rank.
+rule Sailing Era choice: a family votes with its most frequent rank at that place, a tie going to the lower rank; a rank 0 counts only for Rocks, Sand and Common Grass.
+rule Sailing Era choice: when a US player reports finding the find at that place with a lower effective rank than the chosen rank, use the player's rank.
+rule Sailing Era choice: when no source ranks the find at that place, use the find's most frequent required rank, a tie going to the lower rank.
+rule Sailing Era choice: withhold a find when its place or identity remains unresolved, or when no source ranks it anywhere.
+rule Sailing Era choice, the friendlier reading: an exact WalkerPedia name at a place adds the find there; a provisional name match only corroborates a find already listed at that place.
 rule Search uses the shared storage check before drawing a find. A full personal inventory cancels Search with the inventory-full message and a full hold cancels Search with the hold-full message.
 rule A provisional rank alone does not unlock a find. A port association alone does not establish an excavation point.
 rule Apply documented equipment boosts to the effective Search rank before testing the local minimum.
@@ -37,9 +46,11 @@ data US klankamakazee = 1035 Search rows | 314 UWOIDs | 272 names | 113 distinct
 data Evidence overlap = 300 names occur in multiple source families | 131 occur in all four | 298 occur in multiple editions when the US register and English wiki are counted together
 data Find kinds = 29 trade goods | 277 equipment items | 46 figureheads | 5 ship decorations | 4 crew equipment items | 3 consumables | 1 crest | 1 extra armour
 data Place kinds = 41 town buildings | 51 outskirts | 72 landing sites | 81 inland areas | 0 sea areas
-data Place coverage = 245 distinct places | 2043 distinct good and place pairs | 3277 place and rank rows | 39 places lack an individual chart companion
+data Place coverage = 245 distinct places | 2046 distinct good and place pairs | 3280 place and rank rows | 39 places lack an individual chart companion
 data Rank differences = 55 goods have more than one definite numeric minimum across sites or sources | 28 goods have conflicting numeric requirements at 78 identical named sites
 data Place identity = town buildings use their port directory file | Korean places retain the field ID and row | US P is the register heading and P2 is the associated site when shown
+data WalkerPedia = tab 35 Landings column G, 19 American landings, finds without ranks, cited on Place lines by row; a different name is quoted and marked provisional where the match is uncertain.
+data Rank resolution = 78 conflicting place ranks resolve by family majority, all on a tie to the lower rank | 303 unranked place pairs take the find's most frequent required rank | 5 pairs of 4 finds (Ducks, Elite's karabela, Jewellery, Longsword) have no rank anywhere and stay withheld.
 data Edition keys = Japanese client keys come from the original item name and table | Korean nojoy IDs use a separate namespace | US UWOIDs identify variants | English wiki numbered name suffixes remain in the source tags
 data Source reading = a blank wiki template rank gives no minimum | a question mark leaves the rank provisional | a struck-through Japanese rank is superseded | empty example templates give no finds
 ref [1] resources.jp/wiki/Skill__Collect__Search.txt | Skill/Collect/Search, 2026-11-26 snapshot, Overview lines 8-17 and tables under Exploration Discoveries
@@ -61,14 +72,18 @@ ref [16] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.field.no
 ref [17] resources.general/nojoy/tradegoods.txt | tradegoods.id=2541 and tradegoods.id=1521372, names and descriptions
 ref [18] artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.stone.txt | Korean Nojoy / tradegoods block, native ID 2541, versus US Stone key 1600907 and Rocks key 1600926
 ref [19] artifacts.d.trade-goods.mineral/artifact.00764.shared.trade-goods.mineral.white-ore.txt | Korean Nojoy / tradegoods block, native ID 1521372, versus US White Ore key 1600562 and Platinum Ore key 1600584
+ref [20] resources.walkerpedia/sheet.35.landings.txt | WalkerPedia tab 35 Landings, rows 2 to 24, column G Search
 test Search_should_exclude_viking_mail_when_effective_rank_is_nine_at_gulf_of_bothnia_west_coast
 test Search_should_offer_viking_mail_when_effective_rank_is_ten_at_gulf_of_bothnia_west_coast
 test Search_should_exclude_viking_mail_when_collection_is_used_at_gulf_of_bothnia_west_coast
 test Search_should_cancel_with_inventory_message_when_personal_inventory_is_full
 test Search_should_cancel_with_cargo_message_when_hold_is_full
 test Search_should_grant_only_the_item_when_a_treasure_item_is_found
-test Search_should_withhold_find_when_site_rank_is_unknown
-test Search_should_withhold_find_when_site_ranks_disagree
+test Search_should_withhold_find_when_no_source_ranks_it_anywhere
+test Search_should_use_rank_one_for_dull_cutlass_when_english_rank_one_ties_korean_rank_two_at_africa_south_southeast_coast
+test Search_should_exclude_hunters_spear_when_rank_three_at_mayan_lowlands
+test Search_should_offer_hunters_spear_when_rank_four_at_mayan_lowlands
+test Search_should_use_the_most_frequent_required_rank_when_adventurers_notes_is_unranked_at_north_america_east_coast
 test Search_should_offer_viking_mail_when_equipment_raises_effective_rank_to_ten
 test Search_should_withhold_find_when_only_a_provisional_rank_is_recorded
 test Search_should_require_site_confirmation_when_only_a_nearby_port_is_recorded
@@ -79,7 +94,7 @@ open What are the minimum ranks for Ducks, Jewellery, Longsword and Elite's kara
 open Which exact client variants correspond to the 51 Japanese rows marked with an unknown native ID?
 open Which Japanese sites yield Odysseus and Rameses II?
 open Which English building corresponds to Korean field 12079, whose temple label repeats field 12050 but whose entrance is Siem Reap Outskirts?
-open Does the Japanese Sand row's west bank of Cairo refer to the landing site called Cairo Opposite Shore?
+open Does the Japanese Sand row's west bank of Cairo refer to the landing site called Shore Opposite Cairo?
 open Which US port associations identify the actual excavation point for finds reported only near that port?
 open Which reported Search rank applies to Agal at North Beirut (2, 3)?
 open Which reported Search rank applies to Aromatic oil at Antwerp Church (1, 3), Istanbul Mosque (1, 3), North Beirut (1, 3), Persian Gulf North Coast (1, 3)?
@@ -88,13 +103,13 @@ open Which reported Search rank applies to Chador at Southeast Cairo (3, 5)?
 open Which reported Search rank applies to Dull cutlass at Africa South-Southeast Coast (1, 2)?
 open Which reported Search rank applies to Dull scimitar at Africa South-Southeast Coast (1, 2)?
 open Which reported Search rank applies to Emperor Ashoka at Konark (12, 13)?
-open Which reported Search rank applies to Extravagant necklace at Australia Northwest Coast (5, 6), Galapagos Islands Interior (5, 6), Island of Java North Coast (5, 6), Island of New Guinea South Coast (5, 6), North Hobart (5, 6), Northwest Gia Dinh (5, 6), Pagan (5, 6), Siem Reap Outskirts (5, 6), Siem Reap Temple Interior (5, 6), Ur (5, 6), West Wanganui (5, 6)?
+open Which reported Search rank applies to Extravagant necklace at Australia Northwest Coast (5, 6), Galapagos Island Interior (5, 6), Island of Java North Coast (5, 6), Island of New Guinea South Coast (5, 6), North Hobart (5, 6), Northwest Gia Dinh (5, 6), Pagan (5, 6), Siem Reap Outskirts (5, 6), Siem Reap Temple Interior (5, 6), Ur (5, 6), West Wanganui (5, 6)?
 open Which reported Search rank applies to Fishing gear at Africa South-Southeast Coast (1, 2)?
 open Which reported Search rank applies to Goat skin tambourine at Africa South-Southeast Coast (1, 3)?
 open Which reported Search rank applies to Great warrior's spear at Pagan (5, 7)?
 open Which reported Search rank applies to Hunter's spear at Amazon River Upstream (4, 7), Gulf of Mexico Southwest Coast (4, 7), Island of Java North Coast (4, 7), Island of New Guinea South Coast (4, 7), Madagascar West Coast (4, 7), Mayan Lowlands (4, 7), Northeast Lima (4, 7), Northeast Panama (4, 7), Northwest Copiapo (4, 7), Northwest Gia Dinh (4, 7), Southeast Brunei (4, 7), Southeast Veracruz (4, 7), Southwest Merida (4, 7), West Wanganui (4, 7)?
 open Which reported Search rank applies to Iron axe at Boyne Valley (5, 7), Knossos Ruins Interior (5, 7), Nagasaki North (5, 7)?
-open Which reported Search rank applies to Iron-wire Hunting net at Africa North Coast South Mediterranean Sea (2, 3), Bay of Biscay South Coast (2, 3), Boyne Valley (2, 3), Egypt North Coast (2, 3), Galapagos Islands Interior (2, 3), Madagascar West Coast (2, 3), North Lima (2, 3), Northeast Lima (2, 3), Northwest Copiapo (2, 3), South Calais (2, 3)?
+open Which reported Search rank applies to Iron-wire Hunting net at Africa North Coast South Mediterranean Sea (2, 3), Bay of Biscay South Coast (2, 3), Boyne Valley (2, 3), Egypt North Coast (2, 3), Galapagos Island Interior (2, 3), Madagascar West Coast (2, 3), North Lima (2, 3), Northeast Lima (2, 3), Northwest Copiapo (2, 3), South Calais (2, 3)?
 open Which reported Search rank applies to Ivory Work at Kuh-e Rahmat (12, 14)?
 open Which reported Search rank applies to Jangdo at Songsanri Ruins Interior (9, 10)?
 open Which reported Search rank applies to Matchlock rifle at British Isles South Coast (1, 2)?
@@ -116,7 +131,7 @@ open Which individual place companion should represent Ceuta East Coast?
 open Which individual place companion should represent Copan River North Shore?
 open Which individual place companion should represent Foot of the Colossus of Rhodes?
 open Which individual place companion should represent Fort San Domingo Ruins Interior?
-open Which individual place companion should represent Galapagos Islands Interior?
+open Which individual place companion should represent Galapagos Island Interior?
 open Which individual place companion should represent Great Pyramid of Giza?
 open Which individual place companion should represent Halicarnassus?
 open Which individual place companion should represent Head of the Colossus of Rhodes?
@@ -147,6 +162,8 @@ open Which individual place companion should represent Songsanri Ruins Interior?
 open Which individual place companion should represent Temple of Artemis of Ephesus?
 open Which individual place companion should represent Temple of Zeus in Olympia?
 open Which individual place companion should represent The Hanging Gardens of Babylon?
-open Which individual place companion should represent Vinland Cape?
+open Which individual place companion should represent Cape of Vinland?
+open Which finds do WalkerPedia's Cutlass Blade at North America East Coast, Iron Spear at North America Southeast Coast, Warrior Spear at South Veracruz and Lance at South America Northwest Coast mean?
+open Does WalkerPedia's Adventurer's Notes at North America East Coast and North America Southeast Coast mean Adventurer's notes, or the Traveller's notes or Famous explorer's notes listed there?
 open Should the Stone catalog move Korean native ID 2541 to Rocks after reviewing the Korean client name and item description?
 open Should the White Ore catalog move Korean native ID 1521372 to Platinum Ore after reviewing the Korean client name and item description?

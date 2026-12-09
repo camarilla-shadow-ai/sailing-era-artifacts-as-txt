@@ -35,6 +35,7 @@ rule Sailing Era choice: when a US player reports finding the good at that place
 rule Sailing Era choice: when no source ranks the good at that place, use the good's most frequent required rank, a tie going to the lower rank.
 rule Sailing Era choice: withhold a good at a site when no source ranks it anywhere or its only site identification is provisional.
 rule Sailing Era choice, the friendlier reading: Food and Timber at a named land place need Procurement rank 1, like Water.
+rule Sailing Era choice, the friendlier reading: Stone stays in Procurement at the ten American places only WalkerPedia lists, at its most frequent required rank.
 rule Sailing Era choice: keep the disputed Procurement rows for Hemp at Taiwan Southeast Coast, Rubber at South America Northwest Coast, Logs at Java Island Interior, Stone at Africa South-Southeast Coast, Nickel Ore at West Siberian Plain and Salt at The Sahara unavailable pending method confirmation.
 rule At sea Procurement can yield only ship water from rank 1 during rain or snow.
 rule At sea in dry weather Procurement gives no water.
@@ -123,6 +124,7 @@ test Procurement_should_use_rank_six_for_rye_when_japanese_and_english_outvote_t
 test Procurement_should_allow_water_when_rank_one_at_north_america_east_coast
 test Procurement_should_allow_timber_when_rank_one_at_morocco_west_coast
 test Procurement_should_use_the_berries_rank_when_walkerpedia_lists_berries_at_southwest_merida_without_a_rank
+test Procurement_should_allow_stone_when_rank_one_at_amazon_river_upstream
 open Do the Japanese rank 0 rows represent a different skill threshold from the rank 1 rows for Common Grass, Rocks and Sand?
 open Do the lower Korean ranks for Onions at Yellow River Downstream, Onions, Red Beans and Olives at Caucasus, and Rye at West Siberian Plain reflect local exceptions?
 open Which Athens location did the EN by-type table mean for Rocks and Berries?

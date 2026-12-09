@@ -30,9 +30,15 @@ fact The JP skill list gives Collection a cost of 5 vigour and requires Adventur
 fact The JP Collection page lists Fisher and Explorer among preferred adventure jobs and Chef and Blacksmith among preferred trade jobs. [2]
 fact The EN booster list gives Iron Axe +1 Collection and Surveyor's Gloves +1 Collection. [16]
 fact A player reports collecting Seaweed just north of Nantes and suggests staying close to land. The report gives no offshore comparison. [17]
+fact A US player wrote on 2012-08-28 that sea Collection yields brine, seaweed, logs, mussels, crabs, shrimps, oysters, pearl shells and other sea creatures that are not fish. [19]
+fact A US player wrote on 2013-06-04 that Pearl Shells, Coral, Shrimp and Ambergris come at a high rate at 12500,4000, between a small island and the mainland. [19]
+fact The point 12500,4000 lies inside KR sea.id 3176 Mexico Bay, which is The Gulf of Mexico (x 11776 to 12544, y 3584 to 4096). [3]
+fact Besides Brine and Ambergris, JP and KR give different ranks for a good in 12 areas: Crabs in 10 northern areas (JP 4, KR 3 or 1), Shrimp in Agulhas Sea Basin (JP 2, KR 1) and Coral in South Caribbean Sea (JP 12, KR 11). [1] [3]
 rule Resolve the ship's sea area through the sea-boundary owner and pass only its listed goods and place ranks to the shared harvest action.
 rule Sailing Era choice: include a good once per area if either the JP Collection sea row or the KR Harvesting row lists it.
-rule Sailing Era choice: use the JP required rank where the JP sea row lists the good. For a KR-only listing in that area use its local KR rank.
+rule Sailing Era choice, fair and friendly: each source family votes once for an area rank: the Japanese wiki, the English sources, the Korean nojoy rows and first-hand US player reports. The rank with the most votes wins; a tie goes to the lower rank.
+rule Sailing Era choice: a rank 0 counts only for Brine, so Brine stays at rank 0 where the JP row gives 0 and KR gives 1.
+rule Sailing Era choice: when a US player reports finding the good in that area with a lower effective rank than the chosen rank, use the player's rank.
 rule A good becomes eligible when the collector's effective Collection rank reaches its place rank.
 rule An area with no listed goods returns no sea collection candidates.
 data Sea collection index = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.resource-index.txt | 12 trade goods
@@ -46,6 +52,8 @@ data KR Harvesting = 127 areas | 125 with goods | 12 goods | 611 area and good p
 data JP and KR coverage = 607 shared pairs | 110 JP-only pairs | 4 KR-only pairs
 data Places = sea area | 126 distinct places | 721 distinct area and good pairs
 data EN wiki named yields = 3 sea areas | 7 goods | 13 area and good pairs
+data Rank resolution = 12 area ranks lowered by a JP and KR tie: Crabs 4 to 3 in 9 areas and to 1 at Baffin Island, Open Sea; Shrimp 2 to 1 in Agulhas Sea Basin; Coral 12 to 11 in South Caribbean Sea | the JP rank is kept on the witness
+data Ivyro comments = 2 US player comments on page 85000065 name sea goods; the 2013-06-04 one is cited on The Gulf of Mexico lines for Pearl Shells, Coral, Shrimp and Ambergris
 data US by-port Collection = 113 port or landing records | 567 Collection rows | 0 sea-area yields
 ref [1] resources.jp/wiki/Skill__Collect__Collection__Sea.txt | JP wiki Skill/Collect/Collection/Sea, snapshot 2026-11-26, section #ecdad77a, lines 8 to 133
 ref [2] resources.jp/wiki/Skill__Collect__Collection.txt | JP wiki Skill/Collect/Collection, snapshot 2026-11-26, preferred occupations lines 21 to 27 and required rank rows 35, 39, 41 to 45, 94, 98, 151, 164 and 169
@@ -65,14 +73,17 @@ ref [15] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-1
 ref [16] resources.fandom/pages/Collection-booster.txt | EN wiki Collection booster, page 29822 revision 99356, Hand Equipment and Weapon Equipment
 ref [17] https://skyrims.blog.jp/archives/1052456353.html | JP player gmskch, Seeking Stomach Medicine, 2016-02-20, Seaweed collection north of Nantes before image 03
 ref [18] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.sea.nojoy.txt | same nojoy source, record 242667, Collection ranks 1 and 2 and item IDs 2799 and 2837, checked against the original Korean sea.gatherable field
+ref [19] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000065.txt | Ivyro Collection list, 2025-04-03 capture, comments of 2012-08-28 (line 925) and 2013-06-04 (line 1077)
 test SeaCollection_should_give_seaweed_when_rank_one_collector_is_in_listed_sea_area
 test SeaCollection_should_not_give_seaweed_when_sea_area_is_north_sea
 test SeaCollection_should_exclude_gold_dust_when_effective_rank_is_13_in_ionian_sea
 test SeaCollection_should_offer_gold_dust_when_effective_rank_is_14_in_ionian_sea
 test SeaCollection_should_offer_seaweed_when_only_kr_lists_it_in_bay_of_biscay
 test SeaCollection_should_offer_seaweed_when_only_jp_lists_it_in_hudson_strait
-test SeaCollection_should_exclude_coral_when_rank_is_11_in_south_caribbean_sea
-test SeaCollection_should_offer_coral_when_rank_is_12_in_south_caribbean_sea
+test SeaCollection_should_exclude_coral_when_rank_is_10_in_south_caribbean_sea
+test SeaCollection_should_offer_coral_when_rank_is_11_in_south_caribbean_sea
+test SeaCollection_should_offer_crabs_when_rank_is_3_in_white_sea
+test SeaCollection_should_offer_brine_when_rank_is_0_in_north_sea
 test SeaCollection_should_exclude_pearl_shells_when_rank_is_4_off_madeira
 test SeaCollection_should_offer_pearl_shells_when_rank_is_5_off_madeira
 test SeaCollection_should_offer_one_log_entry_when_both_editions_list_logs_in_north_sea
