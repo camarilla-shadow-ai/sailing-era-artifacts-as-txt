@@ -10,5 +10,24 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 5120 | West 1536
 data Wave (Nojoy KR) = 20
 data Sea current strength (Nojoy KR) = 14
 data Max speed-up (Nojoy KR) = 50%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Cape Basin | Cape of Good Hope, Open Sea | Georgian Sea Basin | Gold Coast, Open Sea | Grain Coast, Open Sea | Namibia, Open Sea | Southwest Atlantic Ocean
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = Cape Basin | Cape of Good Hope, Open Sea | Georgian Sea Basin | Gold Coast, Open Sea | Grain Coast, Open Sea | Namibia, Open Sea | Southwest Atlantic Ocean
+data Land share of boundary box = 0% (client ocean mask)
+data Ports inside boundary = none
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.south-atlantic-ocean.txt
+data End = Geography
+data Begin = Ivyro  |  Records 2
+data Ivyro zone = 90000020 | zone code 4140000 | area asset TheAtlanticOceanE4_S_000 | evidence resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=90000020.txt
+data Ivyro names without an internal file = (G.T.)Troops training the South Atlantic
+data End = Ivyro
+data Begin = Gathering  |  Records 8
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 5 = Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt
+data Pet (KR) finds = Fine Ruby = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fine-ruby.txt | Sober = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.sober.txt | Mysterious Feather Fan = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.mysterious-feather-fan.txt | Salvage Rope = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.salvage-rope.txt
+data KR items without a verified internal file = 5 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Blue Shark = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.blue-shark.txt | Mako Shark = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.mako-shark.txt
+data Owner link pet-search = Fine Ruby = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fine-ruby.txt | Mysterious Feather Fan = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.mysterious-feather-fan.txt | Salvage Rope = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.salvage-rope.txt | Sober = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.sober.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

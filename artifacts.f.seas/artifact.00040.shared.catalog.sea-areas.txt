@@ -11,29 +11,47 @@ fact klankamakazee lists 128 sea areas with the US names; 126 match client names
 fact klankamakazee draws 17 sea areas with style 2 and 111 with style 0; the 17 are the core European seas (Lisbon to the Baltic, the western Mediterranean, the Adriatic and Ionian, the North Sea); the site does not label the style. [3]
 fact The Korean nojoy sea table holds 127 seas with a boundary box, a wave value (3 to about 20), a sea current value (1 to about 16) and a maximum speed increase (20% to 100%); one row, Strange Sea, has an empty box. [4]
 fact The JP status guide says the speed increase rate applies only at sea and is set per sea area. [5]
+fact The client ocean masks (64 x 32 cells over 16384 x 8192 world units, rebuilt as a 4096 x 2048 coast chart) show water and land; the KR boundary boxes cover every water cell between y 256 and 7168 except a 3-cell inland lake. [6]
+fact Five pairs of KR boxes overlap: Eastern Barents Sea and White Sea, Gulf of Panama and West Caribbean Sea, Arafura and Banda Seas, Northeast Atlantic Ocean and Northern Britain Island, East Mediterranean and Red Sea. [4] [6]
+fact Ivyro captured 31 sea zone pages (id 90000000 + ocean ID) with a zone code, an area asset name such as TheAtlanticOceanB1_S_000, and the quests and discoveries set in the sea. [7]
+fact The KR sea table lists per sea what Fishing, Collection and Pet search can find, by rank, with KR item IDs. [4]
+fact The JP wiki fish table names the sea areas where each fish is caught. [8]
 rule The catalog holds one companion per client sea name with the US client ID and group, the klankamakazee ID and charting points, and the nojoy KR ID, boundary, wave, current, maximum speed-up and neighbours.
 rule A nojoy row is matched to a client sea by the same name, by a name of the same meaning, or by its boundary box holding every klankamakazee charting point of that sea; the match kind is written on the line.
-rule Two sea areas are neighbours when their KR boundary boxes share an edge, with x wrapping at 16384.
 rule Sailing Era choice: the 126 playable seas are offered; the four legacy records 64 to 67 are kept as evidence and never offered.
 rule Sailing Era choice: Strange Sea (a nojoy event sea with no boundary) is not a catalog sea; event seas are defined by their own owners.
 rule Sailing Era choice: where a value is unknown the sea follows the real-world geography and ocean behaviour of the place it names.
+rule Two sea areas are neighbours by water when a water pixel of the coast chart on one side of their shared box edge touches a water pixel on the other side, or when their overlap holds water; edges that are land only do not link.
+rule Sailing Era choice: where boxes overlap, a position belongs to the sea with the smaller box (resolved by the sea boundary owner 00108).
+rule Sailing Era choice: the Suez and Panama isthmus overlaps are canal crossings, closed for sailing; Mesopotamian River Basin links only to The Persian Bay (the river is not on the mask).
+rule Each sea file links by repo path only: ports to artifacts.b.cities port files, fish to artifacts.i.gathering.fishing, KR finds to the gathering or goods file that carries the same KR ID, quests to artifacts.j, discoveries to artifacts.k.adventure 00321; names without a file are listed as gaps.
 data Sea files = artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.resource-index.txt
 data US client table = artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.ocean.english-client.txt
 data KR table = artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.sea.nojoy.txt
 data Ocean groups = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.txt
-data Coverage (2026-12-10) = 130 client records | 126 playable | 4 legacy | 126 with klankamakazee | 114 with charting points | 126 with nojoy values and neighbours
+data Coverage (2026-12-10) = 130 client records | 126 playable | 4 legacy | 126 with klankamakazee | 114 with charting points | 126 with nojoy values and neighbours by water | 206 of 207 ports linked | 31 Ivyro zones | gathering links in 126 seas
+data Sea of Wonders = artifacts.f.seas/artifact.00136.server.voyage.sea-of-wonders.txt (instanced phantom sea, not a catalog sea)
 ref [1] artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.ocean.english-client.txt | US client ocean table (text/4), records 1 to 130, group field
 ref [2] resources.uwo-client/english-tables/ocean_group.txt | US client ocean_group table (text/4), records 1 to 26
 ref [3] resources.klankamakazee/sea-areas.txt | klankamakazee uwo_seaareas, captured 2026-12-04, 128 records, style and charting locations
 ref [4] resources.general/nojoy/sea.txt | Korean nojoy sea table, 127 records, boundary, wave, seacurrent, max_speed_increase
 ref [5] resources.jp/wiki/Status.txt | JP wiki Status, snapshot 2026-11-26, Speed Increase Rate line
+ref [6] resources.uwo-extracted/world/world-coast-and-ports.png | coast chart rebuilt from client ocean masks (oc000 cells.tsv) and port coordinates
+ref [7] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=90000006.txt | Ivyro zone pages 90000001 to 90000130 (31 captured), header and quest rows
+ref [8] resources.jp/wiki/Skill__Collect__Fish.txt | JP wiki Skill/Collect/Fish, snapshot 2026-11-26, fish table, Sea Area column
 test SeaAreas_should_list_126_playable_seas_when_catalog_is_loaded
 test SeaAreas_should_hide_legacy_record_64_when_catalog_is_loaded
 test SeaAreas_should_resolve_lisbon_open_sea_when_position_is_inside_its_box
-test SeaAreas_should_list_strait_of_gibraltar_as_neighbour_when_sea_is_lisbon_open_sea
 test SeaAreas_should_find_neighbour_across_x_wrap_when_box_touches_16384
 test SeaAreas_should_keep_every_sea_reachable_when_neighbour_graph_is_walked
+test SeaAreas_should_not_link_baltic_sea_and_white_sea_when_only_land_lies_between
+test SeaAreas_should_list_strait_of_gibraltar_as_neighbour_when_sea_is_lisbon_open_sea
+test SeaAreas_should_link_eastern_barents_sea_and_white_sea_when_overlap_holds_water
+test SeaAreas_should_refuse_passage_from_east_mediterranean_to_red_sea_when_canal_is_closed
 open Are client records 64 to 67 retired records or live seas the US client still uses?
 open What does klankamakazee style 2 mean (safe seas, home waters, or something else)?
 open Greenland Sea, Western and Eastern Barents Sea and Baffin Island, Open Sea have no klankamakazee charting points; where are their charting points?
 open Matches by box or by meaning (Fram Strait as KR Franz Josef Strait, Lofoten Basin as KR Rockall Abyssal Plain, Ligurian Sea as KR Ria de Galicia Sea) need a second source.
+open 95 seas have no Ivyro zone page in the capture; their zone codes and area asset names are unknown.
+open 493 Ivyro quest and discovery names (mostly guild tasks) have no internal file yet.
+open Many KR fishing, collection and pet IDs have no internal file with the same KR ID; their English names are machine translations.

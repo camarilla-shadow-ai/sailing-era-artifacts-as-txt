@@ -10,5 +10,24 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 4096 | West 1305
 data Wave (Nojoy KR) = 5
 data Sea current strength (Nojoy KR) = 15
 data Max speed-up (Nojoy KR) = 30%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Amazon River | Antilles, Open Sea | Central Atlantic Ocean | San Juan, Open Sea | West Caribbean Sea
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = Amazon River | Antilles, Open Sea | Central Atlantic Ocean | San Juan, Open Sea | West Caribbean Sea
+data Land share of boundary box = 35% (client ocean mask)
+data Ports inside boundary = Caracas = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.caracas.txt | Maracaibo = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.maracaibo.txt | Willemstad = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.willemstad.txt
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.south-caribbean-sea.txt
+data End = Geography
+data Begin = Gathering  |  Records 12
+data Fishing (JP wiki fish table) = John Dory = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.john-dory.txt | Peto = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.peto.txt | Spanish Mackerel = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.spanish-mackerel.txt | Triple-Tail = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.triple-tail.txt
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 5 = Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt
+data Collection (KR) rank 11 = Coral = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.coral.txt | Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt
+data Pet (KR) finds = Simple Salvage Rope = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.simple-salvage-rope.txt | Deck Brush = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.deck-brush.txt | Cotton Earplugs = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.cotton-earplugs.txt | Live Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.live-fish.txt
+data KR items without a verified internal file = 9 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Yellow Stingray = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.yellow-stingray.txt
+data Owner link ecological-research = Yellow Stingray = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.yellow-stingray.txt
+data Owner link pet-search = Cotton Earplugs = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.cotton-earplugs.txt | Deck Brush = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.deck-brush.txt | Live Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.live-fish.txt | Simple Salvage Rope = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.simple-salvage-rope.txt
+data Owner link recognition = Amber = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.amber.txt | Black Smoker = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.black-smoker.txt | Catatumbo Lightning = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.catatumbo-lightning.txt | Loaded Explosive = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.loaded-explosive.txt | Navy's Treasure Chest = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.navy-s-treasure-chest.txt | Supercell = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.supercell.txt
+data Owner link sea-collection = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Coral = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.coral.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

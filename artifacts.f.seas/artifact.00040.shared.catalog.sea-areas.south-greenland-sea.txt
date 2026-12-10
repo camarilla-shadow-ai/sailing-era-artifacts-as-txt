@@ -10,5 +10,22 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 1024 | West 1382
 data Wave (Nojoy KR) = 13
 data Sea current strength (Nojoy KR) = 11
 data Max speed-up (Nojoy KR) = 30%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Baffin Bay | Denmark Basin | Icelandic Ocean Basin | Labrador Sea | North Greenland Sea
 data End = Sea area
+data Begin = Geography  |  Records 3
+data Neighbours by water = Baffin Bay | Denmark Basin | Icelandic Ocean Basin | Labrador Sea | North Greenland Sea
+data Land share of boundary box = 37% (client ocean mask)
+data Ports inside boundary = none
+data End = Geography
+data Begin = Gathering  |  Records 11
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 4 = Crabs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.crabs.txt
+data Collection (KR) rank 6 = Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt
+data Pet (KR) finds = Lifesavers = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.lifesavers.txt | Strategist's Conch = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.strategist-s-conch.txt | Faded Map = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.faded-map.txt | Live Bait = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.live-bait.txt
+data KR items without a verified internal file = 7 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Common Redpoll = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.common-redpoll.txt | Greenland Shark = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.greenland-shark.txt | Silene Acaulis = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.silene-acaulis.txt
+data Owner link ecological-research = Common Redpoll = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.common-redpoll.txt | Greenland Shark = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.greenland-shark.txt | Silene Acaulis = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.silene-acaulis.txt
+data Owner link pet-search = Faded Map = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.faded-map.txt | Lifesavers = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.lifesavers.txt | Live Bait = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.live-bait.txt | Strategist's Conch = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.strategist-s-conch.txt
+data Owner link recognition = Dirty Thunderstorm = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.dirty-thunderstorm.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Crabs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.crabs.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

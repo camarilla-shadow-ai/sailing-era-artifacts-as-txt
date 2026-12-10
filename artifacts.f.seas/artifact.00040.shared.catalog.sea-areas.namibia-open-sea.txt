@@ -10,5 +10,20 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 5120 | West 0 | 
 data Wave (Nojoy KR) = 9
 data Sea current strength (Nojoy KR) = 4
 data Max speed-up (Nojoy KR) = 30%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Cape of Good Hope, Open Sea | Gulf of Guinea | South Atlantic Ocean
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = Cape of Good Hope, Open Sea | Gulf of Guinea | South Atlantic Ocean
+data Land share of boundary box = 26% (client ocean mask)
+data Ports inside boundary = Benguela = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.benguela.txt | Karibib = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.karibib.txt
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.namibia-open-sea.txt
+data End = Geography
+data Begin = Gathering  |  Records 8
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Pet (KR) finds = Seal of Salamander = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.seal-of-salamander.txt | Sober = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.sober.txt | Mysterious Feather Fan = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.mysterious-feather-fan.txt | Live Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.live-fish.txt
+data KR items without a verified internal file = 4 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Mako Shark = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.mako-shark.txt | North Pacific Right Whale = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.north-pacific-right-whale.txt
+data Owner link ecological-research = North Pacific Right Whale = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.north-pacific-right-whale.txt
+data Owner link pet-search = Live Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.live-fish.txt | Mysterious Feather Fan = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.mysterious-feather-fan.txt | Seal of Salamander = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.seal-of-salamander.txt | Sober = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.sober.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

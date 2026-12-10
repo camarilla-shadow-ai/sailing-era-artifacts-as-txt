@@ -10,5 +10,22 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 6144 | West 5120
 data Wave (Nojoy KR) = 14
 data Sea current strength (Nojoy KR) = 11
 data Max speed-up (Nojoy KR) = 40%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = South Australian Sea Basin | Southeast Indian Ocean | West Australian Sea Basin
 data End = Sea area
+data Begin = Geography  |  Records 3
+data Neighbours by water = South Australian Sea Basin | Southeast Indian Ocean | West Australian Sea Basin
+data Land share of boundary box = 20% (client ocean mask)
+data Ports inside boundary = Pinjarra = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.pinjarra.txt
+data End = Geography
+data Begin = Gathering  |  Records 11
+data Fishing (JP wiki fish table) = Bonito = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.bonito.txt | Mako Shark = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.mako-shark.txt | Saw Shark = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.saw-shark.txt | Striped Bonito = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.striped-bonito.txt | Tuna = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.tuna.txt
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 6 = Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt
+data Pet (KR) finds = First Aid Kit = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.first-aid-kit.txt | Pure Iron Sheet = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.pure-iron-sheet.txt | Fresh Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fresh-fish.txt | Cat-o'-nine-tails = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.cat-o-nine-tails.txt
+data KR items without a verified internal file = 5 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Mako Shark = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.mako-shark.txt | Saw Shark = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.saw-shark.txt | Sea Dragon = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.sea-dragon.txt | Sealion = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.sealion.txt
+data Owner link ecological-research = Sea Dragon = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.sea-dragon.txt | Sealion = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.sealion.txt
+data Owner link pet-search = Cat-o'-nine-tails = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.cat-o-nine-tails.txt | First Aid Kit = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.first-aid-kit.txt | Fresh Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fresh-fish.txt | Pure Iron Sheet = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.pure-iron-sheet.txt
+data Owner link recognition = Virga = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.virga.txt
+data Owner link sea-collection = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

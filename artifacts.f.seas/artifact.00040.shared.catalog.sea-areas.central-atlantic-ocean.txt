@@ -10,5 +10,26 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 4096 | West 1382
 data Wave (Nojoy KR) = 14
 data Sea current strength (Nojoy KR) = 3
 data Max speed-up (Nojoy KR) = 40%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Amazon River | Cape San Roque, Open Sea | Grain Coast, Open Sea | North Atlantic Ocean | South Caribbean Sea
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = Amazon River | Cape San Roque, Open Sea | Grain Coast, Open Sea | North Atlantic Ocean | South Caribbean Sea
+data Land share of boundary box = 0% (client ocean mask)
+data Ports inside boundary = none
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.central-atlantic-ocean.txt
+data End = Geography
+data Begin = Ivyro  |  Records 1
+data Ivyro zone = 90000049 | zone code 4310000 | area asset TheAtlanticOceanB9_S_000 | evidence resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=90000049.txt
+data End = Ivyro
+data Begin = Gathering  |  Records 11
+data Fishing (JP wiki fish table) = Yellowtail = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.yellowtail.txt
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 5 = Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt
+data Collection (KR) rank 12 = Coral = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.coral.txt | Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt
+data Pet (KR) finds = Wine Barrel of Diversion = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.wine-barrel-of-diversion.txt | Seal of Gnome = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.seal-of-gnome.txt | Shanty Score = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.shanty-score.txt | Fresh Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fresh-fish.txt
+data KR items without a verified internal file = 4 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Atolla Jellyfish = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.atolla-jellyfish.txt
+data Owner link ecological-research = Atolla Jellyfish = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.atolla-jellyfish.txt
+data Owner link pet-search = Fresh Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fresh-fish.txt | Seal of Gnome = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.seal-of-gnome.txt | Shanty Score = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.shanty-score.txt | Wine Barrel of Diversion = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.wine-barrel-of-diversion.txt
+data Owner link sea-collection = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Coral = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.coral.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

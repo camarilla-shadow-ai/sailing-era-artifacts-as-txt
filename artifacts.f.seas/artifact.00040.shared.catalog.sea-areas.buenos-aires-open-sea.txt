@@ -10,5 +10,25 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 5632 | West 1331
 data Wave (Nojoy KR) = 25
 data Sea current strength (Nojoy KR) = 18
 data Max speed-up (Nojoy KR) = 40%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Argentine Sea Basin | Chile Sea Basin | Peru Sea Basin | Southwest Atlantic Ocean
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = Argentine Sea Basin | Southwest Atlantic Ocean
+data Land share of boundary box = 63% (client ocean mask)
+data Ports inside boundary = Buenos Aires = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.buenos-aires.txt | San Antonio = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.san-antonio.txt
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.buenos-aires-open-sea.txt
+data End = Geography
+data Begin = Gathering  |  Records 13
+data Fishing (JP wiki fish table) = Bluefish = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.bluefish.txt | Gurnard = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.gurnard.txt | Plaice = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.plaice.txt | Silverside = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.silverside.txt | Spear Squid = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.spear-squid.txt | Striped Bonito = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.striped-bonito.txt
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 5 = Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt
+data Collection (KR) rank 11 = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt
+data Collection (KR) rank 12 = Coral = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.coral.txt
+data Pet (KR) finds = Deck Brush = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.deck-brush.txt | Fine Fur = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fine-fur.txt | Cotton Earplugs = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.cotton-earplugs.txt | Fresh Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fresh-fish.txt
+data KR items without a verified internal file = 8 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Lion Tamarin = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.lion-tamarin.txt | Rockhopper Penguin = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.rockhopper-penguin.txt
+data Owner link ecological-research = Rockhopper Penguin = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.rockhopper-penguin.txt
+data Owner link pet-search = Cotton Earplugs = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.cotton-earplugs.txt | Deck Brush = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.deck-brush.txt | Fine Fur = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fine-fur.txt | Fresh Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fresh-fish.txt
+data Owner link recognition = Aerial Tornado = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.aerial-tornado.txt | Red Tides = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.red-tides.txt
+data Owner link sea-collection = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Coral = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.coral.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

@@ -10,5 +10,23 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 3584 | West 2048
 data Wave (Nojoy KR) = 9
 data Sea current strength (Nojoy KR) = 1
 data Max speed-up (Nojoy KR) = 30%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = India, West Coast | Mesopotamian River Basin | The Arabian Sea | The Red Sea
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = India, West Coast | Mesopotamian River Basin | The Arabian Sea
+data Land share of boundary box = 67% (client ocean mask)
+data Ports inside boundary = Basra = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.basra.txt | Hormuz = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.hormuz.txt | Manama = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.manama.txt | Muscat = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.muscat.txt
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.the-persian-bay.txt
+data End = Geography
+data Begin = Gathering  |  Records 11
+data Fishing (JP wiki fish table) = Horse Mackerel = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.horse-mackerel.txt | Indian Mackerel = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.indian-mackerel.txt
+data Collection (KR) rank 1 = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 5 = Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt
+data Pet (KR) finds = White Smoke Bomb = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.white-smoke-bomb.txt | Pail = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.pail.txt | Live Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.live-fish.txt
+data Pet (KR) finds = Shell Necklace = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.shell-necklace.txt
+data KR items without a verified internal file = 7 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Akoya Pearl Oyster = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.akoya-pearl-oyster.txt | Black-Lipped Pearl Oyster = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.black-lipped-pearl-oyster.txt | Blue Ringed Octopus = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.blue-ringed-octopus.txt | Highly Venomous Sea Snake = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.highly-venomous-sea-snake.txt | Intimidating Blue-ringed Octopus = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.intimidating-blue-ringed-octopus.txt
+data Owner link ecological-research = Akoya Pearl Oyster = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.akoya-pearl-oyster.txt | Black-Lipped Pearl Oyster = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.black-lipped-pearl-oyster.txt | Blue Ringed Octopus = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.blue-ringed-octopus.txt | Highly Venomous Sea Snake = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.highly-venomous-sea-snake.txt | Intimidating Blue-ringed Octopus = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.intimidating-blue-ringed-octopus.txt
+data Owner link pet-search = Live Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.live-fish.txt | Pail = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.pail.txt | Shell Necklace = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.shell-necklace.txt | White Smoke Bomb = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.white-smoke-bomb.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

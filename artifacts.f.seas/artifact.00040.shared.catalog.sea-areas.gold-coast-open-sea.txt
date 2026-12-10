@@ -10,5 +10,19 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 4352 | West 1587
 data Wave (Nojoy KR) = 5
 data Sea current strength (Nojoy KR) = 12
 data Max speed-up (Nojoy KR) = 30%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Grain Coast, Open Sea | Gulf of Guinea | South Atlantic Ocean
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = Grain Coast, Open Sea | Gulf of Guinea | South Atlantic Ocean
+data Land share of boundary box = 29% (client ocean mask)
+data Ports inside boundary = Abidjan = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.abidjan.txt
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.gold-coast-open-sea.txt
+data End = Geography
+data Begin = Gathering  |  Records 7
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 5 = Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt
+data Pet (KR) finds = Hammock = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.hammock.txt | Afternoon Tea Set = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.afternoon-tea-set.txt | Bell of Withdrawal = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.bell-of-withdrawal.txt | Special Sail Paint (No.3) = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.special-sail-paint-no-3.txt
+data KR items without a verified internal file = 8 (KR ids in the sea.nojoy record gatherable field)
+data Owner link pet-search = Afternoon Tea Set = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.afternoon-tea-set.txt | Bell of Withdrawal = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.bell-of-withdrawal.txt | Hammock = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.hammock.txt | Special Sail Paint (No.3) = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.special-sail-paint-no-3.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

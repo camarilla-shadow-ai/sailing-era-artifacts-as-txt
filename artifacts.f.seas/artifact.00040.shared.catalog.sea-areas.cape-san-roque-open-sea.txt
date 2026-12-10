@@ -10,5 +10,20 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 4608 | West 1433
 data Wave (Nojoy KR) = 15
 data Sea current strength (Nojoy KR) = 9
 data Max speed-up (Nojoy KR) = 40%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Amazon River | Central Atlantic Ocean | Grain Coast, Open Sea | Southwest Atlantic Ocean
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = Amazon River | Central Atlantic Ocean | Grain Coast, Open Sea | Southwest Atlantic Ocean
+data Land share of boundary box = 20% (client ocean mask)
+data Ports inside boundary = Pernambuco = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.pernambuco.txt
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.cape-san-roque-open-sea.txt
+data End = Geography
+data Begin = Gathering  |  Records 8
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 5 = Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt
+data Collection (KR) rank 11 = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt
+data Pet (KR) finds = Deck Brush = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.deck-brush.txt | Fine Fur = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fine-fur.txt | Cotton Earplugs = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.cotton-earplugs.txt | Fresh Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fresh-fish.txt
+data KR items without a verified internal file = 5 (KR ids in the sea.nojoy record gatherable field)
+data Owner link pet-search = Cotton Earplugs = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.cotton-earplugs.txt | Deck Brush = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.deck-brush.txt | Fine Fur = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fine-fur.txt | Fresh Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fresh-fish.txt
+data Owner link sea-collection = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Coral = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.coral.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

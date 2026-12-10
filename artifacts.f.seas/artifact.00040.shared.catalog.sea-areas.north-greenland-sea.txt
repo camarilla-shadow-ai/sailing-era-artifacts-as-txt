@@ -10,5 +10,21 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 256 | West 13824
 data Wave (Nojoy KR) = 14
 data Sea current strength (Nojoy KR) = 10
 data Max speed-up (Nojoy KR) = 30%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Ellesmere Island, Open Sea | Fram Strait | South Greenland Sea
 data End = Sea area
+data Begin = Geography  |  Records 3
+data Neighbours by water = Ellesmere Island, Open Sea | Fram Strait | South Greenland Sea
+data Land share of boundary box = 49% (client ocean mask)
+data Ports inside boundary = none
+data End = Geography
+data Begin = Gathering  |  Records 10
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 4 = Crabs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.crabs.txt
+data Collection (KR) rank 6 = Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt
+data Pet (KR) finds = Lifesavers = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.lifesavers.txt | Headache Medication = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.headache-medication.txt | Faded Map = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.faded-map.txt | Live Bait = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.live-bait.txt
+data KR items without a verified internal file = 5 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Bowhead Whale = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.bowhead-whale.txt | Eastern Greenland Caribou = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.eastern-greenland-caribou.txt | Muskox = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.muskox.txt
+data Owner link ecological-research = Bowhead Whale = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.bowhead-whale.txt | Eastern Greenland Caribou = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.eastern-greenland-caribou.txt | Muskox = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.muskox.txt
+data Owner link pet-search = Faded Map = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.faded-map.txt | Headache Medication = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.headache-medication.txt | Lifesavers = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.lifesavers.txt | Live Bait = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.live-bait.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Crabs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.crabs.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

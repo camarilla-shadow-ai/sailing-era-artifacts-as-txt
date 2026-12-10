@@ -10,5 +10,22 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 4096 | West 2048
 data Wave (Nojoy KR) = 12
 data Sea current strength (Nojoy KR) = 3
 data Max speed-up (Nojoy KR) = 30%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = India, South Coast | India, West Coast | The Persian Bay | The Red Sea | Zanzibar, Open Sea
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = India, South Coast | India, West Coast | The Persian Bay | The Red Sea | Zanzibar, Open Sea
+data Land share of boundary box = 21% (client ocean mask)
+data Ports inside boundary = Aden = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.aden.txt | Jofra = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.jofra.txt | Mogadishu = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.mogadishu.txt | Socotra = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.socotra.txt
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.the-arabian-sea.txt
+data End = Geography
+data Begin = Gathering  |  Records 10
+data Fishing (JP wiki fish table) = Bonito = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.bonito.txt | Indian Mackerel = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.indian-mackerel.txt
+data Collection (KR) rank 1 = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Pet (KR) finds = Simple Salvage Rope = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.simple-salvage-rope.txt | White Smoke Bomb = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.white-smoke-bomb.txt | Pail = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.pail.txt | Live Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.live-fish.txt
+data KR items without a verified internal file = 5 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Mako Shark = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.mako-shark.txt | Striped Catfish Eel = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.striped-catfish-eel.txt
+data Owner link ecological-research = Striped Catfish Eel = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.striped-catfish-eel.txt
+data Owner link pet-search = Live Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.live-fish.txt | Pail = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.pail.txt | Simple Salvage Rope = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.simple-salvage-rope.txt | White Smoke Bomb = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.white-smoke-bomb.txt
+data Owner link recognition = Jewellery Cut - Red Book = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.jewellery-cut-red-book.txt | Ruby = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.ruby.txt | Sherwani = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.sherwani.txt | Sultan's turban = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.sultan-s-turban.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

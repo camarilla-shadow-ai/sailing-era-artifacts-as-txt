@@ -10,5 +10,24 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 1536 | West 5888
 data Wave (Nojoy KR) = 13
 data Sea current strength (Nojoy KR) = 9
 data Max speed-up (Nojoy KR) = 30%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Eastern East Asia | Kamchatka Peninsula Shores
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = Eastern East Asia | Kamchatka Peninsula Shores
+data Land share of boundary box = 73% (client ocean mask)
+data Ports inside boundary = none
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.sea-of-okhotsk.txt
+data End = Geography
+data Begin = Gathering  |  Records 12
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 3 = Crabs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.crabs.txt
+data Collection (KR) rank 6 = Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt
+data Pet (KR) finds = Red Banner = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.red-banner.txt | Stomach Medicine = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.stomach-medicine.txt | Effective Plague Cure = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.effective-plague-cure.txt
+data Pet (KR) finds = Unicorn Horn = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.unicorn-horn.txt
+data KR items without a verified internal file = 8 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Amur Leopard = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.amur-leopard.txt | Amur Tiger = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.amur-tiger.txt | Bird Sculpin = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.bird-sculpin.txt | Gyrfalcon = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.gyrfalcon.txt | Long-tailed Tit = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.long-tailed-tit.txt | Warbling White Eye = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.warbling-white-eye.txt
+data Owner link ecological-research = Amur Leopard = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.amur-leopard.txt | Amur Tiger = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.amur-tiger.txt | Gyrfalcon = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.gyrfalcon.txt | Long-tailed Tit = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.long-tailed-tit.txt
+data Owner link pet-search = Effective Plague Cure = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.effective-plague-cure.txt | Red Banner = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.red-banner.txt | Stomach Medicine = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.stomach-medicine.txt | Unicorn Horn = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.unicorn-horn.txt
+data Owner link recognition = Red Sprite = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.red-sprite.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Crabs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.crabs.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

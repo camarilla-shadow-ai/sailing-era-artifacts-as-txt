@@ -10,5 +10,19 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 256 | West 15616
 data Wave (Nojoy KR) = 19
 data Sea current strength (Nojoy KR) = 14
 data Max speed-up (Nojoy KR) = 80%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Fram Strait | Norway Basin | Western Barents Sea
 data End = Sea area
+data Begin = Geography  |  Records 3
+data Neighbours by water = Fram Strait | Norway Basin | Western Barents Sea
+data Land share of boundary box = 0% (client ocean mask)
+data Ports inside boundary = none
+data End = Geography
+data Begin = Gathering  |  Records 8
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 4 = Crabs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.crabs.txt
+data Collection (KR) rank 6 = Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt
+data Pet (KR) finds = Stomach Medicine = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.stomach-medicine.txt | Ceasefire Agreement = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.ceasefire-agreement.txt | Shipwreck Map Piece = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.shipwreck-map-piece.txt | The Drill of Destruction = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.the-drill-of-destruction.txt
+data KR items without a verified internal file = 5 (KR ids in the sea.nojoy record gatherable field)
+data Owner link pet-search = Ceasefire Agreement = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.ceasefire-agreement.txt | Shipwreck Map Piece = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.shipwreck-map-piece.txt | Stomach Medicine = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.stomach-medicine.txt | The Drill of Destruction = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.the-drill-of-destruction.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Crabs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.crabs.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

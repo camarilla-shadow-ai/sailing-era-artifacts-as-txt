@@ -10,5 +10,23 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 1536 | West 1331
 data Wave (Nojoy KR) = 14
 data Sea current strength (Nojoy KR) = 10
 data Max speed-up (Nojoy KR) = 30%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Baffin Bay | Hudson Strait | Icelandic Ocean Basin | Newfoundland Waters | North Atlantic Ocean | South Greenland Sea
 data End = Sea area
+data Begin = Geography  |  Records 3
+data Neighbours by water = Baffin Bay | Hudson Strait | Icelandic Ocean Basin | Newfoundland Waters | North Atlantic Ocean | South Greenland Sea
+data Land share of boundary box = 0% (client ocean mask)
+data Ports inside boundary = none
+data End = Geography
+data Begin = Ivyro  |  Records 1
+data Ivyro zone = 90000095 | zone code -- | area asset -- | evidence resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=90000095.txt
+data End = Ivyro
+data Begin = Gathering  |  Records 9
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 5 = Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt
+data Collection (KR) rank 11 = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt
+data Collection (KR) rank 12 = Coral = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.coral.txt
+data Pet (KR) finds = Lifesavers = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.lifesavers.txt | Live Bait = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.live-bait.txt | Special Sail Paint (No.2) = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.special-sail-paint-no-2.txt | Tow Permit = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.tow-permit.txt
+data KR items without a verified internal file = 5 (KR ids in the sea.nojoy record gatherable field)
+data Owner link pet-search = Lifesavers = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.lifesavers.txt | Live Bait = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.live-bait.txt | Special Sail Paint (No.2) = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.special-sail-paint-no-2.txt | Tow Permit = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.tow-permit.txt
+data Owner link sea-collection = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Coral = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.coral.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

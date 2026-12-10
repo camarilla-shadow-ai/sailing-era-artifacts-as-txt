@@ -10,5 +10,22 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 1536 | West 9216
 data Wave (Nojoy KR) = 11
 data Sea current strength (Nojoy KR) = 10
 data Max speed-up (Nojoy KR) = 40%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Alexander Archipelago, Open Sea | East Bering Sea | Hawaiian Coast | Northeast Pacific Ocean | Point Barrow, Open Sea
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = Alexander Archipelago, Open Sea | East Bering Sea | Hawaiian Coast | Northeast Pacific Ocean
+data Land share of boundary box = 46% (client ocean mask)
+data Ports inside boundary = none
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.the-gulf-of-alaska.txt
+data End = Geography
+data Begin = Gathering  |  Records 10
+data Fishing (JP wiki fish table) = Capelin = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.capelin.txt
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 6 = Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt
+data Pet (KR) finds = Fine Peacock Feather-Work = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fine-peacock-feather-work.txt | Fresh Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fresh-fish.txt | Rodent Killer = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.rodent-killer.txt | Calming Flag = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.calming-flag.txt
+data KR items without a verified internal file = 6 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Fur Seal = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.fur-seal.txt | Gray Whale = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.gray-whale.txt | Pink Salmon = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.pink-salmon.txt | White Whale = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.white-whale.txt
+data Owner link ecological-research = Fur Seal = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.fur-seal.txt | Gray Whale = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.gray-whale.txt | White Whale = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.white-whale.txt
+data Owner link pet-search = Calming Flag = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.calming-flag.txt | Fine Peacock Feather-Work = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fine-peacock-feather-work.txt | Fresh Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fresh-fish.txt | Rodent Killer = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.rodent-killer.txt
+data Owner link sea-collection = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

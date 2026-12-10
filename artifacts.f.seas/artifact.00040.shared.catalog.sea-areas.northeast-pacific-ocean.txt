@@ -10,5 +10,16 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 2560 | West 9472
 data Wave (Nojoy KR) = 14
 data Sea current strength (Nojoy KR) = 9
 data Max speed-up (Nojoy KR) = 50%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Alexander Archipelago, Open Sea | Central Pacific Ocean Basin | Hawaiian Coast | San Francisco, Open Sea | The Gulf of Alaska
 data End = Sea area
+data Begin = Geography  |  Records 3
+data Neighbours by water = Alexander Archipelago, Open Sea | Central Pacific Ocean Basin | Hawaiian Coast | San Francisco, Open Sea | The Gulf of Alaska
+data Land share of boundary box = 0% (client ocean mask)
+data Ports inside boundary = none
+data End = Geography
+data Begin = Gathering  |  Records 5
+data Fishing (JP wiki fish table) = Capelin = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.capelin.txt
+data Pet (KR) finds = Fine Peacock Feather-Work = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fine-peacock-feather-work.txt | Salvage Rope = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.salvage-rope.txt | Rodent Killer = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.rodent-killer.txt | Calming Flag = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.calming-flag.txt
+data KR items without a verified internal file = 4 (KR ids in the sea.nojoy record gatherable field)
+data Owner link pet-search = Calming Flag = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.calming-flag.txt | Fine Peacock Feather-Work = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fine-peacock-feather-work.txt | Rodent Killer = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.rodent-killer.txt | Salvage Rope = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.salvage-rope.txt
+data Owner link sea-collection = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

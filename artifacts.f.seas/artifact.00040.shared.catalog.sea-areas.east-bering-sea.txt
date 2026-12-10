@@ -10,5 +10,20 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 1536 | West 8448
 data Wave (Nojoy KR) = 19
 data Sea current strength (Nojoy KR) = 14
 data Max speed-up (Nojoy KR) = 30%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Chukchi Sea | Hawaiian Coast | The Gulf of Alaska | West Bering Sea
 data End = Sea area
+data Begin = Geography  |  Records 3
+data Neighbours by water = Chukchi Sea | Hawaiian Coast | The Gulf of Alaska | West Bering Sea
+data Land share of boundary box = 27% (client ocean mask)
+data Ports inside boundary = none
+data End = Geography
+data Begin = Gathering  |  Records 9
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 4 = Crabs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.crabs.txt
+data Collection (KR) rank 6 = Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt
+data Pet (KR) finds = Red Banner = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.red-banner.txt | Seal of Valkyrie = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.seal-of-valkyrie.txt | Stomach Medicine = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.stomach-medicine.txt | Effective Plague Cure = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.effective-plague-cure.txt
+data KR items without a verified internal file = 4 (KR ids in the sea.nojoy record gatherable field)
+data Owner link pet-search = Effective Plague Cure = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.effective-plague-cure.txt | Red Banner = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.red-banner.txt | Seal of Valkyrie = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.seal-of-valkyrie.txt | Stomach Medicine = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.stomach-medicine.txt
+data Owner link recognition = Fallstreak Hole = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.fallstreak-hole.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Crabs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.crabs.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

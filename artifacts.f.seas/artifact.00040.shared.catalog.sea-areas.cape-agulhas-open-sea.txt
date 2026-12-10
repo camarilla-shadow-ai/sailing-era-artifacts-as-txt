@@ -10,5 +10,22 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 5632 | West 1024
 data Wave (Nojoy KR) = 12
 data Sea current strength (Nojoy KR) = 4
 data Max speed-up (Nojoy KR) = 40%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Agulhas Sea Basin | Cape of Good Hope, Open Sea | Strait of Mozambique
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = Agulhas Sea Basin | Cape of Good Hope, Open Sea | Strait of Mozambique
+data Land share of boundary box = 51% (client ocean mask)
+data Ports inside boundary = Natal = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.natal.txt
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.cape-agulhas-open-sea.txt
+data End = Geography
+data Begin = Gathering  |  Records 10
+data Fishing (JP wiki fish table) = Bonito = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.bonito.txt | Yellowtail = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.yellowtail.txt
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 5 = Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt
+data Pet (KR) finds = Fire Buckets = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fire-buckets.txt | Afternoon Tea Set = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.afternoon-tea-set.txt | Calming Flag = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.calming-flag.txt | Special Dye Colour 1 = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.special-dye-colour-1.txt
+data KR items without a verified internal file = 5 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = African Penguin = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.african-penguin.txt | Great White Shark = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.great-white-shark.txt | Mako Shark = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.mako-shark.txt
+data Owner link ecological-research = African Penguin = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.african-penguin.txt
+data Owner link pet-search = Afternoon Tea Set = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.afternoon-tea-set.txt | Calming Flag = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.calming-flag.txt | Fire Buckets = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fire-buckets.txt | Special Dye Colour 1 = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.special-dye-colour-1.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

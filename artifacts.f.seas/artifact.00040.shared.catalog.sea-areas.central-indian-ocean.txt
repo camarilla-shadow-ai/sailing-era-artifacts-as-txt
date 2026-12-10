@@ -10,5 +10,23 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 4864 | West 3072
 data Wave (Nojoy KR) = 17
 data Sea current strength (Nojoy KR) = 12
 data Max speed-up (Nojoy KR) = 50%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = India, South Coast | Madagascar, Open Sea | South Indian Ocean | Southeast Indian Ocean | Southern Java, Open Sea | The Andaman Sea | The Java Sea | Zanzibar, Open Sea
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = India, South Coast | Madagascar, Open Sea | South Indian Ocean | Southeast Indian Ocean | Southern Java, Open Sea | The Andaman Sea | The Java Sea | Zanzibar, Open Sea
+data Land share of boundary box = 1% (client ocean mask)
+data Ports inside boundary = none
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.central-indian-ocean.txt
+data End = Geography
+data Begin = Gathering  |  Records 11
+data Fishing (JP wiki fish table) = Great Barracuda = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.great-barracuda.txt
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 5 = Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt
+data Pet (KR) finds = Peacock Feather Earrings = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.peacock-feather-earrings.txt
+data Pet (KR) finds = Lime Juice = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.lime-juice.txt | Salvage Rope = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.salvage-rope.txt | Foul Incense = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.foul-incense.txt
+data KR items without a verified internal file = 6 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Brain Coral = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.brain-coral.txt | Cone Shell = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.cone-shell.txt | Indo-Pacific Sailfish = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.indo-pacific-sailfish.txt | Pelagic Thresher = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.pelagic-thresher.txt | Pelican Eel = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.pelican-eel.txt
+data Owner link ecological-research = Brain Coral = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.brain-coral.txt | Cone Shell = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.cone-shell.txt | Pelagic Thresher = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.pelagic-thresher.txt | Pelican Eel = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.pelican-eel.txt
+data Owner link pet-search = Foul Incense = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.foul-incense.txt | Lime Juice = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.lime-juice.txt | Peacock Feather Earrings = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.peacock-feather-earrings.txt | Salvage Rope = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.salvage-rope.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

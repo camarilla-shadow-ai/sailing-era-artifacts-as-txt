@@ -10,5 +10,20 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 5632 | West 1536
 data Wave (Nojoy KR) = 12
 data Sea current strength (Nojoy KR) = 4
 data Max speed-up (Nojoy KR) = 40%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Agulhas Sea Basin | Cape Agulhas, Open Sea | Madagascar, Open Sea | Southwest Indian Ocean
 data End = Sea area
+data Begin = Geography  |  Records 3
+data Neighbours by water = Agulhas Sea Basin | Cape Agulhas, Open Sea | Madagascar, Open Sea | Southwest Indian Ocean
+data Land share of boundary box = 4% (client ocean mask)
+data Ports inside boundary = none
+data End = Geography
+data Begin = Gathering  |  Records 9
+data Fishing (JP wiki fish table) = Bonito = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.bonito.txt | Tuna = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.tuna.txt | Yellowtail = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.yellowtail.txt
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 5 = Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt
+data Pet (KR) finds = Seal of Valkyrie = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.seal-of-valkyrie.txt | Fire Buckets = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fire-buckets.txt | Fresh Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fresh-fish.txt | Calming Flag = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.calming-flag.txt
+data KR items without a verified internal file = 4 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Mako Shark = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.mako-shark.txt
+data Owner link pet-search = Calming Flag = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.calming-flag.txt | Fire Buckets = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fire-buckets.txt | Fresh Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fresh-fish.txt | Seal of Valkyrie = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.seal-of-valkyrie.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

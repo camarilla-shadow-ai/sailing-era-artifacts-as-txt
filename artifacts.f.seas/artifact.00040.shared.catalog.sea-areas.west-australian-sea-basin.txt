@@ -10,5 +10,22 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 5376 | West 5120
 data Wave (Nojoy KR) = 12
 data Sea current strength (Nojoy KR) = 10
 data Max speed-up (Nojoy KR) = 50%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Perth Sea Basin | Southeast Indian Ocean | The Arafura Sea | The Banda Sea
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = Perth Sea Basin | Southeast Indian Ocean | Southern Java, Open Sea | The Arafura Sea | The Banda Sea
+data Land share of boundary box = 8% (client ocean mask)
+data Ports inside boundary = none
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.west-australian-sea-basin.txt
+data End = Geography
+data Begin = Gathering  |  Records 10
+data Fishing (JP wiki fish table) = Bonito = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.bonito.txt | Star Snapper = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.star-snapper.txt | Striped Bonito = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.striped-bonito.txt | Tuna = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.tuna.txt
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 6 = Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt
+data Collection (KR) rank 11 = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt
+data Pet (KR) finds = First Aid Kit = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.first-aid-kit.txt | Salvage Rope = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.salvage-rope.txt | Cat-o'-nine-tails = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.cat-o-nine-tails.txt | Exquisite Dye = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.exquisite-dye.txt
+data Owner link biology = Black Swan = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.black-swan.txt
+data Owner link ecological-research = Black Swan = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.black-swan.txt
+data Owner link pet-search = Cat-o'-nine-tails = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.cat-o-nine-tails.txt | Exquisite Dye = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.exquisite-dye.txt | First Aid Kit = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.first-aid-kit.txt | Salvage Rope = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.salvage-rope.txt
+data Owner link sea-collection = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

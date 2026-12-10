@@ -10,5 +10,22 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 3584 | West 3584
 data Wave (Nojoy KR) = 10
 data Sea current strength (Nojoy KR) = 4
 data Max speed-up (Nojoy KR) = 30%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = India, South Coast | India, West Coast | The Andaman Sea | The Gulf of Thailand | Western East Asia
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = India, South Coast | The Andaman Sea
+data Land share of boundary box = 66% (client ocean mask)
+data Ports inside boundary = Calcutta = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.calcutta.txt | Machilipatnam = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.machilipatnam.txt | Pegu = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.pegu.txt | Pondicherry = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.pondicherry.txt | Visakhapatnam = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.visakhapatnam.txt
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.the-bay-of-bengal.txt
+data End = Geography
+data Begin = Gathering  |  Records 10
+data Fishing (JP wiki fish table) = Bonito = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.bonito.txt | Double-Lined Fusilier = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.double-lined-fusilier.txt | Great Barracuda = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.great-barracuda.txt
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 5 = Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt
+data Pet (KR) finds = Lime Juice = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.lime-juice.txt | Snake Wine = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.snake-wine.txt | Afternoon Tea Set = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.afternoon-tea-set.txt | Foul Incense = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.foul-incense.txt
+data KR items without a verified internal file = 5 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Electric Numb Ray = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.electric-numb-ray.txt | Gharial = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.gharial.txt
+data Owner link ecological-research = Gharial = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.gharial.txt
+data Owner link pet-search = Afternoon Tea Set = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.afternoon-tea-set.txt | Foul Incense = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.foul-incense.txt | Lime Juice = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.lime-juice.txt | Snake Wine = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.snake-wine.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

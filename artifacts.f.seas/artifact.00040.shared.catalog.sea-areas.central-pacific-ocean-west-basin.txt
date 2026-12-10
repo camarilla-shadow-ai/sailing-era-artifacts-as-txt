@@ -10,5 +10,25 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 4096 | West 7936
 data Wave (Nojoy KR) = 19
 data Sea current strength (Nojoy KR) = 14
 data Max speed-up (Nojoy KR) = 80%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Central Pacific Ocean Basin | Coral Sea | Hawaiian Coast | Melanesian Sea Basin | Samoan Sea Basin | South Pacific Ocean North Basin
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = Central Pacific Ocean Basin | Coral Sea | Hawaiian Coast | Melanesian Sea Basin | Samoan Sea Basin | South Pacific Ocean North Basin
+data Land share of boundary box = 0% (client ocean mask)
+data Ports inside boundary = none
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.central-pacific-ocean-west-basin.txt
+data End = Geography
+data Begin = Ivyro  |  Records 1
+data Ivyro zone = 90000080 | zone code 4500000 | area asset PacificOcean01_S_000 | evidence resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=90000080.txt
+data End = Ivyro
+data Begin = Gathering  |  Records 10
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Collection (KR) rank 6 = Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt
+data Collection (KR) rank 11 = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt
+data Pet (KR) finds = First Aid Kit = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.first-aid-kit.txt | Reinforcement Order = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.reinforcement-order.txt | Cat-o'-nine-tails = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.cat-o-nine-tails.txt | Request Investment Book = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.request-investment-book.txt
+data KR items without a verified internal file = 5 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Flame Angelfish = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.flame-angelfish.txt
+data Owner link ecological-research = Flame Angelfish = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.flame-angelfish.txt
+data Owner link pet-search = Cat-o'-nine-tails = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.cat-o-nine-tails.txt | First Aid Kit = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.first-aid-kit.txt | Reinforcement Order = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.reinforcement-order.txt | Request Investment Book = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.request-investment-book.txt
+data Owner link sea-collection = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

@@ -10,5 +10,21 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 2048 | West 1024
 data Wave (Nojoy KR) = 14
 data Sea current strength (Nojoy KR) = 11
 data Max speed-up (Nojoy KR) = 40%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Northeast Pacific Ocean | San Francisco, Open Sea | The Gulf of Alaska
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = Northeast Pacific Ocean | San Francisco, Open Sea | The Gulf of Alaska
+data Land share of boundary box = 68% (client ocean mask)
+data Ports inside boundary = Sitka = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.sitka.txt | Tacoma = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.tacoma.txt
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.alexander-archipelago-open-sea.txt
+data End = Geography
+data Begin = Gathering  |  Records 9
+data Fishing (JP wiki fish table) = Capelin = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.capelin.txt
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt
+data Collection (KR) rank 6 = Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt
+data Pet (KR) finds = Fine Peacock Feather-Work = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fine-peacock-feather-work.txt | Fresh Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fresh-fish.txt | Rodent Killer = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.rodent-killer.txt | Calming Flag = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.calming-flag.txt
+data KR items without a verified internal file = 4 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Harbour Seal = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.harbour-seal.txt | Minke Whale = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.minke-whale.txt
+data Owner link ecological-research = Harbour Seal = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.harbour-seal.txt | Minke Whale = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.minke-whale.txt
+data Owner link pet-search = Calming Flag = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.calming-flag.txt | Fine Peacock Feather-Work = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fine-peacock-feather-work.txt | Fresh Fish = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fresh-fish.txt | Rodent Killer = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.rodent-killer.txt
+data Owner link sea-collection = Ambergris = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.ambergris.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Oysters = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.oysters.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

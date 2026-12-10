@@ -10,5 +10,20 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 4096 | West 1510
 data Wave (Nojoy KR) = 8
 data Sea current strength (Nojoy KR) = 7
 data Max speed-up (Nojoy KR) = 30%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = Canary, Open Sea | Cape San Roque, Open Sea | Central Atlantic Ocean | Gold Coast, Open Sea | South Atlantic Ocean | Southwest Atlantic Ocean
 data End = Sea area
+data Begin = Geography  |  Records 4
+data Neighbours by water = Canary, Open Sea | Cape San Roque, Open Sea | Central Atlantic Ocean | Gold Coast, Open Sea | South Atlantic Ocean | Southwest Atlantic Ocean
+data Land share of boundary box = 12% (client ocean mask)
+data Ports inside boundary = Cabo Verde = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.cabo-verde.txt | Sierra Leone = artifacts.b.cities/artifact.00300.shared.catalog.port-directory.sierra-leone.txt
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.grain-coast-open-sea.txt
+data End = Geography
+data Begin = Gathering  |  Records 8
+data Fishing (JP wiki fish table) = Bluefish = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.bluefish.txt | Bonito = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.bonito.txt | Common Dolphinfish = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.common-dolphinfish.txt | Peto = artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.peto.txt
+data Collection (KR) rank 1 = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Pet (KR) finds = Fine Velvet = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fine-velvet.txt | Hammock = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.hammock.txt | Afternoon Tea Set = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.afternoon-tea-set.txt | Bell of Withdrawal = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.bell-of-withdrawal.txt
+data KR items without a verified internal file = 8 (KR ids in the sea.nojoy record gatherable field)
+data Owner link biology = Atlantic Blue Marlin = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.atlantic-blue-marlin.txt | Mako Shark = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.mako-shark.txt
+data Owner link pet-search = Afternoon Tea Set = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.afternoon-tea-set.txt | Bell of Withdrawal = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.bell-of-withdrawal.txt | Fine Velvet = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.fine-velvet.txt | Hammock = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.hammock.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Pearl Shells = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.pearl-shells.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering

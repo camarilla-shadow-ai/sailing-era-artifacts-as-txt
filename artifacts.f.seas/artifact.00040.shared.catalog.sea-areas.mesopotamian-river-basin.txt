@@ -10,5 +10,20 @@ data Boundary (Nojoy KR, world units, x wraps at 16384) = North 3200 | West 1792
 data Wave (Nojoy KR) = 9
 data Sea current strength (Nojoy KR) = 1
 data Max speed-up (Nojoy KR) = 20%
-data Neighbours (Nojoy KR boundary boxes sharing an edge) = The Persian Bay | The Red Sea
 data End = Sea area
+data Begin = Geography  |  Records 5
+data Neighbours by water = The Persian Bay
+data River mouth = The Persian Bay (Sailing Era choice: the river is not drawn on the client ocean mask)
+data Land share of boundary box = 100% (client ocean mask)
+data Ports inside boundary = none
+data Sea chart place = artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.mesopotamian-river-basin.txt
+data End = Geography
+data Begin = Gathering  |  Records 7
+data Collection (KR) rank 1 = Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt
+data Collection (KR) rank 2 = Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data Pet (KR) finds = Cat Whiskers Charm = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.cat-whiskers-charm.txt
+data Pet (KR) finds = White Smoke Bomb = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.white-smoke-bomb.txt | Faded Map = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.faded-map.txt | Pail = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.pail.txt
+data KR items without a verified internal file = 4 (KR ids in the sea.nojoy record gatherable field)
+data Owner link pet-search = Cat Whiskers Charm = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.cat-whiskers-charm.txt | Faded Map = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.faded-map.txt | Pail = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.pail.txt | White Smoke Bomb = artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.white-smoke-bomb.txt
+data Owner link sea-collection = Brine = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.brine.txt | Logs = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.logs.txt | Seaweed = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.seaweed.txt | Shrimp = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.shrimp.txt
+data End = Gathering
