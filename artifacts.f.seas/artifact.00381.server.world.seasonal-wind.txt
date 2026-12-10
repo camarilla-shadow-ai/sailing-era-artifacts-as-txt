@@ -1,0 +1,36 @@
+title Seasonal wind
+status undone
+depends server.voyage.sailing-leg, shared.catalog.sea-areas
+identity 00381 server.world.seasonal-wind
+term Season = northern summer or northern winter; the southern hemisphere has the opposite season
+term Wind direction = the compass point the wind blows from (8 points)
+term Wind strength = 0 to 1, the multiplier used by the performance profile (00373)
+fact Northern and southern seasons are opposite and reverse every nine real hours, a full cycle every 18 hours, and seasons keep running during maintenance. [1]
+fact The JP map page estimates that northern summer began on 2005-02-23 at 13:30 (time zone not stated, presumably Japan time). [1]
+fact Wind direction is set per sea area by season; some seas keep the same wind all year: the Mediterranean has a northwest wind in both seasons, the Bay of Biscay a north wind in summer and a southwest wind in winter. [1]
+fact In high-latitude seas snow replaces rain in winter and blizzards replace storms. [1]
+fact The JP status guide says fore-and-aft sails keep speed against the wind and square sails gain much with the wind; rowing works without wind and also in combat. [2]
+fact WalkerPedia notes a fair wind gives 20% more cannon accuracy and a head wind 10% more. [3]
+rule Season = northern summer when floor((now - epoch) / 9 hours) is even, else northern winter; the epoch is persisted, and elapsed UTC time counts across downtime.
+rule Sailing Era choice: epoch = 2005-02-23 04:30 UTC (the JP estimate read as Japan time).
+rule Each sea area takes its direction and strength for the current season from the wind-by-sea table; the change happens at the nine-hour boundary.
+rule Sailing Era choice: where UWO gives no direction, the wind follows the real-world prevailing wind of the place: trade winds, westerlies, polar easterlies, monsoons and local winds, by the sea's latitude and region.
+rule Sailing Era choice: within one season a sea's wind may vary by up to 1 compass point and 0.1 strength every 10 in-game minutes, never leaving the table's point by more than that.
+rule The performance profile (00373) reads the wind direction and strength of the flagship's sea area.
+rule Cannon accuracy in combat uses the wind relative to the firing ship (combat owner); this owner only supplies the wind.
+data Wind by sea = artifacts.f.seas/artifact.00381.server.world.seasonal-wind.wind-by-sea.txt
+data Latitude derivation (Sailing Era) = latitude = 2 x atan(exp((4736 - y) / 2000)) - 90 degrees, a Mercator fit of KR boundary y to Lisbon, North Sea, Laptev Sea and Cape of Good Hope
+data Season test value = epoch + 0 h: northern summer | epoch + 9 h: northern winter | epoch + 18 h: northern summer
+ref [1] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, section Seasons & Wind Directions (#e4adfb56)
+ref [2] resources.jp/wiki/Status.txt | JP wiki Status, snapshot 2026-11-26, lines Fore Sail, Square Sail, Rowing
+ref [3] resources.walkerpedia/sheet.66.formulas.txt | WalkerPedia tab 66 Formulas, rows 30 and 31
+test SeasonalWind_should_select_southwest_when_biscay_enters_winter
+test SeasonalWind_should_retain_phase_when_server_restarts
+test SeasonalWind_should_be_northern_summer_when_8h59m_after_epoch
+test SeasonalWind_should_be_northern_winter_when_9h00m_after_epoch
+test SeasonalWind_should_keep_northwest_when_sea_is_mediterranean_in_either_season
+test SeasonalWind_should_reverse_monsoon_when_bay_of_bengal_changes_season
+test SeasonalWind_should_never_drift_more_than_one_point_when_season_is_unchanged
+open The UWO wind direction of each sea is not in any local source; the table is real-world prevailing wind until a sea-by-sea UWO record is found.
+open Is the 2005-02-23 13:30 epoch Japan time, and does the US server share the JP season phase?
+open Do UWO winds change within a season (gusts, shifts), and how often?
