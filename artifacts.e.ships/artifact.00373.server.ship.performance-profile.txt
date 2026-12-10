@@ -1,11 +1,13 @@
 title Performance profile
 status undone
-depends server.voyage.sailing-leg, server.ship.fit-equipment
+depends server.voyage.sailing-leg, server.ship.fit-equipment, server.voyage.sea-speed-up
 identity 00373 server.ship.performance-profile
 fact The official FAQ names load, crew, wave resistance, wind, wave height, region and current magnitude and direction as sailing-speed factors. [1]
+fact The JP ship speed page gives approximate maximum speed as (fore-and-aft x 2 + square x 4) / total capacity x speed increase with the wind astern, (x 3 + x 3) abeam and (x 2 + x 2) ahead, marked as a prototype to verify; rowing is not affected by wind; lower total capacity gives higher speed and acceleration. [4]
 rule Evaluate all hulls from their resolved sail, rowing and wave statistics. Use the following Sailing Era curve for normal play and publish its intermediate values for voyage tests.
-rule For effective fore-and-aft F and square S, headwind drive is (0.65F + 0.10S), beam drive (0.85F + 0.75S) and tail drive (0.60F + 1.10S). Linearly interpolate at the absolute wind-from angle to the bow from 0 to 90 to 180 degrees. Multiply by sail deployment (0 to 1) and wind strength (0 to 1). Add 0.5 times rowing when rowing is active.
-rule Target settled through-water chart units per second equal drive / 100 times (1 - 0.25 times occupied cargo fraction) times min(1, crew / required crew) times max(0.5, 1 - 0.04 times max(0, wave height - wave resistance)). Clamp cargo fraction to [0,1], use max(1, capacity) as denominator. Reach that target through the acceleration companion; integrate its piecewise distance and the current vector once per server tick. Anchoring and collision use the sailing-leg rules.
+rule Following the JP approximation, base drive for fore-and-aft F and square S is (2F + 4S) with the wind astern, (3F + 3S) with the wind abeam and (2F + 2S) with the wind ahead, divided by total capacity (storage + hold + gun deck); interpolate linearly by the wind angle to the bow (0, 90, 180 degrees); multiply by sail deployment and wind strength (0 to 1); add rowing propulsion, which ignores the wind.
+rule Target settled through-water speed = base drive x (1 + sea speed-up / 100) (00041) x min(1, crew / required crew) x max(0.5, 1 - 0.04 x max(0, sea wave - wave resistance)); load acts only through the sea speed-up. Reach the target through the acceleration companion; integrate distance and the current vector once per server tick. Anchoring and collision use the sailing-leg rules.
+rule Sailing Era choice: the crew factor and the wave factor (0.04 per point of sea wave above wave resistance, never below 0.5) are project values; UWO recorded neither.
 rule Use the se-g8-v2 acceleration integration companion for the grade effect, finite positive acceleration and braking. Store current through-water speed independently of target speed. Grade bonuses add16 index units per legal stage; they do not increase the settled-speed target. Preserve fixed-speed voyage fixtures.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 2 = resources.jp/wiki/Ship__ShipSpeed.txt / page.title=Ship/ShipSpeed, #h5871872 provisional estimates for three relative wind directions
@@ -15,6 +17,7 @@ data Resource artifacts.e.ships/artifact.00373.server.ship.performance-profile.a
 ref [1] https://www.gamecity.ne.jp/dol/hangame/static/support/faq09.htm | Voyage FAQ, sail performance and ship speed
 ref [2] artifacts.e.ships/artifact.00373.server.ship.performance-profile.ship-shipspeed-source-notes.txt | Japanese wiki / Ship/ShipSpeed / page.title=Ship/ShipSpeed, #h5871872 provisional estimates for three relative wind directions
 ref [3] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, riding levels, size, performance, equipment slots and handling
+ref [4] resources.jp/wiki/Ship__ShipSpeed.txt | JP wiki Ship/ShipSpeed, snapshot 2026-11-26, sections Speed Calculation Method and Elements Related to Speed Calculation
 test PerformanceProfile_should_reduce_speed_when_same_hull_has_heavier_load
 test PerformanceProfile_should_change_ground_track_when_cross_current_strength_changes
 test PerformanceProfile_should_reach_0187_speed_when_baseline155_has_two_grade_stages_after_one_second
@@ -24,3 +27,7 @@ test PerformanceProfile_should_reduce_baseline_by_five_when_volume_changes_from_
 test PerformanceProfile_should_match_two_half_steps_when_target_is_reached_mid_tick
 test PerformanceProfile_should_apply_current_once_when_grade_acceleration_is_active
 test PerformanceProfile_should_preserve_speed_when_reconnecting_under_way
+test PerformanceProfile_should_be_fastest_with_wind_astern_when_ship_has_only_square_sails
+test PerformanceProfile_should_be_fastest_with_wind_abeam_when_ship_has_only_fore_and_aft_sails
+test PerformanceProfile_should_raise_speed_by_sea_speed_up_when_ship_enters_a_sea_with_higher_maximum
+open The JP wind factors (2/4, 3/3, 2/2) are a prototype; is there a measured US or JP table?

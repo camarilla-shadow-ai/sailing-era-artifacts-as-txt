@@ -1,0 +1,44 @@
+title Sea speed-up: per-sea bonus, cargo and wave resistance
+status undone
+depends shared.catalog.sea-areas
+identity 00041 server.voyage.sea-speed-up
+term Sea speed-up = a percentage added to a ship's speed at sea; its maximum is set per sea area
+term Load = food, water and trade goods carried in the hold; Capacity = the ship's cargo capacity
+term Wave resistance (WR) = a ship statistic; here it softens the speed-up loss from load
+fact The JP ship speed page, citing an official announcement of July 2008, says lower load and higher wave resistance give a larger speed increase, and the sea area sets the rate. [1]
+fact The JP ship speed page, citing an external analysis, gives speed increase % = maximum increase rate x (1 - load / (capacity + wave resistance x 50)), with the maximum rate set per sea area; load is food, water and trade goods. [1]
+fact WalkerPedia (US players) gives the same formula and an example: maximum 30%, load 1150, capacity 1250, wave resistance 25 and Oxford Speed Up 4 (+10) give 26.2%. [2]
+fact WalkerPedia says the ship information shows about 0.49 less than the computed value, and that load and capacity include aide ships. [3] [2]
+fact Conflict: WalkerPedia tab 66 adds 1, 3, 6 or 10 for the Oxford skills Ship Speed Up 1 to 4; tab 72 adds 2, 3, 5 and 10 for each skill and sums them. [2] [3]
+fact WalkerPedia tab 72 lists further additions that do not stack within a kind: wind boosters Beast +10, King +30, God +50; equipment Divider EX +10, Wanderer's Wear +16; following fleetmates +5; Sail Handling rank x 0.5. [3]
+fact The JP status guide says the speed increase applies only at sea, is set per sea area, and item boosts such as the Wind Spirit charm have no effect while following. [4]
+fact klankamakazee lists Wind spirit's charm (+20% speed for 30 minutes) and Wind spirit's amulet (+20% for 15 days). [5]
+fact The KR sea table gives each sea a maximum speed increase of 20% to 100%; Lisbon, Open Sea has 20%. [6]
+rule Speed-up % = sea maximum x max(0, 1 - load / (capacity + WR x 50)) + skill bonus + one wind booster + one equipment booster + following bonus + Sail Handling rank x 0.5; it is recomputed whenever load changes.
+rule Load and capacity are summed over the captain's own ship and aide ships in the fleet.
+rule The sea maximum is the value of the sea area the flagship is in (00040); a ship in port or on land has no speed-up.
+rule Item and equipment boosters do not apply while the ship is following another ship.
+rule The speed-up multiplies the ship's settled speed by (1 + speed-up / 100) in the performance profile (00373).
+rule Sailing Era choice: the Oxford Ship Speed Up skills give +1, +3, +6 and +10 as the highest learned one (tab 66), not the sum.
+rule Sailing Era choice: the ship information shows the computed value; the UWO 0.49 display gap is not reproduced.
+data Example = maximum 30, load 1150, capacity 1250, WR 25, Speed Up 4: 30 x (1 - 1150 / 2500) + 10 = 26.2
+data Sea maxima = per sea in artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.resource-index.txt (line Max speed-up)
+data Linked owners = artifacts.e.ships/artifact.00373.server.ship.performance-profile.txt | artifacts.f.sailing/artifact.00023.server.voyage.sailing-leg.txt
+ref [1] resources.jp/wiki/Ship__ShipSpeed.txt | JP wiki Ship/ShipSpeed, snapshot 2026-11-26, section About Speed Increase
+ref [2] resources.walkerpedia/sheet.66.formulas.txt | WalkerPedia tab 66 Formulas, rows 3 to 5
+ref [3] resources.walkerpedia/sheet.72.speed-up-calculator.txt | WalkerPedia tab 72 Speed Up % Calculator, rows 1 to 32 (Huseyin_Gazi, 2017-11-26)
+ref [4] resources.jp/wiki/Status.txt | JP wiki Status, snapshot 2026-11-26, Speed Increase Rate line
+ref [5] resources.klankamakazee/items.consumables.txt | klankamakazee items, Wind spirit's charm and Wind spirit's amulet
+ref [6] artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.lisbon-open-sea.txt | KR max speed-up of Lisbon, Open Sea
+test SeaSpeedUp_should_give_26_2_percent_when_max_30_load_1150_capacity_1250_wr_25_and_speed_up_4
+test SeaSpeedUp_should_give_full_sea_maximum_when_hold_is_empty
+test SeaSpeedUp_should_give_zero_when_load_equals_capacity_plus_wr_times_50
+test SeaSpeedUp_should_not_go_below_zero_when_load_exceeds_capacity_plus_wr_times_50
+test SeaSpeedUp_should_rise_when_wave_resistance_rises_with_same_load
+test SeaSpeedUp_should_use_new_sea_maximum_when_flagship_crosses_into_next_sea
+test SeaSpeedUp_should_ignore_wind_spirit_charm_when_ship_is_following
+test SeaSpeedUp_should_count_only_strongest_wind_booster_when_two_are_active
+test SeaSpeedUp_should_add_10_not_20_when_speed_up_1_to_4_are_all_learned
+test SeaSpeedUp_should_be_zero_when_ship_is_in_port
+open Which Oxford bonus rule is right: highest skill only (+1, +3, +6, +10) or the sum (+2, +3, +5, +10)?
+open Is load only food, water and trade goods, or also timber, cannonballs and crew equipment?
