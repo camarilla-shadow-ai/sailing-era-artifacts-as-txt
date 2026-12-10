@@ -4,7 +4,9 @@ depends client.session.join
 identity 00218 client.audio.sea-score
 fact Bank 0006/000001.bin contains a stereo Vorbis stream at 44100 Hz, with a recorded raw loop-start sample of 124444. [1]
 fact The Taiwan OOP1 cue list identifies 000018 as Mediterranean and 000001 as opening-screen music. [3]
+fact The Ivyro BGM list names sea tracks by region: 18 Mediterranean, 19 North sea, 20 Atlantic, 21 African sea, 22 Indian ocean, 36 Caribbean sea (Mama Cocha), 41 Southeast asian sea, 44 Pacific, 51 East Asian sea, 68 American Sea, and 38 Epic Sea Feud; the KR list adds 91 Arctic Ocean. [6] [7]
 rule Produce an original or redistribution-cleared stereo sea cue in Ogg Vorbis. Set explicit project loop points in decoded samples. Loop across the boundary without a click and audition at normal client mix level on a voyage.
+rule Sailing Era choice: each catalog sea plays the regional sea cue of its ocean group (North Atlantic Atlantic; Caribbean Caribbean; West and East Africa and South Atlantic African; Mediterranean groups Mediterranean; North Sea North sea; Red Sea and Indian Ocean Indian; both Latin America coasts American; Southeast Asia Southeast Asian; South Pacific and West Coast of North America Pacific; East Asia East Asian; the northern passage groups Arctic); each sea file lists its family.
 data Evidence 1 = audio-tracks.tsv / client_source=0006/000001.bin, sample_rate_hz, channels, raw_loop_start_sample
 data Evidence 2 = 000001.ogg / local reference stream, SHA-256 32921a6a7929fe8bc1aeef334bcab138277e9709ac43d34b9539546329546c94
 data Evidence 4 = 000018.ogg / US stream with the corresponding Mediterranean candidate number
@@ -15,4 +17,8 @@ ref [2] map.txt | Source 67 / local reference stream, SHA-256 32921a6a7929fe8bc1
 ref [3] https://static.hanghaimeng.com/src/9/9a3692bfa3a3740273c567aa810b9203.html | background music IDs 000001 and 000018, 2018-05-21
 ref [4] map.txt | Source 68 / US stream with the corresponding Mediterranean candidate number
 ref [5] artifacts.o.audio/artifact.00220.client.audio.cue-transition.txt | Audio tracks (Research index / audio-tracks) / 0006/000018.bin, stereo 44100 Hz, raw loop sample 137261
+ref [6] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000021.txt | Ivyro BGM page 85000021, track list 1 to 68
+ref [7] resources.ivyro/text/uwodbmirror.ivyro.net.kr.main.php.id=85000021.txt | Ivyro KR BGM page 85000021, track 91 Arctic Ocean
 test SeaScore_should_repeat_without_audible_gap_when_playback_crosses_loop_end
+test SeaScore_should_play_mediterranean_cue_when_ship_enters_ligurian_sea
+open Which client audio file is each Ivyro sea track? Only 000018 (Mediterranean) and 000001 (opening) are identified.

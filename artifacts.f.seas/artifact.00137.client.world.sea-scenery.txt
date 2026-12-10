@@ -1,0 +1,34 @@
+title Sea scenery: client ocean, terrain, world models and music per sea
+status undone
+depends shared.catalog.sea-areas
+identity 00137 client.world.sea-scenery
+term Ocean cell = one of 64 x 32 client ocean grid cells of 256 world units, with a 64 x 64 water mask and, near land, a coast mesh
+term Terrain tile = one client Sea<row>x<col>.lgm height tile of 256 world units; two terrain variants exist
+term World placement = a model placed on the sailing world (towns, landmarks, icebergs and others) with chart coordinates
+fact The client ocean set oc000 holds 2048 cells (64 x 32) with masks; 720 cells carry a coast mesh. [1]
+fact The client terrain index lists 1000 height tiles (64 columns x 28 rows, variants 000000 and 000010); each is a 65 x 65 height grid. [2] [3]
+fact The client world placement table lists 948 models with chart coordinates: 217 RM_TOWN town models, 77 RM_LAND, 8 wm_iceberg, 36 LM_GD_HQ and about 600 LM_FS models; ports-with-nearby-models names the nearest port of 214 of them. [4] [5]
+fact The client sky and shore index lists sun, moon, star, cloud, snow and BeachWave shore textures. [6]
+fact Ivyro gives each sea zone an area asset name such as TheAtlanticOceanB1_S_000, TheMediterraneanSeaA1_S_000, PacificOcean01_S_000, ArcticOcean16_S_000. [7]
+fact The client ocean set oc100 holds 5 further maps outside the world grid (see 00168). [1]
+rule Every catalog sea lists its ocean cells, terrain tiles, world models and music family in its sea file (section Client assets); cells and tiles on a box edge belong to both seas.
+rule A world placement belongs to the catalog sea holding its chart point; on overlap the smaller box wins.
+rule Sailing Era assets are original; client files are references for layout, scale and coverage only.
+rule The client draws coast meshes only in ocean cells that carry one; open-ocean cells use the flat water surface.
+data Ocean cells = artifacts.f.seas/artifact.00137.client.world.sea-scenery.ocean-cells.txt
+data World placements = artifacts.f.seas/artifact.00137.client.world.sea-scenery.world-placements.txt
+data Terrain tiles = artifacts.b.world/artifact.00408.client.world.coast-tile.terrain-tiles.asset-records.txt
+data Related owners = sea music artifacts.o.audio/artifact.00218.client.audio.sea-score.txt | shore foam artifacts.o.art/artifact.00216.client.art.shore-foam.txt | sky artifacts.o.visual-effects/artifact.00443.client.effects.sea-sky.txt | coast tile artifacts.b.world/artifact.00408.client.world.coast-tile.txt
+ref [1] resources.uwo-extracted/world/oc000/cells.tsv | client ocean set oc000 (0001/oc0001.bin mesh, 0001/oc0002.bin mask), 2048 rows, has_obj
+ref [2] resources.uwo-extracted/environment/terrain-tiles.tsv | 1000 rows, column, row, original Sea filenames
+ref [3] resources.uwo-extracted/terrain/tiles.tsv | x and z spacing 400, height data offset 60
+ref [4] resources.uwo-extracted/environment/world-placements.tsv | 948 rows, archive_name, chart_x, chart_y
+ref [5] resources.uwo-extracted/environment/ports-with-nearby-models.tsv | 214 rows, nearby_port
+ref [6] resources.uwo-extracted/environment/sky-and-shore.tsv | 24 rows, texture names
+ref [7] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=90000006.txt | Ivyro zone page 90000006 header, area asset name
+test SeaScenery_should_list_cell_261_when_sea_is_white_sea
+test SeaScenery_should_assign_town_model_to_lisbon_open_sea_when_chart_point_is_lisbon
+test SeaScenery_should_load_coast_mesh_when_cell_has_one
+test SeaScenery_should_use_flat_water_when_cell_has_no_coast_mesh
+open What do the LM_FS_8xx and LM_GD_HQ model families show (they are about 600 placements)?
+open How do Ivyro area asset names (TheAtlanticOceanB1_S_000) map to client files?
