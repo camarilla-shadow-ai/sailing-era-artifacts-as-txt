@@ -1,0 +1,37 @@
+title Sea flotsam: lost items floating at sea and how they are found
+status undone
+depends shared.catalog.sea-areas
+identity 00138 server.voyage.sea-flotsam
+term Flotsam = an item or trade good lying at a sea position after it was lost; any captain may pick it up
+term Notice = the message "It seems there is something near you" that asks for Recognition
+fact The US client Recognition skill text says historical relics and flotsam may be found at sea, and that Recognition can be used to search for flotsam. [1]
+fact The JP ship skill table says Flotsam Search automatically searches for floating debris at sea, works while docked, and needs Carpentry Tools 5 and a Mast Top; Casting Net raises the debris discovery rate and adds +1 to sea collection, fishing and recognition. [2]
+fact Ivyro lists Flotsam Search (30002009) as an automatic ship skill with no vigour cost, needing Navigation 6 and Management 6, original ship rank 10. [3]
+fact Ivyro players report: when a ship loses a battle against an NPC some items are plundered and some are dropped into the sea, and the loser can recover them with Recognition at the place of defeat. [3]
+fact Ivyro players report that items also turn up at sea after storms, possibly copies of rare items carried during a storm. [3]
+fact Ivyro players report Flotsam Search picks up low-end items automatically when inventory has space; for better items it shows the notice and Recognition picks them up; finds are mostly worn equipment, rank 2 to 3 maps and trade goods, rarely valuable gear. [3]
+fact Ivyro players report the best flotsam areas are where NPC pirates gather: the Caribbean, the Red Sea, West Africa, South India and Southeast Asia. [3]
+fact The EN shipwreck guide says shipwreck map pieces are found at sea by a pet, by the crew, or blown aboard in a storm. [4]
+fact Flotsam Search does not replace Recognition for discoveries and quest or map treasures. [3]
+rule When a fleet loses a sea battle, items not plundered become flotsam at the battle position in that sea area.
+rule Sailing Era choice: 30% of the loser's lost unequipped items and cargo become flotsam; flotsam lasts 24 real hours and is visible to no one.
+rule A captain within 100 world units of flotsam who uses Recognition picks up one piece (Recognition rank decides which: highest value the rank allows).
+rule Sailing Era choice: Flotsam Search checks every in-game hour within 300 world units; it picks up flotsam of base value up to 50,000 ducats automatically and sends the notice for better flotsam.
+rule Sailing Era choice: in a storm, each ship has a 1% chance per storm hour to spill one random cargo item as flotsam in that sea; no item is ever duplicated.
+rule Sailing Era choice: each sea also spawns random background flotsam (worn equipment, rank 2 to 3 maps, trade goods, shipwreck map pieces) at 3 times the rate in seas with NPC pirate fleets.
+rule Flotsam never holds discoveries or quest items.
+data Skills = Recognition = artifacts.c.skills/artifact.00694.shared.catalog.skills.recognition.txt | Flotsam Search = artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.flotsam-search.txt | Casting Net = artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.casting-net.txt
+data Linked owners = storms artifacts.f.seas/artifact.00046.server.voyage.sea-weather.txt | sea areas artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.txt
+ref [1] artifacts.c.skills/artifact.00694.shared.catalog.skills.recognition.txt | US client skill Recognition, description lines
+ref [2] resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt | JP wiki Ship/FreeStyle/ShipSkill, snapshot 2026-11-26, rows Flotsam Search and Casting Net
+ref [3] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=30002009.txt | Ivyro Flotsam Search page and player comments 2013 to 2016
+ref [4] resources.googledrive/docs/shipwreck-raising-marco-polo.txt | Marco-Polo's Shipwreck Guide, lines 18 to 24
+test SeaFlotsam_should_drop_items_at_battle_position_when_fleet_loses_to_npc
+test SeaFlotsam_should_pick_up_flotsam_when_recognition_is_used_100_units_away
+test SeaFlotsam_should_not_pick_up_flotsam_when_recognition_is_used_101_units_away
+test SeaFlotsam_should_pick_up_automatically_when_value_is_50000_and_ship_has_flotsam_search
+test SeaFlotsam_should_send_notice_when_value_is_50001_and_ship_has_flotsam_search
+test SeaFlotsam_should_remove_flotsam_when_24_hours_have_passed
+test SeaFlotsam_should_never_hold_quest_items_when_flotsam_is_created
+open What share of a lost battle's items fell into the sea in UWO, and how long did flotsam last?
+open Did UWO storms really duplicate items, or did players misread drops? Sailing Era never duplicates.

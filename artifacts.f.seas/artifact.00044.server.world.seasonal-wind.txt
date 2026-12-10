@@ -11,6 +11,7 @@ fact Wind direction is set per sea area by season; some seas keep the same wind 
 fact In high-latitude seas snow replaces rain in winter and blizzards replace storms. [1]
 fact The JP status guide says fore-and-aft sails keep speed against the wind and square sails gain much with the wind; rowing works without wind and also in combat. [2]
 fact WalkerPedia notes a fair wind gives 20% more cannon accuracy and a head wind 10% more. [3]
+fact US client sail rig texts: a single square rig is faster than fore-and-aft in tailwinds but slow against head winds; full-rigged ships give up head-wind sailing for tailwinds; the Junk auxiliary sail is strong against headwinds. [4]
 rule Season = northern summer when floor((now - epoch) / 9 hours) is even, else northern winter; the epoch is persisted, and elapsed UTC time counts across downtime.
 rule Sailing Era choice: epoch = 2005-02-23 04:30 UTC (the JP estimate read as Japan time).
 rule Each sea area takes its direction and strength for the current season from the wind-by-sea table; the change happens at the nine-hour boundary.
@@ -24,6 +25,7 @@ data Season test value = epoch + 0 h: northern summer | epoch + 9 h: northern wi
 ref [1] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, section Seasons & Wind Directions (#e4adfb56)
 ref [2] resources.jp/wiki/Status.txt | JP wiki Status, snapshot 2026-11-26, lines Fore Sail, Square Sail, Rowing
 ref [3] resources.walkerpedia/sheet.66.formulas.txt | WalkerPedia tab 66 Formulas, rows 30 and 31
+ref [4] resources.uwo-client/english-tables/sail_rig.txt | US client sail_rig records 1, 3, 14, 21; aux_sail.txt record 601600
 test SeasonalWind_should_select_southwest_when_biscay_enters_winter
 test SeasonalWind_should_retain_phase_when_server_restarts
 test SeasonalWind_should_be_northern_summer_when_8h59m_after_epoch
