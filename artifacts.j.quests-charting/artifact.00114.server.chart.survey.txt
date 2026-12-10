@@ -1,11 +1,30 @@
 title Survey
 status undone
-depends server.world.sea-boundary, server.world.landing-site
+depends server.world.sea-boundary, server.world.landing-site, shared.catalog.sea-areas
 identity 00114 server.chart.survey
 fact The Japanese atlas separates chart-making tasks at sea from land survey tasks. [1]
+fact Sea region charting is done per sea area from the map research screen; current progress starts at 0% and maximum progress at 10%; required entries raise the maximum and optional entries only count up to it; a sea is done at 100%. [2]
+fact Required entries are Recognition at given coordinates or sailing a few days in the sea; optional entries include other recognition points, fishing, sailing days, sinking NPC ships, trading in the region, a discovery at sea or raising a shipwreck. [2]
+fact Most seas complete with sailing, recognition and fishing; South Caribbean Sea also needed trading. Surveying finds the coordinates and Repair fixes ice floe damage in the northern passages. [2]
+fact klankamakazee lists charting locations (game x, y) for 114 sea areas; 16 playable seas have none, among them North Sea, Northern and Southern Britain Island, Western and Eastern Barents Sea and Labrador Sea. [3]
 rule Select an eligible region and accumulate its required survey actions only inside its bounds. Once all mandatory objectives and the target score are met publish a completed chart. Track resurvey as a distinct run.
+rule Each sea area of the catalog (00040) is one chart; its required recognition points are the charting points on its sea file.
+rule A required recognition entry counts when the captain uses Recognition within 40 world units of the point (Sailing Era choice) and is listed with Surveying.
+rule Sailing Era choice: every sea has a required entry of sailing 3 in-game days inside it; optional entries are fishing, sinking an NPC fleet, trading in a port of the region, a discovery at sea and raising a shipwreck, each worth 10 to 25 points.
+rule Progress never exceeds the maximum; the maximum starts at 10% and each required entry raises it by its value.
+rule Sailing Era choice: a sea with no recorded charting points uses three points inside its KR boundary box, at one quarter, one half and three quarters of its diagonal.
 data Evidence 1 = resources.jp/wiki/WorldAtlas.txt / page.title=WorldAtlas, #SeaExploration
+data Charting points = per sea in artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.resource-index.txt (line klankamakazee, charting points)
 ref [1] artifacts.j.quests-charting/artifact.00430.server.chart.land-survey.worldatlas-source-notes.txt | Japanese wiki / WorldAtlas / page.title=WorldAtlas, #SeaExploration
+ref [2] resources.fandom/pages/Sea-Region-Charting.txt | EN fandom Sea Region Charting, page.id 22715, revision 122865 (2026-07-20), introduction and research menu
+ref [3] resources.klankamakazee/sea-areas.txt | klankamakazee uwo_seaareas, captured 2026-12-04, charting locations
 test Survey_should_complete_chart_when_required_work_and_score_match
 test Survey_should_keep_chart_open_when_mandatory_observation_is_missing
 test Survey_should_ignore_distance_when_ship_is_outside_region
+test Survey_should_count_recognition_when_captain_is_40_units_from_point
+test Survey_should_not_count_recognition_when_captain_is_41_units_from_point
+test Survey_should_cap_progress_at_maximum_when_only_optional_entries_are_done
+test Survey_should_start_maximum_at_10_percent_when_chart_is_opened
+test Survey_should_place_three_points_when_sea_is_north_sea
+open What are the real recognition points of the 16 seas without klankamakazee charting points (North Sea first)?
+open What are the UWO entry values and the number of sailing days per sea?

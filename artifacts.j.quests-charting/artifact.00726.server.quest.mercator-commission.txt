@@ -1,6 +1,6 @@
 title Mercator charting commissions
 status undone
-depends server.chart.survey, server.chart.sky-survey, server.chart.land-survey, server.progression.port-permit
+depends server.chart.survey, server.chart.sky-survey, server.chart.land-survey, server.progression.port-permit, shared.catalog.sea-areas
 identity 00726 server.quest.mercator-commission
 term commission = one Mercator request naming the sea regions to chart and the permit or passage it opens
 term investigation progress = current percentage of a sea region survey, limited by its maximum percentage
@@ -14,6 +14,8 @@ rule Offer Mercator's first request (North Sea) to a captain who finished an int
 rule Offer each commission only when its predecessor in the sequence companion is complete; grant its permit when the listed seas reach 100% investigation (server.chart.survey owns progress).
 rule Add 3 percentage points to every investigation entry completed while the captain's job is Cartographer.
 rule Sailing Era choice: experience per completed chart rises linearly with the captain's completed chart count; the slope is configured and the historical slope stays open.
+rule Every sea named by a commission is a catalog sea of 00040; its chart is the sea survey of 00114 with that sea's charting points.
+rule Sailing Era choice: the West Coast of North America commission charts the five client seas of that ocean group (Gulf of Alaska, Northeast Pacific Ocean, Alexander Archipelago, San Francisco, Gulf of California).
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Resource artifacts.j.quests-charting/artifact.00726.server.quest.mercator-commission.commission-sequence.txt = Nine Mercator commissions with prerequisite, permit and seas
 data Related = sea survey artifacts.j.quests-charting/artifact.00114.server.chart.survey.txt; sky survey 00426; land survey 00430; permits artifacts.j.quests-royal-permits/artifact.00147.server.progression.port-permit.txt
@@ -29,6 +31,7 @@ test MercatorCommission_should_withhold_part_2_when_one_part_1_sea_is_at_99_perc
 test MercatorCommission_should_grant_permit_when_all_listed_seas_reach_100_percent
 test MercatorCommission_should_offer_west_coast_without_far_north_when_north_sea_is_charted
 test MercatorCommission_should_add_3_points_when_job_is_cartographer
+test MercatorCommission_should_grant_west_coast_permit_when_its_five_group_24_seas_reach_100_percent
 open What permits do the Greenland seas and Mesopotamian River Basin commissions grant, if any?
 open Which seas does the West Coast of North America commission require? The EN pages give only the permit.
 open What was the base adventure experience of the first chart and the exact per-chart increase?
