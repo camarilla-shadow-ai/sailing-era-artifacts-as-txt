@@ -1,0 +1,44 @@
+title Sea security
+status undone
+depends server.combat.loot-settlement, shared.catalog.sea-areas
+identity 00366 server.world.sea-security
+term Safe sea = no player-versus-player combat except in sanctioned events
+term Dangerous sea = player-versus-player combat allowed; tribute can avoid it (white skull on the compass)
+term Lawless sea = player-versus-player combat allowed; tribute cannot avoid it (red skull)
+term Safety level = a hidden score per ocean group that moves the group between safe and lawless
+term Reward target = a player with a bounty (pirate wanted by a nation)
+fact The JP map page marks five ocean groups as always safe (North Sea, North Atlantic Ocean, West and East Mediterranean, Far North Atlantic Ocean) and the other groups as dangerous with security changes. [1]
+fact Safe seas allow player-versus-player only in Epic Sea Feud, Epic Pirate Feud, Mock Battle or reward target punishment. [1]
+fact In a dangerous sea tribute avoids combat (then no player-versus-player can be accepted for 5 minutes); after a win or a flight the cooldown is 1 minute; after sailing becomes impossible it is 10 minutes. [1]
+fact In a lawless sea tribute cannot avoid player-versus-player, auto navigation is not possible, Tribute Goods for Brigands and Ceasefire Agreement work less, and the cooldowns are 1 minute. [1]
+fact A punished reward target cannot start player-versus-player for 1 hour (3 hours if the bounty is unpaid) in safe and dangerous seas, and 5 minutes (15 minutes unpaid) in lawless seas. [1]
+fact A fleet cannot be attacked in dangerous or lawless seas when its total level is below 50, its highest level is below 30, the attacker's highest level is at least twice its own, or it uses the paid Player Pirate Evasion option; reward targets, Epic Sea Feud and Mock Battle are exceptions. [1]
+fact The security change system moves an ocean group to safe when its hidden safety level reaches a threshold and to lawless when it falls below one; it is announced by world message, the port access map and port officials' dialogue. [1]
+fact The safety level rises when a fleet with a reward target loses to a fleet without one, and when an NPC fleet of no nation loses; it falls when a fleet without a reward target loses player-versus-player at sea (including high-tier tribute use), and when an NPC fleet of a nation loses; ambush battles do not count. [1]
+fact At most 3 ocean groups are changed at once; after 168 hours a changed group returns to dangerous and its safety level resets. [1]
+rule Security is held per client ocean group as in security-by-group (the JP map groups match the client groups); every sea of the group shares it and entering ships receive the current state.
+rule Always-safe groups never change; the other groups start dangerous.
+rule Sailing Era choice: safety level starts at 0; +1 for each reward-target loss to a non-target fleet and each no-nation NPC fleet loss; -1 for each non-target fleet loss in player-versus-player and each national NPC fleet loss; ambushes do not count.
+rule Sailing Era choice: the group turns safe at +200 and lawless at -200, at most 3 groups changed at once; after 168 hours it returns to dangerous with level 0.
+rule Lawless seas: tribute cannot avoid combat, auto navigation is off, brigand tribute and ceasefire effects are halved (Sailing Era choice for "reduced"), cooldowns are 1 minute.
+rule A fleet meeting any protection condition (total level below 50, highest level below 30, attacker level at least twice its own, paid evasion) cannot be attacked in dangerous or lawless seas, except reward targets, Epic Sea Feud and Mock Battle.
+rule Notoriety, Wanted status and pirate rules belong to their own owners (00367 and the later pirating task).
+data Security by group = artifacts.f.seas/artifact.00366.server.world.sea-security.security-by-group.txt
+data Coverage = 23 ocean groups with playable seas | 5 always safe with 28 seas | 18 changing with 98 seas
+data Evidence 1 = resources.jp/wiki/Map.txt / page.title=Map, #change
+data Resource artifacts.f.seas/artifact.00366.server.world.sea-security.map-source-notes.txt = Japanese wiki / Map
+ref [1] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, sections List of Seas, Types of Seas, Conditions to Avoid PK Actions, Dangerous Sea Variation System (#change)
+ref [2] artifacts.f.seas/artifact.00366.server.world.sea-security.map-source-notes.txt | Japanese wiki / Map / page.title=Map, #change
+test SeaSecurity_should_refuse_pirate_attack_when_target_is_protected_by_area
+test SeaSecurity_should_deny_tribute_when_sea_is_lawless
+test SeaSecurity_should_expire_modifier_when_security_window_ends
+test SeaSecurity_should_refuse_pvp_when_sea_is_north_sea
+test SeaSecurity_should_turn_group_safe_when_safety_level_reaches_200
+test SeaSecurity_should_stay_dangerous_when_safety_level_is_199
+test SeaSecurity_should_turn_group_lawless_when_safety_level_reaches_minus_200
+test SeaSecurity_should_not_change_fourth_group_when_three_groups_are_changed
+test SeaSecurity_should_return_to_dangerous_when_168_hours_have_passed
+test SeaSecurity_should_refuse_attack_when_defender_total_level_is_49
+test SeaSecurity_should_allow_attack_when_defender_total_level_is_50_and_highest_is_30
+test SeaSecurity_should_disable_auto_navigation_when_sea_is_lawless
+open The UWO safety level thresholds and point values are unknown; 200 and 1 point per battle are Sailing Era choices.
