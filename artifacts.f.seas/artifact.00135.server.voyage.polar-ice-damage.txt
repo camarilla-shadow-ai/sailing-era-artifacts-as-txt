@@ -3,8 +3,9 @@ status undone
 depends shared.catalog.sea-areas, server.chart.survey
 identity 00135 server.voyage.polar-ice-damage
 term Ice sea = a sea area where drifting ice damages ships
+term Ice-Strengthened Hull = Sailing Era ship skill (no UWO source): doubled bow planking and iron sheathing; only Expedition Ships can install it
 term Charted = the captain has completed the sea region investigation of that sea (00114)
-term Ice class = the ice damage multiplier: Expedition Ship 0.1; Cargo, High Speed Cargo, Armed Merchant and Generic 1; Battle and High Speed Battle 1.5; any galley 2
+term Ice class = the ice damage multiplier: Expedition Ship 0.5 (0.1 with Ice-Strengthened Hull); Cargo, High Speed Cargo, Armed Merchant and Generic 1; Battle and High Speed Battle 1.5; any galley 2
 fact The JP map page says sailing in the seas of Far North of Europe, North Eurasia, Far East of Eurasia, Bering Sea and Western Canada, and in Baffin Bay, Baffin Island Open Sea and Ellesmere Island Open Sea, damages ships, and the damage is much smaller in seas whose sea region investigation is complete. [1]
 fact The EN charting page recommends the Repair skill to fix the damage from ice floes in the northern passage. [2]
 fact Far North Atlantic seas (Fram Strait, Denmark, Lofoten, Norway basins) and the Greenland seas are not in the JP list. [1]
@@ -15,8 +16,9 @@ rule Ice damage costs hull durability only, never cargo or crew; protection item
 rule Sailing Era choice (project owner): ice is deadly for trade and battle ships; only expedition (adventure) ships cross ice seas safely.
 rule Ice damage every 10 in-game minutes in an ice sea = 5% of maximum hull durability x ice class; none in port or anchored at a landing site.
 rule Charting the sea (00114) halves ice damage for that captain; northern summer halves it again (real-world ice retreat).
+rule Ice-Strengthened Hull can be installed only on Expedition Ships; it lowers their ice class from 0.5 to 0.1.
 rule An Expedition Ship never sinks from ice: its durability stops at 1 and a warning is sent; every other ship sinks at 0.
-data Ice survival (uncharted winter, 6 in-game hours = 36 ticks) = Expedition Ship 0.5% per tick, 18% lost | Cargo ship 5% per tick, sinks after 20 ticks (3 h 20 min) | Battle ship 7.5% per tick, sinks after 14 ticks | Galley 10% per tick, sinks after 10 ticks
+data Ice survival (uncharted winter, 6 in-game hours = 36 ticks) = Expedition Ship with Ice-Strengthened Hull 0.5% per tick, 18% lost | Expedition Ship without it 2.5% per tick, 90% lost (charted or summer: 45% or less) | Cargo ship 5% per tick, sinks after 20 ticks (3 h 20 min) | Battle ship 7.5% per tick, sinks after 14 ticks | Galley 10% per tick, sinks after 10 ticks
 data Ice seas = Arctic Archipelago, Open Sea; Baffin Bay; Baffin Island, Open Sea; Chukchi Sea; East Bering Sea; East Kara Sea; East Siberia Sea; Eastern Barents Sea; Ellesmere Island, Open Sea; Kamchatka Peninsula Shores; Kotelny Island shores; Laptev Sea; North Norwegian Sea; Point Barrow, Open Sea; Sea of Okhotsk; The Beaufort Sea; West Bering Sea; West Kara Sea; Western Barents Sea; White Sea
 data Linked owners = artifacts.j.quests-charting/artifact.00114.server.chart.survey.txt | artifacts.j.quests-charting/artifact.00726.server.quest.mercator-commission.txt | artifacts.f.seas/artifact.00044.server.world.seasonal-wind.txt
 ref [1] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, section List of Seas, note on damage in northern seas
@@ -28,7 +30,9 @@ test PolarIceDamage_should_not_damage_when_ship_is_in_port
 test PolarIceDamage_should_keep_cargo_when_ice_damages_hull
 test PolarIceDamage_should_still_damage_when_veil_of_seraphim_is_active
 test PolarIceDamage_should_cost_5_percent_when_cargo_ship_spends_10_minutes_in_laptev_sea_uncharted_in_winter
-test PolarIceDamage_should_cost_0_5_percent_when_expedition_ship_spends_10_minutes_in_laptev_sea_uncharted_in_winter
+test PolarIceDamage_should_cost_2_5_percent_when_expedition_ship_spends_10_minutes_in_laptev_sea_uncharted_in_winter
+test PolarIceDamage_should_cost_0_5_percent_when_expedition_ship_has_ice_strengthened_hull
+test PolarIceDamage_should_refuse_ice_strengthened_hull_when_ship_is_cargo_ship
 test PolarIceDamage_should_cost_nothing_when_9_minutes_pass_in_laptev_sea
 test PolarIceDamage_should_quarter_damage_when_sea_is_charted_and_season_is_northern_summer
 test PolarIceDamage_should_stop_expedition_ship_at_1_durability_when_hull_runs_out
