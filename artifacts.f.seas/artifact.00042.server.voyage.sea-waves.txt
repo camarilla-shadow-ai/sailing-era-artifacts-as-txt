@@ -22,7 +22,7 @@ rule High Waves: the ship stops, maximum durability -1, figurehead and special e
 rule Beam Waves: course turns 10 to 30 degrees away from the current; in a high-sea area also lose 1 to 5% of crew, a 25% chance of rudder damage, and extra armouring durability -1 to -3.
 rule Sailing Era choice: Insomnia can start only in a high-sea area.
 rule Sea wave also slows the ship: the wave factor in 00373 uses max(0, sea wave - WR).
-rule Wave resistance 11 or more lets the ship sail in a storm (00233); below 11 the storm rules apply.
+rule Wave resistance 11 or more keeps rudder and following in a storm; it does not reduce storm damage unless a Windbreak aide is aboard (00233).
 rule Sailing Era choice: the five seas with no KR value use real-world sea state between their neighbours: Baltic Sea wave 4 current 2; Jutland Peninsula Open Sea wave 6 current 3; Southern Britain Island wave 6 current 4 (English Channel tides); Northern Britain Island wave 10 current 5; Norwegian Sea wave 13 current 8 (Norwegian Current).
 data Wave levels = per sea in artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.resource-index.txt (line Wave)
 data Filled values (Sailing Era) = Baltic Sea 4/2 | Jutland Peninsula, Open Sea 6/3 | Southern Britain Island 6/4 | Northern Britain Island 10/5 | Norwegian Sea 13/8 (wave/current)

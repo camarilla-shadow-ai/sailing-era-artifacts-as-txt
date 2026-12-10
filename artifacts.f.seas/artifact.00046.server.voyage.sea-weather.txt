@@ -12,28 +12,35 @@ fact The JP map page says high-latitude seas have snow instead of rain in winter
 fact The JP hazard page says food spoils when it rains, more often in hot seas, especially around Africa near the equator. [1]
 fact The JP weather discovery page lists sea phenomena that need a weather state (clear or cloudy), a time of day and sometimes a season, for example Supercell in South Caribbean Sea when cloudy in daytime. [3]
 fact No local source gives the storm frequency of any sea. [1] [2]
+fact The JP aide skill table lists Windbreak (Navigator duty) as preventing storms in advance and Breakwater as preventing high waves and cross waves in advance. [4]
 rule Each sea area keeps one weather state for the whole sea; storm and blizzard are sea-wide.
 rule Sailing Era choice: once per in-game day each sea rolls its storm chance for the current season from the weather-by-sea table; a storm lasts 2 in-game days.
-rule Sailing Era choice: when a storm ends it moves to one neighbour sea (00040) with chance 30%, otherwise it dissipates.
+rule Sailing Era choice: when a storm ends it moves to one neighbour ocean sea (00040) with chance 30%, otherwise it dissipates.
 rule A blizzard sea has a blizzard instead of a storm, and snow instead of rain, in its own winter (northern winter for northern seas, northern summer for southern seas).
 rule Sailing Era choice: without a storm the weather changes every 2 in-game hours among clear 60%, cloudy 25% and rain 15% (snow instead of rain in a blizzard sea's winter).
-rule Sailing Era choice: storm frequency follows real-world climate: hurricane, typhoon and cyclone seas in their season, the Southern Ocean and the northern storm track in winter, enclosed seas mostly calm.
 rule Rain in a hot sea doubles the food spoiling chance of the crew hazard owner.
 rule The storm effects on ships belong to storm response (00233).
+rule Sailing Era choice (project owner): storms and blizzards happen only in ocean seas, those whose boundary box is 15% land or less on the client coast chart (51 seas); coastal and enclosed seas never storm, so unlike UWO the Baltic Sea has no blizzards.
+rule Sailing Era choice: within ocean seas the storm chance per in-game day varies by sea and season (weather-by-sea), so storms feel random per sea; the values follow real-world storm seasons.
+rule A storm that moves on moves only to a neighbour ocean sea.
+rule Sailing Era choice: a fleet with an aide on Navigator duty who has Windbreak is warned 6 in-game hours before a storm starts in its sea or a neighbour sea.
 data Weather by sea = artifacts.f.seas/artifact.00046.server.voyage.sea-weather.weather-by-sea.txt
-data Coverage = 126 seas | 44 blizzard seas (Baltic Sea, latitude 60 north or more, latitude 45 south or more) | latitude from 00044
+data Coverage = 126 seas | 51 ocean seas can storm, 17 of them have blizzards in winter | 44 blizzard-zone seas (Baltic Sea, latitude 60 north or more, latitude 45 south or more) | latitude from 00044
 data Linked owners = artifacts.f.sailing/artifact.00233.server.voyage.storm-response.txt | artifacts.f.seas/artifact.00042.server.voyage.sea-waves.txt
 ref [1] resources.jp/wiki/Unusual.txt | JP wiki Unusual, snapshot 2026-11-26, rows Storm, Blizzard, Food spoils
 ref [2] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, section Seasons & Wind Directions (#e4adfb56)
 ref [3] resources.jp/wiki/Discovery__Weather.txt | JP wiki Discovery/Weather, snapshot 2026-11-26, Discoveries at Sea table
+ref [4] resources.jp/wiki/Adjutant__Skill.txt | JP wiki Adjutant/Skill, snapshot 2026-11-26, Navigator duty row and rows Windbreak, Breakwater
 test SeaWeather_should_start_storm_when_roll_is_below_8_percent_and_sea_is_eastern_east_asia_in_summer
 test SeaWeather_should_not_start_storm_when_roll_is_8_percent_and_sea_is_eastern_east_asia_in_summer
 test SeaWeather_should_end_storm_when_two_in_game_days_have_passed
 test SeaWeather_should_move_storm_to_a_neighbour_when_move_roll_is_below_30_percent
-test SeaWeather_should_raise_blizzard_when_baltic_sea_storm_starts_in_northern_winter
-test SeaWeather_should_raise_storm_not_blizzard_when_baltic_sea_storm_starts_in_northern_summer
 test SeaWeather_should_raise_blizzard_when_chile_sea_basin_storm_starts_in_northern_summer
 test SeaWeather_should_double_food_spoiling_when_it_rains_in_a_hot_sea
+test SeaWeather_should_never_start_storm_when_sea_is_north_sea
+test SeaWeather_should_warn_fleet_6_hours_ahead_when_navigator_aide_has_windbreak
+test SeaWeather_should_raise_blizzard_when_fram_strait_storm_starts_in_northern_winter
 open What is the UWO storm frequency of each sea, and does it depend on season?
 open Which exact seas does UWO treat as blizzard seas beyond the Baltic Sea?
 open Does UWO have fog or calm weather states at sea?
+open Which UWO seas had storms at all? The project owner recalls only open-ocean seas; no source lists them.
