@@ -4,7 +4,7 @@ depends server.voyage.ship-day, server.ship.repair-damage, server.voyage.polar-i
 identity 00139 server.voyage.polar-cold
 term Ice sea = one of the ice seas listed in 00135 (full or Greenland half zone)
 term Fuel = repair timber burned to keep the crew warm; the same timber that repairs the hull
-term Heated Crew Quarters = Sailing Era ship skill (no UWO source): iron stoves below deck; only Expedition Ships can install it; material Cast Iron
+term Heated Crew Quarters = Sailing Era ship skill (no UWO source): iron stoves below deck; only Expedition Ships can install it; built from 1 Iron Plating and 1 Sailor's Cabin (FS parts)
 term Cold-ready ship = an Expedition Ship with both Ice Breaker (00135) and Heated Crew Quarters
 fact No local source records cold, frostbite or extra food use in the UWO northern seas; UWO ice only damages the hull. [1] [2]
 fact The JP map page says high-latitude seas have snow and blizzards in winter. [3]
@@ -12,11 +12,11 @@ rule Sailing Era choice (project owner): the cold kills crew unless they are fed
 rule A ship without Heated Crew Quarters in an ice sea eats double food each ship day (00024) and burns 1 repair timber per 20 crew per ship day (rounded up).
 rule If that ship lacks the food or the timber for the day, it loses 5% of its crew per in-game hour (2.5% in a Greenland sea) until both are restored or it leaves the ice sea.
 rule A ship with Heated Crew Quarters needs no fuel and eats normal food in ice seas; its crew take no cold loss.
-rule Heated Crew Quarters can be installed only on Expedition Ships.
+rule Heated Crew Quarters can be installed only on Expedition Ships; installing it consumes 1 Iron Plating and 1 Sailor's Cabin part (Sailing Era choice: the client has no part named Crew Cabin, so any Sailor's Cabin tier counts).
 rule Timber burned as fuel is no longer available for hull repair (00123), so ice damage and cold compete for the same stock.
 rule A cold-ready ship needs nothing else in ice seas: Ice Breaker limits hull damage and Heated Crew Quarters removes the cold.
 data Fuel example = a ship with 120 crew and no Heated Crew Quarters burns 6 repair timber and eats 2 days of food per ship day in an ice sea
-data Materials = Heated Crew Quarters: Cast Iron = artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.cast-iron.txt | Repair timber: Lumber = artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.lumber.txt
+data Materials = Heated Crew Quarters: 1 x Iron Plating = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.iron-plating.txt | 1 x Sailor's Cabin (any of Improved = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.improved-sailors-cabin.txt, Augmented = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.augmented-sailors-cabin.txt, Deluxe = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.deluxe-sailor-s-cabin.txt) | Repair timber: Lumber = artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.lumber.txt
 data Linked owners = ice damage artifacts.f.seas/artifact.00135.server.voyage.polar-ice-damage.txt | ship day artifacts.f.sailing/artifact.00024.server.voyage.ship-day.txt | repair artifacts.e.ships/artifact.00123.server.ship.repair-damage.txt
 ref [1] artifacts.f.seas/artifact.00135.server.voyage.polar-ice-damage.txt | facts from JP Map, EN Sea Region Charting, US client Veil items, Ivyro 30002130
 ref [2] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=30002130.txt | Ivyro comment 2015-03-11: ice floe damage costs no trade goods
@@ -27,6 +27,7 @@ test PolarCold_should_burn_1_timber_when_1_crew_spends_a_day_in_laptev_sea
 test PolarCold_should_lose_5_percent_crew_per_hour_when_timber_runs_out
 test PolarCold_should_not_burn_timber_when_ship_has_heated_crew_quarters
 test PolarCold_should_refuse_heated_crew_quarters_when_ship_is_cargo_ship
+test PolarCold_should_install_heated_crew_quarters_when_iron_plating_and_improved_sailors_cabin_are_supplied
+test PolarCold_should_refuse_heated_crew_quarters_when_sailors_cabin_is_missing
 test PolarCold_should_stop_cold_loss_when_ship_leaves_the_ice_sea
 test PolarCold_should_lose_2_5_percent_crew_per_hour_when_timber_runs_out_in_north_greenland_sea
-open How many Iron Plating, Iron and Cast Iron units do Ice Breaker and Heated Crew Quarters cost to install?
