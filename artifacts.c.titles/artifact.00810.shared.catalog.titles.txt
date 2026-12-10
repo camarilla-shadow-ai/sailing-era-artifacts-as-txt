@@ -53,6 +53,7 @@ rule Sailing Era choice: Linguist Meister is earned by learning every language s
 rule Sailing Era choice (best shot): Ruler of the Sea is a status title held by the captain ranked first in the server pirate Notoriety ranking; it has no effect besides its exclusive equipment.
 rule Sailing Era choice (best shot): The All-Knowing Voyager is earned when every discovery in the discovery catalog is reported, reading the nojoy requirement "The discovery, O'Clair" as "all discoveries clear" (provisional).
 rule Sailing Era choice (best shot): Fortune Maker is suspended like Legendary Tycoon when the deposit falls below 800 million.
+rule Sailing Era choice: Cranio Espada raises the item plunder chance by 50% against everything, NPC fleets and players alike, and keeps its UWO costs: NPC ambush chance +50% and no bank or market in the major cities and territories of nations hostile to the captain (decided by the project owner 2026-12-10).
 data Title files = artifacts.c.titles/artifact.00810.shared.catalog.titles.resource-index.txt
 data JP rows placed outside this catalog (2026-12-10) = Keeper of Time is the Adept of Ages family row (added to the 24 Adept of Ages files) | 10 pirate and bounty hunter rows: artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.jp-wiki.txt | 34 nickname unlock rows: artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.jp-wiki-titles.txt
 data Equip and switch titles = artifacts.c.titles/artifact.00248.server.progression.equip-title.txt
@@ -122,6 +123,8 @@ test TitleStatus_should_move_ruler_of_the_sea_when_another_captain_takes_first_p
 test TitleCondition_should_refuse_all_knowing_voyager_when_one_discovery_is_unreported
 test TitleCondition_should_grant_all_knowing_voyager_when_every_discovery_is_reported
 test TitleEffect_should_suspend_fortune_maker_when_deposit_falls_below_800_million
+test TitleEffect_should_raise_item_plunder_by_50_percent_when_cranio_espada_plunders_a_player
+test TitleEffect_should_raise_npc_ambush_chance_by_50_percent_when_cranio_espada_is_selected
 open Is the JP Legendary Tycoon bonus (machine translated as a dodge rate) a translation error for the haggling bonus?
 open Marechal: 50 or 100 Battle Campaign wins on the US service?
 open Adept: base Alchemy R13 (three US reports) or R15 (one US report)?

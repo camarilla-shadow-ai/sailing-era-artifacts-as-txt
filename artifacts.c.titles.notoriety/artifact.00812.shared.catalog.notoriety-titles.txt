@@ -26,10 +26,10 @@ rule Sailing Era choice: nickname words already claimed stay with the captain af
 rule Sailing Era choice (best shot): Invador raises the plunder rate against sea pirates, as the US client text says; the Ivyro wording (Notoriety gain) is not used.
 rule Sailing Era choice (best shot): a pirate (Notoriety 1000 or more) shows a red name, a Wanted pirate also shows WANTED, and a bounty hunter (Honor 1000 or more) shows a blue name.
 rule Sailing Era choice (best shot): all five pirate titles become selectable together when the captain's Notoriety reaches 1000, and all five bounty hunter titles when Honor reaches 1000; the captain picks one, and its rank follows the current score.
-rule Sailing Era choice: Invador and Pacifista take their rank from successful plunders in those player battles, not from the score: rank 1 at 20, rank 2 at 50, rank 3 at 100; the other eight titles take their rank from the score.
+rule Sailing Era choice: Invador and Pacifista take their rank from all successful plunders, NPC and player together, made while the captain holds the status (pirate or bounty hunter): rank 1 at 100, rank 2 at 250, rank 3 at 500; the other eight titles take their rank from the score.
 rule Sailing Era choice: the plunder count is kept for good; a title that cannot be selected because the score fell below 1000 returns at the same rank when the score is back.
-rule Sailing Era choice: Invador and Pacifista raise the chance to plunder cargo or items from the defeated player by 10%, 15% and 20% of the base chance at rank 1, 2 and 3; both sides get the same numbers because their texts are the same.
-rule Sailing Era choice: Invador and Pacifista work only in player battles: Invador against bounty hunter players, Pacifista against pirate and Wanted players; NPC fleets never count, so NPC cargo raiders gain nothing from them (design intent stated by the project owner 2026-12-10; the sources say only "pirates", and the other eight titles name player opponents).
+rule Sailing Era choice: Invador and Pacifista raise the plunder chance by 15%, 30% and 45% of the base chance at rank 1, 2 and 3, one step above Prize Captain (40%) and below Cranio Espada (50%); both sides get the same numbers because their texts are the same.
+rule Sailing Era choice: Invador and Pacifista work against everything, NPC fleets and players alike (decided by the project owner 2026-12-10; the sources say only "pirates"); a lawful raider who never wants pirate status uses Prize Captain instead (00814).
 data Title records = artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.english-client.txt
 data JP wiki rows = artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.jp-wiki.txt
 data Nickname word codes = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-prefix.txt | artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-suffix.txt
@@ -56,14 +56,14 @@ test NotorietyTitles_should_show_blue_name_when_honor_reaches_1000
 test NotorietyTitles_should_show_red_name_when_notoriety_reaches_1000
 test NotorietyTitles_should_refuse_invador_when_notoriety_is_999
 test NotorietyTitles_should_offer_all_five_pirate_titles_when_notoriety_is_1000
-test NotorietyTitles_should_not_raise_plunder_chance_when_target_is_npc_pirate_fleet
-test NotorietyTitles_should_not_count_plunder_when_target_is_npc_fleet
-test NotorietyTitles_should_keep_invador_unranked_when_player_plunders_are_19
-test NotorietyTitles_should_reach_invador_rank_1_when_player_plunders_are_20
-test NotorietyTitles_should_stay_invador_rank_2_when_player_plunders_are_99
-test NotorietyTitles_should_reach_invador_rank_3_when_player_plunders_are_100
-test NotorietyTitles_should_raise_plunder_chance_by_10_percent_when_invador_rank_1_defeats_bounty_hunter
-test NotorietyTitles_should_raise_plunder_chance_by_20_percent_when_invador_rank_3_defeats_bounty_hunter
+test NotorietyTitles_should_raise_plunder_chance_when_invador_plunders_npc_merchant_fleet
+test NotorietyTitles_should_not_count_plunder_when_made_before_pirate_status
+test NotorietyTitles_should_keep_invador_unranked_when_plunders_are_99
+test NotorietyTitles_should_reach_invador_rank_1_when_plunders_are_100
+test NotorietyTitles_should_stay_invador_rank_2_when_plunders_are_499
+test NotorietyTitles_should_reach_invador_rank_3_when_plunders_are_500
+test NotorietyTitles_should_raise_plunder_chance_by_15_percent_when_invador_is_rank_1
+test NotorietyTitles_should_raise_plunder_chance_by_45_percent_when_invador_is_rank_3
 test NotorietyTitles_should_restore_invador_rank_when_notoriety_returns_to_1000
 test NotorietyTitles_should_give_pacifista_same_bonus_when_rank_is_equal
 test NotorietyTitles_should_raise_plunder_chance_when_pacifista_defeats_wanted_player

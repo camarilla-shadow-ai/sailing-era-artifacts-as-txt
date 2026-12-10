@@ -7,6 +7,8 @@ rule Resolve capture using the encounter's loot profile. For a plunder-enabled e
 data Evidence 1 = resources.jp/wiki/Boarding.txt / page.title=Boarding, #t5798ea6
 data NPC reward lookup = artifacts.b.npc-fleets/artifact.00493.shared.catalog.npc-fleets.resource-index.txt | Fleet-specific plunder, deck battle and other acquisition methods. Active melee Seize Cargo is specified in artifacts.b.npc-fleets/artifact.00494.server.encounter.seize-cargo.txt.
 data Title touching this = Cranio Espada | artifacts.c.titles/artifact.00810.shared.catalog.titles.cranio-espada.txt
+data Title touching this = Prize Captain | artifacts.c.titles.privateer/artifact.00814.server.titles.prize-captain.txt
+data Title touching this = Invador and Pacifista | artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.txt
 ref [1] artifacts.l.combat/artifact.00125.server.combat.boarding-result.boarding-source-notes.txt | Japanese wiki / Boarding / page.title=Boarding, #t5798ea6
 test LootSettlement_should_transfer_eligible_goods_when_capture_allows_plunder
 test LootSettlement_should_leave_hold_unchanged_when_battle_is_mock

@@ -1,0 +1,38 @@
+title Letter of Marque: the privateer commission quest
+status undone
+depends server.progression.change-job, server.combat.loot-settlement, server.progression.notoriety
+identity 00813 server.quest.letter-of-marque
+term Letter of Marque = Sailing Era quest that commissions a Privateer to raid in the nation's name; its reward is the Prize Captain title (00814)
+term NPC plunder = one successful plunder of cargo or items from an NPC fleet, settled by the loot owner (00128)
+fact The US client describes the Privateer job as a pirate employed under private contracts with various nations who relentlessly attacks ships of other countries. [1]
+fact The US wiki gives the Privateer job battle level 15, total level 24, 20,000 ducats, the Privateer Permit endorsement, the quest Privateering order and the expert skill Plunder. [2]
+fact The US wiki says Privateering order is offered by the Maritime Guilds of Tunis, Seville, Alexandria and London, needs the Brigand job and sends the captain to raid Portuguese trade ships between Arguin and Las Palmas; its reward is the Privateer Permit. [3]
+fact UWO had no title for a lawful NPC raider; its only NPC plunder title, Cranio Espada, needed the Filibuster job and pirate status. [4]
+rule Sailing Era choice: Letter of Marque is an original quest; it is offered once per captain by the home nation court (palace minister) to a captain who holds the Privateer job, has Notoriety below 1000, battle level 30 or more and base Plunder rank 5 or more.
+rule Step 1, Commission: the minister asks for proof of service; the quest opens a counter of NPC plunders.
+rule Step 2, Proof of service: defeat 30 NPC fleets that are pirates or belong to a nation hostile to the captain's nation.
+rule Step 3, Prizes taken: make 100 NPC plunders; only plunders while Notoriety is below 1000 count, and plunders from fleets of the captain's own nation or allied nations never count.
+rule Step 4, Prize delivery: bring 20 lots of seized cargo (cargo marked as plundered) to the home capital and hand them to the minister.
+rule Step 5, Report: on report the captain receives the Letter of Marque document (trade-restricted) and the Prize Captain title at rank 1.
+rule While Notoriety is 1000 or more the quest is paused: counters keep their values but do not grow; it resumes when Notoriety falls below 1000.
+rule Changing job during the quest pauses it the same way until the captain is a Privateer again; after the report the job is free.
+rule Sailing Era choice: the quest has no time limit and no fee; it is meant to take many play sessions.
+data Steps = Commission | Proof of service 30 fleets | Prizes taken 100 NPC plunders | Prize delivery 20 lots of seized cargo | Report
+data Reward = Letter of Marque document (trade-restricted) | Prize Captain title rank 1: artifacts.c.titles.privateer/artifact.00814.server.titles.prize-captain.txt
+data Linked owners = artifacts.j.quests-job/artifact.00145.server.progression.change-job.txt | artifacts.l.combat/artifact.00128.server.combat.loot-settlement.txt | artifacts.c.characters/artifact.00367.server.progression.notoriety.txt
+ref [1] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.privateer.txt | US client profession 29 Privateer, text
+ref [2] resources.fandom/pages/Privateer.txt | EN wiki page id=3428 revision 99436, JobsInfo
+ref [3] resources.fandom/pages/Privateering-order.txt | EN wiki page id=13348 revision 115389, Questinfo summary and steps
+ref [4] artifacts.c.titles/artifact.00810.shared.catalog.titles.cranio-espada.txt | Cranio Espada conditions and effects (JP wiki, nojoy KR, Ivyro US)
+test LetterOfMarque_should_refuse_offer_when_captain_is_not_a_privateer
+test LetterOfMarque_should_refuse_offer_when_notoriety_is_1000
+test LetterOfMarque_should_offer_quest_when_privateer_has_notoriety_999_battle_level_30_and_plunder_r5
+test LetterOfMarque_should_refuse_offer_when_base_plunder_is_r4
+test LetterOfMarque_should_not_count_plunder_when_target_fleet_is_own_nation
+test LetterOfMarque_should_stay_on_step_3_when_npc_plunders_are_99
+test LetterOfMarque_should_advance_to_step_4_when_npc_plunders_are_100
+test LetterOfMarque_should_pause_counters_when_notoriety_reaches_1000
+test LetterOfMarque_should_grant_prize_captain_rank_1_when_report_is_made
+test LetterOfMarque_should_not_offer_again_when_quest_is_complete
+open Which palace NPC and dialogue will carry the quest in each nation (to be written as original Sailing Era text)?
+open How is "seized cargo" marked, so that bought cargo cannot be handed in for step 4?

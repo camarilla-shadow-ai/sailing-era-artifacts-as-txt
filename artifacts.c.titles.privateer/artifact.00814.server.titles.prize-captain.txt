@@ -1,0 +1,30 @@
+title Prize Captain: lawful plunder title
+status undone
+depends server.quest.letter-of-marque, server.progression.equip-title, server.progression.notoriety
+identity 00814 server.titles.prize-captain
+term Prize Captain = Sailing Era title for a commissioned privateer who raids NPC fleets without becoming a pirate
+fact UWO's only title raising NPC plunder, Cranio Espada, gave item plunder +50% against NPCs together with +50% NPC ambush chance and closed banks and markets in hostile nations. [1]
+fact The US client Privateer job raids ships of other countries under contract with a nation. [2]
+rule Sailing Era choice: Prize Captain is earned only by completing the Letter of Marque quest (00813) and starts at rank 1.
+rule Rank 2 comes at 250 and rank 3 at 500 NPC plunders, counted from the day the quest was accepted; the count is kept for good.
+rule Prize Captain raises the chance of NPC plunders by 20%, 30% and 40% of the base chance at rank 1, 2 and 3; it never applies against players.
+rule Prize Captain can be selected only while Notoriety is below 1000; at 1000 or more it switches off and returns at the same rank when Notoriety falls below 1000.
+rule After the quest the title does not need the Privateer job.
+rule Sailing Era choice: the plunder titles stand in this order of reward and risk: Prize Captain up to +40% (NPC only, no risk), Invador and Pacifista up to +45% (NPC and players, outlaw or hunter status), Cranio Espada +50% (NPC and players, ambushes and closed markets).
+data Ranks = 1 at quest report | 2 at 250 NPC plunders | 3 at 500 NPC plunders
+data Bonus = rank 1 +20% | rank 2 +30% | rank 3 +40% of base NPC plunder chance
+data Linked owners = artifacts.j.quests-job/artifact.00813.server.quest.letter-of-marque.txt | artifacts.l.combat/artifact.00128.server.combat.loot-settlement.txt | artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.txt
+ref [1] artifacts.c.titles/artifact.00810.shared.catalog.titles.cranio-espada.txt | Cranio Espada effects (JP wiki, machine translation)
+ref [2] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.privateer.txt | US client profession 29 Privateer, text
+test PrizeCaptain_should_refuse_title_when_letter_of_marque_is_not_complete
+test PrizeCaptain_should_grant_rank_1_when_letter_of_marque_is_reported
+test PrizeCaptain_should_stay_rank_1_when_npc_plunders_are_249
+test PrizeCaptain_should_reach_rank_2_when_npc_plunders_are_250
+test PrizeCaptain_should_stay_rank_2_when_npc_plunders_are_499
+test PrizeCaptain_should_reach_rank_3_when_npc_plunders_are_500
+test PrizeCaptain_should_raise_npc_plunder_chance_by_40_percent_when_rank_is_3
+test PrizeCaptain_should_not_raise_plunder_chance_when_target_is_a_player
+test PrizeCaptain_should_switch_off_when_notoriety_reaches_1000
+test PrizeCaptain_should_return_at_same_rank_when_notoriety_falls_to_999
+test PrizeCaptain_should_stay_selectable_when_captain_changes_job
+open Should rank 2 and 3 also unlock nickname words, as the pirate and bounty hunter ranks do?
