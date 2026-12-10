@@ -1,0 +1,46 @@
+title Sea waves: wave level, high waves and wave resistance
+status undone
+depends shared.catalog.sea-areas, server.voyage.sea-speed-up
+identity 00042 server.voyage.sea-waves
+term Sea wave = the wave level of a sea area (KR value 2 to 31)
+term Wave resistance (WR) = a ship statistic that resists waves and storms
+term High-sea area = a sea whose wave level is 14 or more (Sailing Era term)
+term High Waves = a wave hazard from ahead; Beam Waves = a wave hazard from the side
+fact The KR sea table gives a wave value per sea: 2 or 3 in the Mediterranean, Black Sea, Lisbon and Gibraltar; 7 or 8 in the North Sea, Bay of Biscay and Northeast Atlantic; 24 to 31 in the Southern Ocean seas (Chile Sea Basin 31, Georgian 28, Argentine and Cape basins 26). [1]
+fact The KR table records no wave or current for Baltic Sea, Jutland Peninsula Open Sea, Norwegian Sea, Northern and Southern Britain Island. [1]
+fact The JP status guide says wave resistance of 11 or more lets a ship sail in storms, lowers the rate of High Waves, and reduces the speed-up loss from cargo; with low wave resistance high waves cause damage, and wave height also affects storm damage and the shaking from cannon fire. [2]
+fact The JP hazard page says High Waves happen when the current opposes the ship's course: the ship stops and takes water, maximum durability falls by 1 and figurehead and special equipment durability by 1 to 3. [3]
+fact The JP hazard page says Beam Waves happen when the current acts across the ship: the course deviates; in high-sea areas crew may be washed away, the rudder damaged and extra armouring durability reduced by 1 to 3. [3]
+fact Both wave hazards are prevented by the aide skill Breakwater or the ship skill Wave-Resistant Armouring, sometimes avoided by a figurehead with disaster protection, and are rarer with higher wave resistance. [3]
+fact The JP hazard page says Insomnia (loyalty falls) occurs in high-wave sea areas and rudder damage is more likely there from beam waves. [3]
+fact The EN fandom disasters page says high waves can cause leaking and loss of maximum durability, and broadside waves change course, throw sailors overboard and damage the rudder. [4]
+fact WalkerPedia says wave resistance gives no acceleration and no combat bonus; 11 or more is stormproof. [5]
+rule The sea wave of the flagship's sea area applies to every ship of the fleet.
+rule Each hazard check at sea rolls High Waves when the current is within 45 degrees of dead ahead and Beam Waves when it is between 45 and 135 degrees off the bow.
+rule Sailing Era choice: wave hazard chance per check = 0.02 x sea wave / 20 x 10 / (10 + WR); Breakwater or Wave-Resistant Armouring makes it 0; a disaster-protection figurehead halves it.
+rule High Waves: the ship stops, maximum durability -1, figurehead and special equipment durability -1 to -3.
+rule Beam Waves: course turns 10 to 30 degrees away from the current; in a high-sea area also lose 1 to 5% of crew, a 25% chance of rudder damage, and extra armouring durability -1 to -3.
+rule Sailing Era choice: Insomnia can start only in a high-sea area.
+rule Sea wave also slows the ship: the wave factor in 00373 uses max(0, sea wave - WR).
+rule Wave resistance 11 or more lets the ship sail in a storm (00233); below 11 the storm rules apply.
+rule Sailing Era choice: the five seas with no KR value use real-world sea state between their neighbours: Baltic Sea wave 4 current 2; Jutland Peninsula Open Sea wave 6 current 3; Southern Britain Island wave 6 current 4 (English Channel tides); Northern Britain Island wave 10 current 5; Norwegian Sea wave 13 current 8 (Norwegian Current).
+data Wave levels = per sea in artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.resource-index.txt (line Wave)
+data Filled values (Sailing Era) = Baltic Sea 4/2 | Jutland Peninsula, Open Sea 6/3 | Southern Britain Island 6/4 | Northern Britain Island 10/5 | Norwegian Sea 13/8 (wave/current)
+data Linked owners = artifacts.f.sailing/artifact.00456.server.voyage.wave-impact.txt | artifacts.f.sailing/artifact.00233.server.voyage.storm-response.txt | artifacts.e.ships/artifact.00373.server.ship.performance-profile.txt
+ref [1] artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.resource-index.txt | per-sea Wave and Sea current lines from resources.general/nojoy/sea.txt
+ref [2] resources.jp/wiki/Status.txt | JP wiki Status, snapshot 2026-11-26, lines Wave Resistance and Wave height
+ref [3] resources.jp/wiki/Unusual.txt | JP wiki Unusual, snapshot 2026-11-26, rows High Waves, Beam Waves, Insomnia, Rudder damage
+ref [4] resources.fandom/pages/Disasters.txt | EN fandom Disasters, revision 116348 (2021-11-30), sections High Waves and Broadside Waves
+ref [5] resources.walkerpedia/sheet.66.formulas.txt | WalkerPedia tab 66 Formulas, wave resistance note
+test SeaWaves_should_roll_high_waves_when_current_is_dead_ahead
+test SeaWaves_should_roll_beam_waves_when_current_is_90_degrees_off_the_bow
+test SeaWaves_should_give_chance_0_01_when_wave_20_and_wr_10
+test SeaWaves_should_give_zero_chance_when_aide_has_breakwater
+test SeaWaves_should_halve_chance_when_figurehead_has_disaster_protection
+test SeaWaves_should_stop_ship_and_cut_max_durability_by_1_when_high_waves_hit
+test SeaWaves_should_not_wash_crew_away_when_sea_wave_is_13
+test SeaWaves_should_wash_crew_away_when_sea_wave_is_14_and_beam_waves_hit
+test SeaWaves_should_use_filled_wave_4_when_sea_is_baltic_sea
+open Is a high-sea area in UWO a wave threshold, a fixed list of seas, or something else?
+open UWO hazard rates are unknown; the chance formula is a Sailing Era choice to tune in play tests.
+open Sail damage and leaking in storms belong to step 6 (weather and storms).
