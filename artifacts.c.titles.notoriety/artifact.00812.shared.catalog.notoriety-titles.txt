@@ -27,6 +27,7 @@ rule Sailing Era choice (best shot): Invador raises the plunder rate against sea
 rule Sailing Era choice (best shot): a pirate (Notoriety 1000 or more) shows a red name, a Wanted pirate also shows WANTED, and a bounty hunter (Honor 1000 or more) shows a blue name.
 rule Sailing Era choice (best shot): all five pirate titles become selectable together when the captain's Notoriety reaches 1000, and all five bounty hunter titles when Honor reaches 1000; the captain picks one, and its rank follows the current score.
 rule Sailing Era choice (best shot): Invador raises the chance to plunder cargo or items from NPC pirate fleets at sea by 10%, 20% and 30% of the base chance at rank 1, 2 and 3; Pacifista does the same for bounty hunters.
+rule Sailing Era choice: the Invador and Pacifista plunder bonus applies only against NPC pirate fleets, never against merchant, navy or other NPC fleets, so captains who seize cargo from NPC traders gain nothing by turning pirate for this title (design intent stated by the project owner 2026-12-10).
 data Title records = artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.english-client.txt
 data JP wiki rows = artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.jp-wiki.txt
 data Nickname word codes = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-prefix.txt | artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-suffix.txt
@@ -56,6 +57,7 @@ test NotorietyTitles_should_offer_all_five_pirate_titles_when_notoriety_is_1000
 test NotorietyTitles_should_raise_npc_pirate_plunder_chance_by_10_percent_when_invador_is_rank_1
 test NotorietyTitles_should_raise_npc_pirate_plunder_chance_by_30_percent_when_invador_is_rank_3
 test NotorietyTitles_should_not_raise_plunder_chance_when_target_is_a_player
+test NotorietyTitles_should_not_raise_plunder_chance_when_target_is_npc_merchant_fleet
 open What score or deed raised a notoriety title from rank 1 to 2 to 3 in UWO (Infamy, Valor, PvP wins), and what was needed to hold one at all?
 open What were the effect sizes per rank (speed, turn penalty, gain rate, plunder rate, lock duration, water change rate)?
 open Is Invador's effect the plunder rate (US client) or a Notoriety gain rate (Ivyro US)?
