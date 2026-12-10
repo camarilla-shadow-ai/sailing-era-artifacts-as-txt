@@ -20,6 +20,13 @@ fact Ivyro US gives Grande the conditions: hold Desafiante, defeat every Grande 
 fact A US player tested International Chef at Cooking R5 with Sophia R2 after quest Disappearance of Something Existed Before. [7]
 fact The Korean nojoy title table holds 99 records with name, description, requirements and effect fields; 97 match US titles 1 to 91 and pirate or bounty hunter titles; Linguist Meister and STEAM Explorer have no row. [8]
 fact The Ivyro US title equipment list (capture 2022-12-24) gives titles 1 to 90 the Ivyro IDs 88880501 to 88880590 (client ID + 88880500) with the client texts and no conditions; 91 The All-Knowing Voyager is absent. [9]
+fact The JP chrono quest page says each completed chrono quest grants the Keeper of Time (Adept of Ages) title of that quest era, 16 eras from 14th century to 18th century P.3 at Gran Atlas launch. [10]
+fact The JP chrono quest page says a captain holds at most 2 era titles; a third replaces the unused one, or the oldest when none is in use, without confirmation (recorded there as an unpatched bug). [10]
+fact The JP chrono quest page lists the era title benefits: era-limited trade goods, items and recipes, the Ganadors of that era, and astronomy discoveries without a map. [10]
+fact The JP Ganador list requires the Keeper of Time title of the epoch to challenge an era Ganador. [12]
+fact The JP Meister page gives the Meister benefits in towns only: automatic production, production success rate +5%, production Vigour cost -20%; a Meister can auto-produce without apprentices. [11]
+fact The JP Meister page gives an apprentice near the Meister automatic production in town and production one rank above the skill rank, never above 15. [11]
+fact The JP Meister page says Linguistics cannot reach rank 15, so Linguist Meister cannot be earned; the skill rank owner records Linguistics with a maximum of 10. [11] [13]
 rule Each title companion holds the US client name and text, every effect and condition found with its source, who it applies to, and a Trade link line for each trade or bank owner its condition or effect touches.
 rule A title effect applies only while the title is selected and its keep conditions hold (for example the Legendary Tycoon deposit); it returns as soon as they hold again.
 rule The trade owner named in a Trade link line implements the effect; the title only switches it on.
@@ -37,6 +44,11 @@ rule Sailing Era choice: Deepseeker is earned when floor 10 of an endless dungeo
 rule Sailing Era choice: World Class Adventurer, Fortune Maker and Veteran Admiral need level 80 and fame 360,000 in their career, plus 2,000 discoveries, or 800 million deposit and 40,000 contribution with the four East Asia nations, or 100 upper-tier Ganador wins; World Traverser, Legendary Tycoon and Battle-scarred Hero need level 87, fame 370,000 and the lower title.
 rule Sailing Era choice: STEAM Explorer (a store launch promotion, later removed in UWO) is not offered.
 rule Sailing Era choice: a title whose effect has no owner yet (Solar Barge use, steamship fuel) is offered only when that owner exists and its tests pass.
+rule Completing a chrono quest grants the Adept of Ages title of that quest era; every era title earned is kept.
+rule Sailing Era choice: no limit of 2 era titles and no silent replacement; the JP limit and its overwrite bug are not reproduced.
+rule Sailing Era choice: a chrono quest can be started without holding any era title, as the project owner recalls for some UWO chrono quests (unverified); an era Ganador still needs the era title.
+rule A selected Meister title gives in towns only: automatic production, production success rate +5%, production Vigour cost -20%; an apprentice near the Meister gets automatic production and +1 production rank, never above 15.
+rule Sailing Era choice: Linguist Meister is earned by learning every language skill, as the project owner recalls (unverified); the JP rule (Linguistics R15) is impossible with a Linguistics maximum of 10.
 data Title files = artifacts.c.titles/artifact.00810.shared.catalog.titles.resource-index.txt
 data JP rows placed outside this catalog (2026-12-10) = Keeper of Time is the Adept of Ages family row (added to the 24 Adept of Ages files) | 10 pirate and bounty hunter rows: artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.jp-wiki.txt | 34 nickname unlock rows: artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.jp-wiki-titles.txt
 data Equip and switch titles = artifacts.c.titles/artifact.00248.server.progression.equip-title.txt
@@ -58,6 +70,10 @@ ref [6] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=88880587.txt |
 ref [7] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=88880590.txt | Ivyro US International Chef, capture 2022-12-16, comments 2022-12-06 and 2022-12-09
 ref [8] artifacts.c.titles/artifact.00810.shared.catalog.titles.nojoy.txt | Korean nojoy title table, 99 records, requirements and effect fields
 ref [9] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=38.id=172.txt | Ivyro US title list id=172 chp=38, capture 2022-12-24, 90 entries
+ref [10] resources.jp/wiki/Quest__ChronoQuest.txt | JP wiki Quest/ChronoQuest, snapshot 2026-11-26, section Chrono Quest, What is it
+ref [11] resources.jp/wiki/Meister.txt | JP wiki Meister, snapshot 2026-11-26, sections Master System, Master Benefits, Apprentice Benefits, Notes
+ref [12] resources.jp/wiki/Ganador__List.txt | JP wiki Ganador/List, snapshot 2026-11-26, line 112 requirement
+ref [13] artifacts.c.skills/artifact.00701.server.progression.skill-rank-cap.txt | skill maximum rank fact, Linguistics 10
 test TitleCatalog_should_list_91_titles_when_us_client_table_is_loaded
 test TitleEffect_should_raise_haggle_cap_to_30_percent_when_legendary_tycoon_is_selected
 test TitleEffect_should_suspend_legendary_tycoon_when_deposit_falls_below_800_million
@@ -89,10 +105,21 @@ test TitleStatus_should_remove_student_when_all_three_courses_are_complete
 test TitleStatus_should_suspend_superior_company_membership_when_captain_leaves_company
 test TitleStatus_should_suspend_honorary_mayor_when_office_is_lost
 test TitleCatalog_should_hide_steam_explorer_when_titles_are_listed
+test TitleCondition_should_grant_15th_century_p1_adept_when_its_chrono_quest_is_reported
+test TitleCondition_should_keep_all_era_titles_when_a_third_chrono_quest_is_reported
+test ChronoQuest_should_accept_order_when_captain_holds_no_era_title
+test TitleEffect_should_raise_production_success_by_5_percent_when_meister_produces_in_town
+test TitleEffect_should_not_raise_production_success_when_meister_produces_at_sea
+test TitleEffect_should_cut_production_vigour_cost_by_20_percent_when_meister_produces_in_town
+test TitleEffect_should_cap_apprentice_production_rank_at_15_when_skill_rank_is_15
+test TitleCondition_should_refuse_linguist_meister_when_one_language_skill_is_missing
+test TitleCondition_should_grant_linguist_meister_when_every_language_skill_is_learned
 open Is the JP Legendary Tycoon bonus (machine translated as a dodge rate) a translation error for the haggling bonus?
-open Ivyro US shows only titles 0 to 27; which US source gives conditions for the Adept of Ages titles beyond 14th century (each era quest), Linguist Meister, Ruler of the Sea and The All-Knowing Voyager?
 open Marechal: 50 or 100 Battle Campaign wins on the US service?
 open Adept: base Alchemy R13 (three US reports) or R15 (one US report)?
 open The nojoy requirement and effect texts are poor machine translations; which numbers (Cultural Contributor 3, Fortune Maker 36 and 8) are 30,000, 360,000 and 800 million?
 open Which owner will run the Solar Barge (Master of Ancient Technologies) and steamship fuel use (Master of Steam)?
 open Is Fortune Maker, like Legendary Tycoon, suspended when the deposit falls below 800 million?
+open Which chrono quest grants each Adept of Ages era (15th century P.4 to 18th century P.5, 19th century, B.C., Mythical Era), and which chrono quests could be started without an era title?
+open Linguist Meister: what did the US service require (every language skill, Linguistics rank, or never obtainable)?
+open Ruler of the Sea and The All-Knowing Voyager: what conditions did the US service use? Only nojoy KR gives a garbled requirement.
