@@ -1,7 +1,7 @@
 title Sea currents: direction and strength per sea
 status undone
 depends shared.catalog.sea-areas, server.world.seasonal-wind
-identity 00043 server.voyage.sea-current
+identity 00045 server.voyage.sea-current
 term Sea current = a steady drift of the water in a sea area, with a direction (toward) and a strength
 term Current strength = the KR sea current value of the sea (1 to 30)
 fact The official voyage FAQ names current magnitude and direction among the factors of sailing speed. [1]
@@ -13,10 +13,10 @@ rule Each sea area has one current: direction and strength from the current-by-s
 rule The current moves every ship in the sea by its drift vector once per server tick, on top of its through-water speed (00373); an anchored ship drifts too unless it is in port.
 rule Sailing Era choice: drift speed in chart units per second = current strength / 200.
 rule Sailing Era choice: current directions follow the real-world surface currents (Gulf Stream, Kuroshio, Canary, Benguela, Humboldt, Antarctic Circumpolar, monsoon currents and others) named on each row.
-rule Sailing Era choice: monsoon seas reverse the current with the season (00381) at the same nine-hour boundary as the wind.
+rule Sailing Era choice: monsoon seas reverse the current with the season (00044) at the same nine-hour boundary as the wind.
 rule The angle between current and course selects the wave hazard (00042): within 45 degrees of dead ahead High Waves, 45 to 135 degrees Beam Waves, none from astern.
 rule The five seas with no KR value use the Sailing Era strengths recorded in 00042.
-data Current by sea = artifacts.f.seas/artifact.00043.server.voyage.sea-current.current-by-sea.txt
+data Current by sea = artifacts.f.seas/artifact.00045.server.voyage.sea-current.current-by-sea.txt
 data Drift example = Bermuda, Open Sea strength 12: 0.06 chart units per second toward NE
 data Linked owners = artifacts.e.ships/artifact.00373.server.ship.performance-profile.txt | artifacts.f.seas/artifact.00042.server.voyage.sea-waves.txt
 ref [1] https://www.gamecity.ne.jp/dol/hangame/static/support/faq09.htm | Voyage FAQ, sail performance and ship speed

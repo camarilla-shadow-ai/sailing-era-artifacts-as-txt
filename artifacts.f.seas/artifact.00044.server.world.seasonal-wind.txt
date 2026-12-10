@@ -1,7 +1,7 @@
 title Seasonal wind
 status undone
 depends server.voyage.sailing-leg, shared.catalog.sea-areas
-identity 00381 server.world.seasonal-wind
+identity 00044 server.world.seasonal-wind
 term Season = northern summer or northern winter; the southern hemisphere has the opposite season
 term Wind direction = the compass point the wind blows from (8 points)
 term Wind strength = 0 to 1, the multiplier used by the performance profile (00373)
@@ -18,7 +18,7 @@ rule Sailing Era choice: where UWO gives no direction, the wind follows the real
 rule Sailing Era choice: within one season a sea's wind may vary by up to 1 compass point and 0.1 strength every 10 in-game minutes, never leaving the table's point by more than that.
 rule The performance profile (00373) reads the wind direction and strength of the flagship's sea area.
 rule Cannon accuracy in combat uses the wind relative to the firing ship (combat owner); this owner only supplies the wind.
-data Wind by sea = artifacts.f.seas/artifact.00381.server.world.seasonal-wind.wind-by-sea.txt
+data Wind by sea = artifacts.f.seas/artifact.00044.server.world.seasonal-wind.wind-by-sea.txt
 data Latitude derivation (Sailing Era) = latitude = 2 x atan(exp((4736 - y) / 2000)) - 90 degrees, a Mercator fit of KR boundary y to Lisbon, North Sea, Laptev Sea and Cape of Good Hope
 data Season test value = epoch + 0 h: northern summer | epoch + 9 h: northern winter | epoch + 18 h: northern summer
 ref [1] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, section Seasons & Wind Directions (#e4adfb56)
