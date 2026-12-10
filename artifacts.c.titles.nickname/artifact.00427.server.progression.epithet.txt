@@ -20,6 +20,7 @@ rule An unlock group is earned once by its deed and is kept after the deed's sta
 rule The chosen nickname is saved with the captain and shown in character information and over the captain's head.
 rule Sailing Era choice: Nickname Issuing Documents are earned in play (quest or event reward), never sold.
 rule Sailing Era choice: we write our own nickname words; the client words stay as evidence and as the count of words per group.
+rule Sailing Era choice (best shot): code 0800000800 (Bewitching / The Magician) unlocks with every discovery of the mystery and legend category, and code 0800001000 (Omniscient / Philosopher) when every other group 08 category is complete.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data First words = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-prefix.txt
 data Second words = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-suffix.txt
@@ -40,6 +41,7 @@ test Epithet_should_allow_words_from_two_groups_when_both_are_earned
 test Epithet_should_refuse_word_when_its_group_is_not_earned
 test Epithet_should_keep_group_when_pirate_status_ends
 test Epithet_should_unlock_plant_group_when_last_plant_discovery_is_found
+test Epithet_should_unlock_omniscient_philosopher_when_all_discovery_categories_are_complete
 open Which discovery categories, if any, unlock the last two group 08 codes (Bewitching / The Magician, Omniscient / Philosopher)?
 open Are the five provisional group matches in the unlock group file right (0608 Trendsetter, 0620 Honorary Mayor, 0600000001 Document No.5, 0701 Ancient Egypt, 0704 Study of Numbers)?
 open Did the US edition have all 82 groups, and when did each go live there?

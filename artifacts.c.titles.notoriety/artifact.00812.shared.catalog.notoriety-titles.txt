@@ -21,8 +21,10 @@ fact Ivyro US player reports say Cranio Espada needs notoriety 10,000 and keeps 
 rule A captain can hold a pirate title only while marked as a pirate and a bounty hunter title only while marked as a bounty hunter (notoriety 00367).
 rule A notoriety title has ranks 1, 2 and 3; each rank unlocks its three first words and three second words for the nickname (00427) and raises the title effect.
 rule The effect applies only in the battle kind its text names and only while the title is selected (00248).
-rule Sailing Era choice: until the open below is decided, rank 1, 2 and 3 are reached at pirate Notoriety or bounty hunter Honor of 1000, 3000 and 6000, and a rank is lost when the score falls below it.
+rule Sailing Era choice (best shot): rank 1, 2 and 3 are reached at pirate Notoriety or bounty hunter Honor of 1000, 4000 and 8000 (the JP decay bands and the nojoy Pacifista 8000), and a rank is lost when the score falls below it.
 rule Sailing Era choice: nickname words already claimed stay with the captain after the rank is lost, as the JP wiki says for nicknames that are not time-limited.
+rule Sailing Era choice (best shot): Invador raises the plunder rate against sea pirates, as the US client text says; the Ivyro wording (Notoriety gain) is not used.
+rule Sailing Era choice (best shot): a pirate (Notoriety 1000 or more) shows a red name, a Wanted pirate also shows WANTED, and a bounty hunter (Honor 1000 or more) shows a blue name.
 data Title records = artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.english-client.txt
 data JP wiki rows = artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.jp-wiki.txt
 data Nickname word codes = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-prefix.txt | artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-suffix.txt
@@ -40,11 +42,13 @@ test NotorietyTitles_should_list_5_pirate_and_5_bounty_hunter_titles_when_table_
 test NotorietyTitles_should_refuse_pirate_title_when_captain_is_not_a_pirate
 test NotorietyTitles_should_stay_unranked_when_notoriety_is_999
 test NotorietyTitles_should_reach_rank_1_when_notoriety_is_1000
-test NotorietyTitles_should_stay_rank_2_when_notoriety_is_5999
-test NotorietyTitles_should_reach_rank_3_when_notoriety_is_6000
+test NotorietyTitles_should_stay_rank_2_when_notoriety_is_7999
+test NotorietyTitles_should_reach_rank_3_when_notoriety_is_8000
 test NotorietyTitles_should_apply_toradore_speed_only_when_battle_is_against_bounty_hunter
 test NotorietyTitles_should_unlock_great_creepy_dark_when_toradore_reaches_rank_1
 test NotorietyTitles_should_keep_claimed_nickname_when_rank_is_lost
+test NotorietyTitles_should_show_blue_name_when_honor_reaches_1000
+test NotorietyTitles_should_show_red_name_when_notoriety_reaches_1000
 open What score or deed raised a notoriety title from rank 1 to 2 to 3 in UWO (Infamy, Valor, PvP wins), and what was needed to hold one at all?
 open What were the effect sizes per rank (speed, turn penalty, gain rate, plunder rate, lock duration, water change rate)?
 open Is Invador's effect the plunder rate (US client) or a Notoriety gain rate (Ivyro US)?
