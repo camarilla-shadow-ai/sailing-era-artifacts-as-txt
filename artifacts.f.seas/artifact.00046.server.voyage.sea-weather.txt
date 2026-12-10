@@ -1,0 +1,39 @@
+title Sea weather: climate, storms and blizzards per sea
+status undone
+depends shared.catalog.sea-areas, server.world.seasonal-wind
+identity 00046 server.voyage.sea-weather
+term Weather = the current sky state of a sea area: clear, cloudy, rain, snow, storm or blizzard
+term Storm = a sea-wide event that makes sailing very hard for ships with wave resistance below 11
+term Blizzard = the winter form of a storm in seas near the poles; same effects, and sails freeze
+term Hot sea = a sea within 25 degrees of the equator (Sailing Era term)
+fact The JP hazard page says storm frequency varies by sea area, storms seem to move to adjacent seas, and a storm lasts about 2 in-game days and ends by itself. [1]
+fact The JP hazard page says blizzards occur instead of storms in seas near the North and South Poles (the Baltic Sea and various sea basins), with the same effects plus frozen sails. [1]
+fact The JP map page says high-latitude seas have snow instead of rain in winter and blizzards instead of storms. [2]
+fact The JP hazard page says food spoils when it rains, more often in hot seas, especially around Africa near the equator. [1]
+fact The JP weather discovery page lists sea phenomena that need a weather state (clear or cloudy), a time of day and sometimes a season, for example Supercell in South Caribbean Sea when cloudy in daytime. [3]
+fact No local source gives the storm frequency of any sea. [1] [2]
+rule Each sea area keeps one weather state for the whole sea; storm and blizzard are sea-wide.
+rule Sailing Era choice: once per in-game day each sea rolls its storm chance for the current season from the weather-by-sea table; a storm lasts 2 in-game days.
+rule Sailing Era choice: when a storm ends it moves to one neighbour sea (00040) with chance 30%, otherwise it dissipates.
+rule A blizzard sea has a blizzard instead of a storm, and snow instead of rain, in its own winter (northern winter for northern seas, northern summer for southern seas).
+rule Sailing Era choice: without a storm the weather changes every 2 in-game hours among clear 60%, cloudy 25% and rain 15% (snow instead of rain in a blizzard sea's winter).
+rule Sailing Era choice: storm frequency follows real-world climate: hurricane, typhoon and cyclone seas in their season, the Southern Ocean and the northern storm track in winter, enclosed seas mostly calm.
+rule Rain in a hot sea doubles the food spoiling chance of the crew hazard owner.
+rule The storm effects on ships belong to storm response (00233).
+data Weather by sea = artifacts.f.seas/artifact.00046.server.voyage.sea-weather.weather-by-sea.txt
+data Coverage = 126 seas | 44 blizzard seas (Baltic Sea, latitude 60 north or more, latitude 45 south or more) | latitude from 00044
+data Linked owners = artifacts.f.sailing/artifact.00233.server.voyage.storm-response.txt | artifacts.f.seas/artifact.00042.server.voyage.sea-waves.txt
+ref [1] resources.jp/wiki/Unusual.txt | JP wiki Unusual, snapshot 2026-11-26, rows Storm, Blizzard, Food spoils
+ref [2] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, section Seasons & Wind Directions (#e4adfb56)
+ref [3] resources.jp/wiki/Discovery__Weather.txt | JP wiki Discovery/Weather, snapshot 2026-11-26, Discoveries at Sea table
+test SeaWeather_should_start_storm_when_roll_is_below_8_percent_and_sea_is_eastern_east_asia_in_summer
+test SeaWeather_should_not_start_storm_when_roll_is_8_percent_and_sea_is_eastern_east_asia_in_summer
+test SeaWeather_should_end_storm_when_two_in_game_days_have_passed
+test SeaWeather_should_move_storm_to_a_neighbour_when_move_roll_is_below_30_percent
+test SeaWeather_should_raise_blizzard_when_baltic_sea_storm_starts_in_northern_winter
+test SeaWeather_should_raise_storm_not_blizzard_when_baltic_sea_storm_starts_in_northern_summer
+test SeaWeather_should_raise_blizzard_when_chile_sea_basin_storm_starts_in_northern_summer
+test SeaWeather_should_double_food_spoiling_when_it_rains_in_a_hot_sea
+open What is the UWO storm frequency of each sea, and does it depend on season?
+open Which exact seas does UWO treat as blizzard seas beyond the Baltic Sea?
+open Does UWO have fog or calm weather states at sea?

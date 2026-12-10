@@ -1,11 +1,37 @@
 title Storm response
 status undone
-depends server.voyage.sailing-leg
+depends server.voyage.sailing-leg, server.voyage.sea-weather
 identity 00233 server.voyage.storm-response
+term Stormproof = a ship with wave resistance 11 or more
 fact The sailing conditions table lists both storms and blizzards. [1]
-rule Apply the region's server weather window to ships within it. A captain can shorten sail to reduce the configured storm damage. Disable ordinary route assistance during severe weather. On leaving the window remove only weather modifiers.
+fact In a storm, sailing is very hard except for ships and NPCs with wave resistance 11 or more; combat is ended at once with the outcome at that moment. [2]
+fact In a storm Sail Handling is disabled, following is disabled unless the followed ship has wave resistance 11 or more, and fishing fails. [2]
+fact In a storm the wind pushes the course, sometimes faster than normal sailing; anchored ships drift; the rudder does not work; none of these apply with wave resistance 11 or more. [2]
+fact In a storm hull durability falls continuously, more with sails not furled; crew may be washed away; fatigue rises fast; cargo may shift; galley-type ships lose much crew and cargo. [2]
+fact Higher waves raise and higher wave resistance lowers storm damage; with wave resistance 11 or more the other effects are much reduced. [2]
+fact A small amount of adventure experience is gained every 10 seconds of storm damage, more with sails not furled. [2]
+fact A blizzard has the same effects and sails freeze. [2]
+fact The EN fandom disasters page says wave resistance 11 or more lets a ship sail in a storm, even faster, but damage still happens and sails may rip. [3]
+rule Apply the sea weather (00046) to every ship in the storming sea; on leaving the sea or when the storm ends remove only storm modifiers.
+rule A ship with wave resistance below 11 in a storm: rudder and Sail Handling disabled, course pushed by the wind, drift while anchored, following disabled.
+rule A stormproof ship keeps control and may follow a stormproof ship; it takes a quarter of the storm damage.
+rule Storm damage every 10 seconds: hull durability -1 with sails furled, -3 with sails set (Sailing Era choice), multiplied by (1 + max(0, sea wave - wave resistance) / 10); each tick 2% chance to lose 1 to 3% of crew and 2% chance of cargo shift.
+rule Galley-type ships take double crew and cargo loss.
+rule Combat in a storming sea ends at once with the current outcome; fishing fails; fatigue rises at double rate.
+rule Each storm damage tick gives 1 adventure experience, 2 with sails set (Sailing Era choice).
+rule A blizzard applies the same rules; with sails set each tick has a 10% chance of a frozen sail that halves sail power until the blizzard ends (Sailing Era choice).
 data Evidence 1 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #m9b571e5 storms and blizzards
+data Linked owners = artifacts.f.seas/artifact.00046.server.voyage.sea-weather.txt | artifacts.f.seas/artifact.00042.server.voyage.sea-waves.txt
 ref [1] artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5 storms and blizzards
+ref [2] resources.jp/wiki/Unusual.txt | JP wiki Unusual, snapshot 2026-11-26, rows Storm and Blizzard
+ref [3] resources.fandom/pages/Disasters.txt | EN fandom Disasters, revision 116348 (2021-11-30), section Storms
 test StormResponse_should_reduce_damage_when_sails_are_furled
 test StormResponse_should_restore_route_controls_when_storm_passes
 test StormResponse_should_leave_remote_region_clear_when_storm_is_local
+test StormResponse_should_disable_rudder_when_wave_resistance_is_10
+test StormResponse_should_keep_rudder_when_wave_resistance_is_11
+test StormResponse_should_end_combat_when_storm_starts_in_the_sea
+test StormResponse_should_allow_following_when_both_ships_have_wave_resistance_11
+test StormResponse_should_double_crew_loss_when_ship_is_a_galley
+test StormResponse_should_freeze_sail_when_blizzard_roll_hits_with_sails_set
+open UWO storm damage amounts per tick are unknown; the values here are Sailing Era choices to tune.
