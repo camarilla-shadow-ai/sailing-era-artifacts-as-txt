@@ -1,0 +1,73 @@
+TASK | SEAS: AREAS, SECURITY, WIND, CURRENTS, WEATHER AND STORMS
+
+Goal
+Every sea area has its native IDs, region and group, neighbours, security level, wind, current and weather, each with
+its source and the owner that uses it. English edition first; JP and KR stay as Conflict lines. Unsure: the fairer, more
+player-friendly option, written as "rule Sailing Era choice ...", and the open stays. Pirating (notoriety, Wanted, own
+nation versus enemies, pirate quests and events) builds on this and comes after, as its own task.
+
+State at start (2026-12-10)
+- artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.txt: one owner mixing sea areas and landing sites;
+  companions: ocean (US client, 130 records), sea.nojoy (KR, 127, with boundary, wave, seacurrent, max speed increase,
+  gatherables), field.nojoy, about 250 landing-site files from the English wiki.
+- artifacts.b.world: 00366 sea-security (1 fact), 00381 seasonal-wind, 00108 sea-boundary.
+- artifacts.f.sailing: 00233 storm-response (reaction only), 00023 sailing-leg, 00024 ship-day.
+- artifacts.f.voyage-conditions: 00460 voyage-conditions (44 hazard rows).
+- No owner for ocean currents or for where and when weather and storms happen.
+
+Sources (all local, git-ignored)
+US family:
+- Client tables: ocean (130), ocean_group (26), region (32), overland_effect, voyage_log, regional_fleet_event.
+- klankamakazee sea-areas.txt: 128 areas, site map polygons, style S 0 (111) or 2 (17), charting locations.
+- English wiki pages: storms, weather discoveries, sea names, quest pages naming dangerous seas.
+- WalkerPedia formulas: sea speed-up by cargo and wave resistance.
+Japanese family:
+- resources.jp/wiki: Discovery/Weather, EnemyShip/SeaArea/*, Status (safe and lawless seas, notoriety), Unusual.
+Korean family:
+- resources.general/nojoy/sea.txt: 127 seas with boundary, wave, seacurrent and max speed increase.
+Client data:
+- resources.uwo-extracted/world (coordinates, area pairs, ocean grids oc000 oc100), terrain tiles.
+
+Findings before building (2026-12-10, research pass)
+- Sea list: the US client ocean table (130 seas, 26 groups) is the master list.
+  klankamakazee matches 126 by name (missing Greenland Sea, Western and Eastern Barents Sea, Baffin Island Open Sea);
+  it has the Northern Sea Route seas (Fram Strait to Chukchi Sea, Bering, Canada); 114 seas have charting points.
+  nojoy KR matches 115 (109 by boundary box holding the klankamakazee charting points, the rest by name); 15 nojoy rows
+  still need a name match (Southern Caribbean, Gold Coast, Britain north and south, Caroline, Melanesia, Samoa, Pacific
+  basins, Lofoten, Norway Basin, Mesopotamia, Bay of Baffin, Strange Sea); Fram Strait boxed to "Franz Josef Strait" (check).
+- Sea speed-up (sea zone bonus): each sea has a maximum speed-up % (nojoy "max speed increase", e.g. 20% or 30%).
+  WalkerPedia tab 66 and 72: speed-up = max rate x (1 - cargo / (capacity + wave resistance x 50)) + items + Oxford
+  skills (Speed Up 1 to 4 = +1, +3, +6, +10); the ship info shows about 0.49 less. JP Status: set per sea area, lowered by
+  cargo, the loss reduced by wave resistance; item boosts do not work while following.
+- Wave resistance: JP Status: 11 or more lets a ship sail in storms; lowers high-wave occurrence and damage; reduces the
+  cargo penalty on speed-up. WalkerPedia: wave gives no acceleration and no combat bonus; +11 is stormproof.
+- Waves and currents: nojoy gives each sea a wave value and a sea current value (e.g. Hudson Strait 7 and 7);
+  current direction is not in local sources.
+- Wind: fore-and-aft sails keep speed against the wind, square sails gain with it, rowing ignores it (JP Status);
+  seasons reverse every 9 real hours (00381). WalkerPedia: fair wind +20% and head wind +10% cannon accuracy.
+- Existing owners that hold sea rules: 00373 ship performance profile (a Sailing Era speed curve that does not yet use
+  the sea speed-up formula), 00023 sailing leg, 00456 wave impact, 00233 storm response, 00460 voyage conditions,
+  00366 sea security, 00381 seasonal wind, 00108 sea boundary, 00301 sea chart (landing sites).
+- Charting: 00726 Mercator commissions chart sea regions in a fixed order; 00114 survey; klankamakazee charting points
+  per sea belong to them.
+
+Steps (each ends with check 0 problems and a commit; design questions settled with the project owner first)
+1. Sea areas: new topic artifacts.f.seas; owner for the sea area catalog; one companion per client sea with US ID,
+   group, klankamakazee ID and charting points, nojoy ID, boundary, wave, current, max speed-up, neighbours; 00301 keeps
+   landing sites.
+2. Sea speed-up: owner for the per-sea bonus, cargo and wave resistance formula, items and skills; reconcile 00373.
+3. Waves and wave resistance: wave level per sea, high waves, storm threshold 11, damage; link 00456 and 00373.
+4. Wind: move 00381 into artifacts.f.seas; seasons, direction per sea, sail types; combat accuracy link.
+5. Currents: strength per sea (nojoy), direction (open), effect on speed.
+6. Weather and storms: where and when; storm needs wave resistance 11; link 00233 and 00460.
+7. Sea security: move 00366 into artifacts.f.seas; safe, dangerous, lawless per sea; what each allows. Pirating
+   (notoriety, Wanted, own nation versus enemies, pirate quests and events) follows as its own task.
+8. Charting: link 00726 and 00114 to the sea areas and their charting points.
+9. Close: Progress line here and in task.drain-by-group.txt, archive scripts with ARCHIVE.index lines,
+   move this file to resources.history/.
+
+Progress line here and in task.drain-by-group.txt, archive scripts with ARCHIVE.index lines,
+   move this file to resources.history/.
+
+Progress
+(one line per finished step: date, step, counts)
