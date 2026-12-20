@@ -3,9 +3,11 @@ status undone
 depends server.trade.market-quote, server.trade.purchase-skill-match, server.port.provision-hold, server.storage.unit-of-work, server.storage.command-receipt
 identity 00101 server.trade.settle-cargo
 fact Wheat and chickens have distinct trading classes in the Korean catalog. [1] [2]
-rule Settle a current local quote once per captain and order ID. For buys bound quantity by stock, base allowance plus matching skill bonus, money and free hold space. For sells require owned units. Move goods and ducats atomically at the quoted unit price. Reject the whole request on a stale quote, invalid count or failed bound.
+rule Settle a current local quote once per captain and order ID at that quote's exact quantity and integer unit price. Ordinary buys are limited by the captain's personal allowance, money and free hold space, not by a shared last-item counter. For sells require owned units. Move goods and ducats atomically. Reject the whole request on a stale quote, a changed quantity, an expired uncommitted quote or a failed bound. Return a committed receipt after expiry.
 data Evidence 1 = resources.general/nojoy/tradegoods.txt / tradegoods.id=2824, classification,category
 data Evidence 2 = resources.general/nojoy/tradegoods.txt / tradegoods.id=2613, classification,category
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / tradegoods.id=2824, classification,category
 ref [2] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / tradegoods.id=2613, classification,category
 test SettleCargo_should_debit_78_and_load_two_when_buying_two_wheat_at_39

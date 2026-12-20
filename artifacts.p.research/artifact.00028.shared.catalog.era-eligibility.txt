@@ -6,7 +6,7 @@ fact The English planner marks 2-mast Cog 50000003 as steam=false, with six days
 rule Retain raw catalog rows from all editions. Only admit a hull, recipe, discovery or quest to the playable catalog after its dependencies and era have been checked. Exclude Industrial Revolution gameplay and steam-powered ships from play. Include the Sea of Wonders routes under their own sailing and discovery prerequisites. An industrial port may still offer an independently verified ordinary service.
 rule Keep original Legacy themes, clues and rewards as reference for a future redesign. A dungeon entrance or historical artifact with an independent source remains eligible without Legacy progression.
 rule The quest adaptation scope includes every distinct source quest. For an era-incompatible or Legacy-dependent quest, preserve the original evidence and author a compatible Sailing Era version instead of silently dropping it. This does not admit steam ships or other excluded source mechanics unchanged; publication still requires reviewed dependencies and an explicit adaptation.
-rule Playable owned hulls require a published non-steam FS new-build route and earnable inputs. Exclude premium hull variants and paid ship power, including cash parts, stat boosts, extra slots, time skips and deeds, even through resale, exchange, reward or inheritance. Publish ordinary component sources and clearly identified Sailing Era procurement or port assignments. Only explicitly listed and fully obtainable FS builds enter play.
+rule Playable owned hulls require a published non-steam FS new-build route and earnable inputs. Historical cash or NC acquisition is provenance, not a runtime denial. Publish an adapted part only with reviewed effects, fitting, era eligibility and one concrete earnable route; until then publication scope is withheld. Steam, time skips and paid random draws stay withheld. Premium counterpart caps remain in force. Retired: excluding an adapted reward solely because the historical source was cash.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.general/source.03.02-resships.83947ee9ee10.txt / record 50000003, steam, days and levels
 data Evidence 2 = resources.fandom/pages/Explorer-Barca.txt / page.title=Explorer Barca, revision 108852
@@ -67,6 +67,8 @@ data Part artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.leg
 data Resource artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.legacy-information.txt = Legacy information (US client / legacy_information)
 data Resource artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.legacy-theme.txt = Legacy theme (US client / legacy_theme)
 data Resource artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.legacytheme.txt = Legacytheme (Nojoy / legacytheme)
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ships.ship-planner[1].txt | Ships (Ship planner / resships) / record 50000003, steam, days and levels
 ref [2] artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.txt | English wiki / Explorer Barca / page.title=Explorer Barca, revision 108852
 ref [3] artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.txt | English wiki / General Small Hull / page.title=General Small Hull, revision 69762
@@ -75,3 +77,6 @@ test EraEligibility_should_hold_steam_variant_when_it_shares_a_hull_name
 test EraEligibility_should_admit_ordinary_service_when_city_also_has_a_factory
 test EraEligibility_should_admit_fort_discovery_when_legacy_is_disabled
 test EraEligibility_should_exclude_cash_variant_when_it_accepts_ordinary_fs_parts
+test EraEligibility_should_withhold_part_when_earned_route_is_unauthored
+test EraEligibility_should_accept_part_when_reviewed_effects_and_earned_route_exist
+test EraEligibility_should_reject_steam_hull_when_historical_source_was_adapted

@@ -3,11 +3,28 @@ status undone
 depends server.chart.survey, server.world.overland-passage
 identity 00430 server.chart.land-survey
 fact Land surveys feature three-point observation using triangle area and searching for designated landmarks. [1]
+fact The JP Europe/Mediterranean land table lists West Candia's open order 1 required recognition as 296 acres. Inland Crete's open order 1 required recognition is 583 acres (provisional translation). [2] [3]
+fact The JP Africa/India land table lists Africa Southwest Coast's open order 1 required recognition as 160 acres. The JP Europe/Mediterranean land table lists Campania Region's open order 1 required recognition as 504 acres (provisional translation). [4] [5]
 rule Record three distinct points within the target land site and evaluate triangle area in the site frame. Require its designated landmark checks before publishing the completed map. Collinear points give zero survey area.
+rule West Candia's first required recognition passes at 296 acres and fails at 295 acres. Inland Crete's first required recognition passes at 583 acres and fails at 582 acres. Africa Southwest Coast's first required recognition passes at 160 acres and fails at 159 acres. Campania Region's first required recognition passes at 504 acres and fails at 503 acres. These figures are that landing point's row. They are not one acreage shared by every land region.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/WorldAtlas.txt / page.title=WorldAtlas, #n78f4787
 data Resource artifacts.j.quests-charting/artifact.00430.server.chart.land-survey.worldatlas-source-notes.txt = Japanese wiki / WorldAtlas
+data Resource artifacts.j.quests-charting/artifact.00430.server.chart.land-survey.first-order-recognition.txt = First-order recognition acreages from the JP land tables
 data Source index artifacts.j.quests-charting/artifact.00430.server.chart.land-survey.source-index.txt = Family rows in the shared bulk exports: 68 GVDB quests export rows
 ref [1] artifacts.j.quests-charting/artifact.00430.server.chart.land-survey.worldatlas-source-notes.txt | Japanese wiki / WorldAtlas / page.title=WorldAtlas, #n78f4787
+ref [2] resources.jp/wiki/WorldAtlas__LandExploration__EuropeMed.txt | JP GVO wiki WorldAtlas/LandExploration/EuropeMed, snapshot 2026-11-26, West Candia open order 1, line 494
+ref [3] resources.jp/wiki/WorldAtlas__LandExploration__EuropeMed.txt | JP GVO wiki WorldAtlas/LandExploration/EuropeMed, snapshot 2026-11-26, Inland Crete open order 1, line 503
+ref [4] resources.jp/wiki/WorldAtlas__LandExploration__AfricaIndia.txt | JP GVO wiki WorldAtlas/LandExploration/AfricaIndia, snapshot 2026-11-26, Africa Southwest Coast open order 1, line 65
+ref [5] resources.jp/wiki/WorldAtlas__LandExploration__EuropeMed.txt | JP GVO wiki WorldAtlas/LandExploration/EuropeMed, snapshot 2026-11-26, Campania Region open order 1, line 320
 test LandSurvey_should_reject_zero_area_when_points_are_collinear
 test LandSurvey_should_publish_map_when_area_and_landmarks_qualify
+test LandSurvey_should_reject_west_candia_when_recognition_is_295_acres
+test LandSurvey_should_accept_west_candia_when_recognition_is_296_acres
+test LandSurvey_should_reject_inland_crete_when_recognition_is_582_acres
+test LandSurvey_should_accept_inland_crete_when_recognition_is_583_acres
+test LandSurvey_should_reject_africa_southwest_coast_when_recognition_is_159_acres
+test LandSurvey_should_accept_africa_southwest_coast_when_recognition_is_160_acres
+test LandSurvey_should_reject_campania_region_when_recognition_is_503_acres
+test LandSurvey_should_accept_campania_region_when_recognition_is_504_acres
+open No source found for one acreage that every land region shares (searched: resources.uwo-client/english-tables/sea_survey_guide.txt, resources.uwo-client/english-tables/land_survey_goal.txt, resources.ivyro/text/dhodb.ivyro.net.eg.main.php.chp=2.id=85000045.txt, resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=99994420.txt, resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000066.txt, resources.jp/wiki/WorldAtlas__LandExploration.txt, resources.jp/wiki/WorldAtlas__LandExploration__EuropeMed.txt, resources.jp/wiki/WorldAtlas__LandExploration__AfricaIndia.txt, resources.jp/wiki/WorldAtlas__LandExploration__America.txt, resources.jp/wiki/WorldAtlas__LandExploration__AsiaPacific.txt, resources.uwo-decompiled/strings.tsv, resources.jp/wiki/Quest__Adventure__Chart.txt, resources.jp/wiki/WorldAtlas__log.txt, resources.jp/wiki/WorldAtlas__SeaExploration.txt, resources.jp/wiki/WorldAtlas.txt, resources.googledrive/docs/income-farming-mtts.txt, resources.googledrive/wayback/jellybean-guide-after-graduation.20201023.txt, resources.googledrive/docs/dungeon-guide.txt, resources.googledrive/docs/plunder-for-profit.txt, resources.googledrive/docs/storage-for-profit-port-finder.txt, resources.googledrive/blues-all-adventure-lists/sheet.30.recharts.txt).

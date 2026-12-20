@@ -8,11 +8,15 @@ rule SailingEra.Domain.Interfaces references Domain. SailingEra.BLL and SailingE
 rule SailingEra.Server composes BLL and DAL and uses Domain, Domain.Interfaces and Protocol. SailingEra.Client references only Protocol.
 rule SailingEra.Migrations.PostgreSQL is a separate executable for versioned SQL migrations. Server and Client are the game hosts.
 rule SailingEra.Tests.Unit tests rules and services in process. SailingEra.Tests.EndToEnd exercises running hosts. Production projects never reference test projects.
+rule Sailing Era choice: specification readiness is draft, blocked or ready. Publication scope is source-only, planned, enabled or withheld. Neither field changes status. Status stays undone until the named tests pass.
+rule Sailing Era choice: incidental trailing spaces are not values. A blank historical cell stays unknown, zero, not-applicable or a selected default, written as its own field.
 data Evidence 1 = GoldenRing.sln / sibling projects, domain library and named hosts
 data Evidence 2 = GoldenRing.Devices.Protocol.csproj / separate protocol project
 data Evidence 3 = GameServiceTests.cs / game rules and services exercised in process
 data Evidence 4 = GoldenRing.DAL.csproj / domain references, Dapper and Npgsql
 data Evidence 5 = GoldenRing.Migrations.PostgreSQL.csproj / migration executable and SQL files
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] map.txt | Source 1 / sibling projects, domain library and named hosts
 ref [2] map.txt | Source 2 / separate protocol project
 ref [3] map.txt | Source 3 / game rules and services exercised in process

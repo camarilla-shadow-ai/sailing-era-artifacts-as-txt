@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "AGENTS.md").is_file())
 CATALOGS = {
     31: "artifacts.e.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt",
     302: "artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt",
@@ -20,18 +20,47 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def section(owner, title):
-    parent = ROOT / CATALOGS[owner]
-    inline = False
-    def catalog_lines(path):
+def _include_label(path, root):
+    try:
+        return path.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return path.name
+
+
+def catalog_lines(path, active=None, done=None, root=None):
+    # active is the recursion stack. done is paths already finished.
+    # A path still on active is a cycle. A finished path is an alias and is not walked twice.
+    if active is None:
+        active = []
+    if done is None:
+        done = set()
+    if root is None:
+        root = ROOT
+    resolved = path.resolve()
+    if resolved in active:
+        chain = [_include_label(item, root) for item in active]
+        chain.append(_include_label(resolved, root))
+        raise ValueError("Include cycle: " + " -> ".join(chain))
+    if resolved in done:
+        return
+    active.append(resolved)
+    try:
         for row in path.read_text().splitlines():
             for prefix in ("data Resource index artifacts.", "data Resource artifacts."):
                 if row.startswith(prefix):
                     filename = row[row.index("artifacts."):].split(" = ", 1)[0]
-                    yield from catalog_lines(ROOT / filename)
+                    yield from catalog_lines(root / filename, active, done, root)
                     break
             else:
                 yield row
+    finally:
+        active.pop()
+        done.add(resolved)
+
+
+def section(owner, title):
+    parent = ROOT / CATALOGS[owner]
+    inline = False
     for line in catalog_lines(parent):
         if line.startswith("data Begin = "):
             inline = line[13:].split("  |  ")[0].startswith(title)
@@ -175,6 +204,9 @@ def verify_catalog():
             skill_ids.add(skill)
         elif tag == "Dedicated fitting" and field(cells, "Allowed") == "yes":
             require(number(cells, "Permits") > 0 and number(cells, "Shipbuilding rank") > 0, f"Invalid dedicated fit {skill}")
+            # Steam Engine stays in the evidence catalog and is withheld from live supply.
+            if skill == "2132":
+                continue
             require(all(p in parts and q > 0 for p, q in quantities(field(cells, "Parts")).items()), f"Missing dedicated part {skill}")
     for tag, cells in section(338, "Optional skill installations by ship"):
         if tag == "Skill fittings for":
@@ -190,6 +222,28 @@ def verify_catalog():
     require(returns == {(g, size) for g in range(1, 9) for size in ("small", "medium", "large")}, "Dismantling coverage")
     require((len(unlocked), len(ships), len(keys), len(parts), recipes) == (210, 263, 1503, 185, 1307) and len(brought) == 12, "Incomplete gameplay catalog")
     print(f"Verified {len(cities)} city records, {len(unlocked)} shipyards, {len(ships)} ships, {len(keys)} builds, {len(parts)} supplies, {len(brought)} reward-only parts and {recipes} skill recipes.")
+
+
+def CatalogTraversal_should_report_cycle_when_include_returns_to_active_ancestor():
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        (root / "artifacts.a.txt").write_text("data Resource artifacts.b.txt = child\n", encoding="utf-8")
+        (root / "artifacts.b.txt").write_text("data Resource artifacts.a.txt = parent\n", encoding="utf-8")
+        try:
+            list(catalog_lines(root / "artifacts.a.txt", root=root))
+        except ValueError as error:
+            message = str(error)
+        else:
+            raise AssertionError("include cycle was skipped")
+        require("Include cycle:" in message and "artifacts.a.txt" in message and "artifacts.b.txt" in message, message)
+        (root / "artifacts.p.txt").write_text(
+            "data Resource artifacts.s.txt = one\ndata Resource artifacts.s.txt = two\n",
+            encoding="utf-8",
+        )
+        (root / "artifacts.s.txt").write_text("data Row = shared\n", encoding="utf-8")
+        rows = list(catalog_lines(root / "artifacts.p.txt", root=root))
+        require(rows.count("data Row = shared") == 1, rows)
 
 
 if __name__ == "__main__":

@@ -25,7 +25,7 @@ fact The Alchemy table gives the Alchemy Pot recipe, rank 3, 4 / 3 / 2 / 1 for 1
 fact The Handicrafts table gives Leather Boots enhancement, rank 10, about two thirds of the success gain on failure: 10/15, 8/12, 6/9. [12]
 fact The Handicrafts and Casting tables (2016) note that boosts reached at most +5 and +4 then: job, equipment, aide and mentor. [12] [11]
 fact Management Technique gains only when a product greatly succeeds at sea on a moving ship with option or exclusive ship skills: recipe rank x (ship skills + 2) / (Management Technique rank + 3), three times that for an unstackable product, rounded down; quantity does not matter and a product far below the rank can give nothing. [14]
-rule A captain may produce a recipe only when the shown rank of its primary skill reaches the recipe rank and the shown rank of every required skill reaches its listed rank. One skill short rejects the craft and consumes nothing.
+rule A captain may produce a recipe only when the production gate rank of the primary skill reaches the recipe rank and the captain's own production gate rank meets every required skill except an explicit Shipbuilding requirement. That Shipbuilding requirement may use the highest shown Shipbuilding rank of the captain or an active fleet member in the same city, or the same sea-area instance at sea. The provider gains no proficiency. Outcome margin uses the captain's shown rank only. One skill short rejects the craft and consumes nothing.
 rule A recipe rank of 0 needs the skill learned, with no minimum rank.
 rule Boosts have no total limit of their own; only the shown rank limit of 20, or 21 after the epilogue, applies. Equipment, aide, job, refinement and other boosts add up, so a captain with real rank 3 and +12 in boosts makes rank 15 recipes.
 rule Only the primary skill gains production proficiency. No recipe trains a required skill: Shipbuilding gains only from building and upgrading ships, never from crafting. Management Technique is the one exception: it gains from great successes at sea by its own formula.
@@ -53,6 +53,8 @@ data Rank training contract = artifacts.c.skills/artifact.00332.server.progressi
 data Skill rank cap contract = artifacts.c.skills/artifact.00701.server.progression.skill-rank-cap.txt
 data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.vigor-cost.txt
 data Great success chance = artifacts.i.craft/artifact.00797.server.production.great-success-chance.txt
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] resources.jp/wiki/Skill.txt | snapshot 2026-11-26, How to Increase Skill Proficiency, lines 55-56 and 89-92
 ref [2] resources.jp/wiki/Skill__Product.txt | snapshot 2026-11-26, Overview, lines 20-22
 ref [3] resources.jp/wiki/Skill__List.txt | snapshot 2026-11-26, header notes, line 18

@@ -27,6 +27,7 @@ rule Availability: an NPC tied to a world-clock era, quest or colony state is pl
 rule Conflicting editions are kept: the file uses the JP skills and report kind and records the other edition on a Conflict line.
 rule Generic posts are placed in every port where a client marker records them. Ports named only by JP pages stay staged until a marker or review confirms them.
 rule Test records and wiki rows that describe recipes rather than people are excluded; the exclusions are listed below.
+rule A roster Position line that is prose points at the selected anchor. It is not itself the runtime transform.
 data Resource index artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.resource-index.txt = every roster file in alphabetical order with type and city
 data Counts = 142 named NPC files, 33 tavern maids, 7 monarchs, 41 generic posts, 1 source part
 data Part artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.town-residents.nojoy.txt = Town residents (Nojoy / citynpc)  |  214 records  |  moved from the port directory
@@ -34,6 +35,8 @@ data Excluded = KO citynpc 98765 City NPC Test, a test record
 data Excluded = English wiki Candia rows Cretan Clothes sewing and Cretan Headwear crafting are recipes; their teachers are the Candia craftsman and the Candia maiden files
 data Excluded = 56 JP mansion rows marked vacant house or event use; they are buildings without a resident
 data Court files = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.txt
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] resources.jp/wiki/Town__Lisbon.txt | JP wiki Town/Lisbon, snapshot 2026-11-26, section #z7a99358, lines 102 to 109
 ref [2] artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.admiral-dias.txt | Source EN wiki line, addnfo {{Forma|2+}}, English wiki revision 53931
 ref [3] artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.cardinal-tabera.txt | Source EN wiki line, addnfo {{Forma|82+}}

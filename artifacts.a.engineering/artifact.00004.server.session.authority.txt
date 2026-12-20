@@ -6,7 +6,18 @@ term session owner = the one server that validates commands and commits state fo
 rule Admit a player with a server-assigned player ID. Publish the updated roster in a session snapshot to all connected players.
 rule Validate player commands against the sending connection and current state. Apply an accepted command once per dispatch and publish the resulting state.
 rule Reject a command for another player or one invalid in the current state. Preserve the previous state.
+rule Sailing Era choice: an account ID and a captain ID are distinct immutable IDs. A connection ID never names a saved captain. One connection controls a captain. A new authenticated selection increments the connection generation and rejects commands from an older generation before mutation.
+rule Sailing Era choice: reconnect loads the existing captain. Creation never replaces a failed reconnect. Connection loss keeps the ship attackable for 60 simulated seconds outside a battle, and through settlement inside an ordinary world-sea battle, then persists it dormant. A mode owner may override that grace.
+rule Sailing Era choice: issue an opaque access token valid for 15 minutes and an opaque rotating refresh token valid for 30 days. Replay of an already-used refresh token revokes that token family and issues no second branch. These lifetimes are project defaults, not a recovered UWO session length.
+data Specification readiness = draft
+data Publication scope = planned
 test Session_should_assign_id_and_publish_roster_when_player_joins
 test Session_should_commit_and_publish_state_when_player_command_is_valid
 test Session_should_preserve_state_when_command_targets_another_player
 test Session_should_preserve_state_when_command_is_invalid_for_current_state
+test PlayerIdentity_should_restore_existing_captain_when_owner_reconnects
+test PlayerIdentity_should_reject_command_when_old_connection_generation_is_fenced
+test PlayerIdentity_should_reject_captain_when_authenticated_account_does_not_own_it
+test PlayerIdentity_should_revoke_family_when_used_refresh_token_is_replayed
+test PlayerIdentity_should_keep_ship_attackable_when_connection_is_lost_outside_battle
+open What were the UWO access-token and refresh-token lifetimes? Opened resources.jp/wiki/Account.txt. That file does not state a token lifetime.

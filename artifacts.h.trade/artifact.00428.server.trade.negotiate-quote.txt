@@ -12,7 +12,7 @@ fact Accounts rank raises the success rate and the effect; Sociability reduces t
 fact Skill texts: Accounting Support keeps a failed raise from affecting prices; Forced Negotiations guarantees success both ways; Skilled Price Negotiations gives advantageous lowering; Negotiation Techniques widens the raising range and cannot be shared with the fleet. [6]
 fact US players (Ivyro Sociability page, capture 2025-09-27) report that the cap is 20% reached in 2 or 3 haggles depending on Accounts rank, that the number of haggles depends on the nation's influence and possibly personal investment, and that Sociability raises the success chance. [7]
 fact The US title Legendary Tycoon raises the haggling cap to 30% for the holder and a nearby mentee; Negotiation Techniques adds 11%, for a total of 141% of the baseline. [8] [9]
-rule Keep the baseline, side, accepted negotiations and remaining attempts on one captain's quote. Apply the documented adjustments against baseline and round whole ducats down. Apply the failure rule below and check the quote version again at settlement.
+rule Keep the baseline, side, accepted negotiations and remaining attempts on one captain's quote. Apply the documented percent adjustments against the unrounded baseline. Do not round an intermediate ducat price. Retired: rounding whole ducats down inside negotiation. The market quote rounds the final unit once. Apply the failure rule below and check the quote version again at settlement.
 rule Sailing Era choice: each successful haggle changes the quote by INT((Accounts rank + 5) x 2 / 3) percent down when buying or INT((Accounts rank + 3) x 2 / 3) percent up when selling, added against the baseline, capped at 20% (30% with Legendary Tycoon, plus 11% raise with Negotiation Techniques).
 rule A captain may haggle 1 + INT(own nation influence in the port / 10) times per transaction, at most 11; a Renegotiation demand item resets the count once.
 rule Sailing Era choice: success chance is 50% + 3% per Accounts rank + 2% per Sociability rank, at most 95%; Forced Negotiations makes it 100%.
@@ -24,6 +24,8 @@ data Part artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant
 data Part artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant-skill-notes.source-notes.txt = Merchant skill notes (Source notes / resources.trade/source.kamurai.998e4fbe0443.txt)  |  984 records  |  1 through 984
 data Title touching this = Fortune Maker | artifacts.c.titles/artifact.00810.shared.catalog.titles.fortune-maker.txt
 data Title touching this = Legendary Tycoon | artifacts.c.titles/artifact.00810.shared.catalog.titles.legendary-tycoon.txt
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant-skills.source-notes.txt | Merchant skills (Source notes / kamurai.skill-skill-syounin.htm.998e4fbe0443.html) / CP932 merchant skills, Accounting, price negotiation examples and limit
 ref [2] artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant-skill-notes.source-notes.txt | Merchant skill notes (Source notes / resources.trade/source.kamurai.998e4fbe0443.txt) / Accounting section, byte-identical to whole-site CP932 copy
 ref [3] resources.jp/wiki/Skill__Merchant.txt | JP wiki Skill/Merchant, snapshot 2026-11-26, section Accounts #mskill-k (after 2006-08-30, rank table, influence table, messages)

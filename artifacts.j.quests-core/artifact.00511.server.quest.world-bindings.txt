@@ -15,10 +15,13 @@ rule Validate point and route anchors against the scene's walkable or navigable 
 rule Location objectives specify a point with radius or an explicit volume, allowed actions and entry conditions. Presence inside a region advances only an objective explicitly authored as arrival; a search, observation or delivery still requires its own server-verified action.
 rule Bind combat objectives to an encounter instance and declared eligible participants. Spawn the configured roster at its anchors once; ordinary enemies with the same display name do not satisfy that encounter by accident.
 rule If a required actor or encounter cannot be instantiated at runtime, retain progress, avoid resource consumption and expose a recoverable unavailability result. Do not silently substitute a different NPC, location or battle.
+rule Sailing Era choice: a published binding has a scene ID, an anchor in named units and frame, facing, an interaction radius, and a reachable approach. A prose interior position is art direction and does not publish the quest.
 data Actor lifecycle = Inactive; active; interaction eligible; retired. Persist quest progress and ownership; reconstruct presentation instances without granting progress.
 data Placement evidence = Historical locator when known; separate authored anchor with numeric transform or volume; scene coordinate convention; reachability review; actor appearance binding
 data Interaction boundary = At distance r the configured inclusive range passes; at distance greater than r it fails. Use server position in the binding's scene frame.
 data Combat lifecycle = Activation predicate; instance identity; participants; roster and anchors; victory evidence; defeat/retreat; retry policy; cleanup. All fields are required before publishing a combat step.
+data Specification readiness = draft
+data Publication scope = planned
 test QuestWorldBindings_should_reject_publication_when_only_facility_marker_is_known
 test QuestWorldBindings_should_preserve_shop_service_when_quest_topic_is_added
 test QuestWorldBindings_should_create_one_actor_when_scene_entry_is_replayed
@@ -31,3 +34,6 @@ test QuestWorldBindings_should_reject_interaction_when_actor_is_in_another_scene
 test QuestWorldBindings_should_keep_search_pending_when_captain_only_enters_region
 test QuestWorldBindings_should_ignore_unrelated_kill_when_enemy_name_matches
 test QuestWorldBindings_should_preserve_resources_when_required_actor_cannot_spawn
+test WorldBindings_should_block_offer_when_anchor_has_no_radius
+test WorldBindings_should_allow_interaction_when_distance_equals_radius
+test WorldBindings_should_refuse_interaction_when_distance_is_one_step_beyond_radius

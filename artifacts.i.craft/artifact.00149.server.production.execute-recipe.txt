@@ -31,11 +31,11 @@ rule Sailing Era choice (designer recollection): the quantity of a success is un
 rule Sailing Era choice: each effective rank above the highest required rank raises the floor of the yield range by one, never above its maximum. Flour 1~3 gives 1 to 3 at the required rank, 2 to 3 one rank above, and always 3 two or more ranks above.
 rule When a recipe names a great-success product, a great success grants that product instead of the success product. Otherwise a great success grants the success product at the top of its yield range.
 rule A recipe with a usage price, commission cost, Sophia cost or contribution cost charges it once per craft in the batch. Validate the whole batch cost before settlement. A captain who cannot pay is rejected and nothing is consumed.
-rule Sailing Era choice: a recipe with no recorded cost charges no ducats. An alchemy experiment never charges ducats (designer decision).
+rule Sailing Era choice: runtime reads Selected ducat cost. Selected 0 charges 0, including an alchemy experiment. A missing Selected ducat cost fails publication and consumes nothing. Retired: treating a blank historical cost as free at runtime. A recorded positive fee is unchanged.
 rule Deduct production vigor as the production vigor cost contract computes it, once per craft, and reject the craft when the captain has too little.
 rule Check the rank gate and credit production proficiency as server.production.proficiency-gain defines: shown rank for every listed skill, proficiency to the primary skill only.
 rule Select the outcome with the chances server.production.great-success-chance defines, including the ship skill yield roll and the friendly failure rule.
-rule Sailing Era choice, the friendlier reading: a required Shipbuilding rank on a crafting recipe is met when the captain or any member of the captain's fleet has that rank; every other required skill must be the captain's own.
+rule Sailing Era choice, the friendlier reading: a required Shipbuilding rank on a crafting recipe is met by the captain's shown rank or an active same-place fleet member's shown rank. Every other required skill uses the captain's production gate rank. The apprentice point and the fleet rank do not raise outcome margin. Revalidate provider, place and apprenticeship at confirmation. Losing the provider rejects the uncommitted batch.
 data Catalog navigation = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Source access navigation = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
 data Album acquisition contract = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
@@ -91,6 +91,8 @@ data Part artifacts.i.craft/artifact.00149.server.production.execute-recipe.reci
 data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.vigor-cost.txt
 data Production proficiency and rank gate = artifacts.i.craft/artifact.00796.server.production.proficiency-gain.txt
 data Outcome chances = artifacts.i.craft/artifact.00797.server.production.great-success-chance.txt
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[1].txt | Recipes (Nojoy / recipe) / recipe.id=9426, recipe_book_id,required_Skill,ingredients,success,consumption_contribution
 ref [2] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[2].txt | Recipes (Nojoy / recipe) / recipe.id=10227, required_Skill,ingredients,success,greatsuccess,failure
 ref [3] artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt | English wiki / Simple recipes / page.title=Simple recipes, revision 117906
@@ -133,8 +135,11 @@ test ExecuteRecipe_should_reject_heavy_rapid_fire_bow_autocannons_when_captain_h
 test ExecuteRecipe_should_charge_2509200_ducats_when_heavy_rapid_fire_bow_autocannons_is_crafted
 test ExecuteRecipe_should_allow_marine_sweeper_when_a_fleet_member_has_shipbuilding_13
 test ExecuteRecipe_should_refuse_marine_sweeper_when_no_fleet_member_has_shipbuilding_13
-open Execute these cases in the C# server and storage implementation before marking done. Source outcome probabilities and exact runtime item mappings remain separate reviewed configuration requirements.
-open What are UWO's probabilities for minor success, success, great success and failure? No local source records them; server.production.great-success-chance holds the project's starting values.
-open How do boosts shift the yield range in UWO? The floor rule is a project choice from designer recollection.
-open Which other productions charge ducats? Sources record usage prices only for factories and costs only for ornament commissions.
-open Did UWO let a fleet member's Shipbuilding rank cover a crafting recipe? Only the US CPC guide says so; the skill owners still say the captain meets every rank.
+test ExecuteRecipe_should_charge_0_when_selected_ducat_cost_is_0
+test ExecuteRecipe_should_fail_publication_when_selected_ducat_cost_is_absent
+test ExecuteRecipe_should_charge_nothing_when_wallet_is_one_short_of_a_positive_fee
+open What are the runtime item mappings for these recipes? Opened resources.jp/wiki/Skill__Product.txt. That file does not state those mappings.
+open What are UWO's probabilities for minor success, success, great success and failure? Opened resources.jp/wiki/Skill__Product.txt. That file does not state them.
+open How do boosts shift the yield range in UWO? Opened resources.jp/wiki/Skill__Product.txt. That file does not state the shift.
+open Which productions besides factories and ornament commissions charge ducats? Opened resources.jp/wiki/Skill__Product.txt. That file does not state those charges.
+open Did UWO let a fleet member's Shipbuilding rank cover a crafting recipe? Opened resources.jp/wiki/Skill__Product.txt. That file does not state a fleet-rank rule.

@@ -1,0 +1,127 @@
+title Per-ship cargo in battle
+status undone
+depends server.ship.active-hull, server.voyage.shipboard-fire, server.combat.loot-settlement
+identity 00819 server.ship.hold-cargo
+term hull cargo = the trade goods stored on one hull, capped by that hull's cargo capacity
+fact Korean ship 14168 has cargo capacity 53. The row name is Exploration Basa (provisional translation). US client ship 48 is named Explorer Barca. [1] [9]
+fact US client ship grade skill 10 is Cargo Hold Capacity Improvement. It increases the ship's cargo hold capacity. [2]
+fact A grade-rebuild Cargo Hold Capacity Improvement raises the improvement value by the hull's size band, and the result does not exceed the cap: Small 1 adds 6, Small 2 adds 12, Medium adds 18, Large 1 adds 24 and Large 2 adds 30 (provisional translation). Korean ship 14168 is size Small 1, so that bonus is 6. [3] [10]
+fact Special Expanded Hold enlarges a ship's hold. The EN item lists an improved hold of 6 to 10. [4]
+fact The JP search note says a full ship cargo hold cancels Search, with the log that no space is available in the cargo hold (provisional translation). [5]
+fact The EN disaster Cargo Loss is caused by storms, losing a melee battle, using the shipwreck function, or stealing sailors. The Storage skill lowers the chance of losing cargo. No chance and no quantity are given. [6]
+fact US client skill 78 Storage says damage from shipwreck or being looted can be somewhat eased. It gives no rate. [7]
+fact Pillage Order is a boarding item that steals cargo from the enemy ship's hold. [8]
+fact EN disaster Fire can start in battle from an enemy cannon shot or from an item used in melee, and also from cooking at sea. One of the most inflammable cargo stacks is reduced by 20 percent. [6]
+fact US client skill 2144 Destructive Melee causes Raging Fire on the enemy ship after melee, and does not trigger if the captain's ship withdraws first. A boarding Firebomb causes fire on the enemy ship. [7] [8]
+fact The JP unusual-event fire note says 20 percent of damaged cargo is lost, and that certain types of cargo may also burn. It does not name skill 2144 or a Firebomb (provisional translation). [11]
+fact The JP unusual-event cargo-shift note says the number of stored trade goods decreases, and that a higher Storage skill reduces the damage. It gives no share (provisional translation). [12]
+fact US client skill 6278 Storage says damage from shipwreck or being looted can be somewhat eased. It gives no rate. [13]
+fact The EN Storage page says the skill minimizes loss on a melee-battle defeat or a shipwreck, that a higher rank gives more protection, and that when Storage rank is higher than the opponent's Plunder rank the hold may go untouched. It gives no share. [14]
+fact The EN Plunder page says the skill steals the opponent's belongings after a melee victory or a land-battle victory, and that a higher rank means better results. It gives no quantity. [15]
+fact The EN Storage guide says the amount of money and trade goods a pirate plunders depends on the defender's Storage level. It gives no share. [16]
+fact Korean skill 2306 Storage reduces damage from shipwrecks and raids and allows preserved food. It gives no share (provisional translation). [17]
+fact The JP skill list says Storage reduces damage when shipwrecked or when a boarding battle is lost, and that a higher rank reduces that damage further. It gives no share (provisional translation). [18]
+fact The JP skill list says Plunder raises the chance of taking an enemy's items after a boarding victory or a land-battle victory, and that the effect increases with rank. It gives no share (provisional translation). [19]
+fact The JP boarding page says capture plunder takes part of the funds, trade goods and provisions. An Epic Sea Feud and a mock battle take none of the trade goods or held funds. It gives no share (provisional translation). [20] [21]
+fact The JP boarding page says Storage, or the item Greedy Merchant's Mail which temporarily adds 5 Storage rank, can reduce plunder. It gives no share (provisional translation). [22]
+fact The JP combat page says that on defeat about 10 percent of the crew flee and their gold is plundered. The same page says a deck-battle retreat against a player plunders gold and part of the cargo. It gives no cargo share. Storage mitigates both notes (provisional translation). [23] [24]
+fact The JP freestyle skill Improved Hold guarantees protection of cargo from enemy plunder. The same row says the chance was 40 percent before Gran Atlas (provisional translation). [25] [26]
+fact The JP freestyle skill Camouflaged Hold can make the enemy plunder a fake hold. The row states a chance of 30 percent or higher, and 30 percent before Gran Atlas. It does not state the share taken from the real hold (provisional translation). [27] [28]
+fact The JP freestyle skill Welcome Melee Battle prevents enemy plunder, and it activates only when that hull attacks second (provisional translation). [29] [30]
+fact The JP freestyle skill Fireproof Wall reduces a normal fire from 20 percent burned to 5 percent burned. The wall is ineffective against the Burn Attack skill. It does not name skill 2144 or a Firebomb (provisional translation). [31] [32]
+fact The JP freestyle skill Shock-Resistant Hold greatly reduces cargo-shift damage and gives no share (provisional translation). [33]
+fact The Ivyro Seize Cargo skill says that in hand-to-hand combat the enemy's cargo can be plundered, and that the skill is not effective for personal battles. It gives no share. [34]
+fact The plunder-for-profit guide says an aide actuates Seize Cargo at most twice in one melee, that the second actuation's probability is half the first, and that a new melee restores both uses. It gives no cargo share. [35]
+fact The Ivyro ship-skill list names Improved Hold, id 30002022, as protecting cargo against enemy plunder, and Camouflaged Hold, id 30002021, as making the enemy plunder a fake warehouse. Neither line states a share or a chance. [36]
+fact The Ivyro ship-skill list names Fireproof Wall, id 30002027, as largely reducing fire damage, and Earthquake-proof Hold, id 30002028, as lessening cargo-toppling damage. Neither line states a percent, and Fireproof Wall does not name skill 2144 or a Firebomb. [37]
+rule Each hull keeps its own cargo. The quantity on one hull cannot exceed that hull's cargo capacity, and it cannot go below zero.
+rule Accept a load that brings the active-hull starter, Explorer Barca, Korean ship 14168, to 53. Reject a load that would bring it to 54. The same one-over-capacity rejection applies to every other hull using that hull's own capacity.
+rule A Cargo Hold Capacity Improvement grade bonus adds only that hull's size-band amount. Small 1, including ship 14168, adds 6. It does not add the Small 2 amount of 12.
+rule Sailing Era choice: a battle can reduce the cargo on the hull that is in the battle. The reduction does not change any other hull's cargo. No loss percentage is added here.
+rule A battle reduction equal to the stack quantity leaves zero. A battle reduction greater than the stack quantity is rejected and the stack stays as it was.
+rule A pillage transfer follows server.combat.loot-settlement. The source hull loses only the units the receiver takes, up to the receiver's free hold, and those units are not also destroyed. A mock battle still transfers nothing.
+rule An Epic Sea Feud sink leaves that hull's trade-good quantity unchanged. A reduction of 1 in that battle is rejected.
+rule Disaster fire on a hull follows server.voyage.shipboard-fire, including the recorded 20 percent burn of one susceptible stack. That burn changes only the burning hull.
+rule Melee cargo loss, cannon fire and an in-battle item fire reduce only the hull that suffers them. Storage may lower the chance. The chance, the stack chosen, and how much is destroyed rather than transferred stay unstated.
+rule While Improved Hold is active, enemy plunder removes none of that hull's cargo. A plunder of 1 is rejected. The pre-Gran Atlas chance of 40 percent is not the current chance.
+rule Camouflaged Hold's chance of sending plunder to a fake hold is at least 30 percent. A stated chance of 29 percent is below that floor. A stated chance of 30 percent meets the floor. The exact chance above 30 percent stays unstated.
+rule While Welcome Melee Battle is active and the hull attacks second, enemy plunder removes none of that hull's cargo. A plunder of 1 is rejected. When the hull attacks first, this skill does not reject that plunder of 1.
+rule While Fireproof Wall is active, a normal fire burns 5 percent of one susceptible stack. On a stack of 100, a burn of 4 is rejected and a burn of 5 is applied. A burn of 20 is rejected while the wall is active.
+rule While Fireproof Wall is inactive, a normal fire burns 20 percent of one susceptible stack. On a stack of 100, a burn of 19 is rejected and a burn of 20 is applied.
+rule Fireproof Wall does not cut a Burn Attack down to 5 percent. The wall does not state that skill 2144 or a Firebomb is that Burn Attack.
+rule Seize Cargo does not change cargo in a personal battle.
+rule An aide may actuate Seize Cargo on the second use in one melee and may not actuate it on the third use. A new melee restores both uses. When the first actuation chance is 10, the second chance is 5, and a second chance of 6 is rejected.
+data Explorer Barca cargo capacity = 53 | Korean ship id 14168
+data Plunder transfer = artifacts.l.combat/artifact.00128.server.combat.loot-settlement.txt
+data Voyage fire = artifacts.f.sailing/artifact.00104.server.voyage.shipboard-fire.txt
+ref [1] resources.general/nojoy/ship.txt | Korean nojoy ship id 14168, capacity.cargo 53, line 42699
+ref [2] resources.uwo-client/english-tables/ship_grade_skill.txt | US client ship_grade_skill, record 10, line 15
+ref [3] resources.jp/wiki/Ship__Rebuild.txt | JP GVO wiki Ship/Rebuild, snapshot 2026-11-26, grade-bonus columns Small 1 through Large 2, lines 124 and 134
+ref [4] resources.fandom/pages/Special-Expanded-Hold.txt | EN fandom Special Expanded Hold, page.id 26166, revision 87312, desc, line 8
+ref [5] resources.jp/wiki/Skill__Collect__Search.txt | JP GVO wiki Skill/Collect/Search, snapshot 2026-11-26, overview, line 12
+ref [6] resources.fandom/pages/Disasters.txt | EN fandom Disasters, page.id 3896, revision 116348, Fire lines 171 and 175, Cargo Loss lines 332 and 338
+ref [7] resources.uwo-client/english-tables/skill.txt | US client skill, record 78 Storage line 69, record 2144 Destructive Melee line 863
+ref [8] resources.jp/wiki/Item__Consumer__Battle.txt | JP GVO wiki Item/Consumer/Battle, snapshot 2026-11-26, Firebomb line 61, Pillage Order line 66
+ref [9] resources.uwo-client/english-tables/ship.txt | US client ship, record 48 Explorer Barca, line 53
+ref [10] resources.general/nojoy/ship.txt | Korean nojoy ship id 14168, category.size Small1, line 42680
+ref [11] resources.jp/wiki/Unusual.txt | JP GVO wiki Unusual, snapshot 2026-11-26, Fire row, line 27
+ref [12] resources.jp/wiki/Unusual.txt | JP GVO wiki Unusual, snapshot 2026-11-26, Cargo shift row, line 49
+ref [13] resources.uwo-client/english-tables/skill.txt | US client skill, record 6278 Storage, line 1452
+ref [14] resources.fandom/pages/Storage.txt | EN fandom Storage, page.id 2554, revision 123036 (2026-08-09), addnfo, line 14
+ref [15] resources.fandom/pages/Plunder.txt | EN fandom Plunder, page.id 3020, revision 115598 (2021-06-14), addnfo, line 14
+ref [16] resources.fandom/pages/Storage-Guide.txt | EN fandom Storage Guide, page.id 15811, revision 119890 (2023-10-08), passive plunder note, line 13
+ref [17] resources.general/nojoy/skill.txt | Korean nojoy skill id 2306 Storage, description, line 5405
+ref [18] resources.jp/wiki/Skill__List.txt | JP GVO wiki Skill/List, snapshot 2026-11-26, Storage row, line 70
+ref [19] resources.jp/wiki/Skill__List.txt | JP GVO wiki Skill/List, snapshot 2026-11-26, Plunder row, line 112
+ref [20] resources.jp/wiki/Boarding.txt | JP GVO wiki Boarding, snapshot 2026-11-26, #t5798ea6 plunder definition, line 21
+ref [21] resources.jp/wiki/Boarding.txt | JP GVO wiki Boarding, snapshot 2026-11-26, #t5798ea6 Epic Sea Feud, line 22
+ref [22] resources.jp/wiki/Boarding.txt | JP GVO wiki Boarding, snapshot 2026-11-26, #t5798ea6 Storage and Greedy Merchant's Mail, line 26
+ref [23] resources.jp/wiki/Combat.txt | JP GVO wiki Combat, snapshot 2026-11-26, #oe285956 defeat, line 20
+ref [24] resources.jp/wiki/Combat.txt | JP GVO wiki Combat, snapshot 2026-11-26, #oe285956 deck-battle retreat, line 21
+ref [25] resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt | JP GVO wiki Ship/FreeStyle/ShipSkill, snapshot 2026-11-26, Improved Hold, line 97
+ref [26] ../sailing-era-artifacts-as-txt.archieves/resources.jp/gvo.2026-11-26.sqlite3 | JP GVO wiki snapshot 2026-11-26, page Ship/FreeStyle/ShipSkill, Improved Hold, always protects cargo from enemy plunder, 40 percent before Gran Atlas
+ref [27] resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt | JP GVO wiki Ship/FreeStyle/ShipSkill, snapshot 2026-11-26, Camouflaged Hold, line 120
+ref [28] ../sailing-era-artifacts-as-txt.archieves/resources.jp/gvo.2026-11-26.sqlite3 | JP GVO wiki snapshot 2026-11-26, page Ship/FreeStyle/ShipSkill, Camouflaged Hold, chance 30 percent or higher, 30 percent before Gran Atlas
+ref [29] resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt | JP GVO wiki Ship/FreeStyle/ShipSkill, snapshot 2026-11-26, Welcome Melee Battle, line 129
+ref [30] ../sailing-era-artifacts-as-txt.archieves/resources.jp/gvo.2026-11-26.sqlite3 | JP GVO wiki snapshot 2026-11-26, page Ship/FreeStyle/ShipSkill, Welcome Melee Battle, prevents enemy plunder, activates only when attacking second
+ref [31] resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt | JP GVO wiki Ship/FreeStyle/ShipSkill, snapshot 2026-11-26, Fireproof Wall, line 88
+ref [32] ../sailing-era-artifacts-as-txt.archieves/resources.jp/gvo.2026-11-26.sqlite3 | JP GVO wiki snapshot 2026-11-26, page Ship/FreeStyle/ShipSkill, Fireproof Wall, normal 20 percent burn becomes 5 percent, ineffective against Burn Attack
+ref [33] resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt | JP GVO wiki Ship/FreeStyle/ShipSkill, snapshot 2026-11-26, Shock-Resistant Hold, line 89
+ref [34] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=30001503.txt | Ivyro Seize Cargo skill 30001503, capture 2011-10-07, lines 5 to 7
+ref [35] resources.googledrive/docs/plunder-for-profit.txt | community plunder guide, Seize Cargo twice per melee, second chance half the first, lines 244 to 248
+ref [36] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=6.id=143.txt | Ivyro ship-skill list chapter 6, capture 2011-10-07, Camouflaged Hold id 30002021 and Improved Hold id 30002022, lines 78 to 84
+ref [37] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=7.id=143.txt | Ivyro ship-skill list chapter 7, capture 2012-11-11, Fireproof Wall id 30002027 and Earthquake-proof Hold id 30002028, lines 86 to 92
+test HoldCargo_should_add_6_when_size_band_is_small_1
+test HoldCargo_should_not_add_12_when_size_band_is_small_1
+test HoldCargo_should_accept_load_when_explorer_barca_total_is_53
+test HoldCargo_should_reject_load_when_explorer_barca_total_is_54
+test HoldCargo_should_leave_the_other_hull_unchanged_when_battle_reduces_the_engaged_hull_by_2
+test HoldCargo_should_leave_stack_at_zero_when_battle_reduction_equals_3
+test HoldCargo_should_reject_reduction_when_battle_reduction_is_4_on_a_stack_of_3
+test HoldCargo_should_not_destroy_transferred_units_when_pillage_moves_them
+test HoldCargo_should_leave_hold_unchanged_when_battle_is_mock
+test HoldCargo_should_keep_cargo_when_an_epic_sea_feud_sinks_the_hull
+test HoldCargo_should_reject_a_loss_of_1_when_an_epic_sea_feud_sinks_the_hull
+test HoldCargo_should_reject_a_loss_of_1_when_improved_hold_is_active
+test HoldCargo_should_not_apply_a_40_percent_chance_when_improved_hold_is_active
+test HoldCargo_should_allow_a_plunder_loss_of_1_when_improved_hold_is_inactive
+test HoldCargo_should_treat_29_percent_as_below_the_floor_when_camouflaged_hold_is_active
+test HoldCargo_should_treat_30_percent_as_meeting_the_floor_when_camouflaged_hold_is_active
+test HoldCargo_should_reject_a_loss_of_1_when_welcome_melee_battle_is_active_and_the_hull_attacks_second
+test HoldCargo_should_not_reject_a_loss_of_1_when_welcome_melee_battle_is_active_and_the_hull_attacks_first
+test HoldCargo_should_burn_5_when_fireproof_wall_is_active_and_the_stack_is_100
+test HoldCargo_should_reject_a_burn_of_4_when_fireproof_wall_is_active_and_the_stack_is_100
+test HoldCargo_should_reject_a_burn_of_20_when_fireproof_wall_is_active_and_the_stack_is_100
+test HoldCargo_should_burn_20_when_fireproof_wall_is_inactive_and_the_stack_is_100
+test HoldCargo_should_reject_a_burn_of_19_when_fireproof_wall_is_inactive_and_the_stack_is_100
+test HoldCargo_should_not_reduce_the_burn_to_5_when_fireproof_wall_is_active_and_the_fire_is_a_burn_attack
+test HoldCargo_should_leave_cargo_unchanged_when_seize_cargo_is_used_in_a_personal_battle
+test HoldCargo_should_allow_the_second_use_when_seize_cargo_is_used_in_one_melee
+test HoldCargo_should_refuse_the_third_use_when_seize_cargo_is_used_in_one_melee
+test HoldCargo_should_allow_seize_cargo_when_a_new_melee_starts_after_two_uses
+test HoldCargo_should_set_the_second_chance_to_5_when_the_first_seize_cargo_chance_is_10
+test HoldCargo_should_reject_a_second_chance_of_6_when_the_first_seize_cargo_chance_is_10
+open No source found for what share of cargo is lost on melee defeat, and for which stack is taken. The JP combat page's about 10 percent is the share of crew who flee, and its cargo sentence says only part of the cargo. The plunder-for-profit guide says Lieutenant rank 100 equals plunder rank 10 and does not state Lieutenant rank 99 (searched: resources.fandom/pages/Disasters.txt, resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=30001503.txt, resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=30000108.txt, resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=6.id=143.txt, resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=7.id=143.txt, resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01800102.txt, resources.jp/wiki/Unusual.txt, resources.jp/wiki/Boarding.txt, resources.jp/wiki/Combat.txt, resources.fandom/pages/Storage.txt, resources.fandom/pages/Plunder.txt, resources.uwo-client/english-tables/skill.txt, resources.jp/wiki/Item__Consumer__Battle.txt, resources.jp/wiki/Ship__Rebuild.txt, resources.general/nojoy/ship.txt, resources.general/nojoy/skill.txt lines 1332, 3540 and 3553, resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt, resources.jp/wiki/Status.txt, resources.jp/wiki/BattleCampaign.txt, resources.googledrive/docs/income-farming-mtts.txt, resources.googledrive/wayback/jellybean-guide-after-graduation.20201023.txt, resources.googledrive/docs/dungeon-guide.txt, resources.googledrive/docs/plunder-for-profit.txt, resources.googledrive/docs/storage-for-profit-port-finder.txt, resources.googledrive/blues-all-adventure-lists/sheet.30.recharts.txt).
+open No source found for what share of a pillage is destroyed instead of moved into the receiver's hold (searched: resources.fandom/pages/Disasters.txt, resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=30000108.txt, resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=30001503.txt, resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=30000108.txt, resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=6.id=143.txt, resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=7.id=143.txt, resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01800102.txt, resources.jp/wiki/Unusual.txt, resources.jp/wiki/Item__Consumer__Battle.txt, resources.jp/wiki/Skill__List.txt, resources.jp/wiki/Combat.txt, resources.fandom/pages/Storage.txt, resources.fandom/pages/Plunder.txt, resources.fandom/pages/Storage-Guide.txt, resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt, resources.jp/wiki/Status.txt, resources.jp/wiki/Combat__Original.txt, resources.googledrive/docs/shipwreck-raising-marco-polo.txt, resources.googledrive/docs/dungeon-guide.txt, resources.googledrive/docs/plunder-for-profit.txt, resources.googledrive/docs/storage-for-profit-port-finder.txt, resources.googledrive/blues-all-adventure-lists/sheet.30.recharts.txt).
+open No source found for whether Raging Fire from skill 2144, or a Firebomb, burns cargo at the disaster fire rate of 20 percent (searched: resources.uwo-client/english-tables/skill.txt, resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=32.id=172.txt, resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=7.id=143.txt, resources.ivyro/text/dhodb.ivyro.net.eg.main.php.chp=30.id=152.txt, resources.jp/wiki/Item__Consumer__Battle.txt, resources.jp/wiki/Unusual.txt, resources.fandom/pages/Disasters.txt, resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt, resources.jp/wiki/Item__Consumer__Product.txt, resources.jp/wiki/Skill__Soldier.txt, resources.googledrive/docs/casting-for-profit.txt, resources.googledrive/docs/dungeon-guide.txt, resources.googledrive/docs/plunder-for-profit.txt, resources.googledrive/docs/storage-for-profit-port-finder.txt, resources.googledrive/blues-all-adventure-lists/sheet.30.recharts.txt).
+open No source found for by how much the Storage skill lowers the chance of cargo loss (searched: resources.uwo-client/english-tables/skill.txt, resources.fandom/pages/Disasters.txt, resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=30000078.txt, resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=30000078.txt, resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=6.id=143.txt, resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=7.id=143.txt, resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.chp=15.id=50000694.txt, resources.jp/wiki/Unusual.txt, resources.jp/wiki/Boarding.txt, resources.jp/wiki/Combat.txt, resources.jp/wiki/Skill__Supply.txt, resources.jp/wiki/Skill__List.txt, resources.fandom/pages/Storage.txt, resources.fandom/pages/Storage-Guide.txt, resources.klankamakazee/skills.txt, resources.general/nojoy/skill.txt lines 1660, 3553 and 5405, resources.general/nojoy/ship.txt, resources.jp/wiki/Item__Consumer__Battle.txt, resources.jp/wiki/Ship__Rebuild.txt, resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt, resources.jp/wiki/Status.txt, resources.jp/wiki/Skill__Merchant.txt, resources.googledrive/docs/fishing-for-profit.txt, resources.googledrive/wayback/jellybean-guide-after-graduation.20201023.txt, resources.googledrive/docs/dungeon-guide.txt, resources.googledrive/docs/plunder-for-profit.txt, resources.googledrive/docs/storage-for-profit-port-finder.txt, resources.googledrive/blues-all-adventure-lists/sheet.30.recharts.txt).

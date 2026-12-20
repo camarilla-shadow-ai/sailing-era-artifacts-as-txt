@@ -5,6 +5,15 @@ identity 00003 shared.network.session-handshake
 term connection role = player or server peer
 rule Define a shared hello message with a protocol version and connection role.
 rule A matching version and known role proceeds to role admission. Reject an unsupported version or unknown role before admitting the connection.
+rule Sailing Era choice wire-v1: one WebSocket subprotocol sailing-era.v1 carries UTF-8 JSON envelopes. A client command is at most 16384 UTF-8 bytes. Reject an oversized or malformed command before gameplay mutation. Resending the same request ID returns the committed result and does not buy twice. Cleartext is allowed only for the local loopback process.
+rule Sailing Era choice wire-v1: complete one application message before parsing it, so transport fragments do not split a command. Send an application heartbeat every 10 real seconds. After 30 real seconds without an authenticated message, declare the connection lost. The heartbeat intervals are project defaults.
+data Specification readiness = draft
+data Publication scope = planned
 test Handshake_should_route_to_role_admission_when_version_and_role_are_supported
 test Handshake_should_reject_connection_when_version_is_unsupported
 test Handshake_should_reject_connection_when_role_is_unknown
+test WireProtocol_should_reject_oversized_command_when_message_exceeds_16384_bytes
+test WireProtocol_should_return_same_receipt_when_buy_request_is_resent
+test WireProtocol_should_parse_one_command_when_websocket_message_arrives_in_fragments
+test WireProtocol_should_declare_connection_lost_when_no_authenticated_message_arrives_for_30_seconds
+open What were the UWO wire heartbeat and the maximum command size? Opened resources.jp/wiki/Account.txt. That file does not state a heartbeat or a command size.

@@ -15,6 +15,13 @@ fact Sail Handling, Accounts and Gunnery have no teacher; they are learned only 
 fact A new character starts with Body Language already learned. [4]
 fact Three 2012 tree diagrams draw the prerequisite graph with the required parent rank on each arrow and a dotted arrow for a second parent; nine of their edges differ from the current list, for example Rowing 3 before Evasion where the current list needs Rowing 1. [5][6][7][2]
 fact The Korean and English records give Alchemy two prerequisites, Casting 2 and Theology 5, while the current Japanese list gives Casting 2 only. [8][2]
+fact The klankamakazee skill table lists Aboardage at a learning cost of 2000 ducats, taught at Marseille by the Maritime GM and at Tripoli by Sinan Pasha. [9]
+fact The klankamakazee skill table lists Accounts at a learning cost of 20000 ducats and names no teacher. [9]
+fact The Ivyro skill page lists First Aid, Pathology and Rescue as skills acquired from Pare in Bordeaux. [10]
+fact The WalkerPedia skill-obtain sheet lists Accuracy at a cost of 25000 ducats, with battle level 15 and Gunnery 3, taught at Aden. [11]
+fact The WalkerPedia skill-obtain sheet lists a teaching city beside each named skill from Accuracy through Wining And Dining, and beside each named language from Ancient Egyptian through Thai/Burmese Language. Each row is stored as printed, including the unclosed parenthesis on Wares Trading. [12]
+fact The WalkerPedia skill-obtain sheet prints Total Quest Count = 2637, updated through Age of Revolution Chapter 2, then a city and a number on each following row, and does not name what that number counts. [12]
+fact The klankamakazee skill table lists 356 skills. Each row stores a site id, a learning cost in ducats and an aide-only mark. 117 skills have at least one learn-at line, 271 learn-at lines in total, and the other 239 skills name no teacher. [13]
 rule A learn request at a teacher succeeds only when the teacher offers the skill, the character does not already know it, every listed career level is at least the required level, every listed prerequisite skill has at least the required real rank, a skill slot is free and the wallet covers the fee. On success debit the fee once and add the skill at real rank 1 with 0 proficiency.
 rule A rejected request charges nothing, adds nothing and shows the first failing requirement with its required and current value, for example "Search rank 1 needed, you have none".
 rule When the current job favours the skill, skip the career-level and prerequisite checks and let any guild master of the skill's career line teach it. The fee, the known-skill check and the free-slot check still apply. Sailing Era choice: favoured learning keeps the listed fee; the historical favoured fee is unrecorded.
@@ -25,6 +32,8 @@ rule A free slot means fewer learned active skills than the character's skill ca
 rule Learning a skill never removes or changes another skill. Language skills follow server.progression.language-access.
 data Skill tree = artifacts.c.skills/artifact.00146.server.progression.learn-skill.skill-tree.txt | current adventure, trade and battle trees, unlocks by parent, 2012 diagrams and conflicts
 data Per-skill requirements = artifacts.c.skills/artifact.00694.shared.catalog.skills.resource-index.txt | each skill file's "Japanese skill list" block holds levels, prerequisites, favoured and expert jobs and teachers
+data Resource artifacts.c.skills/artifact.00146.server.progression.learn-skill.walker-obtain-locations.txt = WalkerPedia skill obtain locations
+data Resource artifacts.c.skills/artifact.00146.server.progression.learn-skill.klankamakazee-teachers.txt = Klankamakazee skill teachers
 data Evidence 1 = resources.general/nojoy/skill.txt / skill.id=2365, acquire_cost,description,acquire_requirement
 ref [1] artifacts.c.skills/artifact.00694.shared.catalog.skills.skill.nojoy.txt | Skills (Nojoy / skill) / skill.id=2365, acquire_cost,description,acquire_requirement
 ref [2] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, header notes and rows Recognition, Navigation, Sail Handling, Accounts, Gunnery
@@ -34,6 +43,11 @@ ref [5] resources.jp/media/20121116182225-13ca3bbe-adventure.gif | JP wiki Skill
 ref [6] resources.jp/media/20121124132402-3165b021-soldier.gif | JP wiki Skill/Soldier attachment, Wayback 2012-11-24
 ref [7] resources.jp/media/20121124135616-0e80f802-merchant.gif | JP wiki Skill/Merchant attachment, Wayback 2012-11-24
 ref [8] artifacts.c.skills/artifact.00694.shared.catalog.skills.alchemy.txt | English skill costs, levels and effects / Prerequisite skills; Japanese skill list / Prerequisite skills
+ref [9] resources.klankamakazee/skills.txt | klankamakazee uwo_skills, Aboardage ID 134 and Accounts ID 50, captured 2026-12-04
+ref [10] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000016.txt | Ivyro id 85000016, captured 2025-04-03, Bordeaux, Pare, First Aid, Pathology and Rescue
+ref [11] resources.walkerpedia/sheet.67.skill-obtain-locations.txt | WalkerPedia tab 67, row 2, Accuracy 25K battle 15 Gunnery 3, Aden
+ref [12] resources.walkerpedia/sheet.67.skill-obtain-locations.txt | WalkerPedia tab 67, rows 2 to 82, 110 to 133 and 151 to 182, skill and language obtain rows and unlabeled city figures
+ref [13] resources.klankamakazee/skills.txt | klankamakazee uwo_skills and uwo_skilllist, captured 2026-12-04, 356 skill blocks
 test LearnSkill_should_charge_1000_when_portuguese_is_learned
 test LearnSkill_should_preserve_wallet_when_skill_is_already_known
 test LearnSkill_should_reject_recognition_when_search_is_not_learned
@@ -57,3 +71,4 @@ open The English wiki block conflicts with the Japanese list for 36 skills, most
 open The historical fee for learning a favoured skill at a guild master is unrecorded.
 open Bow Attack has no recorded maximum rank or vigor in the Japanese list.
 open Teacher names in the skill companions are machine-translated. Match them to English client NPC records before binding teachers in the world.
+open The WalkerPedia skill-obtain sheet does not name the number printed beside each city after Total Quest Count = 2637.

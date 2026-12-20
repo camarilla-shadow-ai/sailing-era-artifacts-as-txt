@@ -10,6 +10,7 @@ rule Use metres east and north from the southwest corner. Chart bounds are the c
 rule Divide the chart at x=800 and x=1600. For west camp: x<800 is friendly, 800<=x<=1600 neutral, x>1600 enemy. Reverse friendly/enemy for east camp. Use the defeated ship's authoritative centre at the defeat event, not the killer's position, to classify a scoring zone.
 rule Spawn west slots 0..9 at (200,350+100*slot), facing east, and east slots at (2200,350+100*slot), facing west. Slot is fixed when the roster locks and reused after defeat. No NPC reinforcements spawn under the initial supported ruleset.
 rule Render land and shallows distinctly on the minimap, mark both base exits and both scoring boundaries, and label the current zone relative to the viewer. Use original procedural geometry until reviewed art exists; source geometry remains research material.
+rule Sailing Era choice: a battlefield layout is a metre space with north-positive Y. It does not reuse the world chart's south-positive chart-unit axes.
 data Coordinate frame = metres | East +X | North +Y | Bounds 2400 by 1600 | Zone cuts 800 and 1600 | Spawn slots 10 per side | Base exits use spawn positions
 data Begin = Captured client battlefield names  |  Records 5
 data Shallows = record_id 939589632 | BattleField01_BF_000 | area_a 0 | area_b 0 | field offset 998170 | Layout bc-shallows
@@ -31,6 +32,8 @@ data Resource artifacts.m.battle-campaign/artifact.00500.shared.bc.battlefields.
 data Resource artifacts.m.battle-campaign/artifact.00500.shared.bc.battlefields.lone-island.txt = Lone Island playable chart
 data Resource artifacts.m.battle-campaign/artifact.00500.shared.bc.battlefields.archipelago.txt = Archipelago playable chart
 data Resource artifacts.m.battle-campaign/artifact.00500.shared.bc.battlefields.island-chain.txt = Island Chain playable chart
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] resources.uwo-extracted/environment/scene-areas.tsv | US client dt000000 block 4, record_id and scene_key | BattleField01_BF_000 through BattleField05_BF_000
 ref [2] resources.jp/wiki/BattleCampaign.txt | snapshot 2026-11-26, page.title=BattleCampaign | campaign history rows 108 through 113
 test BcMap_should_load_five_distinct_obstacle_sets_when_each_catalog_layout_is_selected

@@ -3,11 +3,23 @@ status undone
 depends server.quest.clue-sequence
 identity 00152 server.quest.discovery-report
 fact Quest 18704 records discovery 5353, report experience 630 and report reputation 500. [1]
+fact The JP library page says a quest discovery requires the discipline skill and Unlock at the minimum rank, while Search, Recognition and Ecological Research may be 2 ranks short. [2]
+fact The JP library page says the failure rate increases before a quest discovery. [2]
+fact The WalkerPedia skill-obtain sheet lists discovery reporting places and the person named in parentheses for Art, Astronomical, Bird, Creature - Small, Creature - Medium, Creature - Large, Fossil, Geography, Historical Relic/Legacy, Insect/Worm, Marine Life, Plant, Port/Settlement, Religious Relic/Legacy, Treasure and Weather Phenomena. [3]
 rule Validate position and survey skill before registering the discovery. For the northern voyage an omitted informational conversation does not invalidate a valid survey. Reconcile existing authenticated discovery evidence according to the quest's prior-evidence policy. At a guild report the completed quest, post its configured balance and award the report experience and reputation once. Expose the durable completion flag to successor offers.
+rule Sailing Era choice: a quest discovery requires every discipline rank and Unlock in full, Search, Recognition and Ecological Research at most 2 short, and every other named skill learned and in full. A missing skill fails. Unlock 3 short fails a quest whose matching map still allows Unlock 2 short. Search at 2 of a requirement of 4 is allowed. Search at 1 of a requirement of 4 is refused. Retired: using the map deficit, which allows Unlock 2 short, as the quest deficit.
 data Evidence 1 = resources.general/nojoy/quest/18704.txt / quest.id=18704, discovery,report_experience,report_reputation,reward_money,advance_payment
+data Resource artifacts.j.quests-discovery/artifact.00152.server.quest.discovery-report.walker-reporting-places.txt = WalkerPedia discovery reporting places
 ref [1] artifacts.j.quests-core/artifact.00311.shared.catalog.quest-register.quest.nojoy[22].txt | Quests (Nojoy / quest) / quest.id=18704, discovery,report_experience,report_reputation,reward_money,advance_payment
+ref [2] resources.jp/wiki/Library.txt | JP wiki Library, snapshot 2026-11-26, line 18, quest rank sentence
+ref [3] resources.walkerpedia/sheet.67.skill-obtain-locations.txt | WalkerPedia tab 67, rows 135 to 150, discovery reporting places and the person named in parentheses
 test DiscoveryReport_should_record_discovery_when_survey_matches_site_and_skill
 test DiscoveryReport_should_credit_630_experience_and_500_reputation_when_guild_accepts_report
 test DiscoveryReport_should_reject_report_when_discovery_is_missing
 test DiscoveryReport_should_skip_second_reward_when_report_is_replayed
 test DiscoveryReport_should_preserve_valid_survey_when_informational_npc_was_skipped
+test DiscoveryReport_should_refuse_quest_when_unlock_is_three_short_of_four
+test DiscoveryReport_should_allow_map_when_unlock_is_two_short_of_four
+test DiscoveryReport_should_allow_quest_when_search_rank_is_2_of_4
+test DiscoveryReport_should_refuse_quest_when_search_rank_is_1_of_4
+open How much does the quest-discovery failure rate increase below the minimum rank? Opened resources.jp/wiki/Library.txt. That file does not state the amount.

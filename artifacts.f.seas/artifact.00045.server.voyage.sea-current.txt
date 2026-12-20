@@ -10,7 +10,7 @@ fact The JP hazard page says High Waves happen when the current opposes the ship
 fact The JP ship speed page suggests, as an unverified hypothesis, that rowing is strongly affected by current. [4]
 fact No local source gives the direction of any UWO current. [2] [3] [4]
 rule Each sea area has one current: direction and strength from the current-by-sea table, for the current season.
-rule The current moves every ship in the sea by its drift vector once per server tick, on top of its through-water speed (00373); an anchored ship drifts too unless it is in port.
+rule The current moves a driven ship once per server tick, on top of its through-water speed (00373). An anchored ship in ordinary weather holds position. A docked ship receives no sea displacement. Retired: ordinary anchored drift and its old hold-failing test.
 rule Sailing Era choice: drift speed in chart units per second = current strength / 200.
 rule Sailing Era choice: current directions follow the real-world surface currents (Gulf Stream, Kuroshio, Canary, Benguela, Humboldt, Antarctic Circumpolar, monsoon currents and others) named on each row.
 rule Sailing Era choice: monsoon seas reverse the current with the season (00044) at the same nine-hour boundary as the wind.
@@ -19,6 +19,8 @@ rule The five seas with no KR value use the Sailing Era strengths recorded in 00
 data Current by sea = artifacts.f.seas/artifact.00045.server.voyage.sea-current.current-by-sea.txt
 data Drift example = Bermuda, Open Sea strength 12: 0.06 chart units per second toward NE
 data Linked owners = artifacts.e.ships/artifact.00373.server.ship.performance-profile.txt | artifacts.f.seas/artifact.00042.server.voyage.sea-waves.txt
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] https://www.gamecity.ne.jp/dol/hangame/static/support/faq09.htm | Voyage FAQ, sail performance and ship speed
 ref [2] artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.resource-index.txt | per-sea Sea current lines from resources.general/nojoy/sea.txt
 ref [3] resources.jp/wiki/Unusual.txt | JP wiki Unusual, snapshot 2026-11-26, rows High Waves and Beam Waves
@@ -26,8 +28,9 @@ ref [4] resources.jp/wiki/Ship__ShipSpeed.txt | JP wiki Ship/ShipSpeed, snapshot
 test SeaCurrent_should_drift_ship_northeast_when_sea_is_bermuda_open_sea
 test SeaCurrent_should_drift_0_06_units_per_second_when_strength_is_12
 test SeaCurrent_should_reverse_when_bay_of_bengal_changes_season
-test SeaCurrent_should_drift_anchored_ship_when_ship_is_at_sea
+test SeaCurrent_should_hold_anchored_ship_when_weather_is_ordinary
+test Anchor_should_hold_position_when_current_is_nonzero_and_weather_is_ordinary
 test SeaCurrent_should_not_drift_ship_when_ship_is_in_port
 test SeaCurrent_should_select_beam_waves_when_current_is_90_degrees_off_the_bow
-open What unit does the KR sea current value use, and what is the UWO drift speed per point?
-open Do UWO currents have a direction per sea, or does a current only raise wave hazards?
+open What unit does the KR sea current value use, and what is the UWO drift speed per point? Opened resources.jp/wiki/Ship__ShipSpeed.txt. That file does not state the unit or the speed.
+open Does each sea have a current direction? Opened resources.jp/wiki/Unusual.txt. That file does not state a direction for any sea.

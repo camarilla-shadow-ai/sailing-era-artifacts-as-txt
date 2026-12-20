@@ -17,19 +17,25 @@ rule Sailing Era choice: a buy quote is base x rate / 100, then x (1 + customs d
 rule Sailing Era choice: a sell quote is sell base x rate / 100, then x (1 - customs duty), then x (1 + haggle increase), rounded to the nearest ducat; the quantity discount never applies to sales.
 rule Sailing Era choice: the quantity discount is 3 x ln(quantity) percent for 2 or more units bought in one order, capped at 20 percent.
 rule A good prohibited by the port's culture quotes 0 and the market refuses to buy it, so a captain never sells cargo for nothing by mistake. The prohibition list is owned by server.trade.cultural-restriction.
-rule The rate shown to a captain is the rate after customs duty, as in UWO; a captain without the Accounts skill sees prices but no rates.
+rule Sailing Era choice: the quote uses the raw market percent before duty, and the price pipeline applies duty once. An Accounts-qualified captain sees that raw percent and the tariff as separate terms. A captain without Accounts sees the payable price and no rate. Retired: feeding an already duty-adjusted percentage into the price formula as the market rate. Nearby town rates stay with server.trade.nearby-prices.
 rule With the Accounts skill at rank r, the sell screen shows the rates of the r nearest discovered towns that list the good. The nearby view is owned by server.trade.nearby-prices.
+rule Sailing Era choice: the selected Seville wheat buy base is the reviewed US allied base 40. The Japanese tax-exclusive list price 39 remains a fact and is not the runtime base. Retired test: MarketQuote_should_quote_39_ducats_when_baseline_seville_lists_wheat.
+rule Sailing Era choice: round the final raw unit once to the nearest ducat, and round a half ducat away from zero. Negotiation supplies a percent only. A buy unit is at least 1. The committed total is that integer unit times the quoted quantity, with no second rounding. Retired: a separate floor of whole ducats inside negotiation.
+rule Sailing Era choice: the quantity discount for 2 through 785 units is floor(30000 x ln(quantity)) parts per million, and 786 or more uses 200000 parts per million. Quantity 1 uses 0. This is the selected precision of the 3 x ln(quantity) percent curve.
+rule A quote binds the captain, port, good, side, exact quantity, profile version and final integer unit. A different quantity requires a new quote. Ordinary expiry is 30 UTC seconds after issue. A committed receipt is returned even after that expiry.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Town__Seville.txt / page.title=Town/Seville, #q01e3da0 Wheat
 data Resource artifacts.h.trade/artifact.00026.server.trade.market-quote.town-seville-source-notes.txt = Japanese wiki / Town/Seville
 data Title touching this = Cranio Espada | artifacts.c.titles/artifact.00810.shared.catalog.titles.cranio-espada.txt
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] artifacts.h.trade/artifact.00026.server.trade.market-quote.town-seville-source-notes.txt | Japanese wiki / Town/Seville / page.title=Town/Seville, #q01e3da0 Wheat
 ref [2] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #exchange (Market: rates, quantity, purchase price)
 ref [3] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #c6160c69 (Neighboring Town Market Rates)
 ref [4] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #p3329c22 (trading prohibited by religion and customs)
 ref [5] resources.klankamakazee/market.prices-by-port.txt | klankamakazee header, shown price formula from UWO_Basics.js, captured 2026-12-04
 ref [6] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt | facts on GVDB price columns and the US allied base, 2026-12-10
-test MarketQuote_should_quote_39_ducats_when_baseline_seville_lists_wheat
+test MarketQuote_should_quote_40_ducats_when_one_seville_wheat_is_bought_at_100_percent
 test MarketQuote_should_withhold_buy_quote_when_good_is_unlisted
 test MarketQuote_should_distinguish_buy_and_sell_when_prices_differ
 test MarketQuote_should_charge_base_when_one_unit_is_bought_at_100_percent_with_no_duty
@@ -39,6 +45,11 @@ test MarketQuote_should_skip_quantity_discount_when_selling
 test MarketQuote_should_quote_zero_and_refuse_sale_when_alcohol_is_offered_in_arabia
 test MarketQuote_should_show_two_nearby_rates_when_accounts_rank_is_2
 test MarketQuote_should_hide_rate_when_captain_lacks_accounts
-open In which order did UWO apply rate, duty, haggle and quantity discount, and how did it round?
-open Was the UWO quantity discount capped, and did it apply to sales?
-open What is the sell base of a good at a port that does not sell it? No US source gives one; step 4 of the trade task keeps sell rows as observations.
+test MarketQuote_should_quote_95_when_raw_unit_is_94_94
+test MarketQuote_should_quote_63_when_raw_unit_is_62_5
+test MarketQuote_should_quote_39_when_seville_wheat_base_40_buys_two
+test MarketQuote_should_reject_settlement_when_quoted_quantity_changes
+open In which order did UWO apply rate, duty, haggle and quantity discount, and how did it round? Opened resources.jp/wiki/TradeItem.txt. That file does not state that order or the rounding rule.
+open Was the UWO quantity discount capped, and did it apply to sales? Opened resources.jp/wiki/TradeItem.txt. That file does not state a cap or a sale-side discount.
+open What is the sell base of a good at a port that does not sell it? Opened artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt. That file does not state such a sell base.
+open What was the historical order of rate, duty, haggle and quantity discount, and the historical fractional-ducat rounding? Opened resources.jp/wiki/TradeItem.txt. That file does not state them. The pipeline above is a Sailing Era choice.

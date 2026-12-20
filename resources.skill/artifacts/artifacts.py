@@ -21,14 +21,23 @@
                                        PRIORITY = 00720 or "next"
   artifacts.py index [--apply]       rebuild the group sections of artifacts.index.txt from the
                                        folders (after new, rename or moving folders)
+  artifacts.py opens [PATH...] [--summary]
+                                       every open line of the owners under PATH (corpus when no
+                                       path) as path:line: text; --summary counts per folder
+  artifacts.py leads ID|PHRASE [PHRASE...]
+                                       where the evidence is: top files per local source family,
+                                       artifacts that already mention it, archive index lines.
+                                       ID alone searches the owner's title; several phrases = OR
 Rules: AGENTS.md. Exit code 1 when check finds problems.
 """
 import collections
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "AGENTS.md").is_file())
 LABELS = "title status depends identity term fact rule data output asset ref test open".split()
 STATUSES = {"undone", "processing", "done", "rejected"}
 OWNER_NAME = re.compile(r"artifact\.(\d{5})\.((?:client|server|shared)\.[a-z0-9-]+\.[a-z0-9-]+)\.txt")
@@ -39,7 +48,7 @@ GROUP = re.compile(r"artifacts\.[a-z]\." + TOPIC)
 LINK = re.compile(r"artifacts\.[a-z]\." + TOPIC + r"/artifact\.[A-Za-z0-9.\-\[\]_]+?\.txt")
 CJK = re.compile(r"[぀-ヿ㐀-鿿가-힣]")
 TEXT_FILES = ["artifacts.index.txt", "map.txt", "starting.point.txt", "AGENTS.md", "current.task.txt"]
-TEXT_DIRS = ["resources.howto", "resources.tools"]
+TEXT_DIRS = ["resources.skill"]
 
 
 class Owner:
@@ -306,7 +315,7 @@ def text_targets():
     yield from (p for p in files() if p.suffix == ".txt")
     yield from (ROOT / t for t in TEXT_FILES if (ROOT / t).is_file())
     for d in TEXT_DIRS:
-        yield from (p for p in sorted((ROOT / d).glob("*")) if p.suffix in (".txt", ".md", ".py"))
+        yield from (p for p in sorted((ROOT / d).rglob("*")) if "__pycache__" not in p.parts and p.suffix in (".txt", ".md", ".py"))
 
 
 def rewrite(edit, apply):
@@ -513,12 +522,119 @@ def cmd_index(args):
         path.write_text(text, encoding="utf-8")
 
 
+# ---------------------------------------------------------------- opens / leads
+
+def cmd_opens(args):
+    summary = "--summary" in args
+    paths = [a for a in args if a != "--summary"]
+    owners, _ = load()
+    per_folder = collections.Counter()
+    for o in sorted(owners.values(), key=lambda o: o.rel):
+        if paths and not any(o.rel.startswith(p.rstrip("/").removesuffix(".txt")) for p in paths):
+            continue
+        for n, line in enumerate(o.lines, 1):
+            if line.startswith("open "):
+                per_folder[o.rel.split("/")[0]] += 1
+                if not summary:
+                    print(f"{o.rel}:{n}: {line[5:]}")
+    if summary:
+        for folder, n in per_folder.most_common():
+            print(f"{n:5}  {folder}")
+    print(f"{sum(per_folder.values())} open lines in {len(per_folder)} folders", file=sys.stderr)
+
+
+SOURCES = [  # label, folder (relative to ROOT); evidence order: local first
+    ("jp-live", "resources.jp-live"),
+    ("jp-wiki", "resources.jp/wiki"),
+    ("jp-gvdb", "resources.jp/gvdb"),
+    ("jp-recipes", "resources.jp/recipes"),
+    ("en-wiki", "resources.fandom/pages"),
+    ("ivyro", "resources.ivyro/text"),
+    ("nojoy", "resources.general/nojoy"),
+    ("nojoy2", "resources.general/nojoy2"),
+    ("general", "resources.general"),
+    ("klankamakazee", "resources.klankamakazee"),
+    ("walkerpedia", "resources.walkerpedia"),
+    ("googledrive", "resources.googledrive"),
+    ("quests", "resources.quests"),
+    ("trade", "resources.trade"),
+    ("us-client", "resources.uwo-client"),
+    ("extracted", "resources.uwo-extracted"),
+    ("decompiled", "resources.uwo-decompiled"),
+]
+
+
+def rg_counts(patterns, target, extra=()):
+    cmd = ["rg", "-i", "-F", "-c", "--no-messages", *extra]
+    for p in patterns:
+        cmd += ["-e", p]
+    out = subprocess.run(cmd + [str(target)], capture_output=True, text=True).stdout
+    hits = []
+    for line in out.splitlines():
+        path, _, n = line.rpartition(":")
+        if n.isdigit():
+            hits.append((int(n), path))
+    return sorted(hits, key=lambda h: (-h[0], h[1]))
+
+
+def rg_first(patterns, path):
+    cmd = ["rg", "-i", "-F", "-n", "-m", "1", "--no-messages"]
+    for p in patterns:
+        cmd += ["-e", p]
+    out = subprocess.run(cmd + [path], capture_output=True, text=True).stdout.strip()
+    return out.split("\n")[0][:160]
+
+
+def cmd_leads(args):
+    if not args:
+        sys.exit("leads ID|PHRASE [PHRASE...]")
+    if not shutil.which("rg"):
+        sys.exit("leads needs ripgrep (rg)")
+    patterns = args
+    if len(args) == 1 and re.fullmatch(r"\d{5}|" + STABLE_ID.pattern, args[0]):
+        owners, _ = load()
+        o = resolve(owners, args[0])
+        if not o:
+            sys.exit(f"no owner for {args[0]}")
+        patterns = [o.title]
+        print(f"owner {o.rel}  (searching its title; give phrases for a sharper search)")
+    print("phrases: " + " | ".join(patterns))
+    seen = set()
+    for label, folder in SOURCES:
+        target = ROOT / folder
+        if not target.exists():
+            continue
+        extra = ["-g", "*.txt", "-g", "*.tsv", "-g", "*.c"]
+        if label == "general":
+            extra += ["-g", "!nojoy/**", "-g", "!nojoy2/**"]
+        hits = [h for h in rg_counts(patterns, target, extra) if h[1] not in seen]
+        if not hits:
+            continue
+        seen.update(h[1] for h in hits)
+        print(f"\n[{label}] {len(hits)} files")
+        for n, path in hits[:5]:
+            rel = Path(path).relative_to(ROOT).as_posix()
+            print(f"  {n:4}  {rel}\n        {rg_first(patterns, path).partition(':')[2]}")
+    hits = rg_counts(patterns, ROOT, ["-g", "artifacts.*/**"])
+    print(f"\n[artifacts already mentioning it] {len(hits)} files")
+    for n, path in hits[:8]:
+        print(f"  {n:4}  {Path(path).relative_to(ROOT).as_posix()}")
+    archive = ROOT.parent / (ROOT.name + ".archieves") / "ARCHIVE.index.txt"
+    if archive.exists():
+        lines = [l for l in archive.read_text(encoding="utf-8", errors="replace").splitlines()
+                 if any(p.lower() in l.lower() for p in patterns)]
+        print(f"\n[archive index] {len(lines)} lines (restore with mv, see resources.skill/collect-facts/SKILL.md)")
+        for l in lines[:8]:
+            print("  " + l[:200])
+
+
 def main():
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help", "help"):
         print(__doc__)
         return
     cmd, args = sys.argv[1], sys.argv[2:]
     {"find": cmd_find, "check": cmd_check, "rename": cmd_rename, "move": cmd_move, "new": cmd_new, "index": cmd_index,
+     "opens": cmd_opens, "leads": cmd_leads,
      "show": lambda a: cmd_show(a[0] if a else sys.exit("show ID"))}.get(
         cmd, lambda a: sys.exit(f"unknown command {cmd}; see --help"))(args)
 

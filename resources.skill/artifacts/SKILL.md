@@ -1,18 +1,23 @@
-HOWTO | MANAGE ARTIFACTS: FIND, INSPECT, CREATE, RENAME, CHECK
+---
+name: artifacts
+description: artifacts.py usage: find, show, new, rename, move, index, check, opens, leads. Use before creating, renaming or moving any artifact file, and to finish every change with check 0 problems.
+---
+
+MANAGE ARTIFACTS: FIND, INSPECT, CREATE, RENAME, CHECK
 
 The rules for what goes inside an artifact are in AGENTS.md. This note explains the helper
 that finds, creates, renames and checks artifact files so nobody has to relink by hand.
 Run every command from the repository root. The helper changes files only in the
 artifacts.* folders and the root text files (artifacts.index.txt, map.txt, ...).
 
-  python3 resources.tools/artifacts.py <command> ...
-  python3 resources.tools/artifacts.py --help
+  python3 resources.skill/artifacts/artifacts.py <command> ...
+  python3 resources.skill/artifacts/artifacts.py --help
 
 
 1. FIND AN ARTIFACT
 
-  python3 resources.tools/artifacts.py find rank cap
-  python3 resources.tools/artifacts.py find salvage
+  python3 resources.skill/artifacts/artifacts.py find rank cap
+  python3 resources.skill/artifacts/artifacts.py find salvage
 Lists every owner and companion whose filename or title contains all the words, one per line:
   artifacts.c.skills/artifact.00701.server.progression.skill-rank-cap.txt  |  Skill rank cap
 For a full-text search use grep: grep -rl 'Senior Officer' artifacts.c.skills
@@ -21,8 +26,8 @@ For topics, artifacts.index.txt lists every owner by group plus frequent lookups
 
 2. SEE WHAT AN OWNER IS CONNECTED TO
 
-  python3 resources.tools/artifacts.py show 00701
-  python3 resources.tools/artifacts.py show server.progression.skill-rank-cap
+  python3 resources.skill/artifacts/artifacts.py show 00701
+  python3 resources.skill/artifacts/artifacts.py show server.progression.skill-rank-cap
 Prints the title, status and identity; how many facts, rules, tests and open lines it has;
 each dependency with its status; every owner that depends on it ("needed by"); its companion
 files; and whether artifacts.index.txt lists it. Use it before editing to see what a change
@@ -32,7 +37,7 @@ can affect.
 3. CREATE A NEW OWNER
 
 First check with find that no owner already covers the behavior; extend that one if it does.
-  python3 resources.tools/artifacts.py new artifacts.c.skills next server.progression.skill-reset "Skill reset"
+  python3 resources.skill/artifacts/artifacts.py new artifacts.c.skills next server.progression.skill-reset "Skill reset"
 Arguments: topic folder (artifacts.c.skills or c.skills), priority ("next" = highest priority + 1, or an
 explicit five-digit number lower than its dependents), stable ID side.group.requirement,
 title. It writes an undone skeleton:
@@ -48,8 +53,8 @@ start it with "data Resource = <name>" and "data Parent = <owner path>".
 4. RENAME OR MOVE
 
 Never rename artifact files with mv; links and depends lines would break.
-  python3 resources.tools/artifacts.py rename OLD NEW            dry run: lists every move and edit
-  python3 resources.tools/artifacts.py rename OLD NEW --apply    does it
+  python3 resources.skill/artifacts/artifacts.py rename OLD NEW            dry run: lists every move and edit
+  python3 resources.skill/artifacts/artifacts.py rename OLD NEW --apply    does it
 OLD and NEW are paths with or without .txt.
 - Owner: the owner moves with all its companions, its identity line is updated, and every
   file that names the old path or the old stable ID (depends lines) is rewritten.
@@ -66,8 +71,8 @@ OLD and NEW are paths with or without .txt.
 It refuses when the new priority, stable ID or file already exists.
 
 Many companions to other owners in one pass (for example splitting a register by family):
-  python3 resources.tools/artifacts.py move LISTFILE            dry run
-  python3 resources.tools/artifacts.py move LISTFILE --apply    does it
+  python3 resources.skill/artifacts/artifacts.py move LISTFILE            dry run
+  python3 resources.skill/artifacts/artifacts.py move LISTFILE --apply    does it
 LISTFILE is a plain text file outside the repository with one "OLD NEW" pair of companion
 paths per line. Each NEW path must start with the stem of an existing owner; that owner
 becomes the file's data Parent. Every link to a moved file is rewritten once. It refuses
@@ -76,18 +81,30 @@ when an OLD file is not a companion or a NEW file already exists.
 
 5. KEEP THE INDEX IN STEP
 
-  python3 resources.tools/artifacts.py index            shows whether the index is out of date
-  python3 resources.tools/artifacts.py index --apply    rewrites the group sections
+  python3 resources.skill/artifacts/artifacts.py index            shows whether the index is out of date
+  python3 resources.skill/artifacts/artifacts.py index --apply    rewrites the group sections
 Rebuilds the group sections of artifacts.index.txt from the folders on disk: every owner
 under its folder, folders under their main group heading. The text above MAIN GROUPS
 (frequent lookups, examples) and the main group names are kept as written.
 
 
-6. CHECK BEFORE YOU FINISH
+6. OPEN QUESTIONS AND EVIDENCE LEADS
 
-  python3 resources.tools/artifacts.py check artifacts.c.skills      one group or file
-  python3 resources.tools/artifacts.py check                           whole corpus (about 6 s)
-  python3 resources.tools/artifacts.py check --summary                 counts only
+  python3 resources.skill/artifacts/artifacts.py opens --summary             open lines per folder
+  python3 resources.skill/artifacts/artifacts.py opens artifacts.c.skills    each open line as path:line: text
+  python3 resources.skill/artifacts/artifacts.py leads 00701                 search the owner's title
+  python3 resources.skill/artifacts/artifacts.py leads "special lab" "2037"  phrases, OR-ed, case-insensitive
+leads needs rg. It lists the top five files per local source family (JP live, JP wiki, GVDB,
+EN wiki, Ivyro, nojoy, klankamakazee, WalkerPedia, Google Drive, clients, decompiled code) with
+the first matching line, then the artifacts that already mention the phrase and the matching
+lines of the archive index. The full loop: resources.skill/collect-facts/SKILL.md
+
+
+7. CHECK BEFORE YOU FINISH
+
+  python3 resources.skill/artifacts/artifacts.py check artifacts.c.skills      one group or file
+  python3 resources.skill/artifacts/artifacts.py check                           whole corpus (about 6 s)
+  python3 resources.skill/artifacts/artifacts.py check --summary                 counts only
 Reports every problem at once, grouped by kind, and exits with 1 if there is any. The goal
 is "0 problems". What it checks:
 - every file: UTF-8, LF, final newline, no untranslated Japanese or Korean, every artifact link
@@ -102,7 +119,7 @@ is "0 problems". What it checks:
 
 Ship catalogs have one extra check. After editing artifacts.e.shipbuilding, artifacts.e.ships, artifacts.e.ship-skills
 or artifacts.d.items-fs-parts, run:
-  python3 resources.tools/script.verify-fs-catalog.py
+  python3 resources.skill/artifacts/script.verify-fs-catalog.py
 It reads only the artifact text and checks that cities, shipyards, ships, build orders,
 supplies and ship-skill recipes refer to each other consistently. Acceptance artifact 00485
 cites it.

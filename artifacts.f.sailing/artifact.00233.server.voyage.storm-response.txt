@@ -1,6 +1,6 @@
 title Storm response
 status undone
-depends server.voyage.sailing-leg, server.voyage.sea-weather
+depends server.voyage.sailing-leg, server.voyage.sea-weather, server.voyage.ship-day
 identity 00233 server.voyage.storm-response
 term Stormproof = a ship with wave resistance 11 or more; it keeps control but is not safe
 term Storm class = the damage multiplier of a ship in a storm: Cargo, High Speed Cargo, Expedition and Generic ships 1; Armed Merchant 1.5; Battle and High Speed Battle 3; any galley 6
@@ -22,12 +22,16 @@ rule Each storm damage tick gives 1 adventure experience, 2 with sails set (Sail
 rule A blizzard applies the same rules; with sails set each tick has a 10% chance of a frozen sail that halves sail power until the blizzard ends (Sailing Era choice).
 rule Sailing Era choice (project owner): storms are deadly; wave resistance alone does not reduce storm damage, it only keeps rudder and following at 11 or more.
 rule Storm damage per in-game hour = 4% of maximum hull durability x storm class x 2 with sails set (1 furled) x aide factor; aide factor is 1 without a Windbreak aide and max(0.15, 1 - wave resistance / 30) with one.
+rule Sailing Era choice time-v1: each in-game hour in the damage and crew-loss formulas is one environment hour of 7.5 simulated seconds. One damage step occurs at 7.5 simulated seconds and not at 7.4. A storm of 2 environment days lasts 360 simulated seconds. Retired: counting storm hours on a clock that is not the environment hour.
 rule Crew loss per in-game hour = 2% of crew x storm class x aide factor; each in-game hour a 10% chance of cargo shift (one cargo slot loses 10 to 30%).
 rule A ship sinks in a storm when its hull durability reaches 0; storm sinking follows the ordinary sinking rules.
 rule Galleys keep rowing control in a storm (they can row out) but take storm class 6.
+rule Sailing Era choice: StormDrift adds 0.10 chart units per simulated second downwind, plus the current vector once, while a storm or blizzard is active and wave resistance is below 11. Wave resistance 11 or more keeps the ordinary anchor hold. This magnitude is authored tuning.
 data Storm survival (furled, 48-hour storm) = Cargo ship, no aide: 4%/h, sinks after 25 h | Cargo ship, Windbreak aide, WR 25: 0.7%/h, about 33% lost | Battle ship, no aide: 12%/h, sinks after 9 h | Battle ship, Windbreak aide, WR 25: 2%/h, about 96% lost | Galley, no aide: 24%/h, sinks after 5 h | Galley, Windbreak aide, WR 25: 4%/h, sinks after 25 h
 data Evidence 1 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #m9b571e5 storms and blizzards
 data Linked owners = artifacts.f.seas/artifact.00046.server.voyage.sea-weather.txt | artifacts.f.seas/artifact.00042.server.voyage.sea-waves.txt
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5 storms and blizzards
 ref [2] resources.jp/wiki/Unusual.txt | JP wiki Unusual, snapshot 2026-11-26, rows Storm and Blizzard
 ref [3] resources.fandom/pages/Disasters.txt | EN fandom Disasters, revision 116348 (2021-11-30), section Storms
@@ -46,5 +50,11 @@ test StormResponse_should_cut_damage_to_0_17_when_windbreak_aide_and_wave_resist
 test StormResponse_should_not_cut_below_0_15_when_windbreak_aide_and_wave_resistance_40
 test StormResponse_should_triple_damage_when_ship_is_battle_ship
 test StormResponse_should_keep_rowing_control_when_galley_is_in_storm
-open UWO storm damage amounts per tick are unknown; the values here are Sailing Era choices to tune.
-open UWO storm damage was mild for stormproof ships; Sailing Era deliberately makes storms deadly (recheck any test written for the old stormproof quarter-damage rule).
+test StormResponse_should_drift_anchored_ship_when_wave_resistance_is_10_and_storm_is_active
+test StormResponse_should_hold_anchored_ship_when_wave_resistance_is_11_and_storm_is_active
+test Anchor_should_resume_holding_when_storm_override_ends
+test StormResponse_should_apply_one_damage_step_when_7_5_simulated_seconds_elapse
+test StormResponse_should_apply_no_damage_step_when_7_4_simulated_seconds_elapse
+open What were the UWO storm damage amounts per tick? Opened resources.jp/wiki/Unusual.txt. That file does not state an amount per tick.
+open How mild was UWO storm damage for a ship with wave resistance 11 or more? Opened resources.jp/wiki/Unusual.txt. That file does not state a damage fraction.
+open What was the historical storm-drift speed? Opened resources.jp/wiki/Unusual.txt. That file does not state a speed.

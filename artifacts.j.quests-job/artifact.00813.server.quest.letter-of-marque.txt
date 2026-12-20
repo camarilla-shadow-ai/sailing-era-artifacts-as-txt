@@ -17,9 +17,12 @@ rule Step 5, Report: on report the captain receives the Letter of Marque documen
 rule While Notoriety is 1000 or more the quest is paused: counters keep their values but do not grow; it resumes when Notoriety falls below 1000.
 rule Changing job during the quest pauses it the same way until the captain is a Privateer again; after the report the job is free.
 rule Sailing Era choice: the quest has no time limit and no fee; it is meant to take many play sessions.
+rule Sailing Era choice: a cargo lot is seized only when the loot receipt marked that quantity plundered. Purchased quantity is not seized. A split keeps the mark on the seized quantity. A merge stores seized and purchased quantities separately. Delivery consumes seized quantity only. Nineteen seized units fail the 20-unit hand-in and consume nothing.
 data Steps = Commission | Proof of service 30 fleets | Prizes taken 100 NPC plunders | Prize delivery 20 lots of seized cargo | Report
 data Reward = Letter of Marque document (trade-restricted) | Prize Captain title rank 1: artifacts.c.titles.privateer/artifact.00814.server.titles.prize-captain.txt
 data Linked owners = artifacts.j.quests-job/artifact.00145.server.progression.change-job.txt | artifacts.l.combat/artifact.00128.server.combat.loot-settlement.txt | artifacts.c.characters/artifact.00367.server.progression.notoriety.txt
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.privateer.txt | US client profession 29 Privateer, text
 ref [2] resources.fandom/pages/Privateer.txt | EN wiki page id=3428 revision 99436, JobsInfo
 ref [3] resources.fandom/pages/Privateering-order.txt | EN wiki page id=13348 revision 115389, Questinfo summary and steps
@@ -34,8 +37,12 @@ test LetterOfMarque_should_advance_to_step_4_when_npc_plunders_are_100
 test LetterOfMarque_should_pause_counters_when_notoriety_reaches_1000
 test LetterOfMarque_should_grant_prize_captain_rank_1_when_report_is_made
 test LetterOfMarque_should_not_offer_again_when_quest_is_complete
-open Which palace NPC and dialogue will carry the quest in each nation (to be written as original Sailing Era text)?
-open How is "seized cargo" marked, so that bought cargo cannot be handed in for step 4?
-open Which nations count as hostile for step 2 and step 3, and how does the list follow the national relations owner?
-open Are 30 fleets, 100 plunders and 20 seized lots the right length once sailing and combat speeds are known?
-open Which world bindings (palace, minister, hostile fleet spawns) must pass the quest world-binding tests before the quest is offered?
+test LetterOfMarque_should_refuse_hand_in_when_cargo_was_purchased
+test LetterOfMarque_should_refuse_hand_in_when_seized_units_are_19
+test LetterOfMarque_should_accept_hand_in_when_seized_units_are_20
+open Which palace NPC carries the letter of marque in each nation? Opened resources.fandom/pages/Privateering-order.txt. That file does not state a per-nation speaker.
+open How did UWO mark seized cargo so bought cargo could not be handed in? Opened resources.fandom/pages/Privateering-order.txt. That file does not state the mark.
+open Which nations count as hostile for the letter of marque? Opened resources.fandom/pages/Privateering-order.txt. That file does not state the nation list.
+open Are 30 fleets, 100 plunders and 20 seized lots the historical lengths? Opened resources.fandom/pages/Privateering-order.txt. That file does not state those lengths.
+open Which palace, minister and fleet bindings does the letter of marque require? Opened resources.fandom/pages/Privateering-order.txt. That file does not state those bindings.
+open How did the UWO client display seized cargo, and what share of cargo did melee combat remove? Opened resources.fandom/pages/Privateering-order.txt. That file does not state the display or the share.

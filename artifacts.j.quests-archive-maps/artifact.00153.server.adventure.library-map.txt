@@ -3,8 +3,18 @@ status undone
 depends server.quest.discovery-report
 identity 00153 server.adventure.library-map
 fact Map 946175 lists Lima library, prerequisite 946045, two rank-four skills, destination 873927 and discovery 946666. [1]
-rule Search an eligible library with prerequisite discoveries. Retain the awarded map until the captain uses its required skills at the target. Both ranks must qualify. On success consume the map and record its discovery together.
+fact The JP library page says the failure rate increases before a map discovery. [2]
+rule Search an eligible library with prerequisite discoveries. Retain the awarded map until use. A map attempt requires the discipline rank in full, Search learned and at most 3 short, and Recognition, Ecological Research and Unlock at most 2 short. A missing skill fails. On success consume the map and record its discovery together. Retired: requiring every named skill at full rank.
+rule Sailing Era choice: map-use success is 10000, 7500, 5000 or 2500 basis points for the largest permitted deficit 0, 1, 2 or 3. A failed roll keeps the map and spends the skill's vigor once. A failed precondition spends nothing and draws no roll. Full rank succeeds under this curve. The historical probabilities are unknown.
 data Evidence 1 = resources.general/nojoy/treasuremap.txt / treasuremap.id=946175, library,required_skill,preceding,destination,discovery
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] artifacts.j.quests-treasure-hunting/artifact.00312.shared.catalog.treasure-journal.treasure-maps.nojoy[2].txt | Treasure maps (Nojoy / treasuremap) / treasuremap.id=946175, library,required_skill,preceding,destination,discovery
+ref [2] resources.jp/wiki/Library.txt | JP wiki Library, snapshot 2026-11-26, line 19, map rank sentence
 test LibraryMap_should_record_946666_when_map_location_and_ranks_match
-test LibraryMap_should_preserve_map_when_one_skill_is_rank_three
+test LibraryMap_should_refuse_attempt_when_discipline_is_one_short
+test LibraryMap_should_attempt_when_search_is_three_short_and_learned
+test LibraryMap_should_refuse_attempt_when_search_is_four_short
+test LibraryMap_should_keep_map_when_deficit_1_roll_is_7500
+test LibraryMap_should_consume_map_when_deficit_1_roll_is_7499
+open What were the under-rank discovery success probabilities? Opened resources.jp/wiki/Library.txt. That file does not state the probabilities.

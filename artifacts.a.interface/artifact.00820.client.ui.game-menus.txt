@@ -1,0 +1,155 @@
+title Game menus
+status undone
+depends none
+identity 00820 client.ui.game-menus
+term command row = one English client command-table record with an id, a label, a place code, and a third integer
+term game window class = a unique decompiled string that is exactly C, then letters, then Window, Menu, or Dialog, and is not an MFC, OLE, or Win32 framework name
+fact The English command table, text block 4, has 489 rows. [1]
+fact Command ids 1 through 8 are labeled Fleet, Character, Ship/Fleet, Journal, Community, System, Shipwreck, and New Mail. [1]
+fact Commands 302 through 311 are a reference mark with no English words. [1]
+fact Command 452 is not an English menu label. [1]
+fact Fourteen framework names are not game menus: CColorDialog, CCommonDialog, CDHtmlDialog, CDialog, CFileDialog, CMFCColorPopupMenu, CMFCPopupMenu, CMFCToolBarsCustomizeDialog, CMenu, COleBusyDialog, COleDialog, CPrintDialog, CreateMenu, CreatePopupMenu. [2]
+fact 569 strings are C, then one or more letters or digits, then Window, Menu, or Dialog. [2]
+fact 557 of those strings are game window classes. [2]
+fact CMenu and CDialog are framework names and do not match that form, because no letter or digit sits between C and Menu or Dialog. [2]
+fact The opened CCommandMenu functions only set or return the class table. [3] [4] [5] [6]
+fact The opened CCommandMenu functions do not define the command third integer. [3] [4] [5] [6]
+fact X and F2 open the skill screen. [7]
+fact The skill screen shows rank, required proficiency, learn conditions, learn place, favoured skills, and expert skills. [8]
+fact A control at the upper right of the skill screen records up to 5 skills on Skill Notes outside the learned-skill count, adds 20 percent proficiency, and cannot record the national language. [8]
+fact O and F4 open the possessions list. [7]
+fact The possessions screen lists held items, discards an unwanted item, and protects an item from trade, bazaar, sale, mail, and discard. [9]
+fact The English wiki says the inventory has 50 slots and holds equipment, consumables, ship parts, materials, and other items by default. [10]
+fact The possessions screen stores documents in a binder and consumables in a captain's bag, and documents placed in the binder are not lost. [9]
+fact The English wiki says the binder is a separate section of 16 slots for books and maps. [10]
+fact The official possessions page describes a paid shipboard vault of 30 items in numbers 1 to 4. [9]
+fact Items in that shipboard vault cannot be used, are not plundered, are not lost in a shipwreck, and do not lose durability while sailing. [9]
+fact The English client Strongbox No.1 and No.2 are a 30-slot hold usable at sea. [11]
+fact Items stored in the Strongbox are not lost and do not lose durability after shipwreck. [11]
+fact When Strongbox No.1 and No.2 are both enabled, a special strongbox can store ducats and can recover durability of stored character equipment. [11]
+fact Strongbox Long Term Permit, item 1510663, allows the special ship hold for 30 days. [12]
+fact The English wiki says the Strongbox Long Term Permit costs 525 UWC and that items stay locked inside after the 30 days. [10]
+fact Account Shared Storage No.1 and No.2 each hold 50 slots of money and items for characters on the same account and in the same world. [11]
+fact Shared Storage Long-term Permit, item 1510468, allows Shared Storage through the Storage Supervisor for 30 days. [12]
+fact The English wiki says the Shared Storage Long-term Permit costs 515 UWC. [10]
+fact Talking to the guild master opens skill learning, job change, and grand-battle information. [13]
+fact After the character reaches Atlantis, the guild master can accept and report secret orders. [13]
+fact The guild-master choices named on that page are Learn skill, Forget skill, Skill refinement, Change job, Grand naval battle information, and Voyager merit exchange. [13]
+fact Learn skill pays money to learn a skill. [13]
+fact Favoured skills and expert skills can be learned at any guild of that job. [13]
+fact Forget skill drops the skill, and learning it again starts the rank at 1. [13]
+fact Skill refinement is offered by each St. Petersburg guild master and requires skill rank 15 or higher, the same skill family, and a job in which that skill is favoured or expert. [13]
+fact A refined skill returns to rank 1 and proficiency 0. [13]
+fact A refined skill's effect is the effect of the current rank plus 2. [13]
+fact The proficiency required to rank up a refined skill is 0.8 times the usual amount. [13]
+fact The quest mediator is a different speaker and shows 5 requests. [13]
+fact From level 30 the quest mediator shows more requests as level rises. [13]
+fact English commands 73 and 74 are labeled Acquire Skill and Forget Skill. [1]
+fact English commands 53 and 163 are both labeled Battle. [1]
+fact On the boarding screen the player sees sailor count and morale, which side strikes first, a control to enter the deck battle, the wait until the next attack, attack, defense, and a retreat control that can fail. [14]
+fact Boarding skills of defense, charge, shooting, and tactics oppose each other in a four-way relation. [14]
+fact F11 and Ctrl+Q open and close the skill panel. [7]
+fact F10 and Ctrl+Z open custom slots. [7]
+fact While custom slots are open, F1 through F12 perform the custom-slot actions. [7]
+fact Ctrl+period and Ctrl+comma change the custom-slot page. [7]
+fact English command 166 is labeled Talk to. [1]
+fact Ordering food and drink together from the tavern master doubles mobility recovery, except a course meal, which does not double even when it includes both. [15]
+fact Treat Sailors at the tavern master recovers crew fatigue by 40. [15]
+fact Treat Sailors at the tavern master sometimes raises loyalty by 5. [15]
+fact In most port bases that have a guild or a mediator, the tavern master offers aide employment. [15]
+fact The English wiki says the barkeep menu shows order a drink, treat sailors to a drink, and hire an aide, with the treasure-hunt options below those three. [16]
+fact Treasure hunting starts by talking to the tavern master, choosing Begin Hunt, and selecting a theme. [17]
+fact During a treasure hunt only relic pieces of the chosen theme are acquired. [17]
+fact Treasure-hunt status is under Journal, Book of Wisdom, Treasure Chapter. [17]
+fact Combining relic pieces is done at the tavern, and a failed combine loses the added piece. [17]
+fact English command 313 is labeled Begin Hunt, command 312 is labeled Book of Wisdom, and command 132 is labeled Browse Books. [1]
+fact Talking to an archive scholar opens Browse Books. [18]
+fact One archive browse costs 500 ducats and needs the city reading language, a dictionary, or translation notes. [18]
+fact Body language at an archive scholar fails only when the language skill, a dictionary, and translation notes are all missing, and the log says you cannot read the book because you lack the required language. [18]
+fact The land main screen opens Skills from the Character menu. [19]
+fact The land main screen opens Equipment from the Character menu. [19]
+fact The land main screen opens Inventory from the Character menu, including captain-bag and binder storage. [19]
+fact The land main screen opens Character Information, Techs, Aide Information, Change Aide Duties, and Pet Information from the Character menu. [19]
+fact I and F3 open Equipment. [7]
+fact V and F5 open ship information. [7]
+fact B and F6 open ship parts. [7]
+fact N and F7 open cargo. [7]
+fact F8 opens the sea chart. [7]
+fact M opens the sea chart. [7]
+fact F9 opens quest information. [7]
+fact Q opens quest information. [7]
+fact D opens discoveries. [7]
+fact E opens event history. [7]
+fact S opens search. [7]
+fact Ctrl+E opens settings. [7]
+fact Ctrl+W opens the item window. [7]
+fact F12 opens the item window. [7]
+fact The land main screen opens ship information, ship parts, cargo, aide ship information, and caravan information from the Ship/Fleet menu. [19]
+fact The land main screen opens Charts, Town Map, Quest, and Book of Wisdom from the Journal menu. [19]
+fact Book of Wisdom on the Journal menu shows legacy progress and treasure-hunt progress. [19]
+fact The land main screen opens Search, the friend list, mail, the bazaar, and status from the Community menu. [19]
+fact The land main screen opens Support, Settings, Custom Slots, Shortcuts, and Log Out from the System menu. [19]
+fact The land main screen custom slots use an item or a skill when that registered entry is clicked. [19]
+fact The land main screen skill-use buttons use a learned skill that is not automatic when that skill is clicked. [19]
+fact The land main screen item-use buttons use a held item when that item is clicked. [19]
+fact Boarding starts when your ship touches an enemy ship. [14]
+fact Commands 280 and 283 are labeled Shared Storage, and the land command list does not name their parent. [1] [19]
+fact The land main screen opens Historical Event, World Clock, Challenge Mission, Sailor's Guide, World Information, Login Stamp, and Ornament Display Effects from the Journal menu. [19]
+fact Ornament Display Effects is shown after an exhibition room is bought and an ornament is placed. [19]
+fact Speaking to a Market Keeper and choosing Rare Trade Goods Information shows the description of one current rare trade good. [20]
+fact A company with five or more members from different product versions can use Company Shared Storage from the Company Administration Office in a city where the company is located. [21]
+fact The string-reference rows for the game window class names are data pointers with a blank function address. [22]
+fact A Sailor or a Merchant at a town tavern, except Sagres, can employ a sailor and dismiss a sailor. [23]
+fact Drinks All Round! at that Sailor or Merchant may allow Employ Sailor again. [23]
+fact Employ Sailor can also be used from the departure point of each port. [23]
+fact Dismiss Sailor cannot be used at the port departure point. [23]
+fact In Istanbul, Tunis, and Alexandria, Customers replace the Sailor or the Merchant and use the same commands. [23]
+fact The Journal menu opens Map/Star Atlas Investigations. [19] [24]
+fact Map/Star Atlas Investigations lists investigation items after the ship arrives at the investigation sea area. [24]
+rule A land-screen command listed under Character, Ship/Fleet, Journal, Community, or System opens from that menu. A command or window class with no opened parent is left unknown.
+rule A shown command uses the English label from command text block 4. A game window class with no opened description is not given a button result.
+rule The guild-master menu offers Learn skill, Forget skill, Skill refinement, Change job, Grand naval battle information, and Voyager merit exchange. The five-request list stays on the quest mediator.
+rule Sailing Era choice: do not sell Strongbox access or Account Shared Storage access in a cash shop. Keep the storage behavior the English client text states.
+data Resource artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt = 489 command rows, 14 excluded framework names, 557 game window classes, and the 12 named menus
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/command.jsonl | English command table, text block 4, 489 rows
+ref [2] resources.uwo-decompiled/strings.tsv | strings that are C, then one or more letters or digits, then Window, Menu, or Dialog: 569 names, 12 framework, 557 game. CMenu and CDialog are framework and do not match that form
+ref [3] resources.uwo-decompiled/c/00976fe0.c | function 00976fe0 returns the CCommandMenu name pointer
+ref [4] resources.uwo-decompiled/c/00976ff0.c | function 00976ff0 sets the CCommandMenu vftable
+ref [5] resources.uwo-decompiled/c/00977010.c | function 00977010 sets the CCommandMenu vftable
+ref [6] resources.uwo-decompiled/c/009771a0.c | function 009771a0 sets the CCommandMenu vftable
+ref [7] https://www.gamecity.ne.jp/dol/start/manual/chap01-003.htm | official manual, controls, other shortcuts, opened 2026-12-17
+ref [8] https://www.gamecity.ne.jp/dol/start/manual/chap03-002.htm | official manual, character info, skills, opened 2026-12-17
+ref [9] https://www.gamecity.ne.jp/dol/start/manual/chap03-003.htm | official manual, equipment and possessions, opened 2026-12-17
+ref [10] resources.fandom/pages/Player-Inventory-and-Storage.txt | EN wiki page id 37347, revision 123049, Inventory, Binder, Strongbox, Shared Storage
+ref [11] resources.uwo-client/english-tables/option_service.txt | English option_service text block 4, records 3, 4, 7, and 9
+ref [12] resources.uwo-client/english-tables/item.txt | English item table, items 1510468 and 1510663
+ref [13] https://www.gamecity.ne.jp/dol/start/manual/chap06-002.htm | official manual, guild, guild master and quest mediator, opened 2026-12-17
+ref [14] https://www.gamecity.ne.jp/dol/start/manual/chap09-003.htm | official manual, sea battle, boarding, opened 2026-12-17
+ref [15] resources.jp/wiki/Bar.txt | JP wiki Bar, snapshot 2026-11-26, Tavern Master section
+ref [16] resources.fandom/pages/Treasure-Hunt.txt | EN wiki page id 15812, revision 122499, Begin Hunt
+ref [17] resources.jp/wiki/TreasureHunt.txt | JP wiki TreasureHunt, snapshot 2026-11-26, Start the Treasure Hunt and Combine Relic Pieces
+ref [18] resources.jp/wiki/Library.txt | JP wiki Library, snapshot 2026-11-26, Archives overview
+ref [19] https://www.gamecity.ne.jp/dol/start/manual/chap02-001.htm | official manual, land main screen, command list, opened 2026-12-17
+ref [20] resources.fandom/pages/Rare-Trade-Goods.txt | EN fandom wiki page id 30707, revision 122708, Market Keeper, line 8
+ref [21] resources.jp/wiki/Company.txt | JP GVO wiki snapshot 2026-11-26, Company Shared Storage, line 365
+ref [22] resources.uwo-decompiled/string-references.tsv | class-name data pointers, function address blank, line 2099 sample CCommandMenu
+ref [23] resources.jp/wiki/Bar.txt | JP wiki Bar, snapshot 2026-11-26, Sailor and Merchant, lines 36-38
+ref [24] resources.jp/wiki/WorldAtlas.txt | JP wiki WorldAtlas, snapshot 2026-11-26, Journal then Map/Star Atlas Investigations, line 28
+test GameMenus_should_open_the_skill_screen_when_x_or_f2_is_used
+test GameMenus_should_list_six_guild_master_choices_when_the_official_guild_page_is_cited
+test GameMenus_should_leave_a_window_class_unknown_when_no_opened_source_describes_it
+test GameMenus_should_keep_five_requests_on_the_quest_mediator_when_the_guild_page_is_read
+test GameMenus_should_open_skills_from_the_character_menu_when_the_land_screen_list_is_cited
+test GameMenus_should_leave_a_window_class_reach_unknown_when_no_opened_source_names_its_parent
+test GameMenus_should_open_rare_trade_goods_from_the_market_keeper_when_the_wiki_page_is_cited
+test GameMenus_should_open_company_shared_storage_from_the_company_office_when_the_company_page_is_cited
+test GameMenus_should_open_the_sea_chart_when_m_is_used
+test GameMenus_should_offer_employ_sailor_at_the_tavern_and_the_departure_point_when_the_bar_page_is_cited
+test GameMenus_should_open_map_investigations_from_the_journal_when_the_world_atlas_page_is_cited
+open What does each of the 557 game window classes do, and which menu opens it? Opened command.jsonl, strings.tsv, string-references.tsv, the four CCommandMenu functions, official chapters 01-003, 02-001, 03-002, 03-003, 06-002, and 09-003, resources.jp/wiki/Skill.txt, Library.txt, Bar.txt, TreasureHunt.txt, Company.txt, resources.fandom/pages/Player-Inventory-and-Storage.txt, Treasure-Hunt.txt, and Rare-Trade-Goods.txt, the English option_service and item tables, and the local images Screenshot_2026-06-12_155719.png, Screenshot_2026-10-19_173845.png, Hullmenu.jpg, and Shipmenu.jpg. Those sources do not name a parent for each class. The class-name reference rows are data pointers with a blank function address. The four images do not show a parent menu. Other fandom images named menu are tavern dishes or ship stat icons.
+open Which battle-menu buttons exist beyond the boarding screen? Opened chap09-003. That page does not list a full battle-menu button set. Commands 53 and 163 are only the label Battle.
+open Do the command place code and third integer name a parent menu? Opened the four CCommandMenu functions and the command table. They do not define either integer.
+open Is the inventory 50 slots in the client table? Opened chap03-003 and Player-Inventory-and-Storage.txt. The manual does not state 50. The wiki states 50.
+open Is the binder 16 slots in the client table? Opened chap03-003 and Player-Inventory-and-Storage.txt. The manual does not state 16. The wiki states 16.
+open Are the official shipboard vault and the English Strongbox the same service? Opened chap03-003 and option_service.txt. Neither page equates the two names.
+open What UWC price does the client item table give for permits 1510468 and 1510663? Opened item.txt. Those rows state 30 days and do not state a UWC price. The English wiki states 515 and 525 UWC.

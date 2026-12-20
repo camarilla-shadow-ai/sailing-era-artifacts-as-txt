@@ -6,6 +6,7 @@ fact The US English client ocean table contains 130 records. [1]
 rule Return an area and its survey goals from an explicit chart selection. Preserve the source coordinate frame and keep sea ratings separate from velocities.
 rule A field can list a sea without specifying a navigable approach. Mark that passage unresolved.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule Sailing Era choice: one reviewed place ID is the runtime place. A landing file whose search, collect or procure cells are still item placeholders is source-only and cannot be that place. The Africa Southeast Coast placeholder file stays evidence. Similar names do not merge distinct places.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = ocean.jsonl / English block 4, ocean, all rows, native key at array offset 0, 130 records, native IDs 1 to 130
 data Evidence 2 = ocean_group.jsonl / English block 4, ocean_group, all rows, native key at array offset 0, 26 records, native IDs 1 to 26
@@ -139,6 +140,8 @@ data Part artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.field.n
 data Part artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[3].txt = Landing sites (Nojoy / field)  |  17 records  |  3377332 It's an empty house in Naples through 3621013 It's the main point
 data Part artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.sea.nojoy.txt = Sea regions (Nojoy / sea)  |  127 records  |  3131 Let's get out of here through 3100759 A strange sea
 data Resource index artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.resource-index.txt = 272 named files in alphabetical order
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.ocean.english-client.txt | Ocean (US client / ocean) / English block 4, ocean, all rows, native key at array offset 0, 130 records, native IDs 1 to 130
 ref [2] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.txt | Ocean group (US client / ocean_group) / English block 4, ocean_group, all rows, native key at array offset 0, 26 records, native IDs 1 to 26
 ref [3] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.txt | Region (US client / region) / English block 4, region, all rows, native key at array offset 0, 32 records, native IDs 1 to 32
@@ -148,3 +151,4 @@ ref [6] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.txt | Lan
 ref [7] artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.sea.nojoy.txt | Sea regions (Nojoy / sea) / Korean Nojoy, sea, all rows, key=id, 127 records, native IDs 3131 to 3100759
 ref [8] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.txt | Landing sites (Nojoy / field) / Korean Nojoy, field, all rows, key=id, 556 records, native IDs 11785 to 3621013
 test SeaChart_should_keep_approach_unknown_when_only_sea_membership_is_recorded
+test SeaChart_should_reject_runtime_place_when_landing_cells_are_placeholders

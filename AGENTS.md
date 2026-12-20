@@ -49,18 +49,19 @@ open <one specific unresolved question>
   `data End = <subject>`; the count excludes reading guides. Explanation, rules and tests stay in the owner.
 
 ## Evidence
-- Local sources first (`resources.howto/howto.find-and-cite-evidence.txt`), then the web. Cite the direct page, row,
+- Local sources first (`resources.skill/find-evidence/SKILL.md`), then the web. Cite the direct page, row,
   revision or snapshot. Search snippets are leads, not citations. Record failed lookups as `open`.
 - Conflicting sources: cite both. Shared ancestry counts once. Source row count is not a name count.
 - Translate everything to readable English; keep native IDs, edition, dates and numbers.
   Uncertain translation: mark it provisional.
 
 ## Workflow
-1. Find the owner: `python3 resources.tools/artifacts.py find <words>` or `artifacts.index.txt`.
+0. Read `resources.skill/collect-facts/SKILL.md` and follow it.
+1. Find the owner: `python3 resources.skill/artifacts/artifacts.py find <words>` or `artifacts.index.txt`.
    Extend the owner that already owns the outcome; otherwise `artifacts.py new ...` (status undone).
 2. Keep stable IDs and existing project decisions. If a change invalidates a passed test, say what to recheck.
 3. Rename or move only with `artifacts.py rename OLD NEW --apply` (it relinks everything).
-4. Finish with `python3 resources.tools/artifacts.py check <changed paths>`: 0 problems.
+4. Finish with `python3 resources.skill/artifacts/artifacts.py check <changed paths>`: 0 problems.
    Corpus-wide change: run `check` with no path.
 5. Report: what was created, changed or checked; gaps filled; open questions (also on `open` lines).
 
@@ -70,8 +71,9 @@ open <one specific unresolved question>
 - `artifacts.index.txt`: the map of owners. `map.txt`: shared asset and code locators (`Source N`).
 - `current.task.txt`: temporary journal of a task spanning threads. Delete when done; a finished brief
   goes to `resources.history/`.
-- `resources.tools/` (tracked): only tools in current use. No README; usage is in `resources.howto/howto.manage-artifacts.txt`.
-- `resources.howto/` (tracked): short how-to notes named `howto.<what-it-explains>.txt`.
+- `resources.skill/<name>/` (tracked): universal skills, a `SKILL.md` plus its scripts, for any AI. Only tools
+  that serve fact collection: artifacts (artifacts.py), collect-facts, find-evidence, observe-jp-live.
+  `.claude/skills` and `.agents/skills` are links to it.
 - Other `resources.*` are local research material: git-ignored, never committed.
 - One-off or stale scripts and finished sources move to `../sailing-era-artifacts-as-txt.archieves/`
   (same relative path) with a line in its `ARCHIVE.index.txt`.

@@ -1,0 +1,41 @@
+title Completed land region effects
+status undone
+depends server.chart.land-unlock
+identity 00818 server.chart.land-region-effect
+term ruins interior = a dungeon inside a land region, separate from the region outside it
+fact Inside a land region already investigated, the EN guide adds 10 percent to proficiency gains for Geography, Archaeology, Theology, Biology, Art, Appraisal and Astronomy, and adds 1 rank to Survey, Search and Collection. [1]
+fact The same guide says the captain can move automatically to any landmark in that finished region. The character walks, and the walk still takes time. [1]
+fact A ruins interior, for example Ruins Interior: Vegina, is a separate area. It cannot be investigated. Discoveries inside it do not count for the parent region. Proficiency gains and skill-rank bonuses do not apply inside it. [1]
+fact US client skill 6408 Guidance teleports the captain to an object clicked on the surveying map, on land where Land Region Investigations are already complete. [2]
+fact The JP atlas adds 1 rank to Surveying, Exploration, Collection, Procurement and Marching after a land investigation, and says the matching academic skill gains more proficiency when a discovery is found. It does not state 10 percent (provisional translation). [3]
+fact The EN guide says the 10 percent proficiency bonus stacks with Oxford skill bonuses that increase proficiency gains. [1]
+fact The JP atlas says a finished land shows a marker on the survey map. Selecting it starts automatic movement, which ends when the Survey command ends. Some markers cannot be used. A marker that is too far reports that automatic movement is not possible (provisional translation). [3]
+fact After a region is investigated, the EN guide says the captain can see which items Collection, Procurement and Search can find there. [1]
+rule Apply the proficiency bonus and the rank bonus only while the captain is inside a land region whose investigation is already complete, and only outside a ruins interior.
+rule Sailing Era choice: use the EN skill lists. Add 10 percent to the proficiency gain of Geography, Archaeology, Theology, Biology, Art, Appraisal and Astronomy. Add 1 rank to Survey, Search and Collection. Do not add a rank to Procurement, Exploration or Marching from this effect.
+rule A base Geography gain of 100 stays 100 while the region is incomplete or while the captain is inside a ruins interior. The same gain becomes 110 when the region is complete and the captain is outside a ruins interior.
+rule The land-region proficiency bonus still applies while an Oxford proficiency bonus is also active. A base Geography gain of 100 becomes 110 from this effect. The Oxford bonus does not replace that 10 percent.
+rule Survey rank stays unchanged while the region is incomplete or while the captain is inside a ruins interior. It rises by 1 when the region is complete and the captain is outside a ruins interior.
+rule A landmark move is offered only after that region's investigation is complete, and not from inside a ruins interior. Without Guidance the captain walks and the walk takes time. With skill 6408 active the move is the client teleport.
+rule Show the region's Collection, Procurement and Search finds only after that region is complete.
+data Proficiency skills = Geography, Archaeology, Theology, Biology, Art, Appraisal, Astronomy | plus 10 percent gain
+data Rank skills = Survey, Search, Collection | plus 1 rank
+data Guidance = US client skill 6408
+ref [1] resources.fandom/pages/Land-Region-Investigation.txt | EN fandom Land Region Investigation, page.id 21118, revision 122863 (2026-07-20), benefits and additional notes, lines 8 to 10, 75 and 81
+ref [2] resources.uwo-client/english-tables/skill.txt | US client skill, record 6408 Guidance, line 1493
+ref [3] resources.jp/wiki/WorldAtlas.txt | JP GVO wiki WorldAtlas, snapshot 2026-11-26, #x56f5282, lines 128 to 132
+test LandRegionEffect_should_keep_geography_gain_at_100_when_region_is_incomplete
+test LandRegionEffect_should_raise_geography_gain_to_110_when_region_is_complete_and_base_gain_is_100
+test LandRegionEffect_should_raise_geography_gain_to_110_when_region_is_complete_and_an_oxford_bonus_is_active
+test LandRegionEffect_should_keep_geography_gain_at_100_when_inside_a_ruins_interior
+test LandRegionEffect_should_keep_survey_rank_when_region_is_incomplete
+test LandRegionEffect_should_raise_survey_rank_by_1_when_region_is_complete
+test LandRegionEffect_should_keep_survey_rank_when_inside_a_ruins_interior
+test LandRegionEffect_should_not_raise_procurement_rank_when_region_is_complete
+test LandRegionEffect_should_reject_landmark_move_when_region_is_incomplete
+test LandRegionEffect_should_walk_to_landmark_when_region_is_complete_and_guidance_is_inactive
+test LandRegionEffect_should_teleport_to_landmark_when_region_is_complete_and_guidance_is_active
+test LandRegionEffect_should_reject_landmark_move_when_inside_a_ruins_interior
+open No source found for which markers cannot be selected, and for how far is too far for automatic movement (searched: resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=70003188.txt, resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=99994420.txt, resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=88881813.txt, resources.jp/wiki/WorldAtlas.txt lines 130 to 132, ../sailing-era-artifacts-as-txt.archieves/resources.jp/gvo.2026-11-26.sqlite3 page WorldAtlas line 128, resources.uwo-client/english-tables/skill.txt record 6408, resources.jp/wiki/Skill__List.txt, resources.uwo-decompiled/strings.tsv, resources.fandom/pages.index.txt, resources.fandom/pages, resources.jp/wiki/Quest__Adventure__Chart.txt, resources.jp/wiki/Status.txt, resources.jp/wiki/Skill__Collect__Search.txt, resources.googledrive/debate-combo-list/index.txt, resources.googledrive/wayback/jellybean-guide-after-graduation.20201023.txt, resources.googledrive/docs/dungeon-guide.txt, resources.googledrive/docs/plunder-for-profit.txt, resources.googledrive/docs/storage-for-profit-port-finder.txt, resources.googledrive/blues-all-adventure-lists/sheet.30.recharts.txt).
+open The EN guide adds 1 rank to Survey, Search and Collection. The JP atlas adds 1 rank to Surveying, Exploration, Collection, Procurement and Marching. The archived Japanese wiki text states that same five-skill +1 list and does not state 10 percent. Which edition's rank list applies is unsettled.
+open No source found for whether the proficiency bonus is 10 percent of the gain in every edition (searched: resources.fandom/pages/Land-Region-Investigation.txt, resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=70003188.txt, resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=99994420.txt, resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=02303904.txt, resources.jp/wiki/WorldAtlas.txt, ../sailing-era-artifacts-as-txt.archieves/resources.jp/gvo.2026-11-26.sqlite3 page WorldAtlas, resources.jp/wiki/Skill__List.txt, resources.jp/wiki/Quest__Adventure__Chart.txt, resources.jp/wiki/Update__231219update.txt, resources.jp/wiki/Skill__Adventure.txt, resources.googledrive/sophia-awakening-monarchy/index.txt, resources.googledrive/docs/dungeon-guide.txt, resources.googledrive/docs/plunder-for-profit.txt, resources.googledrive/docs/storage-for-profit-port-finder.txt, resources.googledrive/blues-all-adventure-lists/sheet.30.recharts.txt).

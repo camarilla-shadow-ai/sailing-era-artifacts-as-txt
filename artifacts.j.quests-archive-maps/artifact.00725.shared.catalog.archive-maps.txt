@@ -11,20 +11,27 @@ fact Only maps the captain has the skill to discover can be gathered, so higher 
 fact A captain cannot hold two copies of the same map; a discovered but unreported map blocks that map; after the discovery is made the same map can be gathered and reported again. [1]
 fact Reading at an archive needs the city reading language, a dictionary or translation notes; body language alone is refused. [2]
 fact Training gained per browse is 1 to 10 and its maximum depends on the discipline rank (10 at rank 14); continuous browsing needs at least 10,000 ducats on hand. [2]
+fact The JP library page says the maximum training from browsing a book has no boost effect. [2]
 fact For maps the discipline skill must meet the minimum rank, while Search may be 3 ranks short and Recognition, Ecological Research and Unlock 2 ranks short. [2]
 fact The Japanese wiki lists 22 cities or outpost groups with archives, each with its reading language. [2]
 fact The English wiki snapshot yields 405 archive map pages and the Japanese GVDB export 1007 rows whose offer method is one of the seven disciplines. [3] [4]
-rule Browse at an archive scholar: charge 500 ducats, check the reading language, then draw one outcome among map, skill training or nothing for the chosen discipline. Reject the browse when funds are below 500.
-rule Draw a map only from maps of the chosen discipline whose required ranks the captain meets, excluding maps already held and maps whose discovery is made but unreported.
+rule Browse at an archive scholar: check funds, reading language and fatigue, then draw one outcome among map, skill training or nothing for the chosen discipline. Reject the browse when funds are below 500 and charge nothing. Retired: charging 500 ducats before the language check.
+rule Sailing Era choice: draw a map only from published maps whose discovery-attempt predicate the captain meets, excluding maps already held and maps whose discovery is made but unreported. The JP library page states the attempt deficits, not an award probability. Using that predicate as the award filter is the project choice.
 rule Count browses since the last city change; at the fatigue limit refuse further browsing in that city until the captain enters another city or uses a fatigue remedy.
-rule Sailing Era choice: the fatigue limit is 40 browses per city visit and the outcome weights are configured per discipline rank; both stay open in the evidence.
+rule Sailing Era choice: the fatigue limit is 40 browses per city visit. Retired: leaving the outcome weights as an unset per-rank configuration. The selected weights are the versioned table below. Historical weights stay unknown.
 rule Sailing Era choice: a discovery already reported can be mapped again from the archive for repeat training, but it gives no second first-discovery credit (fair progression; see server.quest.discovery-report).
+rule Sailing Era choice browse-v1: map, training and nothing use basis points 2000, 6500 and 1500 at base discipline ranks 1 to 4, 2500, 6500 and 1000 at ranks 5 to 9, and 3000, 6500 and 500 at rank 10 or higher. The weights sum to 10000. Base rank is the learned rank without equipment, fleet or apprentice boosts. Retired: the flat training 50, nothing 30, map 20 table. An empty map pool moves the map weight onto training, so ranks 1 to 4 draw 0, 8500 and 1500, ranks 5 to 9 draw 0, 9000 and 1000, and rank 10 or higher draws 0, 9500 and 500, and the draw cannot emit a map. Training gain is uniform from 1 through M, where M is 1 plus floor of 9 times (min(base rank, 14) minus 1) divided by 13. Rank 13 gives M 9 and rank 14 gives M 10. Fatigue remains 40 browses. Charge the 500 ducats only after language, funds and fatigue pass. Historical weights stay unknown.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Resource artifacts.j.quests-archive-maps/artifact.00725.shared.catalog.archive-maps.disciplines.txt = Seven disciplines with deciphering skill, specialty jobs and record counts
 data Resource artifacts.j.quests-archive-maps/artifact.00725.shared.catalog.archive-maps.archive-cities.txt = Cities with archives and their reading languages
 data Resource index artifacts.j.quests-archive-maps/artifact.00725.shared.catalog.archive-maps.resource-index.txt = 405 English wiki archive map pages in alphabetical order
 data Source index artifacts.j.quests-archive-maps/artifact.00725.shared.catalog.archive-maps.source-index.txt = 1007 GVDB rows of the seven disciplines with bulk part locators
 data Resource artifacts.j.quests-archive-maps/artifact.00725.shared.catalog.archive-maps.map.english-client.txt = US client map table, 1249 records, moved from the shared register
+data Specification readiness = draft
+data Publication scope = planned
+data Browse profile = browse-v1 | Sailing Era calibration | weights sum 10000 | rank 1-4 map 2000 training 6500 nothing 1500 | rank 5-9 map 2500 training 6500 nothing 1000 | rank 10+ map 3000 training 6500 nothing 500
+data Training maxima = Sailing Era calibration | base rank 1 gives 1 | rank 13 gives 9 | rank 14 gives 10
+data Empty map pool = Sailing Era calibration | rank 1-4 training 8500 nothing 1500 | rank 5-9 training 9000 nothing 1000 | rank 10+ training 9500 nothing 500
 ref [1] resources.fandom/pages/Archive-Maps.txt | EN wiki Archive Maps, page.id 4469, revision 107321, sections By discovery category and Guide
 ref [2] resources.jp/wiki/Library.txt | JP wiki Library, snapshot 2026-11-26, sections Overview (#uae4a85b), Cities with Archives (#h0487603), Browse Books (#j50592f7)
 ref [3] artifacts.j.quests-archive-maps/artifact.00725.shared.catalog.archive-maps.resource-index.txt | English wiki archive map pages moved from the shared register on 2026-12-02
@@ -39,7 +46,20 @@ test ArchiveMaps_should_include_map_when_search_rank_is_three_short
 test ArchiveMaps_should_allow_browse_when_count_is_39
 test ArchiveMaps_should_refuse_browse_when_count_is_40_in_same_city
 test ArchiveMaps_should_allow_browse_when_captain_enters_another_city_after_fatigue
-open What were the historical outcome probabilities of map, training and nothing per browse? Neither wiki records them.
-open Was the fatigue limit exactly 40 browses or did it depend on skills or items? The English guide says approximately 40.
-open Which GVDB discipline rows and English map pages describe the same map? Per-record identity is unresolved.
-open How many outposts in the Caribbean held archives in each edition? The Japanese list names Grand Cayman, Trujillo, Caracas and Willemstad without dates.
+test ArchiveMaps_should_draw_map_when_rank_1_roll_is_1999
+test ArchiveMaps_should_draw_training_when_rank_1_roll_is_2000
+test ArchiveMaps_should_draw_training_when_rank_1_roll_is_8499
+test ArchiveMaps_should_draw_nothing_when_rank_1_roll_is_8500
+test ArchiveMaps_should_use_2000_map_weight_when_base_rank_is_4
+test ArchiveMaps_should_use_2500_map_weight_when_base_rank_is_5
+test ArchiveMaps_should_use_2500_map_weight_when_base_rank_is_9
+test ArchiveMaps_should_use_3000_map_weight_when_base_rank_is_10
+test ArchiveMaps_should_draw_training_when_empty_pool_roll_is_1999
+test ArchiveMaps_should_draw_no_map_when_eligible_map_pool_is_empty
+test ArchiveMaps_should_cap_training_gain_at_9_when_base_rank_is_13
+test ArchiveMaps_should_cap_training_gain_at_10_when_base_rank_is_14
+test ArchiveMaps_should_charge_nothing_when_reading_language_fails
+open What were the historical probabilities of map, training and nothing per browse? Opened resources.jp/wiki/Library.txt. That file does not state the probabilities.
+open Was the archive fatigue limit exactly 40 browses, or did skills or items change it? Opened resources.fandom/pages/Archive-Maps.txt. That file does not state an exact count or a skill modifier.
+open Which GVDB discipline rows and English map pages describe the same map? Opened artifacts.j.quests-archive-maps/artifact.00725.shared.catalog.archive-maps.source-index.txt. That file does not state the English page for each row.
+open How many Caribbean outposts held archives in each edition? Opened resources.jp/wiki/Library.txt. That file does not state edition dates for Grand Cayman, Trujillo, Caracas and Willemstad.

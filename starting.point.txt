@@ -90,8 +90,8 @@ NPCs, cities, buildings, places and fleets come early: they are the concrete wor
 other topics link to (an NPC links to its city, building, scene asset and, for aides, its aide).
 
 To find something:
-  python3 resources.tools/artifacts.py find <words>      owners and companions by name
-  python3 resources.tools/artifacts.py show <priority>   header, depends, dependents, companions
+  python3 resources.skill/artifacts/artifacts.py find <words>      owners and companions by name
+  python3 resources.skill/artifacts/artifacts.py show <priority>   header, depends, dependents, companions
   artifacts.index.txt                                     frequent lookups and every owner by group
 
 
@@ -103,10 +103,10 @@ the nojoy database. Japanese and Korean material has been translated to English 
 local research folders. Native IDs, edition and snapshot dates are kept so any fact can be
 traced back. Conflicts are recorded with both sources, never silently resolved.
 
-Local research material lives in git-ignored resources.* folders; resources.howto/howto.find-and-cite-evidence.txt
+Local research material lives in git-ignored resources.* folders; resources.skill/find-evidence/SKILL.md
 says where each kind of evidence is and how to search it. The extracted UWO client (models,
 textures, tables, terrain) is in resources.uwo-extracted/ and the decompiled client in
-resources.uwo-decompiled/; resources.howto/howto.game-uwo-client.txt explains them. After the local
+resources.uwo-decompiled/; resources.skill/find-evidence/SKILL.md explains them. After the local
 pass, web search fills gaps; cite the direct page and revision.
 
 What the evidence cannot tell (timers, probabilities, server formulas, exact positions)
@@ -159,7 +159,6 @@ starting.point.txt     this context
 artifacts.index.txt    map of owners and frequent lookups
 map.txt                shared locators for assets and code (Source N), cited by refs
 current.task.txt       optional journal of the task in progress
-resources.tools/       tracked tools in current use (usage: resources.howto/howto.manage-artifacts.txt)
-resources.howto/       tracked how-to notes, howto.<what-it-explains>.txt
+resources.skill/       tracked universal skills: SKILL.md plus scripts (collect-facts first)
 ../sailing-era-artifacts-as-txt.archieves/   finished sources and retired scripts,
                                              listed in ARCHIVE.index.txt

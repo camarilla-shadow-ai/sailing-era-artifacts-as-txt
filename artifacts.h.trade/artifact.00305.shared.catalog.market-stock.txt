@@ -40,7 +40,7 @@ rule Each port companion holds one block US prices (English edition): one buy ro
 rule Sailing Era choice (designer, 2026-12-10): klankamakazee is the oldest US source; where it disagrees with Ivyro on a base, the Ivyro value is current and klankamakazee stays in the row as history. Other US disagreements follow the majority of independent witnesses; a tie keeps the cheaper purchase price.
 rule East Asia ports have no ducat purchase listing; their goods are obtained only through the nanban exchange (server.trade.nanban-permit).
 rule Hosehead and English wiki prices are duty-inclusive observations: they witness a base only at a duty-free port and are never loaded as a base on their own.
-rule Sell rows are observations only; no sell base is loaded until the sell price model is decided (server.trade.specialty-sale and server.trade.market-quote).
+rule Sailing Era choice: ordinary destination sell bases are authored rows in profile se-market-v1. A port row overrides a regional default. A missing port row and a missing selected regional default block publication of that sale pair. Observation rows stay observations and never become a runtime base. Local buyback of a good the port sells is half that port's selected buy base, taken before rate, duty, haggle and the one final rounding.
 rule Sailing Era choice: WalkerPedia tab 68 changes no base price; its buy prices fit the US bases times rate and duty, and its sell prices agree, so the step 2 US bases stay.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = trade_good.jsonl / English block 4, trade_good, all rows, native key at array offset 0, 683 records, native IDs 1600001 to 1601136
@@ -105,6 +105,13 @@ data US development (WalkerPedia 69) = one line after the US prices block in 86 
 data US price join (2026-12-10) = 1290 buy rows in 180 port companions | 13285 sell observations | 351 trade-good files with US base lines | 23 klankamakazee and Ivyro conflicts, Ivyro kept as newer | 61 JP GVDB disagreements
 data US price builder scripts = ../sailing-era-artifacts-as-txt.archieves/resources.tools/script.us-prices-gather.py and script.us-prices-build.py
 data WalkerPedia 68 check = block "WalkerPedia 68 check" in 24 goods files of artifacts.d.trade-goods*
+data Selected market profile = se-market-v1
+data Selected buy base = Wheat | Seville | 40 ducats | US allied base already reviewed | profile se-market-v1
+data Selected ordinary sell base = Wheat | Lisbon | 53 ducats | Sailing Era calibration | tax and haggle conditions not established | profile se-market-v1
+data Selected ordinary sell base = Wheat | Malaga | 65 ducats | Sailing Era calibration | recorded tax none and rate 100 | haggle unrecorded | profile se-market-v1
+data Selected ordinary sell base = Wheat | Seville | local buyback half of 40 | profile se-market-v1
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-good.english-client.txt | Trade goods (US client / trade_good) / English block 4, trade_good, all rows, native key at array offset 0, 683 records, native IDs 1600001 to 1601136
 ref [2] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt | Trade good category (US client / trade_good_category) / English block 4, trade_good_category, all rows, native key at array offset 0, 20 records, native IDs 0 to 19
 ref [3] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / Korean Nojoy, tradegoods, all rows, key=id, 615 records, native IDs 2533 to 3558132
@@ -132,13 +139,17 @@ test MarketStock_should_pay_half_base_when_good_is_sold_back_at_a_port_that_sell
 test MarketStock_should_keep_ivyro_base_4500_when_klankamakazee_disagrees_on_pepper_at_alexandria
 test MarketStock_should_list_no_ducat_purchase_when_port_is_in_east_asia
 test MarketStock_should_reject_hosehead_price_as_base_when_port_duty_factor_is_not_1
-open Which customs duty produced the GVDB non-allied purchase (about +14% over the allied base): a fixed non-allied markup, the duty of a strong nation, or the pre-December-2005 rule? Cross-check with server.trade.port-tariff.
-open Does the half-price buy-back at a selling port change with market rate, customs duty or local specialty status?
-open What does klankamakazee Ma mean on the sell side (M=0): 77 joined rows give Ma / GVDB sale when allied median 1.07, too noisy to call.
-open Which goods and ports are these unmatched US names: klankamakazee Batik and Ramie Cloth; Hosehead Batik, Cumin, Curved Blades, Muslim Books, Pacific Linen, Shell; Hosehead ports Caribibite and Lib Colony?
-open When were the klankamakazee Maris prices recorded? The site gives only a change counter (TimeMod 1773); the designer judges them very old.
-open What are the klankamakazee rows with amount 0, a high development gate and a doubled base (Copenhagen Cotton 536): investment stock at a premium, or a site error?
-open No US market data joined for 17 ports outside East Asia: Acropolis of Atlantis, Cusco, Florence, Frankfurt, Gabon, Gothenburg, Great Plains, Machu Picchu, Manama, Omaha, Oxford, Paris, Port Royal, Rome, Sacramento, Tenochtitlan, Yanbu; do they have a market, and which US source covers them? (The 14 East Asia ports without data trade by nanban exchange.)
-open Why does WalkerPedia give Tumbaga a buy price of 10,100 when the US base is 5,004 and Hosehead shows 5,404?
-open Tourmaline has no US port base; WalkerPedia gives buy 2,000 and sell 8,000. Which port sells it in the US edition?
-open WalkerPedia tab 68 lists Batik, which has no trade good file; is it a US-only name for another good?
+test MarketStock_should_use_buy_base_40_when_wheat_is_bought_in_seville
+test MarketStock_should_use_sell_base_53_when_wheat_is_sold_in_lisbon
+test MarketStock_should_block_publication_when_ordinary_sell_pair_has_no_selected_row
+open Which customs duty produced the GVDB non-allied purchase of about 14 percent over the allied base? Opened resources.klankamakazee/market.prices-by-port.txt. That file does not state the duty rule.
+open Does the half-price buy-back at a selling port change with market rate, customs duty or local specialty status? Opened resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600557.txt. That file does not state a buy-back modifier.
+open What does klankamakazee Ma mean on the sell side when M is 0? Opened resources.klankamakazee/market.prices-by-port.txt. That file does not state the meaning of Ma.
+open Which goods and ports are the unmatched names Batik, Ramie Cloth, Cumin, Curved Blades, Muslim Books, Pacific Linen, Shell, Caribibite and Lib Colony? Opened resources.googledrive/ports-and-services-hosehead/sheet.02.full.txt. That file does not state a matching trade-good or port id.
+open When were the klankamakazee Maris prices recorded? Opened resources.klankamakazee/market.prices-by-port.txt. That file does not state a calendar date. It gives only the change counter TimeMod 1773.
+open Are the klankamakazee rows with amount 0, a high development gate and a doubled base investment stock or a site error? Opened resources.klankamakazee/market.prices-by-port.txt. That file does not state which.
+open Do Acropolis of Atlantis, Cusco, Florence, Frankfurt, Gabon, Gothenburg, Great Plains, Machu Picchu, Manama, Omaha, Oxford, Paris, Port Royal, Rome, Sacramento, Tenochtitlan and Yanbu have a US market, and which source covers them? Opened resources.googledrive/ports-and-services-hosehead/sheet.02.full.txt. That file does not state a joined US price row for those ports.
+open Why does WalkerPedia give Tumbaga a buy price of 10100 when the US base is 5004 and Hosehead shows 5404? Opened resources.walkerpedia/sheet.68.trade-profits.txt. That file does not state why the prices differ.
+open Which US port sells Tourmaline? Opened resources.walkerpedia/sheet.68.trade-profits.txt. That file does not state the selling port.
+open Is WalkerPedia Batik a US-only name for another good? Opened resources.walkerpedia/sheet.68.trade-profits.txt. That file does not state another good's name.
+open What tax and haggle conditions apply to the Lisbon wheat and Malaga wheat sell calibrations? Opened resources.jp/wiki/TradeItem.txt. That file does not state those conditions.

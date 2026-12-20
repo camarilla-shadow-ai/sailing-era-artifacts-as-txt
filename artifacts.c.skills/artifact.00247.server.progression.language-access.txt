@@ -4,14 +4,39 @@ depends server.progression.learn-skill
 identity 00247 server.progression.language-access
 fact Body language supports conversation but does not allow book reading. Aides and translation materials can supply language access. [1]
 fact The Germanic memo lists English, Dutch, German and Norwegian. [2]
+fact The JP skill list gives Body Language consumed movement power 5, and its refinement column says a successful town activation prevents failure until the captain leaves the town. [3]
+fact The Ivyro language page lists twelve translation groups, each with a US skill id, a scope sentence, and the language skills in that group. It prints a translation-note item id and a dictionary item id for ten groups. Isolate Language Translation and Sino-Tibetan Languages translation have neither item on that page. [4]
+fact The Ivyro language page names Nordic, skill 30000153, under Germanic languages translation, skill 30000280. [4]
+fact On the Ivyro language page, landris asked on 2012-11-25 whether Isolate translation notes exist, and Cornelia answered No on 2013-10-18. The Japanese translator table names an Isolate Language Translation Note for Japanese and Korean. [5][2]
+fact The WalkerPedia skill-obtain sheet lists a city for each named translation note from African Translation Notes through Southern Translation Notes and prints an effect string in the same cell. African Translation Notes and American Translation Notes both print AmericanContinentLanguages. [6]
 rule Resolve language separately for speech, reading and quest acceptance. A qualifying aide or listed dictionary grants the permitted mode. Reject library use when the captain has only body language. Consume a translation item only on accepted use.
+rule ResolveLanguageAccess takes captain, required languages, mode, scene and server time. Mode is Speech, Reading or QuestGate.
+rule Grant Speech, Reading and QuestGate from a learned language, a current aide language, or an active dictionary or translation note that lists the language.
+rule Grant Speech from a successful Body Language effect. Body Language never grants Reading, QuestGate or archive deciphering.
+rule Sailing Era choice: fleet interpretation grants Speech and Reading, not QuestGate, at 10.000 metres or closer in the same scene when one provider shares a bridge language. 10.001 metres denies it. Body Language is not a bridge. Recheck at each accepted service.
+rule Sailing Era choice: a translation note or dictionary activation lasts 600 simulated seconds or until the captain leaves the city, and refresh replaces the expiry. Body Language attempt uses the skill's 5 vigor cost and succeeds with min(9500, 5000 + 300 x effective rank) basis points. Rank 1 succeeds below 5300 and fails on 5300. The curve and the 600 second duration are project defaults.
+rule Sailing Era choice: refresh replaces the note expiry and does not add durations. Reject reactivation while more than 1200 simulation ticks remain, and consume nothing. At 20 steps per simulated second, 600 seconds is 12000 ticks. The 1200 tick window is a project default.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Language.txt / page.title=Language, #m3dbcae5
 data Evidence 2 = resources.jp/wiki/Translator.txt / page.title=Translator, #memo
 data Resource artifacts.c.skills/artifact.00247.server.progression.language-access.language-source-notes.txt = Japanese wiki / Language
 data Resource artifacts.c.skills/artifact.00247.server.progression.language-access.translator-source-notes.txt = Japanese wiki / Translator
+data Resource artifacts.c.skills/artifact.00247.server.progression.language-access.ivyro-language-families.txt = Ivyro language families
+data Resource artifacts.c.skills/artifact.00247.server.progression.language-access.walker-translation-notes.txt = WalkerPedia translation note cities
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] artifacts.c.skills/artifact.00247.server.progression.language-access.language-source-notes.txt | Japanese wiki / Language / page.title=Language, #m3dbcae5
 ref [2] artifacts.c.skills/artifact.00247.server.progression.language-access.translator-source-notes.txt | Japanese wiki / Translator / page.title=Translator, #memo
+ref [3] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, row Body Language, consumed movement power column and refinement column
+ref [4] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000063.txt | Ivyro id 85000063, captured 2025-04-03, lines 6 to 53, twelve translation groups
+ref [5] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000063.txt | Ivyro id 85000063, captured 2025-04-03, line 71, Cornelia answers No
+ref [6] resources.walkerpedia/sheet.67.skill-obtain-locations.txt | WalkerPedia tab 67, rows 100 to 108, translation note cities and effect text
 test LanguageAccess_should_allow_conversation_when_using_body_language
 test LanguageAccess_should_refuse_reading_when_only_body_language_is_available
 test LanguageAccess_should_allow_german_when_using_germanic_memo
+test LanguageAccess_should_spend_5_vigor_when_body_language_is_attempted
+test LanguageAccess_should_fail_body_language_when_rank_1_roll_is_5300
+test LanguageAccess_should_succeed_body_language_when_rank_1_roll_is_5299
+test LanguageAccess_should_reject_reactivation_when_more_than_1200_ticks_remain
+open What was the Body Language success curve, and how long did a translation note last? Opened resources.jp/wiki/Skill__List.txt. That file does not state a curve or a duration.
+open Whether African Translation Notes were meant to name African languages is unstated. WalkerPedia tab 67 prints AmericanContinentLanguages for that row.

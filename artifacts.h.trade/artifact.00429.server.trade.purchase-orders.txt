@@ -4,8 +4,14 @@ depends server.trade.specialty-sale, server.trade.negotiate-quote
 identity 00429 server.trade.purchase-orders
 fact The guide awards purchase orders for qualifying multiple-specialty sales with at least fifty per good and a successful markup. Count equals qualifying kinds plus markup successes minus two. [1]
 rule On a qualifying receipt draw one listed order category and credit the computed number. A category order spent at a port resets the captain's matching local allowance under its configured stock profile.
+rule Sailing Era choice: this owner is the only grantor. Require at least 2 qualifying goods, at least 50 units of each, positive profit and at least 1 retained successful raise. Award kinds plus retained raises minus 2. A failed raise never increases the retained count. Without Accounting Support a failure that clears the markup sets retained raises to 0 and grants nothing. With Accounting Support the previous retained count stays, so one success plus one such failure still grants 1. A duplicate receipt grants nothing again.
 data Evidence 1 = resources.jp/wiki/TradeItem.txt / page.title=TradeItem, #ta11a3e7
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #ta11a3e7
 test PurchaseOrders_should_grant_one_order_when_two_kinds_and_one_markup_qualify
 test PurchaseOrders_should_grant_none_when_no_markup_succeeds
+test PurchaseOrders_should_grant_one_order_when_accounting_support_keeps_one_raise_after_a_failure
+test PurchaseOrders_should_grant_nothing_when_a_failure_clears_retained_raises
+test PurchaseOrders_should_grant_nothing_again_when_the_same_receipt_is_replayed
 test PurchaseOrders_should_restore_only_matching_allowance_when_category_order_is_spent

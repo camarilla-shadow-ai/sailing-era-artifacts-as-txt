@@ -24,7 +24,7 @@ fact Alchemist's Secret Book, Twin Sisters' Alchemy Book and Liza's Reference Bo
 rule Real rank cap = the lowest of the skill maximum and the job cap. The job cap is 10 when the skill is not favoured, 15 when favoured and 16 when it is the job's expert skill.
 rule Raise the job cap to 17 only when the skill maximum is 17 and an applicable academic job research or job effect is active.
 rule When the job cap falls below the stored real rank, show and use the capped rank but keep the stored rank and proficiency. Restore them when the cap rises again.
-rule Shown rank = capped real rank + expert +1 + refinement +2 + the boost of the item in each equipment slot + aide, apprentice and other listed boosts, limited to 20, or to 21 when the skill's epilogue is cleared. Boosts from different slots and sources add up.
+rule Shown rank = capped real rank + expert +1 + refinement +2 + the boost of the item in each equipment slot + aide and other listed boosts, limited to 20, or to 21 when the skill's epilogue is cleared. The apprentice point is not in this sum. Boosts from different slots and sources add up.
 rule Every effect, success roll and discovery check uses the shown rank. Learning prerequisites and proficiency formulas use real rank.
 rule Display real rank, each boost source and the cap that currently limits the skill.
 rule Sailing Era choice: there are no trial accounts, so no rank 5 limit.
@@ -33,6 +33,7 @@ rule The apprentice +1 counts only for the production rank gate, only in a city 
 rule Sailing Era choice (designer decision): Alchemy keeps the Japanese maximum: 15 when favoured, 16 as the Master Alchemist expert skill.
 rule Special Lab adds +1 Alchemy and Linguistics while the captain is aboard the ship that has it, at sea or docked. Manufacture Control adds +1 to the listed skills only in its town.
 rule Sailing Era choice: a temporary alchemy book or The Philosopher's Stone lasts 30 minutes; temporary consumable boosts of one skill do not stack, only the highest counts.
+rule Sailing Era choice: production gate rank equals shown rank plus 1 only while the matching skill is learned, shown rank is below 15, the captain is in a city, and a matching Meister is within 10 metres in the same land scene. The point is hidden, opens only the production gate, and never changes outcome margin, yield or proficiency. The 10 metre distance is a project selection.
 data Per-skill maximum = each skill companion's "Japanese skill list" block, line Maximum real rank; expert jobs are on line Expert skill of jobs
 data Job caps = not favoured 10 | favoured 15 | expert 16 | expert or academic with skill maximum 17: 17
 data Shown rank limit = 20 | 21 when the epilogue for that skill is cleared
@@ -50,6 +51,8 @@ data Title touching this = Linguist Meister | artifacts.c.titles/artifact.00810.
 data Title touching this = Adept | artifacts.c.titles/artifact.00810.shared.catalog.titles.adept.txt
 data Title touching this = Fuigo Bellows | artifacts.c.titles/artifact.00810.shared.catalog.titles.fuigo-bellows.txt
 data Title touching this = Master Breeder | artifacts.c.titles/artifact.00810.shared.catalog.titles.master-breeder.txt
+data Specification readiness = draft
+data Publication scope = planned
 ref [1] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, header notes
 ref [2] resources.fandom/pages/New-to-Uncharted-Waters-Online.txt | EN wiki revision 122962, favoured and expert skills paragraph
 ref [3] resources.fandom/pages/Intermediate-Merchant.txt | EN wiki revision 117658, lecture "Regarding jobs and skills"
@@ -85,10 +88,14 @@ test SkillRankCap_should_add_1_alchemy_when_captain_is_aboard_ship_with_special_
 test SkillRankCap_should_add_0_alchemy_when_captain_is_in_town_and_special_lab_ship_is_docked_elsewhere
 test SkillRankCap_should_add_5_alchemy_when_philosophers_stone_and_secret_book_are_both_active
 test SkillRankCap_should_add_1_sewing_when_crafting_in_town_with_manufacture_control
-open Which job effects raise a skill to 17, and which skills the Boston Academic Association research applies to, must be linked from Academy (artifacts.c.academy) and Characters (artifacts.c.characters).
-open What "cleared through the epilogue" means for each skill is unrecorded in the captured sources.
-open The English wiki gives other maxima for 36 skills (mostly 16 where the Japanese list says 15). Confirm whether English counted the expert +1 or used another edition.
-open Whether the expert +1 counts inside the 20 limit is assumed (it is a boost) and needs a source. Aide and mentor boost sizes are not yet linked here.
-open Whether the expert cap of 16 is a real rank (the Japanese requirement table lists a rank 16 step) or 15 plus the expert +1 is unclear; this artifact treats 16 as real rank.
-open Alchemy maximum: the English wiki gives 13, the Japanese skill list 16 for the Master Alchemist expert (15 favoured). The designer chose 16; recheck if Alchemy proves too easy.
-open How long do the temporary alchemy books and The Philosopher's Stone last? No source records it; the project uses 30 minutes.
+test SkillRankCap_should_keep_shown_rank_10_when_apprentice_opens_gate_11
+test SkillRankCap_should_give_no_apprentice_point_when_shown_rank_is_15
+test SkillRankCap_should_deny_apprentice_point_when_meister_is_10_001_metres_away
+open Which job effects raise a skill to 17, and which skills does Boston Academic Association research cover? Opened resources.jp/wiki/Skill__List.txt. That file does not state either list.
+open What does cleared through the epilogue mean for each skill? Opened resources.jp/wiki/Skill__List.txt. That file does not state the meaning.
+open Did the English wiki count the expert +1 inside the 36 skill maxima that differ from the Japanese list? Opened resources.fandom/pages/New-to-Uncharted-Waters-Online.txt. That file does not state which count it used.
+open Does the expert +1 count inside the 20 limit? Opened resources.jp/wiki/Skill__List.txt. That file does not state the answer, or the aide and mentor boost sizes.
+open Is the expert cap of 16 a real rank or 15 plus the expert +1? Opened resources.jp/wiki/Skill__List.txt. That file does not state which reading is right.
+open Should the Alchemy maximum stay at the Japanese expert rank? Opened resources.jp/wiki/Skill__List.txt. That file does not state a playtest result.
+open How long do the temporary alchemy books and The Philosopher's Stone last? Opened resources.jp/wiki/Item__Consumer__alllist.txt. That file does not state a duration.
+open What distance lets a Meister grant the apprentice point? Opened resources.jp/wiki/Meister.txt. That file does not state a distance in metres.

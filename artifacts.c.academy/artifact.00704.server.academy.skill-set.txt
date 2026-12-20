@@ -29,6 +29,8 @@ fact Essay on Navigation gives 1,000 College credits when used. [7]
 fact The English client refuses a credit item with "The item cannot be used because you are not enrolled in College." and "The item cannot be used because you cannot gain any more credits.", and asks before use: "Obtain <n> credits. It cannot exceed 60,000. Proceed?" [9]
 fact The Academic Association effect window has the labels Learned, Effective, Additional Set Amount, Job Not Matching and Extra Slot Disabled, and the message "As your 'Additional Job Specific Effect Slot' is disabled, you can only remove Effects." The source of that additional slot is not recorded. [9]
 fact The English client lists elector skill 17 Research Support, which increases credits from College and Academic Association reports, and elector skill 31 Support Special Skills, which reduces the credits used to set College special skills or job-specific effects. [8]
+fact The Ivyro special-skills page lists 85 College skills, each with a Used Credits cost. Scholarship Recognition costs 100. Ship Speed Up 1 to 4 cost 250, 800, 1200 and 3500. The page prints those bonuses with a fullwidth percent sign. [10]
+fact The Ivyro special-skills page lists Research Knowledge 2, id 30003085, at 3000 Used Credits. The English client skill 3085 Research Knowledge 2 has 3500 in the cost field. The Korean Nojoy row Investigation Knowledge 2 lists an equip cost of 3,500 Academic Credit. [10][5][6]
 rule Sailing Era choice, opening: the College tab opens when the captain holds SE-COLLEGE-ENROLLED. The College opening conversation with the Professor and his daughter at Oxford sets that record. The Academy main quest, server.academy.college-chain, owns the conversation's steps, words and requirements; this artifact only reads the record. Until it is set the College tab is visible but locked and shows "Speak with the Professor at the College in Oxford."
 rule Sailing Era choice, opening: the Academic Association tab opens when the captain holds SE-ASSOCIATION-JOINED, set by Franklin's opening conversation in Boston and owned by the job research quest line. Until then the tab is locked and shows "Speak with Franklin at the Academic Association in Boston." Either tab can open without the other.
 rule Setting an enrollment record gives that tab 1 slot and a lifetime counter of 0. Repeating the opening conversation changes nothing.
@@ -52,6 +54,7 @@ data Academic Association slot table = lifetime 0: 1 | 10,000: 2 | 30,000: 3 | 5
 data Lifetime sources = College: College thesis reports and credit items | Academic Association: job research reports
 data Blocked states for apply = sea battle | land battle | duel | debate
 data Resource artifacts.c.academy/artifact.00704.server.academy.skill-set.college-special-skills.txt = 101 College special skills with cost, specialization, research building, effect and Korean Nojoy match
+data Resource artifacts.c.academy/artifact.00704.server.academy.skill-set.ivyro-special-skills.txt = Ivyro College special skills, 85 Used Credits rows
 data Resource artifacts.c.academy/artifact.00704.server.academy.skill-set.job-specific-effects.txt = 126 job-specific effects with job, cost, specialization, research building and effect
 data Thesis owner = artifacts.c.academy/artifact.00249.server.academy.university-thesis.txt | College research, reports and credit awards
 data Job research owner = artifacts.c.academy/artifact.00193.server.academy.job-research.txt | job research, reports and credit awards
@@ -65,6 +68,7 @@ ref [6] resources.general/nojoy/skill.txt | type University Adventure, Universit
 ref [7] artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.essay-on-navigation.txt | Description
 ref [8] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/emperor_skill.jsonl | rows 17 Research Support and 31 Support Special Skills
 ref [9] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | client UI text rows 9134, 9135, 9136, 9156 to 9158, 9163, 9164 and 9166
+ref [10] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000046.txt | Ivyro id 85000046, captured 2025-04-04, line 8 first Used Credits, line 473 Research Knowledge 2 id 30003085, 85 Used Credits blocks
 test SkillSet_should_show_locked_college_tab_with_professor_hint_when_college_enrollment_record_is_missing
 test SkillSet_should_open_college_tab_with_1_slot_when_college_enrollment_record_is_set
 test SkillSet_should_keep_association_tab_locked_when_only_college_enrollment_record_is_set
@@ -117,3 +121,4 @@ open What happened historically to thesis credits above the 60,000 balance limit
 open Where did the additional Academic Association slot come from, and when was it disabled?
 open Whether and how elector skills Research Support and Support Special Skills apply in Sailing Era, and by how much.
 open Court Gardener's Growth 2 costs 1,500 credits in the English client and 1,000 in the Japanese wiki; the English value is used. The Japanese wiki has no cost for Filibuster's Style 2, Full/Drunk Rate Decrease and Laying Efficiency 1 and 2; the English client values are used.
+open The Ivyro special-skills page lists Research Knowledge 2 at 3000 Used Credits while the English client skill 3085 and Korean Nojoy Investigation Knowledge 2 list 3500. The runtime cost stays the English client cost.
