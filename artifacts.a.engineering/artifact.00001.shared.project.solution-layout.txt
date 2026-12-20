@@ -1,13 +1,14 @@
 title Solution layout
-status undone
+status done
 depends none
 identity 00001 shared.project.solution-layout
-rule Create SailingEra.sln with ten sibling C# project folders. Each folder matches its .csproj name.
-rule SailingEra.Domain holds gameplay rules. SailingEra.Protocol holds wire contracts. Both are standalone libraries.
+rule Create ten sibling C# project folders at the root of the sailing-era-remake repository. Each folder matches its .csproj name.
+rule Sailing Era choice: one repository, three solutions, decided 2026-12-21. SailingEra.Server.slnx lists Domain, Domain.Interfaces, Protocol, BLL, DAL, Server, Migrations.PostgreSQL and Tests.Unit. SailingEra.Client.slnx lists Domain, Protocol, Client and Tests.Unit. SailingEra.EndToEnd.slnx lists only Tests.EndToEnd.
+rule SailingEra.Domain holds gameplay rules shared by server and client. SailingEra.Protocol holds wire contracts. Both are standalone libraries.
 rule SailingEra.Domain.Interfaces references Domain. SailingEra.BLL and SailingEra.DAL each reference Domain and Domain.Interfaces.
-rule SailingEra.Server composes BLL and DAL and uses Domain, Domain.Interfaces and Protocol. SailingEra.Client references only Protocol.
-rule SailingEra.Migrations.PostgreSQL is a separate executable for versioned SQL migrations. Server and Client are the game hosts.
-rule SailingEra.Tests.Unit tests rules and services in process. SailingEra.Tests.EndToEnd exercises running hosts. Production projects never reference test projects.
+rule SailingEra.Server composes BLL and DAL and uses Domain, Domain.Interfaces and Protocol. SailingEra.Client references only Domain and Protocol.
+rule SailingEra.Migrations.PostgreSQL is a separate executable for versioned SQL migrations and may reference Domain, Domain.Interfaces, BLL and DAL. Server and Client are the game hosts.
+rule SailingEra.Tests.Unit tests rules and services in process. SailingEra.Tests.EndToEnd references no project and reaches running hosts over the wire only. Production projects never reference test projects.
 rule Sailing Era choice: specification readiness is draft, blocked or ready. Publication scope is source-only, planned, enabled or withheld. Neither field changes status. Status stays undone until the named tests pass.
 rule Sailing Era choice: incidental trailing spaces are not values. A blank historical cell stays unknown, zero, not-applicable or a selected default, written as its own field.
 data Evidence 1 = GoldenRing.sln / sibling projects, domain library and named hosts
@@ -17,10 +18,15 @@ data Evidence 4 = GoldenRing.DAL.csproj / domain references, Dapper and Npgsql
 data Evidence 5 = GoldenRing.Migrations.PostgreSQL.csproj / migration executable and SQL files
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-21 ./command.a.all.tests.run.sh passed 6/6 (sailing-era-remake SailingEra.Tests.Unit/Solution.LayoutTests.cs)
 ref [1] map.txt | Source 1 / sibling projects, domain library and named hosts
 ref [2] map.txt | Source 2 / separate protocol project
 ref [3] map.txt | Source 3 / game rules and services exercised in process
 ref [4] map.txt | Source 4 / domain references, Dapper and Npgsql
 ref [5] map.txt | Source 5 / migration executable and SQL files
 test Solution_should_contain_ten_named_projects_when_loaded
+test ServerSolution_should_list_server_side_projects_when_loaded
+test ClientSolution_should_list_shared_rules_protocol_and_client_when_loaded
+test EndToEndSolution_should_list_only_end_to_end_tests_when_loaded
 test ProjectReferences_should_match_allowed_edges_when_inspecting_production_projects
+test EndToEndTests_should_reference_no_project_when_inspected
