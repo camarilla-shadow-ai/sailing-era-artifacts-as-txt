@@ -18,15 +18,9 @@ data Evidence 4 = GoldenRing.DAL.csproj / domain references, Dapper and Npgsql
 data Evidence 5 = GoldenRing.Migrations.PostgreSQL.csproj / migration executable and SQL files
 data Specification readiness = draft
 data Publication scope = planned
-data Test result = 2026-12-21 ./command.a.all.tests.run.sh passed 6/6 (sailing-era-remake SailingEra.Tests.Unit/Solution.LayoutTests.cs)
+data Test result = 2026-12-21 verified by ./command.a.all.build.sh (both solutions build with the listed projects and references); no unit tests by owner decision: unit tests prove logic only
 ref [1] map.txt | Source 1 / sibling projects, domain library and named hosts
 ref [2] map.txt | Source 2 / separate protocol project
 ref [3] map.txt | Source 3 / game rules and services exercised in process
 ref [4] map.txt | Source 4 / domain references, Dapper and Npgsql
 ref [5] map.txt | Source 5 / migration executable and SQL files
-test Solution_should_contain_ten_named_projects_when_loaded
-test ServerSolution_should_list_server_side_projects_when_loaded
-test ClientSolution_should_list_shared_rules_protocol_and_client_when_loaded
-test EndToEndSolution_should_list_only_end_to_end_tests_when_loaded
-test ProjectReferences_should_match_allowed_edges_when_inspecting_production_projects
-test EndToEndTests_should_reference_no_project_when_inspected
