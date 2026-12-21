@@ -1,5 +1,5 @@
 title Sea speed-up: per-sea bonus, cargo and wave resistance
-status undone
+status done
 depends shared.catalog.sea-areas
 identity 00041 server.voyage.sea-speed-up
 term Sea speed-up = a percentage added to a ship's speed at sea; its maximum is set per sea area
@@ -24,6 +24,7 @@ rule Sailing Era choice: the ship information shows the computed value; the UWO 
 data Example = maximum 30, load 1150, capacity 1250, WR 25, Speed Up 4: 30 x (1 - 1150 / 2500) + 10 = 26.2
 data Sea maxima = per sea in artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.resource-index.txt (line Max speed-up)
 data Linked owners = artifacts.e.ships/artifact.00373.server.ship.performance-profile.txt | artifacts.f.sailing/artifact.00023.server.voyage.sailing-leg.txt
+data Test result = 2026-12-22 ./command.a.all.tests.run.sh --no-terminal passed 259/259
 ref [1] resources.jp/wiki/Ship__ShipSpeed.txt | JP wiki Ship/ShipSpeed, snapshot 2026-11-26, section About Speed Increase
 ref [2] resources.walkerpedia/sheet.66.formulas.txt | WalkerPedia tab 66 Formulas, rows 3 to 5
 ref [3] resources.walkerpedia/sheet.72.speed-up-calculator.txt | WalkerPedia tab 72 Speed Up % Calculator, rows 1 to 32 (Huseyin_Gazi, 2017-11-26)

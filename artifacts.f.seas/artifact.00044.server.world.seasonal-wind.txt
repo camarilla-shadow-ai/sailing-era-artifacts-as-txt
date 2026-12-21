@@ -1,5 +1,5 @@
 title Seasonal wind
-status undone
+status done
 depends server.voyage.sailing-leg, shared.catalog.sea-areas
 identity 00044 server.world.seasonal-wind
 term Season = northern summer or northern winter; the southern hemisphere has the opposite season
@@ -22,6 +22,7 @@ rule Cannon accuracy in combat uses the wind relative to the firing ship (combat
 data Wind by sea = artifacts.f.seas/artifact.00044.server.world.seasonal-wind.wind-by-sea.txt
 data Latitude derivation (Sailing Era) = latitude = 2 x atan(exp((4736 - y) / 2000)) - 90 degrees, a Mercator fit of KR boundary y to Lisbon, North Sea, Laptev Sea and Cape of Good Hope
 data Season test value = epoch + 0 h: northern summer | epoch + 9 h: northern winter | epoch + 18 h: northern summer
+data Test result = 2026-12-22 ./command.a.all.tests.run.sh --no-terminal passed 259/259
 ref [1] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, section Seasons & Wind Directions (#e4adfb56)
 ref [2] resources.jp/wiki/Status.txt | JP wiki Status, snapshot 2026-11-26, lines Fore Sail, Square Sail, Rowing
 ref [3] resources.walkerpedia/sheet.66.formulas.txt | WalkerPedia tab 66 Formulas, rows 30 and 31
