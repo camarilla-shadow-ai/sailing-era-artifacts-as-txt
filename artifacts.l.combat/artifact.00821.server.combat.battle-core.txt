@@ -13,7 +13,8 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Accept Engage only 
 rule Sailing Era choice (proposed 2026-12-22, owner review): Revalidate visibility, gates from 00105, ownership, current position, membership, hostility permission and both versions at command execution, including for escort clicks resolving to the admiral.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Reject docked, hidden, disabled, protected, overlapping reserved waters or stale contacts without spending resources or pausing travel.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Centre a stationary 750 metre ring halfway along the shorter wrapped flagship displacement and snapshot wind, waves, current, coast and reefs there from the active sea at entry.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Admit the two leaders and every live member of their two formations with centre at or inside the radius, retaining hull order, pose, sail setting, speed and heading.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Admit the two leaders and every live member of their two formations with centre at or inside the radius, retaining hull order, pose, sail setting and heading.
+rule Sailing Era choice (owner 2026-12-22): Every admitted ship enters the battle at speed 0 and gathers way from its sail setting.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Check admitted hulls against land and each other before entry and refuse an obstructed start without moving ships.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Reserve each formation once, pause 00496 and hold excluded members outside combat until release.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Show a read-only ring to others, exclude late joins and hits across instances, stop outside traffic at first perimeter contact and let bystanders already inside sail out in their separate sea state.
@@ -49,6 +50,9 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Restore a partially
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use independent repeatable streams for combat, loot and each AI member from the persisted encounter seed, drawing inclusive integers from 1 to 10000 for percentage checks and passing at or below floor(percentage times 100).
 rule Sailing Era choice (proposed 2026-12-22, owner review): For the Lisbon demonstration use a fresh fixture only on explicit demo creation and preserve earned losses and charges on the 00496 voyage reset.
 rule Sailing Era choice (owner 2026-12-22, first slice): Keep a live battle in server memory and persist only the entry and the terminal result. A host restart ends every live battle as disengaged with no winner and returns the surviving ships to sea. The per-step checkpoint rules above stay for a later slice.
+rule Sailing Era choice (first slice, until 00129 lands; owner review): A lost player flagship stays where it is, restored to the 00129 recovery hull max(1, floor(maximum durability / 4)) and at least its minimum crew.
+rule Sailing Era choice (owner 2026-12-22, battle channel): Give every live battle its own hub group holding only the participants' connections. Send each step snapshot only to that group, and send the sea zone a sighting with the ring and ship positions at the start, once a second, and a clearance at the end.
+rule Sailing Era choice (owner 2026-12-22, battle channel): A participant who enters the sea again during a live battle rejoins its group and receives the battle view.
 ref [1] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, opening fleet and defeat description, accessed 2026-12-22
 ref [2] https://kamurai.fan.coocan.jp/gunjin.htm | JP beginner maritime guide, accessed 2026-12-22, attacking NPC ships after naval training, Engage button and national relations
 ref [3] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 98, lines 97-108, incapacitation and recovery
@@ -81,6 +85,7 @@ test BattleCore_should_cancel_actions_and_free_pair_when_crew_reaches_zero
 test BattleCore_should_continue_when_only_escort_sinks
 test BattleCore_should_end_in_victory_when_enemy_admiral_is_captured
 test BattleCore_should_end_without_loot_when_flagship_retreats
+test BattleCore_should_start_every_ship_at_zero_speed_when_battle_begins
 test BattleCore_should_disengage_when_tribute_is_accepted
 test BattleCore_should_deny_loot_when_both_admirals_sink_together
 test BattleCore_should_continue_when_step_17999_completes
@@ -119,6 +124,10 @@ test BattleCore_should_restore_dock_and_surviving_passage_when_defeat_is_retried
 test BattleCore_should_retry_same_step_when_third_serialization_retry_is_available
 test BattleCore_should_hold_last_committed_state_when_fourth_retry_would_be_required
 test BattleCore_should_end_live_battle_as_disengaged_when_host_restarts_in_first_slice
+test BattleCore_should_restore_quarter_hull_and_minimum_crew_when_player_flagship_is_lost_in_first_slice
+test BattleCoreEndToEnd_should_fight_garay_until_a_result_when_a_player_engages_over_the_wire
+test BattleService_should_start_the_battle_when_traffic_saves_the_passage_during_engage
+test BattleCoreEndToEnd_should_send_steps_only_to_participants_when_battle_runs
 open What were the ordinary NPC engagement distances, ring origin, radius, join window, boundary policy, tick and timeout in UWO?
 open Which player fixture, skill ranks and stores should the Lisbon demo use and should a demo reset replenish them?
 open Which flagship outcomes, simultaneous losses and reconnect rules applied outside special events?

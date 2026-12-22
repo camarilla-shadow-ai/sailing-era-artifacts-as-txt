@@ -35,7 +35,8 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Keep resting contac
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use the hull normal from the struck feature toward the incoming bow for closing speed, with the lowest local edge index breaking a corner tie.
 rule Sailing Era choice (proposed 2026-12-22, owner review): For 2137 use the acute angle between headings from zero parallel to 90 degrees abeam, comparing pre-impact through-water speeds.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Apply the same no-penetration response with no ram or boarding against land, allies and disabled hulls.
-data Preview reference = ../sailing-era-remake/SailingEra.Domain/SailingShip.cs lines 7-9, half length 10 and half beam 3.5 as of 2026-12-22
+rule Sailing Era choice (owner 2026-12-22, first slice until the continuous solver lands): In a battle, when a hull would close on another hull or on land, remove the closing part of its motion along the contact normal and keep the tangential slip, so ships slide along each other and along the shore instead of stopping.
+data Preview reference = ../sailing-era-remake/SailingEra.BLL/Rules/SailingShip.cs lines 7-9, half length 10 and half beam 3.5 as of 2026-12-22
 ref [1] resources.fandom/pages/Ram.txt | EN fandom wiki page id=6771 revision=100146 timestamp=2019-03-06T21:33:34Z, line 8, bow collision, mutual damage and maximum loss
 ref [2] resources.walkerpedia/sheet.66.formulas.txt | US community workbook 2026-12-07, WalkerPedia workbook, tab 66 of 76: Formulas, line 41, rows 46-53, ram damage, angle and melee
 ref [3] resources.jp/wiki/ShipItem__Special.txt | JP GVO wiki (snapshot 2026-11-26) ShipItem/Special, line 20, rows 20-26 and 31-34, collision attack and boarding effect
@@ -86,5 +87,6 @@ test HullContact_should_preserve_hull_when_ram_hits_reef
 test HullContact_should_skip_speed_bonus_when_evader_and_rammer_are_equal
 test HullContact_should_add_speed_bonus_when_evader_is_faster_by_one_mm_per_second
 test HullContact_should_allow_separation_without_reboarding_when_pair_is_released_in_contact
+test HullContact_should_slide_along_shore_when_contact_is_oblique
 open Which measured waterlines, inertia, restitution, ram speed units, angle curve, maximum wear probability and boarding gaps apply to these hulls?
 open Does UWO suppress boarding for particular successful ram angles or speeds?

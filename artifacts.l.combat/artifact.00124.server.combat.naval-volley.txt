@@ -32,7 +32,7 @@ rule For a ready mounted battery, validate target, range, firing arc and ammunit
 rule Sailing Era choice (proposed 2026-12-22, owner review): Accept ready mounts in slot order against one visible afloat enemy in the same battle, measuring centre distance at execution and rejecting an intervening hull or land.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use one metre per range point, maximum inclusive plus 00694 Ballistics, and minimum 30 metres inclusive or zero with Accuracy.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Allow side fire within 45 degrees of either beam and bow or stern within 30 degrees of their own axis, endpoints included.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Start a fresh ship loaded, debit one munition per accepted slot even on a miss and reset only that gauge, resolving shots immediately without projectile travel.
+rule Sailing Era choice (owner 2026-12-22, playtest): Every battery on both sides enters a battle empty and loads from gauge 0. Debit one munition per accepted slot even on a miss and reset only that gauge, resolving shots immediately without projectile travel.
 rule Sailing Era choice: follow JP Bombardment for a 100 point gauge and add floor(3.5 + 1.5 times rating + 0.5 times Gunnery + 0.5 times active Reloading) each whole second after firing.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Apply 00447 load multipliers before the final floor, cap at 100 and mark charged after six further ready seconds until fired.
 rule Sailing Era choice: follow JP and WalkerPedia for full crew at ceil(minimum + 1 + 7 times installed working guns / 8).
@@ -59,6 +59,7 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Keep explosive IDs 
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use the working gun count at the start of the order and reject a zero-gun ship before dividing, taking the first eligible slots until its ammunition runs out.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Stop resolving later slots once the target is disabled and keep their ammunition and gauges unchanged.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use the bearing of the attacker from the target for criticals and the firing ship's own bearing for its arc, reducing absolute angular differences across the 360 degree seam.
+rule Sailing Era choice (owner 2026-12-22, from the KR guide: farther shots lose impact and penetration, point blank drops extremely): Multiply each hit's damage by its distance share of the battery's maximum range: 30 percent below 20 percent, 100 percent from 20 to below 60 percent, 50 percent from 60 to below 80 percent and 15 percent from 80 percent, before the final floor.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Bombardment.txt / page.title=Bombardment, #d3501669
 data Resource artifacts.l.combat/artifact.00124.server.combat.naval-volley.bombardment-source-notes.txt = Japanese wiki / Bombardment
@@ -76,6 +77,7 @@ ref [9] resources.walkerpedia/sheet.64.skills.txt | US community workbook 2026-1
 ref [10] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, opening melee paragraph and Cannon Fight hit rate, wind, armour and figurehead paragraphs, accessed 2026-12-22
 ref [11] resources.jp/wiki/Port.txt | JP GVO wiki (snapshot 2026-11-26) Port, line 42, Munitions
 test NavalVolley_should_damage_target_when_loaded_battery_has_clear_arc
+test NavalVolley_should_hold_every_battery_empty_when_battle_begins
 test NavalVolley_should_reject_shot_when_target_is_outside_arc
 test NavalVolley_should_reject_shot_when_reload_is_active
 test NavalVolley_should_withhold_shot_when_ammo_is_empty
@@ -164,6 +166,7 @@ test NavalVolley_should_use_seven_eighths_when_galleon_has_67_crew_and_30_guns
 test NavalVolley_should_reduce_to_zero_when_critical_uses_armour_equal_to_penetration
 test NavalVolley_should_double_secondary_chance_when_loaded_shell_is_double
 test NavalVolley_should_reject_fire_arrow_without_spending_when_shell_id_is_14
+test NavalVolley_should_scale_damage_by_distance_band_when_hit_lands
 open Which exact mount fans, critical cones, range units, minimum range, ammo cost and flight delay did the US client enforce?
 open Which accuracy baseline, distance falloff, wind orientation, Handling stacking and evasion cap match observed hits?
 open How does the expanded 16-gun formula scale across mixed mounts and why do the two shot defence estimates differ?

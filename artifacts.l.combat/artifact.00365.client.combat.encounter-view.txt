@@ -9,6 +9,9 @@ fact The ready gauge turns red and later flashes. [7]
 fact The Japanese guides describe an Engage action and timed melee choices with sword and shield indicating first and second strike. [6][5]
 rule Switch the available commands when the server enters naval, boarding or land combat. Show current target and the appropriate reload, crew or technique gauge. On retreat or defeat remove combat commands and show the final result once.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Left-click the nearest visible hull under the pointer or its name to select that member and its fleet without firing or starting combat.
+rule Sailing Era choice (owner 2026-12-22): Highlight the hull under the pointer with a hand cursor; a left-click opens a menu at the pointer with name, ships, distance, Attack and Close. Only the Attack button sends Engage; a click on empty sea closes the menu; no keyboard key starts combat.
+rule Sailing Era choice (owner 2026-12-22, playtest): Draw the ring as a red wall on the water. Show every shot as muzzle flash, cannonball, smoke and a splash or burst, float its damage or miss above the target, label every battle ship with name and hull, and banner the start and the result with the shot that decided it.
+rule Sailing Era choice (owner 2026-12-22, playtest): Show a north-up battle radar with the ring, own ship, enemies and the target, and hide sailing help while a battle runs.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Show name, flag, flagship, hulls, live count, distance, engagement annulus and restrictions, disabling Engage with a reason until 00821 permits it.
 rule Sailing Era choice (proposed 2026-12-22, owner review): On Engage send the selected IDs and version once, show pending until acknowledged and clear stale selection on departure or rejection.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Show the server ring, exit direction, wind, heading, sails, clock, target bearing and range, own and target crew, current and worn hull limits, vigor, ammunition and conditions.
@@ -19,6 +22,13 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Send use, cancel, h
 rule Sailing Era choice (proposed 2026-12-22, owner review): Switch the bar on grapple to initiative, both attack and guard values, crew, countdown, four skill commands, basic strike, allowed items, ship commands and withdrawal.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Keep enemy commands hidden before reveal, disable stale controls on phase change and return to sea or recovery on one authoritative result.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Render spectators read-only from public updates without enabling target actions or exposing hidden rolls.
+rule Sailing Era choice (proposed 2026-12-22, owner review): While the start banner shows, view the battle from high above so the whole ring and every ship in it are on screen, then return to the chase camera.
+rule Sailing Era choice (owner 2026-12-22, from UWO battle footage): Report battle events as fading message lines on the left in UWO wording: engaging and the enemy fleet strength at the start, received fire with hull damage, direct or critical hits dealt, misses and sunk ships.
+rule Sailing Era choice (owner 2026-12-22, from UWO battle footage): Pull the follow camera back and up while a battle runs so the fight and the ring line are in view, and return to the sailing range when it ends.
+rule Sailing Era choice (owner 2026-12-22, from UWO battle footage): Draw the ring as a pale yellow boundary on the water.
+rule Sailing Era choice (owner 2026-12-22, battle channel): Draw the ring and ships of another captain's battle from its sightings and remove it when the battle clears.
+rule Sailing Era choice (owner 2026-12-22, prediction): While in battle, predict the own ship locally with the shared sailing rules and correct it from each battle step instead of the sea fix.
+rule Sailing Era choice (owner 2026-12-22, shot animation): Grow muzzle flash, smoke, ball, splash and burst with the camera distance beyond the 70 metre sailing view so shots stay visible from the battle camera.
 data Evidence 1 = technique.jsonl / English block 4, record 1
 ref [1] artifacts.l.combat/artifact.00317.shared.catalog.combat-techniques.technique.english-client.txt | Technique (US client / technique) / English block 4, record 1
 ref [2] resources.uwo-decompiled/c/0054aeb0.c | line 56, function 0054aeb0 reads shootrange at offset 0x264
@@ -46,4 +56,18 @@ test BattleHud_should_hide_enemy_command_when_melee_timer_is_running
 test BattleHud_should_clear_stale_target_when_phase_changes
 test BattleHud_should_present_result_once_when_final_update_repeats
 test BattleHud_should_disable_controls_when_spectating
+test BattleHud_should_highlight_hull_when_pointer_hovers_it
+test BattleHud_should_open_menu_at_pointer_when_hull_is_clicked
+test BattleHud_should_engage_only_when_attack_button_is_clicked
+test BattleHud_should_close_menu_when_empty_sea_is_clicked
+test BattleHud_should_float_damage_above_target_when_hit_arrives
+test BattleHud_should_float_miss_beside_target_when_shot_misses
+test BattleHud_should_name_the_deciding_shot_when_defeat_arrives
+test BattleHud_should_mark_ring_and_ships_on_radar_when_battle_moves
+test BattleHud_should_frame_the_whole_ring_when_battle_begins
+test BattleHud_should_report_battle_events_in_message_feed_when_shots_land
+test BattleHud_should_pull_camera_back_when_battle_begins
+test BattleHud_should_draw_others_ring_when_battle_is_sighted
+test BattleHud_should_correct_own_ship_from_battle_step_when_step_arrives
+test BattleHud_should_enlarge_shot_effects_when_camera_pulls_back
 open Which original shortcuts, range rendering constants, cooldown feedback and ring gauges were used by US clients beyond the shootrange setting?
