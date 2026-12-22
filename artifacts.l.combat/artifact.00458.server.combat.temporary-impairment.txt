@@ -3,10 +3,41 @@ status undone
 depends server.combat.naval-volley, server.combat.boarding-result
 identity 00458 server.combat.temporary-impairment
 fact Smoke lowers naval accuracy. Great confusion also weakens melee attack and defense and requires Leadership rank two or higher for the skill remedy. [1]
+fact JP confusion halves the affected side's melee stats and doubles its opponent's, while EN reports a 50 to 100 percent enemy increase. [2][3]
+fact Fire and ingress reduce durability and ingress also slows the ship and increases enemy accuracy. [2]
+fact The English guide describes fire, confusion and ingress as mutually exclusive and reports that flooding can negate Evasion. [4]
+fact Storms force a combat end in the Japanese conditions list. [2]
 rule Resolve each shot or melee exchange against active conditions on its actor. A smoke-removing item clears smoke independently of confusion. Reject an under-ranked Leadership remedy for great confusion.
+rule Sailing Era choice: follow JP confusion multipliers for ordinary confusion at lock and EN timing for conditions added after lock.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Apply the same multipliers to great confusion, cancelling the advantage when both sides are confused.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use one slot for fire, ingress or confusion with the latest successful application replacing its predecessor, retaining smoke and rigging separately.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Refresh equal effects without stacking and prevent a weaker grade from replacing a stronger grade of the same condition.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Expire smoke or confusion after 10 seconds and subtract 20 percentage points from hit chance for each.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Apply fire or ingress for ten one-second pulses of two hull each, doubled for major severity, and reduce drive by 25 percent and suppress Evasion while leaking.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Stop future pulses on cure, carry remaining timers through disengagement and prevent a second voyage tick from applying the same damage.
+rule Sailing Era choice: follow the Japanese skill gates for Leadership against great confusion and Fire Fighting against major fire, requiring rank two and accepting rank one for ordinary cases.
+rule Sailing Era choice (proposed 2026-12-22, owner review): On a server storm event terminate the ordinary fight as disengaged after already committed outcomes.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #m9b571e5
 data Resource artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt = Japanese wiki / Unusual
 ref [1] artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5
+ref [2] resources.jp/wiki/Unusual.txt | JP GVO wiki (snapshot 2026-11-26) Unusual, line 31, JP conditions rows 27-36 and storm line 50
+ref [3] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 86, lines 86 and 91-92, disorder timing
+ref [4] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, Cannon Fight section on Evasion and status exclusion before melee, accessed 2026-12-22
 test TemporaryImpairment_should_reduce_accuracy_when_attacker_is_smoked
 test TemporaryImpairment_should_preserve_great_confusion_when_leadership_rank_is_one
+test BattleCondition_should_double_enemy_stats_when_confused_at_lock
+test BattleCondition_should_cancel_advantage_when_both_start_confused
+test BattleCondition_should_replace_fire_when_flood_succeeds
+test BattleCondition_should_retain_major_grade_when_normal_fire_repeats
+test BattleCondition_should_preserve_confusion_when_smoke_is_cured
+test BattleCondition_should_clear_great_confusion_when_leadership_is_two
+test BattleCondition_should_deny_major_fire_cure_when_rank_is_one
+test BattleCondition_should_clear_major_fire_when_rank_is_two
+test BattleCondition_should_retain_smoke_when_elapsed_is_9999_ms
+test BattleCondition_should_expire_smoke_when_elapsed_is_10000_ms
+test BattleCondition_should_halve_future_loss_when_major_fire_is_cured_after_five_pulses
+test BattleCondition_should_suppress_evasion_and_slow_when_flooded
+test BattleCondition_should_carry_unpaid_pulses_once_when_encounter_ends
+test BattleCondition_should_end_without_extra_loot_when_storm_begins
+open Which condition pairs exclude each other and what are their durations, damage, cargo losses and hit penalties across editions?

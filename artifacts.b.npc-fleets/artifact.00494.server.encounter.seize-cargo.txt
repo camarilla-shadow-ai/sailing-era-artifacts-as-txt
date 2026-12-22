@@ -7,6 +7,8 @@ fact Akasan describes repeated Seize Cargo activations on a surviving NPC. His g
 rule Resolve an authorized aide activation against the engaged, surviving NPC ship during active melee. Use the ship's reviewed loot variant. Draw only from its eligible direct-plunder pool. A missing pool or an ineligible battle awards nothing.
 rule Preserve the acquisition method. Deck-only loot, appreciation rewards, unspecified methods and items inside a chest need their own acquisition steps. The chest itself can be a direct plunder candidate when the fleet lists it.
 rule Apply the server's configured chance, quantity and capacity checks once per activation. Store the result against the encounter, target and activation ID. Replaying the same activation returns its receipt. A later legitimate activation on the same surviving target can award again. Capture settlement uses a separate event.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For a demo Lieutenant with Seize Cargo 1503 use one 10 percent roll after each completed nonterminal NPC melee round keyed by pair, round and aide.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For 13227 reserve one remaining unit from the 00128 shared direct pool on success, leaving the target alive and the capture event distinct.
 data Direct plunder lookup = artifacts.b.npc-fleets/artifact.00493.shared.catalog.npc-fleets.plunder-index.txt
 data Example = Fleet 13058 lists salt for plunder and sesame for deck battle. Fleet 13677 lists a Ship Engineer's Chest. The shipbuilding book is reported from opening it. [3]
 ref [1] artifacts.c.skills/artifact.00694.shared.catalog.skills.seize-cargo.txt | US client skill 1503 and English wiki Lieutenant record
@@ -19,4 +21,9 @@ test SeizeCargo_should_return_existing_receipt_when_activation_repeats
 test SeizeCargo_should_resolve_second_activation_when_same_npc_survives
 test SeizeCargo_should_award_nothing_when_battle_is_personal_or_melee_has_ended
 test SeizeCargo_should_award_nothing_when_variant_or_eligible_drops_are_unknown
+test AidePlunder_should_award_once_when_roll_is_1000_and_eligible_cargo_remains
+test AidePlunder_should_award_nothing_when_roll_is_1001
+test AidePlunder_should_skip_activation_when_round_ends_in_capture
+test AidePlunder_should_preserve_direct_pool_when_only_letter_goods_remain
 open Which server editions document activation probability, Plunder-rank formulas, quantity caps and rare-item weights for an individual target?
+open Which trigger interval and percentage did 1503 use on 13227?

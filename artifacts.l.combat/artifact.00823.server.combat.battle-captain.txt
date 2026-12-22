@@ -1,0 +1,50 @@
+title Ordinary NPC battle orders
+status undone
+depends server.combat.hull-contact
+identity 00823 server.combat.battle-captain
+fact The Accuracy notes distinguish NPCs that approach for melee and NPCs firing from close range. [1]
+rule Sailing Era choice (proposed 2026-12-22, owner review): Select a replaceable captain per NPC member that reads its public battle view, own helm, reload, crew, stores, threats, wind and ring and submits ordinary player orders through the same validator.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Decide at entry and every fifth 50 ms step using a seeded stream per encounter and member, persisting target, waypoint, role, pending fire and next decision step.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Hold the nearest live hostile target for a uniform 3 to 6 seconds, breaking ties by member ID, refreshing immediately on loss and preferring the admiral's latest live attacker for escorts.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For a gunner pick a uniform bearing on a circle at 60 percent of longest fitted side range around the target every 3 seconds, then steer for a tangent exposing the nearer broadside.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use full sail on approach and half sail within that orbit, predicting the next turn with 00373 and rejecting paths into reefs, allies or the boundary.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Try the opposite tangent then turn inward toward clear water, lowering sails if neither course is safe.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Queue each ready in-arc mount after a uniform delay of zero to four decisions and recheck range, arc, target, ammo and friendly obstruction before sending, cancelling invalid queues.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Assign 13227 member roles by 00493, steering a boarder to contact and ordering Board only while it outnumbers its target, otherwise using gunner behaviour except for an opening ram or exhausted guns.
+rule Sailing Era choice (proposed 2026-12-22, owner review): During melee weight each affordable learned command one and the counter to the last revealed enemy command three instead, drawing once per exchange or using basic attack if none qualify.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Below 20 percent current maximum durability or 20 percent starting crew, prefer ordinary melee withdrawal then steer across the nearest clear ring edge, avoiding land.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Once per battle allow escort four to make an opening bow ram run against the selected player despite inferior crew, reverting to normal role decisions on first impact, target loss or a blocked path.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Allow ordinary contact to start boarding on that ram run even without an explicit Board order.
+rule Sailing Era choice (proposed 2026-12-22, owner review): If no slot can fire for lack of munitions or working guns, close for boarding unless already withdrawing.
+ref [1] https://w.atwiki.jp/wiki11_dol/pages/9.html | JP skill research wiki, Accuracy details, revision 2026-09-04, close-range NPC behaviour
+test BattleCaptain_should_reject_illegal_ai_fire_when_player_validation_would_fail
+test BattleCaptain_should_ignore_private_command_when_enemy_has_not_revealed_it
+test BattleCaptain_should_hold_orders_when_four_steps_have_elapsed
+test BattleCaptain_should_decide_when_fifth_step_arrives
+test BattleCaptain_should_repeat_the_same_battle_when_seed_is_the_same
+test BattleCaptain_should_restore_delayed_shot_when_host_restarts
+test BattleCaptain_should_retain_nearest_target_when_hold_is_active
+test BattleCaptain_should_retarget_when_enemy_is_disabled
+test BattleCaptain_should_protect_admiral_when_escort_selects_target
+test BattleCaptain_should_turn_to_bring_a_broadside_to_bear_when_target_is_ahead
+test BattleCaptain_should_stay_inside_the_ring_when_circling_near_its_edge
+test BattleCaptain_should_reverse_tangent_when_reef_blocks_orbit
+test BattleCaptain_should_lower_sails_when_no_heading_is_safe
+test BattleCaptain_should_fire_broadside_when_target_is_in_arc_and_battery_is_loaded
+test BattleCaptain_should_not_fire_when_target_is_outside_every_arc
+test BattleCaptain_should_cancel_shot_when_ally_blocks_line_during_delay
+test BattleCaptain_should_orbit_when_boarder_has_equal_crew
+test BattleCaptain_should_steer_to_board_when_boarder_has_more_crew_than_target
+test BattleCaptain_should_weight_guard_three_when_enemy_last_used_assault
+test BattleCaptain_should_use_basic_attack_when_vigor_is_empty
+test BattleCaptain_should_head_for_ring_edge_when_hull_is_19_of_100
+test BattleCaptain_should_keep_fighting_when_hull_is_20_of_100_and_crew_is_full
+test BattleCaptain_should_withdraw_from_melee_when_crew_is_19_of_100
+test BattleCaptain_should_keep_fighting_when_crew_is_20_of_100_and_hull_is_full
+test BattleCaptain_should_seek_opening_ram_when_escort_four_faces_95_crew
+test BattleCaptain_should_revert_to_orbit_when_opening_ram_path_is_blocked
+test BattleCaptain_should_avoid_second_opening_run_when_saved_contact_is_restored
+test BattleCaptain_should_accept_contact_melee_when_opening_ram_leaves_both_afloat
+test BattleCaptain_should_close_for_boarding_when_last_munition_is_spent
+test BattleCaptain_should_prefer_withdrawal_when_disabled_guns_and_low_hull_coincide
+open What targeting, delay, role assignment, helm and retreat distributions did ordinary Portuguese NPC crews use?

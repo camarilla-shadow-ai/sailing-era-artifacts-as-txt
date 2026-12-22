@@ -1,0 +1,127 @@
+title Ordinary NPC sea battle lifecycle
+status undone
+depends server.storage.unit-of-work, server.encounter.regional-fleet, server.combat.naval-volley, server.combat.boarding-result, server.combat.retreat, server.combat.loot-settlement, server.combat.wreck-recovery, shared.catalog.fleet-enemies, server.ship.performance-profile, server.combat.pirate-tribute, server.ship.activate-skill, server.combat.temporary-impairment, server.encounter.seize-cargo, server.encounter.fleet-passage, shared.catalog.consumables, shared.catalog.skills, server.progression.skill-slot-capacity
+identity 00821 server.combat.battle-core
+term entry = one server snapshot of the sailing participants and the player reservation and NPC passage reservation at the accepted step
+term tick = one authoritative battle step, with entry at zero and the first completed step at one
+fact The maritime guide reports fleet defeat when the admiral runs out of durability or crew. [1]
+fact The beginner guide describes double-clicking a ship and pressing Engage inside an annulus with both a near and a far exclusion. [2]
+fact Defeating a ship with a nationality can worsen relations with that nation. [2]
+fact Losing sailors or durability can incapacitate the ship and raise a white flag. [3]
+fact Nojoy lists five ships for Juan de Garay in Lisbon Open Sea 3139. [4]
+rule Sailing Era choice (proposed 2026-12-22, owner review): Accept Engage only from the controlling afloat leader at sea against a visible, ordinary, attackable NPC instance at 50 to 400 metres inclusive between flagship centres using 00373, without an NPC consent prompt.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Revalidate visibility, gates from 00105, ownership, current position, membership, hostility permission and both versions at command execution, including for escort clicks resolving to the admiral.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Reject docked, hidden, disabled, protected, overlapping reserved waters or stale contacts without spending resources or pausing travel.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Centre a stationary 750 metre ring halfway along the shorter wrapped flagship displacement and snapshot wind, waves, current, coast and reefs there from the active sea at entry.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Admit the two leaders and every live member of their two formations with centre at or inside the radius, retaining hull order, pose, sail setting, speed and heading.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Check admitted hulls against land and each other before entry and refuse an obstructed start without moving ships.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Reserve each formation once, pause 00496 and hold excluded members outside combat until release.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Show a read-only ring to others, exclude late joins and hits across instances, stop outside traffic at first perimeter contact and let bystanders already inside sail out in their separate sea state.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Run 50 ms fixed steps using elapsed server time, carrying remainder and processing all due steps without enlarging a step.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Deduplicate by encounter, actor and command ID, reject obsolete phase or ship versions and order accepted inputs by step, participant ID then sequence.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Expire effects, apply helm and legal activations, integrate to ordered contacts or exits, resolve volleys, ongoing damage then due boarding rounds, checking terminal ships after each event.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Emit one versioned snapshot per completed step with orders acknowledged, public gauges, conditions, positions and receipts, keeping unrevealed orders and private inventories out of observer updates.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Mark a disabled hull as a stationary obstacle for the remaining encounter, excluding it from targeting, boarding, crew support and new ram damage.
+rule Sailing Era choice (proposed 2026-12-22, owner review): A zero hull or zero crew disables that ship immediately under 00125 cause precedence, removes its actions and frees its partner.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Continue after escort loss and stop on flagship disable, flagship withdrawal or accepted tribute, in that order for equal event times.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Resolve simultaneous losses from one contact batch as mutual defeat without victory loot, and skip later phases once the fight ends.
+rule Sailing Era choice (proposed 2026-12-22, owner review): At 900 elapsed seconds end an otherwise live battle as disengaged with no winner after resolving the final step.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Persist the entry reservation, participants, inventory versions and initial random seed together using 00010, with one active encounter per participating ship and passage.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Checkpoint accepted steps, command receipts, random stream position, pending orders, contact locks, timers, crew pools, conditions and hull state atomically before publication.
+rule Sailing Era choice (proposed 2026-12-22, owner review): On disconnect keep simulation running with the last helm and default melee command, and on restart restore the last committed step and resume without replaying offline time.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Commit the terminal record, 00128 ledger, 00129 defeat state, skill and supply changes, ship and crew, position, passage disposition and reservation release in one transaction keyed by encounter.
+rule Sailing Era choice (proposed 2026-12-22, owner review): On write failure roll back to the last committed step, retry the same draws under 00010 only for retryable conflicts and return a duplicate receipt without another mutation.
+rule Sailing Era choice (proposed 2026-12-22, owner review): On NPC admiral loss close the voyage and cancel arrivals, otherwise resume only survivors at the saved route position with the full pause delay.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Return an afloat player to the inverse-mapped exit pose with heading and through-water speed and resume normal sailing next sea step.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Check release against the resumed NPC formation as well as world traffic and project the next legal path from that pose.
+rule Sailing Era choice (proposed 2026-12-22, owner review): When release would overlap traffic or land, use the nearest earlier legal point on the stored player track, then last valid dock if none remains.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Route defeated players to disabled recovery and keep their ship unavailable to sea commands until 00129 completes.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Persist each combatant by immutable ship and captain ID, storing original and worn maximum, current hull, current and missing crew pools, installed item IDs and wear, ranks, vigor, supplies, cooldowns and conditions.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Load these rows with the passage and encounter version for each accepted order and refuse a stale write without duplicating debits.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use a demo-only fixture for the controlling captain with Commander's Galley 18, full 450 hull and 95 crew, levels 30/20/35, training and loyalty 80, fatigue zero, no personal gear bonuses and vigor 200 of 200.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Install two Carronades 707900, Bow Falcon 730100, Stern Falcon 740100, Large Ram 900030 and optional Direct Hit Prevention 2004 at full condition on that fixture.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Supply 60 munitions, 20 timber, 20 water, two each of 1500007, 1500011, 1500033, 1500035, 1500042, 1500043, 1500105 and 1505043 with no aide or blessing.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Give the fixture rank 5 in 41, 100, 102, 103, 104, 107, 109, 111, 114, 115, 116, 117, 118, 120, 123, 125, 127, 130 and 131 plus Aboardage 134 rank 1, without modifying ordinary captain creation.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For the demo disclose the Portuguese flag before Engage and record the aggression event without an unconfigured standing change.
+rule Sailing Era choice (proposed 2026-12-22, owner review): During reservation use 00822 instead of the 00496 separation rule for participating ships, restoring passage clearance on release.
+rule Sailing Era choice (proposed 2026-12-22, owner review): On exit clear grapples, active battle effects and queued actions on both sides, preserving recasts, reload progress and persistent conditions on survivors.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Restore a partially loaded mount and its existing charge time on re-entry, adding elapsed active sailing time at the unboosted rate without resetting depleted stores.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use independent repeatable streams for combat, loot and each AI member from the persisted encounter seed, drawing inclusive integers from 1 to 10000 for percentage checks and passing at or below floor(percentage times 100).
+rule Sailing Era choice (proposed 2026-12-22, owner review): For the Lisbon demonstration use a fresh fixture only on explicit demo creation and preserve earned losses and charges on the 00496 voyage reset.
+rule Sailing Era choice (owner 2026-12-22, first slice): Keep a live battle in server memory and persist only the entry and the terminal result. A host restart ends every live battle as disengaged with no winner and returns the surviving ships to sea. The per-step checkpoint rules above stay for a later slice.
+ref [1] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, opening fleet and defeat description, accessed 2026-12-22
+ref [2] https://kamurai.fan.coocan.jp/gunjin.htm | JP beginner maritime guide, accessed 2026-12-22, attacking NPC ships after naval training, Engage button and national relations
+ref [3] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 98, lines 97-108, incapacitation and recovery
+ref [4] resources.general/nojoy/marinenpc.txt | resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | table marinenpc | id=13227, nojoy / marinenpc / id=13227, line 901, Korean Nojoy 13227, fleet count and waters lines 901-903
+test BattleCore_should_deny_engage_when_range_is_49999_mm
+test BattleCore_should_accept_engage_when_range_is_50000_mm
+test BattleCore_should_accept_engage_when_range_is_400000_mm
+test BattleCore_should_deny_engage_when_range_is_400001_mm
+test BattleCore_should_resolve_admiral_without_prompt_when_escort_is_selected
+test BattleCore_should_preserve_passage_when_target_docks_before_acceptance
+test BattleCore_should_deny_forged_order_when_caller_does_not_control_leader
+test BattleCore_should_reject_second_reservation_when_captains_race
+test BattleCore_should_keep_hidden_contact_private_when_trigger_is_absent
+test BattleCore_should_refuse_start_when_reserved_rings_intersect
+test BattleCore_should_centre_at_seam_when_flagships_straddle_wrap
+test BattleCore_should_retain_pose_and_weather_when_entry_commits
+test BattleCore_should_admit_member_when_centre_is_at_750000_mm
+test BattleCore_should_hold_member_when_centre_is_at_750001_mm
+test BattleCore_should_rollback_entry_when_one_hull_overlaps_reef
+test BattleCore_should_block_late_fire_when_observer_is_inside
+test BattleCore_should_stop_outside_hull_when_it_reaches_ring
+test BattleCore_should_keep_remainder_when_elapsed_is_49_ms
+test BattleCore_should_advance_once_when_elapsed_is_50_ms
+test BattleCore_should_match_four_steps_when_frame_takes_200_ms
+test BattleCore_should_ignore_duplicate_when_order_is_retried
+test BattleCore_should_reject_stale_fire_when_actor_has_boarded
+test BattleCore_should_resolve_contact_before_fire_when_both_are_due
+test BattleCore_should_show_same_public_result_when_two_clients_watch
+test BattleCore_should_cancel_actions_and_free_pair_when_crew_reaches_zero
+test BattleCore_should_continue_when_only_escort_sinks
+test BattleCore_should_end_in_victory_when_enemy_admiral_is_captured
+test BattleCore_should_end_without_loot_when_flagship_retreats
+test BattleCore_should_disengage_when_tribute_is_accepted
+test BattleCore_should_deny_loot_when_both_admirals_sink_together
+test BattleCore_should_continue_when_step_17999_completes
+test BattleCore_should_disengage_when_step_18000_completes
+test BattleCore_should_prefer_defeat_when_final_step_is_lethal
+test BattleCore_should_restore_random_cursor_and_locks_when_host_restarts
+test BattleCore_should_keep_last_helm_when_controller_disconnects
+test BattleCore_should_restore_all_balances_when_terminal_transaction_fails
+test BattleCore_should_settle_once_when_two_hosts_retry_final_receipt
+test BattleCore_should_cancel_arrivals_when_npc_admiral_is_lost
+test BattleCore_should_resume_saved_leg_with_survivors_when_player_loses
+test BattleCore_should_resume_sea_pose_when_exit_is_clear
+test BattleCore_should_use_previous_clear_pose_when_exit_is_occupied
+test BattleCore_should_return_to_dock_when_whole_track_is_blocked
+test BattleCore_should_block_helm_when_player_is_disabled
+test BattleCore_should_block_fire_line_when_disabled_hull_intervenes
+test BattleCore_should_check_restored_formation_when_releasing_player
+test BattleCore_should_round_trip_equipment_wear_and_cooldowns_when_loading_ship
+test BattleCore_should_reject_duplicate_debit_when_ship_version_is_stale
+test BattleCore_should_seed_legal_ship_18_when_starting_demo_only
+test BattleCore_should_permit_dhp_and_all_three_mount_types_when_fixture_is_loaded
+test BattleCore_should_debit_fixture_supplies_once_when_orders_are_retried
+test BattleCore_should_preserve_normal_starter_when_no_demo_was_requested
+test BattleCore_should_record_portugal_without_standing_delta_when_demo_attacks
+test BattleCore_should_allow_hull_touch_when_passage_avoidance_is_suspended
+test BattleCore_should_release_grapple_and_cancel_hidden_orders_when_other_flagship_leaves
+test BattleCore_should_retain_partial_load_when_reengaging_immediately
+test BattleCore_should_restore_ready_gauge_when_enough_sailing_time_has_passed
+test BattleCore_should_preserve_combat_draws_when_ai_takes_an_extra_decision
+test BattleCore_should_fail_zero_percent_when_roll_is_one
+test BattleCore_should_pass_100_percent_when_roll_is_10000
+test BattleCore_should_retain_wear_and_stores_when_demo_voyage_resets
+test BattleCore_should_complete_lisbon_round_trip_once_when_garay_is_captured_and_both_hosts_restart
+test BattleCore_should_resume_shifted_passage_when_player_withdraws_across_midnight
+test BattleCore_should_restore_dock_and_surviving_passage_when_defeat_is_retried_after_disconnect
+test BattleCore_should_retry_same_step_when_third_serialization_retry_is_available
+test BattleCore_should_hold_last_committed_state_when_fourth_retry_would_be_required
+test BattleCore_should_end_live_battle_as_disengaged_when_host_restarts_in_first_slice
+open What were the ordinary NPC engagement distances, ring origin, radius, join window, boundary policy, tick and timeout in UWO?
+open Which player fixture, skill ranks and stores should the Lisbon demo use and should a demo reset replenish them?
+open Which flagship outcomes, simultaneous losses and reconnect rules applied outside special events?
+open How much Portuguese hostility or notoriety should an unprovoked 13227 attack incur in Lisbon Open Sea?
+open No ordinary ring constants found in client battle strings, Japanese event battle pages or the unavailable Papaya sea and fleet manuals.
+open Which effects, reload gauges and recast deadlines survived an immediate second engagement?

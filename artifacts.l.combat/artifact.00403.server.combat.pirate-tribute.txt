@@ -15,6 +15,7 @@ rule Tribute Goods for Brigands are accepted only from the defender against NPC 
 rule Sailing Era choice (2026-12-04, project owner): the flagship size decides. Fine Tribute Goods (Small Ships) fit a light-size or smaller flagship, (Mid-size Ships) a standard-size or smaller flagship, (Large Ships) any flagship.
 rule Sailing Era choice (2026-12-04, project owner recollection): in lawless waters an NPC tribute offer fails with 20% chance and the item is still consumed; elsewhere it always succeeds.
 rule Sailing Era choice: Temporary Tribute Goods for Brigands works as Tribute Goods for Brigands, comes only from a starter pack, cannot be traded or sold, and is removed when it expires.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Reject tribute without item or ducat loss when the player initiated the ordinary Portuguese fleet battle.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Trader.txt / page.title=Trader, #WealthyMerchant
 data Begin = Japanese wiki / Trader  |  Records 13
@@ -70,6 +71,8 @@ test PirateTribute_should_fail_npc_offer_and_consume_item_when_lawless_roll_is_b
 test PirateTribute_should_accept_npc_offer_when_lawless_roll_is_20_percent
 test PirateTribute_should_accept_temporary_goods_when_opponent_is_npc
 test PirateTribute_should_remove_temporary_goods_when_expiry_passes
+test OrdinaryTribute_should_retain_tribute_when_garay_is_defending
 open UWO size class of each Fine Tribute Goods size, and whether UWO checked the flagship or the whole fleet, is not recorded; the flagship rule is a project choice.
 open UWO failure chance of an NPC tribute offer in lawless waters is not recorded; 20% is the project owner's recollection.
 open Expiry period of Temporary Tribute Goods for Brigands is not recorded.
+open Were there any non-pirate exceptions to the defender requirement in ordinary flag fleet encounters?

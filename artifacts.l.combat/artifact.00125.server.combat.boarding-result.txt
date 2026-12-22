@@ -3,10 +3,110 @@ status undone
 depends server.combat.naval-volley
 identity 00125 server.combat.boarding-result
 fact Reducing enemy sailors to zero in melee captures the ship. External cannon fire can instead sink a boarded vessel. [1]
+fact Training and smaller crew favour initiative, shown by sword versus shield, while the workbook simply puts the attacker first. [2][4]
+fact JP attack uses half crew, five times boarding support, half level, triple Swordplay, a quarter of gear attack, training and fatigue with unknown alpha. [2]
+fact JP guard uses quarter crew, half level, triple First Aid, one third gear defence and loyalty, while EN labels the last variable fatigue. [2][6]
+fact The JP example displays 25 crew but substitutes 225 to obtain attack 241 and guard 125. [2]
+fact Assault counters Tactics, Tactics counters Gunfire, Gunfire counters Guard and Guard counters Assault. [4][5]
+fact Assault adds rank plus four casualties and Guard counters it while risking lower offence against other commands. [8][9]
+fact Tactics adds 10 percent of base attack and defence up to twice base, cancels Gunfire and fails against Assault. [10]
+fact Gunfire lowers both enemy stats down to half base with extra effect against Guard and rank affects casualties. [11]
+fact An English guide estimates seven seconds per exchange and ten to fifteen seconds before reboarding the same opponent. [7]
+fact Second mover Retreat precedes the enemy strike while a second mover's Bell follows it and ignores Corvus. [3]
+fact Zero durability from melee items, fire or ingress during boarding can mean capture, while external fire zeroing crew or hull means sinking. [2]
 rule Enter boarding on eligible contact. Resolve a crew exchange against the engaged pair. When the last defender falls to melee, record capture. If external gunfire first disables the ship, record sinking. Publish only the first terminal result.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Freeze both hulls and block their guns, helm, non-boarding skill activations and ordinary exit until released, while allowing outside fire and allied support.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Determine initiative once by unconfused Pre-emptive Attack, then higher training, fewer sailors and lower participant ID.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Collect one hidden command per side for seven seconds from lock or last round, taking the last valid submission strictly before the deadline and defaulting to free basic attack.
+rule Sailing Era choice (proposed 2026-12-22, owner review): At lock-in validate learned command, phase, item, obstruction and vigor, consume valid costs once, then reveal both choices.
+rule Sailing Era choice: follow JP Boarding with attack = crew/2 + 5 times support + battle level/2 + 3 times Swordplay + gear attack/4 + (training - 2)/10 - (fatigue + 5 - alpha)/10.
+rule Sailing Era choice: follow JP Boarding with guard = crew/4 + battle level/2 + 3 times First Aid + gear defence/3 + (loyalty - 1)/10.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Set alpha to zero, truncate each quotient toward zero, clamp totals at zero and recompute from live crew before each strike.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Snapshot confusion multipliers at boarding and apply 00447 support effects before command modifiers, flooring final stats once.
+rule Sailing Era choice: follow the JP four-command cycle, treating equal or opposite commands as neutral matchups and cancelling the losing command effect on a counter.
+rule Sailing Era choice: follow the Assault study for rank plus four extra casualties on an uncancelled Assault.
+rule Sailing Era choice: follow the Tactics and Gunfire studies for cumulative 10 percent base Tactics gains, twice-base ceiling and half-base Gunfire floor.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Track one persistent multiplier per side from 1, adding 0.10 for Tactics or subtracting 0.10 from the opponent for Gunfire, doubling the change on a counter and clamping to 0.5 through 2 until release.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For uncancelled Guard multiply own defence by 1 + rank / 10 this round and halve own attack unless countering Assault.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Strike in initiative order, inflicting max(1, floor(5 times attack / max(1, opposing guard))) plus command casualties, capped at surviving crew.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Add floor(rank / 3) casualties for successful Tactics or Gunfire and the Guard rank on a Guard counter, doubling total casualties for the winning counter before the crew cap.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Apply 00447 melee damage modifiers before the cap, moving lost crew to the wounded pool while afloat and suppressing retaliation after disable.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Test ordinary withdrawal before either strike at max(0, 40 - 5 times enemy Corvus rating) percent, halving own guard on failure for that round and forgoing that strike.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Resolve withdrawal items instead of the user's strike with intact guard at 75 percent for Bell, 85 for Conch or 95 for Smoke Bomb, independent of Corvus.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Resolve competing withdrawals in initiative order within their timing stage, with the first success closing the exchange.
+rule Sailing Era choice (proposed 2026-12-22, owner review): After any successful break cancel remaining strikes, clear pair modifiers and reject the same pair for ten seconds and until the contact episode clears.
+rule Sailing Era choice: follow JP Boarding for capture from melee crew loss or internal hull loss during boarding, and sinking on outside shot depletion of either pool or any depletion outside boarding.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Resolve an external disable before a due melee exchange, recording a single cause and never transferring hull ownership.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Apply both eligible stat commands before the first strike and resolve boarding items or ship actions in place of the user's strike with no simultaneous basic attack.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Replace an invalid command at lock-in with basic attack and suppress a valid item effect on successful Obstruction without refunding its cost.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Clear the attempt on failure to withdraw and reopen the next seven-second round for every surviving pair.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Boarding.txt / page.title=Boarding, #j1551b69
 data Resource artifacts.l.combat/artifact.00125.server.combat.boarding-result.boarding-source-notes.txt = Japanese wiki / Boarding
 ref [1] artifacts.l.combat/artifact.00125.server.combat.boarding-result.boarding-source-notes.txt | Japanese wiki / Boarding / page.title=Boarding, #j1551b69
+ref [2] resources.jp/wiki/Boarding.txt | JP GVO wiki (snapshot 2026-11-26) Boarding, line 40, sections j1551b69, j710d478, v51b733e and b3509ca6, lines 13-55
+ref [3] resources.jp/wiki/Boarding.txt | JP GVO wiki (snapshot 2026-11-26) Boarding, line 60, lines 35-37 and 57-76, withdrawal order, Corvus and items
+ref [4] resources.walkerpedia/sheet.66.formulas.txt | US community workbook 2026-12-07, WalkerPedia workbook, tab 66 of 76: Formulas, line 61, rows 59-81, initiative, skills and counters
+ref [5] resources.jp/wiki/Skill__Soldier.txt | JP GVO wiki (snapshot 2026-11-26) Skill/Soldier, line 20, lines 19-21, boarding counters
+ref [6] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 60, lines 37-60 and 86-95, defence variable and disorder
+ref [7] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, Melee fight timing and retreat before Melee Skills, accessed 2026-12-22
+ref [8] https://w.atwiki.jp/wiki11_dol/pages/101.html | JP skill research wiki Assault, details, revision 2022-10-03
+ref [9] https://w.atwiki.jp/wiki11_dol/pages/98.html | JP skill research wiki Guard, details, revision 2019-03-10
+ref [10] https://w.atwiki.jp/wiki11_dol/pages/103.html | JP skill research wiki Tactics, details, revision 2026-09-07
+ref [11] https://w.atwiki.jp/wiki11_dol/pages/102.html | JP skill research wiki Gunfire, details, revision 2026-09-24
 test BoardingResult_should_capture_target_when_last_defender_falls_in_melee
 test BoardingResult_should_sink_target_when_external_fire_disables_it
+test MeleeRound_should_lock_helm_and_guns_when_melee_starts
+test MeleeRound_should_prefer_trained_crew_when_contact_initiator_is_less_trained
+test MeleeRound_should_prefer_smaller_crew_when_training_ties
+test MeleeRound_should_accept_last_command_when_arrival_is_6999_ms
+test MeleeRound_should_default_to_basic_when_arrival_is_7000_ms
+test MeleeRound_should_pay_once_when_valid_command_is_retransmitted
+test MeleeRound_should_reject_without_cost_when_vigor_is_short
+test MeleeRound_should_match_attack_241_guard_125_when_jp_example_uses_225_crew
+test MeleeRound_should_reduce_attack_when_fatigue_term_crosses_ten
+test MeleeRound_should_use_loyalty_when_guard_is_computed
+test MeleeRound_should_freeze_disorder_factor_when_condition_changes_mid_pair
+test MeleeRound_should_cancel_tactics_when_opponent_assaults
+test MeleeRound_should_cancel_gunfire_when_opponent_uses_tactics
+test MeleeRound_should_cancel_guard_when_opponent_uses_gunfire
+test MeleeRound_should_cancel_assault_when_opponent_guards
+test MeleeRound_should_apply_both_normally_when_commands_are_opposite
+test MeleeRound_should_add_five_when_assault_rank_is_one
+test MeleeRound_should_cap_tactics_at_two_when_eleventh_normal_gain_arrives
+test MeleeRound_should_keep_tactics_at_19_tenths_when_nine_gains_arrive
+test MeleeRound_should_reach_twice_base_when_tenth_gain_arrives
+test MeleeRound_should_retain_six_tenths_when_four_gunfire_losses_apply
+test MeleeRound_should_stop_at_half_when_fifth_gunfire_loss_applies
+test MeleeRound_should_halve_attack_when_guard_faces_basic
+test MeleeRound_should_lose_five_when_attack_equals_guard_without_bonuses
+test MeleeRound_should_lose_at_least_one_when_guard_exceeds_five_times_attack
+test MeleeRound_should_add_no_command_casualty_when_gunfire_is_rank_two
+test MeleeRound_should_add_one_command_casualty_when_gunfire_is_rank_three
+test MeleeRound_should_counter_with_guard_rank_when_opponent_assaults
+test MeleeRound_should_recompute_reply_when_first_strike_removes_wounded
+test MeleeRound_should_skip_retaliation_when_first_strike_captures
+test MeleeRound_should_escape_before_attack_when_second_mover_withdraws_and_rolls_4000
+test MeleeRound_should_halve_guard_when_plain_retreat_roll_is_4001
+test MeleeRound_should_take_first_hit_when_second_mover_uses_bell
+test MeleeRound_should_ignore_corvus_when_bell_roll_is_7500
+test MeleeRound_should_remain_paired_when_bell_roll_is_7501
+test MeleeRound_should_withdraw_when_conch_roll_is_8500
+test MeleeRound_should_stay_when_conch_roll_is_8501
+test MeleeRound_should_withdraw_when_smoke_bomb_roll_is_9500
+test MeleeRound_should_stay_when_smoke_bomb_roll_is_9501
+test MeleeRound_should_stop_remaining_attempts_when_first_withdrawal_succeeds
+test MeleeRound_should_deny_rematch_when_separated_for_9999_ms
+test MeleeRound_should_allow_new_contact_when_separated_for_10000_ms
+test MeleeRound_should_capture_when_fire_empties_hull_during_melee
+test MeleeRound_should_sink_when_grape_empties_crew_during_melee
+test MeleeRound_should_sink_when_hull_reaches_zero_outside_melee
+test MeleeRound_should_settle_one_sink_when_cannon_and_melee_are_due_together
+test MeleeRound_should_modify_first_strike_when_second_mover_uses_gunfire
+test MeleeRound_should_omit_basic_attack_when_using_pump
+test MeleeRound_should_replace_unaffordable_order_when_vigor_changes_before_lock
+test MeleeRound_should_consume_item_without_effect_when_obstruction_succeeds
+test MeleeRound_should_allow_fresh_command_when_withdrawal_fails
+open Which JP PvP boarding details apply unchanged to normal NPC encounters?
+open What are alpha, rounding, initiative weights, the attack versus defence casualty curve and the precise Guard and counter bonuses?
+open What are the exact withdrawal chances, step cutoffs, re-entry lock and priority of competing withdrawals?

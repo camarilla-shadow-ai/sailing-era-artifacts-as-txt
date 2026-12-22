@@ -11,6 +11,17 @@ rule Use the named fleet’s constant speed over ground for scheduled travel. Fo
 rule Use the Sailing Era server calendar for every clock. An eligible ordinary fleet starts at the first listed daily departure on or after activation. A one-way service can sail again at its next daily slot. A return service or loop runs continuously from that first departure and retains its phase across midnight and restarts. Skip a daily slot if the fleet is already underway. Combat delays the remaining arrival and subsequent repeating departures by the pause duration.
 rule A defeat during an ordinary repeating service ends that instance. Use the next eligible daily slot to open a new service. For Oswald Remington 13153, use his reported five-minute delay to start a fresh voyage from Nantes 300 seconds after defeat if still eligible. Skip competing scheduled departures during that delay and while the new voyage is active. For Yerofey Khabarov 67458, adopt a 420-second port stay on each completed loop.
 rule On sighting an ordinary fleet show its catalog NPC name and fleet nationality. Keep that identity through a change of sea, docking and combat. Resolve the name and nationality from the selected fleet ID, including when several captains share a route.
+rule Sailing Era choice: the server checks the admiral and every escort against the same coast and reefs as players. Start each ship in clear water. Withhold a fleet without a clear approach and continue sailing the others. Keep the formation behind the admiral where water allows.
+rule Sailing Era choice: steer the admiral around reefs within the scheduled leg time. Each escort steers around obstructions toward its own station. Add one admiral speed per five chart units of station error, proportional to the gap. Stop the pull at the station.
+rule Sailing Era choice: the server keeps NPC hulls clear of players, other fleets and their own fleetmates by one ship length between centres. If a player enters within that clearance, the NPC moves apart. After a detour the admiral regains the scheduled course and escorts regain their stations. A player sailing into an NPC stops and can steer away. Predict the stop on the client until the NPC clears the course.
+rule Sailing Era choice: send escort positions and headings in hull order on sighting, snapshot and movement. The client interpolates each ship independently.
+rule Sailing Era choice: predict contact with the latest server positions of fleet ships while drawing their interpolated positions. Use the server speed after a disputed stop. Keep hull recoil out of the camera.
+rule Sailing Era choice: when the server corrects a player by more than a ship length, keep the displayed hull, camera and wake together and ease the correction over successive frames. Turn through the shorter angle.
+rule Sailing Era choice: when following a fleet, check clearance at each player step against the moving ships. A reloaded fleet blocks only its restored positions. Between reports, predict each ship from its last two positions for at most one tick.
+rule Sailing Era choice: once the helm holds steady, follow the reported heading without waiting for a ship length of drift. Ease the visible turn. Keep speed and sail deployment in step with the server after sail handling ends.
+rule Sailing Era choice: assign each fleet hull its 00302 client ID and use the corresponding local SHIP<id>_01 preview and rig when available. Pad IDs to at least two digits. Fall back to the procedural ship for a missing model. Keep the player's selection and crew separate.
+rule Sailing Era choice: turn player and fleet sails through the shortest wind change over one sea tick, advancing every frame. Use the reported wind immediately for sailing.
+rule Sailing Era choice: a demo voyage reset returns the chosen captain to the port approach and starts the demo passage leaving that port on the first outbound leg. Preserve the captain, accounts, other players and unrelated passages. If a sea tick writes the passage during reset, retry the transaction with the latest passage. Normal resume retains the saved course.
 data Sailing Era example = Kemas Reis, Nojoy 12594, sails from Candia (US city 39) to Athens (38). Use the track companion, east-positive X and south-positive Y. The scheduled formation has three Heavy Galleys at 5.5 nominal knots. It departs at 04:30:00 and arrives at 04:31:45 server time. Original departure time, speed and intermediate waypoints are unrecorded.
 data Resource artifacts.b.fleets-underway/artifact.00496.server.encounter.fleet-passage.ordinary-routes.txt = 106 project tracks for 140 moving fleet IDs. Each identifies both cities, water approaches, intermediate points and the one-way or return behavior. Kemas Reis is the Candia to Athens row.
 data Timing fixture = For a repeat trip with a 60-second port stay, hold through second 59 and depart at second 60. The fixture stay is a project choice. Khabarov's approximately seven-minute stay and Remington's five-minute post-defeat observation describe those particular reports.
@@ -38,4 +49,32 @@ test FleetPassage_should_hold_for_420_seconds_when_khabarov_completes_the_publis
 test FleetPassage_should_use_the_distinct_return_course_when_la_salle_departs_veracruz
 test FleetPassage_should_keep_the_shifted_return_time_when_a_combat_pause_spans_midnight
 test FleetPassage_should_show_pedro_de_quiros_and_spain_when_the_hobart_fleet_crosses_a_sea_boundary
+test FleetPassage_should_keep_the_admiral_in_water_when_a_reef_blocks_the_course
+test FleetPassage_should_start_escorts_in_water_when_formation_overlaps_land
+test FleetPassage_should_steer_an_escort_around_a_reef_when_its_station_crosses_rocks
+test FleetPassage_should_pull_escorts_faster_when_farther_from_formation
+test SeaTraffic_should_keep_the_bow_off_land_when_the_course_starts_beside_the_shore
+test FleetPassage_should_separate_rows_when_the_coast_blocks_both_stations
+test FleetPassage_should_rejoin_the_course_and_formation_when_a_player_blocks_the_admiral
+test FleetPassage_should_clear_the_other_fleet_when_two_courses_meet
+test ServerSailing_should_clear_the_escort_when_a_player_enters_close_to_it
+test ServerSailing_should_stop_a_player_when_an_npc_blocks_the_bow
+test SeaSession_should_predict_a_stop_and_resume_when_an_escort_clears_the_course
+test SeaTraffic_should_continue_sailing_other_fleets_when_no_clear_approach_exists
+test SeaTraffic_should_send_each_escort_to_both_captains_when_a_fleet_moves
+test SeaContacts_should_interpolate_each_escort_when_the_server_reports_its_course
+test SeaContacts_should_use_the_latest_escort_for_collision_when_drawing_an_earlier_position
+test SeaSession_should_stop_drifting_when_the_server_reports_a_stop
+test SeaSession_should_keep_the_camera_steady_when_the_hull_recoils_against_an_escort
+test SeaSession_should_ease_the_ship_and_camera_together_when_the_server_corrects_the_course
+test SeaTraffic_should_keep_speed_when_following_a_faster_fleet
+test SeaContacts_should_keep_speed_when_following_a_faster_escort_between_moves
+test SeaSession_should_hold_the_server_heading_when_a_turn_ends_between_ticks
+test SeaSession_should_keep_the_server_speed_and_sails_when_sail_handling_ends_between_ticks
+test FleetPassage_should_leave_the_old_course_clear_when_reloading_a_voyage
+test FleetModels_should_select_the_registered_hull_and_rig_when_preview_art_is_available
+test FleetModels_should_fall_back_to_the_procedural_model_when_the_hull_has_no_preview_model
+test SeaSession_should_turn_player_and_fleet_sails_smoothly_when_wind_crosses_north
+test DemoVoyage_should_restart_only_the_chosen_captain_and_departing_fleet_when_resetting_at_a_port
+test DemoVoyage_should_restart_the_passage_when_a_sea_tick_updates_it_during_reset
 open Which UWO editions document departure clocks, port waits, speeds and return legs for other named fleets? Which paths pass the Sailing Era runtime collision and harbor-entry checks?

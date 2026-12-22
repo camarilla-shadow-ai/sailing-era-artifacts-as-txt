@@ -3,10 +3,37 @@ status undone
 depends server.port.provision-hold
 identity 00123 server.ship.repair-damage
 fact The port lists repair timber as a supply for restoring hull durability. [1]
+fact Repair consumes one timber and 10 vigor with more recovery at higher rank in the Japanese list. [2]
+fact Surgery costs 30 vigor and one water, has a declining recovery ceiling and cannot be cast while the user is in melee. [2][3]
+fact Fleet Repair and Surgery require no extra supplies per beneficiary and Rescue handles overboard sailors. [4][3]
 rule Use one repair unit on a damaged owned vessel. Increase current durability by the configured repair amount up to its current maximum. Reject repair with no material or at full durability.
 rule Sailing Era restores ten durability per consumed repair timber, capped at the current maximum. Reject zero damage and an empty stock. Persist repair and the new amount in the same receipt.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use the existing ten hull per timber for every Repair rank, once per damaged allied participant in the ring, consuming one timber and 10 vigor total before support modifiers.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Put ordinary cannon survivors lost to injury and melee losses in wounded and only wave or shaking losses in overboard.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Keep wounded and overboard pools disjoint and cap total aboard plus both pools by crew at entry.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Restore min(wounded, 1 + Surgery rank) per eligible fleet ship for one water and 30 vigor total, applying Medical Support before capping at wounds.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Restore min(overboard, Rescue rank) aboard the caster for 10 vigor and never revive a disabled ship in combat.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Require the caster free of melee, allow a grappled beneficiary, exclude disabled or departed targets and spend nothing when all targets are full or the action is blocked.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Apply each qualifying support once, multiplying Repair by 1.5 for Repair Support and by 2 for own Intensive Repair at zero sails, and Surgery by 1.5 for Medical Support, flooring before caps.
 data Evidence 1 = resources.jp/wiki/Port.txt / page.title=Port, #ne18b81e
 ref [1] artifacts.f.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt | Japanese wiki / Port / page.title=Port, #ne18b81e
+ref [2] resources.jp/wiki/Skill__List.txt | JP GVO wiki (snapshot 2026-11-26) Skill/List, line 119, rows 33, 119, 123 and 125, Rescue, Repair, First Aid and Surgery
+ref [3] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 85, lines 84-87, fleet Surgery and Rescue
+ref [4] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, Basics paragraph on fleet healing, accessed 2026-12-22
 test RepairDamage_should_cap_durability_when_repair_exceeds_missing_points
 test RepairDamage_should_preserve_material_when_hull_is_full
 test RepairDamage_should_reject_repair_when_material_is_empty
+test BattleSupport_should_repair_two_allies_for_one_timber_when_both_are_damaged
+test BattleSupport_should_cap_at_worn_maximum_when_ten_would_overfill
+test BattleSupport_should_spend_nothing_when_water_is_zero
+test BattleSupport_should_restore_two_per_ally_when_one_water_and_surgery_one
+test BattleSupport_should_cap_at_wounds_when_medical_support_exceeds_losses
+test BattleSupport_should_separate_shaking_from_grape_when_both_remove_crew
+test BattleSupport_should_rescue_only_overboard_when_both_pools_have_losses
+test BattleSupport_should_refuse_when_caster_is_grappled
+test BattleSupport_should_heal_grappled_ally_when_caster_is_free
+test BattleSupport_should_exclude_disabled_when_fleet_repair_resolves
+test BattleSupport_should_preserve_water_when_no_wounded_remain
+test BattleSupport_should_restore_thirty_when_both_repair_bonuses_and_sails_zero
+test BattleSupport_should_restore_fifteen_when_both_repair_bonuses_and_sails_above_zero
+open What rank recovery amounts, fleet radius, declining wound cap and material rounding applied to Repair, Surgery and Rescue in battle?

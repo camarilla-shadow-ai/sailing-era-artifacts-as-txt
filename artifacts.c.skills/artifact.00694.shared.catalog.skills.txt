@@ -4,12 +4,24 @@ depends shared.catalog.profession-skills
 identity 00694 shared.catalog.skills
 fact The captured English client skill table contains 1499 rows, including unnamed placeholders and multiple records with the same displayed name. [1]
 fact The Japanese skill list (snapshot 2026-11-26) gives 98 ordinary adventure, trade and battle skills with maximum rank, career levels, prerequisites, vigor, effect, refinement, favoured and expert jobs and teachers, plus 32 language skills. [2]
+fact The client separates Steering 100, Evasion 103 and university Handling Skills 3017 and 3039. [3]
+fact The Japanese list specifies active costs, passive ranks, melee counters and the timber and water requirements. [4]
+fact The military guide reports 60 + 10 times rank seconds for Accuracy, Ballistics, Reloading, Penetration and Evasion. [5]
+fact Ballistics is reported to add 150 range independent of rank and 50 more after refinement. [6]
+fact A Japanese 16-gun test rounds Penetration up to the next even rank per hitting slot and doubles critical gains, versus WalkerPedia's five per rank per volley. [7][9]
+fact The Japanese Reloading study describes an initial gauge fill rather than faster continuous gain. [8]
 rule Give every named skill in the selected client capture a named English text file, preserving each native key and source variant. Preserve existing English costs, levels, effects and requirements alongside client text.
 rule Keep ordinary captain skills, languages, aide skills, ship skills, equipment effects, university effects and pet support abilities typed by their documented source system. A common display label does not give them one learning or activation rule.
 rule Keep ordinary learn, train, store and refine behaviors in this group. Professions and job requirements remain in Characters; the skill catalog links to them rather than duplicating jobs.
 rule Pet Training is a captain's adventure skill. A pet support ability is separately gated by the active pet, captain's Pet Training rank and intimacy. Link to the dedicated pet-support catalog for those abilities.
 rule Each of the 98 ordinary skill files carries a "Japanese skill list" block. Read it from a player's view: what the skill does, how to learn it, how far it can rise, which jobs favour it and how it trains.
 rule Keep university research, credits, unlocking and equipping in Academy. List the university's skill references here without treating university effects as ordinary purchased skills.
+rule Sailing Era choice: follow the military guide for the five sustained artillery and evasion durations from activation, using shown rank at acceptance.
+rule Sailing Era choice: follow the Japanese Ballistics range extension and use the selected 00124 coefficients for hit, reload and Penetration.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Read only learned available captain skills and eligible boosts from 00701, consume the naval rank sheet costs on acceptance, and reject inactive, locked or unaffordable actions without cost.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use 60 seconds for Aboardage, Rowing and Escape, with manual cancellation, one second between successful non-melee skill or item actions per captain and no automatic renewal in the ring.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Allow each melee round one command instead of charging the naval action timer, with no passive cost and no automatic vigor refill.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Limit the ordinary demo to reviewed actions and installed ship effects, excluding sea mines, loot rank modifiers and pre-entry abilities from the naval bar.
 data Skill system owners = learn and prerequisite tree 00146 | rank training 00332 | skill book 00334 | refinement 00335 | rank caps 00701 | slot capacity 00702 | skill notes 00703 | languages 00247
 data Skill tree = artifacts.c.skills/artifact.00146.server.progression.learn-skill.skill-tree.txt
 data Training actions = artifacts.c.skills/artifact.00332.server.progression.rank-training.training-actions.txt
@@ -23,12 +35,37 @@ data Resource index artifacts.c.skills/artifact.00694.shared.catalog.skills.reso
 data Ship skills = artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.resource-index.txt | Separate named ship-skill definitions, effects and hull links
 data Part artifacts.c.skills/artifact.00694.shared.catalog.skills.skill.nojoy.txt = Skills (Nojoy / skill)  |  466 records  |  2270 Archaeology through 3799827 Return of the return permit
 data Part artifacts.c.skills/artifact.00694.shared.catalog.skills.skill-refinement-effects.nojoy.txt = Skill refinement effects (Nojoy / skillrefinementeffect)  |  43 records  |  67422 Reduced activeness through 3700866 Phosphorus
+data Resource artifacts.c.skills/artifact.00694.shared.catalog.skills.naval-ranks.txt = Naval ranks, costs and effect destinations
 ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/skill.jsonl | all rows; native key at offset 0
 ref [2] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, all 130 rows
+ref [3] resources.uwo-client/english-tables/skill.txt | UWO English client table skill (text/4), line 84, US skill IDs 18, 75, 78, 80, 100-134 and university effects 3017 and 3039 at lines 978 and 1000
+ref [4] resources.jp/wiki/Skill__List.txt | JP GVO wiki (snapshot 2026-11-26) Skill/List, line 113, JP rows 33, 67-68, 100-109 and 113-127, costs, timing and effects
+ref [5] https://kamurai.fan.coocan.jp/skill/skill-gunjin.htm | JP military skill guide, Evasion, Accuracy, Ballistics, Reloading and Penetration effect sections, accessed 2026-12-22
+ref [6] https://w.atwiki.jp/wiki11_dol/pages/10.html | JP skill research wiki Ballistics, details and refinement, revision 2019-03-12
+ref [7] https://w.atwiki.jp/wiki11_dol/pages/18.html | JP skill research wiki Penetration, full hits with 16 guns, revision 2026-04-26
+ref [8] https://w.atwiki.jp/wiki11_dol/pages/12.html | JP skill research wiki Reloading, details, revision 2026-08-23
+ref [9] resources.walkerpedia/sheet.66.formulas.txt | US community workbook 2026-12-07, WalkerPedia workbook, tab 66 of 76: Formulas, line 20, rows 15-43, Penetration and accuracy
 test SkillCatalog_should_preserve_native_variants_when_two_records_share_a_name
 test SkillCatalog_should_link_pet_ability_when_browsing_pet_support
 test SkillCatalog_should_link_academy_rules_when_browsing_university_effects
 test SkillCatalog_should_keep_unknown_requirement_when_source_omits_value
 test SkillCatalog_should_show_japanese_list_block_when_recognition_file_is_opened
+test NavalRanks_should_expire_after_70_seconds_when_accuracy_rank_is_one
+test NavalRanks_should_expire_after_260_seconds_when_evasion_rank_is_twenty
+test NavalRanks_should_keep_duration_when_boost_expires_after_activation
+test NavalRanks_should_extend_to_490_when_707900_uses_ballistics_one
+test NavalRanks_should_extend_to_540_when_707900_uses_refined_ballistics
+test NavalRanks_should_exclude_university_handling_when_only_steering_is_learned
+test NavalRanks_should_reject_accuracy_when_vigor_is_19
+test NavalRanks_should_debit_accuracy_when_vigor_is_20
+test NavalRanks_should_reject_action_when_elapsed_is_999_ms
+test NavalRanks_should_accept_action_when_elapsed_is_1000_ms
+test NavalRanks_should_keep_aboardage_when_elapsed_is_59999_ms
+test NavalRanks_should_release_aboardage_when_elapsed_is_60000_ms
+test NavalRanks_should_retain_paid_cost_when_buff_is_cancelled
+test NavalRanks_should_skip_vigor_timer_when_melee_command_is_due
+test NavalRanks_should_exclude_caution_and_mines_when_opening_naval_actions
 open Undecoded source fields are preserved in order and do not establish authoritative formulas or runtime activation policies.
 open The 32 Japanese language rows are not imported into language files; server.progression.language-access owns them.
+open Which US rank curves, durations, refined effects, malfunction rates and shared action delays differ from these guides?
+open Does the even-rank Penetration test apply below 16 guns and does Reloading prefill or change rate?

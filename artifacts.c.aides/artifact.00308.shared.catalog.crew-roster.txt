@@ -3,9 +3,16 @@ status undone
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00308 shared.catalog.crew-roster
 fact The US English client aide_post table contains 6 records. [1]
+fact Learned aide effects require their assigned post, with Lieutenant 4 providing shell defence, Obstruction 1501 and Seize Cargo 1503. [6][7][8]
+fact The maritime guide gives rank 10 above 90 Lieutenant trait, reducing regular damage by 50 percent and critical damage by 30 percent. [9]
+fact WalkerPedia's expanded factors agree but its general shot defence note reports 26 to 32 percent. [10]
 rule List hiring or rescue candidates by verified port or region and retain role, availability and reward relationships. Treat scene appearance and hiring eligibility independently.
 rule A rescue portrait with no location cannot add a candidate to every port.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Only an assigned qualified Lieutenant with the learned matching active defence contributes, mapping 1400 through 1407 in order to shell IDs 0, 1, 2, 3, 4, 5, 17 and 18.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use rank ceil(trait / 10) capped at ten and reduce ordinary damage by 5 percent per rank or critical damage by 3 percent per rank once.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Test learned Obstruction once per hostile melee item at 20 percent before effect but after cost, then route eligible Seize Cargo events to 00494.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Keep the demo without aides by default and reject unreviewed enhancement, reinforcement and aide fleet actions.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = aide_post.jsonl / English block 4, aide_post, all rows, native key at array offset 0, 6 records, native IDs 0 to 5
 data Evidence 2 = rescue_npc.jsonl / English block 4, rescue_npc, all rows, native key at array offset 0, 32 records, native IDs 1 to 32
@@ -93,4 +100,19 @@ ref [2] artifacts.c.aides/artifact.00308.shared.catalog.crew-roster.txt | Rescue
 ref [3] artifacts.c.aides/artifact.00308.shared.catalog.crew-roster.thank-you-letter.txt | Thank you letter (US client / thank_you_letter) / English block 4, thank_you_letter, all rows, native key at array offset 0, 7 records, native IDs 1 to 7
 ref [4] artifacts.c.aides/artifact.00308.shared.catalog.crew-roster.caravan-person.txt | Caravan person (US client / caravan_person) / English block 4, caravan_person, all rows, native key at array offset 0, 10 records, native IDs 1 to 10
 ref [5] artifacts.c.aides/artifact.00308.shared.catalog.crew-roster.aide.nojoy.txt | Aides (Nojoy / aide) / Korean Nojoy, aide, all rows, key=id, 126 records, native IDs 14488 to 3227697
+ref [6] resources.jp/wiki/Adjutant__Skill.txt | JP GVO wiki (snapshot 2026-11-26) Adjutant/Skill, line 104, lines 17-22, 44, 104-118, learning, post and Lieutenant effects
+ref [7] resources.uwo-client/english-tables/skill.txt | UWO English client table skill (text/4), line 725, IDs 1400-1407, 1420-1427 and 1501-1506, lines 725-747
+ref [8] resources.uwo-client/english-tables/aide_post.txt | UWO English client table aide_post (text/4), line 10, Lieutenant post 4
+ref [9] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, Cannon Fight defensive effects, Shot Defense at Lieutenant trait above 90, accessed 2026-12-22
+ref [10] resources.walkerpedia/sheet.66.formulas.txt | US community workbook 2026-12-07, WalkerPedia workbook, tab 66 of 76: Formulas, line 21, rows 20-21 and 43, conflicting defence estimates
 test CrewRoster_should_withhold_location_when_rescue_record_contains_only_identity
+test BattleAide_should_ignore_defence_when_lieutenant_post_is_vacant
+test BattleAide_should_ignore_normal_defence_when_shell_is_double
+test BattleAide_should_use_rank_nine_when_trait_is_90
+test BattleAide_should_use_rank_ten_when_trait_is_91
+test BattleAide_should_halve_normal_damage_when_matching_rank_ten
+test BattleAide_should_retain_seventy_percent_when_matching_rank_ten_critical
+test BattleAide_should_cancel_item_effect_when_obstruction_roll_is_2000
+test BattleAide_should_retain_item_effect_when_obstruction_roll_is_2001
+test BattleAide_should_withhold_aide_orders_when_demo_has_no_aide
+open What are the actual aide rank intervals, activation costs, durations, Obstruction odds and enhancement values for these posts?

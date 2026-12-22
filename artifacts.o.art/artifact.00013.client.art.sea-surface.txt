@@ -1,11 +1,36 @@
 title Sea surface
-status undone
+status processing
 depends none
 identity 00013 client.art.sea-surface
 rule Create a seamless sea texture with muted blue-green tones and broad wave shapes that read at ship scale.
+rule Sailing Era choice: shelter the port approach. Add long travelling swells as the shelf gives way to open water. Offshore troughs reach below the moderate sea range. Float hulls and wake foam on the same surface and keep the camera above the crests.
+rule Sailing Era choice: shade broad blue-green faces and dark troughs. Show broken whitecaps on high crests, short foam behind the stern and a narrow wash where the water meets rocks and land.
+rule Sailing Era choice: on the passage out of Lisbon, build from roughly 2 through 3, 5 and 8 metre waves by 800 metres from shore. Then build to occasional 20 metre waves at 1 km, measured from trough to crest. Smaller waves pass between sets. Reserve 40 metre waves for future storms.
+rule Sailing Era choice: show sparse, short, pale flecks along the highest crests and keep troughs clear. Stern foam fans out with distance travelled and fades into the water.
+rule Sailing Era choice: use the irregular foam shapes from the supplied screenshots. Let the swell reveal and dissolve connected sheets with torn edges, holes and smaller scattered patches. At night, grey foam brightens near the ship's light.
+rule Sailing Era choice: keep overlapping fair weather waves off Lisbon within 10 metres either side of mean water level. Scale the offshore swell and its limit linearly with the sea wave levels from 00040 and 00042. Level 3 gives 20 metres trough to crest and level 31 gives 30 metres. Blend across borders and the longitude seam. Ship wave resistance does not change the water surface.
+rule Sailing Era choice: in sheltered night water show a dark plum centre and a pale turquoise glow near the coast. Follow the waterline with a solid rim and two thin broken contours. Outline individual rocks where they meet the surface.
+rule Sailing Era choice: let the open water fade from muted navy in daylight to deep plum at night. Use the daylight reference foreground colour (0.17, 0.22, 0.27) before sky reflections and haze. Soften the faces of waves, break reflections into low ripples and let clear pale shallows follow the depth of the seabed. Keep wave heights, whitecaps and wake.
+rule Sailing Era choice: on moving ships break pale foam along the bow and flanks, then spread a torn, bubbly wake from the stern. Let the brighter crests separate into drifting flecks.
+rule Sailing Era choice: churn small white eddies where rowing blades enter the water. Stop adding foam when the blades lift or rest. Leave expanding flecks at the pull until they dissolve.
+rule Sailing Era choice: keep the wake attached through turns. Leave each part of the trail where the stern passed.
 data Evidence 1 = Scene1_Ocean.png / separate ocean layer in intro scene
 data Evidence 2 = sources.txt / intro bundle, Scene1_Ocean path ID 38
 output assets/water/sea-surface.png
 ref [1] map.txt | Source 47 / separate ocean layer in intro scene
 ref [2] artifacts.o.art/artifact.00216.client.art.shore-foam.txt | Sources txt (Source notes / sources.txt) / intro bundle, Scene1_Ocean path ID 38
 test SeaSurface_should_show_continuous_waves_when_tiled_at_ship_scale
+test SeaSurface_should_deepen_the_troughs_when_leaving_the_sheltered_shelf
+test SeaSurface_should_lift_wake_foam_with_the_waves_when_sailing_offshore
+test SeaSurface_should_keep_the_camera_above_crests_when_the_hull_drops_into_a_trough
+test SeaSurface_should_build_from_two_to_occasional_twenty_metre_waves_when_sailing_offshore
+test SeaSurface_should_limit_waves_to_twenty_metres_when_open_ocean_swells_overlap
+test SeaSurface_should_spread_stern_foam_by_distance_when_sailing_at_different_speeds
+test SeaSurface_should_raise_the_offshore_limit_from_twenty_to_thirty_metres_when_the_mapped_wave_level_rises
+test SeaSurface_should_blend_swell_when_crossing_a_sea_boundary_or_the_longitude_seam
+test SeaSurface_should_keep_the_camera_above_thirty_metre_waves_when_zoomed_into_a_trough
+test SeaSurface_should_fade_from_navy_to_deep_plum_when_daylight_fades
+test SeaSurface_should_line_both_sides_and_fan_from_the_stern_when_a_hull_moves
+test SeaSurface_should_churn_at_the_blade_when_an_oar_pulls_through_water
+test SeaSurface_should_leave_fading_eddies_behind_when_the_blade_lifts
+test SeaSurface_should_follow_the_stern_when_the_ship_turns

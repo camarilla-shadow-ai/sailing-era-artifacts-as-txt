@@ -6,11 +6,15 @@ fact The US English client fleet_obstruction table contains 16 records. [1]
 fact The Korean snapshot records 1,192 maritime NPC entries. The reward rows identify a loot type within each entry and distinguish plunder, deck battle, letters of appreciation and unspecified methods. Twenty-two distinct recipe books appear on 24 plunder rows. [2]
 fact Venetian Merchant Fleet 12901 has three loot types. Only type 2 lists recipe book 9788. Its reported 960 ducats and marble statues distinguish it from two fleets with the same ships. [2] [5]
 fact The English client describes Seize Cargo as an aide skill for hand-to-hand combat. Akasan observed it taking plunder from an NPC during melee while the target still had crew. [6] [7]
+fact Obstructions 7 and 8 block Repair and Surgery, 9 blocks the four active artillery skills, 10 blocks the four boarding skills and 11 blocks boarding itself. [8]
 rule Select encounter templates by environment, conditions, composition and documented drops. Preserve separate outcome pools for deck, plunder and land battles.
 rule An authored fixed four-ship formation creates four member slots in one encounter. For a variable roster use the encounter’s documented scaling.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
 rule Look up a sea fleet by its Nojoy ID and loot type. Display each item's acquisition method. A recipe-book lookup returns every matching fleet and type recorded for plunder. An empty reward list displays “unrecorded”.
 rule For a successful Seize Cargo action in eligible NPC melee, look up plunder candidates on the engaged variant. Exclude deck rewards, letters and items with unspecified methods from this lookup.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Load only explicit encounter modifiers, starting 13227 with an empty set and rejecting incomplete modifier profiles before reservation.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Reject actions blocked by 4 through 11 according to their named effects before any cost, leaving passive Gunnery and basic attacks available under 9 and 10.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use the collision response even when 11 prevents boarding and require authored magnitudes for 1-3 and 12-16.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = fleet_obstruction.jsonl / English block 4, fleet_obstruction, all rows, native key at array offset 0, 16 records, native IDs 1 to 16
 data Evidence 2 = resources.general/nojoy/marinenpc.txt / Korean Nojoy, marinenpc, all rows, key=id, 1192 records, native IDs 12345 to 3738256
@@ -70,6 +74,7 @@ ref [4] artifacts.l.combat/artifact.00309.shared.catalog.fleet-enemies.ganador.n
 ref [5] https://uwomarcos.blogspot.com/2014/08/plundering-rare-items-recipe-books.html | MarcoS, 21 August 2014, Mode design collection v5, three Venetian Merchant Fleet observations. Individual fleet files identify other matched entries.
 ref [6] artifacts.c.skills/artifact.00694.shared.catalog.skills.seize-cargo.txt | US English client skill 1503 and English wiki revision 115607, Lieutenant
 ref [7] https://akasan-uwo.blogspot.com/2011/08/how-can-you-plunder-rare-items-from.html | Akasan, How can you plunder rare items from NPCs on the sea, methods A to C and the 2012 university-skills addendum
+ref [8] resources.uwo-client/english-tables/fleet_obstruction.txt | UWO English client table fleet_obstruction (text/4), line 12, records 1-16 including prohibitions 4-11 and simultaneous use 12
 test FleetEnemies_should_return_four_slots_when_fleet_count_is_four
 test FleetEnemies_should_list_9788_only_on_type_2_when_looking_up_12901
 test FleetEnemies_should_display_unrecorded_rewards_when_looking_up_12695
@@ -77,5 +82,13 @@ test FleetEnemies_should_return_12900_and_13689_when_searching_plunder_for_book_
 test FleetEnemies_should_return_salt_and_exclude_deck_battle_sesame_when_seize_cargo_queries_13058_type_1
 test FleetEnemies_should_exclude_perrier_8861_when_12949_type_1_has_no_method_for_that_item
 test FleetEnemies_should_exclude_endorsement_1900_when_querying_plunder_for_source_fixture_12345
+test FleetRestriction_should_retain_empty_set_when_loading_13227
+test FleetRestriction_should_preserve_timber_when_seven_blocks_repair
+test FleetRestriction_should_preserve_water_when_eight_blocks_surgery
+test FleetRestriction_should_retain_gunnery_when_nine_blocks_accuracy
+test FleetRestriction_should_allow_basic_when_ten_blocks_tactics
+test FleetRestriction_should_resolve_impact_without_grapple_when_eleven_is_active
+test FleetRestriction_should_reject_unquantified_effect_when_twelve_has_no_slot_delta
 open Which English client labels correspond to the remaining provisional fleet and item names? Which uncatalogued fleets or additional reward subtypes occur in other editions?
 open What are the historical Seize Cargo activation rates and reward weights for each variant? Spanish Fleet 755405 type 1 combines a sword-book and an armour encounter that MarcoS distinguished by cargo quantities. The Korean table does not assign separate native keys.
+open What amounts and stacking rules apply to obstruction IDs 1-3 and 12-16 outside scripted events?

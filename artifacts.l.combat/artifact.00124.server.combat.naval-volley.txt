@@ -2,15 +2,171 @@ title Naval volley
 status undone
 depends server.encounter.regional-fleet, server.ship.fit-equipment
 identity 00124 server.combat.naval-volley
+term P = gun count times US penetration per gun for one fitted battery
+term A = nonnegative current hull armour including fittings and active defence
+term R = active Penetration rank, zero while inactive
+term bearing = clockwise signed angle from the named ship's bow to the other centre, normalized to [-180,180) degrees
 fact The Japanese gunnery guide distinguishes charged shots and bow or stern critical hits. [1]
+fact Full fire requires minimum crew plus one plus 7/8 of equipped guns, with successive 12.5 percent losses below 7/8, 6/8 and 5/8. [2][4]
+fact The JP guide also reports Korean factors 0.89 for sail and 0.84 for galleys. [2]
+fact The measured gauge target is 100 and the fitted gain per second is floor(3.5 + 1.5 times reload rating + 0.5 times Gunnery rank). [3]
+fact The guide rounds readiness up to whole seconds and tentatively adds half the Reloading rank before truncation. [3]
+fact Red indicates ready and flashing starts about six seconds later. [7]
+fact The fan has lower effectiveness close in and far out, and manoeuvring reduces attack. [2][7]
+fact Stern rakes are reported as certain criticals, while the JP guide gives bow rakes 60 percent, temporary stoppage and 100 percent with a college effect. [8][2]
+fact Direct Hit Prevention converts a bow critical to ordinary damage. [9]
+fact WalkerPedia estimates ordinary damage as P / 10 minus A and critical as P / 5 minus 0.2 times A, with Penetration adding 5 or 10 per rank per volley. [4]
+fact For 16 guns WalkerPedia instead gives (P / 8.875 + 3 - 0.9 times A) times 5 plus 5 times (R + 1), before defence. [4]
+fact Its expanded critical uses twice P, 0.2 times A and 10 times (R + 1), with rank 10 defence factors 0.5 ordinary and 0.7 critical versus a general 26 to 32 percent reduction. [4]
+fact Accuracy adds 2 points per rank, Ballistics 1.5, flashing 10, fair wind 20 and headwind 10 in the workbook. [4]
+fact Evasion subtracts 2 points per rank, Garuda or Fafnir 8 and each velocity point below 10 another 3. [4]
+fact The workbook guesses five or six distance bands at 20 points each and quotes 73 maximum evasion despite its worked 25 plus 40 example. [4]
+fact JP favours upwind shooting and reports one damage when a target leaves range after the signal. [2]
+fact An engaged melee pair is protected from criticals and an ally can be hit. [6]
+fact The maritime guide applies the fraction of balls hitting to raw damage and gives the smaller wind bonus to crosswind, unlike the workbook headwind entry. [10][4]
+fact The same guide estimates an armour cap of 100, one evasion point per figurehead cannon evade point and reduced damage to ships locked in melee. [10]
+fact Insufficient munitions prevent firing. [11]
+fact Chain targets sails, grape targets crew, incendiary ignites and smoke reduces accuracy, with critical effects on vigor, ammunition or loading. [5]
+fact Armour-piercing shells cause periodic internal damage and fracturing shells damage nearby ships and crew. [5]
 rule For a ready mounted battery, validate target, range, firing arc and ammunition in the encounter. Spend one configured salvo and start reload. Resolve server damage from its battery profile, including the target aspect. Refusal spends nothing.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Accept ready mounts in slot order against one visible afloat enemy in the same battle, measuring centre distance at execution and rejecting an intervening hull or land.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use one metre per range point, maximum inclusive plus 00694 Ballistics, and minimum 30 metres inclusive or zero with Accuracy.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Allow side fire within 45 degrees of either beam and bow or stern within 30 degrees of their own axis, endpoints included.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Start a fresh ship loaded, debit one munition per accepted slot even on a miss and reset only that gauge, resolving shots immediately without projectile travel.
+rule Sailing Era choice: follow JP Bombardment for a 100 point gauge and add floor(3.5 + 1.5 times rating + 0.5 times Gunnery + 0.5 times active Reloading) each whole second after firing.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Apply 00447 load multipliers before the final floor, cap at 100 and mark charged after six further ready seconds until fired.
+rule Sailing Era choice: follow JP and WalkerPedia for full crew at ceil(minimum + 1 + 7 times installed working guns / 8).
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use the crew multiplier clamp(1 + floor(8 times (crew - minimum - 1) / working guns), 0, 8) / 8 and reject zero multiplier before spending.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For each battery use chance in percentage points starting at 80 plus the workbook rank, charge and wind additions minus its Evasion, figurehead and velocity deductions.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use fair wind when the shot direction is within 45 degrees of wind travel, headwind within 45 of opposite and zero otherwise, including calm.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use figurehead cannon evade as points, multiplying by 1.25 for Handling 1, 1.875 for Handling 2 or 3.125 for both instead of adding the base again.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Subtract 40 points at 80 percent of maximum range or farther, 20 from 60 to below 80 percent and 20 below 20 percent without Accuracy, zero elsewhere.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Subtract max(0, 10 - active Accuracy) while turning and apply smoke under 00458, then clamp to 1 through 100.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use independent recorded uniform integers 1 to 10000 and succeed at or below floor(100 times percentage), evaluating a hit before a critical.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For a hit within 15 degrees of the target stern use a critical and within 15 degrees of its bow roll 60 percent, raised to 100 by an eligible Critical Hit Rate Up.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Never apply criticals to grappled targets, otherwise apply Escape exposure before Direct Hit Prevention which downgrades bow hits only.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Stop forward drive and set speed to zero for one second on a confirmed bow critical and notify 00129 once per confirmed damaging critical.
+rule Sailing Era choice: follow WalkerPedia simplified damage for each hit, using max(0, P / 10 - A) or max(0, P / 5 - 0.2 times A) for a critical.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use one hit roll per slot and omit the unverified armour cap.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For a grappled target ignore its partner only for the firing line test and halve damage once without a friendly damage roll.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Add 5 times R ordinary or 10 times R critical once to the first hitting battery of the order, multiply by crew fraction, outgoing and incoming 00447 factors and matching 00308 defence then floor once.
+rule Sailing Era choice (proposed 2026-12-22, owner review): On positive hull loss roll one secondary at min(100, 5 times blast) percent, doubled for double shot before capping.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For normal or double success draw uniformly among one crew casualty, torn sail, damaged rudder and confusion, with double shot also costing one durability on the first working target fitting.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For grape, chain, incendiary or smoke success instead remove ceil(crew / 10) crew, tear sail, start fire or apply smoke respectively.
+rule Sailing Era choice (proposed 2026-12-22, owner review): On positive grape, incendiary or smoke critical additionally remove 10 vigor, explode one available munition for 10 hull or reset all reloads to zero respectively.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Cap crew loss at remaining crew after subtracting floor(First Aid / 5) from the casualty count with a zero minimum, then apply qualifying 00447 shot effects once.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Keep explosive IDs 17 and 18, Fire Arrow, friendly splash and unreviewed shell profiles disabled in the ordinary demo and reject before spending.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use the working gun count at the start of the order and reject a zero-gun ship before dividing, taking the first eligible slots until its ammunition runs out.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Stop resolving later slots once the target is disabled and keep their ammunition and gauges unchanged.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use the bearing of the attacker from the target for criticals and the firing ship's own bearing for its arc, reducing absolute angular differences across the 360 degree seam.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Bombardment.txt / page.title=Bombardment, #d3501669
 data Resource artifacts.l.combat/artifact.00124.server.combat.naval-volley.bombardment-source-notes.txt = Japanese wiki / Bombardment
 data Title touching this = Veteran Admiral | artifacts.c.titles/artifact.00810.shared.catalog.titles.veteran-admiral.txt
 data Title touching this = Battle-scarred Hero | artifacts.c.titles/artifact.00810.shared.catalog.titles.battle-scarred-hero.txt
 ref [1] artifacts.l.combat/artifact.00124.server.combat.naval-volley.bombardment-source-notes.txt | Japanese wiki / Bombardment / page.title=Bombardment, #d3501669
+ref [2] resources.jp/wiki/Bombardment.txt | JP GVO wiki (snapshot 2026-11-26) Bombardment, line 13, sections fa5df371 through nf641afd, crew and aim lines 10-54
+ref [3] resources.jp/wiki/Bombardment.txt | JP GVO wiki (snapshot 2026-11-26) Bombardment, line 81, measurements 68-77, fit 79-86, rounding 109 and provisional Reloading 111-117
+ref [4] resources.walkerpedia/sheet.66.formulas.txt | US community workbook 2026-12-07, WalkerPedia workbook, tab 66 of 76: Formulas, line 14, rows 12-43, crew, simplified and expanded damage, accuracy and defence
+ref [5] resources.jp/wiki/ShipItem__Cannon.txt | JP GVO wiki (snapshot 2026-11-26) ShipItem/Cannon, line 21, Display lines 21-39, ammunition and ratings
+ref [6] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 95, lines 12-26 and 91-95, skills, critical and melee fire
+ref [7] https://www.4gamer.net/weekly/daikoukai_ol/006/daikoukai_ol_006.shtml | JP weekly guide episode 6, maritime combat tips 1 through 3, accessed 2026-12-22
+ref [8] https://kamurai.fan.coocan.jp/gunjin.htm | JP beginner guide, stern critical and ship targeting sections, accessed 2026-12-22
+ref [9] resources.walkerpedia/sheet.64.skills.txt | US community workbook 2026-12-07, WalkerPedia workbook, tab 64 of 76: Skills, line 20, row 14 Direct Hit Prevention column H
+ref [10] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, opening melee paragraph and Cannon Fight hit rate, wind, armour and figurehead paragraphs, accessed 2026-12-22
+ref [11] resources.jp/wiki/Port.txt | JP GVO wiki (snapshot 2026-11-26) Port, line 42, Munitions
 test NavalVolley_should_damage_target_when_loaded_battery_has_clear_arc
 test NavalVolley_should_reject_shot_when_target_is_outside_arc
 test NavalVolley_should_reject_shot_when_reload_is_active
 test NavalVolley_should_withhold_shot_when_ammo_is_empty
+test NavalVolley_should_deny_side_when_beam_error_is_45001_millidegrees
+test NavalVolley_should_allow_side_when_beam_error_is_45000_millidegrees
+test NavalVolley_should_allow_bow_when_error_is_30_degrees
+test NavalVolley_should_deny_bow_when_error_is_30001_millidegrees
+test NavalVolley_should_allow_stern_when_error_is_30_degrees
+test NavalVolley_should_deny_stern_when_error_is_30001_millidegrees
+test NavalVolley_should_deny_when_distance_is_29999_mm_without_accuracy
+test NavalVolley_should_allow_when_distance_is_30000_mm_without_accuracy
+test NavalVolley_should_allow_close_fire_when_accuracy_is_active
+test NavalVolley_should_allow_707900_when_distance_is_340000_mm
+test NavalVolley_should_deny_707900_when_distance_is_340001_mm
+test NavalVolley_should_preserve_ammo_when_reef_or_third_hull_blocks_line
+test NavalVolley_should_spend_one_and_reset_only_fired_mount_when_loaded_shot_misses
+test NavalVolley_should_hold_at_99_when_rating_four_gunnery_zero_has_loaded_eleven_seconds
+test NavalVolley_should_reach_100_when_rating_four_gunnery_zero_has_loaded_twelve_seconds
+test NavalVolley_should_reach_100_in_ten_seconds_when_rating_four_has_gunnery_one
+test NavalVolley_should_advance_ten_when_rating_four_has_only_reloading_one
+test NavalVolley_should_remain_uncharged_when_ready_for_5999_ms
+test NavalVolley_should_charge_when_ready_for_6000_ms
+test NavalVolley_should_reduce_to_seven_eighths_when_minimum_40_and_40_guns_have_75_crew
+test NavalVolley_should_fire_full_when_minimum_40_and_40_guns_have_76_crew
+test NavalVolley_should_reduce_to_six_eighths_when_same_profile_has_70_crew
+test NavalVolley_should_restore_seven_eighths_when_same_profile_has_71_crew
+test NavalVolley_should_reduce_to_five_eighths_when_same_profile_has_65_crew
+test NavalVolley_should_restore_six_eighths_when_same_profile_has_66_crew
+test NavalVolley_should_deny_when_minimum_40_has_40_crew
+test NavalVolley_should_use_one_eighth_when_minimum_40_has_41_crew
+test NavalVolley_should_add_two_points_when_accuracy_rises_one_rank
+test NavalVolley_should_subtract_three_points_when_speed_falls_from_ten_to_nine
+test NavalVolley_should_add_twenty_when_fair_wind_error_is_45_degrees
+test NavalVolley_should_add_zero_when_fair_wind_error_is_45001_millidegrees
+test NavalVolley_should_add_ten_when_headwind_error_is_45_degrees
+test NavalVolley_should_add_zero_when_headwind_error_is_45001_millidegrees
+test NavalVolley_should_deduct_25_once_when_both_handling_effects_and_garuda_apply
+test NavalVolley_should_penalize_close_fire_when_range_fraction_is_01999
+test NavalVolley_should_remove_close_penalty_when_range_fraction_is_02000
+test NavalVolley_should_keep_middle_chance_when_range_fraction_is_05999
+test NavalVolley_should_subtract_twenty_when_range_fraction_is_06000
+test NavalVolley_should_keep_twenty_penalty_when_range_fraction_is_07999
+test NavalVolley_should_subtract_forty_when_range_fraction_is_08000
+test NavalVolley_should_subtract_one_when_turning_with_accuracy_nine
+test NavalVolley_should_subtract_zero_when_turning_with_accuracy_ten
+test NavalVolley_should_clamp_to_one_when_modifiers_are_negative
+test NavalVolley_should_clamp_to_100_when_modifiers_exceed_100
+test NavalVolley_should_hit_when_roll_is_8150_at_815_tenths_percent
+test NavalVolley_should_miss_when_roll_is_8151_at_815_tenths_percent
+test NavalVolley_should_crit_bow_when_error_is_15_and_roll_is_6000
+test NavalVolley_should_hit_normally_when_bow_roll_is_6001
+test NavalVolley_should_skip_bow_roll_when_error_is_15001_millidegrees
+test NavalVolley_should_crit_stern_when_error_is_15_degrees
+test NavalVolley_should_hit_normally_when_stern_error_is_15001_millidegrees
+test NavalVolley_should_force_bow_critical_when_college_effect_is_active
+test NavalVolley_should_downgrade_bow_and_preserve_speed_when_prevention_is_active
+test NavalVolley_should_retain_stern_critical_when_prevention_is_active
+test NavalVolley_should_use_uncapped_armour_when_total_reaches_101
+test NavalVolley_should_deal_28_to_grappled_target_only_when_base_damage_is_56
+test NavalVolley_should_skip_critical_when_target_is_grappled
+test NavalVolley_should_hold_bow_stop_when_999_ms_have_elapsed
+test NavalVolley_should_release_bow_stop_when_1000_ms_have_elapsed
+test NavalVolley_should_deal_56_when_full_707900_hits_armour_20_without_bonuses
+test NavalVolley_should_deal_149_when_full_707900_crits_armour_20_without_bonuses
+test NavalVolley_should_apply_penetration_once_when_two_slots_hit
+test NavalVolley_should_floor_at_zero_when_armour_absorbs_hit
+test NavalVolley_should_roll_secondary_when_blast_three_rolls_1500
+test NavalVolley_should_skip_secondary_when_blast_three_rolls_1501
+test NavalVolley_should_wear_first_fitting_when_double_secondary_succeeds
+test NavalVolley_should_tear_sail_when_chain_secondary_succeeds
+test NavalVolley_should_reduce_crew_and_vigor_when_grape_critical_procs
+test NavalVolley_should_ignite_and_explode_one_munition_when_incendiary_critical_procs
+test NavalVolley_should_smoke_and_clear_gauges_when_smoke_critical_procs
+test NavalVolley_should_save_no_sailor_when_first_aid_is_four
+test NavalVolley_should_save_one_sailor_when_first_aid_is_five
+test NavalVolley_should_preserve_ammo_when_explosive_profile_is_unreviewed
+test NavalVolley_should_deny_without_division_when_all_guns_are_broken
+test NavalVolley_should_fire_only_first_ready_slot_when_one_munition_remains
+test NavalVolley_should_preserve_later_slots_when_first_battery_sinks_target
+test NavalVolley_should_resolve_bow_cone_when_bearings_straddle_north
+test NavalVolley_should_retain_normal_damage_when_prevention_converts_a_bow_critical
+test NavalVolley_should_force_critical_when_escaping_target_is_abeam
+test NavalVolley_should_downgrade_exposed_bow_when_escape_and_prevention_are_both_active
+test NavalVolley_should_fire_full_when_galleon_has_68_crew_and_30_guns
+test NavalVolley_should_use_seven_eighths_when_galleon_has_67_crew_and_30_guns
+test NavalVolley_should_reduce_to_zero_when_critical_uses_armour_equal_to_penetration
+test NavalVolley_should_double_secondary_chance_when_loaded_shell_is_double
+test NavalVolley_should_reject_fire_arrow_without_spending_when_shell_id_is_14
+open Which exact mount fans, critical cones, range units, minimum range, ammo cost and flight delay did the US client enforce?
+open Which accuracy baseline, distance falloff, wind orientation, Handling stacking and evasion cap match observed hits?
+open How does the expanded 16-gun formula scale across mixed mounts and why do the two shot defence estimates differ?
+open Is Reloading a gauge-rate increase or an initial fill, and how long does flashing last?
+open Which secondary chances, crew loss, friendly-fire split, wear, magazine damage and explosive radii were used?
+open Does installed gun count include inactive chasers for crew thresholds and what happens below the three documented bands?

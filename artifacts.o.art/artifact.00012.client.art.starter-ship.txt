@@ -1,10 +1,17 @@
 title Starter ship
-status undone
+status processing
 depends none
 identity 00012 client.art.starter-ship
 rule Create an original starter sailing ship with a readable mast, sail and hull silhouette. Use weathered timber and muted canvas.
 rule Export a self-contained GLB in meters. Place the origin amidships at the waterline for the client to position the hull.
 rule For other FS hulls resolve the original design reference and project model target by ship ID. Use the linked US icon as silhouette reference when present. Japanese-only ships have explicit art briefs. Model paths are production targets. The design does not claim verified native ship-to-mesh bindings.
+rule Sailing Era choice: give player and fleet ships wind-driven masthead pennants. Keep the hoist fixed and let the fly ripple downwind. Round out raised canvas with moving folds and smooth light on both faces.
+rule Sailing Era choice: animate paired oars at the hull's rowing stations. Pull submerged blades aft and lift and feather them on recovery. Rest the blades clear when stopped. Seat the rowers facing aft, with both hands on the handles and their bodies following the stroke.
+rule Sailing Era choice: animate sailors on nearby fleet ships with less geometry at distance. Share the ship vertex budget and give hulls and rigs priority.
+rule Sailing Era choice: reflect the hull, sails, flag and crew around the height of the ship's local waterline.
+rule Sailing Era choice: give every registered rowing ship the same animated oars, seated crew and blade foam for player and fleet use. Keep usable paired stations. Fit stations from the ship plan to the available deck when oars are missing or overlap. Adjust the reach to the height of the rowlock.
+rule Sailing Era choice: make rowing ships without preview art selectable by their registered model ID. Use their procedural fleet hull and rowing plan.
+rule Sailing Era choice: remove static oars even when their handles sit just above the water. Place new rowing benches on a continuous run of deck clear of the raised stern.
 data Evidence 1 = Scene1_Boat.png / intro layer, hull silhouette and muted surfaces
 data Evidence 2 = sources.txt / intro bundle, Scene1_Boat path ID 22
 data Evidence 3 = block-00729.png / US Explorer Barca artwork, ship ID 48
@@ -20,3 +27,18 @@ ref [5] artifacts.o.art/artifact.00012.client.art.starter-ship.ship-models-by-id
 ref [6] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, FS caps, verified icon or project visual reference and model target
 test StarterShip_should_load_mesh_and_materials_when_glb_is_imported
 test StarterShip_should_meet_waterline_when_placed_at_sea_level
+test StarterShip_should_fly_a_pinned_pennant_when_the_wind_changes
+test StarterShip_should_curve_the_canvas_and_smooth_its_normals_when_sails_fill
+test StarterShip_should_sweep_submerged_blades_aft_and_feather_on_return_when_under_way
+test StarterShip_should_keep_both_hands_on_the_handle_when_sailors_row
+test StarterShip_should_release_both_banks_of_oars_when_fitting_a_galley
+test StarterShip_should_show_deck_crew_on_nearby_fleet_ships_when_they_pass
+test StarterShip_should_reflect_about_its_own_waterline_when_riding_a_swell
+test StarterShip_should_rest_the_oars_when_a_tracked_galley_stops
+test StarterShip_should_fit_paired_rowers_and_wet_blades_when_a_registered_rowing_hull_has_no_oars
+test StarterShip_should_animate_both_banks_when_a_large_galley_is_generated
+test StarterShip_should_replace_crowded_oars_with_spaced_pairs_when_a_hull_has_overlapping_banks
+test StarterShip_should_offer_the_same_rowing_plan_when_the_captain_selects_a_missing_preview
+test StarterShip_should_lower_every_blade_into_the_water_when_a_rowing_deck_is_high
+test StarterShip_should_remove_low_static_blades_when_refitting_a_rowing_hull
+test StarterShip_should_keep_new_benches_on_the_main_deck_when_the_stern_is_raised

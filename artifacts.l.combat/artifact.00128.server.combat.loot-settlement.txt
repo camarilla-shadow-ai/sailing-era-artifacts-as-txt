@@ -3,13 +3,40 @@ status undone
 depends server.combat.boarding-result
 identity 00128 server.combat.loot-settlement
 fact The Japanese guide distinguishes capture loot in dangerous waters from mock battles with no plunder. [1]
+fact Nojoy 13227 distinguishes six direct plunder candidates from three appreciation entries, with Leatherwork in both. [2]
+fact The JP guide excludes plunder in mock battles and Epic Sea Feud. [3]
 rule Resolve capture using the encounter's loot profile. For a plunder-enabled encounter transfer only eligible owned stacks up to free hold space. Exclude protected storage. Mock battle settles zero plunder. Record one settlement per encounter.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For demo 13227 create a finite virtual cargo pool of one unit each of Nojoy 6997, 6890, 6963, 9208, 2699 and 2688 for the flagship, keyed separately from player items.
+rule Sailing Era choice (proposed 2026-12-22, owner review): On victorious capture select one remaining eligible mapped stack uniformly in ascending native ID order with the saved seed, taking one only if its destination has capacity.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Debit that pool for 00494 and final capture separately, never reissuing an exhausted stack or rerolling a full destination.
+rule Sailing Era choice (proposed 2026-12-22, owner review): On defeat, sinking, withdrawal, tribute or timeout issue no new capture loot and retain only already committed receipts.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For demo payout use the US bindings below, storing both edition keys on the receipt and routing trade goods to the hold and equipment or plating to inventory.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Enable direct capture loot for the ordinary 13227 flagship only, with no independent escort pool or appreciation draw.
 data Evidence 1 = resources.jp/wiki/Boarding.txt / page.title=Boarding, #t5798ea6
 data NPC reward lookup = artifacts.b.npc-fleets/artifact.00493.shared.catalog.npc-fleets.resource-index.txt | Fleet-specific plunder, deck battle and other acquisition methods. Active melee Seize Cargo is specified in artifacts.b.npc-fleets/artifact.00494.server.encounter.seize-cargo.txt.
 data Title touching this = Cranio Espada | artifacts.c.titles/artifact.00810.shared.catalog.titles.cranio-espada.txt
 data Title touching this = Prize Captain | artifacts.c.titles.privateer/artifact.00814.server.titles.prize-captain.txt
 data Title touching this = Invador and Pacifista | artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.txt
+data Demo US bindings from named 00307 records = 6997 Breastplate equipment 1300 provisional | 6890 Short Sword equipment 400201 | 6963 Admiral's Hat equipment 100100
+data Demo US binding from named 00303 record = 9208 Simple Oak Plating additional_armor 800600
+data Demo US bindings from named 00778 and 00774 records = 2699 Leatherwork trade_good 1600657 | 2688 Arquebuses trade_good 1600851 provisional
+data Conflict = 00493 Juan de Garay 13227 lists 2688 as Arquebuses while 00774 korean-unmatched line 5 has no confident English equivalent.
 ref [1] artifacts.l.combat/artifact.00125.server.combat.boarding-result.boarding-source-notes.txt | Japanese wiki / Boarding / page.title=Boarding, #t5798ea6
+ref [2] resources.general/nojoy/marinenpc.txt | resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | table marinenpc | id=13227, nojoy / marinenpc / id=13227, line 907, Korean 13227, type 1 acquisition methods lines 904-912
+ref [3] resources.jp/wiki/Boarding.txt | JP GVO wiki (snapshot 2026-11-26) Boarding, line 21, lines 20-26, plunder and protected modes
 test LootSettlement_should_transfer_eligible_goods_when_capture_allows_plunder
 test LootSettlement_should_leave_hold_unchanged_when_battle_is_mock
 test LootSettlement_should_return_original_receipt_when_settlement_repeats
+test CaptureLoot_should_exclude_letter_only_2684_when_13227_is_captured
+test CaptureLoot_should_offer_leatherwork_once_when_methods_overlap
+test CaptureLoot_should_exclude_stack_when_aide_already_took_last_unit
+test CaptureLoot_should_award_nothing_when_no_capacity_remains
+test CaptureLoot_should_award_one_when_one_unit_fits
+test CaptureLoot_should_preserve_earlier_seizure_when_target_later_sinks
+test CaptureLoot_should_grant_no_capture_reward_when_battle_times_out
+test CaptureLoot_should_credit_us_inventory_and_keep_nojoy_key_when_6890_is_drawn
+test CaptureLoot_should_credit_us_trade_good_1600851_when_demo_draws_2688
+test CaptureLoot_should_use_inventory_without_cargo_space_when_plating_fits
+test CaptureLoot_should_award_no_flagship_stack_when_only_escort_is_captured
+open Which 13227 weights, per-member quantities, cash, experience, fame and non-capture rewards were awarded?
+open Which US Breastplate variant matches 6997 and does 2688 really identify Arquebuses?

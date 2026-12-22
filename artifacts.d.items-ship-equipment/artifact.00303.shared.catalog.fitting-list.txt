@@ -5,10 +5,21 @@ identity 00303 shared.catalog.fitting-list
 fact The US English client additional_armor table contains 130 records. [1]
 fact All 560 Korean nojoy cannon records sit in the size file of their client cannon (2026-12-04): Korean name equal to the Korean client name after spelling normalisation (Exploder, Culverin, Caprice, Draconis and Enfer vowels; the word for cannon), checked by penetration (gun ports x piercing per port) and range; 13 records differ in those stats from client 4.084 and keep their Korean edition values. [20]
 fact 12 client cannons have only Japanese or Korean names and now have files with provisional English names: Phantom (18) and (20), Superior Perrier (20), Bow and Stern Seraphim, and Refitted, Deluxe, Special or Improved Superior Exploder, Cannon, Seraphim and Carronade (18). [20]
+fact US Carronade (12) 707900 gives 12 times 64 for Nojoy 8858 penetration 768, range 340, speed 9, blast 3, reload 4 and durability 90. [21][22]
+fact Across 798 US rows field eight is always 1, while the tenth field selects nine distinct cannonball IDs. [21][23]
+fact The raw translated Nojoy comparison finds 50 of 559 numeric disagreements across six fields, including 35 for penetration alone, exceeding the prior 13 reported from the older matching pass. [21][22][20]
+fact US Superior Cannon (20) 707427 yields 1920 penetration where Nojoy 3376133 gives 1760. [21][22]
+fact US Bow Pyro 731400 has mount 1 and a bow description while Nojoy 3376169 lists broadside. [21][22]
+fact All 559 comparable shell labels agree with the ID mapping, including 17 and 18 as distinct explosive ammunition. [21][22][23]
+fact Shell velocity affects accuracy and confusion while blast affects the likelihood of crew and rigging damage. [24]
+fact The older match pass skipped previously placed keys and recorded 13 penetration or range disagreements among its 226 additions. [25][26]
+fact The same two fields differ on 36 other Nojoy keys, giving 49 across 559 comparisons, with 1082887 differing only in durability among the six checked fields. [21][22][26]
 rule List the parts compatible with a named hull slot and direction. Preserve modifiers, wear and decorative positions as different fields.
 rule A bow-only slot cannot list a side-only gun. A decorative crest cannot change penetration.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
 rule Extra armour plates and sprits/spankers carry decoded values from the US English client: plate armour, sailing speed and durability; sprit or spanker sail value, slot and durability. The English wiki (53 plates), Japanese wiki (87 plates, 10 sprits/spankers) and DOL ShipMaker (84 plate value pairs, 10 sail values) all agree with them. Decided 2026-12-01.
+rule Sailing Era choice: follow the US cannon and cannonball field positions in the audit for reviewed US variants and keep the Korean values separately by key.
+rule Sailing Era choice: follow the US description and mount code for Bow Pyro and leave unmatched or unreviewed variants unavailable.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = additional_armor.jsonl / English block 4, additional_armor, all rows, native key at array offset 0, 130 records, native IDs 800100 to 801431
 data Evidence 2 = aux_sail.jsonl / English block 4, aux_sail, all rows, native key at array offset 0, 101 records, native IDs 600100 to 601883
@@ -70,6 +81,7 @@ data Resource artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fit
 data Resource index artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.resource-index.txt = 1696 named and source files in alphabetical order
 data Native crafting item directory = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.crafting-item-index.txt
 data Crafting ingredient and product routes = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
+data Resource artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.cannon-fields.txt = Field positions, checked examples, coverage and shell IDs
 ref [1] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.additional-armor.english-client.txt | Additional armor (US client / additional_armor) / English block 4, additional_armor, all rows, native key at array offset 0, 130 records, native IDs 800100 to 801431
 ref [2] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.aux-sail.txt | Aux sail (US client / aux_sail) / English block 4, aux_sail, all rows, native key at array offset 0, 101 records, native IDs 600100 to 601883
 ref [3] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.cannon.english-client.txt | Cannons (US client / cannon) / English block 4, cannon, all rows, native key at array offset 0, 798 records, native IDs 700100 to 742065
@@ -90,7 +102,24 @@ ref [17] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-
 ref [18] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.sails.ship-planner.txt | Sails (Ship planner / ressails) / 29 keyed entries, 022000213 Delphin Gaff Sail, string ID retained
 ref [19] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.gunports.ship-planner.txt | Gunports (Ship planner / resgunports) / 10 keyed entries, 022000513 Augmented Gun Port, string ID retained
 ref [20] ../sailing-era-artifacts-as-txt.archieves/resources.tools/script.link-sb-item-icons/cannonkr.py | plan in cannonkr.plan.json, new files by cannonnew.py in the same folder; Korean client cannon.jsonl (GVOnline.bin 1.16.0.0) and Japanese client cannon.jsonl (12.38.0.0)
+ref [21] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/cannon.jsonl | line 369, US 4.084 cannon 707900, fields after description and all 798 rows including 731400 at line 653
+ref [22] resources.general/nojoy/cannon.txt | resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | table cannon | id=8858, nojoy / cannon / id=8858, line 8657, all 560 Korean rows by Nojoy ID via named companion Match lines, especially 8858, 3376169, 3509331 and 3376133
+ref [23] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/cannonball.jsonl | line 1, US 4.084 IDs 0 through 18 in order
+ref [24] resources.jp/wiki/ShipItem__Cannon.txt | JP GVO wiki (snapshot 2026-11-26) ShipItem/Cannon, line 21, lines 21-39, 53-60 and stern section, shot effects and ratings
+ref [25] ../sailing-era-artifacts-as-txt.archieves/resources.tools/script.link-sb-item-icons/cannonkr.py | lines 26-29 and 40-55, exclusion of already placed items at line 42 and two-field comparison at line 47
+ref [26] ../sailing-era-artifacts-as-txt.archieves/resources.tools/script.link-sb-item-icons/cannonkr.plan.json | line 1, all 226 Nojoy and client ID pairs, 213 stats confirm and 13 name only
 test FittingList_should_exclude_side_mount_when_browsing_bow_slot
 test FittingList_should_preserve_stats_when_listing_a_decorative_crest
 test FittingList_should_return_armour_and_sailing_speed_when_plate_is_rolled_iron_plating
 test FittingList_should_hold_korean_cannon_record_in_size_file_when_korean_name_and_stats_match_client_cannon
+test CannonFields_should_return_768_when_reading_707900
+test CannonFields_should_match_all_twelve_totals_when_reading_audit_samples
+test CannonFields_should_use_bow_when_nojoy_calls_731400_broadside
+test CannonFields_should_use_1920_when_reading_us_707427
+test CannonFields_should_distinguish_explosive_types_when_ids_are_10_17_and_18
+test CannonFields_should_keep_unavailable_when_us_row_is_absent
+test CannonFields_should_count_thirteen_differences_when_limited_to_226_archived_additions
+test CannonFields_should_count_49_when_comparing_penetration_and_range_across_all_559_pairs
+test CannonFields_should_count_50_when_including_durability_of_1082887
+open What is constant field eight and which updates account for the remaining balance differences between editions?
+open What firing behaviour belongs to untranslated Fire Arrow rows and unmounted cannonball labels?

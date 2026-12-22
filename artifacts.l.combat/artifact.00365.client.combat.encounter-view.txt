@@ -3,9 +3,47 @@ status undone
 depends client.session.join, server.combat.boarding-result, server.combat.land-technique
 identity 00365 client.combat.encounter-view
 fact The English technique table names Sweeping Slash and describes an overhead slash. [1]
+fact The client loads and saves a shootrange option at offset 0x264 beside sea display settings. [2][3]
+fact The JP guide assigns F1 through F7 to guns and describes a fan-shaped area. [4]
+fact The ready gauge turns red and later flashes. [7]
+fact The Japanese guides describe an Engage action and timed melee choices with sword and shield indicating first and second strike. [6][5]
 rule Switch the available commands when the server enters naval, boarding or land combat. Show current target and the appropriate reload, crew or technique gauge. On retreat or defeat remove combat commands and show the final result once.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Left-click the nearest visible hull under the pointer or its name to select that member and its fleet without firing or starting combat.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Show name, flag, flagship, hulls, live count, distance, engagement annulus and restrictions, disabling Engage with a reason until 00821 permits it.
+rule Sailing Era choice (proposed 2026-12-22, owner review): On Engage send the selected IDs and version once, show pending until acknowledged and clear stale selection on departure or rejection.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Show the server ring, exit direction, wind, heading, sails, clock, target bearing and range, own and target crew, current and worn hull limits, vigor, ammunition and conditions.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Select a live target by click, show enabled fans and near exclusions using the server profile and bind F1 through F7 to occupied mounts in side, bow, stern order.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Show per-slot target legality, reload from 0 to 100, seconds remaining and distinct Ready and Charged labels, with a separate fire-all-ready order.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Provide captain, installed ship skill and item menus with quick slots, rank gates, vigor, supply, phase, active slots, remaining effect, recast and rejection reason.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Send use, cancel, helm, Board and withdrawal orders without predicting success or spending locally and reconcile timers to server time on reconnect.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Switch the bar on grapple to initiative, both attack and guard values, crew, countdown, four skill commands, basic strike, allowed items, ship commands and withdrawal.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Keep enemy commands hidden before reveal, disable stale controls on phase change and return to sea or recovery on one authoritative result.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Render spectators read-only from public updates without enabling target actions or exposing hidden rolls.
 data Evidence 1 = technique.jsonl / English block 4, record 1
 ref [1] artifacts.l.combat/artifact.00317.shared.catalog.combat-techniques.technique.english-client.txt | Technique (US client / technique) / English block 4, record 1
+ref [2] resources.uwo-decompiled/c/0054aeb0.c | line 56, function 0054aeb0 reads shootrange at offset 0x264
+ref [3] resources.uwo-decompiled/c/0054b380.c | line 33, function 0054b380 stores shootrange alongside seafov and seafar
+ref [4] resources.jp/wiki/Bombardment.txt | JP GVO wiki (snapshot 2026-11-26) Bombardment, line 44, lines 28, 31 and 44, flashing fan and F1 to F7
+ref [5] resources.jp/wiki/Boarding.txt | JP GVO wiki (snapshot 2026-11-26) Boarding, line 35, sword and shield initiative
+ref [6] https://kamurai.fan.coocan.jp/gunjin.htm | JP beginner guide, selecting Engage, skill menu and melee command timer, accessed 2026-12-22
+ref [7] https://www.4gamer.net/weekly/daikoukai_ol/006/daikoukai_ol_006.shtml | JP episode 6, charging indicator, tip 1, accessed 2026-12-22
 test EncounterView_should_show_crew_actions_when_boarding_begins
 test EncounterView_should_show_technique_gauge_when_land_fight_begins
 test EncounterView_should_remove_commands_when_encounter_ends
+test BattleHud_should_select_without_attacking_when_overlapping_hulls_are_clicked
+test BattleHud_should_identify_fleet_when_escort_label_is_clicked
+test BattleHud_should_disable_engage_when_contact_is_too_close
+test BattleHud_should_discard_pending_when_fleet_docks
+test BattleHud_should_draw_clock_and_perimeter_when_server_accepts
+test BattleHud_should_map_chasers_after_sides_when_function_keys_are_bound
+test BattleHud_should_show_near_dead_zone_when_accuracy_is_inactive
+test BattleHud_should_display_ready_when_gauge_reaches_100
+test BattleHud_should_label_charged_when_server_reports_flashing
+test BattleHud_should_show_cost_and_slot_reason_when_skill_cannot_activate
+test BattleHud_should_preserve_local_stores_when_server_refuses
+test BattleHud_should_restore_remaining_recast_when_client_rejoins
+test BattleHud_should_hide_enemy_command_when_melee_timer_is_running
+test BattleHud_should_clear_stale_target_when_phase_changes
+test BattleHud_should_present_result_once_when_final_update_repeats
+test BattleHud_should_disable_controls_when_spectating
+open Which original shortcuts, range rendering constants, cooldown feedback and ring gauges were used by US clients beyond the shootrange setting?

@@ -3,12 +3,38 @@ status undone
 depends server.combat.loot-settlement
 identity 00129 server.combat.wreck-recovery
 fact Bank deposits survive wreck or incapacitation in the Japanese guide. [1]
+fact The English guide reduces maximum durability on criticals and defeat with a floor at half initial durability, recoverable with Judgement or special tools. [2]
+fact The guide distinguishes on-site revival below total level 20, nearest port losses otherwise, Rescue and towing. [2]
+fact Other sources report possible maximum loss on rams and heavy broadsides too. [3][4]
 rule When the flagship is disabled and recovery is chosen, return its owner to the last valid dock with the authored recovery hull condition. Preserve deposited funds, apply only recorded encounter losses, and clear battle control. Rejoining during recovery yields the same result.
 rule Sailing Era recovery restores the owned flagship at the last valid dock to max(1,floor(maximum durability / 4)). Retain its hull, installed FS parts, grade and skills, with its permitted crew and cargo losses recorded by the encounter. An unavailable destination falls back to the captain home harbour.
+rule Sailing Era choice: follow Sea Battle for maximum wear triggers on damaging criticals and defeat, with an immutable floor of ceil(initial full maximum / 2).
+rule Sailing Era choice (proposed 2026-12-22, owner review): Reduce maximum by one per distinct critical and one per distinct flagship defeat even on a lethal critical, clamping current to the new maximum without healing.
+rule Sailing Era choice (proposed 2026-12-22, owner review): On capture zero crew and on sinking preserve surviving crew, mark disabled and block repairs, automatic revival and further loot until the existing dock recovery is chosen.
+rule Sailing Era choice (proposed 2026-12-22, owner review): At recovery use the reduced maximum for the quarter-hull calculation and replenish crew up to at least minimum without exceeding capacity, clearing injuries, fire, flooding and boarding.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Clear combat-only cooldown displays on defeat while retaining authoritative recast deadlines until expiry.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Keep permanent wear, damaged gear and unspent stores across recovery, with no extra cash, goods or fittings loss for this ordinary NPC demo.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Bank.txt / page.title=Bank, #d6508a24
 data Resource artifacts.l.combat/artifact.00129.server.combat.wreck-recovery.bank-source-notes.txt = Japanese wiki / Bank
 ref [1] artifacts.l.combat/artifact.00129.server.combat.wreck-recovery.bank-source-notes.txt | Japanese wiki / Bank / page.title=Bank, #d6508a24
+ref [2] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 19, lines 18-21 and 97-108, wear, incapacity and recovery
+ref [3] resources.walkerpedia/sheet.66.formulas.txt | US community workbook 2026-12-07, WalkerPedia workbook, tab 66 of 76: Formulas, line 46, row 52, ram damage
+ref [4] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, when to shoot, heavy broadside discussion, accessed 2026-12-22
 test WreckRecovery_should_return_to_last_dock_when_flagship_is_disabled
 test WreckRecovery_should_preserve_deposits_when_wreck_is_settled
 test WreckRecovery_should_preserve_previous_loss_when_recovery_is_retried
+test DefeatPenalty_should_lower_maximum_when_nonlethal_critical_lands
+test DefeatPenalty_should_leave_maximum_when_prevention_downgrades_bow_hit
+test DefeatPenalty_should_charge_two_events_when_lethal_critical_also_defeats_flagship
+test DefeatPenalty_should_lower_281_to_280_when_initial_maximum_is_560
+test DefeatPenalty_should_hold_280_when_initial_maximum_is_560
+test DefeatPenalty_should_hold_153_when_initial_maximum_is_305
+test DefeatPenalty_should_avoid_second_wear_when_receipt_is_replayed
+test DefeatPenalty_should_preserve_survivors_when_hull_sinks
+test DefeatPenalty_should_show_zero_crew_when_capture_is_recorded
+test DefeatPenalty_should_restore_70_and_minimum_crew_when_captured_galleon_recovers_at_maximum_280
+test DefeatPenalty_should_retain_deadline_when_defeat_closes_bar
+test DefeatPenalty_should_retain_fittings_and_cash_when_npc_defeats_player
+open How many durability points does each trigger remove and can heavy ordinary shots or rams also lower the maximum?
+open What original defeat losses and crew recovery apply in safe NPC battles beyond the established project dock return?

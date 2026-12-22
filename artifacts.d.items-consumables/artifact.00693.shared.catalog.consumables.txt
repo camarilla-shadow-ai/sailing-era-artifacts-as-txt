@@ -4,11 +4,21 @@ depends shared.catalog.item-inspection
 identity 00693 shared.catalog.consumables
 fact The captured Korean consumable table has 2365 records; its source taxonomy includes items whose exact runtime subtype needs separate review. [1]
 fact A US player guide calls Tuna Olive Steak fleet vigor food that restores 80 vigor to everyone in the fleet. [3]
+fact The client distinguishes smoke, fire, confusion, flood and withdrawal boarding items by native ID. [4][5]
+fact The Japanese conditions table permits a bucket for severe ingress while the English guide restricts Pail to ordinary leaks. [6][7]
+fact Ceasefire Agreement is described for ambush vessels. [5]
 rule Give every named consumable in the selected typed sources its own English lookup file. Preserve distinct native variants and source editions inside that file; a shared name does not make their effects or charges interchangeable.
 rule Show the recorded use effect, consumption or charge behavior, restrictions and acquisition route where established. Keep unrecorded values unknown rather than inventing a usable action.
 rule Classify portable food, beverages and usable items from explicit source types. Tavern menu entries stay marked as served food; they do not automatically become carried inventory objects. A broad client item name without a verified subtype belongs in Inventory Items pending classification.
 rule Memorial Album eligibility comes from the configured award or production receipt, not consuming or possessing a catalog item. Link back to the album when relevant.
 rule Sailing Era choice: no gacha; lottery, raffle and grab-bag consumables are not in the game (rule and list in owner 00698). [2]
+rule Sailing Era choice (proposed 2026-12-22, owner review): Resolve the exact carried US stack including 00698 utility items, debiting one only for an accepted use and returning the stored result on replay.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Off melee use 1500007 for ordinary fire, 1500011 for ordinary leaks, 1500033 for ordinary confusion, 1500035 for smoke and 1500042 or 1500043 for sail or rudder respectively.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Reject mismatched remedies without spending, using Drainage Pump for major flooding and 00458 skill gates for other severe cases.
+rule Sailing Era choice (proposed 2026-12-22, owner review): In melee replace the user's strike with 1500027 fire, 1500031 smoke, 1500039 major ingress or 1500076 confusion on the opponent, subject to Obstruction.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use 1500105 Bell, 1504017 Conch and 1500757 Smoke Bomb only as withdrawal commands in 00125, consuming the accepted attempt even on failure.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Outside melee consume Tuna Olive Steak 1505043 once for up to 80 vigor per participating allied captain, rejecting if everyone is full.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Reject Ceasefire Agreement 1500050 against a player-initiated ordinary contact and withhold unreviewed battle actions.
 data Source boundary = Typed English wiki item records formerly mixed into Equipment, existing Memorial Album item evidence and their exact-name English client item records. The Korean historical table is preserved separately; not every native row has an established English identity.
 data General inventory catalog = artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.txt
 data Memorial Album acquisition = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
@@ -22,9 +32,29 @@ data Part artifacts.d.items-consumables/artifact.00693.shared.catalog.consumable
 ref [1] resources.general/nojoy/consumable.txt | consumable, all 2365 rows; source coverage described in resources.general/report.coverage.txt
 ref [2] ../sailing-era-artifacts-as-txt.archieves/resources.history/removed.gacha-items.2026-12-04.tsv | 288 files moved to the archive 2026-12-04 with their paths; client item descriptions say lottery, raffle, randomly win or let fate decide
 ref [3] resources.googledrive/docs/cooking-for-profit.txt | CPC money making guide, Cooking, line 1137
+ref [4] resources.uwo-client/english-tables/item.txt | UWO English client table item (text/4), line 55, English item IDs 1500007, 1500011, 1500027, 1500031, 1500033, 1500035, 1500039, 1500042-43, 1500050, 1500076, 1500105, 1500757, 1504017 and 1505043
+ref [5] resources.jp/wiki/Item__Consumer__Battle.txt | JP GVO wiki (snapshot 2026-11-26) Item/Consumer/Battle, line 61, lines 13, 21, 57-69, smoke, ceasefire and boarding items
+ref [6] resources.jp/wiki/Unusual.txt | JP GVO wiki (snapshot 2026-11-26) Unusual, line 29, lines 27-36, remedies including severe water ingress
+ref [7] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, Melee items, Drill of Destruction and Pail, accessed 2026-12-22
 test ConsumableCatalog_should_keep_variants_separate_when_names_match
 test ConsumableCatalog_should_show_unknown_effect_when_source_does_not_define_it
 test ConsumableCatalog_should_keep_served_food_distinct_when_source_type_is_menu
 test ConsumableCatalog_should_omit_use_action_when_runtime_effect_mapping_is_unreviewed
 test ConsumableCatalog_should_reject_consumable_when_use_pays_out_random_item
+test NavalItem_should_preserve_stack_when_action_is_replayed
+test NavalItem_should_put_out_normal_fire_when_buckets_are_used
+test NavalItem_should_remove_leak_when_pail_is_used_outside_melee
+test NavalItem_should_preserve_pail_when_ingress_is_major
+test NavalItem_should_restore_order_when_flag_meets_ordinary_confusion
+test NavalItem_should_remove_smoke_only_when_fan_is_used
+test NavalItem_should_repair_matching_part_when_spare_is_used
+test NavalItem_should_ignite_instead_of_striking_when_firebomb_is_used
+test NavalItem_should_apply_smoke_when_white_smoke_bomb_is_used
+test NavalItem_should_flood_when_drill_is_used
+test NavalItem_should_confuse_when_loud_bomb_is_used
+test NavalItem_should_spend_one_when_bell_fails
+test NavalItem_should_restore_80_to_each_eligible_ally_when_steak_is_shared
+test NavalItem_should_preserve_food_when_everyone_is_full
+test NavalItem_should_reject_ceasefire_when_player_attacked_garay
 open Complete runtime effects, exact charge behavior and acquisition bindings before enabling items. Named text files and imported source fields are not implemented inventory actions.
+open Which editions allow a Pail against major ingress and which item failures spend a charge or incur separate reuse delays?

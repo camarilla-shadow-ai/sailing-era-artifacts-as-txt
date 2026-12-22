@@ -9,12 +9,42 @@ fact Only the US Ivyro skill pages give Deck Barrier Navigation 5 and Management
 fact The JP table gives Steam Engine, client skill 2132: Navigation 12, Management 12, 30 vigor, original-selection rank 15, 3 permits, a Double-acting Cylinder, a Separate Condenser and a Planetary Gear Mechanism, for large sailing ships only. [1]
 fact klankamakazee offers one original-selection pool per size and propulsion class, not per ship; it includes 13 skills WalkerPedia and the JP table do not allow and leaves out 15 they allow. [1] [6] [8]
 fact The US client lists ship skills 2500 to 2505, 2800 to 2861 and the ship-exclusive skills 2140 to 2164 (such as Improved Deck and Queen's Protection); Ivyro lists 15 of them on named ships, and none has an effect, rank or recipe in WalkerPedia or the JP table. [6] [7] [9]
+fact JP Custom supplies ranks and effects absent from the older FreeStyle list, including Rapid Maneuver Navigation 7 and Arms 10. [10][11]
+fact US 2154 is a passive NPC bow block distinct from active Direct Hit Prevention 2004, which costs 30 vigor at Navigation 3. [12][10][11]
+fact Deadeye Shot 2161 gives a chance in US text but JP reports certainty against confused targets even through bow protection. [12][10]
+fact JP Custom gives Gunboat +5 percent outgoing and incoming cannon and one extra melee loss, while WalkerPedia estimates 5 percent extra melee loss. [10][6]
+fact JP Custom reports Armoured turn -10 percent and Melee Refit two extra casualties dealt, one fewer taken and both retreat rates down 20 percent. [10]
+fact WalkerPedia estimates 55 to 70 percent melee avoidance, 30 percent net defence and hidden armour 10 without acceleration. [6]
+fact The gun port increases range and loading in the client while WalkerPedia compares it with two hidden ranks each of Gunnery and Reloading. [12][6]
+fact JP sources give 20 percent ordinary cargo burn reduced to 5, while WalkerPedia gives 15 reduced to 5. [10][13][6]
+fact Fleet Repair Support, Medical Support and cannon confusion protection persist after the source ship sinks. [11]
+fact Drainage Pump can clear flooding even in boarding and JP Special Ram causes major ingress. [11]
+fact JP Sailor Equipment has three slots and suppresses its performance and effects above combined cost four. [14]
+fact Silver Scalpel grants Emergency Cure rank 5 with Medical Support and Surgery, while ordinary manual Surgery is barred during boarding. [15][16][18]
+fact Refined Ram blueprints supply ranks 2 and 5 of a crew loss effect, distinct from hull ram damage. [15][16][17]
+fact Coordinated Salvo increases low-crew fire and Repetitive Operations continues skills in battle, with ranks 5 and 8 listed on crew items. [15][16]
+fact The US client describes NPC incapacitation recovery under Life-saving 2503 and a downwind fire ship under 2505. [16]
 rule Resolve each installed skill against its edition-specific ship skill row. Use the actual ship state, scope, Navigation, Management and Arms ranks, active or passive flag, vigor cost, trigger and documented effect. Apply a passive only during its documented condition; debit an active use once only after validating the context and target. A duplicate skill source cannot stack its effect. Use play_effect and the published duration and recast columns. Sailing Era defaults timed active buffs to 30 seconds and successful active recasts to 30 seconds. An instant effect resolves once. A passive has no activation cooldown. Record each chance outcome once per qualifying event.
 rule For Enhance Ship Handling, require Navigation 2, an installed skill, sea combat and 20 vigor. Repair Support reads Navigation 3 and Management 2, is passive and affects allied repairs during naval combat under its documented scope. Read optional, inherited, dedicated and grade-granted skills on the active hull after switching ships.
 rule Track captain technology proficiency separately. Navigation credits distance sailed on a qualifying improved hull upon port return. Management credits qualifying great-success production while under way; Arms credits qualifying NPC sinkings from naval combat with an optional-skill ship. Preserve the row-specific training conditions and award each encounter or production receipt once.
 rule Sailing Era choice: ship skill ranks, vigor and original-selection parts follow the English edition (WalkerPedia, US Ivyro, English wiki, US client). Where English sources disagree, use the value most of them give; a tie goes to the friendlier value.
 rule Sailing Era choice: original-selection eligibility is decided per skill by its Dedicated fitting line; the klankamakazee class pools are not used.
 rule Sailing Era choice: Steam Engine is catalogued with its JP recipe but not offered until steam technology is in scope, like the steam hulls.
+rule Sailing Era choice: follow the US active double-shot critical gate for 2043 and Direct Hit Prevention 2004 for bow only, retaining the existing named play effects in the naval lookup.
+rule Sailing Era choice: follow JP FreeStyle for 2101, 2102 and 2104 through source sinking and for Drainage Pump as a valid boarding action.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For the demo apply only effects from reviewed installed profiles, with DHP active until its deadline even after switching the target.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use the named activation triplets for the demo, counting duration from acceptance, recast from successful use and passive chances once per qualifying event.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Apply same-stat multipliers once per distinct skill and take only the strongest concurrent speed reduction, refreshing equal effects without addition.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Apply 2046 Gunnery +2 only for reload, preserving the unresolved range bonus, and 2045 only at fully folded sails.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Require positive damage of the named shell type for effects 2040 to 2044 and apply 2042 to the first working armour plate in slot order.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For 2100 require another allied hit on the same target from the same beam side in that step and increase only the qualifying coordinated hit once.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Keep the existing 2900 to 2902 percentages and ordinary 2081 flooding, adding the JP 10 percent turn penalty for 2901 once.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Use net retreat as a relative multiplier of 1.5 on ordinary withdrawal, capped at certainty, and apply Pre-emptive Attack to round one only.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Resolve 2127 once per boarding attempt and allow normal collision even if boarding is avoided.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Withhold effects without a complete reviewed trigger, including new exclusive JP rows, mines and special modes from ordinary demo installation.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Keep crew equipment and special activations 2500, 2503 and 2505 separate from ordinary installed ship effects and give neither demo side any of them.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Only apply High Lookout and Military Camouflage to eligible pre-entry NPC attack attempts, leaving player-initiated Engage unchanged.
+rule Sailing Era choice (proposed 2026-12-22, owner review): For protected fleet passives retain the last qualified contribution after the source sinks until battle end without enabling support orders from the wreck.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #op_skill
 data Evidence 2 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #tech_skill
@@ -29,6 +59,7 @@ data Resource index artifacts.e.ship-skills/artifact.00447.server.ship.activate-
 data Installation directory = artifacts.e.shipbuilding/artifact.00338.server.shipyard.install-skill.resource-index.txt
 data Grading = artifacts.e.ship-grading/artifact.00033.server.shipyard.grade-bonus.txt | Skill inheritance, extra slots and conversion restrictions
 data Resource artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.nojoy.txt = Historical Korean ship-skill records
+data Resource artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.naval-effects.txt = Battle effects, activation triplets and additional Japanese evidence
 ref [1] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.japanese-wiki.txt | Japanese wiki / Ship/FreeStyle/ShipSkill / page.title=Ship/FreeStyle/ShipSkill, #op_skill
 ref [2] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.japanese-wiki.txt | Japanese wiki / Ship/FreeStyle/ShipSkill / page.title=Ship/FreeStyle/ShipSkill, #tech_skill
 ref [3] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.nojoy.txt | Ship skills (Nojoy / shipskill) / Korean Nojoy, shipskill, all rows, key=id, 87 records, native IDs 14099 to 3595645
@@ -38,6 +69,15 @@ ref [6] resources.walkerpedia/sheet.64.skills.txt | WalkerPedia tab 64 Skills, r
 ref [7] resources.ivyro/text/ | US Ivyro skill pages id=30002010, 30002014, 30002061, 30002123, 30002125 and the ship-skill list eg chp=54 id=172
 ref [8] resources.klankamakazee/shipbuilding.ships.txt | 2026-12-04 capture, UWOToolData Ships skills and other skills
 ref [9] artifacts.c.skills/artifact.00694.shared.catalog.skills.txt | US client skill table, ship skill IDs 2140 to 2164, 2500 to 2505 and 2800 to 2861
+ref [10] resources.jp/wiki/Ship__Custom__ShipSkill.txt | JP GVO wiki (snapshot 2026-11-26) Ship/Custom/ShipSkill, line 149, JP Custom rows 112-151, 166-176, 188 and 192-224, including exclusive skills
+ref [11] resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt | JP GVO wiki (snapshot 2026-11-26) Ship/FreeStyle/ShipSkill, line 81, JP FreeStyle rows 79-86, 91, 101-118, 124-135 and 160-162
+ref [12] resources.uwo-client/english-tables/skill.txt | UWO English client table skill (text/4), line 778, US skills 2004, 2043, 2046, 2081, 2139, 2140-2167 and 2901, lines 778-957
+ref [13] resources.jp/wiki/JointBuild__ShipSkill.txt | JP GVO wiki (snapshot 2026-11-26) JointBuild/ShipSkill, line 62, Fireproof Wall, ordinary losses and protection
+ref [14] resources.jp/wiki/ShipItem__Sailor.txt | JP GVO wiki (snapshot 2026-11-26) ShipItem/Sailor, record (#y7b00553) Overview, lines 10-16, capacity and cost
+ref [15] resources.jp/wiki/ShipItem__Sailor__table.txt | JP GVO wiki (snapshot 2026-11-26) ShipItem/Sailor/table, columns line 31 and named equipment rows 34-119, Silver Scalpel line 39 and ram blueprints lines 50 and 94
+ref [16] resources.uwo-client/english-tables/skill.txt | UWO English client table skill (text/4), lines 887-954, skills 2500-2505 and 2800-2861
+ref [17] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/crew_equipment.jsonl | US block 4, Silver Scalpel 2602020 line 73, Refined Ram Blueprint 2602031 line 84 and Rough Refined Ram Blueprint 2602113 line 166
+ref [18] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 85, ordinary Surgery restriction
 test ActivateShipSkill_should_spend_twenty_vigor_when_navigation_two_uses_handling_in_battle
 test ActivateShipSkill_should_refuse_handling_without_debit_when_outside_battle
 test ActivateShipSkill_should_enable_allied_repair_passive_when_both_technology_ranks_are_met
@@ -48,9 +88,64 @@ test DedicatedFitting_should_allow_high_lookout_when_shipbuilding_rank_is_seven
 test ActivateShipSkill_should_refuse_gunboat_refit_when_arms_is_four
 test ActivateShipSkill_should_spend_twenty_five_vigor_when_secret_blast_is_used
 test DedicatedFitting_should_withhold_steam_engine_when_steam_is_out_of_scope
+test BattleShipSkill_should_preserve_dhp_when_target_changes
+test BattleShipSkill_should_refuse_dhp_when_navigation_is_two
+test BattleShipSkill_should_enable_dhp_when_navigation_is_three
+test BattleShipSkill_should_preserve_vigor_when_dhp_has_29
+test BattleShipSkill_should_consume_thirty_when_dhp_has_30
+test BattleShipSkill_should_deny_recast_when_elapsed_is_29999_ms
+test BattleShipSkill_should_allow_recast_when_elapsed_is_30000_ms
+test BattleShipSkill_should_ignore_2043_when_double_hit_is_ordinary
+test BattleShipSkill_should_flood_when_double_hit_is_critical_and_2043_active
+test BattleShipSkill_should_retain_support_when_source_is_sunk
+test BattleShipSkill_should_allow_pump_when_grappled
+test BattleShipSkill_should_choose_stronger_when_two_slows_overlap
+test BattleShipSkill_should_add_two_gunnery_once_when_gun_port_has_duplicate_sources
+test BattleShipSkill_should_multiply_load_by_15_tenths_when_sails_are_zero
+test BattleShipSkill_should_keep_base_loading_when_sails_just_above_zero
+test BattleShipSkill_should_ignore_hidden_armour_when_acceleration_is_calculated
+test BattleShipSkill_should_add_ten_when_cannon_armour_is_resolved
+test BattleShipSkill_should_reduce_plate_by_five_when_ordinary_incendiary_roll_is_1000
+test BattleShipSkill_should_preserve_plate_when_ordinary_incendiary_roll_is_1001
+test BattleShipSkill_should_apply_great_confusion_when_grape_roll_is_2500
+test BattleShipSkill_should_skip_great_confusion_when_grape_roll_is_2501
+test BattleShipSkill_should_limit_combo_to_one_bonus_when_two_allies_hit_same_side
+test BattleShipSkill_should_apply_refit_penalties_when_armoured_ship_turns
+test BattleShipSkill_should_add_thirty_percent_guard_when_net_is_installed
+test BattleShipSkill_should_apply_preemptive_twenty_percent_when_round_is_one
+test BattleShipSkill_should_remove_preemptive_bonus_when_round_is_two
+test BattleShipSkill_should_evade_boarding_when_roll_is_7000
+test BattleShipSkill_should_allow_boarding_when_roll_is_7001
+test BattleShipSkill_should_ignore_angle_bonus_when_incoming_angle_is_44999_millidegrees
+test BattleShipSkill_should_add_angle_bonus_when_incoming_angle_is_45_degrees
+test BattleShipSkill_should_withhold_exclusive_effect_when_only_jp_requirements_exist
+test BattleShipSkill_should_exclude_automatic_surgery_when_only_medical_support_is_fitted
+test BattleShipSkill_should_keep_manual_renewal_when_2837_is_absent
+test BattleShipSkill_should_preserve_crew_when_ramming_without_refined_ram
+test BattleShipSkill_should_keep_defeat_terminal_when_life_saving_is_unavailable
+test BattleShipSkill_should_allow_player_engage_when_target_has_military_camouflage
+test BattleShipSkill_should_keep_passive_but_refuse_orders_when_support_source_sinks
+test BattleShipSkill_should_retain_bow_protection_when_elapsed_is_29999_ms
+test BattleShipSkill_should_expire_bow_protection_when_elapsed_is_30000_ms
+test BattleShipSkill_should_apply_heavy_bombing_slow_when_normal_shot_deals_one
+test BattleShipSkill_should_ignore_heavy_bombing_when_normal_shot_deals_zero
+test BattleShipSkill_should_suppress_evasion_and_defence_when_special_smoke_deals_damage
+test BattleShipSkill_should_restore_defence_when_special_smoke_expires
+test BattleShipSkill_should_apply_first_plate_wear_when_incendiary_is_critical
+test BattleShipSkill_should_skip_combo_when_ally_hits_opposite_side
+test BattleShipSkill_should_halve_castle_support_when_only_opponent_has_2063
+test BattleShipSkill_should_avoid_double_reduction_when_both_have_2063
+test BattleShipSkill_should_keep_hull_ability_bonus_when_ram_has_tailwind_and_huge_ram
+test BattleShipSkill_should_ignore_one_fifth_armour_when_special_ram_hits
+test BattleShipSkill_should_block_leak_when_bulkhead_roll_is_9000
+test BattleShipSkill_should_allow_leak_when_bulkhead_roll_is_9001
 open Which original-selection shipbuilding rank applies to Detonate Fire Ship, Evade Collision Attack, Monster Battle Armament and Ship Lights in Foggy Seas, now recorded as rank 1 without a source?
 open Does the JP edition differ from the US edition for Roaring Sea Mine, Improved Sea Mine, Secret Blast and Sail Sewing Skill, or is one source wrong?
 open Are the US Ivyro ranks for Deck Barrier and Lifeboat an error or a US edition change?
 open Should Steam Engine be offered on large sailing ships in Sailing Era?
 open Which effects, ranks and recipes belong to the US ship skills 2140 to 2164, 2500 to 2505 and 2800 to 2861, and are they in scope?
 open Is the klankamakazee class pool an older original-selection rule or a tool error?
+open Which US activation and numeric effects match JP Custom, especially Rapid Maneuver versus the existing zero gates, and which 2800-series crew effects are eligible?
+open What exact range, slow, combo, hidden rank, chance and recast values apply where the English profiles and JP tables disagree?
+open Should Improved Sea Mine keep its zero recast instead of the default 30 seconds and does Set Fire deal mutual damage on contact?
+open What per-rank magnitudes, costs, durations, renewal and recast rules apply to the US crew effects and special recovery 2503?

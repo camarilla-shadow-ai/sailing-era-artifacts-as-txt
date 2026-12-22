@@ -26,6 +26,8 @@ rule Sailing Era choice: profiles whose stats came from the JP tables take the v
 rule Sailing Era choice: every size band 5 sailing ship uses the band 5 rowing improvement cap of 21, like the combined ships of that band.
 rule A profile's Default build names the hull and hull material a standard order uses; a yard order may name another.
 rule Sailing Era choice: a premium ship's cash, NC or ticket history is provenance. Rules that require an earnable counterpart, counterpart caps and no acquisition until the commission quest exists remain the adaptation. The historical flag alone neither enables nor bans a reviewed earned hull.
+rule Sailing Era choice: follow the English playable Ship ID, Performance, Capacity and Fitting slots blocks for base battle stats, retaining refit, grade, removable parts and damage as separate adjustments.
+rule Sailing Era choice: use size band for hull class, actual sailors for available crew and installed gun count for fire, keeping riding levels independent of NPC combat rank.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Start here = Playable ship profiles lists each ship, all its build ports and its fittings. Ship eligibility states the decision for each variant ID. Use artifacts.e.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt for local terms.
 data Premium counterparts = artifacts.e.ships/artifact.00302.shared.catalog.ship-register.premium-counterparts.txt | 395 premium rows: earnable counterpart, method and the stats capped to it; 7 steam rows stay excluded
@@ -128,6 +130,10 @@ test ShipRegister_should_refuse_every_acquisition_route_when_premium_ship_is_req
 test ShipRegister_should_return_cargo_546_when_profile_is_dragonhead_ship
 test ShipRegister_should_return_rowing_cap_21_when_hull_is_band_5_sailing_ship
 test ShipRegister_should_return_cedar_medium_flush_deck_default_build_when_profile_is_armed_schooner
+test BattleHull_should_resolve_560_armour_24_crew_40_to_68_and_40_guns_when_id_is_15
+test BattleHull_should_resolve_420_armour_20_crew_35_to_85_and_36_guns_when_id_is_10
+test BattleHull_should_exclude_stern_slot_when_active_hull_is_galley_29
+test BattleHull_should_keep_npc_level_unknown_when_only_riding_levels_exist
 open Is Bermuda Sloop a battle ship (planner) or an adventure ship (klankamakazee), and is Santa Catalina battle or trade (WalkerPedia)?
 open Is Bounty size band 5 with ship handling 200 (planner) or band 4 with 160 (US Ivyro 2022)?
 open Does Windjammer have 6 improvements and no extensions (planner) or 5 and 2 (klankamakazee)?

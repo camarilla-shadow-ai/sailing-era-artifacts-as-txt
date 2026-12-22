@@ -5,11 +5,15 @@ identity 00105 server.encounter.regional-fleet
 fact The Korean buccaneer entry has four ships and five listed sea areas including 3174. [1]
 fact The North Sea list distinguishes ordinary encounters from ambushes. [2]
 fact The English Caution skill describes reduced ambush chances. The Boreas guide distinguishes hidden ambushes from visible fleets that can initiate an assault. [3] [4]
+fact The guide describes selecting a ship then engaging, and also distinguishes attacks initiated by the encounter. [6]
+fact Caution reduces the likelihood of attack with rank. [5]
 rule At an authored encounter point in an eligible sea area instantiate the selected roster once. Ordinary fleets can be approached or avoided. A scheduled ambush initiates an encounter for a ship in its trigger area. Retain the encounter ID and member IDs across updates. Omit templates without verified eligibility from the spawn pool.
 rule Keep a hidden ambush off the sea view until its trigger fires. For a visible aggressive fleet, retain its existing sea identity when it attacks. Apply reviewed encounter-specific eligibility such as a quest, hostility tier, timed announcement or cleared predecessor before selecting the formation.
 rule Use a documented player-party roster when available. Keep the catalog count as its own source field. A single observed total level, approximate range or recommended player ship supplies a sighting hint until an eligibility condition is verified.
 rule Resolve each site against its listed sea and the sailing collision map. On this chart X increases east, Y increases south and X wraps at 16384. Reject an out-of-range source sighting pending review. Keep a rectangular sea listing as search coverage until a navigable site is authored.
 rule Use one site for mutually exclusive formations. Evaluate a reviewed hidden trigger on entry and resolve its level or ship gates from that formation. Preserve the shared site when a predecessor clears. Confirm patrol segments are navigable and retain event-instance requirements.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Resolve the visible Lisbon contact through its live 00496 passage instance and member IDs, preserving all existing gates before forwarding to 00821.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Caution affects pre-entry NPC ambush checks only, with no extra roll or defence bonus when the player selects Engage.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.general/nojoy/marinenpc.txt / marinenpc.id=12949, fleet_count,sea_areas,description
 data Evidence 2 = resources.jp/wiki/EnemyShip__SeaArea__Europe.txt / page.title=EnemyShip/SeaArea/Europe, #NorthSea
@@ -22,6 +26,8 @@ ref [1] artifacts.l.combat/artifact.00309.shared.catalog.fleet-enemies.enemy-fle
 ref [2] artifacts.b.npc-fleets/artifact.00105.server.encounter.regional-fleet.enemyship-seaarea-europe-source-notes.txt | Japanese wiki / EnemyShip/SeaArea/Europe / page.title=EnemyShip/SeaArea/Europe, #NorthSea
 ref [3] https://w.atwiki.jp/dolbesp/pages/42.html | player observations, fixed ambush areas and visible fleets
 ref [4] artifacts.c.skills/artifact.00694.shared.catalog.skills.caution.txt | US client and English skill reference
+ref [5] resources.jp/wiki/Skill__List.txt | JP GVO wiki (snapshot 2026-11-26) Skill/List, line 67, Caution rank, duration and likelihood of attack
+ref [6] https://kamurai.fan.coocan.jp/gunjin.htm | JP beginner maritime guide, NPC encounters after training and encounter patterns, accessed 2026-12-22
 test RegionalFleet_should_create_four_members_when_buccaneers_spawn_in_area_3174
 test RegionalFleet_should_reject_spawn_when_area_is_unlisted
 test RegionalFleet_should_keep_sailing_when_ordinary_fleet_is_avoided
@@ -34,5 +40,9 @@ test RegionalFleet_should_offer_the_benin_privateers_ambush_near_446_5041_when_i
 test RegionalFleet_should_keep_rifstangi_x_16391_out_of_spawn_selection_when_it_is_unreviewed
 test RegionalFleet_should_use_one_benin_transport_site_when_two_loot_types_share_the_sighting
 test RegionalFleet_should_require_navigable_trigger_footprint_when_site_is_in_circumnavigation_privateer_extent
+test EngageContact_should_reuse_moving_roster_when_player_selects_garay_escort
+test EngageContact_should_reject_contact_when_saved_member_has_already_docked
+test EngageContact_should_avoid_second_ambush_roll_when_attacker_has_caution
 open Which reported sightings identify trigger centers or patrol waypoints, and which remaining sites can be verified on the playable chart?
 open Which timers and weights select ordinary and ambush encounters in the original game?
+open How does Caution scale by rank and which ordinary flag fleets can initiate an attack?
