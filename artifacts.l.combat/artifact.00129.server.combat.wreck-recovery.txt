@@ -6,6 +6,7 @@ fact Bank deposits survive wreck or incapacitation in the Japanese guide. [1]
 fact The English guide reduces maximum durability on criticals and defeat with a floor at half initial durability, recoverable with Judgement or special tools. [2]
 fact The guide distinguishes on-site revival below total level 20, nearest port losses otherwise, Rescue and towing. [2]
 fact Other sources report possible maximum loss on rams and heavy broadsides too. [3][4]
+fact The combat notes distinguish repairing current hull from restoring a reduced maximum durability. [5]
 rule When the flagship is disabled and recovery is chosen, return its owner to the last valid dock with the authored recovery hull condition. Preserve deposited funds, apply only recorded encounter losses, and clear battle control. Rejoining during recovery yields the same result.
 rule Sailing Era recovery restores the owned flagship at the last valid dock to max(1,floor(maximum durability / 4)). Retain its hull, installed FS parts, grade and skills, with its permitted crew and cargo losses recorded by the encounter. An unavailable destination falls back to the captain home harbour.
 rule Sailing Era choice: follow Sea Battle for maximum wear triggers on damaging criticals and defeat, with an immutable floor of ceil(initial full maximum / 2).
@@ -21,6 +22,7 @@ ref [1] artifacts.l.combat/artifact.00129.server.combat.wreck-recovery.bank-sour
 ref [2] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 19, lines 18-21 and 97-108, wear, incapacity and recovery
 ref [3] resources.walkerpedia/sheet.66.formulas.txt | US community workbook 2026-12-07, WalkerPedia workbook, tab 66 of 76: Formulas, line 46, row 52, ram damage
 ref [4] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, when to shoot, heavy broadside discussion, accessed 2026-12-22
+ref [5] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 215-217 and resources.battle/uwo-battle-ring.pdf page 5, sources 4 and 14
 test WreckRecovery_should_return_to_last_dock_when_flagship_is_disabled
 test WreckRecovery_should_preserve_deposits_when_wreck_is_settled
 test WreckRecovery_should_preserve_previous_loss_when_recovery_is_retried

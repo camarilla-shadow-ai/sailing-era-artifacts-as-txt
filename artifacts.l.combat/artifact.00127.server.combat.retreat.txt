@@ -4,6 +4,8 @@ depends server.combat.naval-volley
 identity 00127 server.combat.retreat
 fact The Japanese guide treats boarding as a distinct battle state. [1]
 fact Escape speeds up a defender, disables attacks and exposes it to critical hits while ordinary boundary escape remains available. [2][3]
+fact The KR PvP summary distinguishes an escort departing alone from a flagship withdrawal ending the encounter. [4]
+fact The research diagrams separate the escape perimeter from a ship's own firing fan. [4]
 rule An afloat ship outside boarding may withdraw across the encounter perimeter. End its participation once it clears the perimeter. Reject ordinary sailing escape while its hull is grappled. Withdrawing grants no victory loot.
 rule Sailing Era choice: follow the English guide for defender-only Escape, disabling attacks and treating incoming cannon hits as critical during the skill before 00124 protection.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Increase Escape through-water target speed by 20 percent without changing current or allowing an exit while grappled.
@@ -14,6 +16,7 @@ data Evidence 1 = resources.jp/wiki/Boarding.txt / page.title=Boarding, #ac5b61c
 ref [1] artifacts.l.combat/artifact.00125.server.combat.boarding-result.boarding-source-notes.txt | Japanese wiki / Boarding / page.title=Boarding, #ac5b61cc
 ref [2] resources.fandom/pages/Escape.txt | EN fandom wiki page id=2961 revision=50640 timestamp=2013-01-31T04:28:52Z, line 14, defender restriction, battle boundary and critical exposure
 ref [3] resources.jp/wiki/Skill__List.txt | JP GVO wiki (snapshot 2026-11-26) Skill/List, line 68, Escape, rank 1 and vigor 5
+ref [4] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 10-18 and resources.battle/uwo-battle-ring.pdf page 1, sources 1-3
 test Retreat_should_leave_fight_when_ungrappled_ship_crosses_perimeter
 test Retreat_should_deny_sailing_exit_when_grappled
 test Retreat_should_reject_escape_skill_when_player_initiated_fight
@@ -25,3 +28,4 @@ test Retreat_should_keep_fleet_fighting_when_only_escort_leaves
 test Retreat_should_preserve_spent_ammo_when_flagship_exits
 open What was the speed bonus of Escape and did bow prevention override its critical exposure?
 open Which hull point and equality test triggered ordinary ring withdrawal in UWO?
+open Which PvP escort withdrawal permissions also applied to ordinary NPC fleets?

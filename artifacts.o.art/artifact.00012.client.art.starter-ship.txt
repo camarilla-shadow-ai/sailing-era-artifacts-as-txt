@@ -2,6 +2,7 @@ title Starter ship
 status processing
 depends none
 identity 00012 client.art.starter-ship
+fact The English ship table describes ship 18 as a standard-sized Commander's Galley. Its first remaining field is 147. Large Galley 30 has 30 in that field. [7]
 rule Create an original starter sailing ship with a readable mast, sail and hull silhouette. Use weathered timber and muted canvas.
 rule Export a self-contained GLB in meters. Place the origin amidships at the waterline for the client to position the hull.
 rule For other FS hulls resolve the original design reference and project model target by ship ID. Use the linked US icon as silhouette reference when present. Japanese-only ships have explicit art briefs. Model paths are production targets. The design does not claim verified native ship-to-mesh bindings.
@@ -12,12 +13,15 @@ rule Sailing Era choice: reflect the hull, sails, flag and crew around the heigh
 rule Sailing Era choice: give every registered rowing ship the same animated oars, seated crew and blade foam for player and fleet use. Keep usable paired stations. Fit stations from the ship plan to the available deck when oars are missing or overlap. Adjust the reach to the height of the rowlock.
 rule Sailing Era choice: make rowing ships without preview art selectable by their registered model ID. Use their procedural fleet hull and rowing plan.
 rule Sailing Era choice: remove static oars even when their handles sit just above the water. Place new rowing benches on a continuous run of deck clear of the raised stern.
+rule Sailing Era choice: Use the three-mast SHIP147_01 hull and rig for the medium Commander's Galley (ship 18). Select it for the demo login unless the captain explicitly requests a preview.
+rule Sailing Era choice: Fit the Commander's Galley and its sails at the Large Galley's model scale when both are available, preserving their relative lengths at the waterline.
 data Evidence 1 = Scene1_Boat.png / intro layer, hull silhouette and muted surfaces
 data Evidence 2 = sources.txt / intro bundle, Scene1_Boat path ID 22
 data Evidence 3 = block-00729.png / US Explorer Barca artwork, ship ID 48
 data Evidence 4 = manifest.json / block-00729.png, stock icon for Explorer Barca
 data Evidence 5 = ships-by-id.tsv / ship_id 48, Explorer Barca, block-00729.png
 data Part artifacts.o.art/artifact.00012.client.art.starter-ship.ship-models-by-id.asset-records.txt = Ship models by id (Research index / browse/ships-by-id)  |  1202 records  |  1 through 1221
+data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 477/477
 output assets/ships/starter-ship.glb
 ref [1] map.txt | Source 54 / intro layer, hull silhouette and muted surfaces
 ref [2] artifacts.o.art/artifact.00216.client.art.shore-foam.txt | Sources txt (Source notes / sources.txt) / intro bundle, Scene1_Boat path ID 22
@@ -25,6 +29,7 @@ ref [3] map.txt | Source 55 / US Explorer Barca artwork, ship ID 48
 ref [4] map.txt | Source 56 / block-00729.png, stock icon for Explorer Barca
 ref [5] artifacts.o.art/artifact.00012.client.art.starter-ship.ship-models-by-id.asset-records.txt | Ship models by id (Research index / browse/ships-by-id) / ship_id 48, Explorer Barca, block-00729.png
 ref [6] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, FS caps, verified icon or project visual reference and model target
+ref [7] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.english-client.txt | lines 55-57 and 91-93, English ship records 18 and 30
 test StarterShip_should_load_mesh_and_materials_when_glb_is_imported
 test StarterShip_should_meet_waterline_when_placed_at_sea_level
 test StarterShip_should_fly_a_pinned_pennant_when_the_wind_changes
@@ -42,3 +47,5 @@ test StarterShip_should_offer_the_same_rowing_plan_when_the_captain_selects_a_mi
 test StarterShip_should_lower_every_blade_into_the_water_when_a_rowing_deck_is_high
 test StarterShip_should_remove_low_static_blades_when_refitting_a_rowing_hull
 test StarterShip_should_keep_new_benches_on_the_main_deck_when_the_stern_is_raised
+test StarterShip_should_select_the_commanders_galley_when_the_demo_captain_joins
+test StarterShip_should_preserve_relative_length_when_fitting_the_medium_and_large_galleys

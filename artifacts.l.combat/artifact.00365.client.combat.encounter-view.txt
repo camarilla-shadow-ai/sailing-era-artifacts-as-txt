@@ -1,5 +1,5 @@
 title Encounter view
-status undone
+status processing
 depends client.session.join, server.combat.boarding-result, server.combat.land-technique
 identity 00365 client.combat.encounter-view
 fact The English technique table names Sweeping Slash and describes an overhead slash. [1]
@@ -7,6 +7,15 @@ fact The client loads and saves a shootrange option at offset 0x264 beside sea d
 fact The JP guide assigns F1 through F7 to guns and describes a fan-shaped area. [4]
 fact The ready gauge turns red and later flashes. [7]
 fact The Japanese guides describe an Engage action and timed melee choices with sword and shield indicating first and second strike. [6][5]
+fact The English client names CBattleCannonBar separately from CBattlePanel and CCombatTimeBar. [8]
+fact The equipment icon for Carronade (12) is cannon 707900, block 06737. [9]
+fact The battle panel selects sprites 0x20106, 0x20107 and 0x20108 by mount direction. Their crops show three cannon orientations. [10][11][12][13]
+fact The cannon bar draws 0x2010b as its frame and stretches 0x2010d across the fill. Values cap at 100 and a positive value fills at least one pixel. [13][14][15]
+fact The fill uses a yellow tint by default, a red tint for state 1 and a clock-driven tint for state 2. [15][16]
+fact The English control summary assigns Tab to cycle targets and Space to fire at the selection. [17]
+fact The position diagrams distinguish the withdrawal ring from firing fans and show side, stern and oblique stern opportunities. [17]
+fact The timing summary reports usable red gauges and a later flash, with the extra hit chance identified as a player estimate. [18]
+fact In the practice ship fight the same player's hull appears much larger by 2:42 than at 2:34 while the view shifts toward the horizon. The Ghost Fleet fight shows a high view of the range fan and multiple approaching opponents. [19][20]
 rule Switch the available commands when the server enters naval, boarding or land combat. Show current target and the appropriate reload, crew or technique gauge. On retreat or defeat remove combat commands and show the final result once.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Left-click the nearest visible hull under the pointer or its name to select that member and its fleet without firing or starting combat.
 rule Sailing Era choice (owner 2026-12-22): Highlight the hull under the pointer with a hand cursor; a left-click opens a menu at the pointer with name, ships, distance, Attack and Close. Only the Attack button sends Engage; a click on empty sea closes the menu; no keyboard key starts combat.
@@ -29,7 +38,20 @@ rule Sailing Era choice (owner 2026-12-22, from UWO battle footage): Draw the ri
 rule Sailing Era choice (owner 2026-12-22, battle channel): Draw the ring and ships of another captain's battle from its sightings and remove it when the battle clears.
 rule Sailing Era choice (owner 2026-12-22, prediction): While in battle, predict the own ship locally with the shared sailing rules and correct it from each battle step instead of the sea fix.
 rule Sailing Era choice (owner 2026-12-22, shot animation): Grow muzzle flash, smoke, ball, splash and burst with the camera distance beyond the 70 metre sailing view so shots stay visible from the battle camera.
+rule Sailing Era choice (owner 2026-12-23): Replace the aggregate loading percentage with an original pixel-art ship at bottom right during battle. Mirror each broadside row on both sides in function key order and put bow above and stern below. Fill from the ship outward in gold until 100, then red. Flash red only while the server reports Charged after six ready seconds.
+rule Sailing Era choice: Show a tapered muzzle flare, rising dispersing powder smoke and a round shot with a short fading trail on the flight arc. Scatter hot sparks on a hull hit with a larger red burst on a critical hit. Throw spray up and out into a widening ring on a miss.
+rule Sailing Era choice: Keep battle status and mount labels above the gun deck and fit the shot feed at bottom left so the player can see cannon fire at the centre of the screen.
+rule Sailing Era choice: Stack simultaneous damage and miss labels above the impact and fade them out so the burst or splash stays visible.
+rule Sailing Era choice: Mark each gauge with an original brass-banded cannon pointing in its firing direction.
+rule Sailing Era choice: Keep shot labels clear of the target name and hull when the camera zooms in.
+rule Sailing Era choice: Send the fitted range limits with each battery. Show the player each mount's reach in metres and the ship's effective armour. Draw firing fans on the water from the player's heading, faint while loading and green when ready. Mark the near exclusion and the full damage band from 00124. Combine identical overlapping fans.
+rule Sailing Era choice: Report the actual firing distance and battery limit in metres alongside received shots using the server measurement at fire time.
+rule Sailing Era choice: Tab cycles live opponents in encounter order with wraparound. Keep a click or Tab selection by ship ID until that ship leaves or the fight ends. Changing selection alone never fires.
+rule Sailing Era choice: Mark the selected hull with four cyan arrows, yellow when a loaded mount bears within range. Use the latest battle positions to show the target's bow, side or stern aspect and the firing band of each mount. This predicts geometry only. The server checks obstructions and resolves hits at discharge.
+rule Sailing Era choice: Open at the existing widest battle zoom of 450 metres. Keep manual zoom during battle and restore the prior sailing distance on exit. Hull geometry, firing distances and collisions are unchanged.
 data Evidence 1 = technique.jsonl / English block 4, record 1
+data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 485/485
+output SailingEra.Client/Content/Battle/gun-deck.png
 ref [1] artifacts.l.combat/artifact.00317.shared.catalog.combat-techniques.technique.english-client.txt | Technique (US client / technique) / English block 4, record 1
 ref [2] resources.uwo-decompiled/c/0054aeb0.c | line 56, function 0054aeb0 reads shootrange at offset 0x264
 ref [3] resources.uwo-decompiled/c/0054b380.c | line 33, function 0054b380 stores shootrange alongside seafov and seafar
@@ -37,6 +59,19 @@ ref [4] resources.jp/wiki/Bombardment.txt | JP GVO wiki (snapshot 2026-11-26) Bo
 ref [5] resources.jp/wiki/Boarding.txt | JP GVO wiki (snapshot 2026-11-26) Boarding, line 35, sword and shield initiative
 ref [6] https://kamurai.fan.coocan.jp/gunjin.htm | JP beginner guide, selecting Engage, skill menu and melee command timer, accessed 2026-12-22
 ref [7] https://www.4gamer.net/weekly/daikoukai_ol/006/daikoukai_ol_006.shtml | JP episode 6, charging indicator, tip 1, accessed 2026-12-22
+ref [8] resources.uwo-decompiled/strings.tsv | English client, lines 10008-10011, CBattleCannonBar at 0120e2a0
+ref [9] resources.uwo-extracted/item-icons/index.tsv | English client, line 608, cannon 707900
+ref [10] resources.uwo-decompiled/c/00be7b50.c | lines 40-81, three directional icons and bar placement
+ref [11] resources.uwo-decompiled/c/00d85a08.c | lines 11-13, high word selects bank
+ref [12] resources.uwo-decompiled/c/00d85b23.c | lines 10-15, low word selects sprite record
+ref [13] resources.uwo-extracted/groups/ui/0010/local/gm000002.bin/98690a105065c959ee9e/manifest.json | atlas-015.png, sprite-00262 through sprite-00264 and sprite-00267 (38 by 6), sprite-00269 (2 by 4)
+ref [14] resources.uwo-decompiled/c/00be8680.c | line 18, background 0x2010b
+ref [15] resources.uwo-decompiled/c/00be8860.c | lines 17-38, fill width and tint for sprite 0x2010d
+ref [16] resources.uwo-decompiled/c/00a85dd0.c | lines 12-15, timeGetTime modulo 1000
+ref [17] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 10-38 and resources.battle/uwo-battle-ring.pdf page 1, diagrams and sources 2, 4-7
+ref [18] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 167-175 and resources.battle/uwo-battle-ring.pdf page 4, sources 4, 5 and 14
+ref [19] https://www.youtube.com/watch?v=fd_u8o5y33s | Merchant course practice ship, 2:34-2:43, video frames viewed 2026-12-23
+ref [20] https://www.youtube.com/watch?v=IeOnbBu8fBo | Fighting Ghost Ship Fleet, 0:24-0:34, video frames viewed 2026-12-23
 test EncounterView_should_show_crew_actions_when_boarding_begins
 test EncounterView_should_show_technique_gauge_when_land_fight_begins
 test EncounterView_should_remove_commands_when_encounter_ends
@@ -70,4 +105,27 @@ test BattleHud_should_pull_camera_back_when_battle_begins
 test BattleHud_should_draw_others_ring_when_battle_is_sighted
 test BattleHud_should_correct_own_ship_from_battle_step_when_step_arrives
 test BattleHud_should_enlarge_shot_effects_when_camera_pulls_back
+test BattleHud_should_place_each_gauge_by_its_mount_when_batteries_load
+test BattleHud_should_turn_gold_fill_red_when_gauge_reaches_100
+test BattleHud_should_keep_the_flash_red_when_a_gun_is_charged
+test BattleHud_should_pulse_only_charged_guns_when_time_advances
+test BattleHud_should_trail_the_round_shot_when_in_flight
+test BattleHud_should_disperse_powder_smoke_when_flash_ends
+test BattleHud_should_scatter_a_larger_burst_when_hit_is_critical
+test BattleHud_should_spread_spray_over_water_when_shot_misses
+test BattleHud_should_keep_labels_clear_of_the_gun_deck_when_all_mounts_are_fitted
+test BattleHud_should_keep_the_shot_feed_below_the_ship_when_shots_land
+test BattleHud_should_stack_damage_above_impact_when_shots_land_together
+test BattleHud_should_fade_out_damage_when_popup_expires
+test BattleHud_should_point_a_cannon_outward_when_a_mount_is_displayed
+test BattleHud_should_keep_damage_above_the_target_name_when_zoomed_in
+test BattleHud_should_show_armour_and_range_limits_when_the_captain_enters_battle
+test BattleHud_should_follow_the_guns_when_the_ship_turns_and_reloads
+test BattleHud_should_show_firing_distance_when_an_enemy_volley_lands
+test BattleHud_should_cycle_live_targets_when_tab_is_pressed
+test BattleHud_should_hold_selected_ship_when_another_escort_sinks
+test BattleHud_should_distinguish_side_bow_and_oblique_stern_when_aiming
+test BattleHud_should_mark_the_target_when_a_loaded_mount_bears
+test BattleHud_should_distinguish_full_and_distant_bands_when_target_crosses_the_fan
+test BattleHud_should_start_at_widest_battle_zoom_and_keep_manual_zoom_during_combat
 open Which original shortcuts, range rendering constants, cooldown feedback and ring gauges were used by US clients beyond the shootrange setting?

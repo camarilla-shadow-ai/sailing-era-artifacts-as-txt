@@ -1,5 +1,5 @@
 title Naval volley
-status undone
+status processing
 depends server.encounter.regional-fleet, server.ship.fit-equipment
 identity 00124 server.combat.naval-volley
 term P = gun count times US penetration per gun for one fitted battery
@@ -28,6 +28,19 @@ fact The same guide estimates an armour cap of 100, one evasion point per figure
 fact Insufficient munitions prevent firing. [11]
 fact Chain targets sails, grape targets crew, incendiary ignites and smoke reduces accuracy, with critical effects on vigor, ammunition or loading. [5]
 fact Armour-piercing shells cause periodic internal damage and fracturing shells damage nearby ships and crew. [5]
+fact The illustrated oblique stern shot uses the shot line and target heading at discharge even when the ships are not perpendicular. [12]
+fact The 2011 KR critical trial used a 1104 Carronade against armour 43 with Gunnery 20, Accuracy 20 and Ballistics 17. [13]
+fact Closest, near, medium and extended hits measured 244, 216, 176 and 68, rising to 277, 246, 200 and 77 with Penetration 15. [13]
+fact The same trial reported endpoints 350 and 65 for a 1584 Cannon and 230 and 86 for a 1040 High Perrier without measured distances. [13]
+fact The 2021 long-range bombardment equipment exception rewards distance and penalizes close fire. [13]
+fact The English PvP estimate for an ideal hit uses base 0.1123 times mean battery pierce plus 2.2, then battery count times base minus 0.9 armour per battery or twice base minus 0.2 armour per battery on a critical. [14]
+fact The revised KR full-hit table at 1104 pierce reports side and critical pairs of 36 and 233 at armour 100, 34 and 233 at 103 and 30 and 232 at 107, contrary to the proposed cap. [14][10]
+fact The same author gives 79 and 81 in different passages for side damage at armour 53. [14]
+fact The older JP five-battery example with pierce 966 and armour 63 prints 235 while its expression yields 275. [14]
+fact The timing notes distinguish measured Gunnery ranks 0 and 1 from predictions at higher ranks and give six updates at reload 4 and Gunnery 18. [15]
+fact A TW test with 58 required crew and 80 guns measured best hits 250 at 138 crew and 210 at 128 over ten attempts each without testing the proposed threshold of 129. [16]
+fact The player estimates deduct three hit percentage points per missing point of shot speed below ten and distinguish Evasion from matching ammunition defence. [16]
+fact The equipment notes describe a stern chain critical halving speed and smoke clearing one gauge, unlike the project rule clearing all gauges. [16]
 rule For a ready mounted battery, validate target, range, firing arc and ammunition in the encounter. Spend one configured salvo and start reload. Resolve server damage from its battery profile, including the target aspect. Refusal spends nothing.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Accept ready mounts in slot order against one visible afloat enemy in the same battle, measuring centre distance at execution and rejecting an intervening hull or land.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use one metre per range point, maximum inclusive plus 00694 Ballistics, and minimum 30 metres inclusive or zero with Accuracy.
@@ -46,7 +59,8 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Use independent rec
 rule Sailing Era choice (proposed 2026-12-22, owner review): For a hit within 15 degrees of the target stern use a critical and within 15 degrees of its bow roll 60 percent, raised to 100 by an eligible Critical Hit Rate Up.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Never apply criticals to grappled targets, otherwise apply Escape exposure before Direct Hit Prevention which downgrades bow hits only.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Stop forward drive and set speed to zero for one second on a confirmed bow critical and notify 00129 once per confirmed damaging critical.
-rule Sailing Era choice: follow WalkerPedia simplified damage for each hit, using max(0, P / 10 - A) or max(0, P / 5 - 0.2 times A) for a critical.
+rule Sailing Era choice (owner 2026-12-23): Apply the ideal-hit model [14] separately to each hitting battery on both sides. Set base to 0.1123 times P plus 2.2. Use max(0, base minus 0.9 times A) for ordinary fire or max(0, twice base minus 0.2 times A) for critical fire.
+rule Sailing Era choice (owner 2026-12-23): Keep fractional damage through the crew and distance multipliers and floor once per hitting battery. Keep the steep distance falloff for both hit types.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use one hit roll per slot and omit the unverified armour cap.
 rule Sailing Era choice (proposed 2026-12-22, owner review): For a grappled target ignore its partner only for the firing line test and halve damage once without a friendly damage roll.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Add 5 times R ordinary or 10 times R critical once to the first hitting battery of the order, multiply by crew fraction, outgoing and incoming 00447 factors and matching 00308 defence then floor once.
@@ -59,12 +73,16 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Keep explosive IDs 
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use the working gun count at the start of the order and reject a zero-gun ship before dividing, taking the first eligible slots until its ammunition runs out.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Stop resolving later slots once the target is disabled and keep their ammunition and gauges unchanged.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use the bearing of the attacker from the target for criticals and the firing ship's own bearing for its arc, reducing absolute angular differences across the 360 degree seam.
-rule Sailing Era choice (owner 2026-12-22, from the KR guide: farther shots lose impact and penetration, point blank drops extremely): Multiply each hit's damage by its distance share of the battery's maximum range: 30 percent below 20 percent, 100 percent from 20 to below 60 percent, 50 percent from 60 to below 80 percent and 15 percent from 80 percent, before the final floor.
+rule Sailing Era choice (owner 2026-12-23): For both players and NPCs use the firing battery's own maximum range. Multiply ordinary and critical damage before the final floor by 30 percent below 20 percent of range and 100 percent from 20 to below 60 percent.
+rule Sailing Era choice (owner 2026-12-23): Distant hits deal 3 to 10 percent of full damage without Evasion. Use 10 percent at 60 percent of range, 5 percent at 80 percent of range and 3 percent at maximum range. Interpolate linearly between these points. Evasion affects hit chance separately.
+rule Sailing Era choice: Apply the fitted shell speed penalty to player and NPC hit rolls before the chance clamp. A speed of ten or more gives no bonus.
+rule Sailing Era choice: Use the 00124 target bearing at discharge for oblique shots as well as shots from directly abeam. A later turn during the visual flight cannot change the result.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Bombardment.txt / page.title=Bombardment, #d3501669
 data Resource artifacts.l.combat/artifact.00124.server.combat.naval-volley.bombardment-source-notes.txt = Japanese wiki / Bombardment
 data Title touching this = Veteran Admiral | artifacts.c.titles/artifact.00810.shared.catalog.titles.veteran-admiral.txt
 data Title touching this = Battle-scarred Hero | artifacts.c.titles/artifact.00810.shared.catalog.titles.battle-scarred-hero.txt
+data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 475/475
 ref [1] artifacts.l.combat/artifact.00124.server.combat.naval-volley.bombardment-source-notes.txt | Japanese wiki / Bombardment / page.title=Bombardment, #d3501669
 ref [2] resources.jp/wiki/Bombardment.txt | JP GVO wiki (snapshot 2026-11-26) Bombardment, line 13, sections fa5df371 through nf641afd, crew and aim lines 10-54
 ref [3] resources.jp/wiki/Bombardment.txt | JP GVO wiki (snapshot 2026-11-26) Bombardment, line 81, measurements 68-77, fit 79-86, rounding 109 and provisional Reloading 111-117
@@ -76,6 +94,11 @@ ref [8] https://kamurai.fan.coocan.jp/gunjin.htm | JP beginner guide, stern crit
 ref [9] resources.walkerpedia/sheet.64.skills.txt | US community workbook 2026-12-07, WalkerPedia workbook, tab 64 of 76: Skills, line 20, row 14 Direct Hit Prevention column H
 ref [10] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, opening melee paragraph and Cannon Fight hit rate, wind, armour and figurehead paragraphs, accessed 2026-12-22
 ref [11] resources.jp/wiki/Port.txt | JP GVO wiki (snapshot 2026-11-26) Port, line 42, Munitions
+ref [12] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 24-38 and resources.battle/uwo-battle-ring.pdf page 1 diagrams, sources 5-7
+ref [13] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 47-87 and resources.battle/uwo-battle-ring.pdf page 2, KR 2011 trial 9 and JP notice 13
+ref [14] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 90-130 and 361-373, resources.battle/uwo-battle-ring.pdf page 3, KR revision 6 and EN estimate 14
+ref [15] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 133-175 and resources.battle/uwo-battle-ring.pdf page 4, JP measurements 8 and KR model 17
+ref [16] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 178-217 and resources.battle/uwo-battle-ring.pdf page 5, sources 1, 4, 6, 8, 14, 19 and 20
 test NavalVolley_should_damage_target_when_loaded_battery_has_clear_arc
 test NavalVolley_should_hold_every_battery_empty_when_battle_begins
 test NavalVolley_should_reject_shot_when_target_is_outside_arc
@@ -140,8 +163,10 @@ test NavalVolley_should_deal_28_to_grappled_target_only_when_base_damage_is_56
 test NavalVolley_should_skip_critical_when_target_is_grappled
 test NavalVolley_should_hold_bow_stop_when_999_ms_have_elapsed
 test NavalVolley_should_release_bow_stop_when_1000_ms_have_elapsed
-test NavalVolley_should_deal_56_when_full_707900_hits_armour_20_without_bonuses
-test NavalVolley_should_deal_149_when_full_707900_crits_armour_20_without_bonuses
+test NavalVolley_should_deal_70_when_full_707900_hits_armour_20_without_bonuses
+test NavalVolley_should_deal_172_when_full_707900_crits_armour_20_without_bonuses
+test NavalVolley_should_match_ideal_estimate_when_1104_pierce_hits_armour_103
+test NavalVolley_should_apply_steep_falloff_when_garay_fires_at_40_armour
 test NavalVolley_should_apply_penetration_once_when_two_slots_hit
 test NavalVolley_should_floor_at_zero_when_armour_absorbs_hit
 test NavalVolley_should_roll_secondary_when_blast_three_rolls_1500
@@ -163,13 +188,20 @@ test NavalVolley_should_force_critical_when_escaping_target_is_abeam
 test NavalVolley_should_downgrade_exposed_bow_when_escape_and_prevention_are_both_active
 test NavalVolley_should_fire_full_when_galleon_has_68_crew_and_30_guns
 test NavalVolley_should_use_seven_eighths_when_galleon_has_67_crew_and_30_guns
-test NavalVolley_should_reduce_to_zero_when_critical_uses_armour_equal_to_penetration
+test NavalVolley_should_deal_five_when_critical_uses_armour_equal_to_64_pierce
+test NavalVolley_should_reduce_critical_to_zero_when_armour_absorbs_64_pierce
 test NavalVolley_should_double_secondary_chance_when_loaded_shell_is_double
 test NavalVolley_should_reject_fire_arrow_without_spending_when_shell_id_is_14
 test NavalVolley_should_scale_damage_by_distance_band_when_hit_lands
+test NavalVolley_should_use_each_cannons_range_when_distant_shots_hit_without_evasion
+test NavalVolley_should_keep_base_chance_when_shell_speed_exceeds_ten
+test NavalVolley_should_use_fitted_shell_speed_when_an_escort_fires
+test NavalVolley_should_add_one_and_a_half_points_per_active_ballistics_rank_when_aiming
 open Which exact mount fans, critical cones, range units, minimum range, ammo cost and flight delay did the US client enforce?
 open Which accuracy baseline, distance falloff, wind orientation, Handling stacking and evasion cap match observed hits?
 open How does the expanded 16-gun formula scale across mixed mounts and why do the two shot defence estimates differ?
 open Is Reloading a gauge-rate increase or an initial fill, and how long does flashing last?
 open Which secondary chances, crew loss, friendly-fire split, wear, magazine damage and explosive radii were used?
 open Does installed gun count include inactive chasers for crew thresholds and what happens below the three documented bands?
+open Which relative ranges in the 2011 critical trial correspond to unmodified guns without Accuracy or Ballistics?
+open Did smoke clear a single loading gauge or all gauges in the English release?

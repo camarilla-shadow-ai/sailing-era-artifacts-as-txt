@@ -1,8 +1,12 @@
 title Ordinary NPC battle orders
-status undone
+status processing
 depends server.combat.hull-contact
 identity 00823 server.combat.battle-captain
 fact The Accuracy notes distinguish NPCs that approach for melee and NPCs firing from close range. [1]
+fact The fleet positioning guide recommends crossfire from separate bearings, turning during an opponent's reload and leaving turning room near the perimeter. [2]
+fact In the Ghost Fleet encounter the battle overlay appears at 0:12. Distant ships close and several incoming trails are visible at 0:33, with impacts around 0:35. [3]
+fact The practice ship encounter begins around 2:26. An incoming shot is visible at 2:43 and the one damage receipt at 2:45. [4]
+fact In the India fight the start banner is already present at 0:00 and incoming trails appear by 0:12. Elapsed video times vary with the encounter. [5]
 rule Sailing Era choice (proposed 2026-12-22, owner review): Select a replaceable captain per NPC member that reads its public battle view, own helm, reload, crew, stores, threats, wind and ring and submits ordinary player orders through the same validator.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Decide at entry and every fifth 50 ms step using a seeded stream per encounter and member, persisting target, waypoint, role, pending fire and next decision step.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Hold the nearest live hostile target for a uniform 3 to 6 seconds, breaking ties by member ID, refreshing immediately on loss and preferring the admiral's latest live attacker for escorts.
@@ -16,10 +20,17 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Queue each ready in
 rule Sailing Era choice (proposed 2026-12-22, owner review): Assign 13227 member roles by 00493, steering a boarder to contact and ordering Board only while it outnumbers its target, otherwise using gunner behaviour except for an opening ram or exhausted guns.
 rule Sailing Era choice (proposed 2026-12-22, owner review): During melee weight each affordable learned command one and the counter to the last revealed enemy command three instead, drawing once per exchange or using basic attack if none qualify.
 rule Sailing Era choice (owner 2026-12-22): An NPC captain never tries to leave the battle. At any hull or crew it keeps fighting and turns back inside near the ring edge.
+rule Sailing Era choice (owner 2026-12-23): Keep the NPC hull inside the ring throughout a moving turn, allowing it to sail along the edge and fire at legal targets. Preserve player escape.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Once per battle allow escort four to make an opening bow ram run against the selected player despite inferior crew, reverting to normal role decisions on first impact, target loss or a blocked path.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Allow ordinary contact to start boarding on that ram run even without an explicit Board order.
 rule Sailing Era choice (proposed 2026-12-22, owner review): If no slot can fire for lack of munitions or working guns, close for boarding.
+rule Sailing Era choice: For an NPC entering with empty guns, start steering and loading immediately but stagger permission to open fire evenly by starting NPC roster order on its side, from 16 seconds for the first or only ship to 20 seconds for the last. Keep the ordinary zero to four decision delay and all firing checks. Entry with progress on a gun, player fire and later reloads have no extra wait.
+data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 474/474
 ref [1] https://w.atwiki.jp/wiki11_dol/pages/9.html | JP skill research wiki, Accuracy details, revision 2026-09-04, close-range NPC behaviour
+ref [2] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 40-44 and resources.battle/uwo-battle-ring.pdf page 1, player tactics from sources 4 and 8
+ref [3] https://www.youtube.com/watch?v=IeOnbBu8fBo | Fighting Ghost Ship Fleet, 0:10-0:35, video frames viewed 2026-12-23
+ref [4] https://www.youtube.com/watch?v=fd_u8o5y33s | Merchant course practice ship, 2:25-2:45, video frames viewed 2026-12-23
+ref [5] https://www.youtube.com/watch?v=T-D6OL1CRHc | India sea battle, 0:00-0:18, video frames viewed 2026-12-23
 test BattleCaptain_should_reject_illegal_ai_fire_when_player_validation_would_fail
 test BattleCaptain_should_ignore_private_command_when_enemy_has_not_revealed_it
 test BattleCaptain_should_hold_orders_when_four_steps_have_elapsed
@@ -31,6 +42,7 @@ test BattleCaptain_should_retarget_when_enemy_is_disabled
 test BattleCaptain_should_protect_admiral_when_escort_selects_target
 test BattleCaptain_should_turn_to_bring_a_broadside_to_bear_when_target_is_ahead
 test BattleCaptain_should_stay_inside_the_ring_when_circling_near_its_edge
+test BattleCaptain_should_keep_fighting_inside_the_ring_when_momentum_carries_it_outward
 test BattleCaptain_should_reverse_tangent_when_reef_blocks_orbit
 test BattleCaptain_should_lower_sails_when_no_heading_is_safe
 test BattleCaptain_should_fire_broadside_when_target_is_in_arc_and_battery_is_loaded
@@ -49,4 +61,6 @@ test BattleCaptain_should_close_for_boarding_when_last_munition_is_spent
 test BattleCaptain_should_lead_a_moving_target_when_closing
 test BattleCaptain_should_spread_around_the_target_when_allies_close_together
 test BattleCaptain_should_steer_clear_when_land_lies_ahead
+test BattleCaptain_should_stagger_first_fire_from_16_to_20_seconds_when_fleet_enters_unloaded
 open What targeting, delay, role assignment, helm and retreat distributions did ordinary Portuguese NPC crews use?
+open Which of the documented player crossfire and reload tactics did the historical NPC captains use?

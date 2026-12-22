@@ -24,6 +24,8 @@ fact Silver Scalpel grants Emergency Cure rank 5 with Medical Support and Surger
 fact Refined Ram blueprints supply ranks 2 and 5 of a crew loss effect, distinct from hull ram damage. [15][16][17]
 fact Coordinated Salvo increases low-crew fire and Repetitive Operations continues skills in battle, with ranks 5 and 8 listed on crew items. [15][16]
 fact The US client describes NPC incapacitation recovery under Life-saving 2503 and a downwind fire ship under 2505. [16]
+fact The timing summary distinguishes a 50 percent faster reload with sails furled and the relevant ship skill from the observed anchored equipment bonuses of 6 or 7 gauge points. [19]
+fact The KR model adds one for Enhanced Gunports before flooring the gain and floors again after focused loading. [19]
 rule Resolve each installed skill against its edition-specific ship skill row. Use the actual ship state, scope, Navigation, Management and Arms ranks, active or passive flag, vigor cost, trigger and documented effect. Apply a passive only during its documented condition; debit an active use once only after validating the context and target. A duplicate skill source cannot stack its effect. Use play_effect and the published duration and recast columns. Sailing Era defaults timed active buffs to 30 seconds and successful active recasts to 30 seconds. An instant effect resolves once. A passive has no activation cooldown. Record each chance outcome once per qualifying event.
 rule For Enhance Ship Handling, require Navigation 2, an installed skill, sea combat and 20 vigor. Repair Support reads Navigation 3 and Management 2, is passive and affects allied repairs during naval combat under its documented scope. Read optional, inherited, dedicated and grade-granted skills on the active hull after switching ships.
 rule Track captain technology proficiency separately. Navigation credits distance sailed on a qualifying improved hull upon port return. Management credits qualifying great-success production while under way; Arms credits qualifying NPC sinkings from naval combat with an optional-skill ship. Preserve the row-specific training conditions and award each encounter or production receipt once.
@@ -78,6 +80,7 @@ ref [15] resources.jp/wiki/ShipItem__Sailor__table.txt | JP GVO wiki (snapshot 2
 ref [16] resources.uwo-client/english-tables/skill.txt | UWO English client table skill (text/4), lines 887-954, skills 2500-2505 and 2800-2861
 ref [17] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/crew_equipment.jsonl | US block 4, Silver Scalpel 2602020 line 73, Refined Ram Blueprint 2602031 line 84 and Rough Refined Ram Blueprint 2602113 line 166
 ref [18] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 85, ordinary Surgery restriction
+ref [19] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 153-171 and 374-378 and resources.battle/uwo-battle-ring.pdf page 4, sources 7, 17 and 18
 test ActivateShipSkill_should_spend_twenty_vigor_when_navigation_two_uses_handling_in_battle
 test ActivateShipSkill_should_refuse_handling_without_debit_when_outside_battle
 test ActivateShipSkill_should_enable_allied_repair_passive_when_both_technology_ranks_are_met

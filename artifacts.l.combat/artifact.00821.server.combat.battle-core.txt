@@ -1,5 +1,5 @@
 title Ordinary NPC sea battle lifecycle
-status undone
+status processing
 depends server.storage.unit-of-work, server.encounter.regional-fleet, server.combat.naval-volley, server.combat.boarding-result, server.combat.retreat, server.combat.loot-settlement, server.combat.wreck-recovery, shared.catalog.fleet-enemies, server.ship.performance-profile, server.combat.pirate-tribute, server.ship.activate-skill, server.combat.temporary-impairment, server.encounter.seize-cargo, server.encounter.fleet-passage, shared.catalog.consumables, shared.catalog.skills, server.progression.skill-slot-capacity
 identity 00821 server.combat.battle-core
 term entry = one server snapshot of the sailing participants and the player reservation and NPC passage reservation at the accepted step
@@ -9,6 +9,8 @@ fact The beginner guide describes double-clicking a ship and pressing Engage ins
 fact Defeating a ship with a nationality can worsen relations with that nation. [2]
 fact Losing sailors or durability can incapacitate the ship and raise a white flag. [3]
 fact Nojoy lists five ships for Juan de Garay in Lisbon Open Sea 3139. [4]
+fact The ordinary battle summary identifies a zero-hull or zero-crew flagship as the victory target and withdrawal of a flagship as an encounter end. [5]
+fact English Gunnery is passive and shortens loading. The timing study uses learned Gunnery independently of Rapid Fire. [6][7]
 rule Sailing Era choice (proposed 2026-12-22, owner review): Accept Engage only from the controlling afloat leader at sea against a visible, ordinary, attackable NPC instance at 50 to 400 metres inclusive between flagship centres using 00373, without an NPC consent prompt.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Revalidate visibility, gates from 00105, ownership, current position, membership, hostility permission and both versions at command execution, including for escort clicks resolving to the admiral.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Reject docked, hidden, disabled, protected, overlapping reserved waters or stale contacts without spending resources or pausing travel.
@@ -40,7 +42,7 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Route defeated play
 rule Sailing Era choice (proposed 2026-12-22, owner review): Persist each combatant by immutable ship and captain ID, storing original and worn maximum, current hull, current and missing crew pools, installed item IDs and wear, ranks, vigor, supplies, cooldowns and conditions.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Load these rows with the passage and encounter version for each accepted order and refuse a stale write without duplicating debits.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use a demo-only fixture for the controlling captain with Commander's Galley 18, full 450 hull and 95 crew, levels 30/20/35, training and loyalty 80, fatigue zero, no personal gear bonuses and vigor 200 of 200.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Install two Carronades 707900, Bow Falcon 730100, Stern Falcon 740100, Large Ram 900030 and optional Direct Hit Prevention 2004 at full condition on that fixture.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Install two Carronades 707900, Bow Falcon 730100, Stern Falcon 740100, two Iron Platings 801010 from 00303 (+11 armour each, 100 condition), Large Ram 900030 and optional Direct Hit Prevention 2004 at full condition on that fixture.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Supply 60 munitions, 20 timber, 20 water, two each of 1500007, 1500011, 1500033, 1500035, 1500042, 1500043, 1500105 and 1505043 with no aide or blessing.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Give the fixture rank 5 in 41, 100, 102, 103, 104, 107, 109, 111, 114, 115, 116, 117, 118, 120, 123, 125, 127, 130 and 131 plus Aboardage 134 rank 1, without modifying ordinary captain creation.
 rule Sailing Era choice (proposed 2026-12-22, owner review): For the demo disclose the Portuguese flag before Engage and record the aggression event without an unconfigured standing change.
@@ -48,15 +50,21 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): During reservation 
 rule Sailing Era choice (proposed 2026-12-22, owner review): On exit clear grapples, active battle effects and queued actions on both sides, preserving recasts, reload progress and persistent conditions on survivors.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Restore a partially loaded mount and its existing charge time on re-entry, adding elapsed active sailing time at the unboosted rate without resetting depleted stores.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use independent repeatable streams for combat, loot and each AI member from the persisted encounter seed, drawing inclusive integers from 1 to 10000 for percentage checks and passing at or below floor(percentage times 100).
-rule Sailing Era choice (proposed 2026-12-22, owner review): For the Lisbon demonstration use a fresh fixture only on explicit demo creation and preserve earned losses and charges on the 00496 voyage reset.
+rule Sailing Era choice (owner 2026-12-23): Add the armour of intact extra armour fittings to the hull armour on engagement. The demo has 18 hull armour plus 22 from plates before Evasion.
+rule Sailing Era choice (owner 2026-12-23): Use a fresh fixture only on explicit demo creation. Restore the active demo galley to full hull on the 00496 voyage reset. Preserve equipment wear, stores and charges. Resume keeps saved damage.
 rule Sailing Era choice (owner 2026-12-22, first slice): Keep a live battle in server memory and persist only the entry and the terminal result. A host restart ends every live battle as disengaged with no winner and returns the surviving ships to sea. The per-step checkpoint rules above stay for a later slice.
 rule Sailing Era choice (first slice, until 00129 lands; owner review): A lost player flagship stays where it is, restored to the 00129 recovery hull max(1, floor(maximum durability / 4)) and at least its minimum crew.
 rule Sailing Era choice (owner 2026-12-22, battle channel): Give every live battle its own hub group holding only the participants' connections. Send each step snapshot only to that group, and send the sea zone a sighting with the ring and ship positions at the start, once a second, and a clearance at the end.
 rule Sailing Era choice (owner 2026-12-22, battle channel): A participant who enters the sea again during a live battle rejoins its group and receives the battle view.
+rule Sailing Era choice: At engagement use learned Gunnery 111 even while unslotted. Apply sustained Evasion, Ballistics, Accuracy, Reloading and Penetration only when already in use. Use effective battery range consistently for the fan, hit roll, damage and server fire limit.
+data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 485/485
 ref [1] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, opening fleet and defeat description, accessed 2026-12-22
 ref [2] https://kamurai.fan.coocan.jp/gunjin.htm | JP beginner maritime guide, accessed 2026-12-22, attacking NPC ships after naval training, Engage button and national relations
 ref [3] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 98, lines 97-108, incapacitation and recovery
 ref [4] resources.general/nojoy/marinenpc.txt | resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | table marinenpc | id=13227, nojoy / marinenpc / id=13227, line 901, Korean Nojoy 13227, fleet count and waters lines 901-903
+ref [5] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 10-22 and resources.battle/uwo-battle-ring.pdf page 1, ordinary victory and PvP distinction, sources 1-4
+ref [6] artifacts.c.skills/artifact.00694.shared.catalog.skills.gunnery.txt | English wiki revision 118094, lines 7-12 and US client skill 111
+ref [7] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 140-157 and resources.battle/uwo-battle-ring.pdf page 4, sources 8, 17 and 18
 test BattleCore_should_deny_engage_when_range_is_49999_mm
 test BattleCore_should_accept_engage_when_range_is_50000_mm
 test BattleCore_should_accept_engage_when_range_is_400000_mm
@@ -117,6 +125,8 @@ test BattleCore_should_restore_ready_gauge_when_enough_sailing_time_has_passed
 test BattleCore_should_preserve_combat_draws_when_ai_takes_an_extra_decision
 test BattleCore_should_fail_zero_percent_when_roll_is_one
 test BattleCore_should_pass_100_percent_when_roll_is_10000
+test BattleCore_should_count_only_intact_armour_plates_when_engaging
+test BattleCore_should_restore_full_hull_when_demo_voyage_resets
 test BattleCore_should_retain_wear_and_stores_when_demo_voyage_resets
 test BattleCore_should_complete_lisbon_round_trip_once_when_garay_is_captured_and_both_hosts_restart
 test BattleCore_should_resume_shifted_passage_when_player_withdraws_across_midnight
@@ -128,6 +138,8 @@ test BattleCore_should_restore_quarter_hull_and_minimum_crew_when_player_flagshi
 test BattleCoreEndToEnd_should_fight_garay_until_a_result_when_a_player_engages_over_the_wire
 test BattleService_should_start_the_battle_when_traffic_saves_the_passage_during_engage
 test BattleCoreEndToEnd_should_send_steps_only_to_participants_when_battle_runs
+test BattleCore_should_load_with_passive_gunnery_only_when_demo_skills_are_unslotted
+test BattleCore_should_extend_both_view_and_fire_limit_when_ballistics_is_in_use
 open What were the ordinary NPC engagement distances, ring origin, radius, join window, boundary policy, tick and timeout in UWO?
 open Which player fixture, skill ranks and stores should the Lisbon demo use and should a demo reset replenish them?
 open Which flagship outcomes, simultaneous losses and reconnect rules applied outside special events?
