@@ -2,100 +2,45 @@ title Continuous hull contact and ramming
 status processing
 depends server.ship.damaged-rigging, server.combat.battle-core
 identity 00822 server.combat.hull-contact
-term contact episode = one unordered pair from first touch until verified separation
 fact WalkerPedia relates damage to ram value, rammer speed, hull size and angle with maximum effect perpendicular to the broadside. [2]
 fact The English Ram entry describes bow impact hurting both ships and lowering maximum durability by one. [1]
 fact Two rams increase damage, melee need not follow and either maximum durability can occasionally fall. [2]
 fact Small Ram through Athlit Ram have collision ratings 2 through 8 in client order 900001, 900010, 900020, 900030, 900040, 900041 and 900042. [3][4]
 fact Aboardage and Corvus extend boarding reach and can stack. [5]
-rule Sailing Era choice (proposed 2026-12-22, owner review): For the preview use a convex seven-vertex waterline polygon in local forward and starboard metres with vertices (10,0), (6,3.5), (-6,3.5), (-10,2), (-10,-2), (-6,-3.5), (6,-3.5) and (10,0) closing the outline.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Replace the preview outline with each reviewed hull waterline when available, using the identical local origin, scale and heading for rendering and physics.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Broad phase each trajectory by its swept centre bounds including curve extrema expanded by circumradius and boarding reach against all hulls, coastline segments and reefs.
-rule Sailing Era choice (proposed 2026-12-22, owner review): On the actual 00373 trajectory advance each candidate conservatively by at most separation divided by the sum of bounded centre speeds and angular speeds times radii, including acceleration and drift.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Apply the same continuous search to retreat and boarding by using clearance to the relevant boundary as the gap.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Use convex distance for gaps and separating axes for penetration, bracketing first touch to 0.001 m and 0.0001 s by subdividing uncertain intervals conservatively even when endpoints are clear.
-rule Sailing Era choice (proposed 2026-12-22, owner review): If the bound is zero accept only existing contact, and if convergence fails stop at last safe poses and report the unresolved pair without inventing a hit.
-rule Sailing Era choice (proposed 2026-12-22, owner review): At earliest contact reconstruct the touching features and normal, resolve all tied pairs in stable ID order and recompute remaining trajectories for the unused time.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Resolve initial overlaps by minimum separating translation shared by movable hulls, choosing lowest edge index on ties, with zero impact damage.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Remove closing normal relative velocity at the contact including rotational motion, distributing correction equally among movable hulls and preserving tangential slip.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Treat anchored, grappled and disabled hulls and land as immovable, clipping inward yaw and drive until clear, and allow separating helm immediately.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Iterate the tied contact set until no closing pair remains, falling back to the last jointly safe poses before any penetration.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Open one episode at touch, suppress repeat damage and boarding rolls until the gap exceeds 1 metre and both are beyond boarding reach.
-rule Sailing Era choice (proposed 2026-12-22, owner review): On positive ram damage return floor(damage / 10) hull loss to the rammer once without recursively generating hits.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Use the struck aft flat edge for stern damage, the wind sector of 00124 for tailwind and Extra Large Ram 900040 for the Huge Ram bonus.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Only an enemy bow impact with a working ram, positive forward through-water speed and positive pre-response closing normal speed can deal ram damage.
-rule Sailing Era choice (proposed 2026-12-22, owner review): For a bow vertex or either forward tapered edge use speed = min(forward speed, closing speed) in m/s and angle factor = 0.25 + 0.75 times absolute sine of heading difference.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Compute ram loss as max(0, floor(sum of fitted collision ratings times speed times size band times angle factor times Improved Ram factor minus effective armour after Special Ram)).
-rule Sailing Era choice (proposed 2026-12-22, owner review): Resolve Evade Collision Attack before damage, then Special Ram flooding and stern Ramming Tactics on positive loss, using 00447 and 00454.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Use the two pre-impact states for simultaneous rams, settle both losses before boarding, and leave maximum wear to 00129 pending resolution of the conflicting ram reports.
-rule Sailing Era choice (proposed 2026-12-22, owner review): On first eligible enemy touch auto-board both survivors under 00125, including after a ram, unless either is already paired, blocked or evades melee.
-rule Sailing Era choice (proposed 2026-12-22, owner review): A Board order additionally tests swept gaps up to 2 metres per active Aboardage plus the fitted Corvus rating in metres, choosing earliest contact then lowest member ID.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Lock the pair at its legal contact poses without snapping through geometry, cancel drive and release to zero speed on separation.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Keep resting contacts as constraints during the remaining sweep, suppressing a repeated time-zero event while testing for renewed closure, separation and later impact.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Use the hull normal from the struck feature toward the incoming bow for closing speed, with the lowest local edge index breaking a corner tie.
-rule Sailing Era choice (proposed 2026-12-22, owner review): For 2137 use the acute angle between headings from zero parallel to 90 degrees abeam, comparing pre-impact through-water speeds.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Apply the same no-penetration response with no ram or boarding against land, allies and disabled hulls.
-rule Sailing Era choice (owner 2026-12-22, first slice until the continuous solver lands): In a battle, when a hull would close on another hull or on land, remove the closing part of its motion along the contact normal and keep the tangential slip, so ships slide along each other and along the shore instead of stopping.
-rule Sailing Era choice: For battle steps and local prediction use each ship's latest position and heading with the same seven-point outline as the line of fire. Allow clear side passes, clamp closing travel at the hull and preserve sliding. Block turns into adjacent hulls and allow turns away. Keep the existing centre check for traffic without a hull heading.
-rule Sailing Era choice: Remove the closing speed on impact and carry the tangential velocity while sliding. Regain speed through normal sail acceleration after the hull clears.
-rule Sailing Era choice: When a shore slide cannot change the position at chart precision, stop the ship. Retain only tangential speed on a glancing shore strike.
-data Preview reference = ../sailing-era-remake/SailingEra.BLL/Rules/SailingShip.cs lines 7-9, half length 10 and half beam 3.5 as of 2026-12-22
-data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 595/595
+rule Sailing Era choice (owner 2026-12-24): Move every ship as a rigid body with position, velocity, heading and yaw rate. Sails drive it along the heading by 00373, water drag slows sideways, astern and excess speed, and the helm sets the wanted yaw rate.
+rule Sailing Era choice (owner 2026-12-24): Take each hull's waterline length and beam from its own model. Mass is length times beam squared and inertia follows from mass, length and beam. A hull without a model uses 20 by 7 metres.
+rule Sailing Era choice (owner 2026-12-24): Resolve all contacts of hulls, reefs, shore and traffic together in 5 ms parts of the 50 ms step, in ship ID order, so the listing order never changes the result.
+rule Sailing Era choice (owner 2026-12-24): Give each contact kind its own bounce and friction. Start with ship 1.0 and 0.1, reef 0.5 and 0.4, shore 0.1 and 0.6. The owner tunes them in the crash playground.
+rule Sailing Era choice (owner 2026-12-24): Do not bounce below 0.5 m/s closing speed, so a ship pressed on a rock rests without twitching.
+rule Sailing Era choice (owner 2026-12-24): Separate overlapping hulls by mass. Reefs, land and passing traffic do not move.
+rule Sailing Era choice (owner 2026-12-24): Keep sunk and captured hulls in the water as bodies with lowered sails until the battle ends.
+rule Sailing Era choice (owner 2026-12-24): Test every reef and shore contact against the whole hull outline including the stern.
+rule Sailing Era choice (owner 2026-12-24): Block a shot when its line crosses the outline of a third hull.
+rule Sailing Era choice (owner 2026-12-24): Confirm to the client the last helm order and how many steps it has run. The client restores the server state, replays the unconfirmed steps with the same physics and eases the visible hull to the result.
+rule Sailing Era choice (owner 2026-12-24): Show the own ship and every battle ship at the same moment, so the client collides with the hull it draws.
+data Hull sizes = ../sailing-era-remake/SailingEra.BLL/Rules/Physics/hull.sizes.tsv, 189 waterlines measured by resources.tools/HullMeasure
 ref [1] resources.fandom/pages/Ram.txt | EN fandom wiki page id=6771 revision=100146 timestamp=2019-03-06T21:33:34Z, line 8, bow collision, mutual damage and maximum loss
 ref [2] resources.walkerpedia/sheet.66.formulas.txt | US community workbook 2026-12-07, WalkerPedia workbook, tab 66 of 76: Formulas, line 41, rows 46-53, ram damage, angle and melee
 ref [3] resources.jp/wiki/ShipItem__Special.txt | JP GVO wiki (snapshot 2026-11-26) ShipItem/Special, line 20, rows 20-26 and 31-34, collision attack and boarding effect
 ref [4] resources.uwo-client/english-tables/special_equipment.txt | UWO English client table special_equipment (text/4), line 6, English client 900001 to 900042 and 900100 to 900110
 ref [5] resources.jp/wiki/Boarding.txt | JP GVO wiki (snapshot 2026-11-26) Boarding, line 58, lines 57-65, Corvus and Aboardage
-test HullContact_should_meet_at_bows_when_centres_are_twenty_metres_apart
-test HullContact_should_preserve_local_origin_when_reviewed_waterline_replaces_preview
-test HullContact_should_detect_first_touch_when_fast_hulls_swap_sides_in_one_step
-test HullContact_should_detect_brief_reach_when_boarder_moves_beyond_gap_in_one_step
-test HullContact_should_detect_swept_corner_when_only_rotation_hits
-test HullContact_should_stop_before_shore_when_endpoints_straddle_thin_reef
-test HullContact_should_advance_freely_when_parallel_hulls_have_clear_gap
-test HullContact_should_stop_at_the_beam_when_a_bow_meets_a_broadside
-test HullContact_should_block_inward_yaw_when_a_turn_would_push_the_stern_into_a_ship
-test HullContact_should_stay_finite_when_relative_speed_is_zero
-test HullContact_should_freeze_safely_when_contact_solver_cannot_converge
-test HullContact_should_recover_without_damage_when_reloaded_hulls_overlap
-test HullContact_should_slide_along_hull_when_contact_is_oblique
-test HullContact_should_keep_only_tangential_speed_when_a_fast_bow_grazes_a_broadside
-test HullContact_should_allow_separation_when_helm_turns_away
-test HullContact_should_keep_anchor_fixed_when_moving_hull_strikes
-test HullContact_should_consume_remaining_time_when_second_pair_is_hit
-test HullContact_should_repeat_same_result_when_three_contacts_arrive_together
-test HullContact_should_suppress_repeat_when_gap_is_1000_mm
-test HullContact_should_rearm_when_gap_is_1001_mm_without_reach_bonus
-test HullContact_should_return_ten_hull_loss_when_ram_deals_105
-test HullContact_should_apply_huge_bonus_when_900040_is_equipped
-test HullContact_should_omit_damage_when_bow_has_no_ram
-test HullContact_should_omit_damage_when_ally_is_struck
-test HullContact_should_omit_ram_when_forward_speed_is_zero
-test HullContact_should_qualify_ram_when_forward_and_closing_speed_are_one_mm_per_second
-test HullContact_should_omit_damage_when_stern_drifts_into_enemy
-test HullContact_should_deal_105_when_rating_five_speed_five_size_five_hits_armour_twenty_squarely
-test HullContact_should_lower_loss_when_same_impact_is_oblique
-test HullContact_should_double_raw_loss_when_two_equal_rams_are_fitted
-test HullContact_should_preserve_contact_when_ram_is_evaded
-test HullContact_should_break_rudder_when_tactics_ram_hits_stern
-test HullContact_should_flood_when_special_ram_deals_damage
-test HullContact_should_resolve_both_before_boarding_when_head_on_rams_are_lethal
-test HullContact_should_board_when_unblocked_enemies_touch
-test HullContact_should_keep_one_pair_when_two_boarders_reach_same_target
-test HullContact_should_reject_board_when_gap_is_4001_mm_with_aboardage_and_corvus_two
-test HullContact_should_lock_pair_when_gap_is_4000_mm_with_aboardage_and_corvus_two
-test HullContact_should_restart_at_rest_when_pair_is_released
-test HullContact_should_finish_step_without_loop_when_pair_rests_at_zero_separation
-test HullContact_should_block_inward_turn_when_resting_contact_closes_again
-test HullContact_should_detect_later_ram_when_pair_separates_and_recontacts_in_one_step
-test HullContact_should_choose_lowest_edge_when_two_face_normals_tie_at_corner
-test HullContact_should_keep_disabled_hull_fixed_when_bow_touches_wreck
-test HullContact_should_preserve_hull_when_ram_hits_reef
-test HullContact_should_skip_speed_bonus_when_evader_and_rammer_are_equal
-test HullContact_should_add_speed_bonus_when_evader_is_faster_by_one_mm_per_second
-test HullContact_should_allow_separation_without_reboarding_when_pair_is_released_in_contact
-test HullContact_should_slide_along_shore_when_contact_is_oblique
-test HullContact_should_stop_when_the_shore_slide_rounds_to_zero_at_chart_scale
-test HullContact_should_shed_inward_speed_when_the_bow_scrapes_the_shore
-open Which measured waterlines, inertia, restitution, ram speed units, angle curve, maximum wear probability and boarding gaps apply to these hulls?
+test Collision_should_conserve_momentum_and_energy_when_hulls_are_perfectly_elastic
+test Collision_should_lose_energy_but_keep_momentum_when_bounce_is_lower
+test Collision_should_shove_the_light_ship_harder_when_masses_differ
+test Collision_should_spin_the_struck_ship_when_the_hit_is_off_centre
+test Collision_should_keep_most_speed_when_hulls_scrape_past
+test Collision_should_not_tunnel_when_light_ships_meet_at_top_speed
+test Collision_should_give_the_same_result_when_ships_are_listed_in_another_order
+test Collision_should_rebound_by_the_reef_factor_when_a_bow_meets_a_rock
+test Collision_should_stop_the_stern_when_a_ship_backs_onto_a_rock
+test Collision_should_not_twitch_when_sails_press_a_ship_onto_a_rock
+test Collision_should_let_the_ship_sail_away_when_it_turns_from_the_shore
+test Collision_should_settle_back_on_course_when_water_drags_a_struck_ship
+test Collision_should_use_the_measured_hull_when_a_ship_joins_the_battle
+test Collision_should_survive_random_crashes_when_six_ships_fight_between_reefs
+test Prediction_should_match_the_server_when_messages_arrive_late
+test Prediction_should_show_the_same_crash_as_the_server_when_ships_collide
+test Prediction_should_ease_the_shown_ship_when_the_server_corrects_it
+test Prediction_should_not_run_away_when_the_server_stops_answering
+open Which ram speed units, angle curve, maximum wear probability and boarding reach apply once the owner approves the bounce?
 open Does UWO suppress boarding for particular successful ram angles or speeds?
