@@ -31,7 +31,6 @@ rule Sailing Era choice (owner 2026-12-24): A ship with Evade Melee Battle escap
 rule Sailing Era choice (owner 2026-12-24): A crew that falls to zero in melee is captured. Hull loss to outside fire sinks the ship. Either ends the melee.
 rule Sailing Era choice (owner 2026-12-24): An NPC captain weighs every affordable learned skill as one and the answer to the last shown enemy skill as three. NPC captains start with 200 vigor, training 80 and loyalty 80.
 rule Sailing Era choice (owner 2026-12-24): Melee items (Bell, Conch, Smoke Bomb, plunder) and disorder follow in a later slice.
-open Which ships carry Evade Melee Battle? Ship skills are not stored yet, so no ship evades until they are.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Boarding.txt / page.title=Boarding, #j1551b69
 data Resource artifacts.l.combat/artifact.00125.server.combat.boarding-result.boarding-source-notes.txt = Japanese wiki / Boarding
@@ -68,6 +67,7 @@ test MeleeRound_should_halve_guard_and_skip_the_strike_when_retreat_fails
 test MeleeRound_should_always_release_when_both_sides_retreat
 test MeleeRound_should_capture_the_ship_when_its_last_sailor_falls
 test MeleeRound_should_sink_the_ship_when_outside_fire_empties_the_hull
+open Which ships carry Evade Melee Battle? Ship skills are not stored yet, so no ship evades until they are.
 open Which JP PvP boarding details apply unchanged to normal NPC encounters?
 open What are alpha, rounding, the official boarding range and the casualty curve in UWO?
 open What are the exact withdrawal chances in UWO?
