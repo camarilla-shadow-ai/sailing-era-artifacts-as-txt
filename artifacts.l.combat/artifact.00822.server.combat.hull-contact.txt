@@ -8,7 +8,8 @@ fact Two rams increase damage, melee need not follow and either maximum durabili
 fact Small Ram through Athlit Ram have collision ratings 2 through 8 in client order 900001, 900010, 900020, 900030, 900040, 900041 and 900042. [3][4]
 fact Aboardage and Corvus extend boarding reach and can stack. [5]
 rule Sailing Era choice (owner 2026-12-24): Move every ship as a rigid body with position, velocity, heading and yaw rate. Sails drive it along the heading by 00373, water drag slows sideways, astern and excess speed, and the helm sets the wanted yaw rate.
-rule Sailing Era choice (owner 2026-12-24): Take each hull's waterline length and beam from its own model. Mass is length times beam squared and inertia follows from mass, length and beam. A hull without a model uses 20 by 7 metres.
+rule Sailing Era choice (owner 2026-12-24): Take each hull's waterline length and beam from its own model and its weight in tonnes from the same table, editable per ship. The starting weight is 0.2 times length times beam squared. Inertia follows from weight, length and beam. A hull without a row uses 20 by 7 metres.
+rule Sailing Era choice (owner 2026-12-24): In battle a hull that strikes a reef loses durability equal to the impact energy in kilojoules divided by 100, rounded down. Weight raises it in proportion and speed by its square. A glancing hit carries less energy. The divisor is a starting value for the owner to tune.
 rule Sailing Era choice (owner 2026-12-24): Resolve all contacts of hulls, reefs, shore and traffic together in 5 ms parts of the 50 ms step, in ship ID order, so the listing order never changes the result.
 rule Sailing Era choice (owner 2026-12-24): Give each contact kind its own bounce and friction. Start with ship 1.0 and 0.1, reef 0.5 and 0.4, shore 0.1 and 0.6. The owner tunes them in the crash playground.
 rule Sailing Era choice (owner 2026-12-24): Do not bounce below 0.5 m/s closing speed, so a ship pressed on a rock rests without twitching.
@@ -24,6 +25,10 @@ ref [2] resources.walkerpedia/sheet.66.formulas.txt | US community workbook 2026
 ref [3] resources.jp/wiki/ShipItem__Special.txt | JP GVO wiki (snapshot 2026-11-26) ShipItem/Special, line 20, rows 20-26 and 31-34, collision attack and boarding effect
 ref [4] resources.uwo-client/english-tables/special_equipment.txt | UWO English client table special_equipment (text/4), line 6, English client 900001 to 900042 and 900100 to 900110
 ref [5] resources.jp/wiki/Boarding.txt | JP GVO wiki (snapshot 2026-11-26) Boarding, line 58, lines 57-65, Corvus and Aboardage
+test Collision_should_hurt_the_heavier_ship_more_when_both_strike_the_same_reef
+test Collision_should_hurt_four_times_more_when_the_reef_is_struck_at_double_speed
+test Collision_should_not_hurt_the_hull_when_a_ship_rests_on_a_reef
+test Collision_should_lower_durability_when_a_battle_ship_runs_onto_a_reef
 test Collision_should_conserve_momentum_and_energy_when_hulls_are_perfectly_elastic
 test Collision_should_lose_energy_but_keep_momentum_when_bounce_is_lower
 test Collision_should_shove_the_light_ship_harder_when_masses_differ

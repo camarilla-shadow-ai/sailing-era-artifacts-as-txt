@@ -25,7 +25,8 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Once per battle all
 rule Sailing Era choice (proposed 2026-12-22, owner review): Allow ordinary contact to start boarding on that ram run even without an explicit Board order.
 rule Sailing Era choice (proposed 2026-12-22, owner review): If no slot can fire for lack of munitions or working guns, close for boarding.
 rule Sailing Era choice: For an NPC entering with empty guns, start steering and loading immediately but stagger permission to open fire evenly by starting NPC roster order on its side, from 16 seconds for the first or only ship to 20 seconds for the last. Keep the ordinary zero to four decision delay and all firing checks. Entry with progress on a gun, player fire and later reloads have no extra wait.
-rule Sailing Era choice: Check the entire 120 metre steering path and bow reach against exposed reefs using the sailing hull beam. Prefer the opposite tangent when a reef blocks the nearer orbit even between probes.
+rule Sailing Era choice (owner 2026-12-24): Check the path the hull will really take, its turning circle at the present speed and then the new course for the longer of 130 metres and 3 seconds of sailing, against reefs, land, allies and the ring. When every course is blocked take the one that stays clear longest under 0.2 sail.
+rule Sailing Era choice: Prefer the opposite tangent when a reef blocks the nearer orbit even between probes.
 data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 560/560
 ref [1] https://w.atwiki.jp/wiki11_dol/pages/9.html | JP skill research wiki, Accuracy details, revision 2026-09-04, close-range NPC behaviour
 ref [2] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 40-44 and resources.battle/uwo-battle-ring.pdf page 1, player tactics from sources 4 and 8
@@ -44,6 +45,7 @@ test BattleCaptain_should_protect_admiral_when_escort_selects_target
 test BattleCaptain_should_turn_to_bring_a_broadside_to_bear_when_target_is_ahead
 test BattleCaptain_should_stay_inside_the_ring_when_circling_near_its_edge
 test BattleCaptain_should_keep_fighting_inside_the_ring_when_momentum_carries_it_outward
+test BattleCaptain_should_keep_the_fleet_off_the_reefs_when_fighting_at_speed
 test BattleCaptain_should_reverse_tangent_when_reef_blocks_orbit
 test BattleCaptain_should_lower_sails_when_no_heading_is_safe
 test BattleCaptain_should_fire_broadside_when_target_is_in_arc_and_battery_is_loaded
