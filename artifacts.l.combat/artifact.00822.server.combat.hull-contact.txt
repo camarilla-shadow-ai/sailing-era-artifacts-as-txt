@@ -12,6 +12,7 @@ rule Sailing Era choice (owner 2026-12-24): Take each hull's waterline length an
 rule Sailing Era choice (owner 2026-12-24): In battle a hull that strikes a reef loses durability equal to the impact energy in kilojoules divided by 100, rounded down. Weight raises it in proportion and speed by its square. A glancing hit carries less energy. The divisor is a starting value for the owner to tune.
 rule Sailing Era choice (owner 2026-12-24): Resolve all contacts of hulls, reefs, shore and traffic together in 5 ms parts of the 50 ms step, in ship ID order, so the listing order never changes the result.
 rule Sailing Era choice (owner 2026-12-24): Give each contact kind its own bounce and friction. Start with ship 1.0 and 0.1, reef 0.5 and 0.4, shore 0.1 and 0.6. The owner tunes them in the crash playground.
+rule Sailing Era choice (owner 2026-12-24): Only a ship with a ram fitted can make a ram attack. Without a ram a bow hit is never a ram attack and deals no ram damage, whatever its speed.
 rule Sailing Era choice (owner 2026-12-24): Do not bounce below 0.5 m/s closing speed, so a ship pressed on a rock rests without twitching.
 rule Sailing Era choice (owner 2026-12-24): Separate overlapping hulls by mass. Reefs, land and passing traffic do not move.
 rule Sailing Era choice (owner 2026-12-24): Keep sunk and captured hulls in the water as bodies with lowered sails until the battle ends.
