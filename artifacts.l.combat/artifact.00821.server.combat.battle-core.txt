@@ -56,8 +56,12 @@ rule Sailing Era choice (owner 2026-12-22, first slice): Keep a live battle in s
 rule Sailing Era choice (first slice, until 00129 lands; owner review): A lost player flagship stays where it is, restored to the 00129 recovery hull max(1, floor(maximum durability / 4)) and at least its minimum crew.
 rule Sailing Era choice (owner 2026-12-22, battle channel): Give every live battle its own hub group holding only the participants' connections. Send each step snapshot only to that group, and send the sea zone a sighting with the ring and ship positions at the start, once a second, and a clearance at the end.
 rule Sailing Era choice (owner 2026-12-22, battle channel): A participant who enters the sea again during a live battle rejoins its group and receives the battle view.
-rule Sailing Era choice: At engagement use learned Gunnery 111 even while unslotted. Apply sustained Evasion, Ballistics, Accuracy, Reloading and Penetration only when already in use. Use effective battery range consistently for the fan, hit roll, damage and server fire limit.
-data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 485/485
+rule Sailing Era choice: At engagement use learned Gunnery 111 even while unslotted. Initialize sustained Evasion, Ballistics, Accuracy, Reloading and Penetration only when already in use. Allow all five to change during battle. Use effective battery range consistently for the fan, hit roll, damage and server fire limit.
+rule Sailing Era choice: Accept a learned sustained skill on or off request only from the controlling captain of the current live battle. Apply it before firing on the next step. Send rank, vigor, availability and time remaining with that ship to participants only. Omit the skill panel from public sightings. Persist spent vigor on settlement and clear the battle effect. Keep existing ammunition and load progress on activation and cancellation.
+rule Sailing Era choice: Show the five learned sustained naval skills from 00694 with rank, cost, remaining seconds, availability, battle level and current and maximum vigor. Keep Gunnery passive. Evasion, Ballistics, Accuracy and Reloading cost 20 vigor each. Penetration costs 25.
+rule Sailing Era choice: Share the three sustained slots from 00702 and a one second action delay. Only activation spends vigor. Cancel or expire each effect independently after 60 plus 10 times rank seconds. Do not renew it.
+rule Sailing Era choice (owner 2026-12-23): Carry the same sea reef field into combat for the player, NPC flagship and every escort. Test the bow and centre during movement and sliding with the same hull clearance.
+data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 560/560
 ref [1] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, opening fleet and defeat description, accessed 2026-12-22
 ref [2] https://kamurai.fan.coocan.jp/gunjin.htm | JP beginner maritime guide, accessed 2026-12-22, attacking NPC ships after naval training, Engage button and national relations
 ref [3] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 98, lines 97-108, incapacitation and recovery
@@ -79,6 +83,7 @@ test BattleCore_should_centre_at_seam_when_flagships_straddle_wrap
 test BattleCore_should_retain_pose_and_weather_when_entry_commits
 test BattleCore_should_admit_member_when_centre_is_at_750000_mm
 test BattleCore_should_hold_member_when_centre_is_at_750001_mm
+test BattleCore_should_stop_the_flagship_and_escorts_when_their_bows_reach_a_reef
 test BattleCore_should_rollback_entry_when_one_hull_overlaps_reef
 test BattleCore_should_block_late_fire_when_observer_is_inside
 test BattleCore_should_stop_outside_hull_when_it_reaches_ring
@@ -140,6 +145,11 @@ test BattleService_should_start_the_battle_when_traffic_saves_the_passage_during
 test BattleCoreEndToEnd_should_send_steps_only_to_participants_when_battle_runs
 test BattleCore_should_load_with_passive_gunnery_only_when_demo_skills_are_unslotted
 test BattleCore_should_extend_both_view_and_fire_limit_when_ballistics_is_in_use
+test BattleCore_should_spend_vigor_once_and_save_it_when_the_captain_activates_ballistics
+test BattleCore_should_restore_the_base_range_without_resetting_load_when_ballistics_is_cancelled
+test BattleCore_should_offer_only_learned_sustained_naval_skills_when_the_demo_engages
+test BattleCore_should_charge_vigor_and_limit_three_active_skills_when_the_captain_uses_the_menu
+test BattleCore_should_cancel_or_expire_skills_and_release_the_slot_when_their_effect_ends
 open What were the ordinary NPC engagement distances, ring origin, radius, join window, boundary policy, tick and timeout in UWO?
 open Which player fixture, skill ranks and stores should the Lisbon demo use and should a demo reset replenish them?
 open Which flagship outcomes, simultaneous losses and reconnect rules applied outside special events?

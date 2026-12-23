@@ -3,6 +3,7 @@ status processing
 depends none
 identity 00012 client.art.starter-ship
 fact The English ship table describes ship 18 as a standard-sized Commander's Galley. Its first remaining field is 147. Large Galley 30 has 30 in that field. [7]
+fact English ships Cutter 171, Escort Cutter 201 and Tow Cutter 202 share first field 111 and seventh field 1. Santisima Trinidad 377 has 202 and 4. Xebec 27 has 27 and 3. [8]
 rule Create an original starter sailing ship with a readable mast, sail and hull silhouette. Use weathered timber and muted canvas.
 rule Export a self-contained GLB in meters. Place the origin amidships at the waterline for the client to position the hull.
 rule For other FS hulls resolve the original design reference and project model target by ship ID. Use the linked US icon as silhouette reference when present. Japanese-only ships have explicit art briefs. Model paths are production targets. The design does not claim verified native ship-to-mesh bindings.
@@ -15,13 +16,32 @@ rule Sailing Era choice: make rowing ships without preview art selectable by the
 rule Sailing Era choice: remove static oars even when their handles sit just above the water. Place new rowing benches on a continuous run of deck clear of the raised stern.
 rule Sailing Era choice: Use the three-mast SHIP147_01 hull and rig for the medium Commander's Galley (ship 18). Select it for the demo login unless the captain explicitly requests a preview.
 rule Sailing Era choice: Fit the Commander's Galley and its sails at the Large Galley's model scale when both are available, preserving their relative lengths at the waterline.
+rule Sailing Era choice: Shade preview ships with continuous daylight. Use hull-local timber grain, plank seams and a darker wet waterline. Filter fine detail at distance. Keep stitched panels in the sail's original cloth coordinates as it fills, turns or reefs.
+rule Sailing Era choice: Open the tapered 4 by 5 and 5 by 6 shroud grids on the galleon and carrack into separate ropes and ratlines following the existing grid points. Keep solid hull and mast geometry intact.
+rule Sailing Era choice: In the local demo give Juan de Garay's Galleon and four Large Carracks a shared experimental finish at sea and in battle. Leave the player's galley, other captains and other fleets unchanged.
+rule Sailing Era choice: Start the separate review with Navigator and the regular demo voyage with Original. Each F8 press selects the next finish. Name it on screen in the review or in the regular demo window title while a finish is selected. Cycle Navigator, Merchant, Crimson, Midnight, Verdigris and Original. Original restores the previous preview.
+rule Sailing Era choice: Keep the paint on each individual sail as it turns, fills and reefs. Use panel coordinates independent of mesh detail. Shade the same hull and cloth in reflections. Distinguish flagship and escorts within each design.
+rule Sailing Era choice: Place a single emblem on the sail with the largest cloth bounds. Keep matching hems and cloth on the others. Let the review's southwesterly wind turn the square sails towards the lane.
+rule Sailing Era choice (owner separate demo): Launch the comparison offline with command.c.garay.preview.sh. Keep the regular voyage unchanged. Sail the Commander's Galley automatically down a clear lane between two lines of Juan de Garay's ships. Repeat the Galleon and four Large Carracks for each finish and the original. Name the current group and retain manual orbit and zoom.
+rule Sailing Era choice: Space pauses or continues travel while the camera remains free. F8 moves to the next group, returning to the first after Original. Stop at the last group until another pass is requested.
+rule Sailing Era choice: Launch the all-ships gallery with command.c.ships.preview.sh in separate offline water. Keep a constant daylight setting and animated water and sails. Leave the voyage, saves and Garay review alone.
+rule Sailing Era choice: Show every available hull and its assigned rig once by file entry in catalog order. Skip parts and unavailable assemblies. Keep separate entries with the same model ID. Follow these with generated ships for registered hull profiles without an available model.
+rule Sailing Era choice: Sail between paired rows. Identify both sides by model ID, source entry and known profile name or mark a generated plan. Load nearby rows as the galley advances. Stop at the final pair.
+rule Sailing Era choice: Space pauses or continues. Left and Right step through pairs, Up and Down jump ten pairs. Wrap at either end. A and D pause and focus the left and right ships for camera orbit and zoom. Space returns to sailing.
+rule Sailing Era choice: Use the first remaining English field for the preview model number and the seventh plus one for the size band. Keep ship IDs separate. Share hull, rig and rowing plan for aliases. Label each gallery entry with its size and names. Only generate a missing registered profile when the mapped model is unavailable.
+rule Sailing Era choice: Use one conversion from model units to scene metres for the hull and canvas together across the gallery and voyage. Preserve the waterline and native proportions. Reduce oversized assemblies to fit the length ceiling of their size band and the existing height limit. Never enlarge a smaller assembly to fill its band.
+data Preview scale = 38 scene metres per 14294 native units, maximum height 23 m. Ceiling lengths in native units are the median rounded longitudinal spans by model ID using the first available assembly per numbered model in the preview catalog.
+data Preview length ceilings = Small I 3407 | Small II 5522.5 | Medium 7213 | Large I 11152 | Large II 14294. Unmapped models retain the 38 m overall ceiling without a class label.
+data Ship gallery = rows 56 m apart, centre lane 32 m from either line, first pair 14 m ahead, travel 8 m/s
+data Fleet studies = 1 Navigator navy hull and compass rose | 2 Merchant aged oak and patched flax | 3 Crimson oxblood and red crosses | 4 Midnight indigo and gilded sun | 5 Verdigris teal stripes and brass trim
+data Review layout = two lines 32 m either side of the centre course. Groups 140 m apart. The galley covers 10 m/s, with the first pair 28 m ahead at each group start.
 data Evidence 1 = Scene1_Boat.png / intro layer, hull silhouette and muted surfaces
 data Evidence 2 = sources.txt / intro bundle, Scene1_Boat path ID 22
 data Evidence 3 = block-00729.png / US Explorer Barca artwork, ship ID 48
 data Evidence 4 = manifest.json / block-00729.png, stock icon for Explorer Barca
 data Evidence 5 = ships-by-id.tsv / ship_id 48, Explorer Barca, block-00729.png
 data Part artifacts.o.art/artifact.00012.client.art.starter-ship.ship-models-by-id.asset-records.txt = Ship models by id (Research index / browse/ships-by-id)  |  1202 records  |  1 through 1221
-data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 477/477
+data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 614/614
 output assets/ships/starter-ship.glb
 ref [1] map.txt | Source 54 / intro layer, hull silhouette and muted surfaces
 ref [2] artifacts.o.art/artifact.00216.client.art.shore-foam.txt | Sources txt (Source notes / sources.txt) / intro bundle, Scene1_Boat path ID 22
@@ -30,10 +50,13 @@ ref [4] map.txt | Source 56 / block-00729.png, stock icon for Explorer Barca
 ref [5] artifacts.o.art/artifact.00012.client.art.starter-ship.ship-models-by-id.asset-records.txt | Ship models by id (Research index / browse/ships-by-id) / ship_id 48, Explorer Barca, block-00729.png
 ref [6] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, FS caps, verified icon or project visual reference and model target
 ref [7] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.english-client.txt | lines 55-57 and 91-93, English ship records 18 and 30
+ref [8] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.english-client.txt | lines 82-84, 514-516, 604-609 and 1132-1134, English ship records 27, 171, 201, 202 and 377
 test StarterShip_should_load_mesh_and_materials_when_glb_is_imported
 test StarterShip_should_meet_waterline_when_placed_at_sea_level
 test StarterShip_should_fly_a_pinned_pennant_when_the_wind_changes
 test StarterShip_should_curve_the_canvas_and_smooth_its_normals_when_sails_fill
+test StarterShip_should_keep_panel_seams_on_the_same_cloth_when_the_sail_turns_and_reefs
+test StarterShip_should_leave_open_water_between_ropes_when_a_shroud_grid_is_fitted
 test StarterShip_should_sweep_submerged_blades_aft_and_feather_on_return_when_under_way
 test StarterShip_should_keep_both_hands_on_the_handle_when_sailors_row
 test StarterShip_should_release_both_banks_of_oars_when_fitting_a_galley
@@ -49,3 +72,15 @@ test StarterShip_should_remove_low_static_blades_when_refitting_a_rowing_hull
 test StarterShip_should_keep_new_benches_on_the_main_deck_when_the_stern_is_raised
 test StarterShip_should_select_the_commanders_galley_when_the_demo_captain_joins
 test StarterShip_should_preserve_relative_length_when_fitting_the_medium_and_large_galleys
+test StarterShip_should_paint_only_garays_demo_fleet_when_sailing_and_fighting
+test StarterShip_should_cycle_five_finishes_and_the_original_when_f8_is_pressed
+test StarterShip_should_anchor_paint_to_each_sail_when_reefing_or_changing_detail
+test StarterShip_should_reserve_the_emblem_for_the_largest_sail_when_a_fleet_finish_is_active
+test StarterShip_should_show_six_garay_fleets_in_two_lines_when_the_offline_review_starts
+test StarterShip_should_pause_advance_and_restart_the_pass_when_reviewing_garays_fleet
+test StarterShip_should_open_the_offline_gallery_when_previewing_all_ships
+test StarterShip_should_list_each_available_hull_entry_and_missing_profile_plan_when_building_the_gallery
+test StarterShip_should_pass_two_lines_in_daylight_and_focus_either_ship_when_browsing_the_gallery
+test StarterShip_should_reach_every_pair_and_wrap_when_skipping_gallery_rows
+test StarterShip_should_follow_the_registered_model_and_size_when_ship_ids_share_a_cutter
+test StarterShip_should_keep_native_proportions_and_limit_oversize_hulls_when_fitting_the_five_size_bands

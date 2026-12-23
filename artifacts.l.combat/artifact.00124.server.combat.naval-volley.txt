@@ -41,12 +41,14 @@ fact The timing notes distinguish measured Gunnery ranks 0 and 1 from prediction
 fact A TW test with 58 required crew and 80 guns measured best hits 250 at 138 crew and 210 at 128 over ten attempts each without testing the proposed threshold of 129. [16]
 fact The player estimates deduct three hit percentage points per missing point of shot speed below ten and distinguish Evasion from matching ammunition defence. [16]
 fact The equipment notes describe a stern chain critical halving speed and smoke clearing one gauge, unlike the project rule clearing all gauges. [16]
+fact In the graduation exam the target sits at the outer green sector. The feed shows two incoming hits of one hull damage each and an outgoing 126 damage critical in the same exchange. The footage does not establish the ships’ relative cannon ranges or armour. [17]
+fact In the 512 by 384 Ghost Fleet frame the port fan crosses the horizontal line through the player near x=210 and x=66 with the ship centred near x=257. The inner gap is about one quarter of the outer radius in this view. [18]
 rule For a ready mounted battery, validate target, range, firing arc and ammunition in the encounter. Spend one configured salvo and start reload. Resolve server damage from its battery profile, including the target aspect. Refusal spends nothing.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Accept ready mounts in slot order against one visible afloat enemy in the same battle, measuring centre distance at execution and rejecting an intervening hull or land.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Use one metre per range point, maximum inclusive plus 00694 Ballistics, and minimum 30 metres inclusive or zero with Accuracy.
+rule Sailing Era choice: For players and NPCs add 00694 Ballistics to the printed range points then divide by three, rounding down to whole metres. Use this inclusive maximum for aiming, firing, damage fraction and NPC steering, and minimum 30 metres inclusive or zero with Accuracy.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Allow side fire within 45 degrees of either beam and bow or stern within 30 degrees of their own axis, endpoints included.
 rule Sailing Era choice (owner 2026-12-22, playtest): Every battery on both sides enters a battle empty and loads from gauge 0. Debit one munition per accepted slot even on a miss and reset only that gauge, resolving shots immediately without projectile travel.
-rule Sailing Era choice: follow JP Bombardment for a 100 point gauge and add floor(3.5 + 1.5 times rating + 0.5 times Gunnery + 0.5 times active Reloading) each whole second after firing.
+rule Sailing Era choice: follow JP Bombardment for a 100 point gauge and add floor(3.5 + 1.5 times rating + 0.5 times Gunnery + 0.5 times active Reloading) every two whole seconds from battle entry or the last shot.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Apply 00447 load multipliers before the final floor, cap at 100 and mark charged after six further ready seconds until fired.
 rule Sailing Era choice: follow JP and WalkerPedia for full crew at ceil(minimum + 1 + 7 times installed working guns / 8).
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use the crew multiplier clamp(1 + floor(8 times (crew - minimum - 1) / working guns), 0, 8) / 8 and reject zero multiplier before spending.
@@ -82,7 +84,7 @@ data Evidence 1 = resources.jp/wiki/Bombardment.txt / page.title=Bombardment, #d
 data Resource artifacts.l.combat/artifact.00124.server.combat.naval-volley.bombardment-source-notes.txt = Japanese wiki / Bombardment
 data Title touching this = Veteran Admiral | artifacts.c.titles/artifact.00810.shared.catalog.titles.veteran-admiral.txt
 data Title touching this = Battle-scarred Hero | artifacts.c.titles/artifact.00810.shared.catalog.titles.battle-scarred-hero.txt
-data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 475/475
+data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 522/522
 ref [1] artifacts.l.combat/artifact.00124.server.combat.naval-volley.bombardment-source-notes.txt | Japanese wiki / Bombardment / page.title=Bombardment, #d3501669
 ref [2] resources.jp/wiki/Bombardment.txt | JP GVO wiki (snapshot 2026-11-26) Bombardment, line 13, sections fa5df371 through nf641afd, crew and aim lines 10-54
 ref [3] resources.jp/wiki/Bombardment.txt | JP GVO wiki (snapshot 2026-11-26) Bombardment, line 81, measurements 68-77, fit 79-86, rounding 109 and provisional Reloading 111-117
@@ -99,6 +101,8 @@ ref [13] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-2
 ref [14] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 90-130 and 361-373, resources.battle/uwo-battle-ring.pdf page 3, KR revision 6 and EN estimate 14
 ref [15] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 133-175 and resources.battle/uwo-battle-ring.pdf page 4, JP measurements 8 and KR model 17
 ref [16] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 178-217 and resources.battle/uwo-battle-ring.pdf page 5, sources 1, 4, 6, 8, 14, 19 and 20
+ref [17] https://www.youtube.com/watch?v=8rtKoqK8Tak | New player guide graduation exam, approximately 1:51:07-1:51:11, firing sector, receipts and target panel viewed 2026-12-23
+ref [18] https://www.youtube.com/watch?v=IeOnbBu8fBo&t=74s | Ghost Fleet, player firing sectors at 1:14, viewed 2026-12-23
 test NavalVolley_should_damage_target_when_loaded_battery_has_clear_arc
 test NavalVolley_should_hold_every_battery_empty_when_battle_begins
 test NavalVolley_should_reject_shot_when_target_is_outside_arc
@@ -113,13 +117,13 @@ test NavalVolley_should_deny_stern_when_error_is_30001_millidegrees
 test NavalVolley_should_deny_when_distance_is_29999_mm_without_accuracy
 test NavalVolley_should_allow_when_distance_is_30000_mm_without_accuracy
 test NavalVolley_should_allow_close_fire_when_accuracy_is_active
-test NavalVolley_should_allow_707900_when_distance_is_340000_mm
-test NavalVolley_should_deny_707900_when_distance_is_340001_mm
+test NavalVolley_should_allow_707900_when_distance_is_113000_mm
+test NavalVolley_should_deny_707900_when_distance_is_113001_mm
 test NavalVolley_should_preserve_ammo_when_reef_or_third_hull_blocks_line
 test NavalVolley_should_spend_one_and_reset_only_fired_mount_when_loaded_shot_misses
-test NavalVolley_should_hold_at_99_when_rating_four_gunnery_zero_has_loaded_eleven_seconds
-test NavalVolley_should_reach_100_when_rating_four_gunnery_zero_has_loaded_twelve_seconds
-test NavalVolley_should_reach_100_in_ten_seconds_when_rating_four_has_gunnery_one
+test NavalVolley_should_hold_at_99_when_rating_four_gunnery_zero_has_loaded_22_seconds
+test NavalVolley_should_reach_100_when_rating_four_gunnery_zero_has_loaded_24_seconds
+test NavalVolley_should_reach_100_in_20_seconds_when_rating_four_has_gunnery_one
 test NavalVolley_should_advance_ten_when_rating_four_has_only_reloading_one
 test NavalVolley_should_remain_uncharged_when_ready_for_5999_ms
 test NavalVolley_should_charge_when_ready_for_6000_ms
@@ -197,6 +201,7 @@ test NavalVolley_should_use_each_cannons_range_when_distant_shots_hit_without_ev
 test NavalVolley_should_keep_base_chance_when_shell_speed_exceeds_ten
 test NavalVolley_should_use_fitted_shell_speed_when_an_escort_fires
 test NavalVolley_should_add_one_and_a_half_points_per_active_ballistics_rank_when_aiming
+test NavalVolley_should_load_the_garay_broadside_in_20_seconds_when_gunnery_is_rank_three
 open Which exact mount fans, critical cones, range units, minimum range, ammo cost and flight delay did the US client enforce?
 open Which accuracy baseline, distance falloff, wind orientation, Handling stacking and evasion cap match observed hits?
 open How does the expanded 16-gun formula scale across mixed mounts and why do the two shot defence estimates differ?

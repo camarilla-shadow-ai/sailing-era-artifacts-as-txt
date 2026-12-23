@@ -27,6 +27,7 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Use 60 seconds for 
 rule Sailing Era choice (proposed 2026-12-22, owner review): Allow each melee round one command instead of charging the naval action timer, with no passive cost and no automatic vigor refill.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Limit the ordinary demo to reviewed actions and installed ship effects, excluding sea mines, loot rank modifiers and pre-entry abilities from the naval bar.
 rule Sailing Era choice: Add 150 range points once for active Ballistics of any positive rank and a further 50 only when refined and active. Keep each battery's printed range otherwise.
+rule Sailing Era choice: Activate learned Ballistics for 20 vigor when one of three sustained slots is free. Keep it active for 60 plus ten times rank seconds. Allow manual cancellation. Wait one second between successful skill actions, reject duplicate requests and never renew the effect automatically.
 data Skill system owners = learn and prerequisite tree 00146 | rank training 00332 | skill book 00334 | refinement 00335 | rank caps 00701 | slot capacity 00702 | skill notes 00703 | languages 00247
 data Skill tree = artifacts.c.skills/artifact.00146.server.progression.learn-skill.skill-tree.txt
 data Training actions = artifacts.c.skills/artifact.00332.server.progression.rank-training.training-actions.txt
@@ -41,6 +42,7 @@ data Ship skills = artifacts.e.ship-skills/artifact.00447.server.ship.activate-s
 data Part artifacts.c.skills/artifact.00694.shared.catalog.skills.skill.nojoy.txt = Skills (Nojoy / skill)  |  466 records  |  2270 Archaeology through 3799827 Return of the return permit
 data Part artifacts.c.skills/artifact.00694.shared.catalog.skills.skill-refinement-effects.nojoy.txt = Skill refinement effects (Nojoy / skillrefinementeffect)  |  43 records  |  67422 Reduced activeness through 3700866 Phosphorus
 data Resource artifacts.c.skills/artifact.00694.shared.catalog.skills.naval-ranks.txt = Naval ranks, costs and effect destinations
+data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 522/522
 ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/skill.jsonl | all rows; native key at offset 0
 ref [2] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, all 130 rows
 ref [3] resources.uwo-client/english-tables/skill.txt | UWO English client table skill (text/4), line 84, US skill IDs 18, 75, 78, 80, 100-134 and university effects 3017 and 3039 at lines 978 and 1000
@@ -74,6 +76,8 @@ test NavalRanks_should_skip_vigor_timer_when_melee_command_is_due
 test NavalRanks_should_exclude_caution_and_mines_when_opening_naval_actions
 test NavalRanks_should_keep_base_range_when_ballistics_is_inactive
 test NavalRanks_should_extend_by_150_only_once_when_ballistics_rank_increases
+test NavalRanks_should_expire_ballistics_without_renewal_when_rank_five_reaches_110_seconds
+test NavalRanks_should_reject_ballistics_when_unlearned_out_of_vigor_or_slots_full
 open Undecoded source fields are preserved in order and do not establish authoritative formulas or runtime activation policies.
 open The 32 Japanese language rows are not imported into language files; server.progression.language-access owns them.
 open Which US rank curves, durations, refined effects, malfunction rates and shared action delays differ from these guides?

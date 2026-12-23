@@ -16,10 +16,35 @@ fact The English control summary assigns Tab to cycle targets and Space to fire 
 fact The position diagrams distinguish the withdrawal ring from firing fans and show side, stern and oblique stern opportunities. [17]
 fact The timing summary reports usable red gauges and a later flash, with the extra hit chance identified as a player estimate. [18]
 fact In the practice ship fight the same player's hull appears much larger by 2:42 than at 2:34 while the view shifts toward the horizon. The Ghost Fleet fight shows a high view of the range fan and multiple approaching opponents. [19][20]
+fact The graduation exam battle shows a luminous curve along the far waterline while the closer firing sectors have a separate blue or green edge. [21]
+fact The client has separate runtime classes for target ship selection and a command menu. Its type names include CScopeTarget, CTurnTarget and mouse-hit data for name plates. [22] [23] [24]
+fact The guide shows a compact dark blue Port Guide panel with rows of action buttons and a close control. Four cyan pointers surround a practice ship at sea. [25]
+fact The practice ship shows its name beside the hull before the conversation opens. [19]
+fact The HappyFisher popup at 0:05.4 has a dark name strip, crossed swords first, up to four oval icons across and a cross alone at lower right. Only the name has text at rest. [26]
+fact The HappyFisher name appears beside the hull at 0:04.4. A navy command panel opens at the same spot by 0:05. A wide shaded area of water appears without a bright selection circle around the hull. [26]
+fact At 0:52 the gun sectors vanish. The view closes on the player's ship and the horizon comes into view by 0:55. [26]
+fact The skill menu child starts at four pixels and advances its entries by 32 pixels. The skill button brush starts at 4,4. [27] [28]
+fact SA group 0 maps skills 103, 114, 115, 116 and 117 to 24 by 28 pixel blocks 70, 77, 78, 79 and 80. [29]
+fact The book uses GM2 bases 18 closed and 21 open. The separate upper arrow uses bases 24 and 27 for a different panel. Each group has three sprites. [37] [38] [46]
+fact The skill grid and the numbered in-use icons have separate button lists and release handlers. Both draw pressed icons two pixels right and down. [39] [40] [41] [47]
+fact A press plays sound 0x600 and captures a button. Releasing on another button does not dispatch the captured command. [42] [43] [44] [48]
+fact The rail decoration draws GM0 1133 behind a cycle of sprites 1121 through 1132. The frame threshold is 1/15 second at normal speed. [45]
+fact GM2 has round 24 pixel buttons, including arrows, chest and skull, and a navy three-piece side background. [30]
+fact GM2 sprites 45 and 46 show silver and teal crossed swords. GM0 sprite 464 shows a red close cross. [31] [32]
+fact Four turquoise pointers surround the centre of the selected name on the diagonals. The selected ship has a small navy card with hull and crew above the radar. [33]
+fact GM0 contains a blue nine-piece frame and small hull and crew symbols. SG has silver and teal oval X buttons. [34] [35]
+fact The game menu catalog distinguishes the fast skills panel from the character skill screen and custom slots. F11 and Ctrl+Q toggle the panel. [36]
+fact A firing ship shows several bright, separated tracks leaving along the side together. Their bright heads move ahead of the fading trails. [49]
 rule Switch the available commands when the server enters naval, boarding or land combat. Show current target and the appropriate reload, crew or technique gauge. On retreat or defeat remove combat commands and show the final result once.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Left-click the nearest visible hull under the pointer or its name to select that member and its fleet without firing or starting combat.
-rule Sailing Era choice (owner 2026-12-22): Highlight the hull under the pointer with a hand cursor; a left-click opens a menu at the pointer with name, ships, distance, Attack and Close. Only the Attack button sends Engage; a click on empty sea closes the menu; no keyboard key starts combat.
-rule Sailing Era choice (owner 2026-12-22, playtest): Draw the ring as a red wall on the water. Show every shot as muzzle flash, cannonball, smoke and a splash or burst, float its damage or miss above the target, label every battle ship with name and hull, and banner the start and the result with the shot that decided it.
+rule Sailing Era choice (owner 2026-12-23): Use the hand pointer on hover. Outside combat one click on a hull or listed fleet name opens the fleet menu immediately. Keep the hull free of tint, selection circles and floating key hints.
+rule Sailing Era choice: Open the compact navy command panel at the selected hull's projected waterline. Use the pointer if the hull cannot be projected. Space reopens the panel outside combat. Keep the buttons still while choosing and clamp the panel to the screen. Show the name above two rows of commands. Show nation, ship count and range on the name strip when pointed at. Keep the reason visible when Attack is unavailable. Only a permitted Attack click sends Engage. Clicking empty sea clears selection. Keep Space for firing in battle.
+rule Sailing Era choice: Render battle contacts two 50 ms steps behind the simulation on the server step timeline, interpolating position and shortest heading between samples even if multiple updates arrive in one frame. Use the latest fix for collision and firing.
+rule Sailing Era choice: When a late movement leaves no next sample during a player turn, carry a moving contact's measured travel and shortest heading change for at most one server step beyond the last displayed sample. Hold stopped hulls at their reported position. Keep speed, sail setting, collision and aim within confirmed updates.
+rule Sailing Era choice: Predict contact against participating hulls at their latest position and heading only. Apply even sub-length battle position corrections to collision immediately and ease the visible hull over the battle buffer. Keep the sailing tolerance outside battle.
+rule Sailing Era choice: During a turn, account for the age of the own battle fix when easing the displayed ship and its following camera. Use confirmed travel and shortest turn over the last pair of samples, bounded by the battle buffer. Keep the underlying correction at the reported course.
+rule Sailing Era choice: Interpolate enemy sail setting and speed on the displayed battle timeline. Use the same speed to wake conversion as the player's ship.
+rule Sailing Era choice (owner 2026-12-22, playtest): Show every shot as muzzle flash, cannonball, smoke and a splash or burst, float its damage or miss above the target, show each battle ship's name and hull on its label or selected ship card, and banner the start and the result with the shot that decided it.
 rule Sailing Era choice (owner 2026-12-22, playtest): Show a north-up battle radar with the ring, own ship, enemies and the target, and hide sailing help while a battle runs.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Show name, flag, flagship, hulls, live count, distance, engagement annulus and restrictions, disabling Engage with a reason until 00821 permits it.
 rule Sailing Era choice (proposed 2026-12-22, owner review): On Engage send the selected IDs and version once, show pending until acknowledged and clear stale selection on departure or rejection.
@@ -31,7 +56,7 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Send use, cancel, h
 rule Sailing Era choice (proposed 2026-12-22, owner review): Switch the bar on grapple to initiative, both attack and guard values, crew, countdown, four skill commands, basic strike, allowed items, ship commands and withdrawal.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Keep enemy commands hidden before reveal, disable stale controls on phase change and return to sea or recovery on one authoritative result.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Render spectators read-only from public updates without enabling target actions or exposing hidden rolls.
-rule Sailing Era choice (proposed 2026-12-22, owner review): While the start banner shows, view the battle from high above so the whole ring and every ship in it are on screen, then return to the chase camera.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Keep close follow through the start banner. Show the full ring on radar only.
 rule Sailing Era choice (owner 2026-12-22, from UWO battle footage): Report battle events as fading message lines on the left in UWO wording: engaging and the enemy fleet strength at the start, received fire with hull damage, direct or critical hits dealt, misses and sunk ships.
 rule Sailing Era choice (owner 2026-12-22, from UWO battle footage): Pull the follow camera back and up while a battle runs so the fight and the ring line are in view, and return to the sailing range when it ends.
 rule Sailing Era choice (owner 2026-12-22, from UWO battle footage): Draw the ring as a pale yellow boundary on the water.
@@ -47,10 +72,41 @@ rule Sailing Era choice: Keep shot labels clear of the target name and hull when
 rule Sailing Era choice: Send the fitted range limits with each battery. Show the player each mount's reach in metres and the ship's effective armour. Draw firing fans on the water from the player's heading, faint while loading and green when ready. Mark the near exclusion and the full damage band from 00124. Combine identical overlapping fans.
 rule Sailing Era choice: Report the actual firing distance and battery limit in metres alongside received shots using the server measurement at fire time.
 rule Sailing Era choice: Tab cycles live opponents in encounter order with wraparound. Keep a click or Tab selection by ship ID until that ship leaves or the fight ends. Changing selection alone never fires.
-rule Sailing Era choice: Mark the selected hull with four cyan arrows, yellow when a loaded mount bears within range. Use the latest battle positions to show the target's bow, side or stern aspect and the firing band of each mount. This predicts geometry only. The server checks obstructions and resolves hits at discharge.
-rule Sailing Era choice: Open at the existing widest battle zoom of 450 metres. Keep manual zoom during battle and restore the prior sailing distance on exit. Hull geometry, firing distances and collisions are unchanged.
+rule Sailing Era choice: Mark the selected ship with four cyan pointers, yellow when a loaded mount bears within range. Use the latest battle positions to show the target's bow, side or stern aspect and the firing band of each mount. This predicts geometry only. The server checks obstructions and resolves hits at discharge.
+rule Sailing Era choice: Use one 150 metre maximum measured from the ship to the camera eye while sailing and in combat. Enforce it for the wheel, pitch, orbit and transitions. Open battle at this shared limit and restore the prior sailing view on exit. Hull geometry, firing distances and collisions are unchanged.
+rule Sailing Era choice: Start each battle at 20 degrees even after a steep sailing view, allow manual changes and restore the sailing pitch afterwards. Overlay the participant’s server circle at sea level in pale yellow with a contrasting edge above coastal scenery and fog, including after the start banner. Use the same yellow on the radar. Keep spectator rings in the scene.
+rule Sailing Era choice: Keep the gun ranges readable when the fleet crowds one side. Keep the player and gun panels at left, place names clear of the instruments, separate overlapping ship labels and omit a repeated flagship prefix on escort labels above the hull. Keep full names in the panel.
+rule Sailing Era choice: Provide a clickable Ballistics button and B shortcut in battle without requiring a target. Show the learned rank, vigor, cost or remaining seconds and unavailable state. Use the server response to change the range fans.
+rule Sailing Era choice: Fly the round shot for 1.2 seconds from the muzzle before showing impact particles and damage numbers.
+rule Sailing Era choice: Keep the flight arc in world metres at every camera distance. Scale the visible round and trail width with zoom without lifting their path.
+rule Sailing Era choice: Show a broadside as three distinct rounds spaced along the firing side, sharing one server result. Split the available gun deck between simultaneous batteries. Use the bow or stern for a single chaser. Keep smoke near each port and let the hot trail fade behind the iron.
+rule Sailing Era choice: At the fixed 1.2 second flight time use the gravitational rise above the chord, g times flight time squared divided by eight at midpoint. Lead moving hits using remaining flight time and settle the burst at the displayed hull at impact. Leave missed splashes fixed in the water.
+rule Sailing Era choice: Keep the warm glint visible over the iron at the head of the fading trail. At the maximum battle zoom keep the miss ripple short of the target centre.
+rule Sailing Era choice: Keep combat aiming pointers and omit selection circles under enemy hulls.
+rule Sailing Era choice: Keep cannon origins and the player radar position on the displayed hull while a server correction eases in. Keep the underlying position authoritative for orders.
+rule Sailing Era choice (owner 2026-12-23): Show a compact navy player panel at upper left with level, name, red durability, green crew and violet vigor bars with current and maximum values from the server. Show armour and ammunition.
+rule Sailing Era choice: When a player clicks or cycles to a live enemy show its full name, hull and crew with red and green bars above the gun deck. Replace the card on selection change and remove it on target loss.
+rule Sailing Era choice: Show learned sustained naval skills in a collapsible icon menu at upper right. Show rank, vigor cost and availability. Keep active icons and seconds visible when collapsed. Activate via the learned grid or B for Ballistics. Cancel only via a numbered active slot or its timer in the captain panel. Keep the standalone Ballistics control for views without a captain. Do not consume target selection on a menu click. Point at a disabled skill to show its cost and why activation is blocked.
+rule Sailing Era choice (owner 2026-12-23): Use the local GM2 side panel and SA icons for the battle skill menu. Follow the supplied six column, five row layout. Show only learned commands. Keep the labelled fallback without the local preview files.
+rule Sailing Era choice (owner 2026-12-23): Repeating an active skill in the grid does nothing. Never resend, renew, cancel or charge vigor from it. Show time without offering Cancel. The active slot offers Cancel. D-pad Down beyond the learned rows reaches active slots and Up returns to the grid.
+rule Sailing Era choice: On mouse down capture the visible control and play a click for a permitted press. Move only the pressed icon two pixels right and down. Release over the same control and skill to commit. Abort on focus loss or a different release. Keep quick taps visible for the existing press duration.
+rule Sailing Era choice: Size the combined texture to fit the gun deck and every panel frame. Preserve the original coordinates of the guns after packing.
+rule Sailing Era choice: Use the book pointing left to open and right to close. Draw the matching held sprite. Keep the upper arrow as the existing second shortcut. Slide the local preview panel over the existing 0.16 second press duration. Follow the rail with its hit areas and GM0 animation at 15 frames per second.
+rule Sailing Era choice (owner 2026-12-23): Keep unrelated skill faces and labels steady during the shared delay after a skill change. Keep the server lock in effect and show Wait in the tooltip. Reserve space for the active row so the target card and radar stay fixed when a timer appears or goes away.
+rule Sailing Era choice: Collapse with the round arrow. Keep up to three active icons separate with slot numbers and seconds. Click one to cancel while folded. Dim unused skills blocked by low vigor or full slots. Show name, rank, cost and action or denial on hover. Leave unavailable side commands disabled. Keep skill details inside the right side menu area, clear of the battle banner.
+rule Sailing Era choice: Fit two 40 by 24 command rows below the name in a 176 by 80 frame. Place Attack first at upper left and Close last at lower right. Leave unused positions empty and inert.
+rule Sailing Era choice: Use GM2 crossed swords for Attack and the SG oval cross for Close in the fleet menu with local preview art. Keep both labels. Dim disabled Attack and highlight its enabled hover.
+rule Sailing Era choice: Treat a click on a displayed fleet name at sea as a click on its flagship. Give the open menu priority over chart text. Hide covered sailing lines and their click targets until the panel closes. Do not let a name pick an unrelated hull behind it.
+rule Sailing Era choice (owner 2026-12-23): In battle let a click on the displayed name select that enemy by ship ID. With local art draw four inward diagonal turquoise pointers pulsing around the name in white. Turn the pointers gold when a loaded mount bears. Move target figures and aspect into the blue card. Keep the text markers without local art.
+rule Sailing Era choice: Use the local GM0 blue frame and a dark title strip on both the fleet commands and the 168 by 84 target card. Place the card above the radar and below the skills. Show GM0 hull and crew symbols beside the values and bars. Give the full title strip to the name. Place aspect below the strip.
+rule Sailing Era choice: Use the fast skills shortcuts from 00820 in combat. F11 and Ctrl+Q toggle the same learned skills panel as the side arrow. Preserve gun bindings and target.
+rule Sailing Era choice (owner 2026-12-23): Make the whole 32 pixel skill cell clickable. Depress the icon immediately and play a short click for a permitted skill press. Give disabled presses a red flash and keep the reason visible for one second even if the pointer moves off the menu.
+rule Sailing Era choice (owner 2026-12-23): While the server reports a running skill, show its learned icon in dim grayscale and the numbered cancellation icon in full colour. Restore the learned icon on cancellation or expiry. Apply this to local art and labelled fallback icons. Leave unrelated skills steady.
+rule Sailing Era choice (owner 2026-12-23): Leave the skill grid and timer icons free of added outlines on mouse press and activation. Keep labelled tiles in their normal colours when active. Confirm activity with the numbered slot and remaining seconds. Show activation or deactivation once in the captain's battle feed when server skill state changes. Leave timers and range under server control.
+rule Sailing Era choice (owner 2026-12-23): Mouse hover shows the skill description and hand cursor without focus decoration. Keep the brief press movement and sound. Only show a navigation highlight after gamepad input.
+rule Sailing Era choice: Use the D-pad to enter and move through learned skills. Open the folded panel on navigation. The south button presses the focused skill under the same rules as a mouse click. The east button, mouse input, focus loss, controller removal and battle changes release focus.
 data Evidence 1 = technique.jsonl / English block 4, record 1
-data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 485/485
+data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 598/598
 output SailingEra.Client/Content/Battle/gun-deck.png
 ref [1] artifacts.l.combat/artifact.00317.shared.catalog.combat-techniques.technique.english-client.txt | Technique (US client / technique) / English block 4, record 1
 ref [2] resources.uwo-decompiled/c/0054aeb0.c | line 56, function 0054aeb0 reads shootrange at offset 0x264
@@ -70,12 +126,61 @@ ref [15] resources.uwo-decompiled/c/00be8860.c | lines 17-38, fill width and tin
 ref [16] resources.uwo-decompiled/c/00a85dd0.c | lines 12-15, timeGetTime modulo 1000
 ref [17] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 10-38 and resources.battle/uwo-battle-ring.pdf page 1, diagrams and sources 2, 4-7
 ref [18] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 167-175 and resources.battle/uwo-battle-ring.pdf page 4, sources 4, 5 and 14
-ref [19] https://www.youtube.com/watch?v=fd_u8o5y33s | Merchant course practice ship, 2:34-2:43, video frames viewed 2026-12-23
+ref [19] https://www.youtube.com/watch?v=fd_u8o5y33s | Merchant course practice ship, 2:23.6-2:24.1 and 2:34-2:43, video frames viewed 2026-12-23
 ref [20] https://www.youtube.com/watch?v=IeOnbBu8fBo | Fighting Ghost Ship Fleet, 0:24-0:34, video frames viewed 2026-12-23
+ref [21] https://www.youtube.com/watch?v=8rtKoqK8Tak | New player guide, graduation exam, around 1:41:32 and 1:43:20, frames viewed 2026-12-23
+ref [22] resources.uwo-decompiled/c/007e6980.c | line 8, CSelectTargetShipWindow class descriptor
+ref [23] resources.uwo-decompiled/c/00976fe0.c | line 8, CCommandMenu class descriptor
+ref [24] resources.uwo-decompiled/strings.tsv | lines 7367, 7385, 7388, CPlateName mouse hits and targeting classes
+ref [25] https://www.youtube.com/watch?v=8rtKoqK8Tak | Graduation guide excerpt, Port Guide at clip 0:36 and practice ship at clip 2:46, viewed 2026-12-23
+ref [26] https://www.youtube.com/watch?v=YBu25_QvAzk | Piracy during An Epic Investment Battle time, HappyFisher at 0:04-0:05 and battle exit at 0:51-0:56, viewed 2026-12-23
+ref [27] resources.uwo-decompiled/c/009e5dd0.c | lines 40-43 and 95-96, skill menu child text and icon spacing
+ref [28] resources.uwo-decompiled/c/00a44e70.c | line 31, skill shadow brush position
+ref [29] resources.uwo-extracted/groups/images/sa/c19a70ce0c9322d9b05c/manifest.json | group_and_id group 0 for block-00070.png and block-00077.png through block-00080.png
+ref [30] resources.uwo-extracted/groups/ui/0010/local/gm000002.bin/98690a105065c959ee9e/manifest.json | sprites 9, 18-32 and 36-38, atlas pages 0 and 1
+ref [31] resources.uwo-extracted/groups/ui/0010/local/gm000002.bin/98690a105065c959ee9e/manifest.json | sprites 45 and 46, page 2, 40 by 24 pixels
+ref [32] resources.uwo-extracted/groups/ui/0010/local/gm000000.bin/c5e448c65fba91c9bf17/manifest.json | sprite 464, page 5, 16 by 16 pixels
+ref [33] https://www.youtube.com/watch?v=YBu25_QvAzk&t=22s | HappyFisher selection at 0:22.53, 0:32.07 and 0:41.60, viewed 2026-12-23
+ref [34] resources.uwo-extracted/groups/ui/0010/local/gm000000.bin/c5e448c65fba91c9bf17/manifest.json | sprites 45 through 53, page 0 and 1114 and 1115, page 23
+ref [35] resources.uwo-extracted/groups/images/sg/383d33309ec463678b0a/manifest.json | blocks 288 and 289, 40 by 24 pixels
+ref [36] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | named battle and named fast skills, lines 10 and 11, game menus refs 7 and 25 and 27 through 38
+ref [37] resources.uwo-decompiled/c/00c01640.c | lines 26-89, skill panel rail sprites, button states and command codes
+ref [38] resources.uwo-decompiled/c/00c02d80.c | lines 101-122 and 172-199, book open and close, skill commands
+ref [39] resources.uwo-decompiled/c/00c01f30.c | lines 60-96 and 121-134, skill grid, pressed displacement and blocked entries
+ref [40] resources.uwo-decompiled/c/00c12fe0.c | lines 54-136, separate numbered icons for skills in use
+ref [41] resources.uwo-decompiled/c/00c12f00.c | lines 11-17, active skill release dispatch
+ref [42] resources.uwo-decompiled/c/00bfaad0.c | lines 11-20, capture on button down
+ref [43] resources.uwo-decompiled/c/00bfab20.c | lines 11-21, dispatch only on a matching release
+ref [44] resources.uwo-decompiled/c/00bfa560.c | lines 8-13, button press sound and state
+ref [45] resources.uwo-decompiled/c/00c01480.c | lines 14-27, animated rail decoration
+ref [46] resources.uwo-decompiled/c/00c00af0.c | lines 36-79, skill panel loading and open states
+ref [47] resources.uwo-decompiled/c/00c00ec0.c | lines 12-24, release routes to panel command
+ref [48] resources.uwo-decompiled/c/00bfa200.c | lines 16-35, pressed and disabled state selection
+ref [49] https://www.youtube.com/watch?v=T-D6OL1CRHc | India sea battle, 00:12 to 00:14, left ship's salvo
 test EncounterView_should_show_crew_actions_when_boarding_begins
 test EncounterView_should_show_technique_gauge_when_land_fight_begins
 test EncounterView_should_remove_commands_when_encounter_ends
 test BattleHud_should_select_without_attacking_when_overlapping_hulls_are_clicked
+test BattleHud_should_leave_both_icons_unframed_when_a_clicked_skill_activates
+test BattleHud_should_gray_only_the_grid_copy_when_accuracy_is_running
+test BattleHud_should_gray_the_learned_icon_when_a_labelled_skill_is_running
+test BattleHud_should_keep_the_plain_tile_colours_when_a_labelled_skill_activates
+test BattleHud_should_ignore_grid_repeats_and_cancel_only_from_the_timer_when_a_skill_is_active
+test BattleHud_should_ignore_the_learned_tile_when_the_labelled_skill_is_active
+test BattleHud_should_cancel_only_from_the_numbered_slot_when_the_gamepad_selects_an_active_skill
+test BattleHud_should_depress_only_the_held_icon_and_abort_when_released_elsewhere
+test BattleHud_should_slide_and_reverse_the_book_button_when_the_skill_panel_toggles
+test BattleHud_should_fit_the_animated_buttons_and_preserve_gun_coordinates_when_packing_the_panel
+test BattleHud_should_animate_the_rail_when_the_panel_is_folded
+test BattleHud_should_keep_other_skills_steady_when_the_server_delays_another_action
+test BattleHud_should_keep_the_labelled_grid_steady_when_the_server_delays_another_action
+test BattleHud_should_keep_the_skill_face_plain_when_the_mouse_points_at_it
+test BattleHud_should_highlight_and_activate_one_skill_when_the_gamepad_navigates_the_panel
+test BattleHud_should_toggle_the_skill_panel_when_f11_or_control_q_is_pressed
+test BattleHud_should_frame_the_selected_name_with_four_inward_pointers_when_preview_art_is_loaded
+test BattleHud_should_use_the_full_blue_title_strip_when_an_escort_has_a_long_name
+test BattleHud_should_keep_the_blue_target_card_above_the_radar_when_an_enemy_is_selected
+test BattleHud_should_draw_blue_command_and_target_panels_when_preview_art_is_loaded
 test BattleHud_should_identify_fleet_when_escort_label_is_clicked
 test BattleHud_should_disable_engage_when_contact_is_too_close
 test BattleHud_should_discard_pending_when_fleet_docks
@@ -92,7 +197,11 @@ test BattleHud_should_clear_stale_target_when_phase_changes
 test BattleHud_should_present_result_once_when_final_update_repeats
 test BattleHud_should_disable_controls_when_spectating
 test BattleHud_should_highlight_hull_when_pointer_hovers_it
-test BattleHud_should_open_menu_at_pointer_when_hull_is_clicked
+test BattleHud_should_open_actions_immediately_when_a_fleet_hull_is_clicked
+test BattleHud_should_use_two_rows_of_oval_buttons_when_opening_fleet_commands
+test BattleHud_should_show_the_extracted_commands_when_the_fleet_menu_is_visible
+test BattleHud_should_select_the_flagship_when_the_listed_fleet_name_is_clicked
+test BattleHud_should_keep_the_menu_readable_when_it_covers_the_sailing_list
 test BattleHud_should_engage_only_when_attack_button_is_clicked
 test BattleHud_should_close_menu_when_empty_sea_is_clicked
 test BattleHud_should_float_damage_above_target_when_hit_arrives
@@ -110,6 +219,13 @@ test BattleHud_should_turn_gold_fill_red_when_gauge_reaches_100
 test BattleHud_should_keep_the_flash_red_when_a_gun_is_charged
 test BattleHud_should_pulse_only_charged_guns_when_time_advances
 test BattleHud_should_trail_the_round_shot_when_in_flight
+test BattleHud_should_spread_three_rounds_along_the_gun_deck_when_a_broadside_fires
+test BattleHud_should_use_gravity_when_the_round_reaches_midflight
+test BattleHud_should_start_at_the_bow_when_a_chaser_fires
+test BattleHud_should_use_separate_ports_when_two_batteries_fire_together
+test BattleHud_should_land_on_the_displayed_hull_when_a_target_moves_during_flight
+test BattleHud_should_keep_the_miss_ripple_clear_of_the_target_centre_when_zoomed_out
+test BattleHud_should_keep_the_warm_glint_visible_when_the_iron_is_in_flight
 test BattleHud_should_disperse_powder_smoke_when_flash_ends
 test BattleHud_should_scatter_a_larger_burst_when_hit_is_critical
 test BattleHud_should_spread_spray_over_water_when_shot_misses
@@ -127,5 +243,40 @@ test BattleHud_should_hold_selected_ship_when_another_escort_sinks
 test BattleHud_should_distinguish_side_bow_and_oblique_stern_when_aiming
 test BattleHud_should_mark_the_target_when_a_loaded_mount_bears
 test BattleHud_should_distinguish_full_and_distant_bands_when_target_crosses_the_fan
-test BattleHud_should_start_at_widest_battle_zoom_and_keep_manual_zoom_during_combat
+test BattleHud_should_start_at_widest_zoom_and_preserve_adjustments_when_battle_runs
+test BattleHud_should_keep_the_far_ring_edge_in_view_when_entering_from_a_steep_sailing_angle
+test BattleHud_should_show_the_server_ring_over_the_coast_and_match_the_radar_when_the_banner_ends
+test BattleHud_should_keep_gun_ranges_and_ship_names_separate_when_the_fleet_is_on_the_right
+test BattleHud_should_offer_ballistics_and_show_remaining_time_when_the_captain_has_learned_it
+test BattleHud_should_delay_the_hit_for_1200_ms_when_a_cannon_fires
+test BattleHud_should_keep_the_same_shot_path_when_the_battle_camera_zooms_out
+test BattleHud_should_follow_only_the_clicked_escort_when_the_fleet_moves
+test BattleHud_should_keep_the_action_menu_on_screen_when_the_target_is_near_an_edge
+test BattleHud_should_interpolate_fast_ships_between_steps_when_battle_updates_arrive_together
+test BattleHud_should_keep_fast_enemy_motion_smooth_during_a_player_turn_when_two_steps_arrive_late
+test BattleHud_should_limit_visible_motion_to_one_extra_step_when_enemy_updates_stall
+test BattleHud_should_ignore_passing_fleets_when_predicting_battle_collisions
+test BattleHud_should_use_the_latest_hull_angle_when_predicting_battle_collisions
+test BattleHud_should_ease_the_visible_hull_when_a_small_battle_correction_arrives
+test BattleHud_should_keep_camera_turning_steadily_when_fast_ship_fixes_alternate_between_late_and_on_time
+test BattleHud_should_blend_sails_and_wake_when_a_battle_ship_gathers_speed
+test BattleHud_should_show_the_menu_without_tinting_ships_when_an_escort_is_clicked
+test BattleHud_should_open_actions_when_the_listed_fleet_is_behind_the_camera
+test BattleHud_should_open_the_panel_at_the_hull_when_space_is_pressed
+test BattleHud_should_restore_the_selected_distance_when_battle_ends_after_a_wide_sailing_view
+test BattleHud_should_stop_at_close_follow_when_scrolling_out_repeatedly_in_combat
+test FollowCamera_should_limit_the_eye_to_150_metres_from_the_ship_when_zooming_in_any_mode
+test BattleHud_should_show_live_hull_crew_and_vigor_when_own_ship_takes_damage
+test BattleHud_should_switch_the_target_card_when_an_escort_is_selected
+test BattleHud_should_press_the_icon_immediately_when_the_edge_of_a_skill_cell_is_clicked
+test BattleHud_should_keep_the_denial_visible_when_a_disabled_skill_is_clicked
+test BattleHud_should_report_skill_changes_once_when_the_server_confirms_them
+test VoyageMix_should_play_a_short_click_when_a_battle_skill_is_pressed
+test BattleHud_should_toggle_learned_skills_and_keep_active_timers_when_the_menu_closes
+test BattleHud_should_draw_the_extracted_skill_grid_when_the_menu_resources_are_loaded
+test BattleHud_should_keep_active_icons_clickable_when_the_side_menu_is_folded
+test BattleHud_should_show_rank_cost_and_blocked_reason_when_a_dim_skill_is_pointed_at
+test BattleHud_should_use_the_skill_ids_from_the_extracted_index_when_building_the_menu_texture
+test BattleHud_should_keep_skill_details_clear_of_the_opening_banner_when_hovering_the_first_row
+test BattleHud_should_keep_shot_origins_with_the_visible_ship_when_a_fast_course_is_corrected
 open Which original shortcuts, range rendering constants, cooldown feedback and ring gauges were used by US clients beyond the shootrange setting?

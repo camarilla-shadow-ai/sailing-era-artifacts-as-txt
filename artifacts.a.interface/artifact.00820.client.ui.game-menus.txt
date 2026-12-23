@@ -48,6 +48,10 @@ fact English commands 73 and 74 are labeled Acquire Skill and Forget Skill. [1]
 fact English commands 53 and 163 are both labeled Battle. [1]
 fact On the boarding screen the player sees sailor count and morale, which side strikes first, a control to enter the deck battle, the wait until the next attack, attack, defense, and a retreat control that can fail. [14]
 fact Boarding skills of defense, charge, shooting, and tactics oppose each other in a four-way relation. [14]
+fact The book uses GM2 bases 18 closed and 21 open. The separate upper arrow uses bases 24 and 27 for a different panel. Each group has three sprites. [27] [28] [36]
+fact The skill grid and the numbered in-use icons have separate button lists and release handlers. Both draw pressed icons two pixels right and down. [29] [30] [31] [37]
+fact A press plays sound 0x600 and captures a button. Releasing on another button does not dispatch the captured command. [32] [33] [34] [38]
+fact The rail decoration draws GM0 1133 behind a cycle of sprites 1121 through 1132. The frame threshold is 1/15 second at normal speed. [35]
 fact F11 and Ctrl+Q open and close the skill panel. [7]
 fact F10 and Ctrl+Z open custom slots. [7]
 fact While custom slots are open, F1 through F12 perform the custom-slot actions. [7]
@@ -106,6 +110,8 @@ fact Dismiss Sailor cannot be used at the port departure point. [23]
 fact In Istanbul, Tunis, and Alexandria, Customers replace the Sailor or the Merchant and use the same commands. [23]
 fact The Journal menu opens Map/Star Atlas Investigations. [19] [24]
 fact Map/Star Atlas Investigations lists investigation items after the ship arrives at the investigation sea area. [24]
+fact The practice ship shows a name strip next to the hull before the tutorial conversation opens. [26]
+fact The ship command popup has a blue background and a name strip. The first oval is crossed swords. Up to four ovals fit across a row. The cross sits alone at bottom right. Command names are absent at rest. In combat four turquoise pointers surround the selected name and a blue card shows durability and crew. [25]
 rule A land-screen command listed under Character, Ship/Fleet, Journal, Community, or System opens from that menu. A command or window class with no opened parent is left unknown.
 rule A shown command uses the English label from command text block 4. A game window class with no opened description is not given a button result.
 rule The guild-master menu offers Learn skill, Forget skill, Skill refinement, Change job, Grand naval battle information, and Voyager merit exchange. The five-request list stays on the quest mediator.
@@ -135,6 +141,20 @@ ref [21] resources.jp/wiki/Company.txt | JP GVO wiki snapshot 2026-11-26, Compan
 ref [22] resources.uwo-decompiled/string-references.tsv | class-name data pointers, function address blank, line 2099 sample CCommandMenu
 ref [23] resources.jp/wiki/Bar.txt | JP wiki Bar, snapshot 2026-11-26, Sailor and Merchant, lines 36-38
 ref [24] resources.jp/wiki/WorldAtlas.txt | JP wiki WorldAtlas, snapshot 2026-11-26, Journal then Map/Star Atlas Investigations, line 28
+ref [25] https://www.youtube.com/watch?v=YBu25_QvAzk | HappyFisher fleet commands at 0:05.5 and selected ship at 0:22.53 and 0:41.60, viewed 2026-12-23
+ref [26] https://www.youtube.com/watch?v=fd_u8o5y33s&t=143s | Merchant course practice ship, 2:23.6-2:24.1, viewed 2026-12-23
+ref [27] resources.uwo-decompiled/c/00c01640.c | lines 26-89, skill panel rail sprites, button states and command codes
+ref [28] resources.uwo-decompiled/c/00c02d80.c | lines 101-122 and 172-199, book open and close, skill commands
+ref [29] resources.uwo-decompiled/c/00c01f30.c | lines 60-96 and 121-134, skill grid, pressed displacement and blocked entries
+ref [30] resources.uwo-decompiled/c/00c12fe0.c | lines 54-136, separate numbered icons for skills in use
+ref [31] resources.uwo-decompiled/c/00c12f00.c | lines 11-17, active skill release dispatch
+ref [32] resources.uwo-decompiled/c/00bfaad0.c | lines 11-20, capture on button down
+ref [33] resources.uwo-decompiled/c/00bfab20.c | lines 11-21, dispatch only on a matching release
+ref [34] resources.uwo-decompiled/c/00bfa560.c | lines 8-13, button press sound and state
+ref [35] resources.uwo-decompiled/c/00c01480.c | lines 14-27, animated rail decoration
+ref [36] resources.uwo-decompiled/c/00c00af0.c | lines 36-79, skill panel loading and open states
+ref [37] resources.uwo-decompiled/c/00c00ec0.c | lines 12-24, release routes to panel command
+ref [38] resources.uwo-decompiled/c/00bfa200.c | lines 16-35, pressed and disabled state selection
 test GameMenus_should_open_the_skill_screen_when_x_or_f2_is_used
 test GameMenus_should_list_six_guild_master_choices_when_the_official_guild_page_is_cited
 test GameMenus_should_leave_a_window_class_unknown_when_no_opened_source_describes_it
@@ -147,7 +167,7 @@ test GameMenus_should_open_the_sea_chart_when_m_is_used
 test GameMenus_should_offer_employ_sailor_at_the_tavern_and_the_departure_point_when_the_bar_page_is_cited
 test GameMenus_should_open_map_investigations_from_the_journal_when_the_world_atlas_page_is_cited
 open What does each of the 557 game window classes do, and which menu opens it? Opened command.jsonl, strings.tsv, string-references.tsv, the four CCommandMenu functions, official chapters 01-003, 02-001, 03-002, 03-003, 06-002, and 09-003, resources.jp/wiki/Skill.txt, Library.txt, Bar.txt, TreasureHunt.txt, Company.txt, resources.fandom/pages/Player-Inventory-and-Storage.txt, Treasure-Hunt.txt, and Rare-Trade-Goods.txt, the English option_service and item tables, and the local images Screenshot_2026-06-12_155719.png, Screenshot_2026-10-19_173845.png, Hullmenu.jpg, and Shipmenu.jpg. Those sources do not name a parent for each class. The class-name reference rows are data pointers with a blank function address. The four images do not show a parent menu. Other fandom images named menu are tavern dishes or ship stat icons.
-open Which battle-menu buttons exist beyond the boarding screen? Opened chap09-003. That page does not list a full battle-menu button set. Commands 53 and 163 are only the label Battle.
+open Which battle-menu buttons exist beyond the boarding screen? The official boarding page [14] and the ship popup [25] do not identify the complete button set or bind Battle commands 53 and 163 to a specific control.
 open Do the command place code and third integer name a parent menu? Opened the four CCommandMenu functions and the command table. They do not define either integer.
 open Is the inventory 50 slots in the client table? Opened chap03-003 and Player-Inventory-and-Storage.txt. The manual does not state 50. The wiki states 50.
 open Is the binder 16 slots in the client table? Opened chap03-003 and Player-Inventory-and-Storage.txt. The manual does not state 16. The wiki states 16.
