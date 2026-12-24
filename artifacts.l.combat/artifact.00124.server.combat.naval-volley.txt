@@ -64,14 +64,15 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Stop forward drive 
 rule Sailing Era choice (owner 2026-12-23): Apply the ideal-hit model [14] separately to each hitting battery on both sides. Set base to 0.1123 times P plus 2.2. Use max(0, base minus 0.9 times A) for ordinary fire or max(0, twice base minus 0.2 times A) for critical fire.
 rule Sailing Era choice (owner 2026-12-23): Keep fractional damage through the crew and distance multipliers and floor once per hitting battery. Keep the steep distance falloff for both hit types.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use one hit roll per slot and omit the unverified armour cap.
-rule Sailing Era choice (proposed 2026-12-22, owner review): For a grappled target ignore its partner only for the firing line test and halve damage once without a friendly damage roll.
+rule Sailing Era choice (owner 2026-12-24): For a grappled target ignore its partner only for the firing line test. On a hit divide ordinary firepower including the applicable Penetration bonus equally between the two ships before subtracting each ship's own armour. No second hit roll or critical. Apply crew, distance and final floor per ship.
+rule Sailing Era choice: Report both hull losses with one battery shot. Do not charge a second munition or repeat a Penetration bonus on later batteries.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Add 5 times R ordinary or 10 times R critical once to the first hitting battery of the order, multiply by crew fraction, outgoing and incoming 00447 factors and matching 00308 defence then floor once.
 rule Sailing Era choice (proposed 2026-12-22, owner review): On positive hull loss roll one secondary at min(100, 5 times blast) percent, doubled for double shot before capping.
 rule Sailing Era choice (proposed 2026-12-22, owner review): For normal or double success draw uniformly among one crew casualty, torn sail, damaged rudder and confusion, with double shot also costing one durability on the first working target fitting.
 rule Sailing Era choice (proposed 2026-12-22, owner review): For grape, chain, incendiary or smoke success instead remove ceil(crew / 10) crew, tear sail, start fire or apply smoke respectively.
 rule Sailing Era choice (proposed 2026-12-22, owner review): On positive grape, incendiary or smoke critical additionally remove 10 vigor, explode one available munition for 10 hull or reset all reloads to zero respectively.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Cap crew loss at remaining crew after subtracting floor(First Aid / 5) from the casualty count with a zero minimum, then apply qualifying 00447 shot effects once.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Keep explosive IDs 17 and 18, Fire Arrow, friendly splash and unreviewed shell profiles disabled in the ordinary demo and reject before spending.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Keep explosive IDs 17 and 18, Fire Arrow, friendly splash outside melee and unreviewed shell profiles disabled in the ordinary demo and reject before spending.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use the working gun count at the start of the order and reject a zero-gun ship before dividing, taking the first eligible slots until its ammunition runs out.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Stop resolving later slots once the target is disabled and keep their ammunition and gauges unchanged.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use the bearing of the attacker from the target for criticals and the firing ship's own bearing for its arc, reducing absolute angular differences across the 360 degree seam.
@@ -163,7 +164,9 @@ test NavalVolley_should_force_bow_critical_when_college_effect_is_active
 test NavalVolley_should_downgrade_bow_and_preserve_speed_when_prevention_is_active
 test NavalVolley_should_retain_stern_critical_when_prevention_is_active
 test NavalVolley_should_use_uncapped_armour_when_total_reaches_101
-test NavalVolley_should_deal_28_to_grappled_target_only_when_base_damage_is_56
+test NavalVolley_should_split_firepower_before_each_hulls_armour_when_a_battery_hits_a_melee_pair
+test NavalVolley_should_split_the_penetration_bonus_only_once_when_two_batteries_hit_a_melee_pair
+test NavalVolley_should_leave_both_hulls_intact_when_a_shot_misses_a_melee_pair
 test NavalVolley_should_skip_critical_when_target_is_grappled
 test NavalVolley_should_hold_bow_stop_when_999_ms_have_elapsed
 test NavalVolley_should_release_bow_stop_when_1000_ms_have_elapsed

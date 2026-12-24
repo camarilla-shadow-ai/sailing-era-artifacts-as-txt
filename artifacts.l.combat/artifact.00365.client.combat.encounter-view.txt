@@ -35,6 +35,28 @@ fact Four turquoise pointers surround the centre of the selected name on the dia
 fact GM0 contains a blue nine-piece frame and small hull and crew symbols. SG has silver and teal oval X buttons. [34] [35]
 fact The game menu catalog distinguishes the fast skills panel from the character skill screen and custom slots. F11 and Ctrl+Q toggle the panel. [36]
 fact A firing ship shows several bright, separated tracks leaving along the side together. Their bright heads move ahead of the fading trails. [49]
+fact The battle panel selects the cannon layout in mode 0 and paired hulls with six stat values, commands and timer in mode 1. [50][51][52][58]
+fact The two hulls use independent two-second orange flashes whose opacity falls with the square of time left. [51][59][60]
+fact The command faces use paired swords, shields and runners in group 99. [55][56][57]
+fact The running figure button below the left hull uses sprites 42 through 44 and text 1291, Retreat. [53][54][61]
+fact The exchange handler runs for both sailors. The four skills select effect IDs by rank below 6, below 11 or higher. A basic strike plays 0x318. A successful Assault or Gunfire also plays 0x336 on the target. [62][63]
+fact The ship effect points at the opposing ship and reads positional sounds from each 22-byte record at 00f8dd10. Sea battle maps sound group 3 to bank 19. [64][65][66][67]
+fact The effect table gives lock 0x1a9, sound 0x317, resource 127. Assault, Gunfire, Guard and Tactics use resources 160-167 for low and high ranks and 128-131 for middle ranks. Their sounds are 0x31a, 0x31b, 0x319 and 0x31c respectively. [68][69][70]
+fact Bank 19 slot 23 has two looping mono waves of different lengths. The mixer follows 36-byte layers, adds each signed volume offset in hundredths of a decibel and applies the loop flag separately. [67][71][72]
+fact CBFAttackDataNotifyObj starts with firing variant zero. The firing effect adds the variant to 0x192. Effects 0x192 to 0x194 play 0x30a through 0x30c. [73][74][75][76]
+fact The delayed impact uses 0x195 for water and base 0x196 for standard ammunition with offsets 1 and 2 for hull strikes. The corresponding sound IDs are 0x312, 0x30e and 0x30f. [76][77][78]
+fact The sea scene checks battle before regional sailing. Ordinary battle selects track 23 or 24. The track list identifies 23 as Battle Offense and 24 as Surprise attack. [79][80][81]
+fact The local 44100 Hz tracks 23 and 24 have loop starts 794808 and 186872 respectively. [82]
+fact The local attack notification calls FUN_00422070. It chooses 0xa10 or 0xa11 for the crew command. At sea group 10 resolves to bank 16, slots 16 and 17. [74][83][84][66]
+fact A standard attack queues half the firing count rounded up, capped at 16. Muzzle effects roll at ten per second. [75][85]
+fact Discharge, impact and splash choose one of five playback rates, 3649, 3866, 4096, 4339 or 4598 divided by 4096. [86][87][88]
+fact The original impact handler also advances water and hull effects at ten per second. [89]
+fact The English battle sprites show white lettering edged in red for Vessel Crippled!, Collision! and Mine Impact!, green for melee and blue for a successful retreat. [90]
+fact The client decodes battle notification 9 as two ship records and queues event 317 on each resolved ship. It starts CBEffectCrash for the pair. [91][92][93]
+fact Event 317 selects graphic 0x2004a, the Collision! sprite in group 2, slot 74. [94][90]
+fact MAELSTROM and Aslan both display Collision! on contact. Critical!! and Vessel Crippled! appear separately on Aslan after the shot. [95]
+fact The chat window creates separate 20 pixel controls with sprite IDs 751 and 754. The local interface atlas also holds the gold tab edge and vertical scrollbar. [96][97]
+fact The chat line store removes old entries to fit incoming text under a 0x3000 unit limit. [98]
 rule Switch the available commands when the server enters naval, boarding or land combat. Show current target and the appropriate reload, crew or technique gauge. On retreat or defeat remove combat commands and show the final result once.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Left-click the nearest visible hull under the pointer or its name to select that member and its fleet without firing or starting combat.
 rule Sailing Era choice (owner 2026-12-23): Use the hand pointer on hover. Outside combat one click on a hull or listed fleet name opens the fleet menu immediately. Keep the hull free of tint, selection circles and floating key hints.
@@ -57,7 +79,7 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Switch the bar on g
 rule Sailing Era choice (proposed 2026-12-22, owner review): Keep enemy commands hidden before reveal, disable stale controls on phase change and return to sea or recovery on one authoritative result.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Render spectators read-only from public updates without enabling target actions or exposing hidden rolls.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Keep close follow through the start banner. Show the full ring on radar only.
-rule Sailing Era choice (owner 2026-12-22, from UWO battle footage): Report battle events as fading message lines on the left in UWO wording: engaging and the enemy fleet strength at the start, received fire with hull damage, direct or critical hits dealt, misses and sunk ships.
+rule Sailing Era choice (owner 2026-12-22, from UWO battle footage): Keep a time-limited recent feed of battle events in UWO wording: engaging and the enemy fleet strength at the start, received fire with hull damage, direct or critical hits dealt, misses and sunk ships.
 rule Sailing Era choice (owner 2026-12-22, from UWO battle footage): Pull the follow camera back and up while a battle runs so the fight and the ring line are in view, and return to the sailing range when it ends.
 rule Sailing Era choice (owner 2026-12-22, from UWO battle footage): Draw the ring as a pale yellow boundary on the water.
 rule Sailing Era choice (owner 2026-12-22, battle channel): Draw the ring and ships of another captain's battle from its sightings and remove it when the battle clears.
@@ -105,9 +127,42 @@ rule Sailing Era choice (owner 2026-12-23): While the server reports a running s
 rule Sailing Era choice (owner 2026-12-23): Leave the skill grid and timer icons free of added outlines on mouse press and activation. Keep labelled tiles in their normal colours when active. Confirm activity with the numbered slot and remaining seconds. Show activation or deactivation once in the captain's battle feed when server skill state changes. Leave timers and range under server control.
 rule Sailing Era choice (owner 2026-12-23): Mouse hover shows the skill description and hand cursor without focus decoration. Keep the brief press movement and sound. Only show a navigation highlight after gamepad input.
 rule Sailing Era choice: Use the D-pad to enter and move through learned skills. Open the folded panel on navigation. The south button presses the focused skill under the same rules as a mouse click. The east button, mouse input, focus loss, controller removal and battle changes release focus.
+rule Sailing Era choice (owner 2026-12-24): Open the upper right skills grid on entering melee. Replace naval choices with the learned melee skills in captain order, keep rank, vigor, availability, click, gamepad and number keys. Restore naval controls on release.
+rule Sailing Era choice (owner 2026-12-24): Replace cannon loading and fire cues during own melee with the two ships at bottom right, own on the left, crew, attack, guard, initiative, crossed swords, round and time left. Put the runner button for Retreat below the own ship. Keep labelled controls without preview art.
+rule Sailing Era choice: Show the own pick immediately and keep the enemy pick secret until resolution. For two seconds show the resolved enemy action and flash each hull that lost crew with a quadratic fade. Keep the next choice available.
+rule Sailing Era choice (owner 2026-12-24): Send learned melee skills throughout naval battle. Outside melee keep those skills visible and dimmed, show that melee is required on hover and block activation. Offer Retreat only while locked.
+rule Sailing Era choice: Keep the labelled grid and its hover text clear of the radar and target card when the captain knows both naval and melee skills.
+rule Sailing Era choice (owner 2026-12-24): Replace the invented swords, floating order names and six generated cues with local preview playback. Use the original melee loop during contact, stop it on release and play the original button press on selection. Reveal both actions at exchange, including the acting ranks from the server.
+rule Sailing Era choice: Resolve local sea effects from ef0001, entry 50 for contact. In rank bands 1-5, 6-10 and 11+ use entries 83/51/84 Assault, 85/52/86 Gunfire, 87/53/88 Guard and 89/54/90 Tactics. Read the corresponding particle layers and textures with the local preview. Animate size and opacity over the particle lifetime using the native keys. Transform particle velocity by the emitter matrix before aiming from the acting ship to its opponent.
+rule Sailing Era choice: Play battle bank 19 slot 23 for the melee loop, 24 for Basic, 25 Guard, 26 Assault, 27 Gunfire, 28 Tactics and 54 for an Assault or Gunfire success. Run both contact layers independently with their original volume offsets and mix the simultaneous sounds with headroom. Use bank 00 slot 0 on press. Do not substitute a made-up Retreat sound. Keep the panel usable without the preview files.
+rule Sailing Era choice: For a shot hitting a melee pair show one discharge and both hull damage numbers at impact. Include friendly damage in the affected captain's feed and damage received.
+rule Sailing Era choice (owner 2026-12-24): Keep sunk and captured enemy hulls visible with lowered sails and no wake until the encounter ends, including in passing fleet sightings. Do not draw retreated ships. Only afloat enemies can be selected.
+rule Sailing Era choice (owner 2026-12-24): Use the original bank 00 slot 0 once on each permitted fleet menu, skill menu, naval skill, melee or Retreat button press and its equivalent shortcut. Keep disabled controls and open water silent.
+rule Sailing Era choice (owner 2026-12-24): Take cannon sounds from local bank 19. Choose one of the three original discharges 10, 11 and 12 at random per volley and vary the rate per report. Keep the default single discharge 10 for shots without a gun count. At the displayed impact time play hull hit 14, critical 15 or splash 18 at the target. Keep the existing hearing range. Play one impact per shot, including split damage. Keep collision sounds separate.
+rule Sailing Era choice (owner 2026-12-24): In local preview use the supplied tracks 23 for initiating a battle and 24 for being attacked. Use the regional music otherwise, including when the preview cue is unavailable. Keep the existing crossfade, respect the imported loop point and do not restart the cue during battle.
+rule Sailing Era choice (owner 2026-12-24): Start each local volley with one original bank 16 sailor command chosen from slots 16 and 17. Do not play the local command for enemy shots. Send each firing battery's gun count. For batteries firing together at a target play one rolling volley of up to 16 discharges, one per pair of guns rounded up, ten per second, using the five original playback rates. Leave melee unchanged.
+rule Sailing Era choice: At the flight deadline start the impacts of a simultaneous volley. Space successive batteries by the same tenth of a second as the muzzle reports. Keep the peak of each roll within the loudest recording.
+rule Sailing Era choice: Centre battle announcements and ship labels by their proportional glyph widths. Use bold outlined damage figures and keep the entire hit label clear of the gun deck.
+rule Sailing Era choice: Set the battle log in a proportional face on a shaded background. Wrap at word boundaries before the gun deck and distinguish hits dealt, incoming damage, misses and losses by colour.
+rule Sailing Era choice: Show Vessel Crippled! in white with a red outline over a newly sunk or captured ship. Give the captain's own loss a red warning in the log.
+rule Sailing Era choice: Use the proportional log face for ship and melee readouts. Keep the last volley clear of the battle result. Time the loss warning with a killing shot from that update.
+rule Sailing Era choice: Keep a hit number centred over its ship label when the label is moved clear of the right-side instruments.
+rule Sailing Era choice: Leave a visible gap between adjacent events and keep impact text clear of neighbouring ship names.
+rule Sailing Era choice (owner 2026-12-24): Use the proportional battle typefaces throughout the fleet menu, sailing controls and standalone Ballistics panel. Give the fleet title more weight and keep the hover details inside the header.
+rule Sailing Era choice: Keep disabled commands legible. Separate the range warning from Close in both fleet menu styles. Include captions in their command areas and measure listed fleet names and covered rows by their displayed widths.
+rule Sailing Era choice: Use the same proportional headings and control captions in the ship gallery, fleet review and collision playground.
+rule Sailing Era choice (owner 2026-12-24): Keep a read-only All log at lower left throughout normal sailing and combat. Use the supplied navy tab, gold edge, two icons and right scroll rail. Omit the channel entry bar, chat and sending.
+rule Sailing Era choice: Preserve the time-limited recent feed. Write each battle report to the shared history once, including the start, fleet strength, shots, skills, melee rounds, losses and final outcome. Keep reports across battles. Retain the latest 12288 text units, dropping whole old messages.
+rule Sailing Era choice: Log changes of sea and wind direction, sightings and departures of fleets and captains, docking, failed engagement and failed battle commands. Do not replay contacts on snapshot refresh or print raw diagnostics.
+rule Sailing Era choice: Follow new messages until the player scrolls back. Keep the reading position as reports arrive. Use the wheel inside the log, arrows and draggable thumb to scroll and the All tab to return to the latest line. Keep input over the panel away from ships and camera zoom.
+rule Sailing Era choice: Wrap the log before the gun deck and keep it clear of ship labels, floating hits and the fleet menu. Show a plain framed fallback without local artwork.
+rule Sailing Era choice: Report a skill refusal with its displayed reason once per press. Report an own retreat as withdrawal. Show local sea entry when sailing offline. Omit the sailing log in the standalone ship showcases.
+rule Sailing Era choice: On small windows keep the log to the left of the ship at screen centre. Leave space above the tab for the sailing readout.
 data Evidence 1 = technique.jsonl / English block 4, record 1
-data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 598/598
+data Test result = 2026-12-24 ./command.a.all.tests.run.sh --no-terminal passed 445/445, then ./command.e.tests.unit.run.sh --no-terminal passed 440/440 with the narrow window adjustment
 output SailingEra.Client/Content/Battle/gun-deck.png
+output SailingEra.Client/Content/Fonts/battle.png
+output SailingEra.Client/Content/Fonts/battle.txt
 ref [1] artifacts.l.combat/artifact.00317.shared.catalog.combat-techniques.technique.english-client.txt | Technique (US client / technique) / English block 4, record 1
 ref [2] resources.uwo-decompiled/c/0054aeb0.c | line 56, function 0054aeb0 reads shootrange at offset 0x264
 ref [3] resources.uwo-decompiled/c/0054b380.c | line 33, function 0054b380 stores shootrange alongside seafov and seafar
@@ -157,6 +212,55 @@ ref [46] resources.uwo-decompiled/c/00c00af0.c | lines 36-79, skill panel loadin
 ref [47] resources.uwo-decompiled/c/00c00ec0.c | lines 12-24, release routes to panel command
 ref [48] resources.uwo-decompiled/c/00bfa200.c | lines 16-35, pressed and disabled state selection
 ref [49] https://www.youtube.com/watch?v=T-D6OL1CRHc | India sea battle, 00:12 to 00:14, left ship's salvo
+ref [50] resources.uwo-decompiled/c/00be7150.c | line 15, panel modes, lines 15-28
+ref [51] resources.uwo-decompiled/c/00be7520.c | line 13, paired hulls, orange overlays and crossed swords, lines 13-34
+ref [52] resources.uwo-decompiled/c/00be7680.c | line 18, six stat symbols and two number columns
+ref [53] resources.uwo-decompiled/c/00be7e10.c | line 29, command 0x2002a and label 0x50b
+ref [54] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | line 1132, US text 1291
+ref [55] resources.uwo-decompiled/c/00be8030.c | line 16, own command group 99
+ref [56] resources.uwo-decompiled/c/00be8150.c | line 16, opposing command group 99
+ref [57] resources.uwo-extracted/groups/images/sc/4035df64cf565f203ca8/manifest.json | line 1, group 99 records 1001-1006, blocks 5788-5793
+ref [58] resources.uwo-extracted/groups/images/sd/0a8375d6e53a21175c88/manifest.json | line 1, group 2 records 0-1, blocks 3099-3100
+ref [59] resources.uwo-decompiled/c/00be6da0.c | line 15, independent 2.0 float timers, lines 14-19
+ref [60] resources.uwo-decompiled/c/00be6b60.c | line 40, timer decrement and redraw, lines 40-63
+ref [61] resources.uwo-extracted/groups/ui/0010/local/gm000002.bin/98690a105065c959ee9e/manifest.json | line 1, sprites 42-44 on page 2 and 261 on page 15
+ref [62] resources.uwo-decompiled/c/00b54db0.c | FUN_00b54db0 dispatches the pair
+ref [63] resources.uwo-decompiled/c/00422d50.c | FUN_00422d50 skill IDs, ranks, outcomes and strike sounds
+ref [64] resources.uwo-decompiled/c/0057a470.c | FUN_0057a470 direction and three sound slots
+ref [65] resources.uwo-decompiled/c/00612030.c | FUN_00612030 record address and stride
+ref [66] resources.uwo-decompiled/c/00c164e0.c | FUN_00c164e0 sea battle sound banks
+ref [67] resources.uwo-extracted/environment/bank-0006.tsv | descriptors 001000 and samples 002000 for entries 0 and 19
+ref [68] resources.uwo-decompiled/project/uwo.gpr | GVOnline.bin read-only data table 00f8dd10 records 0x1a9-0x1ad and 0x1ca-0x1d1
+ref [69] resources.uwo-extracted/groups/containers/0001/ef0001.bin/c920ddd21edff1ec8f12/manifest.json | native entries 50-54 and 83-90
+ref [70] resources.uwo-extracted/groups/containers/0001/ef0000.bin/c57d91289915105e2150/manifest.json | native entry 1 effect textures
+ref [71] resources.uwo-decompiled/c/00c1dd80.c | FUN_00c1dd80 layer count, stride, loop bit and gain
+ref [72] resources.uwo-decompiled/c/00c1d990.c | FUN_00c1d990 DirectSound volume offset and clamp
+ref [73] resources.uwo-decompiled/c/00ab3730.c | CBFAttackDataNotifyObj default fields
+ref [74] resources.uwo-decompiled/c/00b54720.c | FUN_00b54720 fire and impact notification scheduling
+ref [75] resources.uwo-decompiled/c/004274b0.c | FUN_004274b0 firing effect at 0x192 plus variant
+ref [76] resources.uwo-decompiled/project/uwo.gpr | GVOnline.bin effect table 00f8dd10 records 0x192 through 0x198
+ref [77] resources.uwo-decompiled/c/004276c0.c | FUN_004276c0 water and hull impact variants
+ref [78] resources.uwo-decompiled/project/uwo.gpr | GVOnline.bin shell impact table 00f6f520
+ref [79] resources.uwo-decompiled/c/00569b80.c | FUN_00569b80 sea scene score selection
+ref [80] resources.uwo-decompiled/c/0042bf30.c | FUN_0042bf30 ordinary battle cues 0x17 and 0x18
+ref [81] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000021.txt | tracks 23 and 24
+ref [82] resources.uwo-extracted/audio-tracks.tsv | 0006/000023.bin and 0006/000024.bin Vorbis and loop positions
+ref [83] resources.uwo-decompiled/c/00422070.c | FUN_00422070 command choice and message 0x4e25
+ref [84] resources.uwo-decompiled/c/0052cd90.c | FUN_0052cd90 comparison to the local ship
+ref [85] resources.uwo-decompiled/c/00585bb0.c | FUN_00585bb0 time step multiplied by ten and muzzle sounds
+ref [86] resources.uwo-decompiled/c/00589fb0.c | FUN_00589fb0 pitch selection for firing and landing
+ref [87] resources.uwo-decompiled/project/uwo.gpr | GVOnline.bin read-only rate table 011dccf0
+ref [88] resources.uwo-decompiled/c/00c1d9f0.c | FUN_00c1d9f0 frequency scaled by 12 fractional bits
+ref [89] resources.uwo-decompiled/c/00586410.c | FUN_00586410 impact count and rate
+ref [90] resources.uwo-extracted/groups/ui/0010/local/gm000002.bin/98690a105065c959ee9e/ | English sprites 67 and 70 to 75
+ref [91] resources.uwo-decompiled/c/00ac1480.c | case 9, lines 919 to 946, paired ship records
+ref [92] resources.uwo-decompiled/c/00b56da0.c | battle dispatch case 9
+ref [93] resources.uwo-decompiled/c/00b545f0.c | CBEffectCrash and two calls queuing 0x13d
+ref [94] resources.uwo-decompiled/project/uwo.gpr | GVOnline.bin read-only event dispatch at 00407d57, table 0041b13c, case 317 at 004109ef
+ref [95] https://www.youtube.com/watch?v=l33woLOcqxY&t=693s | 11:33 to 11:36, MAELSTROM and Aslan, event colours and combat log
+ref [96] resources.uwo-decompiled/c/006342c0.c | lines 24 to 56, chat controls
+ref [97] resources.uwo-extracted/groups/ui/0010/local/gm000000.bin/c5e448c65fba91c9bf17/ | atlas 14, sprites 751, 754, 805, 840, 843 and 852 to 854
+ref [98] resources.uwo-decompiled/c/0062f8a0.c | lines 110 to 130, text capacity and eviction
 test EncounterView_should_show_crew_actions_when_boarding_begins
 test EncounterView_should_show_technique_gauge_when_land_fight_begins
 test EncounterView_should_remove_commands_when_encounter_ends
@@ -279,4 +383,70 @@ test BattleHud_should_show_rank_cost_and_blocked_reason_when_a_dim_skill_is_poin
 test BattleHud_should_use_the_skill_ids_from_the_extracted_index_when_building_the_menu_texture
 test BattleHud_should_keep_skill_details_clear_of_the_opening_banner_when_hovering_the_first_row
 test BattleHud_should_keep_shot_origins_with_the_visible_ship_when_a_fast_course_is_corrected
+test BattleHud_should_switch_the_skill_grid_to_melee_and_back_when_the_lock_changes
+test BattleHud_should_replace_loading_with_the_two_ships_and_retreat_when_locked
+test BattleHud_should_flash_only_the_hit_ship_and_reveal_the_enemy_order_when_the_round_resolves
+test BattleHud_should_flash_the_labelled_crew_when_melee_art_is_unavailable
+test BattleHud_should_receive_inactive_learned_melee_skills_when_the_demo_engages
+test BattleHud_should_keep_learned_melee_skills_dimmed_when_the_lock_ends
+test BattleHud_should_fit_the_labelled_grid_above_the_target_when_the_captain_knows_both_skill_sets
+test BattleHud_should_keep_disabled_ships_in_view_without_targets_when_an_enemy_is_sunk_or_captured
+test BattleHud_should_keep_the_original_hulls_when_a_passing_battle_contains_losses
+test BattleHud_should_show_both_losses_from_one_shot_when_friendly_fire_hits_a_melee_pair
+test MeleeAnimation_should_direct_the_gunfire_smoke_toward_the_opponent_when_the_emitter_turns_up_into_forward
+test MeleeAnimation_should_follow_size_and_fade_keys_when_a_particle_ages
+test BattleHud_should_loop_the_melee_effect_when_ships_are_locked
+test BattleHud_should_play_ranked_effects_when_the_exchange_arrives
+test BattleHud_should_wait_for_resolution_when_a_melee_order_is_selected
+test MeleeRound_should_send_both_skill_ranks_when_orders_are_resolved
+test BattleHud_should_play_the_revealed_enemy_action_only_when_the_exchange_arrives
+test VoyageMix_should_repeat_only_the_contact_sound_when_melee_continues
+test VoyageMix_should_keep_independent_loop_lengths_when_the_melee_bank_has_two_layers
+test BattleHud_should_play_the_button_press_once_when_attack_or_close_is_chosen
+test VoyageMix_should_play_the_bank_click_without_a_tone_when_a_button_is_pressed
+test CannonSounds_should_play_the_discharge_before_the_hull_hit_when_a_battery_fires
+test CannonSounds_should_play_the_critical_burst_when_a_critical_hit_lands
+test CannonSounds_should_play_the_splash_when_a_missed_shot_lands
+test SailingScore_should_switch_to_the_attackers_track_and_back_when_the_player_engages
+test SailingScore_should_play_the_surprise_track_when_the_player_is_attacked
+test SailingScore_should_keep_the_region_when_no_local_battle_track_exists
+test VoyageMix_should_repeat_from_the_imported_loop_point_when_battle_updates_continue
+test BattleViews_should_send_the_firing_gun_count_when_a_battery_fires
+test CannonSounds_should_call_once_then_roll_the_guns_when_the_player_fires_a_volley
+test CannonSounds_should_omit_the_local_command_when_an_enemy_fires
+test CannonSounds_should_limit_the_roll_to_sixteen_reports_when_more_than_thirty_two_guns_fire
+test CannonSounds_should_space_the_impacts_when_two_batteries_fire_together
+test CannonSounds_should_randomly_select_one_of_three_recordings_when_a_new_volley_fires
+test BattleHud_should_centre_by_glyph_width_when_announcing_a_result
+test BattleHud_should_distinguish_hits_misses_and_losses_when_displaying_the_log
+test BattleHud_should_wrap_the_log_at_word_boundaries_when_space_is_narrow
+test BattleHud_should_keep_outlined_damage_clear_of_the_gun_deck_when_a_hit_lands_near_the_edge
+test BattleHud_should_show_white_text_with_a_red_outline_when_a_vessel_is_crippled
+test BattleHud_should_clear_the_result_text_when_the_final_volley_is_still_visible
+test BattleHud_should_size_hull_readouts_by_glyph_width_when_displaying_the_captain
+test BattleHud_should_centre_damage_above_the_name_when_the_target_is_beside_the_skill_grid
+test BattleHud_should_leave_ship_names_readable_when_a_neighbouring_vessel_is_crippled
+test BattleHud_should_separate_the_critical_hit_and_warning_when_an_escort_crosses_their_path
+test MenuTypography_should_separate_the_warning_from_close_when_attack_is_disabled
+test MenuTypography_should_fit_the_fleet_details_when_hovering_the_title
+test MenuTypography_should_include_the_command_captions_when_clicking_the_fleet_menu
+test MenuTypography_should_measure_fleet_names_when_selecting_from_the_sailing_list
+test MenuTypography_should_use_readable_labels_when_showing_standalone_ballistics
+test MenuTypography_should_fit_the_controls_when_reviewing_ships
+test MenuTypography_should_keep_controls_legible_when_testing_collisions
+test MessageLog_should_keep_the_all_tab_and_battle_reports_when_the_feed_expires
+test MessageLog_should_keep_the_result_once_when_sailing_resumes
+test MessageLog_should_report_changes_once_when_the_sea_snapshot_refreshes
+test MessageLog_should_keep_every_exchange_when_many_reports_arrive_together
+test MessageLog_should_keep_the_reading_position_when_new_lines_arrive
+test MessageLog_should_return_to_the_latest_report_when_using_the_scrollbar
+test MessageLog_should_drop_whole_old_reports_when_history_fills
+test MessageLog_should_keep_commands_clear_when_the_fleet_menu_opens_over_the_log
+test MessageLog_should_report_the_reason_once_when_a_skill_press_is_blocked
+test MessageLog_should_report_withdrawal_when_the_captain_retreats
+test MessageLog_should_report_the_range_when_an_engagement_is_rejected
+test MessageLog_should_show_entry_once_when_sailing_offline
+test MessageLog_should_leave_the_ship_visible_when_the_view_is_narrow
+open Which contacts made the original server send battle notification 9, and could it occur without a fitted ram?
+open Which rule selected the original firing variant on the UWO server?
 open Which original shortcuts, range rendering constants, cooldown feedback and ring gauges were used by US clients beyond the shootrange setting?
