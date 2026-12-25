@@ -81,7 +81,9 @@ rule Sailing Era choice (owner 2026-12-23): For both players and NPCs use the fi
 rule Sailing Era choice (owner 2026-12-23): Distant hits deal 3 to 10 percent of full damage without Evasion. Use 10 percent at 60 percent of range, 5 percent at 80 percent of range and 3 percent at maximum range. Interpolate linearly between these points. Evasion affects hit chance separately.
 rule Sailing Era choice: Apply the fitted shell speed penalty to player and NPC hit rolls before the chance clamp. A speed of ten or more gives no bonus.
 rule Sailing Era choice: Use the 00124 target bearing at discharge for oblique shots as well as shots from directly abeam. A later turn during the visual flight cannot change the result.
-rule Sailing Era choice (proposed 2026-12-25, owner review): Add an ordinary leak to the normal and double shot secondary draw. A major leak needs a double-shot critical with Deck Destroyer.
+rule Sailing Era choice (owner 2026-12-25): Double shot can cause an ordinary leak, so its secondary draw includes one. A major leak needs a double-shot critical with Deck Destroyer. Normal shot causes no leak.
+rule Sailing Era choice (owner 2026-12-25, numbers proposed for review): Each normal shot battery hit that costs hull rolls confusion on its own at 30 percent minus 1.25 points per shown Leadership rank of the target, so 17.5 percent at rank 10 and 5 percent at rank 20. Normal shot then leaves confusion out of the uniform secondary draw.
+rule Sailing Era choice (owner 2026-12-25): Command Post 2101 (00447) prevents confusion from enemy cannon fire for its ship and the whole fleet, and does not cover mines. Steady Leadership (00694) prevents confusion and great confusion from any enemy cause on its own ship, except in Phantom Monster battles. Heavy Bombing 2040 adds a slowdown to normal shot only.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Bombardment.txt / page.title=Bombardment, #d3501669
 data Resource artifacts.l.combat/artifact.00124.server.combat.naval-volley.bombardment-source-notes.txt = Japanese wiki / Bombardment
@@ -210,6 +212,7 @@ test NavalVolley_should_keep_base_chance_when_shell_speed_exceeds_ten
 test NavalVolley_should_use_fitted_shell_speed_when_an_escort_fires
 test NavalVolley_should_add_one_and_a_half_points_per_active_ballistics_rank_when_aiming
 test NavalVolley_should_load_the_garay_broadside_in_20_seconds_when_gunnery_is_rank_three
+open Does Command Post also stop great confusion from cannon fire? Its text names only Disorder.
 open Which exact mount fans, critical cones, range units, minimum range, ammo cost and flight delay did the US client enforce?
 open Which accuracy baseline, distance falloff, wind orientation, Handling stacking and evasion cap match observed hits?
 open How does the expanded 16-gun formula scale across mixed mounts and why do the two shot defence estimates differ?

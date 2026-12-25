@@ -26,7 +26,7 @@ rule Sailing Era choice (owner 2026-12-25): Efficient Action items 1510616 to 15
 rule Sailing Era choice (owner 2026-12-25): Scurvy cures wait until scurvy exists. Such food still restores its vigor.
 rule Sailing Era choice (2026-12-25): Refuse a temporary skill item without spending when an equal effect that ends later is already running.
 rule Sailing Era choice (owner 2026-12-25): In a melee round Bell of Withdrawal leaves with 50 percent and Smoke Bomb of Retreat with 80 percent. Both are the owner's recollection.
-rule Sailing Era choice (proposed 2026-12-25, owner review): Strategist's Conch leaves with 65 percent, halfway, because the Japanese wiki ranks Bell below Conch below Smoke Bomb. A Corvus does not lower these three chances. The item replaces the strike and is spent even on failure.
+rule Sailing Era choice (2026-12-25, the owner has no number): Strategist's Conch leaves with 65 percent, halfway, because the Japanese wiki ranks Bell below Conch below Smoke Bomb. A Corvus does not lower these three chances. The item replaces the strike and is spent even on failure.
 data Source boundary = Typed English wiki item records formerly mixed into Equipment, existing Memorial Album item evidence and their exact-name English client item records. The Korean historical table is preserved separately; not every native row has an established English identity.
 data General inventory catalog = artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.txt
 data Memorial Album acquisition = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
@@ -79,6 +79,7 @@ test BoostItem_should_keep_item_when_a_longer_equal_boost_is_running
 test ConsumableCatalog_should_leave_shipbuilding_out_when_battle_brochure_is_read
 test NavalItem_should_leave_melee_by_its_own_chance_when_enemy_has_corvus
 test NavalItem_should_ready_bell_when_used_in_melee
+test ConsumableCatalog_should_alter_clothes_when_layering_tools_are_read
 open Complete runtime effects, exact charge behavior and acquisition bindings before enabling items. Named text files and imported source fields are not implemented inventory actions.
 open Which item failures spend a charge or incur separate reuse delays?
 open Does Fatigue/Vigour +80 restore 80 of each? One Korean row gives 80 and 48.
