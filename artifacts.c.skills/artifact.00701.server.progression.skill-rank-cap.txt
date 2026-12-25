@@ -1,5 +1,5 @@
 title Skill rank cap
-status undone
+status processing
 depends server.progression.change-job, shared.catalog.profession-skills, server.progression.rank-training, server.progression.skill-refinement
 identity 00701 server.progression.skill-rank-cap
 term real rank cap = the highest trained rank a skill can reach for the current job
@@ -34,6 +34,8 @@ rule Sailing Era choice (designer decision): Alchemy keeps the Japanese maximum:
 rule Special Lab adds +1 Alchemy and Linguistics while the captain is aboard the ship that has it, at sea or docked. Manufacture Control adds +1 to the listed skills only in its town.
 rule Sailing Era choice: a temporary alchemy book or The Philosopher's Stone lasts 30 minutes; temporary consumable boosts of one skill do not stack, only the highest counts.
 rule Sailing Era choice: production gate rank equals shown rank plus 1 only while the matching skill is learned, shown rank is below 15, the captain is in a city, and a matching Meister is within 10 metres in the same land scene. The point is hidden, opens only the production gate, and never changes outcome margin, yield or proficiency. The 10 metre distance is a project selection.
+rule Sailing Era choice (owner 2026-12-25): Until professions exist, shown rank is real rank plus one bonus per worn item plus the highest temporary bonus, limited to 20. A temporary bonus never lifts the rank above the limit printed on its item, and never lowers it.
+rule Sailing Era choice (2026-12-25): A skill that is not learned stays at rank zero whatever the boosts. A battle uses the shown ranks at entry.
 data Per-skill maximum = each skill companion's "Japanese skill list" block, line Maximum real rank; expert jobs are on line Expert skill of jobs
 data Job caps = not favoured 10 | favoured 15 | expert 16 | expert or academic with skill maximum 17: 17
 data Shown rank limit = 20 | 21 when the epilogue for that skill is cleared
@@ -91,6 +93,10 @@ test SkillRankCap_should_add_1_sewing_when_crafting_in_town_with_manufacture_con
 test SkillRankCap_should_keep_shown_rank_10_when_apprentice_opens_gate_11
 test SkillRankCap_should_give_no_apprentice_point_when_shown_rank_is_15
 test SkillRankCap_should_deny_apprentice_point_when_meister_is_10_001_metres_away
+test SkillRankCap_should_use_highest_temporary_boost_when_two_are_active
+test SkillRankCap_should_stop_at_10_when_manual_is_limited_to_10
+test SkillRankCap_should_ignore_boost_when_it_has_expired
+test SkillRankCap_should_use_shown_rank_in_battle_when_brochure_is_active
 open Which job effects raise a skill to 17, and which skills does Boston Academic Association research cover? Opened resources.jp/wiki/Skill__List.txt. That file does not state either list.
 open What does cleared through the epilogue mean for each skill? Opened resources.jp/wiki/Skill__List.txt. That file does not state the meaning.
 open Did the English wiki count the expert +1 inside the 36 skill maxima that differ from the Japanese list? Opened resources.fandom/pages/New-to-Uncharted-Waters-Online.txt. That file does not state which count it used.

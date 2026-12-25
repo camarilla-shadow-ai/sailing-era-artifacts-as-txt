@@ -1,5 +1,5 @@
 title Game menus
-status undone
+status processing
 depends none
 identity 00820 client.ui.game-menus
 term command row = one English client command-table record with an id, a label, a place code, and a third integer
@@ -116,6 +116,21 @@ rule A land-screen command listed under Character, Ship/Fleet, Journal, Communit
 rule A shown command uses the English label from command text block 4. A game window class with no opened description is not given a button result.
 rule The guild-master menu offers Learn skill, Forget skill, Skill refinement, Change job, Grand naval battle information, and Voyager merit exchange. The five-request list stays on the quest mediator.
 rule Sailing Era choice: do not sell Strongbox access or Account Shared Storage access in a cash shop. Keep the storage behavior the English client text states.
+rule Sailing Era choice (owner 2026-12-25): At sea and in battle show the six pictured menu buttons at top right above the skill panel. Show the name on hover and a text alternative when the local preview sprites are absent.
+rule Sailing Era choice (owner 2026-12-25): Open a menu or page through a mock backend on a matching press and release. Mark mock page results as Preview. The preview changes no game state. Character opens Character Information, Skills, Equipment and Inventory. Ship/Fleet opens Ship Information and Ship Parts.
+rule Sailing Era choice: Fit the sailing heading beside the menu strip in both the window and screenshots.
+rule Sailing Era choice: Keep the target card clear of the gun deck when the menu strip moves skills down on a short screen.
+rule Sailing Era choice: Clicking an open menu again, its close control, outside it or pressing Escape dismisses it without activating the world beneath. Changing menus replaces the open panel.
+rule Sailing Era choice (owner 2026-12-25): With local character art available, Character Information and Equipment share a rotatable outfit preview. Browse bodies with their compatible parts, weapons, assembled characters, individual meshes, textures, portraits and equipment icons without reading or writing server inventory. Load selected art on demand. Open either page on the dressed model, keeping the outfit when returning from the sprite viewer.
+rule Sailing Era choice (owner 2026-12-25): Import every indexed item icon for local review outside the normal build. Group by category and preserve the source filenames, image bank, block, table, native ID and all artifact links. Keep unlinked records available. The Icon row browses the complete local index.
+rule Sailing Era choice (owner 2026-12-25): Include directly mapped skill, ship, tavern and pet icons from the extracted image banks. Keep unidentified groups separate for review. Retain native filenames and IDs.
+rule Sailing Era choice (owner 2026-12-25): Preview both pictured notifications in Inventory. Centre the message inside a dark framed panel sized to its text, with room for an optional item icon on the left. Use the item table and native ID to select the icon. The samples award no items or fame.
+rule Sailing Era choice (2026-12-25): When the client is connected, Inventory shows the captain's real stacks in a grid of ten columns, the used and total places, and the details of the stack under the pointer. Offline it keeps the mock preview.
+data Local notification frame = resources.uwo-extracted/groups/ui/0010/local/gm000000.bin/c5e448c65fba91c9bf17/atlas-022.png | sprites 1082 to 1090 in row order | visual match to supplied examples
+data Local icon groups = sa 0 skill | sc 1 ship | sc 5 tavern_menu | sc 13 pet | match English table IDs only
+data Notification examples = You have gained 18 Battle Fame. (Gained a bonus 20%!) | Obtained Gemstone Processing Kit | item 1504186
+data Sea preview command order = Character 2, Ship/Fleet 3, Journal 4, Record 328, Community 5, System 6
+data Local preview buttons = resources.uwo-extracted/groups/images/sg/383d33309ec463678b0a/ | first blocks 6, 9, 12, 684, 15, 18 | three states per button
 data Resource artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt = 489 command rows, 14 excluded framework names, 557 game window classes, and the 12 named menus
 ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/command.jsonl | English command table, text block 4, 489 rows
 ref [2] resources.uwo-decompiled/strings.tsv | strings that are C, then one or more letters or digits, then Window, Menu, or Dialog: 569 names, 12 framework, 557 game. CMenu and CDialog are framework and do not match that form
@@ -155,6 +170,22 @@ ref [35] resources.uwo-decompiled/c/00c01480.c | lines 14-27, animated rail deco
 ref [36] resources.uwo-decompiled/c/00c00af0.c | lines 36-79, skill panel loading and open states
 ref [37] resources.uwo-decompiled/c/00c00ec0.c | lines 12-24, release routes to panel command
 ref [38] resources.uwo-decompiled/c/00bfa200.c | lines 16-35, pressed and disabled state selection
+test NotificationPanel_should_fit_the_frame_to_text_when_no_picture_is_given
+test NotificationPanel_should_place_the_picture_beside_the_message_when_an_item_is_shown
+test GameMenus_should_preview_fame_and_the_correct_item_when_inventory_is_opened
+test ItemIcons_should_keep_each_original_file_and_id_when_browsing_items_across_banks
+test ItemIcons_should_keep_all_links_when_a_native_item_has_several_categories
+test CharacterPreview_should_share_the_outfit_when_switching_between_character_and_equipment
+test CharacterPreview_should_show_the_dressed_model_when_reopening_after_viewing_a_portrait
+test CharacterPreview_should_use_matching_parts_when_changing_body
+test CharacterPreview_should_browse_each_local_asset_when_changing_selection
+test CharacterPreview_should_draw_the_nearest_textured_surface_when_parts_overlap
+test GameMenus_should_show_six_commands_when_the_sea_interface_is_visible
+test GameMenus_should_request_the_selected_page_when_a_captain_or_ship_entry_is_clicked
+test GameMenus_should_dismiss_without_dispatch_when_the_pointer_leaves_or_the_menu_closes
+test GameMenus_should_keep_the_skill_grid_below_the_bar_when_in_melee
+test GameMenus_should_fit_the_sailing_heading_when_the_ship_name_reaches_the_menu
+test GameMenus_should_keep_the_target_above_the_gun_deck_when_the_window_is_short
 test GameMenus_should_open_the_skill_screen_when_x_or_f2_is_used
 test GameMenus_should_list_six_guild_master_choices_when_the_official_guild_page_is_cited
 test GameMenus_should_leave_a_window_class_unknown_when_no_opened_source_describes_it
@@ -166,6 +197,10 @@ test GameMenus_should_open_company_shared_storage_from_the_company_office_when_t
 test GameMenus_should_open_the_sea_chart_when_m_is_used
 test GameMenus_should_offer_employ_sailor_at_the_tavern_and_the_departure_point_when_the_bar_page_is_cited
 test GameMenus_should_open_map_investigations_from_the_journal_when_the_world_atlas_page_is_cited
+test InventoryPage_should_show_places_and_quantities_when_server_answers
+test InventoryPage_should_describe_stack_when_pointer_is_over_it
+test InventoryPage_should_say_so_when_inventory_is_empty_or_unreachable
+test GameMenus_should_ask_for_real_inventory_when_client_is_connected
 open What does each of the 557 game window classes do, and which menu opens it? Opened command.jsonl, strings.tsv, string-references.tsv, the four CCommandMenu functions, official chapters 01-003, 02-001, 03-002, 03-003, 06-002, and 09-003, resources.jp/wiki/Skill.txt, Library.txt, Bar.txt, TreasureHunt.txt, Company.txt, resources.fandom/pages/Player-Inventory-and-Storage.txt, Treasure-Hunt.txt, and Rare-Trade-Goods.txt, the English option_service and item tables, and the local images Screenshot_2026-06-12_155719.png, Screenshot_2026-10-19_173845.png, Hullmenu.jpg, and Shipmenu.jpg. Those sources do not name a parent for each class. The class-name reference rows are data pointers with a blank function address. The four images do not show a parent menu. Other fandom images named menu are tavern dishes or ship stat icons.
 open Which battle-menu buttons exist beyond the boarding screen? The official boarding page [14] and the ship popup [25] do not identify the complete button set or bind Battle commands 53 and 163 to a specific control.
 open Do the command place code and third integer name a parent menu? Opened the four CCommandMenu functions and the command table. They do not define either integer.

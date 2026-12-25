@@ -1,9 +1,12 @@
 title Personal loadout
-status undone
+status processing
 depends shared.catalog.personal-effects, server.progression.learn-skill
 identity 00404 server.equipment.personal-loadout
 fact Wearable expendables can change the character's appearance and have a finite durability. [1]
 rule Validate ownership, required skill and slot before replacing equipped gear. Keep its durability on the instance and recompute its active bonuses. Remove the effect and publish the new appearance when the item breaks.
+rule Sailing Era choice (owner 2026-12-25): An item goes only into its own slot. Equipping returns the old item to the inventory. Removing needs a free place, swapping does not.
+rule Sailing Era choice (owner 2026-12-25): Check court rank, disguise and skill rank where the item records them. Use shown rank for the skill gate. A gate whose captain value is not stored yet refuses the item and names that gate.
+rule Sailing Era choice (owner 2026-12-25): Add attack, defence, formality, disguise and skill bonuses of the worn items. An item at zero durability gives nothing.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Item__Expendables.txt / page.title=Item/Expendables, #w16e97cf
 data Resource artifacts.d.items-equipment/artifact.00404.server.equipment.personal-loadout.item-expendables-source-notes.txt = Japanese wiki / Item/Expendables
@@ -25,3 +28,13 @@ data Title touching this = Legendary Tycoon | artifacts.c.titles/artifact.00810.
 ref [1] artifacts.d.items-equipment/artifact.00404.server.equipment.personal-loadout.item-expendables-source-notes.txt | Japanese wiki / Item/Expendables / page.title=Item/Expendables, #w16e97cf
 test PersonalLoadout_should_remove_bonus_when_equipped_item_breaks
 test PersonalLoadout_should_preserve_old_slot_when_new_item_is_ineligible
+test PersonalLoadout_should_swap_items_when_slot_is_taken
+test PersonalLoadout_should_refuse_removal_when_inventory_is_full
+test PersonalLoadout_should_refuse_item_when_it_has_no_character_slot
+test PersonalLoadout_should_refuse_item_when_search_rank_is_13
+test PersonalLoadout_should_allow_item_when_search_rank_is_14
+test PersonalLoadout_should_name_court_rank_when_captain_has_none
+test PersonalLoadout_should_refuse_item_when_another_captain_owns_it
+test PersonalLoadout_should_sum_stats_when_two_items_are_worn
+test CharacterSheet_should_show_real_and_boosted_ranks_when_gear_is_worn
+test CharacterSheet_should_show_13_skill_places_when_captain_is_new

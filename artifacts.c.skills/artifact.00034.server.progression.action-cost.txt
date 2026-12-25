@@ -1,0 +1,19 @@
+title Action cost
+status done
+depends server.storage.command-receipt
+identity 00034 server.progression.action-cost
+rule Sailing Era choice (owner 2026-12-25): An action states its whole cost at once: vigor, item units or charges, and ship supplies (water, food, repair timber, ammunition). Check every part first, then debit all of them together. A cost that cannot be paid debits nothing and names the first missing part.
+rule Sailing Era choice (owner 2026-12-25): Remove an inventory stack when its last unit is spent. Remove an item with charges when its last charge is spent.
+rule Sailing Era choice (owner 2026-12-25): An active vigor saving lowers the vigor part before the check, rounding the remaining cost up. Production skills are excluded from the saving.
+rule Sailing Era choice (owner 2026-12-25): A battle pays from the counts it held at entry and saves the result when it ends. Every other action pays inside one stored command (00030).
+data Test result = 2026-12-25 ./command.e.tests.unit.run.sh --no-terminal passed 602/602
+test ActionCost_should_debit_every_part_when_all_are_affordable
+test ActionCost_should_debit_nothing_when_one_part_is_missing
+test ActionCost_should_accept_vigor_cost_when_vigor_equals_cost
+test ActionCost_should_refuse_vigor_cost_when_vigor_is_one_short
+test ActionCost_should_spend_ship_food_when_cost_names_food
+test ActionCost_should_remove_stack_when_last_unit_is_spent
+test ActionCost_should_keep_item_when_a_charge_remains
+test ActionCost_should_remove_item_when_last_charge_is_spent
+test ActionCost_should_halve_vigor_and_round_up_when_saving_is_active
+open Ducats join the cost when a wallet provider exists.

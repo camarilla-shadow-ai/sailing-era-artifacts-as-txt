@@ -1,5 +1,5 @@
 title Fit equipment
-status undone
+status processing
 depends server.ship.active-hull
 identity 00119 server.ship.fit-equipment
 fact Hull 14168 supports one side cannon fitting and zero bow cannon fittings. [1]
@@ -14,6 +14,8 @@ rule Every playable hull has one figurehead slot and one crest slot besides its 
 rule Sailing Era choice (proposed 2026-12-22, owner review): Count every mounted gun once against the refitted gun deck across all positions, with each side slot serving either beam on a shared reload.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Lock fittings at entry and disable a zero-durability fitting before deriving any battery, armour, sail or special effect.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use the second special equipment value in the ordered source fields for reviewed ram, Corvus or castle functions only, keeping reach separate from combat support.
+rule Sailing Era choice (owner 2026-12-25): A fitted part is an inventory item marked with the ship and its position. Its wear stays on the item.
+rule Sailing Era choice (2026-12-25): Until docking exists, fitting asks for no port. The caller must not offer it at sea.
 data Evidence 1 = resources.general/nojoy/ship.txt / ship.id=14168, ship_parts
 data Evidence 2 = resources.jp/wiki/ShipItem__Armor.txt / Extra Armouring overview: each -1 sailing speed lowers sail performance before FS upgrade or rebuild by 0.5%
 data Evidence 3 = https://maker.dolshipmaker.vip/ / planner calculation calcEquipSummary: sail cut = ceil(trunc(base sail x paneling sail multiplier) x summed speed / 200); captured 2026-12-01
@@ -39,4 +41,13 @@ test BattleFitting_should_refuse_swap_when_battle_is_active
 test BattleFitting_should_ignore_plate_when_durability_is_zero
 test BattleFitting_should_apply_plate_when_durability_is_one
 test BattleFitting_should_exclude_corvus_from_attack_when_only_reach_is_fitted
+test FitEquipment_should_keep_wear_when_part_is_fitted_and_returned
+test FitEquipment_should_refuse_part_when_another_captain_owns_it
+test FitEquipment_should_refuse_removal_when_inventory_is_full
+test FitEquipment_should_swap_when_inventory_is_full
+test FitEquipment_should_add_fore_and_aft_sail_when_spanker_is_fitted_at_stern
+test FitEquipment_should_refuse_sprit_when_position_is_stern
+test ShipSheet_should_list_free_and_used_slots_when_parts_are_fitted
+test ShipSheet_should_match_battle_armour_when_a_plate_is_broken
 open Did bow and stern count against the same gun deck and did opposite sides share reload in the US edition?
+open Which docks offer the fitting service, and what does a refit cost?

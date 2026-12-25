@@ -1,0 +1,39 @@
+title Captain inventory
+status done
+depends server.storage.command-receipt, server.ship.active-hull
+identity 00035 server.inventory.captain-inventory
+rule Sailing Era choice (owner 2026-12-25): A captain lists only items they own. An item of another captain is reported as not found.
+rule Sailing Era choice (owner 2026-12-25): A captain carries 50 stacks. The number is stored on the captain so a later questline can raise it. Equipped gear and parts fitted to a ship take no place.
+rule Sailing Era choice (owner 2026-12-25): A granted consumable joins an existing stack of the same item with the same expiry. Gear, ship parts and items with charges always take their own place.
+rule Sailing Era choice (owner 2026-12-25): Refuse a grant, split, unequip or unfit that needs a place when every place is taken, and change nothing.
+rule Sailing Era choice (owner 2026-12-25): Splitting moves part of a stack to a new place. The moved amount is at least one and less than the whole stack.
+rule Sailing Era choice (owner 2026-12-25): Discarding removes the named amount of an item that is neither equipped nor fitted.
+rule Sailing Era choice (owner 2026-12-25): An item is gone from the moment of its expiry. It is not listed and cannot be used.
+rule Sailing Era choice (owner 2026-12-25): Inventory, equipment and ship parts cannot be changed during a battle.
+rule Sailing Era choice (owner 2026-12-25): A ship part is an inventory item marked with its ship and slot. The item keeps its wear when it is fitted and returned.
+rule Sailing Era choice (2026-12-25): The owning client asks for its inventory page and receives only its own carried stacks with name, category, description, quantity, wear, charges and expiry, plus the place limit. Worn gear and fitted parts are left out. A captain who has not entered the sea is refused.
+data Test result = 2026-12-25 ./command.e.tests.unit.run.sh --no-terminal passed 638/638 and ./command.e.tests.endtoend.run.sh --no-terminal passed 7/7
+test CaptainInventory_should_list_nothing_when_captain_is_new
+test CaptainInventory_should_list_only_own_items_when_two_captains_own_items
+test CaptainInventory_should_refuse_discard_when_item_belongs_to_another_captain
+test CaptainInventory_should_join_stack_when_same_consumable_is_granted
+test CaptainInventory_should_take_a_place_each_when_two_cannons_are_granted
+test CaptainInventory_should_accept_fiftieth_stack_when_49_places_are_used
+test CaptainInventory_should_refuse_fifty_first_stack_when_50_places_are_used
+test CaptainInventory_should_join_stack_when_all_places_are_used
+test CaptainInventory_should_not_count_equipped_or_fitted_items_when_capacity_is_checked
+test CaptainInventory_should_split_stack_when_amount_is_smaller_than_stack
+test CaptainInventory_should_refuse_split_when_amount_equals_stack
+test CaptainInventory_should_reduce_stack_when_part_is_discarded
+test CaptainInventory_should_refuse_discard_when_item_is_equipped
+test CaptainInventory_should_hide_item_when_expiry_is_reached
+test CaptainInventory_should_refuse_change_when_battle_is_active
+test CaptainInventory_should_refill_demo_kit_without_duplicates_when_demo_is_prepared_again
+test CaptainInventory_should_name_carried_stacks_and_leave_worn_gear_out_when_page_is_read
+test InventoryWire_should_send_only_own_stacks_when_two_captains_ask
+test InventoryWire_should_refuse_when_captain_has_not_entered_the_sea
+test InventoryEndToEnd_should_return_same_stacks_when_captain_reconnects
+open What is the historical base capacity and the size of skill 559 Inventory Space Expansion?
+open What is the largest size of one stack? No source gives it, so consumable stacks have no limit yet.
+open Which quests raise the 50 places, and by how much?
+open Are the parts of a ship given to an aide tracked as items of the captain?

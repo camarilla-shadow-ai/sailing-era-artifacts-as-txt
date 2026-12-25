@@ -1,9 +1,10 @@
 title Command receipt
-status undone
+status processing
 depends server.session.authority, server.storage.unit-of-work
 identity 00030 server.storage.command-receipt
 rule Store each accepted mutating command ID, authenticated actor, input digest, result and new state revision in one PostgreSQL transaction. Repeating the same input returns its receipt. Reusing the ID with different input rejects it. Concurrent requests for the same command cannot both debit a wallet.
 rule Sailing Era choice receipts-v1: key a captain command by realm, captain and request ID. A different payload digest returns request_conflict. Two different requests that each spend 75 from a wallet of 100 allow one commit, and the wallet ends at 25. After the third serialization failure return temporarily_busy and claim no mutation. A crash after commit returns the stored receipt and does not spend again.
+rule Sailing Era choice (2026-12-25): Until realms and session authority exist, store an empty realm and connection generation 0. A refused command stores no receipt.
 data Specification readiness = draft
 data Publication scope = planned
 test CommandReceipt_should_commit_single_debit_when_identical_commands_race
@@ -11,3 +12,5 @@ test CommandReceipt_should_reject_changed_input_when_receipt_id_is_reused
 test CommandReceipt_should_preserve_old_state_when_receipt_write_fails
 test CommandReceipt_should_commit_one_spend_when_two_requests_spend_75_from_wallet_100
 test CommandReceipt_should_return_committed_result_when_connection_drops_after_commit
+test CommandReceipt_should_return_temporarily_busy_when_third_attempt_conflicts
+test CommandReceipt_should_commit_when_second_attempt_succeeds

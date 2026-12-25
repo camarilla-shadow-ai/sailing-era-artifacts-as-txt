@@ -1,5 +1,5 @@
 title Temporary impairment
-status undone
+status processing
 depends server.combat.naval-volley, server.combat.boarding-result
 identity 00458 server.combat.temporary-impairment
 fact Smoke lowers naval accuracy. Great confusion also weakens melee attack and defense and requires Leadership rank two or higher for the skill remedy. [1]
@@ -9,16 +9,24 @@ fact The English guide describes fire, confusion and ingress as mutually exclusi
 fact Storms force a combat end in the Japanese conditions list. [2]
 fact The historical ammunition summary reports chain criticals damaging sails or rudder and a stern chain critical potentially halving speed. [5]
 fact The same summary describes smoke lowering aim and potentially resetting one battery's load. [5]
+fact The Japanese conditions table lists Calming Flag, Leadership and natural resolution for confusion, but only Leadership rank two or higher for severe confusion. [2]
+fact The same table says rudder damage reduces maneuverability and sail damage reduces sailing speed, without numbers. [2]
 rule Resolve each shot or melee exchange against active conditions on its actor. A smoke-removing item clears smoke independently of confusion. Reject an under-ranked Leadership remedy for great confusion.
 rule Sailing Era choice: follow JP confusion multipliers for ordinary confusion at lock and EN timing for conditions added after lock.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Apply the same multipliers to great confusion, cancelling the advantage when both sides are confused.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use one slot for fire, ingress or confusion with the latest successful application replacing its predecessor, retaining smoke and rigging separately.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Refresh equal effects without stacking and prevent a weaker grade from replacing a stronger grade of the same condition.
-rule Sailing Era choice (proposed 2026-12-22, owner review): Expire smoke or confusion after 10 seconds and subtract 20 percentage points from hit chance for each.
+rule Sailing Era choice (proposed 2026-12-22, owner review): Expire smoke or ordinary confusion after 10 seconds and subtract 20 percentage points from hit chance for each.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Apply fire or ingress for ten one-second pulses of two hull each, doubled for major severity, and reduce drive by 25 percent and suppress Evasion while leaking.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Stop future pulses on cure, carry remaining timers through disengagement and prevent a second voyage tick from applying the same damage.
 rule Sailing Era choice: follow the Japanese skill gates for Leadership against great confusion and Fire Fighting against major fire, requiring rank two and accepting rank one for ordinary cases.
 rule Sailing Era choice (proposed 2026-12-22, owner review): On a server storm event terminate the ordinary fight as disengaged after already committed outcomes.
+rule Sailing Era choice (2026-12-25): A condition starts to count after it is applied, so confusion caused in a melee round works from the next round. Leadership and Fire Fighting cost 10 vigor each. Unpaid fire or leak damage is taken from the hull once at the end and leaves at least one durability.
+rule Sailing Era choice (owner 2026-12-25): A torn sail halves drive in battle and multiplies with the leak slowdown. It lasts until repaired.
+rule Sailing Era choice (owner 2026-12-25): A broken rudder turns the ship at 25 percent of its normal rate. It lasts until a Spare Rudder Wheel or a shipwright repairs it. The Repair skill restores hull durability only.
+rule Sailing Era choice (owner 2026-12-25, numbers proposed for review): Each Leadership use against great confusion cures with 5 percent at shown ranks 2 to 9, 10 percent at 10 to 15, 20 percent at 16 to 19 and 50 percent at 20. A failed try still costs 10 vigor. Ordinary confusion is always cured.
+rule Sailing Era choice (owner 2026-12-25, chosen from 10, 20 or 30): Great confusion ends by itself after 30 seconds.
+rule Sailing Era choice (owner 2026-12-25): A leaking ship is easier to hit. Add 20 percentage points to the hit chance of every shot against it.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #m9b571e5
 data Resource artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt = Japanese wiki / Unusual
@@ -43,4 +51,20 @@ test BattleCondition_should_halve_future_loss_when_major_fire_is_cured_after_fiv
 test BattleCondition_should_suppress_evasion_and_slow_when_flooded
 test BattleCondition_should_carry_unpaid_pulses_once_when_encounter_ends
 test BattleCondition_should_end_without_extra_loot_when_storm_begins
+test TemporaryImpairment_should_miss_a_roll_that_hits_unimpaired_when_attacker_is_smoked
+test BattleCondition_should_sail_slower_when_leaking
+test BattleCondition_should_clear_great_confusion_by_chance_when_leadership_rank_grows
+test BattleCondition_should_always_clear_ordinary_confusion_when_leadership_is_one
+test BattleCondition_should_last_three_times_longer_when_confusion_is_great
+test BattleCondition_should_halve_drive_when_sail_is_torn
+test BattleCondition_should_turn_at_a_quarter_when_rudder_is_broken
+test BattleCondition_should_restore_speed_and_turning_when_rigging_is_repaired
+test BattleCondition_should_be_hit_by_a_roll_that_misses_a_dry_ship_when_leaking
 open Which condition pairs exclude each other and what are their durations, damage, cargo losses and hit penalties across editions?
+open Shot side effects of 00124 wait until the client can show and cure conditions.
+open Should a torn sail slow the ship by 20 percent outside battle? Conditions exist only in battle so far.
+open Is there a delay between two Leadership tries? Only vigor limits them now.
+open Drainage Pump 2106 (00447) must stop ordinary and major leaks for 10 vigor with a 30 second recast, in melee too. It waits until a ship stores its installed skills.
+open Roaring Sea Mine 2123 (00447) makes a hit by Mine Laying 126 cause great confusion. Both wait for mine laying in battle and stored ship skills.
+open How much does refined Leadership add against great confusion? The owner remembers it, the Japanese skill list marks Leadership as not refinable.
+open Special Floating Mine 2122 (00447) makes a mine hit cause a major leak. It waits for mine laying and stored ship skills, like Roaring Sea Mine.

@@ -43,6 +43,7 @@ fact The player estimates deduct three hit percentage points per missing point o
 fact The equipment notes describe a stern chain critical halving speed and smoke clearing one gauge, unlike the project rule clearing all gauges. [16]
 fact In the graduation exam the target sits at the outer green sector. The feed shows two incoming hits of one hull damage each and an outgoing 126 damage critical in the same exchange. The footage does not establish the ships’ relative cannon ranges or armour. [17]
 fact In the 512 by 384 Ghost Fleet frame the port fan crosses the horizontal line through the player near x=210 and x=66 with the ship centred near x=257. The inner gap is about one quarter of the outer radius in this view. [18]
+fact The Japanese conditions table says ingress is more likely after powerful cannon fire or piercing skills. The ship skill Deck Destroyer 2043 causes major flooding on a double-shot critical. Watertight Bulkhead 2130 prevents 90 percent of leaks. [19][20][21]
 rule For a ready mounted battery, validate target, range, firing arc and ammunition in the encounter. Spend one configured salvo and start reload. Resolve server damage from its battery profile, including the target aspect. Refusal spends nothing.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Accept ready mounts in slot order against one visible afloat enemy in the same battle, measuring centre distance at execution and rejecting an intervening hull or land.
 rule Sailing Era choice: For players and NPCs add 00694 Ballistics to the printed range points then divide by three, rounding down to whole metres. Use this inclusive maximum for aiming, firing, damage fraction and NPC steering, and minimum 30 metres inclusive or zero with Accuracy.
@@ -80,6 +81,7 @@ rule Sailing Era choice (owner 2026-12-23): For both players and NPCs use the fi
 rule Sailing Era choice (owner 2026-12-23): Distant hits deal 3 to 10 percent of full damage without Evasion. Use 10 percent at 60 percent of range, 5 percent at 80 percent of range and 3 percent at maximum range. Interpolate linearly between these points. Evasion affects hit chance separately.
 rule Sailing Era choice: Apply the fitted shell speed penalty to player and NPC hit rolls before the chance clamp. A speed of ten or more gives no bonus.
 rule Sailing Era choice: Use the 00124 target bearing at discharge for oblique shots as well as shots from directly abeam. A later turn during the visual flight cannot change the result.
+rule Sailing Era choice (proposed 2026-12-25, owner review): Add an ordinary leak to the normal and double shot secondary draw. A major leak needs a double-shot critical with Deck Destroyer.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Bombardment.txt / page.title=Bombardment, #d3501669
 data Resource artifacts.l.combat/artifact.00124.server.combat.naval-volley.bombardment-source-notes.txt = Japanese wiki / Bombardment
@@ -104,6 +106,9 @@ ref [15] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-2
 ref [16] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 178-217 and resources.battle/uwo-battle-ring.pdf page 5, sources 1, 4, 6, 8, 14, 19 and 20
 ref [17] https://www.youtube.com/watch?v=8rtKoqK8Tak | New player guide graduation exam, approximately 1:51:07-1:51:11, firing sector, receipts and target panel viewed 2026-12-23
 ref [18] https://www.youtube.com/watch?v=IeOnbBu8fBo&t=74s | Ghost Fleet, player firing sectors at 1:14, viewed 2026-12-23
+ref [19] resources.jp/wiki/Unusual.txt | JP GVO wiki (snapshot 2026-11-26) Unusual, line 29, causes of water ingress
+ref [20] resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt | JP GVO wiki (snapshot 2026-11-26) Ship/FreeStyle/ShipSkill, line 136, Deck destroyer
+ref [21] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.naval-effects.txt | effect line 2130, Watertight Bulkhead
 test NavalVolley_should_damage_target_when_loaded_battery_has_clear_arc
 test NavalVolley_should_hold_every_battery_empty_when_battle_begins
 test NavalVolley_should_reject_shot_when_target_is_outside_arc

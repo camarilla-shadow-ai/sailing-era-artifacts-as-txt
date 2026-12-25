@@ -1,5 +1,5 @@
 title Layered clothes
-status undone
+status processing
 depends server.equipment.personal-loadout
 identity 00414 server.equipment.layered-clothes
 fact Layered clothing changes the look shown to others. Its durability does not decrease and formality and disguise use the higher corresponding value of the two pieces. [1]
@@ -11,3 +11,8 @@ ref [1] artifacts.d.items-equipment/artifact.00414.server.equipment.layered-clot
 ref [2] https://www.gamecity.ne.jp/dol/hangame/static/2nd_age/han_chapter2_2.htm | layering, formality and disguise
 test LayeredClothes_should_show_overlay_when_character_is_replicated
 test LayeredClothes_should_retain_base_attack_when_cosmetic_layer_is_equipped
+test LayeredClothes_should_use_higher_formality_and_disguise_when_overlay_is_set
+test LayeredClothes_should_spend_one_tool_when_overlay_is_set
+test LayeredClothes_should_spend_one_tool_when_overlay_is_removed
+test LayeredClothes_should_refuse_overlay_when_no_tool_is_owned
+open No US client item is identified as the Equipment Layering Tool. The rules run on a tool effect and no catalog item carries it yet.
