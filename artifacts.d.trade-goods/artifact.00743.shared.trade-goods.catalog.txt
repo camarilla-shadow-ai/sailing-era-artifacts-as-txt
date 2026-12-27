@@ -1,5 +1,5 @@
 title Trade goods catalog
-status undone
+status processing
 depends shared.catalog.market-stock, shared.catalog.skills
 identity 00743 shared.trade-goods.catalog
 term trade good = cargo bought, sold, crafted, gathered or procured and carried in the ship hold
@@ -40,6 +40,12 @@ rule An EN wiki page whose title differs from the client name joins the client g
 rule Sailing Era choice: record 1600575 is filed under Gold Nugget as a provisional sixth variant until its name is known.
 rule Sailing Era choice: the 14 goods with no route in any UWO source get a provisional route in their data Sailing Era route line; their category and trading skill stay as the client sets them (Medicine, Dyes, Fragrances, Seasonings, Foodstuffs), even where the icon shows a spice.
 rule Sailing Era choice: Sappanwood is obtained only by collection, following a player recollection; Market purchase stays not recorded until a source confirms it.
+rule Load one good per English name. Keep all client IDs, icons and confident provisional Nojoy matches. Report unmatched Nojoy records without adding them to the playable catalog.
+rule Keep a stable name code when no client ID exists. Seeding the same goods twice preserves the goods, categories and links.
+rule Keep Market purchase and Acquisition as recorded. Only an ordinary good with Market purchase yes is eligible for ordinary market stock. Keep provisional Sailing Era routes distinct from recorded routes.
+rule Use the cargo classes in resources.jp/wiki/Unusual.txt #p3864a2f for 00104 fire. Fire can burn Foodstuffs, Sundries, Medicine, Luxury Goods, Fibres, Fabrics, Fragrances and Spices.
+rule Record rats for Foodstuffs and Wining and Dining for Alcohol from the Mice and Wining and Dining rows of resources.jp/wiki/Unusual.txt. Leave unrecorded risks unknown.
+rule Resolve the four storage boosts of 00447 through the named trade categories and their trading skills.
 data Category 0 = Foodstuffs | Food Trading | artifacts.d.trade-goods.food/ | nanban artifacts.d.trade-goods.food.nanban/
 data Category 1 = Seasonings | Seasoning Trading | artifacts.d.trade-goods.seasoning/ | nanban artifacts.d.trade-goods.seasoning.nanban/
 data Category 2 = Alcohol | Alcohol Trading | artifacts.d.trade-goods.alcohol/ | nanban artifacts.d.trade-goods.alcohol.nanban/
@@ -94,6 +100,14 @@ test TradeGoodsCatalog_should_omit_market_purchase_route_when_market_purchase_is
 test TradeGoodsCatalog_should_merge_wiki_title_when_description_matches_client_record
 test TradeGoodsCatalog_should_offer_sappanwood_only_by_collection_when_sailing_era_route_is_loaded
 test TradeGoodsCatalog_should_keep_medicine_category_when_icon_is_shared_with_a_spice
+test TradeGoodsCatalog_should_exclude_unmatched_nojoy_ids_when_loading_goods
+test TradeGoodsCatalog_should_keep_a_stable_code_when_client_record_is_absent
+test TradeGoodsCatalog_should_preserve_goods_and_skill_links_when_seed_runs_twice
+test TradeGoodsCatalog_should_exclude_nanban_and_premium_goods_when_selecting_ordinary_stock
+test TradeGoodsCatalog_should_keep_provisional_routes_separate_when_no_source_records_a_route
+test TradeGoodsCatalog_should_burn_wheat_and_preserve_salt_when_a_ship_day_starts_on_fire
+test TradeGoodsCatalog_should_use_recorded_cargo_classes_when_checking_dangers
+test TradeGoodsCatalog_should_boost_the_category_skill_when_storage_qualifies
 open Is the Eastern Trade Merchant exchange the only route for the 20 Premium goods, or were some also given by events or rewards? JP wiki TradeItem/ByKind names only Xi'an.
 open 14 goods have no route in any local source and carry only provisional Sailing Era routes: Annatto, Sappanwood, Breadfruit, Nard Oil, Aconite, Bear Gall Bladders, Deer Antlers, Dragon Bone, Ephedra, Liquorice, Ox Gallstones, Rhubarb, Corn Oil, Sesame Oil. Were they ever obtainable in the Korean edition? In the US edition UWO-HQ found no city for 9 of them, the JP client has no name for 13 and 12 reuse an older icon: they look like records that were never released.
 open What are the GVDB tradeinfo fields value 5 to value 8 exactly? The buy and sell reading rests on the Beef comparison and the city pattern.
