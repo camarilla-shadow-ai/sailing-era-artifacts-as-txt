@@ -23,11 +23,13 @@ fact Fame from one investment is the number of shares plus the ducats divided by
 fact Several captains can reach a personal investment cap of 100G ducats in one port. [7]
 fact Some ports give a ticket or aide item for every 300,000 to 50,000,000 ducats invested instead of one recipe book. [7]
 fact An investment also trains Sociability. [6]
-rule Sailing Era choice (owner 2026-12-27): A captain invests a whole number of shares, one or more. The command carries the share count and the total the captain saw; the server computes the price and refuses a different total.
-rule Sailing Era choice (owner 2026-12-27): Every share in one deposit has the same price, taken from the captain's total in the port before the deposit. The next deposit uses the new total.
+rule Sailing Era choice (owner 2026-12-27): A captain invests a whole number of shares, one or more.
+rule Sailing Era choice (2026-12-27, pending owner review): The command carries the share count and the total the captain saw. The server computes the price and refuses a different total.
+rule Sailing Era choice (owner 2026-12-27): Every share in one deposit has the same price.
+rule Sailing Era choice (2026-12-27, pending owner review): Price the shares from the captain's total in the port before the deposit. The next deposit uses the new total.
 rule Before confirmation show the share price, the largest affordable share count, the captain's total and rank, the city development, and the next reward with the ducats still missing.
 rule Accept an investment only at a port of the captain's nation or allied to it, while the captain is docked there.
-rule Sailing Era choice (owner 2026-12-27): Formal Wear and Disguise Level are not required until their values per port are known.
+rule Sailing Era choice (2026-12-27, pending owner review): Formal Wear and Disguise Level are not required until their values per port are known.
 rule Grant fame of shares + INT(ducats / 10,000). Halve it when the captain's profession is not a merchant one, and halve it again when total fame before the deposit exceeds 20,000. Round down once, at the end.
 rule A repeating reward is granted once for each multiple of its amount that the captain's total crosses, so one large deposit can grant several.
 rule Report missing reward amounts and unmatched items separately on import. Never offer or grant a reward without a recorded amount and a matching active item.

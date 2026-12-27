@@ -1,5 +1,5 @@
 title Price fluctuation
-status undone
+status done
 depends server.trade.market-quote
 identity 00243 server.trade.price-fluctuation
 term Tick = one market fluctuation step at a port, about hourly
@@ -37,6 +37,17 @@ rule Sailing Era choice (friendly): natural anomalies happen with probability 1%
 rule An authored boom event holds one category at one port between its configured bounds during its scheduled hours, then hands the rate back to the normal tick. The prosperity hunt is owned by server.trade.prosperity-event.
 rule The Market Clerk line shows the port status of the category asked about, using the five UWO statuses with Sailing Era wording.
 rule Sailing Era choice: player reports are dated evidence for calibration; no single report sets a base price, a step or a cap.
+rule Derive reproducible independent draws from the world, port, good and UTC tick. Draw natural anomalies once per port and tick.
+rule Count committed volume once per port, category and UTC hour across captains. A replay contributes no volume.
+rule Resolve scheduled conditions only within their UTC window. Outside the window use the ordinary local rate.
+rule Create each published buy or selected sale at 100 percent, including rows loaded after startup. A good with both sides shares one rate.
+rule Settle each UTC hour once per world across restarts and competing servers. On catch-up apply at most the last 24 hourly steps in one transaction.
+rule Use the local rate at issue for buys, buybacks and selected sales. An ordinary tick preserves the quoted price until expiry under 00026. A scheduled boom or slump changes the affected quote version.
+rule ReadMarket shows the category status to all docked captains. Show the raw percent only with Accounts.
+rule At the same local rate a purchase followed by a local buyback cannot gain ducats, including fractional rates and configured boom ranges.
+rule The host settles markets on startup and on each UTC hour boundary.
+rule At the end of recovery respect the good's normal floor and return stable fish to 100 percent.
+rule Recovery respects the 60 percent minimum and the 145 percent ceiling outside Great Surge.
 data Evidence 1 = resources.jp/wiki/TradeItem.txt / page.title=TradeItem, #k6ceaea4
 data Player reports = 91 dated Ivyro player reports on 56 goods (2012-2023), block "Player reports (Ivyro comments)" in each goods file of artifacts.d.trade-goods*
 data Model check = rate cycle lantern 5% within 16-24 h (JP TradeItem) | mean cycle 18.2 h, peak mean 121%, peak max 130%, trough mean 75% | pass (simulator, seed 7)
@@ -46,6 +57,7 @@ data Model check = lantern floor 75% and turn-down about 120%, at most 145% (JP 
 data Model check = crash recovers to Welcome within about 4 hours (JP TradeItem) | 4 ticks to Welcome | pass (simulator, seed 7)
 data Model check = quantity discount about 3 x ln(q)% (JP TradeItem) | q=100 13.8%, q=786 20.0%, q=1000 20.0% | pass (simulator, seed 7)
 data Simulator = ../sailing-era-artifacts-as-txt.archieves/resources.tools/trade-step6b/simulate.py | one-off replay of the model rules; run from the repository root
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 1787/1787
 ref [1] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #k6ceaea4
 ref [2] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #k6ceaea4 (Market Rate Fluctuations and Status)
 ref [3] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #exchange (production location, gaining popularity message)
@@ -82,6 +94,29 @@ test PriceFluctuation_should_exceed_145_percent_only_when_great_surge_runs
 test PriceFluctuation_should_keep_rising_when_one_tick_of_the_drawn_rise_count_remains
 test PriceFluctuation_should_turn_up_at_60_percent_when_9_percent_gold_falls
 test PriceFluctuation_should_turn_up_at_90_percent_when_2_percent_tanegashima_falls
+test PriceFluctuation_should_repeat_independent_draws_when_world_port_good_and_hour_are_fixed
+test PriceFluctuation_should_stay_normal_when_4999_units_are_bought
+test PriceFluctuation_should_surge_once_when_captains_buy_5000_units
+test PriceFluctuation_should_reset_volume_when_the_utc_hour_changes
+test PriceFluctuation_should_count_settled_units_once_when_orders_replay
+test PriceFluctuation_should_draw_once_per_port_when_natural_anomalies_are_due
+test PriceFluctuation_should_spread_only_to_linked_peers_when_spread_is_configured
+test PriceFluctuation_should_restore_the_local_rate_when_a_scheduled_multiplier_expires
+test PriceFluctuation_should_start_published_buys_and_sales_at_100_when_market_opens
+test PriceFluctuation_should_start_later_sales_at_100_when_stock_changes_without_reseeding
+test PriceFluctuation_should_settle_once_per_world_when_two_servers_restart_in_the_same_hour
+test PriceFluctuation_should_apply_only_the_last_day_in_one_transaction_when_hours_were_missed
+test PriceFluctuation_should_replay_the_same_hours_when_commit_conflicts
+test PriceFluctuation_should_affect_only_linked_same_culture_markets_when_a_natural_crash_spreads
+test PriceFluctuation_should_keep_the_issued_price_when_an_ordinary_tick_precedes_settlement
+test PriceFluctuation_should_use_the_local_rate_when_quoting_a_destination_sale
+test PriceFluctuation_should_show_category_status_but_hide_rate_when_accounts_is_missing
+test PriceFluctuation_should_show_the_local_rate_when_accounts_is_learned
+test PriceFluctuation_should_prevent_same_port_profit_when_any_published_rate_applies
+test PriceFluctuation_should_move_at_the_next_utc_hour_when_server_starts_mid_hour
+test PriceFluctuation_should_restore_the_normal_floor_when_a_crash_ends_below_it
+test PriceFluctuation_should_recover_fished_fish_by_the_default_step_when_overstocked
+test PriceFluctuation_should_stop_at_60_when_gold_recovers_from_a_surge_at_the_floor
 open What quantity starts an artificial crash or surge in UWO, and how deep does a crash push the rate?
 open How often do natural anomalies happen, and how far do they spread?
 open What are the per-good steps beyond the five recorded (lanterns, Saori, Wuxu Porcelain, Huzhou Brushes, gold, Tanegashima)?

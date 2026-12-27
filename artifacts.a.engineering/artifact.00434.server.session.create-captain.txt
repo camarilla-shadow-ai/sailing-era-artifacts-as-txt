@@ -9,8 +9,9 @@ fact The guild master of the starting guild hands out ducats, a dagger, sail pai
 rule On first creation validate the chosen playable nation, name and starting profession. Create the captain, home port, initial wallet and starter hull from one reviewed start profile in a single transaction. Reconnect returns the same captain.
 rule Sailing Era choice (owner 2026-12-25): Until start profiles exist, a new captain starts with vigor 100 of 100, 5 crew, training and loyalty 80, fatigue 0 and no items.
 rule Sailing Era choice (owner 2026-12-25): Save the captain and the starter hull in one transaction.
-rule Sailing Era choice (owner 2026-12-27): A new captain starts with 5,000 ducats, docked in the capital of the chosen nation. A returning captain keeps their place.
-rule Sailing Era choice (owner 2026-12-27): The six basic nations and the starting jobs Adventure Learner, Trade Learner and Military Learner can be chosen.
+rule Sailing Era choice (owner 2026-12-27): A new captain starts with ducats, docked in the capital of the chosen nation. A returning captain keeps their place.
+rule Sailing Era choice (2026-12-27, pending owner review): The starting balance is 5,000 ducats.
+rule Sailing Era choice (2026-12-27, pending owner review): The six basic nations and the starting jobs Adventure Learner, Trade Learner and Military Learner can be chosen.
 rule Sailing Era choice: Reject a blank captain name and any nation outside the six basic nations, including the Ottoman Empire.
 rule Sailing Era choice: Start at level 1 in each career with Body Language rank 1 and an Explorer Barca. Keep the listed starting crew, vigor and supplies.
 rule Sailing Era choice: Create only for the signed-in account. Reject another creation and conflicting request IDs. A replay returns the original captain.
@@ -18,7 +19,7 @@ rule Sailing Era choice: Login or resume fills missing standing, place and walle
 rule Sailing Era choice: Login alone creates no captain. First EnterSea without a captain keeps the existing at-sea start for the current client and demo.
 rule Sailing Era choice: Charge ducats through ActionCost with all other costs in one transaction. Reject a negative charge or insufficient funds without spending anything.
 rule Sailing Era choice (owner 2026-12-27): Start an Explorer Barca with 15 water, 15 food, 5 repair timber and 10 ammunition, leaving eight of its 53 spaces free.
-rule Sailing Era choice (owner 2026-12-27): On upgrade, only for an overloaded starter Explorer Barca, lower free starter ammunition to at most 10 and timber to at most 5. Preserve bought cargo, food, water and all other ships.
+rule Sailing Era choice (2026-12-27, pending owner review): On upgrade, only for an overloaded starter Explorer Barca, lower free starter ammunition to at most 10 and timber to at most 5. Preserve bought cargo, food, water and all other ships.
 data Evidence 1 = resources.general/nojoy/nation.txt / nation.id=2061, is_basic,npc_nation,description
 data Test result = 2026-12-27 ./command.a.all.tests.run.sh --no-terminal passed 1006/1006
 ref [1] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.nations.txt | Nations (Nojoy / nation) / nation.id=2061, is_basic,npc_nation,description

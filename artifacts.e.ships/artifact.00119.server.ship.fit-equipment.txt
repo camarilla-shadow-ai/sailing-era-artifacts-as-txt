@@ -18,7 +18,8 @@ rule Sailing Era choice (owner 2026-12-25): A fitted part is an inventory item m
 rule ReadShip returns the connected captain's owned active hull, supplies, crew, performance, gun count and fitting places.
 rule Fit and Unfit use that hull and the captain's own part. Replaying an accepted request returns its stored result without changing the fitting again.
 rule A new Fit request without a recognizable slot or with an unknown direction returns WrongSlot. Changing the position on an accepted request returns RequestConflict.
-rule Sailing Era choice (owner 2026-12-27): Fit and Unfit require the connected captain to be docked. At sea refuse changes with NotAtDock and keep all fittings. Replays of accepted commands return their original receipts even after departure.
+rule Sailing Era choice (owner 2026-12-27): Fit and Unfit require the connected captain to be docked.
+rule Sailing Era choice (2026-12-27, pending owner review): At sea refuse changes with NotAtDock and keep all fittings. Replays of accepted commands return their original receipts even after departure.
 data Evidence 1 = resources.general/nojoy/ship.txt / ship.id=14168, ship_parts
 data Evidence 2 = resources.jp/wiki/ShipItem__Armor.txt / Extra Armouring overview: each -1 sailing speed lowers sail performance before FS upgrade or rebuild by 0.5%
 data Evidence 3 = https://maker.dolshipmaker.vip/ / planner calculation calcEquipSummary: sail cut = ceil(trunc(base sail x paneling sail multiplier) x summed speed / 200); captured 2026-12-01

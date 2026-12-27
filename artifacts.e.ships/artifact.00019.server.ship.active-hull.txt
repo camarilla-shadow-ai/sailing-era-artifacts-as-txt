@@ -7,8 +7,10 @@ fact English ship 48 is Explorer Barca. [2]
 rule Give a new captain one owned starter hull of the approved FS Explorer Barca type with those capacities and current durability 32. Provide Adventure level 1 at creation to meet its handling requirement in every starting profession. Persist the active hull instance separately from its catalog type. Restore the same instance on the next join.
 rule Validate transfer, activation, starter grants and restored hulls against FS eligibility. Preserve excluded pre-policy instances as inactive records. For an existing captain whose only usable starter was the standard Barca, offer the same free eligible starter once, preserve other property and stage excess fittings or cargo for retrieval before switching.
 rule Change only the connected captain's active and moored ship, only in port outside battle, to an owned eligible hull. Keep crew, supplies, wear and parts on each ship. Replay the stored result without switching again. Apply departure checks to the selected ship.
-rule Sailing Era choice (owner 2026-12-27): TransferCrew moves a positive number of sailors for free between two distinct ships owned by the connected captain, only in port outside battle. Reject unavailable sailors or insufficient cabin space without moving anyone.
-rule Sailing Era choice (owner 2026-12-27): Keep the remaining crew ratings and mix incoming training and loyalty by head count rounded down. Preserve total sailors and the active hull. Record both ship changes once and replay the receipt for the same request.
+rule Sailing Era choice (owner 2026-12-27): TransferCrew moves sailors for free between two ships owned by the connected captain, only in port and within cabin limits.
+rule Sailing Era choice (2026-12-27, pending owner review): Require a positive number of sailors, distinct ships and no battle. Reject unavailable sailors or insufficient cabin space without moving anyone.
+rule Sailing Era choice (owner 2026-12-27): Mix incoming training and loyalty by head count rounded down.
+rule Sailing Era choice (2026-12-27, pending owner review): Keep the remaining crew ratings. Preserve total sailors and the active hull. Record both ship changes once and replay the receipt for the same request.
 data Evidence 1 = resources.general/nojoy/ship.txt / ship.id=14168, capacity,base_performance,required_levels
 data Evidence 2 = ship.jsonl / English block 4, record 48
 data Evidence 3 = resources.fandom/pages/Explorer-Barca.txt / page.title=Explorer Barca, revision 108852
