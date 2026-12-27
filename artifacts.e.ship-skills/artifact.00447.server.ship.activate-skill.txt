@@ -62,6 +62,13 @@ rule Sailing Era choice: Watertight Bulkhead checks each incoming leak once befo
 rule Sailing Era choice: Secret Blast is an instant melee action against the current grapple partner with ammunition. Roll once on successful use and apply the catalog hull damage per enemy munition on success. A miss still costs vigor and starts recast.
 rule Sailing Era choice: Use 00123 for Repair and manual Surgery amounts. Keep one allied Repair Support and Medical Support contribution after sinking. Intensive Repair affects its own ship at the catalog sail setting.
 rule Sailing Era choice: If a Contact and support row lacks a required naval value, withhold the effect before taking vigor or rolling chance.
+rule Use the learned captain skills Navigation 41, Management Technique 83 and Arms 136 with the training, job and slot rules of 00332, 00701 and 00702. Management skill in job records is Management Technique 83.
+rule Keep Navigation points per kilometre, Arms base points and the gain per Management great success without a recipe in experience settings. An unset rate gives no points. Preserve configured values on seed and reject negative amounts.
+rule Sailing Era choice (D23): When creating the settings row, seed Navigation at 50 points per kilometre, Management without a recipe at 0 per great success and Arms at 200 base points. Keep existing settings, including zeroes. Migration 0037 cannot distinguish its initial zeroes from later owner choices.
+rule Count only improved hulls carrying an installed optional or dedicated skill. Arms requires an optional skill. Ignore removed and disabled fittings.
+rule Credit only the server distance since the previous port return, including sailing before reconnect. Settle it with the dock receipt even if no points are due.
+rule Count great successes under way once per production receipt. Count sunk enemy NPCs at battle settlement once, excluding captured ships. Use the base points for one sinking, plus half for the second and a quarter for each further sinking. Sum these shares before converting to whole points. Roll back training with a failed save.
+rule For a known recipe use the Management Technique formula in 00796 for each great success, recalculating from real rank after each advance. Triple the rounded points for an unstackable product. Store one receipt for the batch.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #op_skill
 data Evidence 2 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #tech_skill
@@ -196,6 +203,23 @@ test BattleShipSkill_should_damage_partner_once_when_secret_blast_roll_is_1000
 test BattleShipSkill_should_spend_vigor_without_damage_when_secret_blast_roll_is_1001
 test BattleShipSkill_should_apply_medical_support_once_when_two_allies_supply_it
 test BattleShipSkill_should_withhold_contact_effect_when_a_required_value_is_missing
+test TechnologyTraining_should_start_at_50_0_200_when_seed_creates_settings
+test TechnologyTraining_should_keep_zero_rates_when_settings_already_exist
+test TechnologyTraining_should_preserve_configured_gains_when_seed_runs_again
+test TechnologyTraining_should_reject_negative_gains_when_settings_change
+test TechnologyTraining_should_grant_nothing_when_gains_are_unset
+test TechnologyTraining_should_reach_job_caps_when_learned_technologies_train
+test TechnologyTraining_should_credit_only_great_successes_once_when_producing_under_way
+test TechnologyTraining_should_require_improvement_and_a_working_skill_when_training
+test TechnologyTraining_should_credit_only_new_distance_when_returning_after_reconnect_and_replay
+test TechnologyTraining_should_restore_distance_and_credit_once_when_dock_save_fails
+test TechnologyTraining_should_exclude_prior_distance_when_the_previous_return_gave_no_credit
+test TechnologyTraining_should_credit_sunk_npcs_once_when_battle_save_is_retried
+test TechnologyTraining_should_skip_arms_when_only_a_dedicated_skill_is_installed
+test TechnologyTraining_should_reduce_additional_gains_when_multiple_npcs_sink
+test TechnologyTraining_should_credit_recipe_rank_for_each_great_success_when_management_advances
+test TechnologyTraining_should_triple_management_after_rounding_when_the_product_is_unstackable
+test TechnologyTraining_should_combine_halves_and_quarters_when_four_npcs_sink
 open Which original-selection shipbuilding rank applies to Detonate Fire Ship, Evade Collision Attack, Monster Battle Armament and Ship Lights in Foggy Seas, now recorded as rank 1 without a source?
 open Does the JP edition differ from the US edition for Roaring Sea Mine, Improved Sea Mine, Secret Blast and Sail Sewing Skill, or is one source wrong?
 open Are the US Ivyro ranks for Deck Barrier and Lifeboat an error or a US edition change?
