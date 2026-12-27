@@ -1,12 +1,27 @@
 title Departure
-status undone
+status done
 depends shared.world.port-position, server.port.recruit-crew, server.port.provision-hold
 identity 00022 server.voyage.departure
 fact Korean hull 14168 requires two crew. [1]
 rule At the departure dock, require an active seaworthy hull, its minimum crew, food and water. On success set position to the port chart point and change location to at sea once. Report the first failing condition and keep the ship docked on refusal.
+rule Sailing Era choice: Protect departure port and start catalogs. Reject an invalid artifacts folder before opening any export output.
+rule Sailing Era choice: First EnterSea and CreateCaptain for the same account share one roster entry even when they overlap.
+rule Sailing Era choice: Resolve the dock chart point to the server chart's offshore water approach before entering the sea. Stay docked if no water approach exists.
+rule Sailing Era choice: Use only the signed-in captain's active hull. A repeated Depart request returns the original receipt without boarding again.
+rule Sailing Era choice: The development demo reset still places its captain at sea, including after a dock visit.
 data Evidence 1 = resources.general/nojoy/ship.txt / ship.id=14168, capacity
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal passed 738/738
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[1].txt | Ships (Nojoy / ship) / ship.id=14168, capacity
 test Departure_should_enter_sea_when_provisioned_with_two_crew
 test Departure_should_stay_docked_when_only_one_sailor_serves
 test Departure_should_stay_docked_when_water_is_empty
 test Departure_should_reject_departure_when_hull_is_disabled
+test StartCatalog_should_preserve_seed_when_artifacts_folder_is_invalid
+test CreateCaptain_should_share_one_captain_when_first_sea_entry_overlaps_creation
+test Departure_should_stay_docked_when_food_is_empty
+test Departure_should_refuse_foreign_hull_when_active_ship_belongs_to_another_captain
+test Departure_should_stay_docked_when_no_water_approach_exists
+test Departure_should_find_water_for_six_capitals_when_using_world_chart
+test Departure_should_not_board_again_when_request_replays_after_docking
+test Departure_should_require_a_dock_when_already_at_sea
+test Departure_should_start_demo_at_sea_when_resetting_a_docked_voyage

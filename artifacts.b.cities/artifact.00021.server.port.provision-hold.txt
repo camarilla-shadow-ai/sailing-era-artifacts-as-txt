@@ -1,13 +1,16 @@
 title Provision hold
-status undone
+status done
 depends server.ship.active-hull
 identity 00021 server.port.provision-hold
 fact Ports sell water, food, repair material and ammunition. The Japanese guide gives water a standard price of 8 and says supply prices vary by location. [1]
 fact The Japanese first-departure lecture introduces provisioning. [2]
 rule At the current dock quote integer ducats per unit. Confirming a supply order debits quoted total and reserves one cargo space per unit. Supplies and merchandise share capacity. Reject stale quotes, nonpositive amounts, insufficient money and an overfull hold before any transfer.
 rule Sailing Era default dock prices per unit are 8 ducats for water, 59 for food, 86 for repair timber and 162 for ammunition. Use these at every dock without a published local override.
+rule Sailing Era choice: Only the docked captain's active ship can be provisioned or staffed. Replaying a request cannot charge twice.
+rule Sailing Era choice: A captain can buy food and water at the capital, depart, appear at sea, dock and reconnect still docked. Refuse departure without food and orders beyond the wallet.
 data Evidence 1 = resources.jp/wiki/Port.txt / page.title=Port, #ne18b81e
 data Title touching this = Circumliner | artifacts.c.titles/artifact.00810.shared.catalog.titles.circumliner.txt
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal passed 757/757
 ref [1] artifacts.f.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt | Japanese wiki / Port / page.title=Port, #ne18b81e
 ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/6414.html | Order of the Prince, tutorial improvements, lecture example
 test ProvisionHold_should_fill_final_space_when_one_unit_fits
@@ -15,3 +18,8 @@ test ProvisionHold_should_reject_whole_order_when_cost_exceeds_balance
 test ProvisionHold_should_reject_stale_price_when_quote_changes
 test ProvisionHold_should_reject_order_when_amount_is_zero
 test ProvisionHold_should_preserve_hold_when_order_exceeds_capacity
+test ProvisionHold_should_charge_server_prices_when_buying_each_supply
+test ProvisionHold_should_charge_once_when_purchase_replays
+test ProvisionHold_should_refuse_dock_services_when_captain_is_at_sea
+test ProvisionHold_should_refuse_dock_services_when_active_hull_belongs_to_another_captain
+test DockEndToEnd_should_return_to_capital_when_provisioning_sailing_and_reconnecting

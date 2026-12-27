@@ -1,11 +1,21 @@
 title Recruit crew
-status undone
+status done
 depends server.ship.active-hull
 identity 00020 server.port.recruit-crew
 fact The Japanese port lists three grades of crew. A new recruit costs 50 ducats and starts with training 0 and loyalty 30. [1]
 rule At a dock, hire the requested positive number of sailors at the displayed grade and price. Debit the wallet and fill berths together. Reject the entire hire if money or berths run out.
+rule Sailing Era choice: Offer new recruits at 50 ducats each with training 0 and loyalty 30. Reject a changed price. Replaying an accepted hire does not add sailors or charge again.
+rule Sailing Era choice: Record the hired group's grade, size, training and loyalty in the hire receipt.
+rule Sailing Era choice: Show the recruit's training and loyalty beside the grade and price at the current dock.
 data Evidence 1 = resources.jp/wiki/Port.txt / page.title=Port, #ne18b81e
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal passed 757/757
 ref [1] artifacts.f.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt | Japanese wiki / Port / page.title=Port, #ne18b81e
 test RecruitCrew_should_add_two_recruits_when_two_berths_and_100_ducats_are_available
 test RecruitCrew_should_preserve_roster_when_six_sailors_would_occupy_five_berths
 test RecruitCrew_should_reject_hire_when_wallet_is_short
+test RecruitCrew_should_set_recruit_training_and_loyalty_when_filling_empty_ship
+test RecruitCrew_should_charge_once_when_hire_replays
+test RecruitCrew_should_refuse_hire_when_quantity_is_not_positive
+test RecruitCrew_should_refuse_hire_when_price_is_stale
+test RecruitCrew_should_record_recruit_terms_when_hiring_into_existing_crew
+test RecruitCrew_should_show_and_hire_the_quoted_grade_when_connected_at_dock
