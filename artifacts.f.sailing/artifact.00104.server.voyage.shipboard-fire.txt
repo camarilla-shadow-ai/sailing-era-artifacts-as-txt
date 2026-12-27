@@ -1,5 +1,5 @@
 title Shipboard fire
-status undone
+status done
 depends server.voyage.ship-day
 identity 00104 server.voyage.shipboard-fire
 fact Fire reduces durability and can burn certain cargo. The guide lists extinguishing sand as a remedy. [1]
@@ -8,9 +8,14 @@ fact The skill-remedy table requires Firefighting rank two for a major fire. [4]
 rule When the voyage event schedule raises fire, mark the ship burning. Each unresolved fire tick applies configured durability damage and consumes only eligible flammable cargo up to its remaining quantity. Using one sand during an ordinary fire clears it before the next damage tick. Reject use on a clear ship or with no sand.
 rule For a major fire accept skill extinguishing only at rank two or higher. Retain severity after a rejected rank-one attempt.
 rule For normal Sailing Era voyages use one recorded 1-in-200 roll per completed ship-day for a new ordinary fire on a clear, sailing hull. A continuing fire deals two durability per ship-day, four for a major fire. Burn ceil(0.20 times current quantity) of one susceptible cargo stack per tick, choosing the lowest eligible item ID. A major fire may also be raised by an explicit encounter or skill. Resolve an accepted extinguish action before damage due on the same tick.
+rule Keep voyage fire on the owned hull and show its severity in ReadShip. Pause it during battle and keep 00458 battle fire separate.
+rule Record the seeded roll with 00024 once across retries and restarts. Skip new fires while anchored. Use 00447 Fireproof Wall for ordinary cargo loss.
+rule UseItem takes one carried Fire Buckets for ordinary fire. UseSkill takes the learned Fire Fighting cost at shown rank and grants D24 use credit once on success.
+rule Mix the stored voyage identity and day into a reproducible seed. Different voyages on one hull and neighbouring days have independent chances of ordinary fire.
 data Evidence 1 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #m9b571e5 fire row
 data Evidence 2 = resources.fandom/pages/Disasters.txt / page.title=Disasters, revision 116348, #Fire
 data Evidence 4 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #qe6caf79
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 1558/1558
 ref [1] artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5 fire row
 ref [2] artifacts.o.visual-effects/artifact.00217.client.effects.voyage-feedback.disasters-source-notes.txt | English wiki / Disasters / page.title=Disasters, revision 116348, #Fire
 ref [3] https://w.atwiki.jp/wiki11_dol/pages/135.html | fire prevention, effects and exclusions
@@ -21,3 +26,21 @@ test ShipboardFire_should_stop_damage_when_sand_is_used
 test ShipboardFire_should_keep_fire_active_when_sand_is_missing
 test ShipboardFire_should_preserve_sand_when_ship_is_clear
 test ShipboardFire_should_reject_rank_one_skill_when_fire_is_major
+test ShipboardFire_should_start_ordinary_fire_when_roll_is_50
+test ShipboardFire_should_keep_hull_clear_when_roll_is_51
+test ShipboardFire_should_keep_one_roll_when_save_retries_and_server_restarts
+test ShipboardFire_should_skip_ignition_when_anchored
+test ShipboardFire_should_pause_voyage_fire_when_world_battle_intervenes
+test ShipboardFire_should_show_severity_when_reading_ship
+test ShipboardFire_should_limit_normal_loss_when_fireproof_wall_qualifies
+test ShipboardFire_should_preserve_sand_when_fire_is_major
+test ShipboardFire_should_charge_and_train_once_when_shown_rank_two_extinguishes_major_fire
+test ShipboardFire_should_preserve_ordinary_fire_when_vigor_is_short
+test ShipboardFire_should_clear_ordinary_fire_when_rank_one_is_learned
+test ShipboardFire_should_refuse_remedies_when_active_ship_is_foreign
+test ShipboardFire_should_preserve_remedies_when_docked
+test ShipboardFire_should_refuse_sand_when_outside_carried_inventory
+test ShipboardFire_should_preserve_vigor_when_fire_fighting_is_unlearned
+test ShipboardFire_should_draw_different_rolls_when_the_same_ship_starts_another_voyage
+test ShipboardFire_should_repeat_the_same_voyage_day_roll_when_the_server_restarts
+test ShipboardFire_should_ignite_about_once_in_200_days_when_many_ships_make_multiple_voyages
