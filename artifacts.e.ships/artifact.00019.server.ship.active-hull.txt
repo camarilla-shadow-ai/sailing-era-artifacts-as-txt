@@ -7,10 +7,12 @@ fact English ship 48 is Explorer Barca. [2]
 rule Give a new captain one owned starter hull of the approved FS Explorer Barca type with those capacities and current durability 32. Provide Adventure level 1 at creation to meet its handling requirement in every starting profession. Persist the active hull instance separately from its catalog type. Restore the same instance on the next join.
 rule Validate transfer, activation, starter grants and restored hulls against FS eligibility. Preserve excluded pre-policy instances as inactive records. For an existing captain whose only usable starter was the standard Barca, offer the same free eligible starter once, preserve other property and stage excess fittings or cargo for retrieval before switching.
 rule Change only the connected captain's active and moored ship, only in port outside battle, to an owned eligible hull. Keep crew, supplies, wear and parts on each ship. Replay the stored result without switching again. Apply departure checks to the selected ship.
+rule Sailing Era choice (owner 2026-12-27): TransferCrew moves a positive number of sailors for free between two distinct ships owned by the connected captain, only in port outside battle. Reject unavailable sailors or insufficient cabin space without moving anyone.
+rule Sailing Era choice (owner 2026-12-27): Keep the remaining crew ratings and mix incoming training and loyalty by head count rounded down. Preserve total sailors and the active hull. Record both ship changes once and replay the receipt for the same request.
 data Evidence 1 = resources.general/nojoy/ship.txt / ship.id=14168, capacity,base_performance,required_levels
 data Evidence 2 = ship.jsonl / English block 4, record 48
 data Evidence 3 = resources.fandom/pages/Explorer-Barca.txt / page.title=Explorer Barca, revision 108852
-data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~ActiveHull_should' && ./command.e.tests.endtoend.run.sh --no-terminal --filter 'Name=ActiveHullEndToEnd_should_restore_original_ship_when_delivered_ship_is_fitted_sailed_and_docked' passed 10/10
+data Test result = 2026-12-27 ./command.a.all.tests.run.sh --no-terminal passed 1006/1006
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[1].txt | Ships (Nojoy / ship) / ship.id=14168, capacity,base_performance,required_levels
 ref [2] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.english-client.txt | Ships (US client / ship) / English block 4, record 48
 ref [3] artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.txt | English wiki / Explorer Barca / page.title=Explorer Barca, revision 108852
@@ -24,3 +26,9 @@ test ActiveHull_should_check_new_crew_when_departing_after_switch
 test ActiveHullEndToEnd_should_restore_original_ship_when_delivered_ship_is_fitted_sailed_and_docked
 test ActiveHull_should_reject_an_excluded_starter_when_creating_a_captain
 test ActiveHull_should_leave_excluded_hull_inactive_when_restoring_in_port
+test TransferCrew_should_mix_crews_once_for_free_when_request_replays
+test TransferCrew_should_preserve_both_crews_when_either_ship_is_foreign
+test TransferCrew_should_refuse_when_at_sea_or_in_battle
+test TransferCrew_should_reject_when_quantity_is_invalid_or_ships_are_identical
+test TransferCrew_should_respect_refitted_cabins_when_filling_last_berth
+test TransferCrewEndToEnd_should_keep_both_crews_when_transfer_replays_after_reconnect

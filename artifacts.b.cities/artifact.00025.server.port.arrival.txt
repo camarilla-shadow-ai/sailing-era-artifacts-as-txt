@@ -9,11 +9,13 @@ rule Sailing Era choice: Use the live server position and a grant belonging to t
 rule Sailing Era choice: Remove a docked captain from sea traffic and steering. EnterSea and late course reports cannot move a docked captain.
 rule Sailing Era choice: A repeated Dock request returns its receipt without docking a second time.
 rule Sailing Era choice: Notify observers that a captain left the sea even when the captain docks before the next sea tick.
+rule Sailing Era choice (owner 2026-12-27): Seed one navigable approach per port with chart water, centred at the offshore departure point. Accept permitted arrivals up to and including 20 chart units away.
+rule Sailing Era choice (owner 2026-12-27): A new captain can buy food, depart, sail, dock at the capital and depart again with the starter Barca.
 data Evidence 1 = city.jsonl / English block 4, record 1
 data Evidence 2 = city.jsonl / English block 4, record 2
 data Specification readiness = draft
 data Publication scope = planned
-data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal passed 757/757
+data Test result = 2026-12-27 ./command.a.all.tests.run.sh --no-terminal passed 1006/1006
 ref [1] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.txt | Cities (US client / city) / English block 4, record 1
 ref [2] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.txt | Cities (US client / city) / English block 4, record 2
 test Arrival_should_dock_in_seville_when_inside_permitted_approach
@@ -26,3 +28,6 @@ test Arrival_should_keep_captain_out_of_sea_when_docked_client_tries_to_enter_or
 test Arrival_should_preserve_dock_position_when_old_course_arrives
 test Arrival_should_not_dock_again_when_request_replays_after_departure
 test Arrival_should_remove_ship_from_observers_when_docking_before_first_tick
+test Arrival_should_seed_one_water_approach_per_port_when_chart_is_loaded_and_reseeded
+test Arrival_should_accept_twenty_and_reject_beyond_when_measured_from_seeded_departure
+test ArrivalEndToEnd_should_depart_again_when_starter_barca_buys_food_sails_and_returns

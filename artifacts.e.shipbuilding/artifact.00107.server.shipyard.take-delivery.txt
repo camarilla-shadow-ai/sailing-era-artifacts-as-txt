@@ -6,8 +6,10 @@ fact The Japanese guide allows pickup at another yard after the required days at
 rule At a shipyard compare elapsed sea days since order to its stored duration. For the two-day order, one day leaves it pending. At two days create one owned hull, mark delivered and retain the receipt. Repeating collection returns that receipt. Dock time cannot mature an order.
 rule For every duration N, a stored order is pending while accumulated sea days minus its starting counter is below N. Collect at any published yard at or above N, creating one hull from the saved recipe. A full berth leaves the ready order claimable. Concurrent pickups return the same hull ID.
 rule Only the owning captain docked at a published yard can collect. Keep the active ship unchanged. Show the captain their saved orders, remaining days and delivered ship IDs. The complete purchase, order and collection flow is repeatable by request ID.
+rule Sailing Era choice (owner 2026-12-27): Limit each captain to five owned ships. Check on order and again on collection, independently of yard berth availability. Refuse without charging or consuming parts, keep ready orders claimable and preserve all existing ships even above the limit.
+rule Sailing Era choice (owner 2026-12-27): Upgrading a populated 0027 database through 0028 and seeding preserves ships, orders, fitted parts and receipts. Install the saved delivery terms and roll the first improvement once.
 data Evidence 1 = resources.jp/wiki/Ship__Shipbuilding.txt / page.title=Ship/Shipbuilding, #h56abb3c
-data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~TakeDelivery_should' && ./command.e.tests.endtoend.run.sh --no-terminal --filter 'Name=ShipyardEndToEnd_should_buy_order_and_collect_once_when_sea_days_pass' passed 7/7
+data Test result = 2026-12-27 ./command.a.all.tests.run.sh --no-terminal passed 1006/1006
 ref [1] artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-shipbuilding-source-notes.txt | Japanese wiki / Ship/Shipbuilding / page.title=Ship/Shipbuilding, #h56abb3c
 ref [2] artifacts.e.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt | Shipyard orders A-D, E-K, L-R and S-Z / all port_id, ship_id and structural_hull keys with order terms and provenance
 test TakeDelivery_should_leave_order_pending_when_one_of_two_days_elapsed
@@ -17,3 +19,7 @@ test TakeDelivery_should_deliver_once_when_two_yards_collect_the_same_ready_orde
 test TakeDelivery_should_keep_ready_order_when_berths_are_full
 test TakeDelivery_should_refuse_collection_when_away_or_not_the_owner
 test ShipyardEndToEnd_should_buy_order_and_collect_once_when_sea_days_pass
+test PlaceOrder_should_keep_money_and_parts_when_five_or_more_ships_are_owned
+test TakeDelivery_should_recheck_limit_when_fifth_ship_arrives_before_collection
+test TakeDelivery_should_deliver_fifth_ship_once_when_four_are_owned
+test DeliveryUpgrade_should_preserve_ships_orders_and_fittings_when_upgrading_from_0027_and_reseeding
