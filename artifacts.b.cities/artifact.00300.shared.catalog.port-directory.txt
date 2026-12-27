@@ -1,11 +1,13 @@
 title Cities and facilities
-status undone
+status done
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00300 shared.catalog.port-directory
 fact The US English client city table contains 229 records. [1]
 rule Return the verified entrances, reported actors and local facilities for a selected port. Keep field entrances separate from building services.
 rule Seville and Lisbon may both list a market. Looking up Seville must return only the Seville assignments.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule Sailing Era choice: Link the six basic nations to their capitals by native city and country IDs. Keep unmatched chart entries for review.
+rule Sailing Era choice: For East Asian ports, use the English culture area when both the guide port ID and US city name agree.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = city.jsonl / English block 4, city, all rows, native key at array offset 0, 229 records, native IDs 1 to 229
 data Evidence 2 = city_category.jsonl / English block 4, city_category, all rows, native key at array offset 0, 8 records, native IDs 1 to 8
@@ -51,6 +53,7 @@ data Part artifacts.b.cities/artifact.00300.shared.catalog.port-directory.suburb
 data Part artifacts.b.cities/artifact.00300.shared.catalog.port-directory.towns-and-coordinates.gvdb.txt = Town locations and coordinates (GVDB)  |  219 records  |  1 through 219
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Resource index artifacts.b.cities/artifact.00300.shared.catalog.port-directory.resource-index.txt = 233 named files in alphabetical order
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal passed 716/716
 ref [1] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.resource-index.txt | Cities (US client / city) / English block 4, city, all rows, native key at array offset 0, 229 records, native IDs 1 to 229
 ref [2] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.txt | City category (US client / city_category) / English block 4, city_category, all rows, native key at array offset 0, 8 records, native IDs 1 to 8
 ref [3] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.building.txt | Building (US client / building) / English block 4, building, all rows, native key at array offset 0, 170 records, native IDs 1 to 3002
@@ -61,3 +64,5 @@ ref [7] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.resource
 ref [8] artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.town-residents.nojoy.txt | Town residents (Nojoy / citynpc) / Korean Nojoy, citynpc, all rows, key=id, 214 records, native IDs 18870 to 3753059
 ref [9] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.towns-and-coordinates.gvdb.txt | Town locations and coordinates (GVDB) / CP932, ID 198, San Francisco, x and y
 test PortDirectory_should_return_local_facilities_when_two_ports_share_service_types
+test PortDirectory_should_resolve_six_capitals_when_nations_are_seeded
+test PortDirectory_should_use_verified_culture_when_a_translated_label_disagrees

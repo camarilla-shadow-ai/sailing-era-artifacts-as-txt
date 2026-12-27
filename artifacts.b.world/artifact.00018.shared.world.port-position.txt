@@ -1,5 +1,5 @@
 title Port position
-status undone
+status done
 depends server.storage.catalog-provider
 identity 00018 shared.world.port-position
 fact Seville and Lisbon are entries 0 and 1 in the same port coordinate bank, at (15903,3261) and (15793,3203). [1]
@@ -15,6 +15,7 @@ data Part artifacts.b.world/artifact.00018.shared.world.port-position.world-coor
 data Resource artifacts.b.world/artifact.00018.shared.world.port-position.town-lisbon-source-notes.txt = Japanese wiki / Town/Lisbon
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal passed 696/696
 ref [1] artifacts.b.world/artifact.00018.shared.world.port-position.txt | World coordinates (Research index / world/coordinates) / 0003/sm000001.bin, entries 0 and 1, x and y
 ref [2] artifacts.b.world/artifact.00018.shared.world.port-position.town-lisbon-source-notes.txt | Japanese wiki / Town/Lisbon / page.title=Town/Lisbon, #q3693fda
 test PortPosition_should_return_distinct_chart_points_when_two_ports_share_a_bank

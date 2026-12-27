@@ -1,11 +1,12 @@
 title Jobs and profession requirements
-status undone
+status processing
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00306 shared.catalog.profession-skills
 fact The US English client profession table contains 95 records. [1]
 rule Show the requirements for one profession, permit, title or skill from its own record and the linked nation. Preserve choices and cumulative prerequisites as distinct expressions.
 rule A missing fame requirement cannot become a numeric zero requirement; keep the source field unknown pending review.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule Sailing Era choice: Import jobs by US profession ID with their recorded career, levels, cost and linked skills. Only the three learner jobs are available at creation.
 data Catalog Skills = artifacts.c.skills/artifact.00694.shared.catalog.skills.txt | Named records now belong to this separate catalog
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Start here = Job requirements and favoured skills gives named levels, endorsements and costs. English skill costs, levels and effects gives requirements and behaviour. US client and Korean Nojoy records below retain edition-specific fields and IDs.
@@ -61,3 +62,4 @@ ref [9] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.c
 ref [10] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.port-entry-permits.nojoy.txt | Port entry permits (Nojoy / portpermit) / Korean Nojoy, portpermit, all rows, key=id, 26 records, native IDs 354399 to 354724
 ref [11] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.certificate.nojoy.txt | Job endorsements (Nojoy / certificate) / Korean Nojoy, certificate, all rows, key=id, 70 records, native IDs 1881 to 3376055
 test ProfessionSkills_should_retain_alternatives_when_permit_has_a_choice_of_quests
+test ProfessionSkills_should_keep_job_requirements_and_skills_when_importing_learners
