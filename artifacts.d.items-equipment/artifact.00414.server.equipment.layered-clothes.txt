@@ -4,6 +4,7 @@ depends server.equipment.personal-loadout
 identity 00414 server.equipment.layered-clothes
 fact Layered clothing changes the look shown to others. Its durability does not decrease and formality and disguise use the higher corresponding value of the two pieces. [1]
 rule Spend one alteration tool to set or remove an overlay. Publish the overlay model with the underlying combat bonuses and the higher formality and disguise. Charge combat wear only to the functional layer.
+rule SetOverlay and RemoveOverlay use the connected captain's item. Replaying an accepted request returns its stored result without spending another tool.
 data Alteration tool = item 1500646 Equipment Layering Tools | a box of sewing materials | artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.equipment-layering-tools.txt
 data Dye tool = item 1500052 Sewing Set | changes colour and material of clothes, not layers | artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.sewing-set.txt
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
@@ -17,3 +18,4 @@ test LayeredClothes_should_use_higher_formality_and_disguise_when_overlay_is_set
 test LayeredClothes_should_spend_one_tool_when_overlay_is_set
 test LayeredClothes_should_spend_one_tool_when_overlay_is_removed
 test LayeredClothes_should_refuse_overlay_when_no_tool_is_owned
+test OverlayWire_should_spend_one_tool_per_change_when_setting_and_removing_twice

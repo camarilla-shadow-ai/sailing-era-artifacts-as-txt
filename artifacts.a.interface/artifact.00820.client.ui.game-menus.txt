@@ -139,6 +139,9 @@ rule Sailing Era choice (owner 2026-12-25): Use Item has the pictured compact tr
 rule Sailing Era choice (owner 2026-12-25): In Use Item and Inventory give a usable item the button cursor and press sound, show the held state over the icon, and cancel on release outside.
 rule Sailing Era choice (2026-12-25): Move the pressed icon, count and outline two pixels right and down together without moving adjacent items or hit areas. Release outside cancels immediately. Keep a quick tap visible for at least 70 ms from press, then return to rest. Ignore further use during dismissal.
 rule Sailing Era choice (owner 2026-12-25): Centre Use Item in the viewport. Start with the first tile outlined in cyan. Hover shows details without changing selection. A double-click flashes the selected tile and dismisses the window. OK or Enter uses the focused item once. Back dismisses without spending. Never repeat a submitted use.
+rule Private sheet reads and possession commands use only the captain who entered the sea on the logged-in account. Changing accounts requires a new sea entry.
+rule Split and Discard act on the connected captain's stack and quantity. UseSkill invokes the captain's skill with its existing costs and refusals.
+rule Pass the client's request ID unchanged. Return the stored result for an identical accepted command even after later changes. Refuse different input as RequestConflict.
 data Local notification frame = resources.uwo-extracted/groups/ui/0010/local/gm000000.bin/c5e448c65fba91c9bf17/atlas-022.png | sprites 1082 to 1090 in row order | visual match to supplied examples
 data Local icon groups = sa 0 skill | sc 1 ship | sc 5 tavern_menu | sc 13 pet | match English table IDs only
 data Notification examples = You have gained 18 Battle Fame. (Gained a bonus 20%!) | Obtained Gemstone Processing Kit | item 1504186
@@ -251,6 +254,10 @@ test InventoryPage_should_show_places_and_quantities_when_server_answers
 test InventoryPage_should_describe_stack_when_pointer_is_over_it
 test InventoryPage_should_say_so_when_inventory_is_empty_or_unreachable
 test GameMenus_should_ask_for_real_inventory_when_client_is_connected
+test PossessionWire_should_require_new_sea_entry_when_connection_changes_account
+test InventoryWire_should_split_and_discard_once_when_stack_commands_are_retried
+test SkillWire_should_charge_repair_once_when_skill_request_is_retried
+test PossessionEndToEnd_should_return_stored_split_when_replayed_after_discard
 open What does each of the 557 game window classes do, and which menu opens it? Opened command.jsonl, strings.tsv, string-references.tsv, the four CCommandMenu functions, official chapters 01-003, 02-001, 03-002, 03-003, 06-002, and 09-003, resources.jp/wiki/Skill.txt, Library.txt, Bar.txt, TreasureHunt.txt, Company.txt, resources.fandom/pages/Player-Inventory-and-Storage.txt, Treasure-Hunt.txt, and Rare-Trade-Goods.txt, the English option_service and item tables, and the local images Screenshot_2026-06-12_155719.png, Screenshot_2026-10-19_173845.png, Hullmenu.jpg, and Shipmenu.jpg. Those sources do not name a parent for each class. The class-name reference rows are data pointers with a blank function address. The four images do not show a parent menu. Other fandom images named menu are tavern dishes or ship stat icons.
 open Which battle-menu buttons exist beyond the boarding screen? The official boarding page [14] and the ship popup [25] do not identify the complete button set or bind Battle commands 53 and 163 to a specific control.
 open Do the command place code and third integer name a parent menu? Opened the four CCommandMenu functions and the command table. They do not define either integer.
