@@ -1,13 +1,19 @@
 title Settle cargo
-status undone
+status done
 depends server.trade.market-quote, server.trade.purchase-skill-match, server.port.provision-hold, server.storage.unit-of-work, server.storage.command-receipt
 identity 00101 server.trade.settle-cargo
 fact Wheat and chickens have distinct trading classes in the Korean catalog. [1] [2]
 rule Settle a current local quote once per captain and order ID at that quote's exact quantity and integer unit price. Ordinary buys are limited by the captain's personal allowance, money and free hold space, not by a shared last-item counter. For sells require owned units. Move goods and ducats atomically. Reject the whole request on a stale quote, a changed quantity, an expired uncommitted quote or a failed bound. Return a committed receipt after expiry.
+rule Use the stored quote receipt for the connected captain and active hull. Recheck the dock, profile, listing, price and available balances inside the order transaction. Concurrent orders cannot spend the same units, hold space or ducats.
+rule Sailing Era choice (Claude, 2026-12-28, pending owner review): take the oldest lot first. Allocate its total acquisition cost in proportion to units sold. Store the balance on the remaining lot and proceeds less allocated cost as settlement profit.
+rule On a committed purchase credit the matching learned trading skill once under 00332. Selling gives no purchase proficiency and leaves consumption unchanged.
+rule Use D22 profit experience for a profitable sale. Truncate (profit + trade level + 1) / (trade level + 1) / 100, multiply by 2 from 10000 profit or 4 from 100000, then apply the career rule once. Specialty bonuses belong to 00418.
+rule Only the quote identifier and exact quantity select a settlement. Ignore client prices and ownership claims.
 data Evidence 1 = resources.general/nojoy/tradegoods.txt / tradegoods.id=2824, classification,category
 data Evidence 2 = resources.general/nojoy/tradegoods.txt / tradegoods.id=2613, classification,category
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 1718/1718
 ref [1] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / tradegoods.id=2824, classification,category
 ref [2] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / tradegoods.id=2613, classification,category
 test SettleCargo_should_debit_78_and_load_two_when_buying_two_wheat_at_39
@@ -16,3 +22,20 @@ test SettleCargo_should_preserve_wallet_and_cargo_when_allowance_is_exceeded
 test SettleCargo_should_reject_sale_when_units_are_missing
 test SettleCargo_should_return_first_receipt_when_order_is_retried
 test SettleCargo_should_reject_purchase_when_quote_has_expired
+test SettleCargo_should_reject_when_quote_belongs_to_another_captain_or_ship
+test SettleCargo_should_reject_when_captain_has_left_the_quoted_port
+test SettleCargo_should_reject_when_profile_listing_or_price_changes
+test SettleCargo_should_accept_when_one_millisecond_remains
+test SettleCargo_should_charge_once_when_orders_compete_for_the_same_money
+test SettleCargo_should_load_once_when_orders_compete_for_the_same_space
+test SettleCargo_should_consume_once_when_orders_compete_for_the_same_allowance
+test SettleCargo_should_restore_all_balances_when_receipt_write_fails
+test SettleCargo_should_split_oldest_lots_and_store_profit_when_part_of_a_good_is_sold
+test SettleCargo_should_preserve_allowance_when_goods_are_sold_back
+test SettleCargo_should_use_authored_prices_when_a_destination_adds_a_sale
+test SettleCargo_should_credit_only_matching_training_once_when_purchase_replays
+test SettleCargo_should_award_profit_experience_once_when_a_trade_sale_replays
+test SettleCargo_should_halve_profit_experience_when_job_is_outside_trade
+test SettleCargo_should_apply_profit_multipliers_when_thresholds_are_crossed
+test SettleCargo_should_credit_106_in_lisbon_when_two_seville_wheat_cost_78_over_the_hub
+test SettleCargo_should_use_connected_captain_and_server_price_when_client_supplies_other_values
