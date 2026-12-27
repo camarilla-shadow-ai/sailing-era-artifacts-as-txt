@@ -1,5 +1,5 @@
 title Decoration slot
-status undone
+status done
 depends server.ship.fit-equipment
 identity 00440 server.ship.decoration-slot
 fact The Colossus guide lists a mast flag and four hull-side positions. Decoration and ship type constrain mounting positions. [1]
@@ -7,7 +7,10 @@ rule Bind an owned cosmetic fitting to one compatible hull anchor. Publish the c
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 2 = resources.jp/wiki/ShipItem__Decoration.txt / page.title=ShipItem/Decoration, #m0eaaaa5
 data Resource artifacts.e.ships/artifact.00440.server.ship.decoration-slot.shipitem-decoration-source-notes.txt = Japanese wiki / ShipItem/Decoration
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~DecorationSlot_should' passed 4/4
 ref [1] https://www.gamecity.ne.jp/dol/topics_cms/update/11099.html | chapter 2, ship decorations, locations and mast-top exception
 ref [2] artifacts.e.ships/artifact.00440.server.ship.decoration-slot.shipitem-decoration-source-notes.txt | Japanese wiki / ShipItem/Decoration / page.title=ShipItem/Decoration, #m0eaaaa5
 test DecorationSlot_should_show_lantern_when_mounted_on_eligible_rear_side
 test DecorationSlot_should_preserve_performance_when_decoration_is_applied
+test DecorationSlot_should_reject_incompatible_anchors_when_item_or_hull_lacks_the_position
+test DecorationSlot_should_hide_mast_decoration_when_the_hull_has_no_flag

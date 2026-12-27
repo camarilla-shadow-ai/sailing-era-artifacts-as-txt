@@ -63,7 +63,7 @@ data |FSShip10= General Small Hull/St. Petersburg/1/Cedar Paneling/168,000/120,0
 data }}type=Light
 data Category:AdventureShips
 data End = English wiki / Caravel
-data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~PlaceOrder_should|Name~YardFixture_should' passed 20/20
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~PlaceOrder_should|Name~YardFixture_should' passed 21/21
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[1].txt | Ships (Nojoy / ship) / ship.id=14168, build_info,special_build_cities
 ref [2] artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-shipbuilding-source-notes.txt | Japanese wiki / Ship/Shipbuilding / page.title=Ship/Shipbuilding, #h56abb3c
 ref [3] artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-freestyle-source-notes.txt | Japanese wiki / Ship/FreeStyle / page.title=Ship/FreeStyle, #y200cc23
@@ -94,3 +94,4 @@ test PlaceOrder_should_reject_standard_mode_and_incompatible_or_cash_parts_when_
 test PlaceOrder_should_withhold_quote_when_facility_rank_is_unpublished
 test PlaceOrder_should_reject_unpriced_material_when_confirming_the_listed_panel
 test YardFixture_should_refuse_grants_when_outside_development
+test PlaceOrder_should_count_completed_captain_days_when_ships_change_before_pickup

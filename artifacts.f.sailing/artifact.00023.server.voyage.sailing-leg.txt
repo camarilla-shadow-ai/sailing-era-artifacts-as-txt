@@ -1,5 +1,5 @@
 title Sailing leg
-status undone
+status done
 depends server.voyage.departure
 identity 00023 server.voyage.sailing-leg
 fact The rig guide compares a square rig's greater speed in a tailwind with its poorer performance in a headwind. [1]
@@ -8,8 +8,11 @@ rule In normal play use the shared Sailing Era speed calculation from the resolv
 data Evidence 1 = sail_rig.jsonl / English block 4, record 1
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~SailingLeg_should' passed 6/6
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Sail rig (US client / sail_rig) / English block 4, record 1
 test SailingLeg_should_travel_farther_when_square_rig_has_tailwind
 test SailingLeg_should_drift_with_current_when_sailing_across_stream
 test SailingLeg_should_hold_position_when_at_anchor
 test SailingLeg_should_stay_on_water_when_step_crosses_coast
+test SailingLeg_should_reject_a_fixed_step_when_land_separates_water_positions
+test SailingLeg_should_use_fitted_performance_when_the_selected_ship_departs

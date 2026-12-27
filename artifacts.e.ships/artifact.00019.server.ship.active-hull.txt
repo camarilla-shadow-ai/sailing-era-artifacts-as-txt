@@ -1,17 +1,26 @@
 title Active hull
-status undone
+status done
 depends server.session.authority, server.storage.catalog-provider
 identity 00019 server.ship.active-hull
 fact Korean Explorer Barca has five berths, two required sailors, two gunports, 53 cargo and 32 durability. [1]
 fact English ship 48 is Explorer Barca. [2]
 rule Give a new captain one owned starter hull of the approved FS Explorer Barca type with those capacities and current durability 32. Provide Adventure level 1 at creation to meet its handling requirement in every starting profession. Persist the active hull instance separately from its catalog type. Restore the same instance on the next join.
 rule Validate transfer, activation, starter grants and restored hulls against FS eligibility. Preserve excluded pre-policy instances as inactive records. For an existing captain whose only usable starter was the standard Barca, offer the same free eligible starter once, preserve other property and stage excess fittings or cargo for retrieval before switching.
+rule Change only the connected captain's active and moored ship, only in port outside battle, to an owned eligible hull. Keep crew, supplies, wear and parts on each ship. Replay the stored result without switching again. Apply departure checks to the selected ship.
 data Evidence 1 = resources.general/nojoy/ship.txt / ship.id=14168, capacity,base_performance,required_levels
 data Evidence 2 = ship.jsonl / English block 4, record 48
 data Evidence 3 = resources.fandom/pages/Explorer-Barca.txt / page.title=Explorer Barca, revision 108852
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~ActiveHull_should' && ./command.e.tests.endtoend.run.sh --no-terminal --filter 'Name=ActiveHullEndToEnd_should_restore_original_ship_when_delivered_ship_is_fitted_sailed_and_docked' passed 10/10
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[1].txt | Ships (Nojoy / ship) / ship.id=14168, capacity,base_performance,required_levels
 ref [2] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.english-client.txt | Ships (US client / ship) / English block 4, record 48
 ref [3] artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.txt | English wiki / Explorer Barca / page.title=Explorer Barca, revision 108852
 test ActiveHull_should_assign_one_hull_when_captain_is_new
 test ActiveHull_should_restore_same_instance_when_captain_rejoins
 test ActiveHull_should_replace_ineligible_starter_once_when_existing_captain_has_no_eligible_hull
+test ActiveHull_should_preserve_both_ships_when_switching_in_port_and_replaying
+test ActiveHull_should_refuse_foreign_and_ineligible_ships_when_docked
+test ActiveHull_should_refuse_changes_when_at_sea_or_in_battle
+test ActiveHull_should_check_new_crew_when_departing_after_switch
+test ActiveHullEndToEnd_should_restore_original_ship_when_delivered_ship_is_fitted_sailed_and_docked
+test ActiveHull_should_reject_an_excluded_starter_when_creating_a_captain
+test ActiveHull_should_leave_excluded_hull_inactive_when_restoring_in_port
