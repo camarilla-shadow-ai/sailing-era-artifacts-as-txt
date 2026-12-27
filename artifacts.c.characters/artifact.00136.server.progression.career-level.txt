@@ -12,12 +12,15 @@ rule A server action with an authored award grants full experience in the curren
 rule Add the grant to that career's progress. While the next requirement is met, subtract it and raise the level once. Keep the remainder below the cap.
 rule Sailing Era choice: Stop at level 60 until career releases exist. Do not advance a capped career or lower an existing level.
 rule Save levels and progress together in the awarding command. Return each career's progress on the private character sheet.
+rule Sailing Era choice: Seed one settings row once with 15 battle experience per enemy level, default enemy level 10 and 20 adventure experience per completed sea day.
+rule Sailing Era choice: The migrator shows or changes the three nonnegative settings. Each award uses current stored settings without a server restart.
+rule Sailing Era choice: A captain without a current job earns no experience. Complete the battle settlement or sea day anyway.
 data Experience from level n-1 to n for n from 1 to 50 = n*n*10
 data Experience from level n-1 to n for n from 51 to 75 = n*n*(n-31)
 data Experience from level n-1 to n for n from 76 to 80 = n*n*(n-21)
 data Experience from level n-1 to n for n from 81 to 90 = n*n*(n-11)
 data Experience from level n-1 to n for n from 91 to 97 = n*n*(n-1)
-data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal passed 1019/1019
+data Test result = 2026-12-27 ./command.a.all.tests.run.sh --no-terminal passed 1225/1225
 ref [1] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/920e413c7d411b61.txt | JP wiki Status, 2026-11-26, line 8, character section #o6a937e7, level and experience rows 0 to 1 through 96 to 97
 test CareerLevel_should_match_the_table_when_target_level_reaches_a_band_edge
 test CareerLevel_should_start_with_zero_progress_when_captain_is_created
@@ -28,6 +31,9 @@ test CareerLevel_should_round_half_down_when_job_career_differs
 test CareerLevel_should_stop_at_sixty_when_release_is_missing
 test CareerLevel_should_keep_existing_level_when_already_above_cap
 test CareerLevel_should_show_saved_progress_once_when_awarding_command_replays
+test ExperienceSettings_should_keep_owner_values_when_seed_runs_again
+test ExperienceSettings_should_show_new_values_when_migrator_changes_settings
+test ExperienceSettings_should_refuse_changes_when_any_value_is_negative
 open How should experience earned at the cap be handled after a release?
 open What experience does a captain without a current profession receive?
 open What amounts should sailing distance, profitable sales and battle victories grant?

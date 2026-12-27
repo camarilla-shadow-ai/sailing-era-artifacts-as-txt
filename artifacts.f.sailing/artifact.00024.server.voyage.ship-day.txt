@@ -10,12 +10,14 @@ rule Sailing Era choice time-v1: host downtime pauses simulation and restores th
 rule Save the active owned ship's voyage and supplies with one receipt per completed day. Save partial time on docking, disconnect and orderly shutdown. Start missing voyage clocks at sea.
 rule The server batches due captains outside the sea tick. Retrying or overlapping a save cannot charge the same day twice. A failed captain does not block another.
 rule Show the connected captain's voyage days and partial sea ticks with the ship's supplies. Pause upkeep in the demo and battle test stacks.
+rule Sailing Era choice: Apply 00136 once per completed ship day at the stored adventure rate in the same transaction as the day receipt, including on docking.
+rule Sailing Era choice: Preserve both experience and ducats when a captain command overlaps the day writer. Reconnect shows saved progress on the private sheet.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Port.txt / page.title=Port, #ne18b81e
 data Resource artifacts.f.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt = Japanese wiki / Port
 data Specification readiness = draft
 data Publication scope = planned
-data Test result = 2026-12-27 ./command.a.all.tests.run.sh --no-terminal passed 796/796
+data Test result = 2026-12-27 ./command.a.all.tests.run.sh --no-terminal passed 1225/1225
 ref [1] artifacts.f.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt | Japanese wiki / Port / page.title=Port, #ne18b81e
 test ShipDay_should_consume_rations_once_when_day_boundary_is_crossed
 test ShipDay_should_increase_fatigue_when_water_cannot_cover_crew
@@ -42,4 +44,9 @@ test ShipDay_should_retry_a_rolled_back_disconnect_when_no_captains_remain_onlin
 test ShipDay_should_stop_offline_time_when_a_late_sea_update_follows_logout
 test ShipDay_should_pause_upkeep_when_demo_is_running
 test ShipDayEndToEnd_should_keep_partial_day_and_supplies_when_server_restarts
+test ShipDay_should_award_adventure_once_per_day_when_saves_overlap
+test ShipDay_should_keep_upkeep_without_experience_when_job_is_missing
+test ShipDay_should_preserve_experience_and_ducats_when_command_overlaps_day_writer
+test ShipDay_should_keep_level_gain_when_docking_completes_day
+test ShipDayEndToEnd_should_keep_one_stored_adventure_award_when_captain_reconnects
 open Did UWO accrue a voyage day while the ship was anchored? Opened resources.jp/wiki/Port.txt. That file does not state an answer.

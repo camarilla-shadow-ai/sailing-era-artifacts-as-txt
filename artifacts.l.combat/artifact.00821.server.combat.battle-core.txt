@@ -61,6 +61,9 @@ rule Sailing Era choice: Accept a learned sustained skill on or off request only
 rule Sailing Era choice: Show the five learned sustained naval skills from 00694 with rank, cost, remaining seconds, availability, battle level and current and maximum vigor. Keep Gunnery passive. Evasion, Ballistics, Accuracy and Reloading cost 20 vigor each. Penetration costs 25.
 rule Sailing Era choice: Share the three sustained slots from 00702 and a one second action delay. Only activation spends vigor. Cancel or expire each effect independently after 60 plus 10 times rank seconds. Do not renew it.
 rule Sailing Era choice (owner 2026-12-23): Carry the same sea reef field into combat for the player, NPC flagship and every escort. Test the bow and centre during movement and sliding with the same hull clearance.
+rule Sailing Era choice: Import the leading whole level from each fleet's NPC combat level beside the source text. Ignore numbers in notes and use the stored default when no level is given.
+rule Sailing Era choice: Only victory in an ordinary NPC battle awards battle experience once, in the settlement transaction. Multiply the defeated fleet's level by the stored rate and apply 00136.
+rule Sailing Era choice: Serialize settlement with the captain's day writer so both career awards survive.
 data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 560/560
 ref [1] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, opening fleet and defeat description, accessed 2026-12-22
 ref [2] https://kamurai.fan.coocan.jp/gunjin.htm | JP beginner maritime guide, accessed 2026-12-22, attacking NPC ships after naval training, Engage button and national relations
@@ -150,6 +153,13 @@ test BattleCore_should_restore_the_base_range_without_resetting_load_when_ballis
 test BattleCore_should_offer_only_learned_sustained_naval_skills_when_the_demo_engages
 test BattleCore_should_charge_vigor_and_limit_three_active_skills_when_the_captain_uses_the_menu
 test BattleCore_should_cancel_or_expire_skills_and_release_the_slot_when_their_effect_ends
+test BattleCore_should_store_only_the_leading_level_when_fleet_text_contains_other_numbers
+test BattleCore_should_award_fleet_level_experience_once_when_victory_is_settled_twice
+test BattleCore_should_use_current_default_when_won_fleet_has_no_level
+test BattleCore_should_award_nothing_when_outcome_is_not_victory
+test BattleCore_should_settle_without_experience_when_winner_has_no_job
+test BattleCore_should_preserve_both_awards_when_settlement_overlaps_day_writer
+test BattleCore_should_roll_back_experience_when_settlement_fails
 open What were the ordinary NPC engagement distances, ring origin, radius, join window, boundary policy, tick and timeout in UWO?
 open Which player fixture, skill ranks and stores should the Lisbon demo use and should a demo reset replenish them?
 open Which flagship outcomes, simultaneous losses and reconnect rules applied outside special events?
