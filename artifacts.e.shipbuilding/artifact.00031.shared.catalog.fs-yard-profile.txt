@@ -1,5 +1,5 @@
 title Shipyards by port
-status undone
+status done
 depends shared.catalog.era-eligibility
 identity 00031 shared.catalog.fs-yard-profile
 rule Key the FS new-build list by reviewed ship variant, town, structural hull and material. Use the Research / fs-shipyards-by-port data section of this artifact for the edition-specific port, ship, hull, build conditions and source locator. Load Japanese FS new-build sections for all 15 size and use pages. Resolve repeated cells from the preceding row in the same section. Keep ordinary yard sales, enhancement-only examples, orders for paid deeds, and archived player improvement logs separate. Distinguish the 1842 dated annex examples from new-build recipes.
@@ -12,6 +12,8 @@ rule Read historical values directly where documented. Treat Korean ship-wide re
 rule At any open yard the supplier sells one unit of each listed part for its integer ducat price. Allow repeat purchases with earned currency, no investment gate and adequate inventory space. A part purchase debits and adds inventory once under one receipt. Published craft and local workshop routes are additional acquisition choices.
 rule A new company harbour opens its basic yard at facility rank one and offers ordinary orders immediately. The published minimum yard rank and builder nation apply to special commissions. Allow travel and visiting builders wherever the offer says any nation. Show the exact facility or nation restriction before quoting.
 rule A build whose hull is a reward-only FS part (artifact 00304: Special Large 2-decked Hull, Custom Large 2 decked Row Boat and the national Reinforced Hulls) needs the player to hand in one such hull with the order. The yard never sells it, so shipwreck, Ganador and event players keep a market for it. This covers 20 build offers for 13 ships: Applet, Atlantica II, Golden Hind, Golden Hind II, Gran Fluyt, Ingermanland, La Belle II, Neapolitan Galleass II, Norske Love, Ottoman Galleass, Ottoman Galleass II, Prins Willem II, Razee Frigate and San Felipe II. Decided 2026-12-01.
+rule Only the docked captain can read the yard and buy parts. Replaying a purchase returns its receipt. Refuse unknown or changed prices, unavailable parts and full inventory without charging.
+rule Import all companion files before writing. Report counts and each exclusion. List incomplete orders with a reason and withhold the quote when price, rank, gates or sea days are unknown.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Start here = City directory lists the ships at every port. The alphabetical Shipyard orders sections give each hull, kit, commission, sea days and local requirements. Use artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt to search from a ship to its ports.
 data Evidence 1 = fs-ship-inventory.tsv / all four edition selections and the two worked hulls
@@ -93,6 +95,7 @@ data Ship lookup = artifacts.e.ships/artifact.00302.shared.catalog.ship-register
 data Supply lookup = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.txt gives purchase prices, size restrictions and part effects.
 data Resource index artifacts.e.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.resource-index.txt = 353 named files in alphabetical order
 data Crafting ingredient and product routes = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~FsYardProfile_should' passed 12/12
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Fs ship inventory (Research / fs-ship-inventory) / all four edition selections and the two worked hulls
 ref [2] artifacts.e.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.small-adventure-ships.japanese-wiki.txt | Japanese wiki / Ship/FreeStyle/AdventureS / page.title=Ship/FreeStyle/AdventureS, #qdcfee63
 ref [3] artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.txt | English wiki / Explorer Barca / page.title=Explorer Barca, revision 108852
@@ -116,3 +119,9 @@ test FsYardProfile_should_hide_paid_variant_when_only_its_improvement_recipe_mat
 test FsYardProfile_should_find_xebec_in_muscat_when_searching_by_ship
 test FsYardProfile_should_offer_three_starters_when_new_port_has_no_contributions
 test FsYardProfile_should_reject_order_without_debit_when_reward_only_hull_is_not_in_inventory
+test FsYardProfile_should_charge_once_when_a_supplier_purchase_replays
+test FsYardProfile_should_leave_wallet_unchanged_when_part_is_unavailable_or_inventory_is_full
+test FsYardProfile_should_refuse_service_when_captain_is_not_docked_at_a_yard
+test FsYardProfile_should_withhold_quote_when_terms_are_unknown
+test FsYardProfile_should_validate_inputs_before_writing_when_importing_all_yard_files
+test FsYardProfile_should_keep_native_acquisition_routes_separate_when_quoting_the_two_worked_hulls

@@ -1,5 +1,5 @@
 title Place order
-status undone
+status done
 depends server.port.arrival, server.storage.unit-of-work, shared.catalog.fs-yard-profile
 identity 00106 server.shipyard.place-order
 fact Nojoy hull 14168 lists two days and a rank-one build with hull 8756 at London and Amsterdam. [1]
@@ -11,6 +11,9 @@ rule The historical FS guide permits eligible new builds and improvements up to 
 rule For each FS route with both thresholds, compare the ordering captain's lifetime investment at this port (ducats) and the port's published shared development (points) independently. Use the same eligibility check for listings and order confirmation. Use both published numerical gates and preserve the historical or project basis in the order inspection. The Lisbon Caravel requires 120,000 personal ducats and 20,000 development points.
 rule Freeze the selected row version and terms when taking the order. Check funds and inventory atomically. Confirming a stale preview requires a new quote. Replaying a committed request returns the existing order even after the catalog changes.
 rule Offer the listed panel as included. A compatible alternate panel requires one owned panel and its replacement rank. Multiply the listed commission by the new material price percent divided by the listed material price percent. With volume V and base volume B, capacity multiplier is 1 + abs(V - B) / B. Keep unrounded factors until the final ducat floor. Require minimum yard rank and builder nation at confirmation.
+rule Require the connected captain at a published yard. Check actual riding levels and personal Shipbuilding rank. Confirm one open order per captain and serialize competing requests. Do not grant skills or levels.
+rule Derive opening yard rank from the published opening offer until a port state supplies it. Without that rank or the material price, withhold the quote and reject confirmation without charging.
+rule The test fixture that supplies a builder and funds is available only in Development on a fresh test database.
 data Evidence 1 = resources.general/nojoy/ship.txt / ship.id=14168, build_info,special_build_cities
 data Evidence 2 = resources.jp/wiki/Ship__Shipbuilding.txt / page.title=Ship/Shipbuilding, #h56abb3c
 data Evidence 3 = resources.jp/wiki/Ship__FreeStyle.txt / page.title=Ship/FreeStyle, #y200cc23
@@ -60,6 +63,7 @@ data |FSShip10= General Small Hull/St. Petersburg/1/Cedar Paneling/168,000/120,0
 data }}type=Light
 data Category:AdventureShips
 data End = English wiki / Caravel
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~PlaceOrder_should|Name~YardFixture_should' passed 20/20
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[1].txt | Ships (Nojoy / ship) / ship.id=14168, build_info,special_build_cities
 ref [2] artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-shipbuilding-source-notes.txt | Japanese wiki / Ship/Shipbuilding / page.title=Ship/Shipbuilding, #h56abb3c
 ref [3] artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-freestyle-source-notes.txt | Japanese wiki / Ship/FreeStyle / page.title=Ship/FreeStyle, #y200cc23
@@ -78,3 +82,15 @@ test PlaceOrder_should_require_hull_sail_and_gunport_when_placing_fs_order
 test PlaceOrder_should_apply_first_improvement_once_when_fs_hull_is_delivered
 test PlaceOrder_should_withhold_lisbon_caravel_when_development_is_19999_and_personal_investment_is_met
 test PlaceOrder_should_open_lisbon_caravel_when_city_and_personal_thresholds_are_met
+test PlaceOrder_should_reject_order_when_captain_is_away_or_below_riding_levels
+test PlaceOrder_should_refuse_stale_quote_and_replay_frozen_terms_when_catalog_changes
+test PlaceOrder_should_spend_once_when_two_orders_compete
+test PlaceOrder_should_preserve_parts_when_ducats_are_short
+test PlaceOrder_should_require_personal_investment_when_shared_development_is_met
+test PlaceOrder_should_allow_only_five_marginal_ranks_when_builder_has_personal_skill
+test PlaceOrder_should_require_yard_rank_and_nation_when_confirming_a_restricted_build
+test PlaceOrder_should_consume_alternate_panel_and_floor_final_fee_when_volume_changes
+test PlaceOrder_should_reject_standard_mode_and_incompatible_or_cash_parts_when_confirming
+test PlaceOrder_should_withhold_quote_when_facility_rank_is_unpublished
+test PlaceOrder_should_reject_unpriced_material_when_confirming_the_listed_panel
+test YardFixture_should_refuse_grants_when_outside_development
