@@ -54,6 +54,14 @@ rule Sailing Era choice: Store reviewed naval effects and their numeric values f
 rule Sailing Era choice: Snapshot installed skills and shown technology ranks on the connected captain's active ship at battle entry. Keep NPC fleets without ship skills.
 rule Sailing Era choice: Refuse unknown, withheld, uninstalled and under-ranked skills without cost. Repeat the same battle skill request with the same result and show the running effect and remaining vigor.
 rule Sailing Era choice: Apply the Movement and damage rows of the naval lookup to their named triggers. Keep Rapid Maneuver withheld pending rank review.
+rule Sailing Era choice: Apply the reviewed Contact and support effects at their named triggers. Withhold Evade Collision Attack pending rank review.
+rule Sailing Era choice: Pre-emptive Attack requires a crew free of confusion at boarding. Apply initiative and strength for the opening round only. Special Sterncastle affects only the opposing stern support.
+rule Sailing Era choice: Attack Prevention Net modifies ordinary retreat after Corvus. Keep item withdrawal separate. Apply the training rooms only to learned ranks up to the shown rank cap.
+rule Sailing Era choice: Multiply Melee Battle Ship Refit with the other applicable modifiers before truncating melee casualties or cannon damage.
+rule Sailing Era choice: Watertight Bulkhead checks each incoming leak once before replacing the current condition, including Deck Destroyer and melee items. Drainage Pump clears either grade on its own ship, including while grappled. Refuse a dry ship without spending.
+rule Sailing Era choice: Secret Blast is an instant melee action against the current grapple partner with ammunition. Roll once on successful use and apply the catalog hull damage per enemy munition on success. A miss still costs vigor and starts recast.
+rule Sailing Era choice: Use 00123 for Repair and manual Surgery amounts. Keep one allied Repair Support and Medical Support contribution after sinking. Intensive Repair affects its own ship at the catalog sail setting.
+rule Sailing Era choice: If a Contact and support row lacks a required naval value, withhold the effect before taking vigor or rolling chance.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #op_skill
 data Evidence 2 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #tech_skill
@@ -175,6 +183,19 @@ test BattleShipSkill_should_preserve_catalog_factors_when_grades_grant_refits
 test BattleShipSkill_should_lose_twenty_one_crew_when_gunboat_refit_receives_twenty_losses
 test BattleShipSkill_should_preserve_fitted_sails_when_armoured_refit_reduces_base_sails
 test BattleShipSkill_should_withhold_handling_when_the_catalog_lacks_its_rank_or_effect
+test BattleShipSkill_should_use_normal_initiative_when_preemptive_crew_starts_confused
+test BattleShipSkill_should_boost_ordinary_retreat_after_corvus_when_net_is_installed
+test BattleShipSkill_should_raise_only_learned_ranks_when_training_rooms_are_installed
+test BattleShipSkill_should_apply_both_melee_factors_when_refits_meet
+test BattleShipSkill_should_increase_cannon_loss_when_melee_refit_is_installed
+test BattleShipSkill_should_prevent_melee_item_leak_when_bulkhead_succeeds
+test BattleShipSkill_should_refuse_pump_without_cost_when_hull_is_dry
+test BattleShipSkill_should_keep_recast_and_vigor_when_pump_request_repeats
+test BattleShipSkill_should_preserve_vigor_when_secret_blast_lacks_a_loaded_grapple_target
+test BattleShipSkill_should_damage_partner_once_when_secret_blast_roll_is_1000
+test BattleShipSkill_should_spend_vigor_without_damage_when_secret_blast_roll_is_1001
+test BattleShipSkill_should_apply_medical_support_once_when_two_allies_supply_it
+test BattleShipSkill_should_withhold_contact_effect_when_a_required_value_is_missing
 open Which original-selection shipbuilding rank applies to Detonate Fire Ship, Evade Collision Attack, Monster Battle Armament and Ship Lights in Foggy Seas, now recorded as rank 1 without a source?
 open Does the JP edition differ from the US edition for Roaring Sea Mine, Improved Sea Mine, Secret Blast and Sail Sewing Skill, or is one source wrong?
 open Are the US Ivyro ranks for Deck Barrier and Lifeboat an error or a US edition change?
