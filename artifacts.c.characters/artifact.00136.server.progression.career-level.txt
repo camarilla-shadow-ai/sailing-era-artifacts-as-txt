@@ -1,0 +1,33 @@
+title Career levels and experience
+status done
+depends none
+identity 00136 server.progression.career-level
+term target level = the level reached by paying one experience requirement
+term progress = unspent experience toward the next level in one career
+fact The Status table lists individual and cumulative requirements for levels 1 through 97. The step from 1 to 2 costs 40. [1]
+fact The Status page halves gains outside the current job's career and requires releases for advancement beyond 60. [1]
+rule Sailing Era choice: Use the individual requirements below for target levels 1 through 97.
+rule Sailing Era choice: Start each career at level 1 with zero progress. Preserve existing levels and read missing progress as zero.
+rule A server action with an authored award grants full experience in the current job's career and half rounded down in another career.
+rule Add the grant to that career's progress. While the next requirement is met, subtract it and raise the level once. Keep the remainder below the cap.
+rule Sailing Era choice: Stop at level 60 until career releases exist. Do not advance a capped career or lower an existing level.
+rule Save levels and progress together in the awarding command. Return each career's progress on the private character sheet.
+data Experience from level n-1 to n for n from 1 to 50 = n*n*10
+data Experience from level n-1 to n for n from 51 to 75 = n*n*(n-31)
+data Experience from level n-1 to n for n from 76 to 80 = n*n*(n-21)
+data Experience from level n-1 to n for n from 81 to 90 = n*n*(n-11)
+data Experience from level n-1 to n for n from 91 to 97 = n*n*(n-1)
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal passed 1019/1019
+ref [1] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/920e413c7d411b61.txt | JP wiki Status, 2026-11-26, line 8, character section #o6a937e7, level and experience rows 0 to 1 through 96 to 97
+test CareerLevel_should_match_the_table_when_target_level_reaches_a_band_edge
+test CareerLevel_should_start_with_zero_progress_when_captain_is_created
+test CareerLevel_should_keep_level_one_when_one_point_short
+test CareerLevel_should_reach_level_two_when_progress_reaches_forty
+test CareerLevel_should_keep_remainder_when_one_grant_raises_several_levels
+test CareerLevel_should_round_half_down_when_job_career_differs
+test CareerLevel_should_stop_at_sixty_when_release_is_missing
+test CareerLevel_should_keep_existing_level_when_already_above_cap
+test CareerLevel_should_show_saved_progress_once_when_awarding_command_replays
+open How should experience earned at the cap be handled after a release?
+open What experience does a captain without a current profession receive?
+open What amounts should sailing distance, profitable sales and battle victories grant?

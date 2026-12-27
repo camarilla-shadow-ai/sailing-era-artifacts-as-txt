@@ -1,6 +1,6 @@
 title Change job and job change quests
-status undone
-depends server.world.facility-entry
+status processing
+depends server.world.facility-entry, server.progression.career-level
 identity 00145 server.progression.change-job
 term job card = the letter, permit or certificate that a guildmaster accepts to set a new job
 term job change quest = a quest, school lecture or NPC endorsement whose reward is a job card
@@ -12,6 +12,10 @@ rule At the guild validate required levels, letter and fee. On confirmation debi
 rule Accept a job card only at a guildmaster of the card's profession; a guild card lets the captain choose one listed base job; a specific card offers only its listed job or jobs.
 rule Grant a job card from a job change quest only on report; a captain may hold several cards, and each card is consumed by exactly one job change.
 rule Sailing Era choice: job change quests are authored per profession from the 130 Korean records and the school lectures; NPC endorsements stay a second route so no job depends on one fleet's spawn.
+rule Sailing Era choice: Use the listed card mappings only. Show the current guild's choices for carried cards. Check each career minimum and the total level before charging. Refuse an unknown price.
+rule Sailing Era choice: Use the signed-in captain and docked port. Save job, card, fee and receipt atomically. Replaying an accepted request returns the stored result without spending again, even after reconnecting.
+rule Sailing Era choice: Record the old and new job with the receipt. An old captain with no profession has no previous job.
+rule Sailing Era choice: Only a development fixture can prepare levels, funds and job cards for the reconnect test.
 data Evidence 1 = resources.general/nojoy/job.txt / job.id=2458, reference_letter,cost,preferred_skills,requirements
 data Source index artifacts.j.quests-job/artifact.00145.server.progression.change-job.source-index.txt = 130 Korean job change quests with bulk part locators
 data Resource artifacts.j.quests-job/artifact.00145.server.progression.change-job.job-cards.txt = 21 job cards with the jobs they open, and the NPC fleets that exchange them
@@ -28,5 +32,20 @@ test ChangeJob_should_refuse_card_when_guildmaster_profession_differs
 test ChangeJob_should_offer_only_listed_jobs_when_card_is_specific
 test ChangeJob_should_consume_one_card_when_two_cards_are_held
 test ChangeJob_should_grant_card_when_job_change_quest_is_reported
+test ChangeJob_should_refuse_when_career_level_is_one_short
+test ChangeJob_should_refuse_when_total_level_is_one_short
+test ChangeJob_should_accept_when_all_level_minima_are_met
+test ChangeJob_should_keep_card_when_fee_is_one_ducat_short
+test ChangeJob_should_refuse_when_fee_is_unknown
+test ChangeJob_should_refuse_when_card_belongs_to_another_captain
+test ChangeJob_should_refuse_when_captain_is_at_sea
+test ChangeJob_should_roll_back_when_receipt_write_fails
+test ChangeJob_should_record_no_previous_job_when_old_captain_has_none
+test ChangeJob_should_refuse_when_card_opens_a_different_job
+test ChangeJob_should_refuse_when_request_id_is_reused_for_another_job
+test ChangeJobFixture_should_refuse_grants_when_outside_development
+test ChangeJob_should_offer_listed_base_jobs_when_guild_card_is_held
+test ChangeJob_should_link_specific_jobs_when_card_capitalization_differs
+test ChangeJobEndToEnd_should_keep_job_fee_and_one_fewer_card_when_reconnecting
 open Which jobs does each of the 130 Korean job change quests unlock? The category is known; the target job per record is not yet mapped.
 open What fee and level gates apply per advanced job in the EN edition? Only the Korean job table is cited.
