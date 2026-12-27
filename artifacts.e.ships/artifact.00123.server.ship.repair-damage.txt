@@ -1,5 +1,5 @@
 title Repair damage
-status processing
+status done
 depends server.port.provision-hold
 identity 00123 server.ship.repair-damage
 fact The port lists repair timber as a supply for restoring hull durability. [1]
@@ -16,7 +16,12 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Restore min(overboa
 rule Sailing Era choice (proposed 2026-12-22, owner review): Require the caster free of melee, allow a grappled beneficiary, exclude disabled or departed targets and spend nothing when all targets are full or the action is blocked.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Apply each qualifying support once, multiplying Repair by 1.5 for Repair Support and by 2 for own Intensive Repair at zero sails, and Surgery by 1.5 for Medical Support, flooring before caps.
 rule Sailing Era choice (owner 2026-12-25): Outside battle Repair costs one timber and 10 vigor and needs the learned skill.
+rule Sailing Era choice: Use the connected captain's learned support skill on the active battle ship through UseSkill. Share the one-second action delay of 00694. A replay returns the receipt without repeating recovery or cost.
+rule Sailing Era choice: Settle remaining timber, water, vigor and crew once with the encounter, including after reconnect. Unrecovered losses stay lost pending review, subject to the existing minimum crew on defeat.
+rule Sailing Era choice: At settlement follow 00332 and B15a for successful support. Count Repair uses, battles with effective Surgery and the actual number rescued.
+rule Show the active ship's current hull, crew, timber and water in its existing ship view throughout the encounter.
 data Evidence 1 = resources.jp/wiki/Port.txt / page.title=Port, #ne18b81e
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 1447/1447
 ref [1] artifacts.f.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt | Japanese wiki / Port / page.title=Port, #ne18b81e
 ref [2] resources.jp/wiki/Skill__List.txt | JP GVO wiki (snapshot 2026-11-26) Skill/List, line 119, rows 33, 119, 123 and 125, Rescue, Repair, First Aid and Surgery
 ref [3] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 85, lines 84-87, fleet Surgery and Rescue
@@ -44,4 +49,9 @@ test RepairDamage_should_spend_nothing_when_timber_is_empty
 test RepairDamage_should_refuse_when_skill_is_not_learned
 test RepairDamage_should_cost_5_vigor_when_saving_of_50_percent_is_active
 test RepairDamage_should_use_selected_ship_timber_and_worn_maximum_when_changing_ships_in_port
+test BattleSupport_should_count_each_loss_once_when_cannon_melee_and_waves_remove_crew
+test BattleSupport_should_reject_unlearned_and_unaffordable_skills_when_in_battle
+test BattleSupport_should_share_the_action_delay_when_support_succeeds
+test BattleSupport_should_settle_stores_and_training_once_when_requests_replay_after_reconnect
+test BattleSupport_should_show_live_hull_crew_and_stores_when_reading_the_ship_in_battle
 open What rank recovery amounts, fleet radius, declining wound cap and material rounding applied to Repair, Surgery and Rescue in battle?
