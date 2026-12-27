@@ -69,6 +69,14 @@ rule Count only improved hulls carrying an installed optional or dedicated skill
 rule Credit only the server distance since the previous port return, including sailing before reconnect. Settle it with the dock receipt even if no points are due.
 rule Count great successes under way once per production receipt. Count sunk enemy NPCs at battle settlement once, excluding captured ships. Use the base points for one sinking, plus half for the second and a quarter for each further sinking. Sum these shares before converting to whole points. Roll back training with a failed save.
 rule For a known recipe use the Management Technique formula in 00796 for each great success, recalculating from real rank after each advance. Triple the rounded points for an unstackable product. Store one receipt for the batch.
+rule Apply the named voyage passives once from working installations on the active owned ship using shown technology ranks. Rebuild effects on reconnect or restart and settle each completed 00024 day once with its receipt.
+rule Quality Cabin halves the day's total shortage fatigue, rounded down before the cap. Sail Sewing Skill restores one torn sail after a completed sea day, leaving rudder and hull alone.
+rule Use 00701 shown ranks for learned skills aboard the active ship at sea or moored at the same dock. Apply the listed production rooms, Reference Room and the four storage groups to their named skills. Casting Net raises Fishing and Collection only at sea. Preserve real ranks and use the same shown ranks for equipment gates.
+rule Apply the reviewed Rowing Assistance, Improved Rudder and Armoured Ship Refit movement modifiers to the voyage helm under their listed conditions. Reduce only base sails for the refit.
+rule Improved Rudder raises learned Steering by its listed two ranks for the character sheet and voyage helm within the 00701 shown cap.
+rule Apply only the largest qualifying reduction to both 00024 ration charges before shortages. Use Food Storage 25 percent, Galley 10 percent and Paymaster Cabin 60 percent. Keep the whole-unit daily ceiling and zero crew exemption. Record the conserving skill once on the day.
+rule On an eligible world battle day, use the active combatant for ration savings and sail repair. Reflect the completed day in battle only after the day commits so settlement keeps the result.
+rule Keep voyage steering and drive in sync when worn gear changes or a temporary boost starts or expires at sea. Recheck shown ranks without charging another use.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #op_skill
 data Evidence 2 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #tech_skill
@@ -220,6 +228,27 @@ test TechnologyTraining_should_reduce_additional_gains_when_multiple_npcs_sink
 test TechnologyTraining_should_credit_recipe_rank_for_each_great_success_when_management_advances
 test TechnologyTraining_should_triple_management_after_rounding_when_the_product_is_unstackable
 test TechnologyTraining_should_combine_halves_and_quarters_when_four_npcs_sink
+test VoyageShipSkill_should_halve_total_shortage_fatigue_when_quality_cabin_qualifies
+test VoyageShipSkill_should_restore_only_sails_when_sewing_finishes_a_day
+test VoyageShipSkill_should_resume_once_when_reconnect_and_restart_split_a_day
+test VoyageShipSkill_should_use_only_working_sources_when_shown_technology_reaches_the_gate
+test VoyageShipSkill_should_apply_casting_net_only_when_fishing_and_collection_are_learned_at_sea
+test VoyageShipSkill_should_boost_seven_disciplines_when_reference_room_qualifies
+test VoyageShipSkill_should_boost_only_matching_trade_ranks_when_storage_qualifies
+test VoyageShipSkill_should_raise_only_matching_production_ranks_when_a_room_qualifies
+test VoyageShipSkill_should_limit_shown_rank_when_several_sources_boost_the_same_skill
+test VoyageShipSkill_should_use_shown_rank_when_equipment_requires_a_boosted_skill
+test VoyageShipSkill_should_apply_rowing_assistance_when_rowing_is_active
+test VoyageShipSkill_should_add_two_steering_when_improved_rudder_qualifies
+test VoyageShipSkill_should_reduce_base_drive_and_turn_when_armoured_refit_qualifies
+test VoyageShipSkill_should_identify_the_boost_source_when_reading_character
+test VoyageShipSkill_should_cap_steering_on_sheet_and_helm_when_improved_rudder_is_installed
+test VoyageShipSkill_should_conserve_both_rations_when_the_required_rank_is_reached
+test VoyageShipSkill_should_charge_only_the_largest_saving_once_when_several_sources_qualify
+test VoyageShipSkill_should_keep_the_daily_minimum_when_conserving_the_last_unit
+test VoyageShipSkill_should_keep_conserved_water_and_sewn_sails_when_a_world_battle_day_commits
+test VoyageShipSkill_should_drop_the_helm_bonus_when_a_temporary_technology_rank_expires
+test VoyageShipSkill_should_refresh_the_helm_when_equipment_opens_or_closes_the_gate
 open Which original-selection shipbuilding rank applies to Detonate Fire Ship, Evade Collision Attack, Monster Battle Armament and Ship Lights in Foggy Seas, now recorded as rank 1 without a source?
 open Does the JP edition differ from the US edition for Roaring Sea Mine, Improved Sea Mine, Secret Blast and Sail Sewing Skill, or is one source wrong?
 open Are the US Ivyro ranks for Deck Barrier and Lifeboat an error or a US edition change?
