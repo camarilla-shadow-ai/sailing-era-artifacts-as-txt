@@ -1,5 +1,5 @@
 title Grade bonus
-status undone
+status done
 depends shared.ship.grade-profile
 identity 00033 server.shipyard.grade-bonus
 fact The captured planner excludes client skill 2127 Evade Melee Battle and client skill 2004 Direct Hit Prevention from inheritance. The Japanese rebuilding table records the same exclusions. [4]
@@ -21,6 +21,7 @@ data Resource artifacts.e.ship-grading/artifact.00033.server.shipyard.grade-bonu
 data Resource artifacts.e.ship-grading/artifact.00033.server.shipyard.grade-bonus.ship-index.txt = 263 individual hull eligibility lookups
 data Resource artifacts.e.ship-grading/artifact.00033.server.shipyard.grade-bonus.inheritance.txt = Donor, target and skill restrictions
 data Resource artifacts.e.ship-grading/artifact.00033.server.shipyard.grade-bonus.acceleration.txt = Original experiments, corrected formula and selected stage contributions
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~GradeBonus_should_' passed 16/16
 ref [1] artifacts.a.acceptance-tests/artifact.00485.shared.testing.fs-shipyard.ship-rebuild-source-notes.txt | Japanese wiki / Ship/Rebuild / page.title=Ship/Rebuild, #GradeBonus
 ref [2] map.txt | Source 31 / src/resSkillsGrade.js and constants.js GRADE_IMPROVE and GRADE_STAGES
 ref [3] artifacts.e.ship-grading/artifact.00033.server.shipyard.grade-bonus.txt | Gradebonus (Ship mechanics / gradebonus) / 23 planner grade choices and 23 Korean gradebonus definitions
@@ -39,4 +40,8 @@ test GradeBonus_should_require_installed_donor_skill_when_global_catalog_contain
 test GradeBonus_should_add_32_index_units_when_acceleration_one_and_two_are_selected
 test GradeBonus_should_add_48_index_units_when_all_three_acceleration_choices_are_selected
 test GradeBonus_should_reject_second_inheritance_when_profile_is_se_g8_v1
+test GradeBonus_should_keep_both_conversion_effects_when_an_optional_slot_is_free
+test GradeBonus_should_refuse_duplicates_or_rowing_only_choices_when_hull_is_sail_only
+test GradeBonus_should_offer_one_new_mount_when_bow_or_stern_is_empty
+test GradeBonus_should_accept_a_conversion_when_the_quoted_option_is_confirmed
 open Original acceleration world-unit conversion, the measured cap certainty and stage III magnitude remain historically unverified. The explicit Sailing Era acceleration binding resolves runtime behavior; it is not proof of the original formula.
