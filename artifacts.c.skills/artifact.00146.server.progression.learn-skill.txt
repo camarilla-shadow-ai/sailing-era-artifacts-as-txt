@@ -1,5 +1,5 @@
 title Learn skill
-status undone
+status processing
 depends server.progression.change-job
 identity 00146 server.progression.learn-skill
 term career level = the character's separate adventure, trade or battle level
@@ -30,6 +30,9 @@ rule Prerequisite checks use real rank. Sailing Era choice: boosts never satisfy
 rule Sailing Era uses the current Japanese list in the skill companions as the learning requirements. The 2012 diagrams and conflicting English values stay in the tree companion as history and open questions.
 rule A free slot means fewer learned active skills than the character's skill capacity. This artifact tests the starting capacity of 12; server.progression.skill-slot-capacity owns how capacity grows.
 rule Learning a skill never removes or changes another skill. Language skills follow server.progression.language-access.
+rule Sailing Era choice: Read offers and learn only for the connected captain at the docked port. Check the selected teacher's local post again on purchase. A named guild master means the corresponding local guild, not its posts elsewhere.
+rule Sailing Era choice: Use klankamakazee fees and places, excluding aide-only rows. A missing or unconfirmed zero fee blocks learning. Without a place there is no ordinary offer. Use the skill's career for favoured guild offers.
+rule Sailing Era choice: Save the fee, learned skill and command receipt together. Return the recorded result on replay, and refuse the same request ID for a different lesson.
 data Skill tree = artifacts.c.skills/artifact.00146.server.progression.learn-skill.skill-tree.txt | current adventure, trade and battle trees, unlocks by parent, 2012 diagrams and conflicts
 data Per-skill requirements = artifacts.c.skills/artifact.00694.shared.catalog.skills.resource-index.txt | each skill file's "Japanese skill list" block holds levels, prerequisites, favoured and expert jobs and teachers
 data Resource artifacts.c.skills/artifact.00146.server.progression.learn-skill.walker-obtain-locations.txt = WalkerPedia skill obtain locations
@@ -65,6 +68,19 @@ test LearnSkill_should_offer_sail_handling_at_adventurer_guild_when_current_job_
 test LearnSkill_should_reject_thirteenth_skill_when_capacity_is_12
 test LearnSkill_should_show_required_and_current_rank_when_prerequisite_fails
 test LearnSkill_should_start_with_body_language_when_character_is_created
+test LearnSkill_should_refuse_when_teacher_is_at_another_port
+test LearnSkill_should_refuse_when_captain_is_at_sea
+test LearnSkill_should_hide_unlisted_lessons_when_guild_has_posts_in_two_ports
+test LearnSkill_should_refuse_when_favoured_skill_has_no_confirmed_fee
+test LearnSkill_should_refuse_when_skill_is_not_taught_by_selected_teacher
+test LearnSkill_should_show_shortfall_when_wallet_is_one_ducat_short
+test LearnSkill_should_refuse_when_request_id_is_reused_for_another_lesson
+test LearnSkill_should_refuse_when_guild_career_differs_from_favoured_skill
+test LearnSkill_should_offer_accounts_and_gunnery_only_when_favoured_at_matching_guild
+test LearnSkill_should_check_trade_then_battle_when_several_levels_are_missing
+test LearnSkill_should_require_only_casting_two_when_learning_alchemy_at_required_levels
+test LearnSkill_should_exclude_aide_only_and_unplaced_rows_when_listing_teachers
+test LearnSkillEndToEnd_should_keep_one_rank_and_one_fee_when_replayed_and_reconnected
 open Nine 2012 diagram edges differ from the current list (see the tree companion conflicts). Confirm whether these were game changes or diagram errors before a historical mode uses them.
 open Alchemy: the current Japanese list needs Casting 2 only; the Korean and English records add Theology 5. Choose one requirement for Sailing Era.
 open The English wiki block conflicts with the Japanese list for 36 skills, mostly on maximum rank (see the tree companion). English learning fees are recorded in 132 skill files only; fees for the rest are unknown.
