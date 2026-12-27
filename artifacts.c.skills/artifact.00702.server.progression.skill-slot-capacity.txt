@@ -1,5 +1,5 @@
 title Skill slot capacity
-status undone
+status processing
 depends server.progression.learn-skill, server.progression.level-cap, server.crew.hire-aide, server.quest.imperial-order
 identity 00702 server.progression.skill-slot-capacity
 term skill slot = room for one learned, usable skill; a stored skill book does not use one
@@ -72,6 +72,8 @@ test ActiveSkillSlots_should_free_slot_without_resetting_recast_when_ship_buff_i
 test ActiveSkillSlots_should_allow_instant_repair_when_three_slots_are_full
 test ActiveSkillSlots_should_preserve_learned_capacity_when_battle_ends
 test ActiveSkillSlots_should_not_reactivate_skill_when_its_duration_ends
+test SkillSlotCapacity_should_show_and_use_new_slot_when_total_level_reaches_30
+test SkillSlotCapacity_should_stop_at_50_when_levels_alone_exceed_the_limit
 open Which quest carries SE-SLOT-QUEST-1, and which new Memorial Album carries SE-SLOT-ALBUM-1? Both grants stay. Two of the four historical account-age slots still have no grant.
 open Which shipwreck carries the Skill Training +3 find, and what are its rarity and salvage requirements?
 open Whether 50 slots are reachable without aides (level slots alone reach 50 only at total level 240) is unconfirmed historically.

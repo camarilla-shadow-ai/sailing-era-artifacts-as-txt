@@ -1,5 +1,5 @@
 title Learn skill
-status processing
+status done
 depends server.progression.change-job
 identity 00146 server.progression.learn-skill
 term career level = the character's separate adventure, trade or battle level
@@ -24,20 +24,21 @@ fact The WalkerPedia skill-obtain sheet prints Total Quest Count = 2637, updated
 fact The klankamakazee skill table lists 356 skills. Each row stores a site id, a learning cost in ducats and an aide-only mark. 117 skills have at least one learn-at line, 271 learn-at lines in total, and the other 239 skills name no teacher. [13]
 rule A learn request at a teacher succeeds only when the teacher offers the skill, the character does not already know it, every listed career level is at least the required level, every listed prerequisite skill has at least the required real rank, a skill slot is free and the wallet covers the fee. On success debit the fee once and add the skill at real rank 1 with 0 proficiency.
 rule A rejected request charges nothing, adds nothing and shows the first failing requirement with its required and current value, for example "Search rank 1 needed, you have none".
-rule When the current job favours the skill, skip the career-level and prerequisite checks and let any guild master of the skill's career line teach it. The fee, the known-skill check and the free-slot check still apply. Sailing Era choice: favoured learning keeps the listed fee; the historical favoured fee is unrecorded.
+rule When the current job favours the skill, skip the career-level and prerequisite checks and let guild masters of either the current job's career or the skill's career teach it. The fee, the known-skill check and the free-slot check still apply. Sailing Era choice: favoured learning keeps the listed fee; the historical favoured fee is unrecorded.
 rule Sail Handling, Accounts and Gunnery have no teacher: a guild master offers them only when the current job favours them.
 rule Prerequisite checks use real rank. Sailing Era choice: boosts never satisfy a prerequisite.
 rule Sailing Era uses the current Japanese list in the skill companions as the learning requirements. The 2012 diagrams and conflicting English values stay in the tree companion as history and open questions.
 rule A free slot means fewer learned active skills than the character's skill capacity. This artifact tests the starting capacity of 12; server.progression.skill-slot-capacity owns how capacity grows.
 rule Learning a skill never removes or changes another skill. Language skills follow server.progression.language-access.
 rule Sailing Era choice: Read offers and learn only for the connected captain at the docked port. Check the selected teacher's local post again on purchase. A named guild master means the corresponding local guild, not its posts elsewhere.
-rule Sailing Era choice: Use klankamakazee fees and places, excluding aide-only rows. A missing or unconfirmed zero fee blocks learning. Without a place there is no ordinary offer. Use the skill's career for favoured guild offers.
+rule Sailing Era choice: Use klankamakazee fees and places, excluding aide-only rows. A missing or unconfirmed zero fee blocks learning. Without a place there is no ordinary offer. Refuse a favoured guild lesson if neither career matches.
 rule Sailing Era choice: Save the fee, learned skill and command receipt together. Return the recorded result on replay, and refuse the same request ID for a different lesson.
 data Skill tree = artifacts.c.skills/artifact.00146.server.progression.learn-skill.skill-tree.txt | current adventure, trade and battle trees, unlocks by parent, 2012 diagrams and conflicts
 data Per-skill requirements = artifacts.c.skills/artifact.00694.shared.catalog.skills.resource-index.txt | each skill file's "Japanese skill list" block holds levels, prerequisites, favoured and expert jobs and teachers
 data Resource artifacts.c.skills/artifact.00146.server.progression.learn-skill.walker-obtain-locations.txt = WalkerPedia skill obtain locations
 data Resource artifacts.c.skills/artifact.00146.server.progression.learn-skill.klankamakazee-teachers.txt = Klankamakazee skill teachers
 data Evidence 1 = resources.general/nojoy/skill.txt / skill.id=2365, acquire_cost,description,acquire_requirement
+data Test result = 2026-12-27 ./command.a.all.tests.run.sh --no-terminal passed 1140/1140
 ref [1] artifacts.c.skills/artifact.00694.shared.catalog.skills.skill.nojoy.txt | Skills (Nojoy / skill) / skill.id=2365, acquire_cost,description,acquire_requirement
 ref [2] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, header notes and rows Recognition, Navigation, Sail Handling, Accounts, Gunnery
 ref [3] resources.fandom/pages/Intermediate-Merchant.txt | EN wiki revision 117658, lecture "Regarding jobs and skills", Favored Skills and Expert Skills
@@ -76,6 +77,7 @@ test LearnSkill_should_refuse_when_skill_is_not_taught_by_selected_teacher
 test LearnSkill_should_show_shortfall_when_wallet_is_one_ducat_short
 test LearnSkill_should_refuse_when_request_id_is_reused_for_another_lesson
 test LearnSkill_should_refuse_when_guild_career_differs_from_favoured_skill
+test LearnSkill_should_refuse_listed_favoured_skill_when_guild_matches_neither_career
 test LearnSkill_should_offer_accounts_and_gunnery_only_when_favoured_at_matching_guild
 test LearnSkill_should_check_trade_then_battle_when_several_levels_are_missing
 test LearnSkill_should_require_only_casting_two_when_learning_alchemy_at_required_levels
