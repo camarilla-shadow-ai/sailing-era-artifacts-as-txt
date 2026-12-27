@@ -1,5 +1,5 @@
 title Install skill
-status undone
+status done
 depends server.shipyard.improve-hull, server.shipyard.grade-bonus
 identity 00338 server.shipyard.install-skill
 fact Hull 14168 lists ship skill 14099 with material references 8635 and 8641. [1]
@@ -10,6 +10,11 @@ rule Select the exact recipe by hull, skill and source row occurrence. Preserve 
 rule Use the published ship and skill recipe with exact component quantities. Components such as tools in bundles are consumable ingredients. Only actual sail, gunport and armament components occupy fitting slots. When a specific documented installation names a component, the recipe authorizes that component for this hull. Validate the final skill capacity and charge once.
 rule Skill recipes follow the English edition. Where another edition uses a different recipe for the same ship and skill (often three parts instead of two, mainly Improved Gun Port), keep the English recipe. A skill listed for a ship only in another edition is added only after its own review. The edition-differences resource lists the 35 recipe differences and the 50 one-sided skills from the 2026-12-01 check against DOL ShipMaker (https://maker.dolshipmaker.vip/). Decided 2026-12-01.
 rule Sailing Era choice: original selection at shipbuilding rank 15 or higher is offered at a home-capital yard without an investment gate until the amount is known.
+rule Quote the connected captain's owned ship at its current yard. Show the recipe and occurrence, quantities, rank, price, days, slot and any lost skill. Reject a changed quote or an occupied dedicated slot without explicit replacement. Never overwrite an inherited or grade conversion skill.
+rule Use the FS improvement price, access, star and part rolls for optional installations. A published recipe authorizes its exact components, including a single part. Show installed skills on the ship sheet. Free initialization clears optional fittings and dismantling consumes the hull with its skills.
+rule Pay once per accepted request, including simultaneous retries. A failed save, missing input, incompatible ship, withheld skill or missing yard access leaves the ship and possessions unchanged. Use the captain's accumulated sea days for dedicated orders and collect the fitting at the home-capital master once ready.
+rule Show pending dedicated orders and remaining sea days to their owner at the yard. While a paid fitting is pending, refuse a second installation and keep the hull out of dismantling and donor consumption.
+rule Preserve the rowing restriction on installed Rowing Assistance 2002 so that 00033 permits inheritance only on a rowing target.
 data Evidence 1 = resources.general/nojoy/ship.txt / ship.id=14168, ship_skills
 data Evidence 2 = resources.general/source.03.03-resskills.103c18d07e37.txt / 74 keyed entries, 00002007 Aide's Cabin, string ID retained
 data Evidence 3 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #option
@@ -30,6 +35,7 @@ data Resource index artifacts.e.shipbuilding/artifact.00338.server.shipyard.inst
 data Crafting ingredient and product routes = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-27 ./command.a.all.tests.run.sh --no-terminal passed 1302/1302
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[1].txt | Ships (Nojoy / ship) / ship.id=14168, ship_skills
 ref [2] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.ship-planner.txt | Ship skills (Ship planner / resskills) / 74 keyed entries, 00002007 Aide's Cabin, string ID retained
 ref [3] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.japanese-wiki.txt | Japanese wiki / Ship/FreeStyle/ShipSkill / page.title=Ship/FreeStyle/ShipSkill, #option
@@ -43,4 +49,23 @@ test InstallSkill_should_refuse_install_when_optional_slots_are_full
 test InstallSkill_should_allow_dedicated_slot_when_all_fs_stars_are_used
 test InstallSkill_should_require_200_national_awards_when_exchanging_for_one_permit
 test InstallSkill_should_use_hull_specific_recipe_when_two_variants_share_a_skill_name
+test InstallSkill_should_show_one_fitting_and_one_debit_when_replayed_and_reconnected
+test InstallSkill_should_charge_once_when_simultaneous_requests_share_an_id
+test InstallSkill_should_restore_ship_parts_and_money_when_receipt_save_fails
+test InstallSkill_should_preserve_possessions_when_quote_is_stale
+test InstallSkill_should_refuse_without_payment_when_inputs_or_yard_access_are_missing
+test InstallSkill_should_hide_incompatible_or_withheld_recipes_when_listing_fittings
+test InstallSkill_should_keep_grade_and_inherited_slots_separate_when_optional_capacity_expands
+test InstallSkill_should_quote_the_loss_when_replacing_the_dedicated_slot_explicitly
+test InstallSkill_should_wait_for_captain_sea_days_when_a_dedicated_order_is_paid
+test InstallSkill_should_charge_bundles_as_ingredients_when_only_one_part_fits_a_slot
+test InstallSkill_should_clear_optional_skills_when_reset_is_free
+test InstallSkill_should_consume_the_fitted_hull_when_dismantling
+test InstallSkill_should_refuse_foreign_ships_when_quoting_or_confirming
+test InstallSkill_should_keep_english_components_when_native_sources_disagree
+test InstallSkill_should_refuse_without_awards_when_the_clerk_has_no_exchange_inputs
+test InstallSkill_should_show_remaining_days_and_protect_the_hull_when_a_fitting_is_pending
+test InstallSkill_should_keep_native_armament_positions_when_equivalent_recipes_reverse_the_parts
+test InstallSkill_should_withhold_a_dedicated_recipe_when_a_linked_item_is_no_longer_available
+test InstallSkill_should_keep_the_rowing_restriction_when_offering_an_installed_skill_for_inheritance
 open Which city investment unlocks original selection at shipbuilding rank 15 or higher, and which skills does a city's investment level hide?
