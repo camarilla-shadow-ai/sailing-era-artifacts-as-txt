@@ -51,6 +51,9 @@ rule Sailing Era choice: ReadShipSkills lists the seeded ship skills for the con
 rule Sailing Era choice: Show installation modes, technology ranks, active or passive use, vigor, duration, recast and play text. Retain unknown ranks, costs and effects as marked catalog entries without offers.
 rule Sailing Era choice: Preserve dedicated fitting ranks, permits, part quantities and restrictions. Resolve existing items by native ID or exact name and list unmatched parts without creating items.
 rule Sailing Era choice: Store reviewed naval effects and their numeric values for later use, retaining the owner review marks. Exclude evidence-only and crew rows.
+rule Sailing Era choice: Snapshot installed skills and shown technology ranks on the connected captain's active ship at battle entry. Keep NPC fleets without ship skills.
+rule Sailing Era choice: Refuse unknown, withheld, uninstalled and under-ranked skills without cost. Repeat the same battle skill request with the same result and show the running effect and remaining vigor.
+rule Sailing Era choice: Apply the Movement and damage rows of the naval lookup to their named triggers. Keep Rapid Maneuver withheld pending rank review.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #op_skill
 data Evidence 2 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #tech_skill
@@ -154,6 +157,24 @@ test BattleShipSkill_should_keep_hull_ability_bonus_when_ram_has_tailwind_and_hu
 test BattleShipSkill_should_ignore_one_fifth_armour_when_special_ram_hits
 test BattleShipSkill_should_block_leak_when_bulkhead_roll_is_9000
 test BattleShipSkill_should_allow_leak_when_bulkhead_roll_is_9001
+test BattleShipSkill_should_keep_installed_values_when_catalog_and_shown_rank_change_after_entry
+test BattleShipSkill_should_preserve_vigor_when_skill_is_unknown_uninstalled_or_withheld
+test BattleShipSkill_should_show_one_debit_and_running_effect_when_hub_order_repeats
+test BattleShipSkill_should_multiply_acceleration_when_emergency_and_evasion_bonuses_apply
+test BattleShipSkill_should_add_turn_only_while_rowing_when_assistance_is_installed
+test BattleShipSkill_should_add_two_steering_when_improved_rudder_qualifies
+test BattleShipSkill_should_reduce_wear_when_shipwrights_quarters_qualify
+test BattleShipSkill_should_round_down_when_sail_sewing_halves_a_tear
+test BattleShipSkill_should_slow_drive_and_acceleration_when_a_bow_hit_uses_chain
+test BattleShipSkill_should_apply_both_cannon_factors_when_gunboat_refits_trade_fire
+test BattleShipSkill_should_prevent_fleet_confusion_when_command_post_qualifies
+test BattleShipSkill_should_keep_plate_damage_when_battle_settles
+test BattleShipSkill_should_replay_without_spending_again_when_battle_has_ended
+test BattleShipSkill_should_keep_vigor_when_order_names_a_different_battle
+test BattleShipSkill_should_preserve_catalog_factors_when_grades_grant_refits
+test BattleShipSkill_should_lose_twenty_one_crew_when_gunboat_refit_receives_twenty_losses
+test BattleShipSkill_should_preserve_fitted_sails_when_armoured_refit_reduces_base_sails
+test BattleShipSkill_should_withhold_handling_when_the_catalog_lacks_its_rank_or_effect
 open Which original-selection shipbuilding rank applies to Detonate Fire Ship, Evade Collision Attack, Monster Battle Armament and Ship Lights in Foggy Seas, now recorded as rank 1 without a source?
 open Does the JP edition differ from the US edition for Roaring Sea Mine, Improved Sea Mine, Secret Blast and Sail Sewing Skill, or is one source wrong?
 open Are the US Ivyro ranks for Deck Barrier and Lifeboat an error or a US edition change?
