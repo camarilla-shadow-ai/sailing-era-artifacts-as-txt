@@ -1,5 +1,5 @@
 title Refit capacity
-status undone
+status done
 depends server.shipyard.take-delivery
 identity 00120 server.shipyard.refit-capacity
 fact The shipwright can change rigging and the allocation between cabin, guns and hold for a fee. [1]
@@ -8,6 +8,10 @@ rule Use the source hull ranges for cabin, guns and total capacity. At FS constr
 rule Accumulate a new penalty only when the FS operation changes total volume to a value outside the safe range. Returning to the safe range keeps the prior penalties until FS initialization.
 rule Apply the planner bounds to all published hulls. Cabin minimum is max(floor(1.2 times required crew), floor(0.5 times base cabin)). Cabin maximum is floor(1.5 times base cabin). Gun bounds are floor(0.5 times base guns) to floor(1.5 times base guns). Cargo is the conserved remainder. Reject a negative compartment. The ordinary redistribution fee is max(1,floor(base price times 0.01)).
 rule Total capacity moved away from the hull's base total also changes turn. Look up the ship's base turn in the turn penalty table and add the value of the band the new total falls in. The preview shows it with the sail, rowing and wave penalties, and it is accumulated and kept like them. Base turn below 5 has no turn penalty. Base turn 5 to 15 follows the English planner (thresholds on floor(factor x base total)). Base turn 16 to 23 has no English value and uses the DOL ShipMaker table (Chinese edition) as a tagged gap fill; its percent is the change of total capacity from the base total, truncated toward zero, and the table edges at -25% and +25% extend beyond. Base turns 5 to 15 agree in both planners. Decided 2026-12-01.
+rule Only the connected captain at a docked yard may refit their own ship. Check the quoted fee and keep cargo, supplies, sailors and installed guns aboard. Replay a confirmed request without another charge.
+rule The ship sheet, departure, dock, hold and sea speed use the same installed vessel values. Leave the ship type unchanged.
+rule Store starting allocation and riding levels on each new ship. Show the hull's ordinary redistribution fee on its ship sheet.
+rule Show the installed cabin, gun and hold allocation used for refit alongside the effective ship capacities, so handling growth cannot be counted twice in a refit quote.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Ship__Shipbuilding.txt / page.title=Ship/Shipbuilding, #b95ad5ac
 data Evidence 2 = resources.jp/wiki/Ship__FreeStyle.txt / page.title=Ship/FreeStyle, #TuneUp
@@ -35,6 +39,7 @@ data Turn penalty base turn 22 = +13% and above -2 | +2% to +12% -1 | -10% to +1
 data Turn penalty base turn 23 = +12% and above -2 | +2% to +11% -1 | -10% to +1% 0 | -20% to -11% +1 | -21% and below +2 | Source DOL ShipMaker punish table, gap fill (Chinese edition)
 data Resource artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-freestyle-source-notes.txt = Japanese wiki / Ship/FreeStyle
 data Resource artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-shipbuilding-source-notes.txt = Japanese wiki / Ship/Shipbuilding
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~RefitCapacity_should' passed 16/16
 ref [1] artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-shipbuilding-source-notes.txt | Japanese wiki / Ship/Shipbuilding / page.title=Ship/Shipbuilding, #b95ad5ac
 ref [2] artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-freestyle-source-notes.txt | Japanese wiki / Ship/FreeStyle / page.title=Ship/FreeStyle, #TuneUp
 ref [3] artifacts.e.shipbuilding/artifact.00120.server.shipyard.refit-capacity.ship-shipbuilding-source-notes.txt | Japanese wiki / Ship/Shipbuilding / page.title=Ship/Shipbuilding, #f031c368
@@ -48,3 +53,11 @@ test RefitCapacity_should_show_five_sail_penalty_when_one_point_beyond_safe_volu
 test RefitCapacity_should_avoid_repeat_penalty_when_oversize_volume_is_unchanged
 test RefitCapacity_should_lower_turn_by_one_when_total_capacity_rises_above_102_percent_of_base
 test RefitCapacity_should_use_planner_turn_table_when_base_turn_is_above_15
+test RefitCapacity_should_keep_crew_guns_and_supplies_when_compartments_would_be_too_small
+test RefitCapacity_should_enforce_bounds_and_fee_when_redistributing_at_the_yard
+test RefitCapacity_should_reject_excess_volume_when_beyond_five_extra_points
+test RefitCapacity_should_keep_penalties_when_returning_to_safe_volume
+test RefitCapacity_should_charge_once_and_share_ship_values_when_replayed_at_dock
+test RefitCapacity_should_refuse_work_when_away_from_yard_or_ship_is_not_owned
+test RefitCapacity_should_keep_accumulated_penalties_when_returning_to_a_safe_turn_band
+test RefitCapacity_should_show_the_starting_allocation_and_fee_when_handling_changes_the_hold

@@ -1,5 +1,5 @@
 title Improve hull
-status undone
+status done
 depends server.ship.fit-equipment, server.shipyard.place-order
 identity 00121 server.shipyard.improve-hull
 fact The processed rope record lists a durability improvement range of 10 to 30. [1]
@@ -8,6 +8,11 @@ rule At a qualifying yard fit two to four compatible parts across main sail, gun
 rule Calculate effective signed gains against installed value, current handling allowance and size cap. Preserve installed excess for later handling growth. Check sailing versus rowing, panel multipliers and size restrictions. Reject a withheld unadapted cash part before a debit or an improvement roll. Accept an enabled adapted part. Reject steam parts.
 rule Quote 15 percent of the ship base price times the current material and capacity adjustment coefficients. A replacement panel affects the price of the following improvement. Restore lost maximum durability upon improvement.
 rule Read the ten signed ranges in durability, fore-and-aft sail, square sail, rowing, turn, wave, armour, cabin, guns and hold order. A source recipe naming a particular structural hull explicitly permits it on that vessel even where the planner generic size mask disagrees. For authored parts with zero ranges the component performs its recipe function without a random stat bonus.
+rule Keep installed changes on each owned ship. Preserve existing vessels and saved order terms. Count the first improvement once at delivery and store server rolls in the receipt. Replaying the request returns those rolls.
+rule The docked captain can only improve an owned ship. Refuse an improvement that would displace cargo, supplies, fitted guns or crew. Use the same resolved ship after departure and reconnect.
+rule Show the sum of selected component range means and matching optional skill identifiers in the improvement preview without rolling or consuming parts.
+rule Apply no effective rowing gain to a sailing ship. Retain the signed rolls on the ship.
+rule Refuse work without charge if signed changes would displace the current load or sailors as the ship reaches full handling. Leave everything aboard.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.general/nojoy/shipmaterial.txt / shipmaterial.id=8768, durability,material_type
 data Evidence 2 = resources.general/source.03.04-resarmaments.f59b526dfcb8.txt / 85 keyed entries, 022000560 Admiral's Cabin, string ID retained
@@ -20,6 +25,7 @@ data Planner check = DOL ShipMaker calculate() (Chinese edition, captured 2026-1
 data Edition checks = Sailing Era keeps the English planner (asm-jaime StoreResolve) where the Chinese planner differs: (1) the Chinese planner caps only gains above the cap, Sailing Era clamps the signed total both ways; (2) it puts the paneling change into the uncapped base, Sailing Era includes it in the capped improvement; (3) it truncates main and sub sail separately after the paneling multiplier, Sailing Era truncates the combined sail value; (4) it adds the capacity turn penalty after the cap, Sailing Era includes it before the cap; (5) it limits extensions to 0 to 2 (3 or 4 for four special hulls), Sailing Era uses 0 to 4 (00133); (6) its Special Shipbuilding Enhancement License count is a Chinese cash item and has no Sailing Era equivalent. Decided 2026-12-01.
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~ImproveHull_should' && ./command.e.tests.endtoend.run.sh --no-terminal --filter 'Name~ImproveHull' passed 16/16
 ref [1] artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.shipmaterial.nojoy.txt | Shipmaterial (Nojoy / shipmaterial) / shipmaterial.id=8768, durability,material_type
 ref [2] artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.ship-armaments.ship-planner.txt | Ship armaments (Ship planner / resarmaments) / 85 keyed entries, 022000560 Admiral's Cabin, string ID retained
 ref [3] artifacts.e.ships/artifact.00412.server.ship.handling-proficiency.ship-custom-source-notes.txt | Japanese wiki / Ship/Custom / page.title=Ship/Custom, #b31ee817
@@ -34,3 +40,14 @@ test ImproveHull_should_reject_work_when_no_improvements_remain
 test ImproveHull_should_reject_single_part_when_fs_improvement_needs_two
 test ImproveHull_should_preserve_signed_tradeoff_when_part_lowers_turning
 test ImproveHull_should_use_prework_material_and_restore_maximum_durability_when_panel_is_replaced
+test ImproveHull_should_check_rank_and_investment_when_confirming_another_star
+test ImproveHull_should_refuse_before_rolling_when_parts_are_incompatible_or_withheld
+test ImproveHull_should_refuse_without_charge_when_the_load_no_longer_fits
+test ImproveHull_should_match_optional_recipe_when_required_parts_are_selected
+test ImproveHull_should_count_first_star_once_when_delivering_saved_order_terms
+test ImproveHull_should_keep_installed_values_when_an_existing_order_has_already_been_delivered
+test ImproveHull_should_return_stored_rolls_when_a_docked_captain_repeats_the_request
+test ImproveHull_should_keep_paid_changes_when_a_delivered_ship_departs_and_reconnects
+test ImproveHull_should_preview_mean_gains_when_quoting_selected_parts
+test ImproveHull_should_ignore_rowing_when_the_hull_is_sail_only
+test ImproveHull_should_keep_supplies_and_sailors_when_handling_would_reduce_space
