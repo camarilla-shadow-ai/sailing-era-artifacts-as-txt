@@ -1,10 +1,11 @@
 title Performance profile
-status undone
+status done
 depends server.voyage.sailing-leg, server.ship.fit-equipment, server.voyage.sea-speed-up
 identity 00373 server.ship.performance-profile
 fact The official FAQ names load, crew, wave resistance, wind, wave height, region and current magnitude and direction as sailing-speed factors. [1]
 fact The JP ship speed page gives approximate maximum speed as (fore-and-aft x 2 + square x 4) / total capacity x speed increase with the wind astern, (x 3 + x 3) abeam and (x 2 + x 2) ahead, marked as a prototype to verify; rowing is not affected by wind; lower total capacity gives higher speed and acceleration. [4]
 fact WalkerPedia reports no wave combat bonus and credits base and fitted armour with acceleration, excluding improved armour. [5]
+rule Use the current strength and seasonal direction from 00045, including the seasonal reversal in the Red Sea.
 rule Evaluate all hulls from their resolved sail, rowing and wave statistics. Use the following Sailing Era curve for normal play and publish its intermediate values for voyage tests.
 rule Following the JP approximation, base drive for fore-and-aft F and square S is (2F + 4S) with the wind astern, (3F + 3S) with the wind abeam and (2F + 2S) with the wind ahead, divided by total capacity (storage + hold + gun deck); interpolate linearly by the wind angle to the bow (0, 90, 180 degrees); multiply by sail deployment and wind strength (0 to 1); add rowing propulsion, which ignores the wind.
 rule Target settled through-water speed = base drive x (1 + sea speed-up / 100) (00041) x min(1, crew / required crew) x max(0.5, 1 - 0.04 x max(0, sea wave - wave resistance)); load acts only through the sea speed-up. Reach the target through the acceleration companion; integrate distance and the current vector once per server tick. Anchoring and collision use the sailing-leg rules.
@@ -19,6 +20,7 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): For signed helm fro
 rule Sailing Era choice (proposed 2026-12-22, owner review): Hold heading while anchored or grappled and apply 00454 and active handling changes before turning, including during a split contact step.
 rule Sailing Era choice (proposed 2026-12-22, owner review): At 00496 entry subtract local current from the member's actual ground velocity in chart units per second and project onto its heading, clamping through-water speed to zero or higher.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Retain any remaining velocity vector at entry for continuity and fade it linearly to zero in the first second, clearing it on anchoring, impact or grappling.
+rule Sailing Era choice: Use the same resolved hull, working fittings, handling, grade and damage for the ship sheet, sea helm and battle helm. Restore the saved position, heading, sail setting and through-water speed on reconnect.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 2 = resources.jp/wiki/Ship__ShipSpeed.txt / page.title=Ship/ShipSpeed, #h5871872 provisional estimates for three relative wind directions
 data Resource artifacts.e.ships/artifact.00373.server.ship.performance-profile.ship-shipspeed-source-notes.txt = Japanese wiki / Ship/ShipSpeed
@@ -26,6 +28,7 @@ data Ship grading = artifacts.e.ship-grading/artifact.00032.shared.ship.grade-pr
 data Resource artifacts.e.ships/artifact.00373.server.ship.performance-profile.acceleration.txt = Acceleration baseline, grade contribution, unit conversion and tick integration
 data Integration reference = ../sailing-era-remake/SailingEra.BLL/Rules/ChartWorld.cs lines 8-9 and SailingShip.cs lines 7-10 and 92, project preview on 2026-12-22
 data Lisbon speed check = 00496 sailing-schedules 13227 at 6.5 knots times 0.20 gives 1.30 chart units per second or 16.25 m/s over ground on a straight leg.
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 1267/1267
 ref [1] https://www.gamecity.ne.jp/dol/hangame/static/support/faq09.htm | Voyage FAQ, sail performance and ship speed
 ref [2] artifacts.e.ships/artifact.00373.server.ship.performance-profile.ship-shipspeed-source-notes.txt | Japanese wiki / Ship/ShipSpeed / page.title=Ship/ShipSpeed, #h5871872 provisional estimates for three relative wind directions
 ref [3] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, riding levels, size, performance, equipment slots and handling
@@ -61,6 +64,12 @@ test BattleMotion_should_retain_transverse_residual_when_elapsed_is_999_ms
 test BattleMotion_should_drop_transverse_residual_when_elapsed_is_1000_ms
 test BattleMotion_should_clear_entry_drift_when_grappled_immediately
 test BattleMotion_should_clamp_through_water_to_zero_when_following_current_exceeds_passage_speed
+test BattleMotion_should_use_the_resolved_ship_when_entering_combat
+test PerformanceProfile_should_use_working_plates_and_base_volume_when_a_graded_ship_accelerates
+test PerformanceProfile_should_apply_steering_when_the_captain_has_a_shown_rank
+test PerformanceProfile_should_brake_at_the_ungraded_rate_when_sails_are_lowered
+test PerformanceProfile_should_follow_the_seeded_current_when_the_red_sea_changes_season
+test PerformanceProfile_should_use_the_seasonal_current_when_the_ship_is_at_sea
 open The JP wind factors (2/4, 3/3, 2/2) are a prototype; is there a measured US or JP table?
 open What battle-specific scale, turn response, oar curve, current and sea bonuses applied historically beyond the acceleration evidence?
 open How should the scheduled fleet ground velocity transfer to helm-driven movement in a cross-current?

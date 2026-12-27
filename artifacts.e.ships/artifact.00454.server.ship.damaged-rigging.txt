@@ -1,20 +1,31 @@
 title Damaged rigging
-status undone
+status done
 depends server.ship.performance-profile, server.ship.repair-damage
 identity 00454 server.ship.damaged-rigging
 fact A damaged rudder reduces turning speed and a spare rudder wheel remedies it. A damaged sail instead reduces sailing speed. [1] [2]
 fact Spare Rudder Wheel and Spare Sail treat different forms of damage. [3]
+rule Use the rigging outcomes of 00124 on positive hull loss. A successful chain secondary tears sails. Normal and double shots can tear sails or break the rudder.
+rule Rejoining a live battle returns the connected captain to the same ship, with its current damage and course.
 rule Track the two conditions independently. Apply their respective performance penalties while active. Using one matching spare clears its damage and spends the spare once. Permit a shipwright to repair the selected part at port.
 rule Sailing Era reduces both effective sail values by 25 percent for torn rigging and effective turn by 50 percent for a damaged rudder, rounding down. One spare sail or rudder restores its matching condition. At a port shipwright the replacement costs 100 ducats per size band for one condition. Replaying the repair neither charges again nor removes another spare.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Apply each damage flag once to undamaged effective values from the next movement segment and persist until specifically restored, including after disengagement.
+rule Sailing Era choice: Only the connected captain may pay a docked shipwright for one damaged part of the active ship. Reject an intact part, insufficient funds or a ship at sea without spending.
 data Evidence 1 = resources.fandom/pages/Disasters.txt / page.title=Disasters, revision 116348, #Rudder damaged
 data Evidence 2 = resources.fandom/pages/Disasters.txt / page.title=Disasters, revision 116348, #Damaged sail
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal passed 1240/1240
 ref [1] artifacts.o.visual-effects/artifact.00217.client.effects.voyage-feedback.disasters-source-notes.txt | English wiki / Disasters / page.title=Disasters, revision 116348, #Rudder damaged
 ref [2] artifacts.o.visual-effects/artifact.00217.client.effects.voyage-feedback.disasters-source-notes.txt | English wiki / Disasters / page.title=Disasters, revision 116348, #Damaged sail
 ref [3] resources.jp/wiki/Unusual.txt | JP GVO wiki (snapshot 2026-11-26) Unusual, line 35, lines 35-36, rudder and sail remedies
+test DamagedRigging_should_restore_the_helm_when_a_spare_is_used_under_way
 test DamagedRigging_should_restore_turning_when_spare_rudder_is_used
 test DamagedRigging_should_retain_sail_penalty_when_only_rudder_is_repaired
+test BattleRigging_should_apply_the_selected_damage_when_normal_or_double_shot_breaks_rigging
 test BattleRigging_should_keep_one_quarter_penalty_when_chain_hits_repeat
+test BattleRigging_should_resume_the_damaged_ship_when_rejoining_a_live_battle
 test BattleRigging_should_retain_rudder_loss_when_combat_ends
 test BattleRigging_should_restore_full_drive_when_spare_sail_is_accepted
+test DamagedRigging_should_charge_one_size_fee_when_shipwright_repair_is_replayed
+test DamagedRigging_should_keep_the_damage_when_the_captain_cannot_pay
+test DamagedRigging_should_refuse_the_shipwright_when_at_sea
+test DamagedRigging_should_keep_both_penalties_when_rejoining_with_unrepaired_damage
 open How did repeated chain hits and Sail Sewing interact with discrete sail damage levels?
