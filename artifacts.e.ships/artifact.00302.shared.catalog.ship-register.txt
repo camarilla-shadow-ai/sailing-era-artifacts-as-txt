@@ -1,5 +1,5 @@
 title Ships and build ports
-status undone
+status processing
 depends shared.catalog.fs-yard-profile, shared.catalog.localized-record
 identity 00302 shared.catalog.ship-register
 fact The US English client ship table contains 1202 records. [1]
@@ -28,6 +28,8 @@ rule A profile's Default build names the hull and hull material a standard order
 rule Sailing Era choice: a premium ship's cash, NC or ticket history is provenance. Rules that require an earnable counterpart, counterpart caps and no acquisition until the commission quest exists remain the adaptation. The historical flag alone neither enables nor bans a reviewed earned hull.
 rule Sailing Era choice: follow the English playable Ship ID, Performance, Capacity and Fitting slots blocks for base battle stats, retaining refit, grade, removable parts and damage as separate adjustments.
 rule Sailing Era choice: use size band for hull class, actual sailors for available crew and installed gun count for fire, keeping riding levels independent of NPC combat rank.
+rule Seeding preserves existing ship type identities and combat values. An unchanged seed keeps ship and part rows unchanged. The connected captain's ship sheet returns the seeded hull and fitted parts.
+rule Each playable profile retains hull terms, build ports and improvement caps. Missing default hull or material stays unknown.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Start here = Playable ship profiles lists each ship, all its build ports and its fittings. Ship eligibility states the decision for each variant ID. Use artifacts.e.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt for local terms.
 data Premium counterparts = artifacts.e.ships/artifact.00302.shared.catalog.ship-register.premium-counterparts.txt | 395 premium rows: earnable counterpart, method and the stats capped to it; 7 steam rows stay excluded
@@ -134,6 +136,9 @@ test BattleHull_should_resolve_560_armour_24_crew_40_to_68_and_40_guns_when_id_i
 test BattleHull_should_resolve_420_armour_20_crew_35_to_85_and_36_guns_when_id_is_10
 test BattleHull_should_exclude_stern_slot_when_active_hull_is_galley_29
 test BattleHull_should_keep_npc_level_unknown_when_only_riding_levels_exist
+test ShipRegister_should_keep_terms_ports_and_unknown_defaults_when_loading_playable_profiles
+test ShipRegister_should_keep_owned_ship_valid_when_upgrading_an_existing_type
+test ShipRegister_should_keep_ship_and_part_rows_and_show_the_seeded_ship_when_seeding_twice
 open Is Bermuda Sloop a battle ship (planner) or an adventure ship (klankamakazee), and is Santa Catalina battle or trade (WalkerPedia)?
 open Is Bounty size band 5 with ship handling 200 (planner) or band 4 with 160 (US Ivyro 2022)?
 open Does Windjammer have 6 improvements and no extensions (planner) or 5 and 2 (klankamakazee)?

@@ -1,5 +1,5 @@
 title Ship equipment
-status undone
+status done
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00303 shared.catalog.fitting-list
 fact The US English client additional_armor table contains 130 records. [1]
@@ -20,6 +20,11 @@ rule Stage every row in the cited selections with its native key. Return only re
 rule Extra armour plates and sprits/spankers carry decoded values from the US English client: plate armour, sailing speed and durability; sprit or spanker sail value, slot and durability. The English wiki (53 plates), Japanese wiki (87 plates, 10 sprits/spankers) and DOL ShipMaker (84 plate value pairs, 10 sail values) all agree with them. Decided 2026-12-01.
 rule Sailing Era choice: follow the US cannon and cannonball field positions in the audit for reviewed US variants and keep the Korean values separately by key.
 rule Sailing Era choice: follow the US description and mount code for Bow Pyro and leave unmatched or unreviewed variants unavailable.
+rule A listing respects the hull's available positions. Keep the sail axis, ram strength, special equipment direction and durability of each reviewed part.
+rule A missing US cannon stays unavailable after reseeding. Keep existing inventory references valid without offering a fitting.
+rule A decoration with a matched position uses that position only. Leave an unknown position empty.
+rule Reseeding a reviewed cannon links its US shell by native key without replacing the owned part or changing its wear.
+rule Keep Nojoy and ship planner entries as source references with their native keys. Preserve leading zeroes. An empty planner slot has no part key.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = additional_armor.jsonl / English block 4, additional_armor, all rows, native key at array offset 0, 130 records, native IDs 800100 to 801431
 data Evidence 2 = aux_sail.jsonl / English block 4, aux_sail, all rows, native key at array offset 0, 101 records, native IDs 600100 to 601883
@@ -82,6 +87,7 @@ data Resource index artifacts.d.items-ship-equipment/artifact.00303.shared.catal
 data Native crafting item directory = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.crafting-item-index.txt
 data Crafting ingredient and product routes = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Resource artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.cannon-fields.txt = Field positions, checked examples, coverage and shell IDs
+data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~FittingList_should|Name~CannonFields_should' passed 18/18
 ref [1] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.additional-armor.english-client.txt | Additional armor (US client / additional_armor) / English block 4, additional_armor, all rows, native key at array offset 0, 130 records, native IDs 800100 to 801431
 ref [2] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.aux-sail.txt | Aux sail (US client / aux_sail) / English block 4, aux_sail, all rows, native key at array offset 0, 101 records, native IDs 600100 to 601883
 ref [3] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.cannon.english-client.txt | Cannons (US client / cannon) / English block 4, cannon, all rows, native key at array offset 0, 798 records, native IDs 700100 to 742065
@@ -121,5 +127,10 @@ test CannonFields_should_keep_unavailable_when_us_row_is_absent
 test CannonFields_should_count_thirteen_differences_when_limited_to_226_archived_additions
 test CannonFields_should_count_49_when_comparing_penetration_and_range_across_all_559_pairs
 test CannonFields_should_count_50_when_including_durability_of_1082887
+test FittingList_should_keep_axis_direction_and_wear_when_listing_sails_rams_and_special_equipment
+test FittingList_should_keep_positions_separate_when_listing_a_flag
+test FittingList_should_keep_existing_references_without_a_fitting_when_a_cannon_has_no_us_row
+test FittingList_should_keep_installed_wear_and_link_shell_when_upgrading_a_reviewed_cannon
+test FittingList_should_retain_edition_keys_without_offering_source_parts_when_staging_nojoy_and_planner_entries
 open What is constant field eight and which updates account for the remaining balance differences between editions?
 open What firing behaviour belongs to untranslated Fire Arrow rows and unmounted cannonball labels?
