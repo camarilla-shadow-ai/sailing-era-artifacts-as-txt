@@ -1,5 +1,5 @@
 title Goods and market stock
-status undone
+status processing
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00305 shared.catalog.market-stock
 term Allied base price = purchase price at 100% market rate where the port is the player's own nation or an ally, so no customs duty applies (ducats)
@@ -42,6 +42,11 @@ rule East Asia ports have no ducat purchase listing; their goods are obtained on
 rule Hosehead and English wiki prices are duty-inclusive observations: they witness a base only at a duty-free port and are never loaded as a base on their own.
 rule Sailing Era choice: ordinary destination sell bases are authored rows in profile se-market-v1. A port row overrides a regional default. A missing port row and a missing selected regional default block publication of that sale pair. Observation rows stay observations and never become a runtime base. Local buyback of a good the port sells is half that port's selected buy base, taken before rate, duty, haggle and the one final rounding.
 rule Sailing Era choice: WalkerPedia tab 68 changes no base price; its buy prices fit the US bases times rate and duty, and its sell prices agree, so the step 2 US bases stay.
+rule Stage the selected US buy bases by port and good. Report and withhold rows with zero or missing amount or an unclear gate. Keep the same links and prices on a repeated load.
+rule Only ordinary market goods of 00743 may appear. Apply 00143 to the lower recorded gates and range ends. Show closed buys with both ways to unlock them and no available units.
+rule ReadMarket takes a port code and returns only the connected captain's docked market. Refuse at sea or on a port mismatch without returning prices.
+rule Show the local good name, trading category, allied buy base in ducats and remaining units under 00100 after this captain's consumption at this port. Show exhaustion at zero remaining.
+rule Until D4 is settled, show only selected sale bases, including expressly selected local buyback. Show a missing side as closed without a price.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = trade_good.jsonl / English block 4, trade_good, all rows, native key at array offset 0, 683 records, native IDs 1600001 to 1601136
 data Evidence 2 = trade_good_category.jsonl / English block 4, trade_good_category, all rows, native key at array offset 0, 20 records, native IDs 0 to 19
@@ -142,6 +147,21 @@ test MarketStock_should_reject_hosehead_price_as_base_when_port_duty_factor_is_n
 test MarketStock_should_use_buy_base_40_when_wheat_is_bought_in_seville
 test MarketStock_should_use_sell_base_53_when_wheat_is_sold_in_lisbon
 test MarketStock_should_block_publication_when_ordinary_sell_pair_has_no_selected_row
+test MarketStock_should_stage_only_withheld_buys_as_observations_when_loading_us_rows
+test MarketStock_should_keep_prices_and_links_when_seed_runs_twice
+test MarketStock_should_select_lower_gates_when_sources_give_ranges_or_disagree
+test MarketStock_should_load_only_three_wheat_sale_bases_when_profile_is_se_market_v1
+test MarketStock_should_exclude_ineligible_goods_when_ordinary_stock_is_read
+test MarketStock_should_refuse_without_prices_when_captain_is_at_sea
+test MarketStock_should_refuse_without_prices_when_port_differs_from_dock
+test MarketStock_should_open_for_everyone_when_development_reaches_the_gate
+test MarketStock_should_open_only_for_investor_when_ten_times_development_is_reached
+test MarketStock_should_use_personal_threshold_when_explicit_investment_replaces_default
+test MarketStock_should_keep_access_when_rank_bonus_is_lost
+test MarketStock_should_show_remaining_units_when_matching_rank_and_alliance_apply
+test MarketStock_should_show_exhaustion_when_captain_consumed_local_allowance
+test MarketStock_should_show_only_local_listings_when_connected_captain_reads_over_hub
+test MarketStock_should_preserve_local_specialty_when_buy_row_marks_it
 open Which customs duty produced the GVDB non-allied purchase of about 14 percent over the allied base? Opened resources.klankamakazee/market.prices-by-port.txt. That file does not state the duty rule.
 open Does the half-price buy-back at a selling port change with market rate, customs duty or local specialty status? Opened resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600557.txt. That file does not state a buy-back modifier.
 open What does klankamakazee Ma mean on the sell side when M is 0? Opened resources.klankamakazee/market.prices-by-port.txt. That file does not state the meaning of Ma.
