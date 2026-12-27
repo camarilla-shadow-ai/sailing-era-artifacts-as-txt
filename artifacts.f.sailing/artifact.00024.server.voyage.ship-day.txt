@@ -1,5 +1,5 @@
 title Daily ship upkeep
-status undone
+status done
 depends server.voyage.sailing-leg
 identity 00024 server.voyage.ship-day
 fact The port guide associates running out of food or water with increased fatigue. [1]
@@ -7,11 +7,15 @@ rule Accumulate sea ticks across course changes. At the configured ticks per day
 rule Sailing Era choice time-v1: accrue one voyage day every 60 eligible simulated seconds. Eligible means sailing, anchored, or an ordinary world-sea battle. Retired: reading under way as positive ship speed. Carry partial time across docking and reconnect. Docked, landed, dormant and private-battle time add no voyage day unless that profile says so. Each day charge max(1,ceil(crew / 10)) units of each ration for a crewed vessel before eligible conservation skills. Add five fatigue per unavailable ration type up to a maximum of 100. A crewless vessel has zero consumption. Use the ship-day receipt to advance construction once.
 rule Sailing Era choice time-v1: the authoritative step is 50-millisecond, 20 steps per simulated second. Environment time is shared by every scene. One environment day is 180 simulated seconds and is not a voyage day. The server calendar for farms, rewards and scheduled markets is UTC. Downtime does not replay player storm damage or voyage days. Seasonal wind keeps its own nine-hour UTC cycle.
 rule Sailing Era choice time-v1: host downtime pauses simulation and restores the last committed tick. A stored match keeps its remaining simulated time. UTC calendar buckets may catch up. Offline time grants no player voyage day.
+rule Save the active owned ship's voyage and supplies with one receipt per completed day. Save partial time on docking, disconnect and orderly shutdown. Start missing voyage clocks at sea.
+rule The server batches due captains outside the sea tick. Retrying or overlapping a save cannot charge the same day twice. A failed captain does not block another.
+rule Show the connected captain's voyage days and partial sea ticks with the ship's supplies. Pause upkeep in the demo and battle test stacks.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Port.txt / page.title=Port, #ne18b81e
 data Resource artifacts.f.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt = Japanese wiki / Port
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-27 ./command.a.all.tests.run.sh --no-terminal passed 796/796
 ref [1] artifacts.f.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt | Japanese wiki / Port / page.title=Port, #ne18b81e
 test ShipDay_should_consume_rations_once_when_day_boundary_is_crossed
 test ShipDay_should_increase_fatigue_when_water_cannot_cover_crew
@@ -22,4 +26,20 @@ test RuntimeClock_should_accrue_voyage_day_when_ship_is_anchored_for_sixty_secon
 test ShipDay_should_ignore_positive_speed_when_ship_is_docked
 test RuntimeClock_should_preserve_remaining_match_time_when_host_was_offline
 test Anchor_should_accrue_one_voyage_day_when_eligible_at_sea_for_sixty_seconds
+test ShipDay_should_use_zero_rations_when_ship_has_no_crew
+test ShipDay_should_cap_fatigue_at_100_when_both_rations_run_short
+test ShipDay_should_count_only_world_sea_battle_when_comparing_battle_modes
+test ShipDay_should_use_configured_rates_when_a_sailing_profile_is_supplied
+test ShipDay_should_advance_construction_once_when_day_is_retried
+test ShipDay_should_save_due_captains_together_when_voyages_are_missing
+test ShipDay_should_charge_each_day_once_when_saves_overlap
+test ShipDay_should_finish_other_captains_when_one_save_fails
+test ShipDay_should_never_spend_another_captains_supplies_when_active_ship_is_foreign
+test ShipDay_should_carry_partial_time_when_docking_and_departing_again
+test ShipDay_should_resume_partial_time_when_a_connection_is_lost
+test ShipDay_should_restore_the_paid_day_when_a_disconnect_loses_the_commit_reply
+test ShipDay_should_retry_a_rolled_back_disconnect_when_no_captains_remain_online
+test ShipDay_should_stop_offline_time_when_a_late_sea_update_follows_logout
+test ShipDay_should_pause_upkeep_when_demo_is_running
+test ShipDayEndToEnd_should_keep_partial_day_and_supplies_when_server_restarts
 open Did UWO accrue a voyage day while the ship was anchored? Opened resources.jp/wiki/Port.txt. That file does not state an answer.
