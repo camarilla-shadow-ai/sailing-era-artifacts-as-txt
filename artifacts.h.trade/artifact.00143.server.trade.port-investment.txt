@@ -1,5 +1,5 @@
 title Personal investment and city development
-status undone
+status processing
 depends server.trade.settle-cargo
 identity 00143 server.trade.port-investment
 term Development gate = city development points at which a market good is listed for every captain
@@ -30,11 +30,15 @@ rule Accept an investment only at a port of the captain's nation or allied to it
 rule Sailing Era choice (owner 2026-12-27): Formal Wear and Disguise Level are not required until their values per port are known.
 rule Grant fame of shares + INT(ducats / 10,000). Halve it when the captain's profession is not a merchant one, and halve it again when total fame before the deposit exceeds 20,000. Round down once, at the end.
 rule A repeating reward is granted once for each multiple of its amount that the captain's total crosses, so one large deposit can grant several.
-rule A reward without a recorded amount or matching item is reported by the import and never granted.
+rule Report missing reward amounts and unmatched items separately on import. Never offer or grant a reward without a recorded amount and a matching active item.
+rule Sailing Era choice: accept the full deposit when a reward lacks an amount or a matching item, including a missing or removed catalog item. Credit development, personal total, rank, influence and fame as usual. Keep deposits by captain and port so crossings can be reconstructed, and record only rewards actually granted.
+rule Sailing Era choice: if a matching reward cannot fit in inventory, refuse the entire deposit without charging.
+rule Sailing Era choice: seed reward items from the port reward export once per native code, preserving existing catalog rows. Investment reads the catalog without creating items.
 rule At the local official debit the price of the chosen shares and add it to the captain's city total. Issue each threshold reward once on crossing it and expose newly eligible local listings. Other cities retain their totals.
 rule Track personal investment in ducats by captain and port. For the same accepted deposit, debit once and credit the shared development pool of this port and world in the same transaction. Contributions from different captains accumulate. A replay restores the receipt without crediting either balance again.
 rule Persist city development in points separately from pooled ducats. Apply the edition-specific development update once per settlement and publish the new city value to every captain using that port. The Japanese investment notes report a 100 million ducat cap on the pooled amount reflected in a development update. Keep the full personal credit for each accepted deposit.
 rule Sailing Era starts a new port at zero points. On each UTC hour settle its world and port pool once. Apply up to 100000000 contributed ducats per hour, credit one point per 1000 ducats and carry all excess and fractional ducats into the next settlement. Cap the city at 100000 points. At the cap clear settled funds without issuing extra points. Keep personal investments uncapped and independent. Persist the carry and settlement hour together, including across restarts.
+rule Sailing Era choice: log a failed startup settlement, let the server start and retry by the next UTC hour, settling all outstanding hours once.
 rule Record the investing captain's nation on each committed deposit and credit influence to that nation; defection never moves earlier influence and keeps the captain's per-port totals and unlocked purchase rights.
 rule A market good with development gate D is listed for every captain once the port's development is at least D.
 rule Sailing Era choice: before that, the good is listed for a captain whose personal investment in the port is at least 10 x D ducats (exact multiple, no ladder rounding, so never dearer than the Hosehead ladder); an explicit investment gate in the data replaces 10 x D.
@@ -100,6 +104,27 @@ test PortInvestment_should_grant_13_fame_when_merchant_total_fame_is_20000
 test PortInvestment_should_grant_6_fame_when_merchant_total_fame_is_20001
 test PortInvestment_should_grant_three_tickets_when_visby_total_crosses_900000_in_one_deposit
 test PortInvestment_should_grant_no_ticket_when_visby_total_is_299999
+test PortInvestment_should_use_explicit_personal_gate_when_it_replaces_ten_times_development
+test PortInvestment_should_use_lower_end_when_gate_is_a_range
+test PortInvestment_should_apply_each_listing_bonus_when_rank_is_one_to_five
+test PortInvestment_should_settle_once_when_utc_hour_changes
+test PortInvestment_should_reload_pool_when_previous_hour_deposit_commits_during_settlement
+test PortInvestment_should_publish_previous_pool_when_deposit_reaches_hour_before_ticker
+test PortInvestment_should_carry_excess_and_fraction_when_contributions_exceed_hourly_limit
+test PortInvestment_should_catch_up_without_extra_points_when_restart_spans_several_hours
+test PortInvestment_should_reject_shares_when_captain_is_not_docked
+test PortInvestment_should_accept_shares_when_docked_at_an_allied_port
+test PortInvestment_should_keep_balances_when_reward_cannot_fit
+test PortInvestment_should_keep_balance_when_repeating_reward_would_overflow_stack
+test PortInvestment_should_credit_deposit_without_reward_when_amount_is_missing
+test PortInvestment_should_credit_crossing_without_reward_when_native_item_is_missing
+test PortInvestment_should_credit_crossing_without_reward_when_native_item_is_removed
+test PortInvestment_should_skip_unmatched_reward_when_an_unrelated_item_is_available
+test PortInvestment_should_seed_one_item_per_native_code_when_seed_runs_twice
+test PortInvestment_should_retry_by_next_hour_when_startup_settlement_fails
+test PortInvestment_should_use_existing_native_item_when_reward_name_differs
+test PortInvestment_should_retry_both_contributions_when_captains_race_for_first_deposit
+test PortInvestment_should_restore_capital_investment_when_docked_captain_replays_and_reconnects
 open Which item is the investment ticket NO.1 to NO.16, and the Aide Voyage Record? 65 of 181 rewards match no item file by name; until then the ticket tests use a fixture item.
 open Which Formal Wear and Disguise Level did each port require?
 open How much Sociability proficiency does one investment give?
