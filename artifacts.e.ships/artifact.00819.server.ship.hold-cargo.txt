@@ -1,5 +1,5 @@
 title Per-ship cargo in battle
-status undone
+status processing
 depends server.ship.active-hull, server.voyage.shipboard-fire, server.combat.loot-settlement
 identity 00819 server.ship.hold-cargo
 term hull cargo = the trade goods stored on one hull, capped by that hull's cargo capacity
@@ -35,6 +35,11 @@ fact The plunder-for-profit guide says an aide actuates Seize Cargo at most twic
 fact The Ivyro ship-skill list names Improved Hold, id 30002022, as protecting cargo against enemy plunder, and Camouflaged Hold, id 30002021, as making the enemy plunder a fake warehouse. Neither line states a share or a chance. [36]
 fact The Ivyro ship-skill list names Fireproof Wall, id 30002027, as largely reducing fire damage, and Earthquake-proof Hold, id 30002028, as lessening cargo-toppling damage. Neither line states a percent, and Fireproof Wall does not name skill 2144 or a Firebomb. [37]
 rule Each hull keeps its own cargo. The quantity on one hull cannot exceed that hull's cargo capacity, and it cannot go below zero.
+rule Count every unit of water, food, repair timber, ammunition and trade goods against the same effective hold. Hiring and transferring sailors use cabin places and leave the hold unchanged.
+rule ReadShip shows only the connected captain's active hull. Show used and free space and each cargo lot's good, quantity and recorded acquisition cost. Keep different costs for the same good separate.
+rule Load a positive quantity of a catalog good on the captain's own active ship only. The server supplies the acquisition cost. Reject the whole load if it does not fit and replay a successful request without adding another lot.
+rule Remove a lot when the last unit is consumed. Fire cannot consume more than remains or touch another hull's goods.
+rule In port refuse a change that would leave goods and supplies over capacity. Keep each lot on its own ship when switching active hulls.
 rule Accept a load that brings the active-hull starter, Explorer Barca, Korean ship 14168, to 53. Reject a load that would bring it to 54. The same one-over-capacity rejection applies to every other hull using that hull's own capacity.
 rule A Cargo Hold Capacity Improvement grade bonus adds only that hull's size-band amount. Small 1, including ship 14168, adds 6. It does not add the Small 2 amount of 12.
 rule Sailing Era choice: a battle can reduce the cargo on the hull that is in the battle. The reduction does not change any other hull's cargo. No loss percentage is added here.
@@ -95,6 +100,16 @@ test HoldCargo_should_add_6_when_size_band_is_small_1
 test HoldCargo_should_not_add_12_when_size_band_is_small_1
 test HoldCargo_should_accept_load_when_explorer_barca_total_is_53
 test HoldCargo_should_reject_load_when_explorer_barca_total_is_54
+test HoldCargo_should_show_separate_costs_when_two_lots_contain_the_same_good
+test HoldCargo_should_keep_both_costs_and_load_once_when_a_second_acquisition_replays
+test HoldCargo_should_refuse_the_whole_lot_when_goods_would_use_a_54th_space
+test HoldCargo_should_refuse_a_lot_when_the_quantity_is_not_positive
+test HoldCargo_should_refuse_a_lot_when_the_good_is_unknown
+test HoldCargo_should_refuse_a_lot_when_the_active_ship_belongs_to_another_captain
+test HoldCargo_should_show_only_the_active_hold_when_switching_between_owned_hulls
+test HoldCargo_should_keep_the_full_hold_unchanged_when_recruiting_and_transferring_crew
+test HoldCargo_should_refuse_activation_when_goods_and_supplies_exceed_the_selected_hold
+test HoldCargo_should_remove_the_empty_lot_when_fire_consumes_its_last_unit
 test HoldCargo_should_leave_the_other_hull_unchanged_when_battle_reduces_the_engaged_hull_by_2
 test HoldCargo_should_leave_stack_at_zero_when_battle_reduction_equals_3
 test HoldCargo_should_reject_reduction_when_battle_reduction_is_4_on_a_stack_of_3
