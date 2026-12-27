@@ -1,5 +1,5 @@
 title Ship skills and activation
-status undone
+status processing
 depends server.shipyard.install-skill, server.shipyard.grade-bonus
 identity 00447 server.ship.activate-skill
 fact WalkerPedia tab 64 and the JP skill table give original-selection shipbuilding ranks above 1: High Lookout 7, Deck Barrier 12, Cooking Room, Food Storage, Manufacture Lab and Special Lab 5, Melee Room, Shooting Room and Swordplay Training Room 12. [1] [6] [7]
@@ -47,6 +47,10 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Withhold effects wi
 rule Sailing Era choice (proposed 2026-12-22, owner review): Keep crew equipment and special activations 2500, 2503 and 2505 separate from ordinary installed ship effects and give neither demo side any of them.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Only apply High Lookout and Military Camouflage to eligible pre-entry NPC attack attempts, leaving player-initiated Engage unchanged.
 rule Sailing Era choice (proposed 2026-12-22, owner review): For protected fleet passives retain the last qualified contribution after the source sinks until battle end without enabling support orders from the wreck.
+rule Sailing Era choice: ReadShipSkills lists the seeded ship skills for the connected captain, separate from captain skills even for identical names and native IDs. Repeating the seed preserves the rows and links.
+rule Sailing Era choice: Show installation modes, technology ranks, active or passive use, vigor, duration, recast and play text. Retain unknown ranks, costs and effects as marked catalog entries without offers.
+rule Sailing Era choice: Preserve dedicated fitting ranks, permits, part quantities and restrictions. Resolve existing items by native ID or exact name and list unmatched parts without creating items.
+rule Sailing Era choice: Store reviewed naval effects and their numeric values for later use, retaining the owner review marks. Exclude evidence-only and crew rows.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #op_skill
 data Evidence 2 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #tech_skill
@@ -81,6 +85,14 @@ ref [16] resources.uwo-client/english-tables/skill.txt | UWO English client tabl
 ref [17] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/crew_equipment.jsonl | US block 4, Silver Scalpel 2602020 line 73, Refined Ram Blueprint 2602031 line 84 and Rough Refined Ram Blueprint 2602113 line 166
 ref [18] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 85, ordinary Surgery restriction
 ref [19] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 153-171 and 374-378 and resources.battle/uwo-battle-ring.pdf page 4, sources 7, 17 and 18
+test ShipSkillCatalog_should_keep_separate_skills_when_native_id_and_name_match
+test ShipSkillCatalog_should_preserve_skill_and_recipe_links_when_seed_runs_twice
+test ShipSkillCatalog_should_keep_english_terms_when_sources_disagree
+test ShipSkillCatalog_should_restrict_dedicated_fittings_when_size_or_propulsion_is_limited
+test ShipSkillCatalog_should_link_exact_parts_when_the_recipe_is_known
+test ShipSkillCatalog_should_withhold_skills_when_a_rank_cost_or_effect_is_unknown
+test ShipSkillCatalog_should_preserve_reviewed_values_when_reading_naval_effects
+test ShipSkillCatalog_should_show_enhance_ship_handling_when_captain_reads_seeded_skills
 test ActivateShipSkill_should_spend_twenty_vigor_when_navigation_two_uses_handling_in_battle
 test ActivateShipSkill_should_refuse_handling_without_debit_when_outside_battle
 test ActivateShipSkill_should_enable_allied_repair_passive_when_both_technology_ranks_are_met
