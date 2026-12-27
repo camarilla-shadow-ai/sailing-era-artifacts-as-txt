@@ -69,7 +69,7 @@ rule Sailing Era choice (owner 2026-12-24): For a grappled target ignore its par
 rule Sailing Era choice: Report both hull losses with one battery shot. Do not charge a second munition or repeat a Penetration bonus on later batteries.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Add 5 times R ordinary or 10 times R critical once to the first hitting battery of the order, multiply by crew fraction, outgoing and incoming 00447 factors and matching 00308 defence then floor once.
 rule Sailing Era choice (proposed 2026-12-22, owner review): On positive hull loss roll one secondary at min(100, 5 times blast) percent, doubled for double shot before capping.
-rule Sailing Era choice (proposed 2026-12-22, owner review): For normal or double success draw uniformly among one crew casualty, torn sail, damaged rudder and confusion, with double shot also costing one durability on the first working target fitting.
+rule Sailing Era choice (owner 2026-12-25, supersedes the 2026-12-22 proposal): On normal shot secondary success draw uniformly among one crew casualty, torn sail and damaged rudder. Double shot adds ordinary confusion and an ordinary leak to that uniform draw and costs one durability on the first working target fitting on every secondary success.
 rule Sailing Era choice (proposed 2026-12-22, owner review): For grape, chain, incendiary or smoke success instead remove ceil(crew / 10) crew, tear sail, start fire or apply smoke respectively.
 rule Sailing Era choice (proposed 2026-12-22, owner review): On positive grape, incendiary or smoke critical additionally remove 10 vigor, explode one available munition for 10 hull or reset all reloads to zero respectively.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Cap crew loss at remaining crew after subtracting floor(First Aid / 5) from the casualty count with a zero minimum, then apply qualifying 00447 shot effects once.
@@ -82,14 +82,17 @@ rule Sailing Era choice (owner 2026-12-23): Distant hits deal 3 to 10 percent of
 rule Sailing Era choice: Apply the fitted shell speed penalty to player and NPC hit rolls before the chance clamp. A speed of ten or more gives no bonus.
 rule Sailing Era choice: Use the 00124 target bearing at discharge for oblique shots as well as shots from directly abeam. A later turn during the visual flight cannot change the result.
 rule Sailing Era choice (owner 2026-12-25): Double shot can cause an ordinary leak, so its secondary draw includes one. A major leak needs a double-shot critical with Deck Destroyer. Normal shot causes no leak.
-rule Sailing Era choice (owner 2026-12-25, numbers proposed for review): Each normal shot battery hit that costs hull rolls confusion on its own at 30 percent minus 1.25 points per shown Leadership rank of the target, so 17.5 percent at rank 10 and 5 percent at rank 20. Normal shot then leaves confusion out of the uniform secondary draw.
+rule Sailing Era choice (owner 2026-12-25, numbers proposed for review): Each normal shot battery hit that costs hull rolls confusion on its own at 30 percent minus 1.25 points per shown Leadership rank of the target, never below zero, so 17.5 percent at rank 10 and 5 percent at rank 20. Normal shot then leaves confusion out of the uniform secondary draw.
 rule Sailing Era choice (owner 2026-12-25): Command Post 2101 (00447) prevents confusion from enemy cannon fire for its ship and the whole fleet, and does not cover mines. Steady Leadership (00694) prevents confusion and great confusion from any enemy cause on its own ship, except in Phantom Monster battles. Heavy Bombing 2040 adds a slowdown to normal shot only.
+rule Sailing Era choice: Use the battle crew pools of 00123 for cannon casualties.
+rule Sailing Era choice: Use the working fittings in ship loadout order, including mounted NPC guns. Disable a broken fitting as in 00119 and save wear on the owned copy once at settlement.
+rule Sailing Era choice: A double-shot critical with Deck Destroyer checks leak prevention once even when the secondary also selects a leak.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Bombardment.txt / page.title=Bombardment, #d3501669
 data Resource artifacts.l.combat/artifact.00124.server.combat.naval-volley.bombardment-source-notes.txt = Japanese wiki / Bombardment
 data Title touching this = Veteran Admiral | artifacts.c.titles/artifact.00810.shared.catalog.titles.veteran-admiral.txt
 data Title touching this = Battle-scarred Hero | artifacts.c.titles/artifact.00810.shared.catalog.titles.battle-scarred-hero.txt
-data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 522/522
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 1474/1474
 ref [1] artifacts.l.combat/artifact.00124.server.combat.naval-volley.bombardment-source-notes.txt | Japanese wiki / Bombardment / page.title=Bombardment, #d3501669
 ref [2] resources.jp/wiki/Bombardment.txt | JP GVO wiki (snapshot 2026-11-26) Bombardment, line 13, sections fa5df371 through nf641afd, crew and aim lines 10-54
 ref [3] resources.jp/wiki/Bombardment.txt | JP GVO wiki (snapshot 2026-11-26) Bombardment, line 81, measurements 68-77, fit 79-86, rounding 109 and provisional Reloading 111-117
@@ -205,6 +208,23 @@ test NavalVolley_should_use_seven_eighths_when_galleon_has_67_crew_and_30_guns
 test NavalVolley_should_deal_five_when_critical_uses_armour_equal_to_64_pierce
 test NavalVolley_should_reduce_critical_to_zero_when_armour_absorbs_64_pierce
 test NavalVolley_should_double_secondary_chance_when_loaded_shell_is_double
+test NavalVolley_should_confuse_through_3000_when_leadership_is_zero
+test NavalVolley_should_confuse_through_1750_when_leadership_is_ten
+test NavalVolley_should_confuse_through_500_when_leadership_is_twenty
+test NavalVolley_should_roll_confusion_per_damaging_battery_when_secondary_fails
+test NavalVolley_should_allow_leadership_one_to_cure_when_normal_shot_confuses
+test NavalVolley_should_prevent_ordinary_confusion_when_command_post_protects_the_fleet
+test NavalVolley_should_prevent_enemy_confusion_when_steady_leadership_applies
+test NavalVolley_should_allow_enemy_confusion_when_steady_leadership_faces_a_phantom_monster
+test NavalVolley_should_draw_three_equal_outcomes_when_normal_secondary_succeeds
+test NavalVolley_should_draw_five_equal_outcomes_when_double_secondary_succeeds
+test NavalVolley_should_check_bulkhead_once_when_deck_destroyer_and_secondary_both_cause_leak
+test NavalVolley_should_settle_wear_once_when_double_shot_breaks_a_cannon
+test NavalVolley_should_wear_first_garay_battery_when_double_secondary_succeeds
+test NavalVolley_should_remove_stern_support_when_double_shot_breaks_a_sterncastle
+test NavalVolley_should_allow_friendly_confusion_when_a_melee_partner_has_enemy_protection
+test NavalVolley_should_apply_critical_effects_when_secondary_fails
+test NavalVolley_should_preserve_hull_beyond_impact_when_incendiary_critical_finds_no_munitions
 test NavalVolley_should_reject_fire_arrow_without_spending_when_shell_id_is_14
 test NavalVolley_should_scale_damage_by_distance_band_when_hit_lands
 test NavalVolley_should_use_each_cannons_range_when_distant_shots_hit_without_evasion
