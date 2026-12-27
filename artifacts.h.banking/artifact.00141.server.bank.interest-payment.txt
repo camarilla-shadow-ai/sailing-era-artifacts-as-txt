@@ -1,11 +1,22 @@
 title Interest payment
-status undone
+status done
 depends server.bank.transfer-funds, server.voyage.ship-day
 identity 00141 server.bank.interest-payment
 fact The Japanese guide pays 0.5 percent of deposits to the wallet every 30 sailing days with a normal ceiling of 50000 ducats. [1]
 rule At each completed 30-day interval credit the lesser of 50000 and the integer floor of balance divided by 200. Record the interval with its payment. Use the normal ceiling for all project captains.
+rule Credit the wallet without changing the deposit. Record even a zero payment with the captain, interval, completed day and deposit.
+rule Count settled 00024 days for the captain across voyages and hulls. Docking can settle a day but docked time adds none. Settle each crossed interval in the ship day transaction.
 data Evidence 1 = resources.jp/wiki/Bank.txt / page.title=Bank, #tdc593d5
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 1746/1746
 ref [1] artifacts.l.combat/artifact.00129.server.combat.wreck-recovery.bank-source-notes.txt | Japanese wiki / Bank / page.title=Bank, #tdc593d5
 test InterestPayment_should_credit_five_when_balance_is_1000_on_day_30
 test InterestPayment_should_cap_interest_when_balance_exceeds_ten_million
 test InterestPayment_should_skip_duplicate_when_interval_was_paid
+test InterestPayment_should_record_zero_when_balance_is_199
+test InterestPayment_should_credit_one_when_balance_is_200
+test InterestPayment_should_credit_50000_when_balance_is_ten_million
+test InterestPayment_should_preserve_deposit_when_balance_is_near_one_billion
+test InterestPayment_should_wait_when_day_30_is_incomplete
+test InterestPayment_should_pay_each_interval_once_when_many_days_settle_together
+test InterestPayment_should_count_prior_voyages_when_docking_settles_day_30
+test InterestPayment_should_retain_one_credit_when_day_transaction_retries

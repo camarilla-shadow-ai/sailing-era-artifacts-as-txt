@@ -1,14 +1,34 @@
 title Transfer funds
-status undone
+status done
 depends server.world.facility-entry, server.storage.unit-of-work
 identity 00140 server.bank.transfer-funds
 fact The Japanese bank allows withdrawal at any branch and caps deposits at one billion ducats. [1]
 rule Move a positive amount between wallet and bank in one transaction at any bank. Reject insufficient funds and balances over the cap. Store one account per captain across branches.
+rule Use the connected captain for the account read and both orders. Resolve the branch from the docked port's loaded Bank Clerk services in 00717, including shared counters.
+rule A deposit may bring the bank balance to 1,000,000,000 ducats.
+rule Sailing Era choice: Reject the whole withdrawal if it would exceed the configured wallet capacity or overflow the stored balance.
+rule Serialize competing orders. Store the transfer with the command receipt in the same transaction as both balances. Replaying a request after reconnect or restart cannot move money again.
+rule A battle or accident never reduces deposits. Only a specified carried-money loss can reduce the wallet.
 data Evidence 1 = resources.jp/wiki/Bank.txt / page.title=Bank, #d6508a24
 data Title touching this = Cranio Espada | artifacts.c.titles/artifact.00810.shared.catalog.titles.cranio-espada.txt
 data Title touching this = Fortune Maker | artifacts.c.titles/artifact.00810.shared.catalog.titles.fortune-maker.txt
 data Title touching this = Legendary Tycoon | artifacts.c.titles/artifact.00810.shared.catalog.titles.legendary-tycoon.txt
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 1746/1746
 ref [1] artifacts.l.combat/artifact.00129.server.combat.wreck-recovery.bank-source-notes.txt | Japanese wiki / Bank / page.title=Bank, #d6508a24
 test TransferFunds_should_withdraw_elsewhere_when_deposit_was_made_in_lisbon
 test TransferFunds_should_reject_deposit_when_total_exceeds_one_billion
 test TransferFunds_should_reject_withdrawal_when_amount_exceeds_deposit
+test TransferFunds_should_accept_deposit_when_total_is_exactly_one_billion
+test TransferFunds_should_keep_both_balances_when_wallet_cannot_cover_deposit
+test TransferFunds_should_refuse_both_directions_when_amount_is_not_positive
+test TransferFunds_should_keep_deposit_when_withdrawal_cannot_fit_in_wallet
+test TransferFunds_should_refuse_orders_when_at_sea
+test TransferFunds_should_refuse_orders_when_only_another_port_has_a_bank
+test TransferFunds_should_use_connected_captain_when_client_supplies_another_owner_and_port
+test TransferFunds_should_keep_one_transfer_when_competing_orders_need_the_same_funds
+test TransferFunds_should_reject_changed_order_when_request_id_repeats
+test TransferFunds_should_rollback_both_balances_when_receipt_write_fails
+test TransferFunds_should_preserve_both_balances_when_ordinary_battle_is_lost
+test TransferFunds_should_preserve_both_balances_when_fire_damages_the_hull
+test TransferFunds_should_keep_one_service_per_named_port_when_reseeding
+test TransferFunds_should_restore_both_balances_when_hub_orders_repeat_after_restart
