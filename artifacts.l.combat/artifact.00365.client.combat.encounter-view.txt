@@ -27,6 +27,8 @@ fact The skill menu child starts at four pixels and advances its entries by 32 p
 fact SA group 0 maps skills 103, 114, 115, 116 and 117 to 24 by 28 pixel blocks 70, 77, 78, 79 and 80. [29]
 fact The book uses GM2 bases 18 closed and 21 open. The separate upper arrow uses bases 24 and 27 for a different panel. Each group has three sprites. [37] [38] [46]
 fact The skill grid and the numbered in-use icons have separate button lists and release handlers. Both draw pressed icons two pixels right and down. [39] [40] [41] [47]
+fact The three numbered skill faces below the grid brighten and fade together about once per second. They remain visible between peaks. [99]
+fact The active slot creates a second skill image or sets a separate flash flag. The unflagged image receives half the shared 1000 ms brightness wave as opacity. The flag selects a 500 ms tint instead. [40] [100] [101]
 fact A press plays sound 0x600 and captures a button. Releasing on another button does not dispatch the captured command. [42] [43] [44] [48]
 fact The rail decoration draws GM0 1133 behind a cycle of sprites 1121 through 1132. The frame threshold is 1/15 second at normal speed. [45]
 fact GM2 has round 24 pixel buttons, including arrows, chest and skull, and a navy three-piece side background. [30]
@@ -124,6 +126,7 @@ rule Sailing Era choice: Use the local GM0 blue frame and a dark title strip on 
 rule Sailing Era choice: Use the fast skills shortcuts from 00820 in combat. F11 and Ctrl+Q toggle the same learned skills panel as the side arrow. Preserve gun bindings and target.
 rule Sailing Era choice (owner 2026-12-23): Make the whole 32 pixel skill cell clickable. Depress the icon immediately and play a short click for a permitted skill press. Give disabled presses a red flash and keep the reason visible for one second even if the pointer moves off the menu.
 rule Sailing Era choice (owner 2026-12-23): While the server reports a running skill, show its learned icon in dim grayscale and the numbered cancellation icon in full colour. Restore the learned icon on cancellation or expiry. Apply this to local art and labelled fallback icons. Leave unrelated skills steady.
+rule Sailing Era choice (owner 2026-12-25): Pulse the full-colour active skill icons together once a second, from normal brightness to an extra 127/255 at half a second and back along a half sine. Keep the grid, slot numbers and seconds steady. Apply the same pulse to folded and labelled active icons.
 rule Sailing Era choice (owner 2026-12-23): Leave the skill grid and timer icons free of added outlines on mouse press and activation. Keep labelled tiles in their normal colours when active. Confirm activity with the numbered slot and remaining seconds. Show activation or deactivation once in the captain's battle feed when server skill state changes. Leave timers and range under server control.
 rule Sailing Era choice (owner 2026-12-23): Mouse hover shows the skill description and hand cursor without focus decoration. Keep the brief press movement and sound. Only show a navigation highlight after gamepad input.
 rule Sailing Era choice: Use the D-pad to enter and move through learned skills. Open the folded panel on navigation. The south button presses the focused skill under the same rules as a mouse click. The east button, mouse input, focus loss, controller removal and battle changes release focus.
@@ -261,6 +264,9 @@ ref [95] https://www.youtube.com/watch?v=l33woLOcqxY&t=693s | 11:33 to 11:36, MA
 ref [96] resources.uwo-decompiled/c/006342c0.c | lines 24 to 56, chat controls
 ref [97] resources.uwo-extracted/groups/ui/0010/local/gm000000.bin/c5e448c65fba91c9bf17/ | atlas 14, sprites 751, 754, 805, 840, 843 and 852 to 854
 ref [98] resources.uwo-decompiled/c/0062f8a0.c | lines 110 to 130, text capacity and eviction
+ref [99] https://youtu.be/nzuiUanq0s4?t=283 | 4:43 to 4:47, three numbered active skill icons
+ref [100] resources.uwo-decompiled/c/00bfa820.c | lines 47 to 86, shared button tint and overlay opacity
+ref [101] resources.uwo-decompiled/c/00a85dd0.c | lines 12 to 16, one-second brightness wave
 test EncounterView_should_show_crew_actions_when_boarding_begins
 test EncounterView_should_show_technique_gauge_when_land_fight_begins
 test EncounterView_should_remove_commands_when_encounter_ends
@@ -270,6 +276,9 @@ test BattleHud_should_gray_only_the_grid_copy_when_accuracy_is_running
 test BattleHud_should_gray_the_learned_icon_when_a_labelled_skill_is_running
 test BattleHud_should_keep_the_plain_tile_colours_when_a_labelled_skill_activates
 test BattleHud_should_ignore_grid_repeats_and_cancel_only_from_the_timer_when_a_skill_is_active
+test BattleHud_should_pulse_only_the_numbered_icons_together_when_skills_are_active
+test BattleHud_should_keep_the_pulse_when_the_skill_menu_is_folded
+test BattleHud_should_pulse_the_active_icon_when_using_the_labelled_skill_panel
 test BattleHud_should_ignore_the_learned_tile_when_the_labelled_skill_is_active
 test BattleHud_should_cancel_only_from_the_numbered_slot_when_the_gamepad_selects_an_active_skill
 test BattleHud_should_depress_only_the_held_icon_and_abort_when_released_elsewhere

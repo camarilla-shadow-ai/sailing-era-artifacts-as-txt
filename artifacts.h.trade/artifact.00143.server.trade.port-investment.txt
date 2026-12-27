@@ -16,7 +16,22 @@ fact Hosehead's US port guide marks investment goods with I- (personal investmen
 fact In 58 of 64 port and good pairs, the Hosehead I- gate is the smallest ladder step at or above 10 x the klankamakazee development gate: London Iron I-180K with development 18000 (klankamakazee investment 180000), Genoa Velvet I-180K D-18K with development 18000, Genoa Milk I-720K with development 63000. [8] [9] [11]
 fact Hosehead D- gates match the klankamakazee development gate in 8 of 20 pairs; for example Kaffa Iron Ore shows D-18K on Hosehead and 60000 on klankamakazee. [8] [9] [11]
 fact WalkerPedia lists the development of 91 non-European US ports between 30135 and 70000, with 16 at 70000, and the top five investors' total in million ducats; its control column is the sheet formula (development - 20000) / 1000. [10]
-rule At the local official debit an affordable positive investment and add it to the captain's city total. Issue each threshold reward once on crossing it and expose newly eligible local listings. Other cities retain their totals.
+fact Investment is made with the town official in the captain's own territories and allied ports; in a major city it is made at the royal palace. [6] [7]
+fact A captain normally cannot invest in another nation's major city or territory; a sea feud, fortress battle or historical event can allow it for a time. [7]
+fact Investment needs a high enough Formal Wear Level, or Disguise Level in Islamic regions, and the palace asks for more than a town official. [6] [7]
+fact Fame from one investment is the number of shares plus the ducats divided by 10,000; captains who are not merchants receive half, and the gain is halved again once total fame exceeds 20,000. [7]
+fact Several captains can reach a personal investment cap of 100G ducats in one port. [7]
+fact Some ports give a ticket or aide item for every 300,000 to 50,000,000 ducats invested instead of one recipe book. [7]
+fact An investment also trains Sociability. [6]
+rule Sailing Era choice (owner 2026-12-27): A captain invests a whole number of shares, one or more. The command carries the share count and the total the captain saw; the server computes the price and refuses a different total.
+rule Sailing Era choice (owner 2026-12-27): Every share in one deposit has the same price, taken from the captain's total in the port before the deposit. The next deposit uses the new total.
+rule Before confirmation show the share price, the largest affordable share count, the captain's total and rank, the city development, and the next reward with the ducats still missing.
+rule Accept an investment only at a port of the captain's nation or allied to it, while the captain is docked there.
+rule Sailing Era choice (owner 2026-12-27): Formal Wear and Disguise Level are not required until their values per port are known.
+rule Grant fame of shares + INT(ducats / 10,000). Halve it when the captain's profession is not a merchant one, and halve it again when total fame before the deposit exceeds 20,000. Round down once, at the end.
+rule A repeating reward is granted once for each multiple of its amount that the captain's total crosses, so one large deposit can grant several.
+rule A reward without a recorded amount or matching item is reported by the import and never granted.
+rule At the local official debit the price of the chosen shares and add it to the captain's city total. Issue each threshold reward once on crossing it and expose newly eligible local listings. Other cities retain their totals.
 rule Track personal investment in ducats by captain and port. For the same accepted deposit, debit once and credit the shared development pool of this port and world in the same transaction. Contributions from different captains accumulate. A replay restores the receipt without crediting either balance again.
 rule Persist city development in points separately from pooled ducats. Apply the edition-specific development update once per settlement and publish the new city value to every captain using that port. The Japanese investment notes report a 100 million ducat cap on the pooled amount reflected in a development update. Keep the full personal credit for each accepted deposit.
 rule Sailing Era starts a new port at zero points. On each UTC hour settle its world and port pool once. Apply up to 100000000 contributed ducats per hour, credit one point per 1000 ducats and carry all excess and fractional ducats into the next settlement. Cap the city at 100000 points. At the cap clear settled funds without issuing extra points. Keep personal investments uncapped and independent. Persist the carry and settlement hour together, including across restarts.
@@ -32,6 +47,7 @@ data Language = English client names are used where matched. Other historical wo
 data Evidence 1 = resources.jp/wiki/Town__Lisbon.txt / page.title=Town/Lisbon, #q3693fda
 data Evidence 3 = resources.fandom/pages/Special-Shipbuilding.txt / page.title=Special Shipbuilding, revision 120468
 data Evidence 4 = resources.jp/wiki/Investment.txt / page.title=Investment, #je183239
+data Resource artifacts.h.trade/artifact.00143.server.trade.port-investment.port-rewards.txt = Rewards of 181 ports with amount, repetition and item link
 data Resource artifacts.h.trade/artifact.00143.server.trade.port-investment.special-shipbuilding-source-notes.txt = English wiki / Special Shipbuilding
 data Resource artifacts.h.trade/artifact.00143.server.trade.port-investment.investment-source-notes.txt = Japanese wiki / Investment
 data Gate data = artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt | each port companion, block US prices (English edition): klankamakazee investment and development, Hosehead TS I- and D- cells; line US development (WalkerPedia 69)
@@ -58,7 +74,7 @@ test PortInvestment_should_preserve_other_cities_when_investing_in_lisbon
 test PortInvestment_should_reject_amount_when_wallet_is_short
 test PortInvestment_should_combine_contributions_when_two_captains_invest_in_one_port
 test PortInvestment_should_credit_each_deposit_once_when_two_captains_invest_and_one_retries
-test PortInvestment_should_publish_one_point_when_two_contributions_total_one_thousand
+test PortInvestment_should_publish_six_points_when_two_captains_buy_one_3000_share_each
 test PortInvestment_should_keep_former_nation_influence_when_investor_defects
 test PortInvestment_should_keep_purchase_rights_when_investor_defects
 test PortInvestment_should_hide_good_when_development_is_17999_and_gate_is_18000
@@ -72,6 +88,22 @@ test PortInvestment_should_charge_4000_per_share_when_captain_total_reaches_2000
 test PortInvestment_should_apply_lower_gate_when_us_sources_disagree
 test PortInvestment_should_keep_unlock_when_captain_drops_out_of_top_five
 test PortInvestment_should_keep_development_when_no_investment_arrives_for_a_month
+test PortInvestment_should_charge_30000_when_new_investor_buys_ten_shares
+test PortInvestment_should_keep_one_price_when_deposit_crosses_200000
+test PortInvestment_should_reject_shares_when_count_is_zero
+test PortInvestment_should_reject_shares_when_expected_total_is_outdated
+test PortInvestment_should_reject_shares_when_port_is_neither_own_nor_allied
+test PortInvestment_should_quote_largest_affordable_count_when_captain_opens_investment
+test PortInvestment_should_grant_13_fame_when_merchant_buys_ten_3000_shares
+test PortInvestment_should_grant_6_fame_when_explorer_buys_ten_3000_shares
+test PortInvestment_should_grant_13_fame_when_merchant_total_fame_is_20000
+test PortInvestment_should_grant_6_fame_when_merchant_total_fame_is_20001
+test PortInvestment_should_grant_three_tickets_when_visby_total_crosses_900000_in_one_deposit
+test PortInvestment_should_grant_no_ticket_when_visby_total_is_299999
+open Which item is the investment ticket NO.1 to NO.16, and the Aide Voyage Record? 65 of 181 rewards match no item file by name; until then the ticket tests use a fixture item.
+open Which Formal Wear and Disguise Level did each port require?
+open How much Sociability proficiency does one investment give?
+open Which reward amount applies at the ports without one in the port companions?
 open What is the Hosehead I- ladder (60K to 720K): fixed steps in the game's investment menu, or the guide author's rounding?
 open Which development gate is right where Hosehead and klankamakazee disagree (12 of 20 pairs, for example Kaffa Iron Ore 18000 or 60000)?
 open What do the WalkerPedia 69 item prefixes mean (6-diamond, c-lumber, cc-lumber, 1c-silver, 1v-silver*)?

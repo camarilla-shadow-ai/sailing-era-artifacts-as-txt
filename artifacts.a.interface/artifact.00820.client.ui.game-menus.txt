@@ -112,6 +112,12 @@ fact The Journal menu opens Map/Star Atlas Investigations. [19] [24]
 fact Map/Star Atlas Investigations lists investigation items after the ship arrives at the investigation sea area. [24]
 fact The practice ship shows a name strip next to the hull before the tutorial conversation opens. [26]
 fact The ship command popup has a blue background and a name strip. The first oval is crossed swords. Up to four ovals fit across a row. The cross sits alone at bottom right. Command names are absent at rest. In combat four turquoise pointers surround the selected name and a blue card shows durability and crew. [25]
+fact At 4:48 to 4:50 the centred Use Item window starts with a cyan outline on the first item. Hovering shows details for another item. The outline transfers to Loaded Explosive and the window closes with the pointer still over that item. [39]
+fact Use Item enables grid selection. Press moves the marked layers and outline two pixels right and down. The inverse move restores the layers. [40] [41] [42] [43]
+fact In the reference client a release inside selects. Enter and double click send separate activation events to the same use handler as OK. [44] [45] [46] [47]
+fact The Use Item grid routes left button release to event 1 and left double click to event 4. Event 1 updates OK availability. Event 4 invokes the same item action as OK. [44] [46] [47] [48] [49] [50] [51]
+fact At 5:44 Bell of Withdrawal is selected while the tooltip changes to Loud Bomb. At 5:51 the bells still number 69 and the bombs have fallen from 56 to 55. [52]
+fact At 2:12 the pointer stays on Bell of Withdrawal as Use Item closes. At 2:18 the count has fallen from 58 to 57. Neither recording displays mouse button events. [52] [53]
 rule A land-screen command listed under Character, Ship/Fleet, Journal, Community, or System opens from that menu. A command or window class with no opened parent is left unknown.
 rule A shown command uses the English label from command text block 4. A game window class with no opened description is not given a button result.
 rule The guild-master menu offers Learn skill, Forget skill, Skill refinement, Change job, Grand naval battle information, and Voyager merit exchange. The five-request list stays on the quest mediator.
@@ -126,6 +132,13 @@ rule Sailing Era choice (owner 2026-12-25): Import every indexed item icon for l
 rule Sailing Era choice (owner 2026-12-25): Include directly mapped skill, ship, tavern and pet icons from the extracted image banks. Keep unidentified groups separate for review. Retain native filenames and IDs.
 rule Sailing Era choice (owner 2026-12-25): Preview both pictured notifications in Inventory. Centre the message inside a dark framed panel sized to its text, with room for an optional item icon on the left. Use the item table and native ID to select the icon. The samples award no items or fame.
 rule Sailing Era choice (2026-12-25): When the client is connected, Inventory shows the captain's real stacks in a grid of ten columns, the used and total places, and the details of the stack under the pointer. Offline it keeps the mock preview.
+rule Sailing Era choice (owner 2026-12-25): Show the six command sprites directly over the scene with transparent gaps. In normal sailing show the right edge arrow, skills and chest controls below them. The arrow and skills controls open Skills. The chest opens Use Item both under sail and in battle.
+rule Sailing Era choice (owner 2026-12-25): Use Item lists carried consumables and equipment with a use effect. A single click selects without spending, including on the first item. Double-click the same stack to use it once. Keep the filter when the server refreshes the inventory.
+rule Sailing Era choice (owner 2026-12-25): While the captain is in melee, show only items marked for melee in Use Item. Update an open chest on entering and leaving melee. Clear any pending selection when the list changes mode. Keep Character Inventory complete.
+rule Sailing Era choice (owner 2026-12-25): Use Item has the pictured compact translucent frame, silver title strip, five columns and five visible rows with a vertical scrollbar. Hovering an item shows its name, effect and description in a floating tooltip. Keep the full Inventory grid separate.
+rule Sailing Era choice (owner 2026-12-25): In Use Item and Inventory give a usable item the button cursor and press sound, show the held state over the icon, and cancel on release outside.
+rule Sailing Era choice (2026-12-25): Move the pressed icon, count and outline two pixels right and down together without moving adjacent items or hit areas. Release outside cancels immediately. Keep a quick tap visible for at least 70 ms from press, then return to rest. Ignore further use during dismissal.
+rule Sailing Era choice (owner 2026-12-25): Centre Use Item in the viewport. Start with the first tile outlined in cyan. Hover shows details without changing selection. A double-click flashes the selected tile and dismisses the window. OK or Enter uses the focused item once. Back dismisses without spending. Never repeat a submitted use.
 data Local notification frame = resources.uwo-extracted/groups/ui/0010/local/gm000000.bin/c5e448c65fba91c9bf17/atlas-022.png | sprites 1082 to 1090 in row order | visual match to supplied examples
 data Local icon groups = sa 0 skill | sc 1 ship | sc 5 tavern_menu | sc 13 pet | match English table IDs only
 data Notification examples = You have gained 18 Battle Fame. (Gained a bonus 20%!) | Obtained Gemstone Processing Kit | item 1504186
@@ -170,6 +183,21 @@ ref [35] resources.uwo-decompiled/c/00c01480.c | lines 14-27, animated rail deco
 ref [36] resources.uwo-decompiled/c/00c00af0.c | lines 36-79, skill panel loading and open states
 ref [37] resources.uwo-decompiled/c/00c00ec0.c | lines 12-24, release routes to panel command
 ref [38] resources.uwo-decompiled/c/00bfa200.c | lines 16-35, pressed and disabled state selection
+ref [39] https://youtu.be/nzuiUanq0s4?t=288 | 4:48 to 4:50, Use Item in melee
+ref [40] resources.uwo-decompiled/c/00837910.c | lines 43-48, selection grid 0x2769
+ref [41] resources.uwo-decompiled/c/00a2cf20.c | lines 21-31, grid layer press
+ref [42] resources.uwo-decompiled/c/00a2cf80.c | lines 21-31, grid layer release
+ref [43] resources.uwo-decompiled/c/00a2e020.c | lines 15-31, pressed outline
+ref [44] resources.uwo-decompiled/c/00a2e950.c | lines 43-69, release and event 1
+ref [45] resources.uwo-decompiled/c/00a2eab0.c | lines 16-31, Enter and event 3
+ref [46] resources.uwo-decompiled/c/00a2e880.c | lines 32-41, second click and event 4
+ref [47] resources.uwo-decompiled/c/008381a0.c | lines 17-74, OK and grid events
+ref [48] resources.uwo-decompiled/c/00d8aa40.c | lines 15 and 42, left release 0x0202 calls slot 0x6c
+ref [49] resources.uwo-decompiled/c/00d8a830.c | lines 15 and 42, left double click 0x0203 calls slot 100 decimal
+ref [50] resources.uwo-decompiled/project/uwo.gpr | GVOnline.bin read-only CGridUseItemChild vftable 01037774, offsets 0x64 and 0x6c point to 00a2e880 and 00a2e950
+ref [51] https://learn.microsoft.com/en-us/windows/win32/inputdev/wm-lbuttondblclk | WM_LBUTTONDBLCLK and the order of button messages
+ref [52] https://youtu.be/l33woLOcqxY?t=343 | UWO TYPHOON, 5:43 to 5:52, changing the selected battle item before use
+ref [53] https://youtu.be/EPVpO28YI7E?t=132 | Guides By Rinc, 2:12 to 2:19, using the first item directly from its tile
 test NotificationPanel_should_fit_the_frame_to_text_when_no_picture_is_given
 test NotificationPanel_should_place_the_picture_beside_the_message_when_an_item_is_shown
 test GameMenus_should_preview_fame_and_the_correct_item_when_inventory_is_opened
@@ -180,6 +208,28 @@ test CharacterPreview_should_show_the_dressed_model_when_reopening_after_viewing
 test CharacterPreview_should_use_matching_parts_when_changing_body
 test CharacterPreview_should_browse_each_local_asset_when_changing_selection
 test CharacterPreview_should_draw_the_nearest_textured_surface_when_parts_overlap
+test GameMenus_should_focus_the_first_tile_when_use_item_opens_in_the_viewport
+test GameMenus_should_keep_the_chest_open_without_spending_when_an_item_is_clicked_once
+test GameMenus_should_confirm_the_selected_stack_when_enter_is_pressed
+test GameMenus_should_keep_selection_without_spending_when_switching_between_items
+test InventoryPage_should_not_use_a_replacement_when_a_stack_changes_between_clicks
+test GameMenus_should_flash_then_dismiss_when_an_item_is_chosen
+test InventoryPage_should_move_only_the_pressed_tile_when_holding_an_item
+test InventoryPage_should_rebound_without_spending_when_released_outside
+test InventoryPage_should_show_the_press_then_rebound_when_a_tap_finishes_between_frames
+test InventoryPage_should_ignore_another_selection_when_dismissing_use_item
+test InventoryPage_should_ignore_the_second_click_when_a_refresh_replaces_the_spent_stack
+test GameMenus_should_use_the_focused_item_only_when_ok_is_clicked
+test GameMenus_should_dismiss_without_an_extra_use_when_a_footer_button_is_clicked
+test GameMenus_should_show_five_columns_and_a_floating_tooltip_when_the_chest_opens
+test GameMenus_should_scroll_by_row_when_use_items_exceed_five_rows
+test GameMenus_should_show_a_pressed_item_when_the_pointer_is_down
+test GameMenus_should_leave_the_scene_visible_when_drawing_command_sprites
+test GameMenus_should_open_skills_when_a_sailing_arrow_is_clicked
+test GameMenus_should_limit_the_chest_to_melee_items_when_the_captain_enters_melee
+test GameMenus_should_restore_the_open_chest_when_melee_ends
+test GameMenus_should_show_only_usable_items_when_the_sailing_chest_opens
+test GameMenus_should_open_use_item_when_the_battle_chest_is_clicked
 test GameMenus_should_show_six_commands_when_the_sea_interface_is_visible
 test GameMenus_should_request_the_selected_page_when_a_captain_or_ship_entry_is_clicked
 test GameMenus_should_dismiss_without_dispatch_when_the_pointer_leaves_or_the_menu_closes
