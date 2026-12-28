@@ -1,11 +1,19 @@
 title Issue cheque
-status undone
+status done
 depends server.bank.transfer-funds, server.storage.command-receipt
 identity 00382 server.bank.issue-cheque
 fact A cheque represents one million ducats. Issue costs two percent, redemption credits face value and both operations require 10000 total fame. [1]
 rule At a bank atomically exchange the eligible captain's deposit for numbered cheques or redeem held cheques. A redeemed serial cannot be used again.
+rule Require at least 10000 total fame on both issue and redemption. Count fame as in 00143.
+rule Charge 1000000 ducats plus a 2 percent issue fee from the deposit per cheque. Refuse if the deposit cannot cover both.
+rule Only the holder may redeem the serial. Credit its face value to the deposit, subject to the 00140 limit. A refused redemption leaves the cheque held.
 data Evidence 1 = resources.jp/wiki/Bank.txt / page.title=Bank, #a83cb073
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & timeout 30m ./command.e.tests.endtoend.run.sh --no-terminal passed 1971/1971
 ref [1] artifacts.l.combat/artifact.00129.server.combat.wreck-recovery.bank-source-notes.txt | Japanese wiki / Bank / page.title=Bank, #a83cb073
 test IssueCheque_should_debit_1020000_when_one_cheque_is_issued
 test IssueCheque_should_reject_9999_fame_when_issuing
 test IssueCheque_should_credit_face_value_once_when_redeeming
+test IssueCheque_should_reject_9999_fame_when_redeeming
+test IssueCheque_should_keep_deposit_when_issue_fee_is_not_covered
+test IssueCheque_should_refuse_redemption_when_another_captain_holds_the_serial
+test IssueCheque_should_keep_cheque_when_redemption_would_exceed_deposit_limit
