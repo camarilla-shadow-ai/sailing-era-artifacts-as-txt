@@ -1,5 +1,5 @@
 title Execute recipe
-status undone
+status done
 depends server.progression.learn-skill, server.storage.unit-of-work
 identity 00149 server.production.execute-recipe
 term yield range = the documented minimum and maximum quantity of a product, such as Flour 1~3
@@ -26,6 +26,7 @@ rule For one confirmed batch, validate total inputs, currency, vigor and contrib
 rule Select outcomes on the authoritative server using the reviewed versioned outcome policy. Record the actual output quantities, item instances and all consumed resources in the same durable production receipt. A production failure outcome may still yield a documented item; a validation failure never consumes resources.
 rule Lock or conditionally update all consumed stacks, cards, currencies and capacity reservations in the unit of work. Two simultaneous requests cannot consume the same final ingredient. If a resource changes after preview, revalidate at commit and reject without partial effects.
 rule Replaying a committed request ID returns the existing receipt without consuming resources, selecting another outcome or granting items again. Reusing that ID with different recipe, source, version or batch data returns a request-conflict error. A failed transaction may be retried without duplicate settlement.
+rule A reconnecting captain who repeats a committed production request through the game hub receives the original receipt and products.
 rule Emit item-acquisition notifications from the committed receipt through a durable outbox. Include recipe version, source, actual product variant, quantity, result category and receipt identity. Album credit, skill progress and quest progress each deduplicate by receipt and product event. A disconnect after commit must not lose the receipt or duplicate credit.
 rule Sailing Era choice (designer recollection): the quantity of a success is uniform over the documented yield range, so its average is the middle of the range.
 rule Sailing Era choice: each effective rank above the highest required rank raises the floor of the yield range by one, never above its maximum. Flour 1~3 gives 1 to 3 at the required rank, 2 to 3 one rank above, and always 3 two or more ranks above.
@@ -93,6 +94,7 @@ data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.
 data Production proficiency and rank gate = artifacts.i.craft/artifact.00796.server.production.proficiency-gain.txt
 data Outcome chances = artifacts.i.craft/artifact.00797.server.production.great-success-chance.txt
 data Specification readiness = draft
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/production.runsettings passed 2931/2931
 data Publication scope = planned
 ref [1] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[1].txt | Recipes (Nojoy / recipe) / recipe.id=9426, recipe_book_id,required_Skill,ingredients,success,consumption_contribution
 ref [2] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[2].txt | Recipes (Nojoy / recipe) / recipe.id=10227, required_Skill,ingredients,success,greatsuccess,failure
@@ -121,6 +123,7 @@ test ExecuteRecipe_should_reject_rank_nine_when_second_skill_requires_ten
 test ExecuteRecipe_should_reject_unknown_item_variant_when_names_match
 test ExecuteRecipe_should_reject_batch_zero_when_confirming_production
 test ExecuteRecipe_should_reject_overflow_when_batch_cost_exceeds_integer_range
+test ExecuteRecipe_should_replay_same_products_when_captain_reconnects_through_hub
 test ExecuteRecipe_should_commit_once_when_two_requests_compete_for_last_ingredient
 test ExecuteRecipe_should_return_original_receipt_when_committed_request_is_replayed
 test ExecuteRecipe_should_reject_request_conflict_when_id_is_reused_with_different_batch
