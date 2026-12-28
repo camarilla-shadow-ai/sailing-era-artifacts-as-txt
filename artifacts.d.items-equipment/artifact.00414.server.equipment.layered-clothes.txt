@@ -1,5 +1,5 @@
 title Layered clothes
-status processing
+status done
 depends server.equipment.personal-loadout
 identity 00414 server.equipment.layered-clothes
 fact Layered clothing changes the look shown to others. Its durability does not decrease and formality and disguise use the higher corresponding value of the two pieces. [1]
@@ -10,6 +10,7 @@ data Dye tool = item 1500052 Sewing Set | changes colour and material of clothes
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Item.txt / page.title=Item, #fe757517
 data Resource artifacts.d.items-equipment/artifact.00414.server.equipment.layered-clothes.item-source-notes.txt = Japanese wiki / Item
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2134/2134
 ref [1] artifacts.d.items-equipment/artifact.00414.server.equipment.layered-clothes.item-source-notes.txt | Japanese wiki / Item / page.title=Item, #fe757517
 ref [2] https://www.gamecity.ne.jp/dol/hangame/static/2nd_age/han_chapter2_2.htm | layering, formality and disguise
 test LayeredClothes_should_show_overlay_when_character_is_replicated

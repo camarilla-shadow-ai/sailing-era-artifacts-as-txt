@@ -1,5 +1,5 @@
 title Skill book
-status undone
+status done
 depends server.estate.quarters, server.progression.rank-training
 identity 00334 server.progression.skill-book
 term skill book = a stored skill that keeps its rank, proficiency and refinement but cannot be used and does not occupy a skill slot
@@ -18,6 +18,7 @@ rule A recording finishes after real-time days equal to the skill's real rank. S
 rule Sailing Era choice: Record Procedure Manuals, each removing 1 day, come only from gameplay rewards and are never sold for money.
 data Bookshelves = Skill Bookshelf +1 (Handicrafts 6, Storage 1, Valencia); 2 Tiers +2 (Handicrafts 8, Storage 2, Bremen); 3 Tiers +3 (Handicrafts 10, Storage 3, Lübeck); 4 Tiers +4 (Handicrafts 12, Storage 4, Latin America outpost after investment); 5 Tiers +5 (Handicrafts 14, Storage 5, Latin America outpost central city after investment)
 data Evidence 1 = resources.jp/wiki/Skill.txt / page.title=Skill, #skillbook, #skillbookshelf
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2134/2134
 ref [1] artifacts.c.skills/artifact.00332.server.progression.rank-training.skill-source-notes.txt | Japanese wiki / Skill / #skillbook, #skillbookshelf
 ref [2] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | skill books, figure 09
 ref [3] resources.fandom/pages/Skills.txt | EN wiki revision 116078, Acquiring more skill slots, Skill Bookshelf 5 Tiers
