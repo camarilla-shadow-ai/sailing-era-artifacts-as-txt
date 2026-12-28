@@ -1,16 +1,22 @@
 title Dedicated server
-status undone
+status done
 depends server.session.authority
 identity 00005 server.host.dedicated
 rule Starting SailingEra.Server with a listen address and port opens a session there without loading SDL3 or requiring a display.
 rule If the endpoint cannot be bound, exit with a failure code before reporting readiness.
 rule Sailing Era choice hosting-v1: the dedicated host runs the migrator and server against its configured PostgreSQL endpoint. A failed migration leaves readiness false. Do not substitute an in-memory database.
 rule Sailing Era choice hosting-v1: a cross-world visit inside one trusted realm claims a captain lease with a 30-second UTC expiry, renewed every 10 seconds, and stamps a fencing generation on every mutation. An older generation cannot commit after the lease moves. These timings are project defaults.
+rule The demo launcher keeps the self-signed certificate and private key outside the repository. It verifies the same certificate on /health as the client pins.
 data Sailing Era choice hosting pin = PostgreSQL major 18 | record the tested package checksum at packaging | do not follow a floating latest tag
+data Tested PostgreSQL container = 2026-12-28 | postgres (PostgreSQL) 18.7 (Debian 18.7-1.pgdg13+5) | postgres@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc | resources.docker/compose.yml
+data Additional coverage for WorldLease_should_fence_old_host_when_lease_is_taken_over_after_expiry = WorldLease_should_reject_battle_settlement_after_takeover in SailingEra.Tests.Unit/Battle.ServiceTests.cs
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 1796/1796 | ./command.e.tests.endtoend.run.sh --no-terminal passed 36/36
 test DedicatedServer_should_accept_player_connection_when_started_without_display
 test DedicatedServer_should_exit_with_failure_when_port_is_in_use
 test Hosting_should_refuse_ready_when_migration_fails
 test WorldLease_should_fence_old_host_when_lease_is_taken_over_after_expiry
+test WorldLease_should_preserve_course_when_old_host_saves_after_takeover
+test WorldLease_should_preserve_stores_when_old_host_saves_a_voyage_day
 open What is the tested PostgreSQL package checksum? Opened map.txt. That file does not state a checksum.
