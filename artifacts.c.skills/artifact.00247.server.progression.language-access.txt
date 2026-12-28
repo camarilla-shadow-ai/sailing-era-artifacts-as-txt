@@ -1,5 +1,5 @@
 title Language access
-status undone
+status done
 depends server.progression.learn-skill
 identity 00247 server.progression.language-access
 fact Body language supports conversation but does not allow book reading. Aides and translation materials can supply language access. [1]
@@ -16,6 +16,8 @@ rule Grant Speech from a successful Body Language effect. Body Language never gr
 rule Sailing Era choice: fleet interpretation grants Speech and Reading, not QuestGate, at 10.000 metres or closer in the same scene when one provider shares a bridge language. 10.001 metres denies it. Body Language is not a bridge. Recheck at each accepted service.
 rule Sailing Era choice: a translation note or dictionary activation lasts 600 simulated seconds or until the captain leaves the city, and refresh replaces the expiry. Body Language attempt uses the skill's 5 vigor cost and succeeds with min(9500, 5000 + 300 x effective rank) basis points. Rank 1 succeeds below 5300 and fails on 5300. The curve and the 600 second duration are project defaults.
 rule Sailing Era choice: refresh replaces the note expiry and does not add durations. Reject reactivation while more than 1200 simulation ticks remain, and consume nothing. At 20 steps per simulated second, 600 seconds is 12000 ticks. The 1200 tick window is a project default.
+rule Request speech through Body Language for the current interaction only. Use the effective rank and the skill cost even on a failed roll. An unaffordable attempt grants nothing.
+rule Recheck learned languages, shipboard aide languages, active translation lists and fleet membership for each interaction. A fleet interpreter must know the required language and share a real language with the captain.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Language.txt / page.title=Language, #m3dbcae5
 data Evidence 2 = resources.jp/wiki/Translator.txt / page.title=Translator, #memo
@@ -25,6 +27,7 @@ data Resource artifacts.c.skills/artifact.00247.server.progression.language-acce
 data Resource artifacts.c.skills/artifact.00247.server.progression.language-access.walker-translation-notes.txt = WalkerPedia translation note cities
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2061/2061
 ref [1] artifacts.c.skills/artifact.00247.server.progression.language-access.language-source-notes.txt | Japanese wiki / Language / page.title=Language, #m3dbcae5
 ref [2] artifacts.c.skills/artifact.00247.server.progression.language-access.translator-source-notes.txt | Japanese wiki / Translator / page.title=Translator, #memo
 ref [3] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, row Body Language, consumed movement power column and refinement column
@@ -38,5 +41,14 @@ test LanguageAccess_should_spend_5_vigor_when_body_language_is_attempted
 test LanguageAccess_should_fail_body_language_when_rank_1_roll_is_5300
 test LanguageAccess_should_succeed_body_language_when_rank_1_roll_is_5299
 test LanguageAccess_should_reject_reactivation_when_more_than_1200_ticks_remain
+test LanguageAccess_should_replace_expiry_when_1200_ticks_remain
+test LanguageAccess_should_clear_translations_when_leaving_town
+test LanguageAccess_should_grant_access_when_captain_or_current_aide_knows_the_language
+test LanguageAccess_should_allow_interpretation_when_provider_shares_a_bridge_at_10_metres
+test LanguageAccess_should_deny_interpretation_when_provider_is_10_001_metres_away
+test LanguageAccess_should_reject_interpretation_when_only_body_language_is_shared
+test LanguageAccess_should_grant_reading_until_expiry_when_dictionary_is_activated
+test LanguageAccess_should_keep_vigor_when_body_language_is_unaffordable
+test LanguageAccess_should_use_server_time_and_own_items_when_connected
 open What was the Body Language success curve, and how long did a translation note last? Opened resources.jp/wiki/Skill__List.txt. That file does not state a curve or a duration.
 open Whether African Translation Notes were meant to name African languages is unstated. WalkerPedia tab 67 prints AmericanContinentLanguages for that row.

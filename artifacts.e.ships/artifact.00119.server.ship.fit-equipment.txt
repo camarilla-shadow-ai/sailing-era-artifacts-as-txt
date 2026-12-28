@@ -1,5 +1,5 @@
 title Fit equipment
-status processing
+status done
 depends server.ship.active-hull
 identity 00119 server.ship.fit-equipment
 fact Hull 14168 supports one side cannon fitting and zero bow cannon fittings. [1]
@@ -25,6 +25,7 @@ data Evidence 2 = resources.jp/wiki/ShipItem__Armor.txt / Extra Armouring overvi
 data Evidence 3 = https://maker.dolshipmaker.vip/ / planner calculation calcEquipSummary: sail cut = ceil(trunc(base sail x paneling sail multiplier) x summed speed / 200); captured 2026-12-01
 data See extra armour = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.extra-armour-values.txt
 data See sprits and spankers = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.sprit-and-spanker-values.txt
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2061/2061
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[1].txt | Ships (Nojoy / ship) / ship.id=14168, ship_parts
 ref [2] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, riding levels, size, performance, equipment slots and handling
 ref [3] resources.jp/wiki/ShipItem__Armor.txt | Japanese wiki / ShipItem/Armor / Extra Armouring overview, sailing speed

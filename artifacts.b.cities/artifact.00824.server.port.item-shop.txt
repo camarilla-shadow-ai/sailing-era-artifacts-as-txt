@@ -1,0 +1,42 @@
+title Local purchases of ship equipment, personal equipment and consumables
+status processing
+depends shared.catalog.source-identity, server.storage.command-receipt, server.progression.action-cost, server.inventory.captain-inventory, shared.catalog.fitting-list, shared.catalog.market-stock, shared.catalog.item-inspection, shared.catalog.consumables
+identity 00824 server.port.item-shop
+term Offer = one reviewed vendor occurrence identified by snapshot and source row, including port, seller, item, currency, price and conditions.
+fact Lisbon's weaponsmith lists Falcon (2) for 500 ducats and the item shopkeeper lists Admiral's Hat for 6600. [1][2][3][4]
+fact The Japanese list also records Aketon in Lisbon for 3800, Admiral's Hat in Seville for 6600 and a four-gun battery in both ports for 26600. [4]
+fact Nojoy has no count or salesprice for the Item Shopkeeper, Weaponsmith, Carver, Sailmaker or Lumber Worker. [5]
+fact Of 13562 vendor occurrences, 22 item IDs appear only at the Pedlar and 56 only at the Blacksmith. Each guild master item ID also occurs under another seller label. [5]
+rule D6 (2026-12-28) restricts buying and selling ship equipment to the ship NPC and personal equipment and consumables to the item shopkeeper. Refuse the other seller in both directions.
+rule Use the local Weaponsmith for cannon and special equipment offers, Sailmaker for sails, Carver for figureheads and Lumber Worker for extra armour at the ship NPC. Require a reviewed local ship vendor for any other ship fitting.
+rule Use only Item Shopkeeper occurrences for personal equipment and consumables. Exclude books, goods, hulls, guild exchanges and unreviewed sellers from these offers.
+rule Match npcsale item ID and category to the reviewed data Match, client record and icon of one playable definition. Never substitute a name, group ID, empty slot or another variant.
+rule Show only the connected captain's docked port and selected seller. Show the exact item and recorded whole ducat price. Omit unknown prices, unverified conditions, inaccessible offers and exhausted stock.
+rule Recheck place, seller, occurrence, terms, eligibility, remaining stock and inventory space under the captain command before granting the selected item. Refuse a stale offer.
+rule Use ActionCost and InventoryService.Grant together. Return the charge and inventory result. A refusal changes neither money, inventory nor stock. Replaying a receipt delivers nothing twice.
+rule Where a limit exists, use the world's VendorStock for that listing. Do not grant the last unit twice. Never infer a limit, restock schedule or buyback amount from the purchase price.
+data Nojoy snapshot = source.01.02-dhodatabase.4ab472e97467.sqlite3 | npcsale | 00305 vendor companions
+data Lisbon ship NPC = row 1641 | city 11619 | Weaponsmith | item 8870 | cannon 700100 Falcon (2) | 500 ducats
+data Lisbon item shopkeeper = row 1588 | city 11619 | Item Shopkeeper | item 6963 | equipment 100100 Admiral's Hat | 6600 ducats
+data Candidates = artifacts.b.cities/artifact.00824.server.port.item-shop.candidates.txt | 4246 source occurrences for 234 client item IDs in 158 city labels
+data Candidate key = Item is the client ID. Each row/port pair gives the 00305 snapshot row and the linked port code. The port's Nojoy city ID matches both city_id and location_id.
+data Conditional consumables = row 2406 Firebomb and row 13037 Effective Plague Cure have era conditions and stay outside the candidates.
+data Exclusions = artifacts.b.cities/artifact.00824.server.port.item-shop.other-sellers.txt | Nojoy item IDs and provisional source labels
+ref [1] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.goods-sold-by-vendors.nojoy[3].txt | Nojoy npcsale rows 1588 and 1641, lines 299-304 and 617-622
+ref [2] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.falcon-2.txt | Korean client match line 12, Nojoy 8870
+ref [3] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.admirals-hat.txt | Korean client match line 49, Nojoy 6963
+ref [4] ../sailing-era-artifacts-as-txt.archieves/resources.jp/tradeinfo.csv | GVDB CP932 lines 559, 607-608, 1215, 1228, 11782
+ref [5] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.goods-sold-by-vendors.nojoy.txt | Nojoy npcsale parts 1-18, rows 1-13562 grouped by item ID and NPC, count and salesprice columns
+test ItemShop_should_show_reviewed_local_offers_when_docked
+test ItemShop_should_refuse_trade_when_seller_does_not_handle_item
+test ItemShop_should_hide_offer_when_price_identity_or_conditions_are_unresolved
+test ItemShop_should_refuse_purchase_when_port_or_terms_change
+test ItemShop_should_refuse_purchase_when_one_ducat_short
+test ItemShop_should_deliver_falcon_when_paying_exact_lisbon_price
+test ItemShop_should_deliver_personal_equipment_when_buying_from_item_shopkeeper
+test ItemShop_should_preserve_payment_when_inventory_is_full
+test ItemShop_should_deliver_once_when_purchase_is_replayed
+test ItemShop_should_grant_last_unit_once_when_captains_compete
+open How should ordinary offers without a recorded count behave? What restock terms apply to limited offers?
+open Which sell-back amounts and eligibility rules apply at each matching seller?
+open Which additional vendor identities and unresolved investment, development or era conditions can be reviewed for publication?

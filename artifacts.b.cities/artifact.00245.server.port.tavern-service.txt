@@ -1,12 +1,21 @@
 title Tavern service
-status undone
+status done
 depends server.world.facility-entry
 identity 00245 server.port.tavern-service
 fact The guide doubles action-point recovery when food and drink are ordered together. [1]
 rule At the tavern list the local menu and confirm affordable food, drink or a pair. Debit the quoted price and restore action points up to the captain's maximum. Apply the pair bonus only to a qualifying meal.
-data Resource index artifacts.b.cities/artifact.00245.server.port.tavern-service.resource-index.txt = 201 tavern menu files (food and drink served at the tavern, not inventory items), each with its client tavern_menu record and icon
+rule Use the connected captain's docked port. Include only local barkeep servings with a recorded price and vigor value. Exclude crew treats and portable food.
+rule A meal has one food, one drink or one of each. Double their combined recovery only when both servings qualify. Charge their ordinary prices once.
+rule Recheck the local entries, serving types, quote and funds at confirmation. Refuse invalid orders without changing funds or vigor. Return paid ducats, actual recovery and current vigor on the receipt.
+data Resource index artifacts.b.cities/artifact.00245.server.port.tavern-service.resource-index.txt = 219 indexed entries in 201 tavern menu files (food and drink served at the tavern, not inventory items), each with its client tavern_menu record and icon
 data Evidence 1 = resources.jp/wiki/Bar.txt / page.title=Bar, #dc410d77
 data Title touching this = Flower Connoisseur | artifacts.c.titles/artifact.00810.shared.catalog.titles.flower-connoisseur.txt
+data Port name = Yuntaisha in the menu links to Yuntaishan through Yuntaisha West in artifacts.b.cities/artifact.00300.shared.catalog.port-directory.towns-and-coordinates.gvdb.txt row 17
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2061/2061
 ref [1] artifacts.j.quests-core/artifact.00246.server.quest.tavern-report.bar-source-notes.txt | Japanese wiki / Bar / page.title=Bar, #dc410d77
 test TavernService_should_double_recovery_when_food_and_drink_are_paired
 test TavernService_should_cap_recovery_when_captain_is_near_maximum
+test TavernService_should_preserve_wallet_and_vigor_when_one_ducat_short
+test TavernService_should_refuse_stale_or_foreign_entries_when_confirming_a_meal
+test TavernService_should_apply_only_base_recovery_when_pair_does_not_qualify
+open Which Bordeaux Wine price applies in Nantes, 30 for Nantes or 26 for Northern France in the bordeaux-wine companion? The overlapping offer stays closed there.
