@@ -1,5 +1,5 @@
 title Fishing
-status undone
+status processing
 depends server.world.sea-boundary, server.progression.learn-skill, server.progression.rank-training
 identity 00336 server.gathering.fishing
 term cast = one fishing attempt
@@ -52,6 +52,7 @@ data Where counts = see each companion; Seaweed uses the sea collection areas by
 data Rarity bands = common 1-4 | uncommon 5-8 | rare 9-12 | very rare 13-16 | legendary 17-20 (minimum rank)
 data Rank examples = Sardine 1 | Herring 2 | Cod 6 | Salmon 6 | Mako Shark 9 | Tuna 11 | Swordfish 12 | Sturgeon 13 | Sunfish 15 | Chinese Bahaba 16 | Golden Dorado 17 | Red Sunfish 20
 data Size quantity at sea = Normal 1 | Somewhat large 2 | Quite large 4 | Extra large 10
+data Town exchange = ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/785cf3e01bc63e0c.txt | wikitext lines 158 to 166, JP names linked by the sea table lines in the companions. Flounder (63) belongs to 4, 8, 16, 40. Plaice (106) and Yellowtail (103) give one.
 data Prices = 78 JP wiki sea table | 4 GVDB tradeinfo | 2 EN wiki selling rows | 23 Sailing Era estimates, each stated in the companion
 data Training coefficients = 16 JP wiki | others Sailing Era estimate 2.5 x square root of (price / 16)
 data Gear = artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.bait.txt | artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.live-bait.txt | artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.fishing-gear.txt | artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.expert-fishermans-sturdy-fishing-gear.txt
@@ -64,6 +65,16 @@ ref [6] artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.seaw
 ref [7] resources.jp/wiki/Skill__Collect__Collection.txt | JP wiki Skill/Collect/Collection, snapshot 2026-11-26, section #r66da078, row Seaweed
 ref [8] resources.jp/wiki/Skill__Collect__Collection__Sea.txt | JP wiki Skill/Collect/Collection/Sea, snapshot 2026-11-26, section #ecdad77a, all 126 rows
 ref [9] resources.fandom/pages/Fishing.txt | EN wiki Fishing revision 120722, SkillInfo cost, vigour, maxrank, addnfo
+test Fishing_should_repeat_only_after_60_sailing_seconds_when_active_at_sea
+test Fishing_should_require_five_seconds_for_each_cast_when_in_town
+test Fishing_should_spend_bait_and_vigor_when_cast_is_made
+test Fishing_should_record_the_elapsed_five_seconds_when_town_catch_is_settled
+test Fishing_should_use_equipped_gear_once_when_town_command_is_replayed
+test Fishing_should_use_the_recorded_exchange_when_landing_flounder_plaice_or_yellowtail
+test Fishing_should_land_fish_and_stop_when_sailing_with_gear_through_the_hub
+test Fishing_should_land_local_fish_and_convert_them_when_cast_through_the_hub
+test Fishing_should_start_at_sea_when_first_voyage_save_is_pending
+test Fishing_should_cast_in_current_area_when_sixty_seconds_of_sailing_elapse
 test Fishing_should_offer_local_catch_when_rank_matches
 test Fishing_should_replace_fish_with_provisions_when_converted
 test Fishing_should_leave_hold_unchanged_when_no_space_remains
@@ -100,6 +111,7 @@ test FishingTraining_should_credit_0_4_fish_when_line_breaks
 test FishingGear_should_lose_one_use_when_cast_is_made
 test FishingGear_should_add_one_rank_when_expert_gear_is_equipped
 test MapPiece_should_be_added_when_roll_is_below_half_percent
+open What town table quantities apply to the missing fish and the blank Extra large entries for Eel and Striped Bonito?
 open Which client fish is Megane Mochinou, listed in the Celebes Sea? No client name matches.
 open Where exactly does fishing land Seaweed in UWO? The EN wiki says Fishing without places; the JP wiki lists places only for Collection at sea.
 open Are the 10 port-only fish really never caught at sea? The JP wiki lists them only under town fishing.

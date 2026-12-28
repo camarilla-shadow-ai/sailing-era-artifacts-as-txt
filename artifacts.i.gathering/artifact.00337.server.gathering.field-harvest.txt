@@ -1,5 +1,5 @@
 title Field harvest
-status undone
+status processing
 depends server.world.landing-site, server.progression.learn-skill
 identity 00337 server.gathering.field-harvest
 term gathering method = Search, Collection, Sea collection, Procurement or Pet area search; each has its own owner and one companion per good
@@ -29,6 +29,8 @@ ref [1] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.field.noj
 ref [2] resources.jp/wiki/Skill__Collect__Collection.txt | JP wiki Skill/Collect/Collection, snapshot 2026-11-26, section #ia635e9d Overview
 ref [3] resources.jp/wiki/Skill__Collect__Procurement.txt | JP wiki Skill/Collect/Procurement, snapshot 2026-11-26, section #t87508a9 Overview
 ref [4] resources.jp/wiki/Skill__Collect__Search.txt | JP wiki Skill/Collect/Search, snapshot 2026-11-26, section #jf033394 Overview
+test FieldHarvest_should_withhold_search_when_quantity_is_unknown
+test FieldHarvest_should_withhold_draw_when_weight_is_unknown
 test FieldHarvest_should_allow_logs_when_rank_one_gatherer_uses_matching_field
 test FieldHarvest_should_exclude_procurement_only_item_when_searching
 test FieldHarvest_should_exclude_good_when_rank_margin_is_minus_one

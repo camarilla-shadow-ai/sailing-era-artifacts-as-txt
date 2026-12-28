@@ -21,16 +21,20 @@ rule Cap the displayed and paid unit buyback at the lowest eligible ducat price 
 data Nojoy snapshot = source.01.02-dhodatabase.4ab472e97467.sqlite3 | npcsale | 00305 vendor companions
 data Lisbon ship NPC = row 1641 | city 11619 | Weaponsmith | item 8870 | cannon 700100 Falcon (2) | 500 ducats
 data Lisbon item shopkeeper = row 1588 | city 11619 | Item Shopkeeper | item 6963 | equipment 100100 Admiral's Hat | 6600 ducats
-data Candidates = artifacts.b.cities/artifact.00824.server.port.item-shop.candidates.txt | 4246 source occurrences for 234 client item IDs in 158 city labels
+data Candidates = artifacts.b.cities/artifact.00824.server.port.item-shop.candidates.txt | 4309 source occurrences for 236 client item IDs in 166 city labels
 data Candidate key = Item is the client ID. Each row/port pair gives the 00305 snapshot row and the linked port code. The port's Nojoy city ID matches both city_id and location_id.
 data Conditional consumables = row 2406 Firebomb and row 13037 Effective Plague Cure have era conditions and stay outside the candidates.
 data Exclusions = artifacts.b.cities/artifact.00824.server.port.item-shop.other-sellers.txt | Nojoy item IDs and provisional source labels
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2444/2444
+data Match = exact Korean name and description, Nojoy equipment 6758 and Korean client equipment 520000, accessory with 10 durability. US Fishing Gear and icon 06421 in artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.fishing-gear.txt. [6]
+data Bait = Nojoy consumable 5466 matches client item 1500003 in artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.bait.txt. Icon 07116 in artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.bait.txt.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3157/3157 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-work/eight.runsettings passed 66/66
 ref [1] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.goods-sold-by-vendors.nojoy[3].txt | Nojoy npcsale rows 1588 and 1641, lines 299-304 and 617-622
 ref [2] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.falcon-2.txt | Korean client match line 12, Nojoy 8870
 ref [3] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.admirals-hat.txt | Korean client match line 49, Nojoy 6963
 ref [4] ../sailing-era-artifacts-as-txt.archieves/resources.jp/tradeinfo.csv | GVDB CP932 lines 559, 607-608, 1215, 1228, 11782
 ref [5] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.goods-sold-by-vendors.nojoy.txt | Nojoy npcsale parts 1-18, rows 1-13562 grouped by item ID and NPC, count and salesprice columns
+ref [6] ../sailing-era-artifacts-as-txt.archieves/resources.uwo-extracted.kr/groups/tables/0000/local/dt000001.bin/1775d57f5b1458046326/text/1/equipment.jsonl | 520000 and Nojoy snapshot equipment row 6758
+test ItemShop_should_sell_gear_and_bait_when_local_fishing_supplies_are_listed
 test ItemShop_should_show_reviewed_local_offers_when_docked
 test ItemShop_should_refuse_trade_when_seller_does_not_handle_item
 test ItemShop_should_hide_offer_when_price_identity_or_conditions_are_unresolved
