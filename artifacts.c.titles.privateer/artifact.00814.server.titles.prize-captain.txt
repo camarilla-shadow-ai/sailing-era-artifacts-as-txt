@@ -1,5 +1,5 @@
 title Prize Captain: lawful plunder title
-status undone
+status done
 depends server.quest.letter-of-marque, server.progression.equip-title, server.progression.notoriety
 identity 00814 server.titles.prize-captain
 term Prize Captain = Sailing Era title for a commissioned privateer who raids NPC fleets without becoming a pirate
@@ -14,6 +14,7 @@ rule Sailing Era choice: the plunder titles stand in this order of reward and ri
 data Ranks = 1 at quest report | 2 at 250 NPC plunders | 3 at 500 NPC plunders
 data Bonus = rank 1 +20% | rank 2 +30% | rank 3 +40% of base NPC plunder chance
 data Linked owners = artifacts.j.quests-job/artifact.00813.server.quest.letter-of-marque.txt | artifacts.l.combat/artifact.00128.server.combat.loot-settlement.txt | artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 2811/2811 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-8-workers.runsettings passed 61/61
 ref [1] artifacts.c.titles/artifact.00810.shared.catalog.titles.cranio-espada.txt | Cranio Espada effects (JP wiki, machine translation)
 ref [2] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.privateer.txt | US client profession 29 Privateer, text
 test PrizeCaptain_should_refuse_title_when_letter_of_marque_is_not_complete

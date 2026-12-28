@@ -1,5 +1,5 @@
 title Stage titles: sailing milestones and their bonuses
-status undone
+status processing
 depends none
 identity 00811 shared.catalog.stage-titles
 term Stage = a captain milestone with a name and a fixed bonus; UWO JP counted paid account days, the US wiki says sailed distance
@@ -23,6 +23,7 @@ data Stage records = artifacts.c.titles.stage/artifact.00811.shared.catalog.stag
 data Bonus kinds = bank interest x10 cap 50,000 | check and tow permit fee -50% | guild quest consumable reward x2 | aide EXP +50% | European city talk without language skill | +1 dock mooring slot | tow permits returned except 1 | +1 each quarters storage | +1 skill slot (x4) | archive and quest language waiver for 6 nations | Aide Bazaar 48 h and traits 40+ | aide trust 50, land attack and defense +30, Aide Bazaar 60 h | auto navigation bonus speed | skill book storage days 25% of rank, minimum 1 | skill Vigour cost -4, minimum 1
 data Linked owners = artifacts.h.banking/artifact.00141.server.bank.interest-payment.txt | artifacts.c.skills/artifact.00702.server.progression.skill-slot-capacity.txt | artifacts.f.sailing/artifact.00023.server.voyage.sailing-leg.txt
 data Stage thresholds (Sailing Era, km sailed) = 1 5,000,000 | 2 10,000,000 | 3 15,000,000 | 4 30,000,000 | 5 45,000,000 | 6 60,000,000 | 7 90,000,000 | 8 120,000,000 | 9 150,000,000 | 10 180,000,000 | 11 210,000,000 | 12 240,000,000 | 13 270,000,000 | 14 300,000,000 | 15 330,000,000 | 16 360,000,000
+data Additional coverage of Legend nonproduction vigor = StageTitles_should_charge_the_displayed_reduced_cost_for_battle_and_melee_skills_at_legend
 ref [1] artifacts.c.titles.stage/artifact.00811.shared.catalog.stage-titles.english-client.txt | US client stage_title table (text/4), records 1 to 16, name, text, remaining field
 ref [2] resources.jp/wiki/Privilege.txt | JP wiki Privilege, snapshot 2026-11-26, section Stage Bonus and Stage Bonus List
 ref [3] resources.fandom/pages/Player-Inventory-and-Storage.txt | EN wiki page id=37347 revision 123049, section Bank
@@ -35,6 +36,8 @@ test StageTitles_should_reach_deck_swabber_when_sailed_distance_is_5000000_km
 test StageTitles_should_stay_at_wind_master_when_sailed_distance_is_359999999_km
 test StageTitles_should_reach_legend_when_sailed_distance_is_360000000_km
 test StageTitles_should_not_count_distance_when_captain_travels_by_land_or_liner
+test StageTitles_should_reduce_nonproduction_vigor_when_legend_is_reached
+test StageTitles_should_waive_speech_and_six_reading_languages_when_first_mate_is_reached
 open Which stage, if any, gave the US edition its Shared Storage (Special) and Ship Inventory Expansion items, as the JP edition did at 90, 360 and 720 days?
 open What distance thresholds, if any, did the US edition use for stages 2 to 16?
 open Is 360,000,000 km (Legend) reachable in reasonable play time at Sailing Era sailing speeds, and should the scale change once the sailing owner fixes speed and distance units?
