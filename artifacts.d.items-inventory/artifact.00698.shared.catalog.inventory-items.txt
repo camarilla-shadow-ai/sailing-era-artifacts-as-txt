@@ -1,5 +1,5 @@
 title Inventory items and unresolved item categories
-status undone
+status done
 depends shared.catalog.item-inspection, shared.catalog.consumables, shared.catalog.pets, shared.catalog.furniture-and-ornaments
 identity 00698 shared.catalog.inventory-items
 fact The English client item text table contains 5933 records. Its text fields do not provide a complete authoritative item-to-category join. [1]
@@ -25,6 +25,7 @@ data Part artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-it
 data Part artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.item.english-client[3].txt = Items (US client / item)  |  1250 records  |  1510761 Agricultural Immigrant Recruital Bond through 1561185 Knight Bag
 data Part artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.item.english-client[4].txt = Items (US client / item)  |  1250 records  |  1561186 Special Knight Bag through 2000007 Voyager's Treasure Chest
 data Part artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.item.english-client[5].txt = Items (US client / item)  |  933 records  |  2000008 Adventurer's Treasure Chest through 2400118 Horse (Black Brown)
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 2138/2138 | ./command.e.tests.endtoend.run.sh --no-terminal passed 57/57
 ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | all 5933 rows; item major/minor label tables are separate
 ref [2] ../sailing-era-artifacts-as-txt.archieves/resources.history/removed.gacha-items.2026-12-04.tsv | 288 files moved to the archive 2026-12-04 with their paths; client item descriptions say lottery, raffle, randomly win or let fate decide
 ref [3] ../sailing-era-artifacts-as-txt.archieves/resources.history/removed.shop-ticket-bags.2026-12-04.tsv | 290 records in 287 files moved to the archive 2026-12-04 with their paths and US client descriptions
