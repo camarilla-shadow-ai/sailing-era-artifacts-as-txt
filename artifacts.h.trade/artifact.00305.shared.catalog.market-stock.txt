@@ -1,5 +1,5 @@
 title Goods and market stock
-status processing
+status done
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00305 shared.catalog.market-stock
 term Allied base price = purchase price at 100% market rate where the port is the player's own nation or an ally, so no customs duty applies (ducats)
@@ -47,6 +47,14 @@ rule Only ordinary market goods of 00743 may appear. Apply 00143 to the lower re
 rule ReadMarket takes a port code and returns only the connected captain's docked market. Refuse at sea or on a port mismatch without returning prices.
 rule Show the local good name, trading category, allied buy base in ducats and remaining units under 00100 after this captain's consumption at this port. Show exhaustion at zero remaining.
 rule Until D4 is settled, show only selected sale bases, including expressly selected local buyback. Show a missing side as closed without a price.
+rule Sailing Era choice (owner, 2026-12-28): D4 uses method A for se-market-v1. Select the median GVDB allied sale by ordinary good and destination region from at least three distinct towns. An authored port price wins. Without either price the destination sale stays closed.
+rule Sailing Era choice (pending owner review): match exact 00743 ordinary names and ports.tsv regions. Use only Market Keeper quotes with column 8, neither purchase column and no local US buy row. Exclude East Asia and Nanban.
+rule Sailing Era choice (pending owner review): count each town once, average the middle two for even counts and keep fractions until 00026 rounds the quote. Retain town and record counts and first and last update dates per selected region and good.
+rule Sailing Era choice (pending owner review): publish regional defaults only at ports with a market and for goods eligible under 00743. Do not override withheld US listings or local half-base buyback.
+rule Sailing Era choice (pending owner review): ReadMarket adds regional offers for goods aboard the connected captain's active ship. Keep port rows visible without cargo. Quote and settlement use the same selection.
+rule Sailing Era choice (pending owner review): seed defaults once per region and good without replacing port listings, current 00243 rates, cargo or unexpired quotes. New sale pairs participate in 00243 from 100 percent.
+rule Sailing Era choice (pending owner review): cap each final local buyback unit at the minimum rounded purchase unit at the same rate, with zero duty, the 00428 maximum 30 percent reduction and the 00026 maximum 20 percent bulk discount, even for gated or exhausted listings.
+rule Sailing Era choice (pending owner review): also respect the unit paid for each lot the captain bought here. Use the lowest such limit among the units selected by 00101. A changed lot selection cannot settle above that limit. Purchases elsewhere impose no paid-cost limit.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = trade_good.jsonl / English block 4, trade_good, all rows, native key at array offset 0, 683 records, native IDs 1600001 to 1601136
 data Evidence 2 = trade_good_category.jsonl / English block 4, trade_good_category, all rows, native key at array offset 0, 20 records, native IDs 0 to 19
@@ -117,6 +125,7 @@ data Selected ordinary sell base = Wheat | Malaga | 65 ducats | Sailing Era cali
 data Selected ordinary sell base = Wheat | Seville | local buyback half of 40 | profile se-market-v1
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 1801/1801
 ref [1] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-good.english-client.txt | Trade goods (US client / trade_good) / English block 4, trade_good, all rows, native key at array offset 0, 683 records, native IDs 1600001 to 1601136
 ref [2] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt | Trade good category (US client / trade_good_category) / English block 4, trade_good_category, all rows, native key at array offset 0, 20 records, native IDs 0 to 19
 ref [3] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / Korean Nojoy, tradegoods, all rows, key=id, 615 records, native IDs 2533 to 3558132
@@ -162,6 +171,19 @@ test MarketStock_should_show_remaining_units_when_matching_rank_and_alliance_app
 test MarketStock_should_show_exhaustion_when_captain_consumed_local_allowance
 test MarketStock_should_show_only_local_listings_when_connected_captain_reads_over_hub
 test MarketStock_should_preserve_local_specialty_when_buy_row_marks_it
+test RegionalSale_should_select_500_when_three_towns_report_493_500_and_514
+test RegionalSale_should_keep_1092_point_5_when_four_towns_report_eucalyptus
+test RegionalSale_should_stay_closed_when_only_two_towns_report_apple_vinegar
+test RegionalSale_should_keep_53_and_65_when_wheat_has_authored_port_prices
+test RegionalSale_should_show_only_carried_regional_goods_when_reading_the_active_hold
+test RegionalSale_should_keep_local_buyback_when_a_regional_price_exists
+test RegionalSale_should_withhold_pepper_when_the_local_us_listing_has_zero_amount
+test RegionalSale_should_settle_once_at_the_local_rate_when_only_a_regional_sale_exists
+test RegionalSale_should_preserve_cargo_quotes_and_rates_when_an_existing_market_is_seeded_twice
+test RegionalSale_should_cap_at_22_when_eight_local_wheat_would_sell_for_28
+test RegionalSale_should_never_exceed_the_cheapest_buy_when_every_listing_and_rate_is_raised
+test RegionalSale_should_cap_at_the_paid_unit_when_the_local_rate_rises_after_purchase
+test RegionalSale_should_refuse_a_higher_buyback_when_the_next_local_lot_cost_less
 open Which customs duty produced the GVDB non-allied purchase of about 14 percent over the allied base? Opened resources.klankamakazee/market.prices-by-port.txt. That file does not state the duty rule.
 open Does the half-price buy-back at a selling port change with market rate, customs duty or local specialty status? Opened resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01600557.txt. That file does not state a buy-back modifier.
 open What does klankamakazee Ma mean on the sell side when M is 0? Opened resources.klankamakazee/market.prices-by-port.txt. That file does not state the meaning of Ma.
