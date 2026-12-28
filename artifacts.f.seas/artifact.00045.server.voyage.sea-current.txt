@@ -1,5 +1,5 @@
 title Sea currents: direction and strength per sea
-status undone
+status done
 depends shared.catalog.sea-areas, server.world.seasonal-wind
 identity 00045 server.voyage.sea-current
 term Sea current = a steady drift of the water in a sea area, with a direction (toward) and a strength
@@ -21,6 +21,7 @@ data Drift example = Bermuda, Open Sea strength 12: 0.06 chart units per second 
 data Linked owners = artifacts.e.ships/artifact.00373.server.ship.performance-profile.txt | artifacts.f.seas/artifact.00042.server.voyage.sea-waves.txt
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --settings /tmp/sailbatch/eight.runsettings passed 2552/2552 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailbatch/eight.runsettings passed 61/61
 ref [1] https://www.gamecity.ne.jp/dol/hangame/static/support/faq09.htm | Voyage FAQ, sail performance and ship speed
 ref [2] artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.resource-index.txt | per-sea Sea current lines from resources.general/nojoy/sea.txt
 ref [3] resources.jp/wiki/Unusual.txt | JP wiki Unusual, snapshot 2026-11-26, rows High Waves and Beam Waves

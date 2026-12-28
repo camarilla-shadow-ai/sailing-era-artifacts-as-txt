@@ -1,5 +1,5 @@
 title Polar cold: crew, food and fuel in ice seas
-status undone
+status done
 depends server.voyage.ship-day, server.ship.repair-damage, server.voyage.polar-ice-damage
 identity 00139 server.voyage.polar-cold
 term Ice sea = one of the ice seas listed in 00135 (full or Greenland half zone)
@@ -18,6 +18,7 @@ rule A cold-ready ship needs nothing else in ice seas: Ice Breaker limits hull d
 data Fuel example = a ship with 120 crew and no Heated Crew Quarters burns 6 repair timber and eats 2 days of food per ship day in an ice sea
 data Materials = Heated Crew Quarters: 1 x Iron Plating = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.iron-plating.txt | 1 x Sailor's Cabin (any of Improved = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.improved-sailors-cabin.txt, Augmented = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.augmented-sailors-cabin.txt, Deluxe = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.deluxe-sailor-s-cabin.txt) | Repair timber: Lumber = artifacts.d.trade-goods.wares/artifact.00780.shared.trade-goods.wares.lumber.txt
 data Linked owners = ice damage artifacts.f.seas/artifact.00135.server.voyage.polar-ice-damage.txt | ship day artifacts.f.sailing/artifact.00024.server.voyage.ship-day.txt | repair artifacts.e.ships/artifact.00123.server.ship.repair-damage.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --settings /tmp/sailbatch/eight.runsettings passed 2552/2552 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailbatch/eight.runsettings passed 61/61
 ref [1] artifacts.f.seas/artifact.00135.server.voyage.polar-ice-damage.txt | facts from JP Map, EN Sea Region Charting, US client Veil items, Ivyro 30002130
 ref [2] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=30002130.txt | Ivyro comment 2015-03-11: ice floe damage costs no trade goods
 ref [3] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, section Seasons & Wind Directions (#e4adfb56)

@@ -1,5 +1,5 @@
 title Explore hold
-status undone
+status done
 depends server.salvage.raise-and-tow
 identity 00132 server.salvage.explore-hold
 fact The Pinzon expedition wreck records four chests, no intruding NPC, and a western Caribbean position of (12983,3729). [1]
@@ -7,7 +7,12 @@ rule Board the delivered wreck and persist each opened chest by instance. Award 
 rule Use the named chest count in the source explanation when present. Sailing Era otherwise gives max(1,ceil(difficulty / 2)) chests. Assemble the per-wreck pool from its typed item-code columns, retaining ordinary rewards eligible in Sailing Era. Sort by source category and numeric item ID. Select one item per chest using the saved wreck seed and chest index, grant one unit, and save the result on first opening. If no eligible candidates remain, award 10000 times difficulty ducats. Discovery and completion are each credited once per entitled explorer.
 data Evidence 1 = resources.general/nojoy/shipwreck.txt / shipwreck.id=20019, explanation,discovery_coordinates,trade_goods_code
 data Evidence 2 = resources.general/nojoy/shipwreck.txt / Korean Nojoy, shipwreck, all rows, key=id, 285 records, native IDs 20019 to 3701190
+data Additional coverage = ExploreHold_should_offer_gold_from_the_typed_pinzon_trade_goods verifies the seed link.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --settings /tmp/sailbatch/eight.runsettings passed 2552/2552 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailbatch/eight.runsettings passed 61/61
 ref [1] artifacts.f.shipwrecks/artifact.00103.shared.catalog.shipwrecks.pinzons-expedition-ship.txt | Shipwrecks (Nojoy / shipwreck) / shipwreck.id=20019, explanation,discovery_coordinates,trade_goods_code
 ref [2] artifacts.f.shipwrecks/artifact.00103.shared.catalog.shipwrecks.resource-index.txt | Shipwrecks (Nojoy / shipwreck) / Korean Nojoy, shipwreck, all rows, key=id, 285 records, native IDs 20019 to 3701190
 test ExploreHold_should_award_chest_once_when_two_members_open_it
 test ExploreHold_should_close_exploration_when_fourth_chest_is_searched
+test ExploreHold_should_commit_one_reward_when_two_postgresql_sessions_race
+test ExploreHold_should_include_ordinary_rigging_when_ship_material_codes_match
+test ExploreHold_should_load_one_gold_when_the_chest_selects_pinzon_trade_goods

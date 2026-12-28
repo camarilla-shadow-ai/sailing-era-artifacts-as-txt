@@ -1,5 +1,5 @@
 title Polar ice damage in northern passage seas
-status undone
+status done
 depends shared.catalog.sea-areas, server.chart.survey
 identity 00135 server.voyage.polar-ice-damage
 term Ice sea = a sea area where drifting ice damages ships; zone factor 1 (full) or 0.5 (Greenland seas)
@@ -27,6 +27,7 @@ data Hull materials = artifacts.f.seas/artifact.00135.server.voyage.polar-ice-da
 data Ice Breaker materials = 2 x Iron Plating = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.iron-plating.txt
 data Cold = artifacts.f.seas/artifact.00139.server.voyage.polar-cold.txt (crew, food and fuel in ice seas)
 data Linked owners = artifacts.j.quests-charting/artifact.00114.server.chart.survey.txt | artifacts.j.quests-charting/artifact.00726.server.quest.mercator-commission.txt | artifacts.f.seas/artifact.00044.server.world.seasonal-wind.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --settings /tmp/sailbatch/eight.runsettings passed 2552/2552 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailbatch/eight.runsettings passed 61/61
 ref [1] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, section List of Seas, note on damage in northern seas
 ref [2] resources.fandom/pages/Sea-Region-Charting.txt | EN fandom Sea Region Charting, page.id 22715, revision 122865, skill list
 ref [3] resources.uwo-client/english-tables/item.txt | US client items 1510231 to 1510235 and 1500722 (Veil of Virtue to Veil of Seraphim), descriptions
@@ -50,6 +51,8 @@ test PolarIceDamage_should_cost_nothing_when_9_minutes_pass_in_laptev_sea
 test PolarIceDamage_should_quarter_damage_when_sea_is_charted_and_season_is_northern_summer
 test PolarIceDamage_should_stop_expedition_ship_at_1_durability_when_hull_runs_out
 test PolarIceDamage_should_sink_battle_ship_when_hull_reaches_0
+test PolarIceDamage_should_record_ice_when_a_voyage_first_enters_an_ice_sea
+test PolarIceDamage_should_stop_motion_when_a_sailing_ship_sinks_in_ice
 open What is the UWO ice damage amount and interval, and how much does charting reduce it?
 open Does UWO ice damage change with the season?
 open Should an aide skill (for example Breakwater or a new ice pilot skill) lower ice damage? Skipped for now by the project owner.
