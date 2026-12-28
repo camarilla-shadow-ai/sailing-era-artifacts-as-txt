@@ -1,5 +1,5 @@
 title Sailing era content
-status undone
+status done
 depends shared.catalog.source-identity
 identity 00028 shared.catalog.era-eligibility
 fact The English planner marks 2-mast Cog 50000003 as steam=false, with six days and levels 2,4,0. [1]
@@ -7,6 +7,7 @@ rule Retain raw catalog rows from all editions. Only admit a hull, recipe, disco
 rule Keep original Legacy themes, clues and rewards as reference for a future redesign. A dungeon entrance or historical artifact with an independent source remains eligible without Legacy progression.
 rule The quest adaptation scope includes every distinct source quest. For an era-incompatible or Legacy-dependent quest, preserve the original evidence and author a compatible Sailing Era version instead of silently dropping it. This does not admit steam ships or other excluded source mechanics unchanged; publication still requires reviewed dependencies and an explicit adaptation.
 rule Playable owned hulls require a published non-steam FS new-build route and earnable inputs. Historical cash or NC acquisition is provenance, not a runtime denial. Publish an adapted part only with reviewed effects, fitting, era eligibility and one concrete earnable route; until then publication scope is withheld. Steam, time skips and paid random draws stay withheld. Premium counterpart caps remain in force. Retired: excluding an adapted reward solely because the historical source was cash.
+rule Sailing Era choice pending owner review: Keep an otherwise eligible yard build listed when a required part lacks a recorded acquisition route. Preserve any existing unavailable reason. Otherwise report the missing route. Withhold the quote and refuse the order without a debit.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.general/source.03.02-resships.83947ee9ee10.txt / record 50000003, steam, days and levels
 data Evidence 2 = resources.fandom/pages/Explorer-Barca.txt / page.title=Explorer Barca, revision 108852
@@ -69,6 +70,7 @@ data Resource artifacts.p.research/artifact.00028.shared.catalog.era-eligibility
 data Resource artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.legacytheme.txt = Legacytheme (Nojoy / legacytheme)
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 1834/1834 | ./command.e.tests.endtoend.run.sh --no-terminal passed 47/47
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ships.ship-planner[1].txt | Ships (Ship planner / resships) / record 50000003, steam, days and levels
 ref [2] artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.txt | English wiki / Explorer Barca / page.title=Explorer Barca, revision 108852
 ref [3] artifacts.p.research/artifact.00028.shared.catalog.era-eligibility.txt | English wiki / General Small Hull / page.title=General Small Hull, revision 69762
@@ -80,3 +82,5 @@ test EraEligibility_should_exclude_cash_variant_when_it_accepts_ordinary_fs_part
 test EraEligibility_should_withhold_part_when_earned_route_is_unauthored
 test EraEligibility_should_accept_part_when_reviewed_effects_and_earned_route_exist
 test EraEligibility_should_reject_steam_hull_when_historical_source_was_adapted
+test EraEligibility_should_withhold_order_when_reviewed_input_has_no_acquisition_route
+test EraEligibility_should_keep_all_seeded_builds_listed_when_part_route_data_is_missing

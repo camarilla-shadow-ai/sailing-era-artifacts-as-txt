@@ -1,5 +1,5 @@
 title Historical market and adventure records
-status undone
+status done
 depends shared.catalog.localized-record
 identity 00436 shared.catalog.annex-record
 fact The annex distinguishes CSV exports with individual hashes and header information. [1]
@@ -41,8 +41,10 @@ data Part artifacts.p.research/artifact.00436.shared.catalog.annex-record.histor
 data Collection = Town locations and coordinates (GVDB)  |  artifacts.b.cities/artifact.00300.shared.catalog.port-directory.towns-and-coordinates.gvdb.txt
 data Collection = Historical port market prices (GVDB)  |  artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt
 data Resource artifacts.p.research/artifact.00436.shared.catalog.annex-record.source-records-gvdb-exports-jsonl.txt = Source records / resources.jp/gvdb.exports.txt
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 1833/1833 | ./command.e.tests.endtoend.run.sh --no-terminal passed 46/46
 ref [1] artifacts.p.research/artifact.00436.shared.catalog.annex-record.txt | Archived editions and tables (GVDB) / gvdb_export, all seven records, file, sha256, header_json and data_rows
 ref [2] artifacts.p.research/artifact.00436.shared.catalog.annex-record.txt | Source records / resources.jp/gvdb.exports.txt / all seven published exports, encoding and header declarations
 test AnnexRecord_should_retain_first_town_when_export_has_no_header
 test AnnexRecord_should_skip_header_when_reading_quests
 test AnnexRecord_should_distinguish_discovery_when_another_type_uses_same_key
+test AnnexRecord_should_keep_both_submissions_when_builds_share_a_hull

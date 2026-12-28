@@ -1,12 +1,20 @@
 title Command receipt
-status processing
+status done
 depends server.session.authority, server.storage.unit-of-work
 identity 00030 server.storage.command-receipt
 rule Store each accepted mutating command ID, authenticated actor, input digest, result and new state revision in one PostgreSQL transaction. Repeating the same input returns its receipt. Reusing the ID with different input rejects it. Concurrent requests for the same command cannot both debit a wallet.
-rule Sailing Era choice receipts-v1: key a captain command by realm, captain and request ID. A different payload digest returns request_conflict. Two different requests that each spend 75 from a wallet of 100 allow one commit, and the wallet ends at 25. After the third serialization failure return temporarily_busy and claim no mutation. A crash after commit returns the stored receipt and does not spend again.
+rule Sailing Era choice receipts-v1: key a captain command by realm, captain and request ID. A different payload digest returns request_conflict. Two different requests that each spend 75 from a wallet of 100 allow one commit, and the wallet ends at 25. After the third transaction conflict return temporarily_busy and claim no mutation. A crash after commit returns the stored receipt and does not spend again.
 rule Sailing Era choice (2026-12-25): Until realms and session authority exist, store an empty realm and connection generation 0. A refused command stores no receipt.
+rule Sailing Era choice pending owner review: Independent captains can commit concurrent commands without a shared world write. One database sequence allocates unique increasing revisions within each world. A rollback can leave a gap. Replays return the stored revision. Allocation order does not promise commit order or identify a complete snapshot.
+rule Sailing Era choice pending owner review: Independent captains at the same port can quote, buy, sell, provision, deposit and recruit concurrently. Each accepted trade contributes once to the shared volume for its category.
+rule Sailing Era choice pending owner review: Begin each captain command at Read Committed. Before checking the receipt or reading possessions, lock the affected captain rows for update in ascending ID order. Include active fleet members when a rebuild uses shared rank or docking settles fleet exposure. Captain creation uses the unique account key. A lease claim takes the same captain lock before checking or changing authority. If the claim wins, the old host cannot commit a later command.
+rule Sailing Era choice pending owner review: Hold captain locks until commit or rollback for wallet, inventory, skills, berth, order, voyage, supply and cargo limits. Keep the battle arena gate through the committed effect. Keep the lease generation fence, unique receipt key and xmin checks on updates. Retry a conflicting transaction from the start with the same request ID, up to three attempts in total.
+rule Sailing Era choice pending owner review: Market and shipyard decisions share-lock existing development state before using its investor benefits. Every investment writes that state before saving ranks. A conflicting investment rereads development and all investors. The unique world and port key protects first creation.
+rule Sailing Era choice pending owner review: Protect local rates and conditions through quote and settlement. A settlement waits for competing changes to the same market and checks its version. An ordinary tick preserves the issued price. A scheduled boom or slump can invalidate the quote. Preserve one open volume per port state and category even on first use.
 data Specification readiness = draft
 data Publication scope = planned
+data Additional PostgreSQL test = CommandReceipt_should_finish_the_home_command_before_the_first_remote_lease_is_claimed
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 1834/1834 | ./command.e.tests.endtoend.run.sh --no-terminal passed 55/55
 test CommandReceipt_should_commit_single_debit_when_identical_commands_race
 test CommandReceipt_should_reject_changed_input_when_receipt_id_is_reused
 test CommandReceipt_should_preserve_old_state_when_receipt_write_fails
@@ -14,3 +22,15 @@ test CommandReceipt_should_commit_one_spend_when_two_requests_spend_75_from_wall
 test CommandReceipt_should_return_committed_result_when_connection_drops_after_commit
 test CommandReceipt_should_return_temporarily_busy_when_third_attempt_conflicts
 test CommandReceipt_should_commit_when_second_attempt_succeeds
+test CommandReceipt_should_store_actor_and_world_revision_when_session_command_commits
+test CommandReceipt_should_keep_independent_results_when_realms_reuse_request_id
+test CommandReceipt_should_advance_revision_once_when_receipt_write_rolls_back_and_retries
+test CommandReceipt_should_use_home_realm_when_captain_creation_replays
+test CommandReceipt_should_commit_every_command_when_independent_captains_act_concurrently
+test CommandReceipt_should_commit_every_trade_dock_and_bank_command_when_32_captains_share_a_port
+test CommandReceipt_should_use_the_last_hold_space_once_when_two_hosts_provision_one_captain
+test CommandReceipt_should_recheck_the_fleet_builder_when_a_helper_departs_during_rebuild
+test CommandReceipt_should_recheck_development_and_rate_when_market_writers_commit
+test CommandReceipt_should_recompute_investor_ranks_when_two_deposits_race
+test CommandReceipt_should_fence_the_home_command_when_a_remote_lease_claim_locks_first
+test CommandReceipt_should_retry_the_first_trade_when_a_market_tick_creates_the_same_volume

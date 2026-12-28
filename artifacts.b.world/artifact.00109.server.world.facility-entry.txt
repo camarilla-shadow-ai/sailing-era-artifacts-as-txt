@@ -1,13 +1,17 @@
 title Facility entry
-status processing
+status done
 depends server.port.arrival
 identity 00109 server.world.facility-entry
 fact Lisbon lists a shipyard, library and royal palace among its facilities. [1]
 rule At a port resolve a selected entrance through its named destination scene. Preserve return entrance and parent port. A missing or locked link leaves the captain at the entrance. Shared room geometry must retain port-specific services.
 rule Sailing Era choice: Resolve a guildmaster only at the docked port using the local client marker posts in roster 00717.
+rule On successful departure clear the port scene, position, parent port and return entrance so the captain is at sea.
 data Evidence 1 = resources.jp/wiki/Town__Lisbon.txt / page.title=Town/Lisbon, #q3693fda
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 1833/1833 | ./command.e.tests.endtoend.run.sh --no-terminal passed 46/46
 ref [1] artifacts.b.world/artifact.00018.shared.world.port-position.town-lisbon-source-notes.txt | Japanese wiki / Town/Lisbon / page.title=Town/Lisbon, #q3693fda
 test FacilityEntry_should_enter_local_library_when_entrance_is_open
 test FacilityEntry_should_preserve_port_when_returning_from_interior
 test FacilityEntry_should_reject_entry_when_link_is_locked
 test FacilityEntry_should_hide_guildmaster_when_port_has_no_local_post
+test FacilityEntry_should_keep_captain_outside_when_destination_is_missing
+test FacilityEntry_should_clear_room_position_when_departing_from_port
