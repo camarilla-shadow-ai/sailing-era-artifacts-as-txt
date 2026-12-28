@@ -1,5 +1,5 @@
 title Ships and build ports
-status processing
+status done
 depends shared.catalog.fs-yard-profile, shared.catalog.localized-record
 identity 00302 shared.catalog.ship-register
 fact The US English client ship table contains 1202 records. [1]
@@ -93,6 +93,7 @@ data Resource index artifacts.e.ships/artifact.00302.shared.catalog.ship-registe
 data Ship skills = artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.resource-index.txt | Hull compatibility is linked from the named profiles with reviewed installation records
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 2336/2336
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.english-client.txt | Ships (US client / ship) / English block 4, ship, all rows, native key at array offset 0, 1202 records, native IDs 1 to 1221
 ref [2] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.armor-texture.english-client.txt | Armor texture (US client / armor_texture) / English block 4, armor_texture, all rows, native key at array offset 0, 117 records, native IDs 1 to 117
 ref [3] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.sail-rig.txt | Sail rig (US client / sail_rig) / English block 4, sail_rig, all rows, native key at array offset 0, 43 records, native IDs 0 to 42

@@ -1,5 +1,5 @@
 title Enemy fleets
-status undone
+status done
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00309 shared.catalog.fleet-enemies
 fact The US English client fleet_obstruction table contains 16 records. [1]
@@ -67,6 +67,7 @@ data Directory artifacts.l.combat/artifact.00309.shared.catalog.fleet-enemies.en
 data Part artifacts.l.combat/artifact.00309.shared.catalog.fleet-enemies.enemy-fleets.nojoy[1].txt = Enemy fleets (Nojoy / marinenpc)  |  433 records  |  12345 At sea NPC The test through 13067 The pirate Adria
 data Part artifacts.l.combat/artifact.00309.shared.catalog.fleet-enemies.enemy-fleets.nojoy[2].txt = Enemy fleets (Nojoy / marinenpc)  |  442 records  |  13069 The Calicut Chief of Arms through 13569 Pedro de Ciro, who was born
 data Part artifacts.l.combat/artifact.00309.shared.catalog.fleet-enemies.enemy-fleets.nojoy[3].txt = Enemy fleets (Nojoy / marinenpc)  |  317 records  |  13570 French armoury through 3738256 Gardner's defense
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 2336/2336
 ref [1] artifacts.l.combat/artifact.00309.shared.catalog.fleet-enemies.txt | Fleet obstruction (US client / fleet_obstruction) / English block 4, fleet_obstruction, all rows, native key at array offset 0, 16 records, native IDs 1 to 16
 ref [2] resources.general/nojoy/marinenpc.txt | Korean Nojoy marinenpc, all 1,192 IDs. Fleet count, sea areas, notes and acquired_items. Each reward has an item ID, loot type, acquisition method and item category.
 ref [3] artifacts.l.combat/artifact.00309.shared.catalog.fleet-enemies.txt | Land enemies (Nojoy / landnpc) / Korean Nojoy, landnpc, all rows, key=id, 554 records, native IDs 12258 to 3694174
@@ -83,6 +84,7 @@ test FleetEnemies_should_return_salt_and_exclude_deck_battle_sesame_when_seize_c
 test FleetEnemies_should_exclude_perrier_8861_when_12949_type_1_has_no_method_for_that_item
 test FleetEnemies_should_exclude_endorsement_1900_when_querying_plunder_for_source_fixture_12345
 test FleetRestriction_should_retain_empty_set_when_loading_13227
+test FleetRestriction_should_preserve_item_when_an_explicit_effect_is_blocked
 test FleetRestriction_should_preserve_timber_when_seven_blocks_repair
 test FleetRestriction_should_preserve_water_when_eight_blocks_surgery
 test FleetRestriction_should_retain_gunnery_when_nine_blocks_accuracy

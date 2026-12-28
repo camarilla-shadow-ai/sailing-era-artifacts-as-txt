@@ -1,5 +1,5 @@
 title Dock storage
-status undone
+status done
 depends server.ship.active-hull
 identity 00340 server.shipyard.dock-storage
 fact The colonial dock guide lists storing and retrieving ships. [1]
@@ -8,6 +8,7 @@ rule Move an inactive owned hull to an available dock slot with its fittings and
 rule Sailing Era gives one dock berth per captain at each operational colony dock. Deposit and retrieval require presence at that dock. Repeating a receipt returns the original result and simultaneous requests cannot fill the same berth twice.
 rule On defection keep stored hulls and expansions but lock retrieval and repair until the captain reacquires a dock of the new nation (25 Medals and 2,500,000 D, or free for a nation whose dock was held before; Istanbul for Ottoman captains).
 data Evidence 1 = resources.jp/wiki/Colony.txt / page.title=Colony, #j0312a57
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 2336/2336
 ref [1] artifacts.j.quests-nation-outposts/artifact.00390.server.world.colonial-development.colony-source-notes.txt | Japanese wiki / Colony / page.title=Colony, #j0312a57
 ref [2] resources.jp/wiki/Colony.txt | JP wiki Colony, snapshot 2026-11-26, section #j0312a57, handling of dock upon defection
 test DockStorage_should_return_same_fittings_when_stored_hull_is_retrieved
@@ -15,3 +16,8 @@ test DockStorage_should_refuse_storage_when_hull_is_active
 test DockStorage_should_refuse_retrieval_when_dock_is_not_reacquired_after_defection
 test DockStorage_should_reacquire_free_when_captain_returns_to_nation_with_held_dock
 test DockStorage_should_keep_expansion_when_dock_is_reacquired_after_defection
+test DockStorage_should_allow_only_one_deposit_when_two_requests_compete_for_the_last_berth
+test DockStorage_should_keep_second_hull_stored_when_first_hull_occupies_requested_slot
+test DockStorage_should_refuse_storage_when_only_another_captain_has_rights
+test DockStorage_should_replay_retrieval_when_hull_is_stored_again
+test DockStorage_should_preserve_cash_when_repair_is_locked_at_former_dock
