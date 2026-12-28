@@ -1,5 +1,5 @@
 title Ship skills and activation
-status processing
+status done
 depends server.shipyard.install-skill, server.shipyard.grade-bonus
 identity 00447 server.ship.activate-skill
 fact WalkerPedia tab 64 and the JP skill table give original-selection shipbuilding ranks above 1: High Lookout 7, Deck Barrier 12, Cooking Room, Food Storage, Manufacture Lab and Special Lab 5, Melee Room, Shooting Room and Swordplay Training Room 12. [1] [6] [7]
@@ -77,6 +77,7 @@ rule Improved Rudder raises learned Steering by its listed two ranks for the cha
 rule Apply only the largest qualifying reduction to both 00024 ration charges before shortages. Use Food Storage 25 percent, Galley 10 percent and Paymaster Cabin 60 percent. Keep the whole-unit daily ceiling and zero crew exemption. Record the conserving skill once on the day.
 rule On an eligible world battle day, use the active combatant for ration savings and sail repair. Reflect the completed day in battle only after the day commits so settlement keeps the result.
 rule Keep voyage steering and drive in sync when worn gear changes or a temporary boost starts or expires at sea. Recheck shown ranks without charging another use.
+rule Record an accepted ship skill activation once with its installation, command receipt, vigor, timing and any chance outcome. A replay adds no activation.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #op_skill
 data Evidence 2 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #tech_skill
@@ -92,6 +93,7 @@ data Installation directory = artifacts.e.shipbuilding/artifact.00338.server.shi
 data Grading = artifacts.e.ship-grading/artifact.00033.server.shipyard.grade-bonus.txt | Skill inheritance, extra slots and conversion restrictions
 data Resource artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.nojoy.txt = Historical Korean ship-skill records
 data Resource artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.naval-effects.txt = Battle effects, activation triplets and additional Japanese evidence
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2444/2444
 ref [1] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.japanese-wiki.txt | Japanese wiki / Ship/FreeStyle/ShipSkill / page.title=Ship/FreeStyle/ShipSkill, #op_skill
 ref [2] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.japanese-wiki.txt | Japanese wiki / Ship/FreeStyle/ShipSkill / page.title=Ship/FreeStyle/ShipSkill, #tech_skill
 ref [3] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.nojoy.txt | Ship skills (Nojoy / shipskill) / Korean Nojoy, shipskill, all rows, key=id, 87 records, native IDs 14099 to 3595645
@@ -249,6 +251,7 @@ test VoyageShipSkill_should_keep_the_daily_minimum_when_conserving_the_last_unit
 test VoyageShipSkill_should_keep_conserved_water_and_sewn_sails_when_a_world_battle_day_commits
 test VoyageShipSkill_should_drop_the_helm_bonus_when_a_temporary_technology_rank_expires
 test VoyageShipSkill_should_refresh_the_helm_when_equipment_opens_or_closes_the_gate
+test BattleShipSkill_should_record_one_activation_when_a_blast_misses_and_replays
 open Which original-selection shipbuilding rank applies to Detonate Fire Ship, Evade Collision Attack, Monster Battle Armament and Ship Lights in Foggy Seas, now recorded as rank 1 without a source?
 open Does the JP edition differ from the US edition for Roaring Sea Mine, Improved Sea Mine, Secret Blast and Sail Sewing Skill, or is one source wrong?
 open Are the US Ivyro ranks for Deck Barrier and Lifeboat an error or a US edition change?

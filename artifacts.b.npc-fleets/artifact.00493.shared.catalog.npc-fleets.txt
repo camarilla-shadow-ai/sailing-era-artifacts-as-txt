@@ -1,5 +1,5 @@
 title NPC fleets at sea
-status undone
+status done
 depends shared.catalog.fleet-enemies
 identity 00493 shared.catalog.npc-fleets
 fact The Nojoy snapshot has 1,192 maritime NPC IDs. One ID can have several loot types, including identical-looking fleets. It has 1,242 recorded reward types and 38 IDs without recorded rewards. Its test fixture is retained as such. [1]
@@ -36,6 +36,7 @@ data Resource artifacts.b.npc-fleets/artifact.00493.shared.catalog.npc-fleets.le
 data Size values = Small I, small II, medium, large I and large II follow Nojoy ship.category.size for the named hull. A missing hull count remains unknown even if an overall fleet count is known.
 data Source scope = Editions overlap. The 2,112 encounter files include variant and regional sightings, so their total is not a count of globally unique fleets. English labels include provisional translations.
 data Demo contact = 00496 additional-tracks and sailing-schedules row 13227 | Lisbon 2 to Casablanca 84 via (15782,3206), (15778,3226), (15774,3442) | service speed 6.5 knots
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2444/2444
 ref [1] resources.general/nojoy/marinenpc.txt | marinenpc.id, description, feature, fleet_count, sea_areas, acquired_items and ship.id, category.size
 ref [2] resources.jp/wiki/ | page.title=EnemyShip/SeaArea/* excluding the Contents directory. Each file cites the anchor and wikitext line.
 ref [3] https://uwomarcos.blogspot.com/2014/08/plundering-rare-items-recipe-books.html | MarcoS, Spanish and Venetian lookalikes
@@ -54,6 +55,7 @@ test NpcFleets_should_show_two_guide_sightings_when_opening_spanish_755405
 test NpcFleets_should_show_unrecorded_when_fleet_12695_has_no_rewards
 test NpcFleets_should_show_battle_pinnace_as_medium_and_player_size_as_unverified_when_fleet_is_13645
 test NpcFleets_should_preserve_ordinary_and_ambush_sightings_when_both_share_a_regional_name
+test NpcFleets_should_find_the_native_variant_when_searching_garay_by_nojoy_source
 test GarayRoster_should_spawn_five_stable_slots_when_13227_type_one_is_reserved
 test GarayRoster_should_use_68_crew_and_560_hull_when_admiral_is_fresh
 test GarayRoster_should_use_85_crew_and_420_hull_when_escort_is_fresh

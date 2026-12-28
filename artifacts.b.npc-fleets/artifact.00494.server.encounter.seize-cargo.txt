@@ -1,5 +1,5 @@
 title Seize Cargo during NPC melee
-status processing
+status done
 depends server.combat.boarding-result, shared.catalog.npc-fleets
 identity 00494 server.encounter.seize-cargo
 fact US client skill 1503 and the English Lieutenant aide entry describe taking cargo during hand-to-hand combat. The client excludes personal battles. [1]
@@ -11,6 +11,8 @@ rule Sailing Era choice (D33, 2026-12-28): A demo Lieutenant with Seize Cargo 15
 rule Sailing Era choice (proposed 2026-12-22, owner review): For 13227 reserve one remaining unit from the 00128 shared direct pool on success, leaving the target alive and the capture event distinct.
 data Direct plunder lookup = artifacts.b.npc-fleets/artifact.00493.shared.catalog.npc-fleets.plunder-index.txt
 data Example = Fleet 13058 lists salt for plunder and sesame for deck battle. Fleet 13677 lists a Ship Engineer's Chest. The shipbuilding book is reported from opening it. [3]
+data Additional post check = AidePlunder_should_require_a_shipboard_lieutenant_with_skill_1503 covers a Lookout with the same skill.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2444/2444
 ref [1] artifacts.c.skills/artifact.00694.shared.catalog.skills.seize-cargo.txt | US client skill 1503 and English wiki Lieutenant record
 ref [2] https://akasan-uwo.blogspot.com/2011/08/how-can-you-plunder-rare-items-from.html | Methods A to C and university skills update
 ref [3] artifacts.b.npc-fleets/artifact.00493.shared.catalog.npc-fleets.resource-index.txt | Nojoy 13058 and 13677
@@ -25,4 +27,6 @@ test AidePlunder_should_award_once_when_roll_is_1000_and_eligible_cargo_remains
 test AidePlunder_should_award_nothing_when_roll_is_1001
 test AidePlunder_should_skip_activation_when_round_ends_in_capture
 test AidePlunder_should_preserve_direct_pool_when_only_letter_goods_remain
+test AidePlunder_should_leave_stock_when_the_hold_is_full
+test AidePlunder_should_skip_attempt_when_lieutenant_lacks_skill_1503
 open Which server editions document activation probability, Plunder-rank formulas, quantity caps and rare-item weights for an individual target?

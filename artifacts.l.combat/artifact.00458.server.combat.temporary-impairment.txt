@@ -1,5 +1,5 @@
 title Temporary impairment
-status processing
+status done
 depends server.combat.naval-volley, server.combat.boarding-result
 identity 00458 server.combat.temporary-impairment
 fact Smoke lowers naval accuracy. Great confusion also weakens melee attack and defense and requires Leadership rank two or higher for the skill remedy. [1]
@@ -30,6 +30,7 @@ rule Sailing Era choice (owner 2026-12-25): A leaking ship is easier to hit. Add
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #m9b571e5
 data Resource artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt = Japanese wiki / Unusual
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2444/2444
 ref [1] artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5
 ref [2] resources.jp/wiki/Unusual.txt | JP GVO wiki (snapshot 2026-11-26) Unusual, line 31, JP conditions rows 27-36 and storm line 50
 ref [3] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 86, lines 86 and 91-92, disorder timing

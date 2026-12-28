@@ -17,6 +17,7 @@ rule Use ActionCost and InventoryService.Grant together. Return the charge and i
 rule Where a limit exists, use the world's VendorStock for that listing. Do not grant the last unit twice. Never infer a limit or restock schedule from the purchase price.
 rule Sailing Era choice (D26, 2026-12-28): Offers without a recorded count have unlimited stock and need no restock terms.
 rule Sailing Era choice (D27, 2026-12-28): At the matching seller buy back a carried item for half the local listed buy price. Recheck the item and price before crediting the wallet and consuming the item.
+rule Cap the displayed and paid unit buyback at the lowest eligible ducat price for the same item in any port, including dish sellers.
 data Nojoy snapshot = source.01.02-dhodatabase.4ab472e97467.sqlite3 | npcsale | 00305 vendor companions
 data Lisbon ship NPC = row 1641 | city 11619 | Weaponsmith | item 8870 | cannon 700100 Falcon (2) | 500 ducats
 data Lisbon item shopkeeper = row 1588 | city 11619 | Item Shopkeeper | item 6963 | equipment 100100 Admiral's Hat | 6600 ducats
@@ -24,7 +25,7 @@ data Candidates = artifacts.b.cities/artifact.00824.server.port.item-shop.candid
 data Candidate key = Item is the client ID. Each row/port pair gives the 00305 snapshot row and the linked port code. The port's Nojoy city ID matches both city_id and location_id.
 data Conditional consumables = row 2406 Firebomb and row 13037 Effective Plague Cure have era conditions and stay outside the candidates.
 data Exclusions = artifacts.b.cities/artifact.00824.server.port.item-shop.other-sellers.txt | Nojoy item IDs and provisional source labels
-data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2374/2374
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2444/2444
 ref [1] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.goods-sold-by-vendors.nojoy[3].txt | Nojoy npcsale rows 1588 and 1641, lines 299-304 and 617-622
 ref [2] artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.falcon-2.txt | Korean client match line 12, Nojoy 8870
 ref [3] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.admirals-hat.txt | Korean client match line 49, Nojoy 6963
@@ -41,4 +42,5 @@ test ItemShop_should_preserve_payment_when_inventory_is_full
 test ItemShop_should_deliver_once_when_purchase_is_replayed
 test ItemShop_should_grant_last_unit_once_when_captains_compete
 test ItemShop_should_pay_half_when_selling_back_to_matching_seller
+test ItemShop_should_quote_and_pay_lowest_price_when_local_half_is_higher
 open Which additional vendor identities and unresolved investment, development or era conditions can be reviewed for publication?
