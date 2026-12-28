@@ -24,6 +24,10 @@ fact The JP wiki gives fishing training per catch as fish caught x the fish coef
 fact Fishing discoveries require Fishing rank 1 to 12. [4]
 rule A cast costs 10 vigour. At sea a cast repeats automatically while Fishing is active and the ship is sailing; in a port with town fishing each cast is started by the captain.
 rule Sailing Era choice: an automatic sea cast happens every 60 seconds of sailing (rework value); a town cast takes 5 seconds.
+rule The client starts fishing with StartFishing. In town the method returns the saved pending action and its deadline immediately.
+rule CastFishing in town waits until the same saved deadline and returns the finished catch. At sea both methods start automatic fishing.
+rule Both methods share one action per request. Refuse a different town cast during the five seconds, including after a reconnect. Stop or departure cancels an unfinished cast. Settle once when due, including on departure.
+rule The client uses ReadFishing with the action ID to read its state and latest result. StopFishing cancels an unfinished town cast or stops automatic fishing at sea.
 rule Every check uses the shown Fishing rank (real rank plus boosts, limit 20) from artifacts.c.skills/artifact.00701.server.progression.skill-rank-cap.txt; training uses real rank.
 rule Eligible fish for a cast = every fish whose companion lists the current place and whose Minimum rank is at most the shown rank. A fish listed only under town fishing is eligible only in those ports; Upper Paraguay River fish only on land in that area.
 rule Sailing Era choice: Minimum rank = 1 + round(19 x (S / S of Red Sunfish) ^ 1.3), limited to 1 to 20, where S = 0.7 x ln(price / 16) / ln(250) + 0.3 x (1 - min(1, ln(1 + places) / ln(41))), price = Base price, places = listed sea areas, ports, spots and discoveries. Each companion stores the result in data Minimum rank.
@@ -67,6 +71,11 @@ ref [8] resources.jp/wiki/Skill__Collect__Collection__Sea.txt | JP wiki Skill/Co
 ref [9] resources.fandom/pages/Fishing.txt | EN wiki Fishing revision 120722, SkillInfo cost, vigour, maxrank, addnfo
 test Fishing_should_repeat_only_after_60_sailing_seconds_when_active_at_sea
 test Fishing_should_require_five_seconds_for_each_cast_when_in_town
+test Fishing_should_settle_one_saved_town_cast_when_start_and_cast_share_the_request
+test Fishing_should_return_pending_and_settle_once_when_town_cast_reaches_five_seconds
+test Fishing_should_cancel_without_cost_when_stopped_during_town_cast
+test Fishing_should_cancel_only_unfinished_casts_when_departing_from_port
+test Fishing_should_keep_one_pending_cast_when_captain_reconnects
 test Fishing_should_spend_bait_and_vigor_when_cast_is_made
 test Fishing_should_record_the_elapsed_five_seconds_when_town_catch_is_settled
 test Fishing_should_use_equipped_gear_once_when_town_command_is_replayed
@@ -111,6 +120,7 @@ test FishingTraining_should_credit_0_4_fish_when_line_breaks
 test FishingGear_should_lose_one_use_when_cast_is_made
 test FishingGear_should_add_one_rank_when_expert_gear_is_equipped
 test MapPiece_should_be_added_when_roll_is_below_half_percent
+open May CastFishing be removed once clients use StartFishing and ReadFishing?
 open What town table quantities apply to the missing fish and the blank Extra large entries for Eel and Striped Bonito?
 open Which client fish is Megane Mochinou, listed in the Celebes Sea? No client name matches.
 open Where exactly does fishing land Seaweed in UWO? The EN wiki says Fishing without places; the JP wiki lists places only for Collection at sea.

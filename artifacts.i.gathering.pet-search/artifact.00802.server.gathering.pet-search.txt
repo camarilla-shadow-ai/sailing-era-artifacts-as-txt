@@ -1,5 +1,5 @@
 title Pet area search
-status undone
+status processing
 depends server.gathering.field-harvest, server.world.sea-boundary, shared.catalog.pet-skills, server.progression.equip-title
 identity 00802 server.gathering.pet-search
 term Area Search = an automatic pet support ability triggered by the captain's gathering action
@@ -28,6 +28,7 @@ rule After Collection or Procurement resolves on land, use Area Search (Land) or
 rule After Collection or Procurement resolves at sea, use Area Search (Sea) or Area Search (Land & Sea) in the current sea area.
 rule Sailing Era choice: make one pet attempt per resolved qualifying action, including an action that yields nothing for the captain.
 rule A cancelled action, Fishing, Search or an ability for the other environment gives no pet attempt.
+rule Match a sea reward by the recorded sea ID when the chart and reward list spell the same area differently.
 rule Select only rewards listed for the current place. A place with no listed reward gives no find.
 rule Sailing Era choice: use the KR Pet list by default. An edition override uses the reviewed entries for that edition and place.
 rule Repeated source citations for one item at one place add no extra selection weight.
@@ -105,6 +106,7 @@ test PetSearch_should_roll_land_reward_when_land_procurement_resolves_with_combi
 test PetSearch_should_roll_sea_reward_when_collection_resolves_at_sea_with_combined_ability
 test PetSearch_should_roll_sea_reward_when_sea_procurement_resolves_with_sea_ability
 test PetSearch_should_grant_nothing_when_current_place_lists_no_rewards
+test PetSearch_should_offer_live_bait_off_madeira_when_the_sea_record_matches
 test PetSearch_should_exclude_other_places_rewards_when_resolving_current_place
 test PetSearch_should_skip_land_action_when_only_sea_ability_is_unlocked
 test PetSearch_should_skip_sea_action_when_only_land_ability_is_unlocked
