@@ -1,5 +1,5 @@
 title Negotiate quote
-status undone
+status done
 depends server.trade.market-quote, server.progression.learn-skill
 identity 00428 server.trade.negotiate-quote
 fact Kamurai reports sell increases of Accounting rank plus three percent and buy reductions of rank plus five percent per success, capped at twenty percent of baseline. A failure resets the price. [1]
@@ -18,6 +18,8 @@ rule A captain may haggle 1 + INT(own nation influence in the port / 10) times p
 rule Sailing Era choice: success chance is 50% + 3% per Accounts rank + 2% per Sociability rank, at most 95%; Forced Negotiations makes it 100%.
 rule Sailing Era choice (friendly): a failed haggle ends haggling for this transaction; it returns a raised sale price to baseline unless Accounting Support is active, and keeps a lowered purchase price.
 rule A deal closed after 1, 2 or 3 or more successes gives 3, 5 or 7 Accounts proficiency.
+rule Only captains with Accounts can negotiate. Each attempt or item reset replaces the previous quote ID without extending its expiry. A closed or replaced quote cannot be reused. Replay keeps the same result.
+rule One carried Renegotiation Demand resets remaining attempts once. Stop attempts at the adjustment cap. Record successful raises on the sale and train Accounts once per settlement.
 data Evidence 1 = kamurai.skill-skill-syounin.htm.998e4fbe0443.html / CP932 merchant skills, Accounting, price negotiation examples and limit
 data Evidence 2 = resources.trade/source.kamurai.998e4fbe0443.txt / Accounting section, byte-identical to whole-site CP932 copy
 data Part artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant-skills.source-notes.txt = Merchant skills (Source notes / kamurai.skill-skill-syounin.htm.998e4fbe0443.html)  |  984 records  |  1 through 984
@@ -26,6 +28,7 @@ data Title touching this = Fortune Maker | artifacts.c.titles/artifact.00810.sha
 data Title touching this = Legendary Tycoon | artifacts.c.titles/artifact.00810.shared.catalog.titles.legendary-tycoon.txt
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 1979/1979 | ./command.e.tests.endtoend.run.sh --no-terminal passed 57/57
 ref [1] artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant-skills.source-notes.txt | Merchant skills (Source notes / kamurai.skill-skill-syounin.htm.998e4fbe0443.html) / CP932 merchant skills, Accounting, price negotiation examples and limit
 ref [2] artifacts.h.trade/artifact.00428.server.trade.negotiate-quote.merchant-skill-notes.source-notes.txt | Merchant skill notes (Source notes / resources.trade/source.kamurai.998e4fbe0443.txt) / Accounting section, byte-identical to whole-site CP932 copy
 ref [3] resources.jp/wiki/Skill__Merchant.txt | JP wiki Skill/Merchant, snapshot 2026-11-26, section Accounts #mskill-k (after 2006-08-30, rank table, influence table, messages)
@@ -48,5 +51,10 @@ test NegotiateQuote_should_allow_eleven_haggles_when_influence_is_100_percent
 test NegotiateQuote_should_always_succeed_when_forced_negotiations_is_used
 test NegotiateQuote_should_keep_raised_price_when_accounting_support_is_active_and_haggle_fails
 test NegotiateQuote_should_give_7_proficiency_when_deal_closes_after_three_successes
+test NegotiateQuote_should_reset_attempts_only_once_when_using_renegotiation_demand
+test NegotiateQuote_should_reject_replaced_quote_when_attempt_is_replayed
+test NegotiateQuote_should_cap_at_41_when_tycoon_uses_negotiation_techniques
+test NegotiateQuote_should_increase_success_chance_when_sociability_is_learned
+test NegotiateQuote_should_record_raise_when_sale_closes
 open What was the real haggle success chance and how much did Sociability and personal investment add?
 open The older Kamurai values (rank + 3 and rank + 5 percent per success) predate the 2006-08-30 change; did the US edition launch with the newer 2/3 values?
