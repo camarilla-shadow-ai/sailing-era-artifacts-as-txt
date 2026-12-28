@@ -1,5 +1,5 @@
 title Port permits and the royal quests that grant them
-status undone
+status done
 depends server.world.facility-entry
 identity 00147 server.progression.port-permit
 term port permit = a nation-issued right to enter the ports and seas of one region
@@ -26,6 +26,7 @@ data Evidence 1 = resources.general/nojoy/portpermit.txt / portpermit.id=354518,
 data Resource artifacts.j.quests-royal-permits/artifact.00147.server.progression.port-permit.fame-permits.txt = Fame needed per region and nation, with story-progress reductions
 data Resource artifacts.j.quests-royal-permits/artifact.00147.server.progression.port-permit.imperial-sequence.txt = Seven ordered imperial quests with location and perk, return rule, later permits and the Korean permit list
 data Related = imperial order catalog: artifacts.j.quests-royal-permits/artifact.00372.server.quest.imperial-order.txt; circumnavigation: artifacts.j.quests-royal-permits/artifact.00396.server.history.circumnavigation.txt; Mercator permits: artifacts.j.quests-charting/artifact.00726.server.quest.mercator-commission.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 2713/2713 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/era.l7Se3GKg/eight.runsettings passed 61/61
 ref [1] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.port-entry-permits.nojoy.txt | Port entry permits (Nojoy / portpermit) / portpermit.id=354518, quests_select_one,required,fame_per_nation; all 26 records
 ref [2] resources.fandom/pages/Port-Permits.txt | EN wiki Port Permits, page.id 2049, revision 122141, sections Total Fame Required and Imperial Quests
 ref [3] resources.fandom/pages/Royal-Command.txt | EN wiki Royal Command, page.id 28584, revision 95271
@@ -43,6 +44,9 @@ test PortPermit_should_withhold_panama_quest_when_portobelo_is_undiscovered
 test PortPermit_should_add_one_skill_slot_per_aide_when_east_south_america_quest_is_reported
 test PortPermit_should_keep_permits_when_captain_defects
 test PortPermit_should_issue_pending_permit_at_new_capital_when_captain_defected_after_report
+test PortPermit_should_expand_vault_once_when_west_south_america_is_reported
+test PortPermit_should_issue_fame_permits_when_entering_home_palace
+test PortPermit_should_open_room_when_required_permit_is_held
 open Which national story step lowers each fame value? The EN page says story chapter progress without naming chapters.
 open What perks did the Southeast Asia, Oceania and Suez imperial quests give, if any?
 open What are Korean permits 354444, 354455 and 354709? Their names are untranslated in the local copy.

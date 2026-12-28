@@ -1,5 +1,5 @@
 title Equip title
-status undone
+status done
 depends server.progression.court-rank
 identity 00248 server.progression.equip-title
 fact The Japanese guide changes titles in character information and gives some equipment a required title. [1]
@@ -7,6 +7,8 @@ rule Select one unlocked title and recompute its access and effect grants. An it
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Appellation.txt / page.title=Appellation, #wadd67c8
 data Resource artifacts.c.titles/artifact.00248.server.progression.equip-title.appellation-source-notes.txt = Japanese wiki / Appellation
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 2713/2713 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/era.l7Se3GKg/eight.runsettings passed 61/61
 ref [1] artifacts.c.titles/artifact.00248.server.progression.equip-title.appellation-source-notes.txt | Japanese wiki / Appellation / page.title=Appellation, #wadd67c8
 test EquipTitle_should_enable_equipment_when_required_title_is_selected
 test EquipTitle_should_reject_unearned_title_when_selected
+test EquipTitle_should_remove_bonus_when_selected_title_is_cleared

@@ -1,5 +1,5 @@
 title National hostility
-status undone
+status processing
 depends server.combat.loot-settlement
 identity 00420 server.progression.national-hostility
 term hostility = the captain's value toward one nation, from -100 (closest friendship) to 100 (most hostile); one value per playable nation
@@ -44,6 +44,7 @@ ref [6] artifacts.c.skills/artifact.00694.shared.catalog.skills.england-correspo
 ref [7] resources.uwo-client/english-tables/item.txt | official English client item table, row 1500019 Pardon
 ref [8] https://uwo-hq.blogspot.com/2022/12/how-to-defect-to-another-nation.html | UWO-HQ "How to Defect to Another Nation? (Defection Guide)", 2022-12-02, raising relations paragraph
 test NationalHostility_should_increase_target_nation_hostility_when_aggressor_captures_flagged_ship
+test NationalHostility_should_keep_flag_without_adding_standing_when_nation_is_not_playable
 test NationalHostility_should_preserve_standing_when_defender_wins
 test NationalHostility_should_show_caution_when_hostility_is_49
 test NationalHostility_should_show_hostility_when_hostility_is_50
@@ -56,6 +57,9 @@ test NationalHostility_should_add_6_when_hostility_is_70_and_flagged_npc_is_defe
 test NationalHostility_should_add_half_when_captain_is_fleet_member_not_admiral
 test NationalHostility_should_hide_value_when_hostility_is_59
 test NationalHostility_should_reveal_value_at_tavern_when_hostility_is_60
+test NationalHostility_should_show_bands_without_numbers_when_reading_character
+test NationalHostility_should_report_current_band_when_docking_at_allied_port
+test NationalHostility_should_reveal_only_highest_value_when_several_nations_qualify
 test NationalHostility_should_lower_below_zero_when_correspondence_succeeds
 test NationalHostility_should_keep_value_when_correspondence_fails
 test NationalHostility_should_refuse_correspondence_when_lookout_wait_is_active

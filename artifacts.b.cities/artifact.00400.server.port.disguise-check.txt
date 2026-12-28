@@ -1,5 +1,5 @@
 title Disguise requirements
-status undone
+status done
 depends server.port.arrival
 identity 00400 server.port.disguise-check
 fact The guide conditions disguise checks on an Islamic port being Ottoman territory or allied to the Ottomans. Ottoman captains are exempt. [1]
@@ -7,6 +7,9 @@ rule At the exit from dock to town, check the captain's nationality, current por
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Town.txt / page.title=Town, #disguise
 data Resource artifacts.b.cities/artifact.00400.server.port.disguise-check.town-source-notes.txt = Japanese wiki / Town
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 2713/2713 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/era.l7Se3GKg/eight.runsettings passed 61/61
 ref [1] artifacts.b.cities/artifact.00400.server.port.disguise-check.town-source-notes.txt | Japanese wiki / Town / page.title=Town, #disguise
 test DisguiseCheck_should_admit_ottoman_captain_when_disguise_is_zero
 test DisguiseCheck_should_waive_disguise_when_port_changes_alliance
+test DisguiseCheck_should_admit_at_threshold_when_overlay_supplies_disguise
+test DisguiseCheck_should_keep_captain_at_dock_when_town_door_is_requested_directly
