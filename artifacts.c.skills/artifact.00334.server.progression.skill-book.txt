@@ -16,9 +16,10 @@ rule Require a skill bookshelf of sufficient capacity. Accept the creation reque
 rule Reject native language skills. Allow only one recording at a time; reject a second request until the first finishes.
 rule A recording finishes after real-time days equal to the skill's real rank. Sailing Era choice: no account-age stage shortens it.
 rule Sailing Era choice: Record Procedure Manuals, each removing 1 day, come only from gameplay rewards and are never sold for money.
+rule Sailing Era choice (D34, 2026-12-28): Keep refinement and the right to regain a suspended Meister title while the skill is shelved and after restoration.
 data Bookshelves = Skill Bookshelf +1 (Handicrafts 6, Storage 1, Valencia); 2 Tiers +2 (Handicrafts 8, Storage 2, Bremen); 3 Tiers +3 (Handicrafts 10, Storage 3, Lübeck); 4 Tiers +4 (Handicrafts 12, Storage 4, Latin America outpost after investment); 5 Tiers +5 (Handicrafts 14, Storage 5, Latin America outpost central city after investment)
 data Evidence 1 = resources.jp/wiki/Skill.txt / page.title=Skill, #skillbook, #skillbookshelf
-data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2134/2134
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2374/2374
 ref [1] artifacts.c.skills/artifact.00332.server.progression.rank-training.skill-source-notes.txt | Japanese wiki / Skill / #skillbook, #skillbookshelf
 ref [2] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | skill books, figure 09
 ref [3] resources.fandom/pages/Skills.txt | EN wiki revision 116078, Acquiring more skill slots, Skill Bookshelf 5 Tiers
@@ -31,4 +32,4 @@ test SkillBook_should_finish_recording_after_5_days_when_skill_is_rank_5
 test SkillBook_should_refuse_native_language_when_storing_is_requested
 test SkillBook_should_refuse_second_recording_when_first_is_running
 test SkillBook_should_remove_1_day_when_procedure_manual_is_used
-open Stored refinement state and Meister titles while a skill is shelved are unrecorded.
+test SkillBook_should_keep_refinement_and_suspended_meister_when_shelved_and_restored

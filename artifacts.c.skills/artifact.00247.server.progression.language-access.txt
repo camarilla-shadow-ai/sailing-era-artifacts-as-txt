@@ -18,6 +18,7 @@ rule Sailing Era choice: a translation note or dictionary activation lasts 600 s
 rule Sailing Era choice: refresh replaces the note expiry and does not add durations. Reject reactivation while more than 1200 simulation ticks remain, and consume nothing. At 20 steps per simulated second, 600 seconds is 12000 ticks. The 1200 tick window is a project default.
 rule Request speech through Body Language for the current interaction only. Use the effective rank and the skill cost even on a failed roll. An unaffordable attempt grants nothing.
 rule Recheck learned languages, shipboard aide languages, active translation lists and fleet membership for each interaction. A fleet interpreter must know the required language and share a real language with the captain.
+rule Sailing Era choice (D28, 2026-12-28): African Translation Note 01500283 covers Swahili 174 and West African Languages 175, following the Ivyro family.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Language.txt / page.title=Language, #m3dbcae5
 data Evidence 2 = resources.jp/wiki/Translator.txt / page.title=Translator, #memo
@@ -27,7 +28,7 @@ data Resource artifacts.c.skills/artifact.00247.server.progression.language-acce
 data Resource artifacts.c.skills/artifact.00247.server.progression.language-access.walker-translation-notes.txt = WalkerPedia translation note cities
 data Specification readiness = draft
 data Publication scope = planned
-data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2061/2061
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2374/2374
 ref [1] artifacts.c.skills/artifact.00247.server.progression.language-access.language-source-notes.txt | Japanese wiki / Language / page.title=Language, #m3dbcae5
 ref [2] artifacts.c.skills/artifact.00247.server.progression.language-access.translator-source-notes.txt | Japanese wiki / Translator / page.title=Translator, #memo
 ref [3] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, row Body Language, consumed movement power column and refinement column
@@ -50,5 +51,5 @@ test LanguageAccess_should_reject_interpretation_when_only_body_language_is_shar
 test LanguageAccess_should_grant_reading_until_expiry_when_dictionary_is_activated
 test LanguageAccess_should_keep_vigor_when_body_language_is_unaffordable
 test LanguageAccess_should_use_server_time_and_own_items_when_connected
+test LanguageAccess_should_grant_only_african_languages_when_african_note_is_active
 open What was the Body Language success curve, and how long did a translation note last? Opened resources.jp/wiki/Skill__List.txt. That file does not state a curve or a duration.
-open Whether African Translation Notes were meant to name African languages is unstated. WalkerPedia tab 67 prints AmericanContinentLanguages for that row.

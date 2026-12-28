@@ -1,5 +1,5 @@
 title Seize Cargo during NPC melee
-status undone
+status processing
 depends server.combat.boarding-result, shared.catalog.npc-fleets
 identity 00494 server.encounter.seize-cargo
 fact US client skill 1503 and the English Lieutenant aide entry describe taking cargo during hand-to-hand combat. The client excludes personal battles. [1]
@@ -7,7 +7,7 @@ fact Akasan describes repeated Seize Cargo activations on a surviving NPC. His g
 rule Resolve an authorized aide activation against the engaged, surviving NPC ship during active melee. Use the ship's reviewed loot variant. Draw only from its eligible direct-plunder pool. A missing pool or an ineligible battle awards nothing.
 rule Preserve the acquisition method. Deck-only loot, appreciation rewards, unspecified methods and items inside a chest need their own acquisition steps. The chest itself can be a direct plunder candidate when the fleet lists it.
 rule Apply the server's configured chance, quantity and capacity checks once per activation. Store the result against the encounter, target and activation ID. Replaying the same activation returns its receipt. A later legitimate activation on the same surviving target can award again. Capture settlement uses a separate event.
-rule Sailing Era choice (proposed 2026-12-22, owner review): For a demo Lieutenant with Seize Cargo 1503 use one 10 percent roll after each completed nonterminal NPC melee round keyed by pair, round and aide.
+rule Sailing Era choice (D33, 2026-12-28): A demo Lieutenant with Seize Cargo 1503 attempts only after the first two nonterminal NPC melee rounds. Roll 10 percent then 5 percent. Count misses and reset on a new melee as in 00819.
 rule Sailing Era choice (proposed 2026-12-22, owner review): For 13227 reserve one remaining unit from the 00128 shared direct pool on success, leaving the target alive and the capture event distinct.
 data Direct plunder lookup = artifacts.b.npc-fleets/artifact.00493.shared.catalog.npc-fleets.plunder-index.txt
 data Example = Fleet 13058 lists salt for plunder and sesame for deck battle. Fleet 13677 lists a Ship Engineer's Chest. The shipbuilding book is reported from opening it. [3]
@@ -26,4 +26,3 @@ test AidePlunder_should_award_nothing_when_roll_is_1001
 test AidePlunder_should_skip_activation_when_round_ends_in_capture
 test AidePlunder_should_preserve_direct_pool_when_only_letter_goods_remain
 open Which server editions document activation probability, Plunder-rank formulas, quantity caps and rare-item weights for an individual target?
-open Which trigger interval and percentage did 1503 use on 13227?

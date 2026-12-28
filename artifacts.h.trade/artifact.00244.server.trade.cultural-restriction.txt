@@ -1,16 +1,19 @@
 title Cultural restriction
-status processing
+status done
 depends server.trade.market-quote
 identity 00244 server.trade.cultural-restriction
 fact The market guide lists trade refusals based on religion or custom. [1]
 rule Check the city's applicable refusal rules for the good and transaction direction before issuing a quote. Show the recorded local reason. A veto takes precedence over a favorable price modifier.
 rule For the reviewed sales below, refuse the named goods or category even when there is no local sale price. Use the port's own reason before the culture's reason. Recheck at settlement.
+rule Sailing Era choice (D31, 2026-12-28): The disputed animal is Wild Boar. The restriction does not cover Goats.
 data Refuse sale = North Africa, Turkey, Western Asia, Arabia, Persian, Southeast Asia, India, Oceania | Category | Alcohol | Local customs prohibit alcohol.
 data Refuse sale = North Africa, Turkey, Western Asia, Arabia, Persian, Southeast Asia, India | Good | Pigs | Local customs prohibit pigs.
 data Refuse sale = North Africa, Turkey, Western Asia, Arabia, Persian, Southeast Asia, India | Good | Pork | Local customs prohibit pork.
+data Refuse sale = North Africa, Turkey, Western Asia, Arabia, Persian, Southeast Asia, India | Good | Wild Boar | Local customs prohibit wild boar.
 data Refuse sale = India | Good | Beef | Local customs prohibit beef.
 data Evidence 1 = resources.jp/wiki/TradeItem.txt / page.title=TradeItem, #p3329c22
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2374/2374
 ref [1] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #p3329c22
 test CulturalRestriction_should_withhold_quote_when_city_refuses_good
 test CulturalRestriction_should_allow_quote_when_another_culture_accepts_good
-open Should the disputed animal be wild boar (Japanese table #p3329c22) or goats (translated companion [1])? Neither is enabled.
+test CulturalRestriction_should_block_wild_boar_and_exempt_goats_when_selling_in_arabia

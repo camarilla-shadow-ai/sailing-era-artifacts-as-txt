@@ -1,12 +1,23 @@
-title Insurance claim
+title Insurance purchase and claim
 status done
 depends server.combat.wreck-recovery, server.bank.transfer-funds
 identity 00142 server.bank.insurance-claim
 fact The Japanese guide pays 90 percent of eligible wreck losses up to the policy cap at the bank after the wreck. [1]
+fact The bank table lists a daily premium and a maximum payout for each grade from 1 through 20. [1]
+rule Sailing Era choice (D30, 2026-12-28): Offer recorded insurance grades at a docked bank. Show the daily premium and claim limit in ducats. Missing terms and unlisted grades cannot be bought.
+rule At confirmation charge the selected daily premium from the wallet through ActionCost and set its policy together. Preserve funds and prior coverage on refusal. Replay the purchase receipt without charging again.
 rule Record policy grade and covered loss at wreck time. On claim credit the lesser of its cap and 90 percent of lost base value rounded down. Settle each wreck once and show its itemized valuation.
 data Evidence 1 = resources.jp/wiki/Bank.txt / page.title=Bank, #u9fbc552
-data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & timeout 30m ./command.e.tests.endtoend.run.sh --no-terminal passed 1971/1971
+data Policy terms = reference [1] lines 25 through 44, grade, daily payment and maximum guarantee in ducats.
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2374/2374
 ref [1] artifacts.l.combat/artifact.00129.server.combat.wreck-recovery.bank-source-notes.txt | Japanese wiki / Bank / page.title=Bank, #u9fbc552
 test InsuranceClaim_should_pay_90_when_eligible_loss_is_100
 test InsuranceClaim_should_cap_payment_when_grade_limit_is_lower
 test InsuranceClaim_should_refuse_second_claim_when_receipt_exists
+test BuyInsurance_should_list_recorded_grades_when_at_bank
+test BuyInsurance_should_activate_free_coverage_when_buying_grade_one
+test BuyInsurance_should_charge_once_when_grade_twenty_purchase_replays
+test BuyInsurance_should_preserve_policy_when_one_ducat_short
+test BuyInsurance_should_refuse_when_grade_is_unlisted
+test BuyInsurance_should_use_purchased_cap_when_wreck_is_recorded
+open For later sailing days, when should the next premium be due and what happens if the wallet cannot pay it?

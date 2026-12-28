@@ -31,6 +31,7 @@ rule Sailing Era choice (designer recollection): the quantity of a success is un
 rule Sailing Era choice: each effective rank above the highest required rank raises the floor of the yield range by one, never above its maximum. Flour 1~3 gives 1 to 3 at the required rank, 2 to 3 one rank above, and always 3 two or more ranks above.
 rule When a recipe names a great-success product, a great success grants that product instead of the success product. Otherwise a great success grants the success product at the top of its yield range.
 rule A recipe with a usage price, commission cost, Sophia cost or contribution cost charges it once per craft in the batch. Validate the whole batch cost before settlement. A captain who cannot pay is rejected and nothing is consumed.
+rule Sailing Era choice (D7, 2026-12-28): Select 0 ducats for every recipe without a recorded fee. Preserve recorded fees.
 rule Sailing Era choice: runtime reads Selected ducat cost. Selected 0 charges 0, including an alchemy experiment. A missing Selected ducat cost fails publication and consumes nothing. Retired: treating a blank historical cost as free at runtime. A recorded positive fee is unchanged.
 rule Deduct production vigor as the production vigor cost contract computes it, once per craft, and reject the craft when the captain has too little.
 rule Check the rank gate and credit production proficiency as server.production.proficiency-gain defines: shown rank for every listed skill, proficiency to the primary skill only.
@@ -141,5 +142,4 @@ test ExecuteRecipe_should_charge_nothing_when_wallet_is_one_short_of_a_positive_
 open What are the runtime item mappings for these recipes? Opened resources.jp/wiki/Skill__Product.txt. That file does not state those mappings.
 open What are UWO's probabilities for minor success, success, great success and failure? Opened resources.jp/wiki/Skill__Product.txt. That file does not state them.
 open How do boosts shift the yield range in UWO? Opened resources.jp/wiki/Skill__Product.txt. That file does not state the shift.
-open Which productions besides factories and ornament commissions charge ducats? Opened resources.jp/wiki/Skill__Product.txt. That file does not state those charges.
 open Did UWO let a fleet member's Shipbuilding rank cover a crafting recipe? Opened resources.jp/wiki/Skill__Product.txt. That file does not state a fleet-rank rule.

@@ -1,14 +1,18 @@
 title Personal vault
-status processing
+status done
 depends server.bank.transfer-funds, server.progression.court-rank
 identity 00383 server.bank.personal-vault
 fact The rank-three award grants three vault slots. The bank accepts held belongings and excludes trade goods. [1]
 rule For a deposit reserve a free slot, show the applicable fee, then atomically move the item from the captain's inventory. Returning it requires inventory space. Track rank and permit expansions independently.
 rule Rank three grants three slots independently of permit slots. Deposits exclude trade goods. Record each successful transfer with the slot and the fee charged.
+rule Sailing Era choice (D32, 2026-12-28): Charge five percent of the original item cost. Preserve the purchase cost on the owned item. Quote only a known whole ducat fee. Recheck at deposit and refuse a stale quote.
 data Evidence 1 = resources.jp/wiki/Bank.txt / page.title=Bank, #kinko
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2374/2374
 ref [1] artifacts.l.combat/artifact.00129.server.combat.wreck-recovery.bank-source-notes.txt | Japanese wiki / Bank / page.title=Bank, #kinko
 test PersonalVault_should_grant_three_slots_when_rank_three_is_awarded
 test PersonalVault_should_refuse_wheat_when_depositing_trade_goods
 test PersonalVault_should_retain_item_when_return_inventory_is_full
 test PersonalVault_should_record_one_transfer_each_way_when_fee_and_space_are_available
-open Which basis applies when five percent of cost and ten percent of NPC resale differ?
+test PersonalVault_should_charge_five_percent_when_depositing_shop_purchase
+test PersonalVault_should_preserve_item_when_quoted_fee_changes
+test PersonalVault_should_withhold_deposit_when_original_cost_is_unknown

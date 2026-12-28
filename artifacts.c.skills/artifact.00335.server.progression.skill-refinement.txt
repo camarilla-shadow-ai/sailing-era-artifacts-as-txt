@@ -1,5 +1,5 @@
 title Skill refinement
-status processing
+status done
 depends server.progression.rank-training
 identity 00335 server.progression.skill-refinement
 term refinement = resetting a trained skill to real rank 1 in exchange for a permanent +2 rank boost, an added effect and a lower proficiency requirement
@@ -17,15 +17,17 @@ rule A refused request changes nothing and names the failing condition: rank, jo
 rule Activate a refinement effect only while the skill itself is in use or its effect applies; unrelated actions keep their normal values.
 rule Refining Cooking, Storage, Sewing, Casting, Handicrafts or Alchemy removes that skill's Meister title until its real rank is 15 again.
 rule Sailing Era choice: a skill can be refined once. The historical repeat rule is unrecorded.
+rule Sailing Era choice (D35, 2026-12-28): Refined Rowing improves speed only. Use the boosted shown rank in the rowing drive of 00373. Keep the same turning rate and acceleration.
 data Refinable skills = artifacts.c.skills/artifact.00335.server.progression.skill-refinement.refinable-skills.txt | 98 skills with Japanese and English refined effects
 data Evidence 1 = resources.general/nojoy/skillrefinementeffect.txt / skillrefinementeffect.id=706847, description,action_power
 data Korean refinement effects = artifacts.c.skills/artifact.00694.shared.catalog.skills.skill-refinement-effects.nojoy.txt | 43 records
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2374/2374
 ref [1] artifacts.c.skills/artifact.00694.shared.catalog.skills.skill-refinement-effects.nojoy.txt | Skill refinement effects (Nojoy / skillrefinementeffect) / skillrefinementeffect.id=706847, description,action_power
 ref [2] artifacts.c.skills/artifact.00332.server.progression.rank-training.skill-source-notes.txt | Japanese wiki / Skill / #h6b7199c
 ref [3] resources.fandom/pages/Effects-of-Refining.txt | EN wiki revision 121594, introduction, Trade and Battle sections
 ref [4] artifacts.c.skills/artifact.00335.server.progression.skill-refinement.refinable-skills.txt | Totals
 ref [5] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, column Additional Effect (Skill Refinement)
-test SkillRefinement_should_improve_turning_when_refined_rowing_is_active
+test SkillRefinement_should_improve_only_speed_when_refined_rowing_is_active
 test SkillRefinement_should_keep_unrelated_sail_stats_when_rowing_is_inactive
 test SkillRefinement_should_reject_search_when_real_rank_is_14
 test SkillRefinement_should_accept_search_when_real_rank_is_15_and_job_favours_it
@@ -40,4 +42,3 @@ test SkillRefinement_should_restore_cooking_meister_title_when_refined_cooking_r
 open Bow Attack and Navy Dispatch Request have no recorded refinement entry.
 open Whether a skill could be refined more than once historically is unrecorded.
 open English refined effects are missing for Surveying, Rescue, Salvage and several battle skills that the Japanese list marks refinable.
-open How much does refinement improve turning while Rowing is active?

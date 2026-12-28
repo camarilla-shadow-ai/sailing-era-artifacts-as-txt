@@ -1,5 +1,5 @@
 title FS parts, materials and suppliers
-status processing
+status done
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00304 shared.catalog.fs-parts
 fact The Korean Nojoy shipmaterial table contains 270 records. [1]
@@ -43,7 +43,8 @@ rule A part file's Tradable no line forbids player trade of that part; its Craft
 rule Sailing Era choice: one FS resolver. A named reviewed Boost, Slot, Fits or material line is the runtime value until a new review supersedes it. Without that line, use one complete same-edition English range from the most independent source families. A tie uses the larger midpoint, then the larger lower end. A recorded zero stops fallback. Do not mix endpoints from different sources or editions. Runtime reads only the selected fields.
 rule Sailing Era choice: an NC or cash part stays withheld until its earned route is authored. Improved Sailor's Cabin keeps its reviewed boost and is withheld. Historical acquisition does not enable it.
 rule Sailing Era choice: catalog aliases of one file count once. An include that returns to an active ancestor fails and names the cycle. Two canonical definitions of one supplier still fail. Steam Engine evidence stays, and its dedicated fitting is outside the live supplier check while steam is withheld.
-data Selected listed build exceptions = Ancient Restoration Hull | Trial Training Hull
+rule Sailing Era choice (D38 and D39, 2026-12-28): Allow Large Row Boat for listed Ancient Galley orders, Venetian Reinforced Hull for the listed Neapolitan Galleass II and Ottoman Reinforced Hull for the listed Ottoman Galleass II. Free selection retains normal fit checks.
+data Selected listed build exceptions = Ancient Restoration Hull | Trial Training Hull | Large Row Boat | Venetian Reinforced Hull | Ottoman Reinforced Hull
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.general/nojoy/shipmaterial.txt / Korean Nojoy, shipmaterial, all rows, key=id, 270 records, native IDs 8633 to 3747652
 data Evidence 2 = resources.general/nojoy/shipskill.txt / Korean Nojoy, shipskill, all rows, key=id, 87 records, native IDs 14099 to 3595645
@@ -75,7 +76,7 @@ data Native crafting item directory = artifacts.d.items-fs-parts/artifact.00304.
 data Crafting ingredient and product routes = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Specification readiness = draft
 data Publication scope = planned
-data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 2049/2049 | ./command.e.tests.endtoend.run.sh --no-terminal passed 57/57
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2374/2374
 ref [1] artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.shipmaterial.nojoy.txt | Shipmaterial (Nojoy / shipmaterial) / Korean Nojoy, shipmaterial, all rows, key=id, 270 records, native IDs 8633 to 3747652
 ref [2] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.nojoy.txt | Ship skills (Nojoy / shipskill) / Korean Nojoy, shipskill, all rows, key=id, 87 records, native IDs 14099 to 3595645
 ref [3] artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.hull-panels.ship-planner.txt | Hull panels (Ship planner / respanels) / 40 keyed entries, 022001600 Nocturnal Metal Paneling, string ID retained
@@ -111,6 +112,7 @@ test FsParts_should_fit_every_ship_size_when_part_is_nc
 test FsParts_should_reject_hull_when_ship_is_upgraded_not_built
 test FsParts_should_accept_incompatible_hull_only_when_listed_build_has_exception
 test FsParts_should_accept_large_row_boat_when_listed_for_ancient_galley
+test FsParts_should_accept_national_hull_when_listed_for_galleass_ii
 test FsParts_should_reject_build_when_hull_main_sail_or_cannon_port_is_missing
 test FsParts_should_reject_paneling_when_position_is_not_an_armament_position
 test FsParts_should_roll_durability_between_0_and_10_when_trial_mission_ship_hull_is_installed
@@ -128,5 +130,3 @@ open Is the US Ivyro Papaya Shop the English cash shop? Opened resources.ivyro/t
 open Which investment applies to Official and Commander's hulls? Opened resources.ivyro/text/dhodb.ivyro.net.eg.main.php.chp=1.id=85000050.txt. That file does not state a project yard tier.
 open Is Deluxe Skysail a main sail or an armament? Opened resources.ivyro/text/dhodb.ivyro.net.eg.main.php.chp=1.id=85000050.txt. That file does not state the slot.
 open Which craft-shop ports, development and investment apply to the General parts missing from the captured Ivyro tabs? Opened resources.ivyro/text/dhodb.ivyro.net.eg.main.php.chp=1.id=85000050.txt. That file does not state those rows.
-open Should the Venetian and Ottoman Reinforced Hulls fit the listed Neapolitan Galleass II and Ottoman Galleass II respectively despite their sail-only Fits and no listed build exception?
-open May the passing rejection of every listed Ancient Galley with Large Row Boat be replaced by rejecting free selection only? The marker is present but the listed exception is withheld pending approval.
