@@ -15,9 +15,14 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): On capture zero cre
 rule Sailing Era choice (proposed 2026-12-22, owner review): At recovery use the reduced maximum for the quarter-hull calculation and replenish crew up to at least minimum without exceeding capacity, clearing injuries, fire, flooding and boarding.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Clear combat-only cooldown displays on defeat while retaining authoritative recast deadlines until expiry.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Keep permanent wear, damaged gear and unspent stores across recovery, with no extra cash, goods or fittings loss for this ordinary NPC demo.
+rule Outside battle, a flagship at sea with no hull or no crew records one pending wreck, stops sailing and cannot resume play or repair before recovery. This includes ice, polar cold and starvation.
+rule The captain can read the pending wreck and recover through the hub after reconnect or restart. Repeating recovery returns the recorded dock and hull without a second restoration. Clear the wrecked voyage state before the next departure.
+rule Expose the disabled flagship in the sea snapshot and subsequent movement so its captain can request the pending wreck.
+rule Apply insurance once to recorded cargo losses with known base values at the wreck. Ice itself destroys no goods.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Bank.txt / page.title=Bank, #d6508a24
 data Resource artifacts.l.combat/artifact.00129.server.combat.wreck-recovery.bank-source-notes.txt = Japanese wiki / Bank
+data Additional regression test = WreckRecovery_should_offer_recovery_in_snapshot_and_movement_after_losing_the_last_sailor
 ref [1] artifacts.l.combat/artifact.00129.server.combat.wreck-recovery.bank-source-notes.txt | Japanese wiki / Bank / page.title=Bank, #d6508a24
 ref [2] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 19, lines 18-21 and 97-108, wear, incapacity and recovery
 ref [3] resources.walkerpedia/sheet.66.formulas.txt | US community workbook 2026-12-07, WalkerPedia workbook, tab 66 of 76: Formulas, line 46, row 52, ram damage
@@ -38,5 +43,12 @@ test DefeatPenalty_should_show_zero_crew_when_capture_is_recorded
 test DefeatPenalty_should_restore_70_and_minimum_crew_when_captured_galleon_recovers_at_maximum_280
 test DefeatPenalty_should_retain_deadline_when_defeat_closes_bar
 test DefeatPenalty_should_retain_fittings_and_cash_when_npc_defeats_player
+test WreckRecovery_should_offer_one_return_when_ice_sinks_a_ship_and_the_host_restarts
+test WreckRecovery_should_return_home_when_polar_cold_takes_the_last_sailor
+test WreckRecovery_should_offer_recovery_when_login_finds_a_disabled_ship_at_sea
+test WreckRecovery_should_record_insured_cargo_when_fire_sinks_the_ship
+test WreckRecovery_should_prevent_normal_docking_when_final_ice_damage_is_due
+test WreckRecovery_should_change_the_live_snapshot_and_movement_when_ice_sinks_the_ship
+test WreckRecovery_should_replay_the_dock_through_the_hub_when_a_captain_logs_back_in
 open How many durability points does each trigger remove and can heavy ordinary shots or rams also lower the maximum?
 open What original defeat losses and crew recovery apply in safe NPC battles beyond the established project dock return?

@@ -1,5 +1,5 @@
 title Sea security
-status undone
+status processing
 depends server.combat.loot-settlement, shared.catalog.sea-areas
 identity 00366 server.world.sea-security
 term Safe sea = no player-versus-player combat except in sanctioned events
@@ -23,10 +23,13 @@ rule Sailing Era choice: the group turns safe at +200 and lawless at -200, at mo
 rule Lawless seas: tribute cannot avoid combat, auto navigation is off, brigand tribute and ceasefire effects are halved (Sailing Era choice for "reduced"), cooldowns are 1 minute.
 rule A fleet meeting any protection condition (total level below 50, highest level below 30, attacker level at least twice its own, paid evasion) cannot be attacked in dangerous or lawless seas, except reward targets, Epic Sea Feud and Mock Battle.
 rule Notoriety, Wanted status and pirate rules belong to their own owners (00367 and the later pirating task).
+rule Count a settled battle once, including after a repeated settlement request. Security changes do not change notoriety.
 data Security by group = artifacts.f.seas/artifact.00366.server.world.sea-security.security-by-group.txt
 data Coverage = 23 ocean groups with playable seas | 5 always safe with 28 seas | 18 changing with 98 seas
 data Evidence 1 = resources.jp/wiki/Map.txt / page.title=Map, #change
 data Resource artifacts.f.seas/artifact.00366.server.world.sea-security.map-source-notes.txt = Japanese wiki / Map
+data Additional regression test = SeaSecurity_should_score_fleet_losses_and_exclude_ambushes
+data Additional regression test = SeaSecurity_should_share_state_across_seas_and_reset_on_expiry
 ref [1] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, sections List of Seas, Types of Seas, Conditions to Avoid PK Actions, Dangerous Sea Variation System (#change)
 ref [2] artifacts.f.seas/artifact.00366.server.world.sea-security.map-source-notes.txt | Japanese wiki / Map / page.title=Map, #change
 test SeaSecurity_should_refuse_pirate_attack_when_target_is_protected_by_area
@@ -41,4 +44,7 @@ test SeaSecurity_should_return_to_dangerous_when_168_hours_have_passed
 test SeaSecurity_should_refuse_attack_when_defender_total_level_is_49
 test SeaSecurity_should_allow_attack_when_defender_total_level_is_50_and_highest_is_30
 test SeaSecurity_should_disable_auto_navigation_when_sea_is_lawless
+test SeaSecurity_should_count_a_national_fleet_loss_once_when_settlement_repeats
+test SeaSecurity_should_leave_security_unchanged_when_a_fleet_loses_an_ambush
+test SeaSecurity_should_reset_expired_safety_when_the_world_restarts
 open The UWO safety level thresholds and point values are unknown; 200 and 1 point per battle are Sailing Era choices.

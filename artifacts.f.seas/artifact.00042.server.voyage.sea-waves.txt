@@ -1,5 +1,5 @@
 title Sea waves: wave level, high waves and wave resistance
-status undone
+status processing
 depends shared.catalog.sea-areas, server.voyage.sea-speed-up
 identity 00042 server.voyage.sea-waves
 term Sea wave = the wave level of a sea area (KR value 2 to 31)
@@ -41,6 +41,8 @@ test SeaWaves_should_stop_ship_and_cut_max_durability_by_1_when_high_waves_hit
 test SeaWaves_should_not_wash_crew_away_when_sea_wave_is_13
 test SeaWaves_should_wash_crew_away_when_sea_wave_is_14_and_beam_waves_hit
 test SeaWaves_should_use_filled_wave_4_when_sea_is_baltic_sea
+test SeaWaves_should_remove_the_recorded_crew_loss_when_the_percentage_gives_whole_sailors
+test SeaWaves_should_allow_insomnia_only_when_wave_level_reaches_14
 open Is a high-sea area in UWO a wave threshold, a fixed list of seas, or something else?
 open UWO hazard rates are unknown; the chance formula is a Sailing Era choice to tune in play tests.
 open Sail damage and leaking in storms belong to step 6 (weather and storms).
