@@ -1,5 +1,5 @@
 title Cooking recipes
-status undone
+status done
 depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source, shared.catalog.skills, shared.trade-goods.catalog
 identity 00788 shared.craft.cooking
 term primary skill = the first skill a recipe requires; it decides the recipe folder
@@ -28,6 +28,7 @@ data Recipe file = data Resource, data Parent, then the Recipe block (Name, Prim
 data Execution contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
 data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/tmp.R8vmNRRMQl/production.runsettings passed 3128/3128
 ref [1] artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.beef-and-pork-stew.txt | Recipe block, Beef and pork stew
 ref [2] resources.fandom/pages/Elaborate-Scandinavian-cuisine.txt | page Elaborate Scandinavian cuisine, revision 74937, recipe4
 ref [3] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[5].txt | Nojoy recipe 44932, success and greatsuccess

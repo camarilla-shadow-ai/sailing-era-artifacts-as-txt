@@ -1,5 +1,5 @@
 title Alchemy recipes
-status undone
+status done
 depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source, shared.catalog.skills, shared.trade-goods.catalog
 identity 00793 shared.craft.alchemy
 term primary skill = the first skill a recipe requires; it decides the recipe folder
@@ -42,6 +42,7 @@ data Execution contract = artifacts.i.craft/artifact.00149.server.production.exe
 data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
 data Design coverage = 230 recipe files: 98 designed quantities, 18 friendly conflict resolutions, 8 Prayer for Guidance variants from the Japanese table, 3 condensing-element recipes filled from their Korean twins, 3 Korean recipes read from their raw ingredients
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/tmp.R8vmNRRMQl/production.runsettings passed 3128/3128
 ref [1] artifacts.i.craft.alchemy/artifact.00793.shared.craft.alchemy.building-basic-test-kiln.txt | Recipe block, Building Basic Test Kiln
 ref [2] resources.fandom/pages/John-Dee-s-alchemy.txt | page John Dee's alchemy, revision 80937, aqs and recipe16
 ref [3] artifacts.i.craft.alchemy/artifact.00793.shared.craft.alchemy.a-copy-of-a-valuable-book-nojoy-10403.txt | Recipe block, book source
@@ -60,6 +61,7 @@ test AlchemyCatalog_should_list_recipe_under_also_requires_when_alchemy_is_secon
 test FixedAlchemy_should_use_lower_cinnabar_quantity_when_editions_disagree
 test FixedAlchemy_should_return_the_trained_sword_when_sword_training_succeeds
 test FixedAlchemy_should_lose_the_sword_when_sword_training_fails
+test FixedAlchemy_should_refuse_another_weapon_class_when_training_a_sword
 test PrayerForGuidance_should_require_alchemy_12_when_variant_uses_sun_gemstone
 test PrayerForGuidance_should_refuse_when_alchemy_is_11_and_variant_needs_12
 test PrayerForGuidance_should_consume_emerald_100_when_variant_uses_gemstone_of_wisdom
@@ -67,3 +69,4 @@ open UWO's success, great success and failure chances for fixed recipes are not 
 open Korean names and Korean-to-English matches are machine-aligned and provisional; each 'Korean match' line needs review before the Korean values are used for play.
 open The 8 Prayer for Guidance client records share one text; pairing them with the Japanese rows in table order is provisional.
 open The 98 designed quantities and the friendly conflict choices need a balance pass after simulation.
+open Which stat and amount does successful weapon training add? The selected weapon records its training recipe pending this value.

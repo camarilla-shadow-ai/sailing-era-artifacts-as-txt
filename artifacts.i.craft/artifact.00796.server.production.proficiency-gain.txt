@@ -1,5 +1,5 @@
 title Production proficiency gain and rank requirements
-status processing
+status done
 depends server.production.execute-recipe, server.progression.rank-training, server.progression.skill-rank-cap
 identity 00796 server.production.proficiency-gain
 term primary skill = the skill a recipe belongs to and trains, for example Handicrafts for Make 3 deck, medium hull
@@ -55,6 +55,7 @@ data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.
 data Great success chance = artifacts.i.craft/artifact.00797.server.production.great-success-chance.txt
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/tmp.R8vmNRRMQl/production.runsettings passed 3128/3128
 ref [1] resources.jp/wiki/Skill.txt | snapshot 2026-11-26, How to Increase Skill Proficiency, lines 55-56 and 89-92
 ref [2] resources.jp/wiki/Skill__Product.txt | snapshot 2026-11-26, Overview, lines 20-22
 ref [3] resources.jp/wiki/Skill__List.txt | snapshot 2026-11-26, header notes, line 18
@@ -94,6 +95,8 @@ test ProficiencyGain_should_count_8_items_when_alchemy_experiment_leaves_an_unst
 test ProficiencyGain_should_credit_0_when_real_rank_9_makes_1_alchemy_pot
 test ManagementTechnique_should_credit_0_when_product_succeeds_without_great_success
 test ManagementTechnique_should_credit_15_when_rank_1_greatly_succeeds_rank_10_stackable_on_ship_with_4_skills
+test ProficiencyGain_should_credit_later_crafts_when_first_gain_is_zero
+test ProficiencyGain_should_use_next_rank_when_batch_advances
 open The production formula is fitted to 2016 fan tables; a direct formula page (atwiki "Skill Efficiency and Ability Verification Wiki", w.atwiki.jp/wiki11_dol pages 45 and 110) refused automated fetches (HTTP 403). Recheck against it, and whether later updates changed gains.
 open Failure gain: the Japanese wiki says failure gives more than a great success, the Handicrafts table shows about two thirds of success, and a search lead quotes x0.5. The project uses two thirds.
 open Designer recollection: overskill costs far more gain than the formula shows, at least for Alchemy. Designer decision: keep the plain formula for now and adjust later; Alchemy is meant to be hard. The 2016 tables fit the plain formula (Alchemy Pot gives 0 from 6 ranks above, Simple Laboratory Table still 12 of 100 at 4 ranks above).

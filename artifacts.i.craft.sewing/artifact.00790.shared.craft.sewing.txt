@@ -1,5 +1,5 @@
 title Sewing recipes
-status undone
+status done
 depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source, shared.catalog.skills, shared.trade-goods.catalog
 identity 00790 shared.craft.sewing
 term primary skill = the first skill a recipe requires; it decides the recipe folder
@@ -27,6 +27,7 @@ data Recipe file = data Resource, data Parent, then the Recipe block (Name, Prim
 data Execution contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
 data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/tmp.R8vmNRRMQl/production.runsettings passed 3128/3128
 ref [1] artifacts.i.craft.sewing/artifact.00790.shared.craft.sewing.making-a-factory-worker-hat.txt | Recipe block, Making a Factory Worker Hat
 ref [2] resources.fandom/pages/Factory-Loom.txt | page Factory Loom, revision 100764, recipe2
 ref [3] artifacts.i.craft.sewing/artifact.00790.shared.craft.sewing.making-a-factory-worker-hat.txt | Korean Nojoy block, Linked success 1016770
@@ -38,4 +39,4 @@ test SewingCatalog_should_file_recipe_here_when_sewing_is_first_required_skill
 test SewingCatalog_should_list_recipe_under_also_requires_when_sewing_is_second_required_skill
 open Outcome probabilities for success, great success and failure are not recorded in any edition. The server needs a reviewed outcome policy before play.
 open Korean names and Korean-to-English matches are machine-aligned and provisional; each 'Korean match' line needs review before the Korean values are used for play.
-open The English name of the factory worker hat product is unknown; the Korean name is a provisional translation.
+open US Ivyro names Work Cap 151803 in the recipe companion, lines 121 and 132. Does the provisional Korean product refer to this same variant?

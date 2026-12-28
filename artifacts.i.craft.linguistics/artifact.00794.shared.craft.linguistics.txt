@@ -1,5 +1,5 @@
 title Linguistics recipes
-status undone
+status done
 depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source, shared.catalog.skills, shared.trade-goods.catalog
 identity 00794 shared.craft.linguistics
 term primary skill = the first skill a recipe requires; it decides the recipe folder
@@ -26,6 +26,7 @@ data Recipe file = data Resource, data Parent, then the Recipe block (Name, Prim
 data Execution contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
 data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/tmp.R8vmNRRMQl/production.runsettings passed 3128/3128
 ref [1] artifacts.i.craft.linguistics/artifact.00794.shared.craft.linguistics.make-american-dict.txt | Recipe block, Make American dict
 ref [2] resources.fandom/pages/NPC-Productions__Basic__Linguistics.txt | page NPC Productions/Basic/Linguistics, revision 102048, NPCprod Make American dict
 test LinguisticsRecipe_should_reject_american_dictionary_when_linguistics_is_8
@@ -35,4 +36,4 @@ test LinguisticsCatalog_should_file_recipe_here_when_linguistics_is_first_requir
 test LinguisticsCatalog_should_list_recipe_under_also_requires_when_linguistics_is_second_required_skill
 open Outcome probabilities for success, great success and failure are not recorded in any edition. The server needs a reviewed outcome policy before play.
 open Korean names and Korean-to-English matches are machine-aligned and provisional; each 'Korean match' line needs review before the Korean values are used for play.
-open The English name of the American dictionary product is unknown; the Korean name is provisional.
+open US Ivyro names American Lang. Dictionary 527108 in the recipe companion, line 76. Does the provisional Korean product refer to this same variant?

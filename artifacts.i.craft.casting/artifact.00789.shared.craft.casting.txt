@@ -1,5 +1,5 @@
 title Casting recipes
-status undone
+status done
 depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source, shared.catalog.skills, shared.trade-goods.catalog
 identity 00789 shared.craft.casting
 term primary skill = the first skill a recipe requires; it decides the recipe folder
@@ -33,6 +33,7 @@ data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.p
 data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
 data Execute recipe contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
 data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.vigor-cost.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/tmp.R8vmNRRMQl/production.runsettings passed 3128/3128
 ref [1] artifacts.i.craft.casting/artifact.00789.shared.craft.casting.superior-iron-plate-hardening.txt | Recipe block, Superior iron plate hardening
 ref [2] resources.fandom/pages/NPC-Productions__Basic__Casting.txt | page NPC Productions/Basic/Casting, revision 120072, NPCprod Superior iron plate hardening
 ref [3] artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.fruit-bread-apricot.txt | English wiki NPCprod 31 block: Ducats 600, Contribution 20; Japanese published recipe memo 'Contributions 20 Consumption'
@@ -50,3 +51,4 @@ test CastingRecipe_should_grant_ultimate_stern_flare_howitzer_when_it_greatly_su
 open Outcome probabilities for success, great success and failure are not recorded in any edition. The server needs a reviewed outcome policy before play.
 open Korean names and Korean-to-English matches are machine-aligned and provisional; each 'Korean match' line needs review before the Korean values are used for play.
 open The English wiki template that names the NPC production cost parts is not in the local snapshot. The project reads the middle part as skill vigor because it equals the Casting vigor 5.
+open How many Master's Cannon (18) are granted on great success and what are the missing input and output quantities for Ultimate Stern Flare Howitzer?
