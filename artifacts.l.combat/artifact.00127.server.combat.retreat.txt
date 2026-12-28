@@ -1,5 +1,5 @@
 title Retreat
-status undone
+status done
 depends server.combat.naval-volley
 identity 00127 server.combat.retreat
 fact The Japanese guide treats boarding as a distinct battle state. [1]
@@ -13,6 +13,7 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Measure clearance b
 rule Sailing Era choice (proposed 2026-12-22, owner review): Leave once that distance exceeds the radius, keeping tangency inside and processing earlier contacts before crossing.
 rule Sailing Era choice (proposed 2026-12-22, owner review): An escort exit removes only that ship and a flagship exit disengages its fleet, preserving spent stores and damage.
 data Evidence 1 = resources.jp/wiki/Boarding.txt / page.title=Boarding, #ac5b61cc
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 2265/2265
 ref [1] artifacts.l.combat/artifact.00125.server.combat.boarding-result.boarding-source-notes.txt | Japanese wiki / Boarding / page.title=Boarding, #ac5b61cc
 ref [2] resources.fandom/pages/Escape.txt | EN fandom wiki page id=2961 revision=50640 timestamp=2013-01-31T04:28:52Z, line 14, defender restriction, battle boundary and critical exposure
 ref [3] resources.jp/wiki/Skill__List.txt | JP GVO wiki (snapshot 2026-11-26) Skill/List, line 68, Escape, rank 1 and vigor 5

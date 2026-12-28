@@ -1,5 +1,5 @@
 title Regional fleet
-status undone
+status done
 depends server.voyage.sailing-leg
 identity 00105 server.encounter.regional-fleet
 fact The Korean buccaneer entry has four ships and five listed sea areas including 3174. [1]
@@ -22,6 +22,7 @@ data Fleet lookup = artifacts.b.npc-fleets/artifact.00493.shared.catalog.npc-fle
 data Encounter conditions = artifacts.b.npc-fleets/artifact.00493.shared.catalog.npc-fleets.encounter-index.txt
 data Chart placement = artifacts.b.npc-fleets/artifact.00493.shared.catalog.npc-fleets.position-index.txt
 data Route and ambush owners = artifacts.b.fleets-underway/artifact.00496.server.encounter.fleet-passage.txt | artifacts.b.fleets-underway/artifact.00497.server.encounter.hidden-ambush.txt
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 2265/2265
 ref [1] artifacts.l.combat/artifact.00309.shared.catalog.fleet-enemies.enemy-fleets.nojoy[1].txt | Enemy fleets (Nojoy / marinenpc) / marinenpc.id=12949, fleet_count,sea_areas,description
 ref [2] artifacts.b.npc-fleets/artifact.00105.server.encounter.regional-fleet.enemyship-seaarea-europe-source-notes.txt | Japanese wiki / EnemyShip/SeaArea/Europe / page.title=EnemyShip/SeaArea/Europe, #NorthSea
 ref [3] https://w.atwiki.jp/dolbesp/pages/42.html | player observations, fixed ambush areas and visible fleets

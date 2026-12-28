@@ -1,5 +1,5 @@
 title Boarding result
-status processing
+status done
 depends server.combat.naval-volley
 identity 00125 server.combat.boarding-result
 fact Reducing enemy sailors to zero in melee captures the ship. External cannon fire can instead sink a boarded vessel. [1]
@@ -34,6 +34,7 @@ rule Sailing Era choice (owner 2026-12-24): Melee items (Bell, Conch, Smoke Bomb
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Boarding.txt / page.title=Boarding, #j1551b69
 data Resource artifacts.l.combat/artifact.00125.server.combat.boarding-result.boarding-source-notes.txt = Japanese wiki / Boarding
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 2265/2265
 ref [1] artifacts.l.combat/artifact.00125.server.combat.boarding-result.boarding-source-notes.txt | Japanese wiki / Boarding / page.title=Boarding, #j1551b69
 ref [2] resources.jp/wiki/Boarding.txt | JP GVO wiki (snapshot 2026-11-26) Boarding, line 40, sections j1551b69, j710d478, v51b733e and b3509ca6, lines 13-55
 ref [3] resources.jp/wiki/Boarding.txt | JP GVO wiki (snapshot 2026-11-26) Boarding, line 60, lines 35-37 and 57-76, withdrawal order, Corvus and items
@@ -67,6 +68,7 @@ test MeleeRound_should_halve_guard_and_skip_the_strike_when_retreat_fails
 test MeleeRound_should_always_release_when_both_sides_retreat
 test MeleeRound_should_capture_the_ship_when_its_last_sailor_falls
 test MeleeRound_should_sink_the_ship_when_outside_fire_empties_the_hull
+test MeleeRound_should_release_both_ships_when_outside_fire_ends_the_battle
 open Which ships carry Evade Melee Battle? Ship skills are not stored yet, so no ship evades until they are.
 open Which JP PvP boarding details apply unchanged to normal NPC encounters?
 open What are alpha, rounding, the official boarding range and the casualty curve in UWO?
