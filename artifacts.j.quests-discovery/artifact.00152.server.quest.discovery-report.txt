@@ -1,5 +1,5 @@
 title Discovery report
-status undone
+status done
 depends server.quest.clue-sequence
 identity 00152 server.quest.discovery-report
 fact Quest 18704 records discovery 5353, report experience 630 and report reputation 500. [1]
@@ -10,6 +10,7 @@ rule Validate position and survey skill before registering the discovery. For th
 rule Sailing Era choice: a quest discovery requires every discipline rank and Unlock in full, Search, Recognition and Ecological Research at most 2 short, and every other named skill learned and in full. A missing skill fails. Unlock 3 short fails a quest whose matching map still allows Unlock 2 short. Search at 2 of a requirement of 4 is allowed. Search at 1 of a requirement of 4 is refused. Retired: using the map deficit, which allows Unlock 2 short, as the quest deficit.
 data Evidence 1 = resources.general/nojoy/quest/18704.txt / quest.id=18704, discovery,report_experience,report_reputation,reward_money,advance_payment
 data Resource artifacts.j.quests-discovery/artifact.00152.server.quest.discovery-report.walker-reporting-places.txt = WalkerPedia discovery reporting places
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-discovery.runsettings passed 3406/3406
 ref [1] artifacts.j.quests-core/artifact.00311.shared.catalog.quest-register.quest.nojoy[22].txt | Quests (Nojoy / quest) / quest.id=18704, discovery,report_experience,report_reputation,reward_money,advance_payment
 ref [2] resources.jp/wiki/Library.txt | JP wiki Library, snapshot 2026-11-26, line 18, quest rank sentence
 ref [3] resources.walkerpedia/sheet.67.skill-obtain-locations.txt | WalkerPedia tab 67, rows 135 to 150, discovery reporting places and the person named in parentheses

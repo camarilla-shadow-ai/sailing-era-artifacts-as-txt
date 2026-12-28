@@ -1,5 +1,5 @@
 title Discoveries and collections
-status undone
+status done
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00321 shared.catalog.discovery-collections
 fact The US English client memorial_album table contains 171 records. [1]
@@ -49,6 +49,7 @@ data Part artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collecti
 data Part artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.discovery-records.gvdb[5].txt = Discoveries and related quests (GVDB)  |  748 records  |  2978 through 3725
 data Part artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.discovery-records.gvdb[6].txt = Discoveries and related quests (GVDB)  |  70 records  |  3726 through 3795
 data Resource index artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.resource-index.txt = 2236 named files in alphabetical order
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-discovery.runsettings passed 3406/3406
 ref [1] artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-album.txt | Memorial album (US client / memorial_album) / English block 4, memorial_album, all rows, native key at array offset 0, 171 records, native IDs 1 to 171
 ref [2] artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.constellation.txt | Constellation (US client / constellation) / English block 4, constellation, all rows, native key at array offset 0, 138 records, native IDs 11 to 454
 ref [3] artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.constellation-intro.english-client.txt | Constellation intro (US client / constellation_intro) / English block 4, constellation_intro, all rows, native key at array offset 0, 244 records, native IDs 101 to 4509
@@ -57,3 +58,5 @@ ref [5] artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collection
 ref [6] artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt | Memorial albums (Nojoy / memorialalbum) / Korean Nojoy, memorialalbum, all rows, key=id, 169 records, native IDs 24754 to 3835297
 ref [7] artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.debatecombo.nojoy.txt | Debatecombo (Nojoy / debatecombo) / Korean Nojoy, debatecombo, all rows, key=id, 559 records, native IDs 25501 to 3470716
 test DiscoveryCollections_should_return_named_issuer_when_album_is_complete
+test DiscoveryCollections_should_exclude_claimed_milestone_when_captain_has_required_constellations
+test DiscoveryCollections_should_match_reviewed_cards_when_debate_combination_is_selected

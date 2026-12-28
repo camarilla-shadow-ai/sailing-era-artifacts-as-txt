@@ -1,5 +1,5 @@
 title Discoveries made without a guild quest
-status undone
+status done
 depends server.quest.discovery-report, server.adventure.weather-discovery, server.adventure.celestial-observation, shared.catalog.quest-register
 identity 00724 shared.catalog.discovery-methods
 term discovery method = the source way a discovery is obtained when no guild quest or archive map is involved: arrival at a port or settlement, weather or phenomenon sighting, fishing, astronomy observation without a map, shipwreck salvage
@@ -16,6 +16,10 @@ rule On a repeat discovery grant half the first experience; never grant a second
 rule Sailing Era choice: a non-adventure job halves discovery experience as in the source; court-rank discovery points use the first-discovery value regardless of job (see server.progression.court-rank).
 rule Weather and astronomy discoveries without a map follow server.adventure.weather-discovery and server.adventure.celestial-observation; this owner lists which records use them.
 rule Sailing Era choice: a repeat reward requires a new event for that method. Map consumption, a new catch, a new weather instance and a new arrival are separate events. Docking again in the same port is not a new arrival discovery.
+rule On a verified port arrival, entry into a bound sea or landmark, catch at a discovery site, sky observation or completed salvage, use the same captain discovery history and report receipt. A port discovery supplies the corresponding discovered port to permit checks.
+rule At a recorded reporting port and recipient credit the recorded report reputation once. Leave unverified money and other reward amounts unset.
+rule For Fishing use the discovery rank selected in 00336 and the recorded point bounds or explicit whole-area catch site. Keep unbound ranges closed.
+rule Return discovery cards in the separate DiscoveryCards list of the inventory response. Keep their owned item IDs in the journal and retain the existing inventory capacity check.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Source index artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.source-index.txt = 445 GVDB discovery rows outside guild quests and maps, by method
 data Directory artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.discovery.english-client.txt = US client discovery table, 3940 records in 4 parts
@@ -25,6 +29,10 @@ data Title touching this = World Class Adventurer | artifacts.c.titles/artifact.
 data Title touching this = World Traverser | artifacts.c.titles/artifact.00810.shared.catalog.titles.world-traverser.txt
 data Specification readiness = draft
 data Publication scope = planned
+data Additional regression test = DiscoveryMethods_should_store_the_first_point_fish_and_credit_the_next_real_catch
+data Additional regression test = DiscoveryMethods_should_require_a_real_catch_for_a_whole_sea_fish
+data Additional regression test = DiscoveryMethods_should_decline_a_second_observation_of_the_same_weather_instance
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-discovery.runsettings passed 3406/3406
 ref [1] artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.source-index.txt | GVDB offer methods Port/Settlement, Weather/Phenomena, Fishing, Astronomy without map, Shipwreck
 ref [2] artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.discovery.english-client.txt | Discovery (US client / discovery), English block 4, native IDs 1 to 3940
 ref [3] artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.discovery.nojoy.txt | Discovery (Nojoy / discovery), key=id, 3773 records
@@ -39,7 +47,17 @@ test DiscoveryMethods_should_cap_diamonds_at_five_when_experience_is_1201
 test DiscoveryMethods_should_grant_half_experience_when_discovery_repeats
 test DiscoveryMethods_should_round_card_experience_down_when_experience_is_odd
 test DiscoveryMethods_should_grant_once_when_two_source_rows_share_a_project_id
+test DiscoveryMethods_should_resolve_debate_cards_when_both_project_discoveries_match_the_source_edition
 test DiscoveryMethods_should_grant_nothing_when_the_same_arrival_docks_again
+test DiscoveryMethods_should_keep_full_court_value_when_career_halves_experience
+test DiscoveryMethods_should_credit_a_catch_when_inside_recorded_fishing_bounds
+test DiscoveryMethods_should_register_sighting_when_entering_a_bound_sea_or_landmark
+test DiscoveryMethods_should_award_a_landmark_once_when_the_ship_enters_its_range
+test DiscoveryMethods_should_preserve_first_credit_when_the_card_does_not_fit
+test DiscoveryMethods_should_list_owned_cards_separately_when_reading_inventory_after_arrival
+test DiscoveryMethods_should_record_wreck_when_salvage_finishes
+test DiscoveryMethods_should_supply_port_evidence_when_permit_checks_discoveries
+test DiscoveryMethods_should_report_once_when_captain_returns_to_lisbon_over_hub
 open Which GVDB discovery rows map to which US client discovery IDs? Opened artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.discovery.english-client.txt. That file does not state the GVDB row for each id.
 open What were the exceptions to the report reward of experience times 200? Opened resources.jp/wiki/Discovery.txt. That file does not state the exceptions.
 open What bonus experience did a large discovery total add, and at which totals? Opened resources.jp/wiki/Discovery.txt. That file does not state the bonus or the totals.
