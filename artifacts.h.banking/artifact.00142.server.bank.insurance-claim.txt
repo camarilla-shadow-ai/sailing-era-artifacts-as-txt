@@ -7,9 +7,10 @@ fact The bank table lists a daily premium and a maximum payout for each grade fr
 rule Sailing Era choice (D30, 2026-12-28): Offer recorded insurance grades at a docked bank. Show the daily premium and claim limit in ducats. Missing terms and unlisted grades cannot be bought.
 rule At confirmation charge the selected daily premium from the wallet through ActionCost and set its policy together. Preserve funds and prior coverage on refusal. Replay the purchase receipt without charging again.
 rule Record policy grade and covered loss at wreck time. On claim credit the lesser of its cap and 90 percent of lost base value rounded down. Settle each wreck once and show its itemized valuation.
+rule Sailing Era choice: D40 charges the daily premium once per completed sea day from the wallet. End coverage if the payment fails without touching deposits.
 data Evidence 1 = resources.jp/wiki/Bank.txt / page.title=Bank, #u9fbc552
 data Policy terms = reference [1] lines 25 through 44, grade, daily payment and maximum guarantee in ducats.
-data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2374/2374
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3364/3364 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 74/74
 ref [1] artifacts.l.combat/artifact.00129.server.combat.wreck-recovery.bank-source-notes.txt | Japanese wiki / Bank / page.title=Bank, #u9fbc552
 test InsuranceClaim_should_pay_90_when_eligible_loss_is_100
 test InsuranceClaim_should_cap_payment_when_grade_limit_is_lower
@@ -20,4 +21,6 @@ test BuyInsurance_should_charge_once_when_grade_twenty_purchase_replays
 test BuyInsurance_should_preserve_policy_when_one_ducat_short
 test BuyInsurance_should_refuse_when_grade_is_unlisted
 test BuyInsurance_should_use_purchased_cap_when_wreck_is_recorded
-open For later sailing days, when should the next premium be due and what happens if the wallet cannot pay it?
+test Insurance_should_charge_once_per_completed_sea_day_when_saves_repeat
+test Insurance_should_stop_without_debit_when_short_one_ducat
+test Insurance_should_mark_the_wallet_for_saving_when_coverage_ends_without_a_debit

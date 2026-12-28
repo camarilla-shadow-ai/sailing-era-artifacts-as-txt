@@ -1,5 +1,5 @@
 title Divine protection
-status processing
+status done
 depends server.competition.ganador-mission
 identity 00353 server.combat.divine-protection
 fact The Athena protection record cites Ganador victory, once-daily access and cannon protection that excludes PvP. [1]
@@ -7,7 +7,9 @@ fact Both Athena records specify rank-dependent initial cannon protection. [2][3
 rule Grant a qualifying day's blessing once. Apply its configured cannon protection at the start of eligible NPC battles while active. Ignore that protection in player-versus-player battles and after expiry.
 rule Sailing Era choice (proposed 2026-12-22, owner review): At battle entry snapshot any eligible configured Athena window and nullify all cannon effects through that window, excluding its end and leaving paid enemy salvos spent.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Grant no blessing to a demo participant by default and reject an unconfigured protection duration.
+rule Sailing Era choice: D43 grants 10 seconds of opening cannon protection per Athena rank, converted at the battle clock step length.
 data Evidence 1 = resources.general/nojoy/protection.txt / protection.id=879375, description,effect
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3364/3364 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 74/74
 ref [1] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.txt | Protection (Nojoy / protection) / protection.id=879375, description,effect
 ref [2] resources.general/nojoy/protection.txt | resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | table protection | id=879375, nojoy / protection / id=879375, line 11, Korean Nojoy 879375, effect
 ref [3] resources.jp/wiki/Protection.txt | JP GVO wiki (snapshot 2026-11-26) Protection, line 25, JP blessing 3 Athena, rank and start of naval battle
@@ -19,4 +21,4 @@ test BattleBlessing_should_retain_enemy_ammo_cost_when_blessing_blocks_damage
 test BattleBlessing_should_leave_demo_unprotected_when_no_duration_is_configured
 test DivineProtection_should_keep_original_window_when_qualifying_day_is_repeated
 test BattleBlessing_should_leave_hull_exposed_when_blessing_expires_at_entry
-open How long does each Athena rank prevent gunfire and does it block the attack or just its damage?
+test DivineProtection_should_grant_twenty_seconds_when_athena_rank_is_two

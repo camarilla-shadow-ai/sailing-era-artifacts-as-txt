@@ -1,12 +1,18 @@
 title Flooding
-status processing
+status done
 depends server.ship.repair-damage
 identity 00234 server.voyage.flooding
 fact Flooding reduces speed. The guide lists a hand bucket and drainage pump among remedies. [1]
 rule Apply the configured flooding tier to effective speed and hull wear. An eligible pump action or bucket clears that condition. Removing flooding leaves existing hull damage for the repair service.
 rule Do not reapply leak pulses that the combat settlement has already charged at battle end.
+rule Sailing Era choice: D55 uses the battle leak profile for voyage flooding. Speed is 75 percent. Apply ten one second pulses of 2 hull for ordinary flooding or 4 for major flooding. Stop at clearance or expiry.
 data Evidence 1 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #m9b571e5 flooding rows
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3364/3364 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 74/74
 ref [1] artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5 flooding rows
 test Flooding_should_restore_speed_when_flooding_is_cleared
 test Flooding_should_preserve_hull_damage_when_bucket_is_used
 test Flooding_should_ignore_pulses_when_battle_settlement_has_paid_the_leak
+test Flooding_should_use_ten_battle_pulses_when_an_ordinary_or_major_leak_runs_its_course
+test Flooding_should_slow_and_damage_a_ship_when_a_high_wave_starts_a_leak
+test Flooding_should_end_on_the_live_voyage_when_the_captain_uses_a_bucket
+test Flooding_should_spend_ten_vigor_once_when_the_captain_pumps_at_sea

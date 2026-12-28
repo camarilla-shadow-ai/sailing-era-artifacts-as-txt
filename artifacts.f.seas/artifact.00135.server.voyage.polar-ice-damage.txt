@@ -20,6 +20,7 @@ rule Ice Breaker can be installed only on Expedition Ships with a metal hull: ir
 rule Installing Ice Breaker consumes 2 Iron Plating (FS parts) at a shipyard, like other ship skills.
 rule Changing a hull with Ice Breaker back to wooden paneling disables Ice Breaker until a metal paneling is fitted again.
 rule An Expedition Ship never sinks from ice: its durability stops at 1 and a warning is sent; every other ship sinks at 0.
+rule Sailing Era choice: D50 applies one tenth of the listed hull loss at each interval on the live profile. Carry fractions. Full uncharted winter ice sinks a cargo ship in 250 simulated seconds. Keep the original profile for the earlier tests.
 data Ice survival (uncharted winter, 6 in-game hours = 36 ticks) = Expedition Ship with Ice Breaker 0.5% per tick, 18% lost | Expedition Ship without it 2.5% per tick, 90% lost (charted or summer: 45% or less) | Cargo ship 5% per tick, sinks after 20 ticks (3 h 20 min) | Battle ship 7.5% per tick, sinks after 14 ticks | Galley 10% per tick, sinks after 10 ticks
 data Ice seas (full) = Arctic Archipelago, Open Sea; Baffin Bay; Baffin Island, Open Sea; Chukchi Sea; East Bering Sea; East Kara Sea; East Siberia Sea; Eastern Barents Sea; Ellesmere Island, Open Sea; Hudson Bay; Hudson Strait; Kamchatka Peninsula Shores; Kotelny Island shores; Laptev Sea; North Norwegian Sea; Point Barrow, Open Sea; Sea of Okhotsk; The Beaufort Sea; West Bering Sea; West Kara Sea; Western Barents Sea; White Sea
 data Ice seas (half, Greenland) = Denmark Basin; Fram Strait; North Greenland Sea; South Greenland Sea
@@ -27,7 +28,7 @@ data Hull materials = artifacts.f.seas/artifact.00135.server.voyage.polar-ice-da
 data Ice Breaker materials = 2 x Iron Plating = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.iron-plating.txt
 data Cold = artifacts.f.seas/artifact.00139.server.voyage.polar-cold.txt (crew, food and fuel in ice seas)
 data Linked owners = artifacts.j.quests-charting/artifact.00114.server.chart.survey.txt | artifacts.j.quests-charting/artifact.00726.server.quest.mercator-commission.txt | artifacts.f.seas/artifact.00044.server.world.seasonal-wind.txt
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --settings /tmp/sailbatch/eight.runsettings passed 2552/2552 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailbatch/eight.runsettings passed 61/61
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3364/3364 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 74/74
 ref [1] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, section List of Seas, note on damage in northern seas
 ref [2] resources.fandom/pages/Sea-Region-Charting.txt | EN fandom Sea Region Charting, page.id 22715, revision 122865, skill list
 ref [3] resources.uwo-client/english-tables/item.txt | US client items 1510231 to 1510235 and 1500722 (Veil of Virtue to Veil of Seraphim), descriptions
@@ -53,6 +54,7 @@ test PolarIceDamage_should_stop_expedition_ship_at_1_durability_when_hull_runs_o
 test PolarIceDamage_should_sink_battle_ship_when_hull_reaches_0
 test PolarIceDamage_should_record_ice_when_a_voyage_first_enters_an_ice_sea
 test PolarIceDamage_should_stop_motion_when_a_sailing_ship_sinks_in_ice
+test PolarIceDamage_should_sink_a_trade_ship_in_250_seconds_when_using_the_live_profile
 open What is the UWO ice damage amount and interval, and how much does charting reduce it?
 open Does UWO ice damage change with the season?
 open Should an aide skill (for example Breakwater or a new ice pilot skill) lower ice damage? Skipped for now by the project owner.

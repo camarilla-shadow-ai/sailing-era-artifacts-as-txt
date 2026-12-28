@@ -32,6 +32,7 @@ rule Sailing Era choice: Correspondence step = 2; success chance follows the aid
 rule Pardon Petition: lower hostility toward one chosen nation by the configured step, never below 0. Sailing Era choice: step = 20.
 rule Sailing Era choice: decay moves hostility 1 point toward 0 every 10 voyage days on the hostile side and every 30 voyage days on the friendly side; decay never crosses 0.
 rule Apply band effects at the moment of check: Royal Fleet join refused at Distrust or worse toward one's own nation; docking bribe at Hostility; defense-fleet ambush at Antagonism; docking refused at Hostile.
+rule Sailing Era choice: D63 requests a proposal only. Keep the proposed numbers out of play until the owner reviews resources.domain/proposal.bribes-letters.txt in the remake repository.
 data Bands = Alliance -100..-90 | Affection -89..-80 | Trust -79..-60 | Goodwill -59..-40 | Friendliness -39..-20 | Normal -19..0 | Distrust 1..19 | Caution 20..49 | Hostility 50..79 | Antagonism 80..89 | Hostile 90..100
 data Lowering sources = Correspondence (may pass 0) | Pardon Petition (stops at 0) | decay (stops at 0)
 data Evidence 1 = resources.jp/wiki/Status.txt / page.title=Status, #ge9527a8

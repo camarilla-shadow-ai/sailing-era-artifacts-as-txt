@@ -25,8 +25,8 @@ fact Fishing discoveries require Fishing rank 1 to 12. [4]
 rule A cast costs 10 vigour. At sea a cast repeats automatically while Fishing is active and the ship is sailing; in a port with town fishing each cast is started by the captain.
 rule Sailing Era choice: an automatic sea cast happens every 60 seconds of sailing (rework value); a town cast takes 5 seconds.
 rule The client starts fishing with StartFishing. In town the method returns the saved pending action and its deadline immediately.
-rule CastFishing in town waits until the same saved deadline and returns the finished catch. At sea both methods start automatic fishing.
-rule Both methods share one action per request. Refuse a different town cast during the five seconds, including after a reconnect. Stop or departure cancels an unfinished cast. Settle once when due, including on departure.
+rule Sailing Era choice: D77 removes CastFishing. StartFishing starts automatic fishing at sea.
+rule Repeated starts share one action per request. Refuse a different town cast during the five seconds, including after a reconnect. Stop or departure cancels an unfinished cast. Settle once when due, including on departure.
 rule The client uses ReadFishing with the action ID to read its state and latest result. StopFishing cancels an unfinished town cast or stops automatic fishing at sea.
 rule Every check uses the shown Fishing rank (real rank plus boosts, limit 20) from artifacts.c.skills/artifact.00701.server.progression.skill-rank-cap.txt; training uses real rank.
 rule Eligible fish for a cast = every fish whose companion lists the current place and whose Minimum rank is at most the shown rank. A fish listed only under town fishing is eligible only in those ports; Upper Paraguay River fish only on land in that area.
@@ -120,7 +120,6 @@ test FishingTraining_should_credit_0_4_fish_when_line_breaks
 test FishingGear_should_lose_one_use_when_cast_is_made
 test FishingGear_should_add_one_rank_when_expert_gear_is_equipped
 test MapPiece_should_be_added_when_roll_is_below_half_percent
-open May CastFishing be removed once clients use StartFishing and ReadFishing?
 open What town table quantities apply to the missing fish and the blank Extra large entries for Eel and Striped Bonito?
 open Which client fish is Megane Mochinou, listed in the Celebes Sea? No client name matches.
 open Where exactly does fishing land Seaweed in UWO? The EN wiki says Fishing without places; the JP wiki lists places only for Collection at sea.

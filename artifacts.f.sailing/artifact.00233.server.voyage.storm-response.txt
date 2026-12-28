@@ -29,13 +29,14 @@ rule Galleys keep rowing control in a storm (they can row out) but take storm cl
 rule Sailing Era choice: StormDrift adds 0.10 chart units per simulated second downwind, plus the current vector once, while a storm or blizzard is active and wave resistance is below 11. Wave resistance 11 or more keeps the ordinary anchor hold. This magnitude is authored tuning.
 rule The wind push changes ship drift only. Use the seasonal current for wave bearing under 00042.
 rule A storm sinking uses the same recorded wreck and recovery as other voyage losses outside combat.
+rule Sailing Era choice: D50 applies one tenth of the listed hull and crew damage each hour on the live profile. Keep the original profile for the earlier tests. Weather, cargo checks and experience keep their clock.
 data Storm survival (furled, 48-hour storm) = Cargo ship, no aide: 4%/h, sinks after 25 h | Cargo ship, Windbreak aide, WR 25: 0.7%/h, about 33% lost | Battle ship, no aide: 12%/h, sinks after 9 h | Battle ship, Windbreak aide, WR 25: 2%/h, about 96% lost | Galley, no aide: 24%/h, sinks after 5 h | Galley, Windbreak aide, WR 25: 4%/h, sinks after 25 h
 data Evidence 1 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #m9b571e5 storms and blizzards
 data Linked owners = artifacts.f.seas/artifact.00046.server.voyage.sea-weather.txt | artifacts.f.seas/artifact.00042.server.voyage.sea-waves.txt
 data Specification readiness = draft
 data Publication scope = planned
 data Additional regression test = StormResponse_should_keep_frozen_sails_until_the_blizzard_ends_after_rejoining
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 2644/2644 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea29/eight.runsettings passed 61/61
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3364/3364 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 74/74
 ref [1] artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5 storms and blizzards
 ref [2] resources.jp/wiki/Unusual.txt | JP wiki Unusual, snapshot 2026-11-26, rows Storm and Blizzard
 ref [3] resources.fandom/pages/Disasters.txt | EN fandom Disasters, revision 116348 (2021-11-30), section Storms
@@ -64,6 +65,7 @@ test StormResponse_should_record_a_wreck_when_the_storm_sinks_the_ship
 test StormResponse_should_shift_one_lot_and_award_experience_when_the_hour_completes
 test StormResponse_should_double_fatigue_when_rations_run_out_in_a_storm
 test StormResponse_should_keep_the_sail_frozen_when_the_next_hour_misses_the_freeze_roll
+test StormResponse_should_lose_four_percent_after_ten_hours_when_using_the_live_profile
 open What were the UWO storm damage amounts per tick? Opened resources.jp/wiki/Unusual.txt. That file does not state an amount per tick.
 open How mild was UWO storm damage for a ship with wave resistance 11 or more? Opened resources.jp/wiki/Unusual.txt. That file does not state a damage fraction.
 open What was the historical storm-drift speed? Opened resources.jp/wiki/Unusual.txt. That file does not state a speed.

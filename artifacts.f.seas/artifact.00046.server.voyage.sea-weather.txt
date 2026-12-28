@@ -20,22 +20,26 @@ rule A blizzard sea has a blizzard instead of a storm, and snow instead of rain,
 rule Sailing Era choice: without a storm the weather changes every 2 in-game hours among clear 60%, cloudy 25% and rain 15% (snow instead of rain in a blizzard sea's winter).
 rule Rain in a hot sea doubles the food spoiling chance of the crew hazard owner.
 rule The storm effects on ships belong to storm response (00233).
-rule Sailing Era choice (project owner): storms and blizzards happen only in ocean seas, those whose boundary box is 15% land or less on the client coast chart (51 seas); coastal and enclosed seas never storm, so unlike UWO the Baltic Sea has no blizzards.
+rule Sailing Era choice (project owner): storms and blizzards happen only in ocean seas, those whose boundary box is 15% land or less on the client coast chart (50 seas); coastal and enclosed seas never storm, so unlike UWO the Baltic Sea has no blizzards.
 rule Sailing Era choice: within ocean seas the storm chance per in-game day varies by sea and season (weather-by-sea), so storms feel random per sea; the values follow real-world storm seasons.
 rule A storm that moves on moves only to a neighbour ocean sea.
 rule Sailing Era choice: a fleet with an aide on Navigator duty who has Windbreak is warned 6 in-game hours before a storm starts in its sea or a neighbour sea.
 rule Sailing Era choice time-v1: an in-game day on this owner is one environment day of 180 simulated seconds, and an in-game hour is 7.5 simulated seconds. A storm of 2 in-game days lasts 360 simulated seconds and is still active at 359. The 6 in-game hour warning is 45 simulated seconds. Retired: leaving 2 in-game days unbound beside the voyage clock.
 rule Save shared sky and storm times together so captains see the same event after a host restart.
+rule Sailing Era choice: D53 checks food spoilage once per sea day at 2 percent, 4 percent in hot rain. Record the incident separately from theft. The quantity is unresolved.
+rule Sailing Era choice: D54 selects a random neighbouring ocean sea at the six hour warning boundary for a successful move. End the moving storm if the destination is occupied at arrival. Save the forecast and warn as for a new storm.
+rule Sailing Era choice: D56 gives the weather by sea table priority over the summary. Neither Eastern East Asia nor Chile Sea Basin starts storms.
 data Weather by sea = artifacts.f.seas/artifact.00046.server.voyage.sea-weather.weather-by-sea.txt
-data Coverage = 126 seas | 51 ocean seas can storm, 17 of them have blizzards in winter | 44 blizzard-zone seas (Baltic Sea, latitude 60 north or more, latitude 45 south or more) | latitude from 00044
+data Coverage = 126 seas | 50 ocean seas can storm, 16 of them have blizzards in winter | 44 blizzard-zone seas (Baltic Sea, latitude 60 north or more, latitude 45 south or more) | latitude from 00044
 data Linked owners = artifacts.f.sailing/artifact.00233.server.voyage.storm-response.txt | artifacts.f.seas/artifact.00042.server.voyage.sea-waves.txt
 data Additional regression test = SeaWeather_should_apply_summer_threshold_in_northwest_pacific_basin
 data Additional regression test = SeaWeather_should_change_sky_every_two_hours_and_use_snow_in_local_winter
+data Additional regression test = SeaWeather_should_check_spoilage_once_per_day_at_two_percent_or_four_in_hot_rain
 ref [1] resources.jp/wiki/Unusual.txt | JP wiki Unusual, snapshot 2026-11-26, rows Storm, Blizzard, Food spoils
 ref [2] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, section Seasons & Wind Directions (#e4adfb56)
 ref [3] resources.jp/wiki/Discovery__Weather.txt | JP wiki Discovery/Weather, snapshot 2026-11-26, Discoveries at Sea table
 ref [4] resources.jp/wiki/Adjutant__Skill.txt | JP wiki Adjutant/Skill, snapshot 2026-11-26, Navigator duty row and rows Windbreak, Breakwater
-test SeaWeather_should_start_storm_when_roll_is_below_8_percent_and_sea_is_eastern_east_asia_in_summer
+test SeaWeather_should_keep_eastern_east_asia_clear_when_summer_roll_is_zero
 test SeaWeather_should_not_start_storm_when_roll_is_8_percent_and_sea_is_eastern_east_asia_in_summer
 test SeaWeather_should_end_storm_when_two_in_game_days_have_passed
 test SeaWeather_should_end_storm_when_360_simulated_seconds_pass
@@ -49,7 +53,10 @@ test SeaWeather_should_raise_blizzard_when_fram_strait_storm_starts_in_northern_
 test SeaWeather_should_share_and_restore_a_storm_when_host_reloads
 test SeaWeather_should_schedule_a_summer_storm_when_northwest_pacific_basin_rolls_below_8_percent
 test SeaWeather_should_change_cloud_to_snow_when_two_hours_pass_in_southern_winter
+test SeaWeather_should_record_spoiled_food_when_hot_rain_hits_the_four_percent_boundary
+test SeaWeather_should_move_a_storm_to_a_random_ocean_neighbour_when_the_warning_is_due
+test SeaWeather_should_end_a_moving_storm_when_its_destination_is_occupied
 open What is the UWO storm frequency of each sea, and does it depend on season? Opened resources.jp/wiki/Unusual.txt. That file does not state a frequency.
 open Which exact seas does UWO treat as blizzard seas beyond the Baltic Sea? Opened resources.jp/wiki/Unusual.txt. That file does not state the list.
 open Does UWO have fog or calm weather states at sea? Opened resources.jp/wiki/Map.txt. That file does not state fog or calm.
-open Which UWO seas had storms? Opened resources.jp/wiki/Unusual.txt. That file does not state the list.
+open How many units of food does one successful spoilage check remove?

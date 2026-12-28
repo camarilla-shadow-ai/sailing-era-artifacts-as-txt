@@ -24,6 +24,7 @@ rule Sailing Era choice: Insomnia can start only in a high-sea area.
 rule Sea wave also slows the ship: the wave factor in 00373 uses max(0, sea wave - WR).
 rule Wave resistance 11 or more keeps rudder and following in a storm; it does not reduce storm damage unless a Windbreak aide is aboard (00233).
 rule Sailing Era choice: the five seas with no KR value use real-world sea state between their neighbours: Baltic Sea wave 4 current 2; Jutland Peninsula Open Sea wave 6 current 3; Southern Britain Island wave 6 current 4 (English Channel tides); Northern Britain Island wave 10 current 5; Norwegian Sea wave 13 current 8 (Norwegian Current).
+rule Sailing Era choice: D52 checks waves once per completed sea day under way against the seasonal current. High waves start ordinary flooding under 00234. Record the percentage even when the crew loss is fractional.
 data Wave levels = per sea in artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.resource-index.txt (line Wave)
 data Filled values (Sailing Era) = Baltic Sea 4/2 | Jutland Peninsula, Open Sea 6/3 | Southern Britain Island 6/4 | Northern Britain Island 10/5 | Norwegian Sea 13/8 (wave/current)
 data Linked owners = artifacts.f.sailing/artifact.00456.server.voyage.wave-impact.txt | artifacts.f.sailing/artifact.00233.server.voyage.storm-response.txt | artifacts.e.ships/artifact.00373.server.ship.performance-profile.txt
@@ -43,6 +44,8 @@ test SeaWaves_should_wash_crew_away_when_sea_wave_is_14_and_beam_waves_hit
 test SeaWaves_should_use_filled_wave_4_when_sea_is_baltic_sea
 test SeaWaves_should_remove_the_recorded_crew_loss_when_the_percentage_gives_whole_sailors
 test SeaWaves_should_allow_insomnia_only_when_wave_level_reaches_14
+test SeaWaves_should_apply_one_high_wave_when_a_sea_day_completes
 open Is a high-sea area in UWO a wave threshold, a fixed list of seas, or something else?
 open UWO hazard rates are unknown; the chance formula is a Sailing Era choice to tune in play tests.
 open Sail damage and leaking in storms belong to step 6 (weather and storms).
+open How should a fractional sailor lost to a beam wave round or carry into later checks?

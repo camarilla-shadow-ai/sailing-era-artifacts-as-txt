@@ -4,7 +4,12 @@ depends server.voyage.sailing-leg
 identity 00110 server.world.landing-site
 fact The Korean field entry records a sea, coordinates and a ranked gathering list. [1]
 rule Inside a verified landing approach accept disembarkation if its entry conditions pass. Place the captain at the field entrance and retain the moored hull for return. Reject an inland field as a direct sea destination.
+rule Sailing Era choice: D70 uses the nearest unique navigable water point to the confirmed field coordinates and the existing circular water approach range. Do not resolve a tie or a conflicting sea.
+rule Return from shore to the moored ship at its saved position.
 data Evidence 1 = resources.general/nojoy/field.txt / field.id=11785, sea,coordinates,gatherable,flag_quest
 ref [1] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[1].txt | Landing sites (Nojoy / field) / field.id=11785, sea,coordinates,gatherable,flag_quest
 test LandingSite_should_retain_hull_when_captain_lands
 test LandingSite_should_refuse_landfall_when_site_has_only_an_inland_link
+test LandingSite_should_refuse_an_ambiguous_point_when_two_navigable_cells_tie
+test LandingSite_should_return_to_the_same_ship_when_leaving_the_field
+open Which field or approach resolves the missing, tied or conflicting points listed in task 2040?

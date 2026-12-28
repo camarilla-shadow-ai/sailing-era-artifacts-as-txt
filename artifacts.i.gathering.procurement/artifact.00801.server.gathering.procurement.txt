@@ -43,6 +43,8 @@ rule ProcureWaterAtSea checks current server weather and hold space. Use recorde
 rule Land Procurement credits ship water, food or repair material to its matching supply balance when the shared harvest action awards that supply.
 rule A land Procurement action can renew automatically while the shared harvest action permits another use.
 rule Apply the captain's effective Procurement rank including equipment bonuses to the place rank check.
+rule Sailing Era choice: D72 and D73 use the shared rank weights and minute interval for Procurement.
+rule Sailing Era choice: D75 gives 5 units of ship water per try in rain or snow at sea.
 data Skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.procurement.txt
 data Resource index = artifacts.i.gathering.procurement/artifact.00801.server.gathering.procurement.resource-index.txt
 data Resources = 54 trade goods and 3 ship supplies.
@@ -127,6 +129,8 @@ test Procurement_should_allow_timber_when_rank_one_at_morocco_west_coast
 test Procurement_should_use_server_rain_and_credit_water_once_when_requested_through_the_hub
 test Procurement_should_use_the_berries_rank_when_walkerpedia_lists_berries_at_southwest_merida_without_a_rank
 test Procurement_should_allow_stone_when_rank_one_at_amazon_river_upstream
+test Procurement_should_credit_five_water_when_using_the_live_rain_and_snow_terms
+test Procurement_should_fill_the_ship_with_five_water_when_a_captain_uses_the_hub_in_rain
 open Do the Japanese rank 0 rows represent a different skill threshold from the rank 1 rows for Common Grass, Rocks and Sand?
 open Do the lower Korean ranks for Onions at Yellow River Downstream, Onions, Red Beans and Olives at Caucasus, and Rye at West Siberian Plain reflect local exceptions?
 open Which Athens location did the EN by-type table mean for Rocks and Berries?
@@ -143,11 +147,8 @@ open Which preferred jobs in the Procurement page and the Japanese skill list ap
 open Which Procurement ranks allow land Food and Timber?
 open Which land sites award each ship supply?
 open Which Korean nojoy records identify the three ship supplies?
-open What determines the volume of water obtained at sea for a given ship and Procurement rank?
-open What determines the choice and quantity of land ship supplies versus trade goods?
-open What are the per-place selection weights for land Procurement?
-open How long is the interval between automatic land activations?
 open Which dedicated place files correspond to the 15 named fields linked only through their KR nojoy field records?
 open Which good does WalkerPedia tab 35 mean by Nuts at four American places?
 open Can Procurement yield Stone at the ten American places where only WalkerPedia lists it?
 open Which update removed Earthworms from Australia Northwest Coast?
+open Which volumes apply to Water, Food and Timber on land?

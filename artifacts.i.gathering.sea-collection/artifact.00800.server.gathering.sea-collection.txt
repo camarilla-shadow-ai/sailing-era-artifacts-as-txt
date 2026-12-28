@@ -42,6 +42,7 @@ rule Sailing Era choice: when a US player reports finding the good in that area 
 rule A good becomes eligible when the collector's effective Collection rank reaches its place rank.
 rule An area with no listed goods returns no sea collection candidates.
 rule CollectAtSea uses the connected captain and current sea. ReadSeaCollection lists eligible goods. Refuse a draw without local weights, yields and an interval or before the saved interval ends.
+rule Sailing Era choice: D72 and D73 use the shared rank weights and minute interval for sea Collection.
 data Sea collection index = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.resource-index.txt | 12 trade goods
 data Sea area matches = artifacts.i.gathering.sea-collection/artifact.00800.server.gathering.sea-collection.sea-area-match.txt | 126 matched areas and 1 KR-only area
 data Chart links = 78 named Seainfo files and 48 US ocean records for the 126 matched areas
@@ -56,7 +57,7 @@ data EN wiki named yields = 3 sea areas | 7 goods | 13 area and good pairs
 data Rank resolution = 12 area ranks lowered by a JP and KR tie: Crabs 4 to 3 in 9 areas and to 1 at Baffin Island, Open Sea; Shrimp 2 to 1 in Agulhas Sea Basin; Coral 12 to 11 in South Caribbean Sea | the JP rank is kept on the witness
 data Ivyro comments = 2 US player comments on page 85000065 name sea goods; the 2013-06-04 one is cited on The Gulf of Mexico lines for Pearl Shells, Coral, Shrimp and Ambergris
 data US by-port Collection = 113 port or landing records | 567 Collection rows | 0 sea-area yields
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/era.runsettings passed 3336/3336
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3364/3364 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 74/74
 ref [1] resources.jp/wiki/Skill__Collect__Collection__Sea.txt | JP wiki Skill/Collect/Collection/Sea, snapshot 2026-11-26, section #ecdad77a, lines 8 to 133
 ref [2] resources.jp/wiki/Skill__Collect__Collection.txt | JP wiki Skill/Collect/Collection, snapshot 2026-11-26, preferred occupations lines 21 to 27 and required rank rows 35, 39, 41 to 45, 94, 98, 151, 164 and 169
 ref [3] resources.general/nojoy/sea.txt | nojoy sea, 127 records, name, boundary and gatherable.Harvesting rank and item.id, including sea.id 3137, 3140, 3158, 3174, 3178, 241105, 242667 and 3100759
@@ -91,6 +92,5 @@ test SeaCollection_should_offer_pearl_shells_when_rank_is_5_off_madeira
 test SeaCollection_should_offer_one_log_entry_when_both_editions_list_logs_in_north_sea
 test SeaCollection_should_return_no_candidates_when_area_has_no_harvest_listing
 test SeaCollection_should_use_current_sea_and_saved_interval_when_collecting_through_the_hub
+test SeaCollection_should_store_local_goods_when_a_captain_collects_through_the_hub
 open Is Seaweed collected more often near land than in open water inside the same sea area?
-open What were the per-good selection probabilities at a given Collection rank within a sea area?
-open How many seconds elapsed between automatic sea Collection attempts in UWO?

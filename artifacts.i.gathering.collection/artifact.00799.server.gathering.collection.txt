@@ -48,6 +48,7 @@ rule Sailing Era choice: withhold a good when no source ranks it anywhere or eve
 rule Sailing Era choice, the friendlier reading: Egypt North Coast offers Agate at Collection rank 9 as Ivyro lists it, so Agate keeps one land place.
 rule Sailing Era choice, the friendlier reading: a US vicinity row whose port marker or second place marker names the landing site, outskirts or inland field authorizes a draw there; a marker naming only a nearby port does not.
 rule A rank without a named land place cannot authorize a draw.
+rule Sailing Era choice: D72 and D73 use the shared rank weights and minute interval for land Collection.
 data Resource index artifacts.i.gathering.collection/artifact.00799.server.gathering.collection.resource-index.txt = Land Collection goods, observed rank ranges and distinct land places
 data Scope = 134 named trade goods.
 data Places = 179 distinct fields, comprising 71 landing sites, 50 outskirts and 58 inland areas including 7 legacy fields.
@@ -69,7 +70,7 @@ data Boost examples = artifacts.d.items-equipment/artifact.00307.shared.catalog.
 data Ivyro list = 636 rows at 111 places; 422 ranked pairs agree with this catalogue and 16 differ; Rocks, Sand and Common Grass carry no rank; the only new pair is Agate at Egypt North Coast.
 data Player reports = dated comments under the Ivyro list, 2012-03-10 to 2024-08-13, cited on Place lines as US Ivyro comment with the date and the reporting player's rank.
 data WalkerPedia = tab 35 Landings, 23 American landings, goods without ranks, cited on Place lines by row.
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/era.runsettings passed 3336/3336
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3364/3364 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 74/74
 ref [1] resources.fandom/pages/Collection.txt | Collection revision 115729, SkillInfo and Training
 ref [2] resources.jp/wiki/Skill__Collect__Collection.txt | Skill/Collect/Collection snapshot 2026-11-26, Preferred Occupation lines 21 to 27 and Collection Items lines 32 to 171
 ref [3] resources.fandom/pages/Collection-booster.txt | Collection booster revision 99356, Weapon Equipment
@@ -112,10 +113,9 @@ test LandCollection_should_admit_white_ore_when_rank_two_at_east_ceylon_although
 test LandCollection_should_admit_white_ore_when_rank_two_at_lake_baikal_region_where_japanese_and_korean_ranks_tie
 test LandCollection_should_admit_japanese_lacquer_when_a_player_found_it_with_rank_eight_at_china_southeast_coast
 test LandCollection_should_offer_beehives_when_only_the_us_register_names_naples_outskirts
-open What are the per-good draw weights at each land place and landmark?
+test LandCollection_should_gather_and_reboard_when_a_captain_lands_through_the_hub
 open By how much does Lookout duty reduce a failed land Collection attempt?
 open Which land places, if any, yield Seaweed when collecting near the shore?
-open What is the interval between automatic land Collection attempts?
 open Which land place, if any, yields the rank 9 Agate in the English rank list?
 open Which of the 79 US vicinity-only pairs identify a precise Collection field?
 open Which town interiors, if any, have a Collection reward table distinct from their outskirts?
