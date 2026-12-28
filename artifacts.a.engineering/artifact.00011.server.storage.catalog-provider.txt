@@ -1,5 +1,5 @@
 title Catalog provider
-status undone
+status done
 depends server.storage.unit-of-work
 identity 00011 server.storage.catalog-provider
 term catalog provider = typed persistence contract for one kind of reference data
@@ -13,6 +13,7 @@ data Evidence 3 = BankFilter.cs / entity-specific filter
 data Evidence 4 = BankProvider.cs / full provider example including filters, bound parameters, row versions and soft removal
 data Evidence 5 = BankService.cs / unitOfWork.Banks
 data Evidence 6 = Bank.ServiceTests.cs / FakeUnitOfWork
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 1801/1801 | ./command.e.tests.endtoend.run.sh --no-terminal passed 46/46
 ref [1] map.txt | Source 32 / generic method signatures and type constraints
 ref [2] map.txt | Source 33 / typed specialization
 ref [3] map.txt | Source 34 / entity-specific filter

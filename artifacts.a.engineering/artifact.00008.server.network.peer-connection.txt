@@ -1,10 +1,11 @@
 title Peer connection
-status undone
+status done
 depends server.host.dedicated
 identity 00008 server.network.peer-connection
 rule One server can connect to another as a server peer. Accept the connection only when the receiving server has authorized and authenticated that peer.
 rule On a status request, return the receiving session's connected player count to the admitted peer.
 rule Reject player commands from peer connections. Each server retains authority over its own session.
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 1801/1801 | ./command.e.tests.endtoend.run.sh --no-terminal passed 46/46
 test PeerConnection_should_return_player_count_when_admitted_peer_requests_status
 test PeerConnection_should_refuse_admission_when_peer_is_unauthenticated
 test PeerConnection_should_refuse_admission_when_peer_is_unauthorized

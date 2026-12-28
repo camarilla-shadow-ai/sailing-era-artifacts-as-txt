@@ -1,5 +1,5 @@
 title Unit of work
-status undone
+status done
 depends shared.project.build-and-test
 identity 00010 server.storage.unit-of-work
 rule At server startup, register one NpgsqlDataSource for PostgreSQL and a scoped IUnitOfWork implemented by DAL.UnitOfWork.
@@ -12,6 +12,7 @@ data Evidence 3 = DbSession.cs / Command, BeginTransactionAsync, CommitTransacti
 data Evidence 4 = IndividualService.cs / transaction and rollback on failure
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 1801/1801 | ./command.e.tests.endtoend.run.sh --no-terminal passed 46/46
 ref [1] map.txt | Source 42 / AddSingleton data source and AddScoped IUnitOfWork
 ref [2] map.txt | Source 43 / constructor and typed provider properties
 ref [3] map.txt | Source 44 / Command, BeginTransactionAsync, CommitTransactionAsync and RollbackTransactionAsync
