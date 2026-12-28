@@ -17,6 +17,9 @@ fact Factory recipes charge a usage price in ducats per craft. Heavy Rapid-fire 
 fact Korean ornament commissions cost 50,000 to 362,100 ducats each. [12]
 fact A US player guide says hull and fitting recipes that need Shipbuilding (for example Medium flush deck, Shipbuilding 9, and Marine sweeper, Shipbuilding 13) can be made by a captain who has the rank or who is in a fleet with a Shipbuilder of that rank. [13]
 fact The same guide series says a great success raises crafted armour defence: Plate Armour 50 base reaches 66. [14]
+fact The Japanese Cooking guide pairs shop books with local market purchases and production in Sagres and Faro. It distinguishes fixed recipes that cannot train Management at sea. [15]
+fact The Management guide records ordinary Sewing, Casting, Cooking, Storage and Handicrafts production under way, including velvet, tribute goods and the Oslo to Bordeaux stone statue and sherry run. [16]
+fact Meister bonuses apply to production in towns and disappear at sea, where Workshop and Galley support the five crafts. [17]
 rule At an eligible production station require the recipe, all access conditions and all input quantities. On confirmation consume inputs and configured costs and publish just the selected documented outcome. Preserve inventory on validation failure.
 rule For milling, settle one wheat against exactly one of the three documented output counts. Drive the outcome selector explicitly in the acceptance fixture.
 rule A Sailing Era craft request carries an authenticated character, request ID, reviewed recipe version, source access identity and positive integer batch count. The server resolves ingredients, outputs, costs and requirements from its catalog; client-submitted names, prices or output IDs never determine settlement.
@@ -38,6 +41,7 @@ rule Deduct production vigor as the production vigor cost contract computes it, 
 rule Check the rank gate and credit production proficiency as server.production.proficiency-gain defines: shown rank for every listed skill, proficiency to the primary skill only.
 rule Select the outcome with the chances server.production.great-success-chance defines, including the ship skill yield roll and the friendly failure rule.
 rule Sailing Era choice, the friendlier reading: a required Shipbuilding rank on a crafting recipe is met by the captain's shown rank or an active same-place fleet member's shown rank. Every other required skill uses the captain's production gate rank. The apprentice point and the fleet rank do not raise outcome margin. Revalidate provider, place and apprenticeship at confirmation. Losing the provider rejects the uncommitted batch.
+rule Allow carried ordinary Cooking, Sewing, Casting, Handicrafts and Storage recipe books in town and at sea. Require the exact book item and reciprocal recipe link. A fixed NPC, installation or unreviewed access requirement does not grant portable access.
 data Catalog navigation = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Source access navigation = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
 data Album acquisition contract = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
@@ -94,8 +98,8 @@ data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.
 data Production proficiency and rank gate = artifacts.i.craft/artifact.00796.server.production.proficiency-gain.txt
 data Outcome chances = artifacts.i.craft/artifact.00797.server.production.great-success-chance.txt
 data Specification readiness = draft
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/production.runsettings passed 2931/2931
 data Publication scope = planned
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-craft.runsettings passed 3025/3025
 ref [1] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[1].txt | Recipes (Nojoy / recipe) / recipe.id=9426, recipe_book_id,required_Skill,ingredients,success,consumption_contribution
 ref [2] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[2].txt | Recipes (Nojoy / recipe) / recipe.id=10227, required_Skill,ingredients,success,greatsuccess,failure
 ref [3] artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt | English wiki / Simple recipes / page.title=Simple recipes, revision 117906
@@ -110,6 +114,9 @@ ref [11] artifacts.i.craft.casting/artifact.00789.shared.craft.casting.heavy-rap
 ref [12] artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.txt | Korean commission Cost lines
 ref [13] resources.googledrive/docs/handicrafts-for-profit.txt | CPC money making guide, Handicrafts, lines 345 and 640 (Medium flush deck, Marine sweeper)
 ref [14] resources.googledrive/docs/casting-for-profit.txt | CPC money making guide, Casting, line 479 (Plate Armour)
+ref [15] https://w.atwiki.jp/wiki11_dol/pages/58.html | Cooking, rank 1 wheat and pigs, required recipe books and fixed meat dumplings, read 2026-12-29
+ref [16] https://w.atwiki.jp/wiki11_dol/pages/114.html | Management, training conditions, Galley and Workshop, reports 2006-12-02, 2006-12-17, 2008-11-13, 2010-01-26 and 2010-04-26, read 2026-12-29
+ref [17] resources.jp/wiki/Meister.txt | snapshot 2026-11-26, #v397ef52, #p14dd17d
 test ExecuteRecipe_should_produce_one_6914_when_rank_six_and_inputs_match
 test ExecuteRecipe_should_reject_rank_five_when_rank_six_is_required
 test ExecuteRecipe_should_preserve_inputs_when_third_ingredient_is_short
@@ -142,7 +149,10 @@ test ExecuteRecipe_should_refuse_marine_sweeper_when_no_fleet_member_has_shipbui
 test ExecuteRecipe_should_charge_0_when_selected_ducat_cost_is_0
 test ExecuteRecipe_should_fail_publication_when_selected_ducat_cost_is_absent
 test ExecuteRecipe_should_charge_nothing_when_wallet_is_one_short_of_a_positive_fee
+test RecipeLocation_should_allow_town_and_sea_when_a_portable_book_teaches_an_ordinary_craft
+test RecipeLocation_should_withhold_bench_access_when_a_book_names_an_installation
 open What are the runtime item mappings for these recipes? Opened resources.jp/wiki/Skill__Product.txt. That file does not state those mappings.
 open What are UWO's probabilities for minor success, success, great success and failure? Opened resources.jp/wiki/Skill__Product.txt. That file does not state them.
 open How do boosts shift the yield range in UWO? Opened resources.jp/wiki/Skill__Product.txt. That file does not state the shift.
 open Did UWO let a fleet member's Shipbuilding rank cover a crafting recipe? Opened resources.jp/wiki/Skill__Product.txt. That file does not state a fleet-rank rule.
+open Which Alchemy or Linguistics collections permit ordinary carried use without a station? The Cooking and Management guides do not establish this.

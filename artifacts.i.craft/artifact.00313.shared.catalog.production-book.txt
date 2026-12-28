@@ -29,6 +29,8 @@ rule Sailing Era choice: recipe values follow the English edition (US Ivyro, Eng
 rule A Conflict line that ends with the value Sailing Era uses is reviewed and does not block play; a Conflict line without that ending still blocks the recipe.
 rule A US Ivyro block fills a quantity, a material list or a second skill that the recipe file does not record, and the file says so on its Filled from US Ivyro line.
 rule Sailing Era choice: a designed recipe whose skills, ranks and materials US Ivyro confirms drops the design edition and keeps its design lines as history.
+rule Import an exact named client item linked by a recipe as a plain possession when its category is recorded. Consumable materials share ordinary stacks. Add no use, price or stack limit. Keep missing identities and required effects withheld.
+rule Resolve FS links with a trade_good record to the exact market cargo ID.
 data Recipes = 4302 recipe files, 284 of them Sailing Era design
 data Skill folder Cooking = 624 recipes | artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.txt
 data Skill folder Casting = 1143 recipes | artifacts.i.craft.casting/artifact.00789.shared.craft.casting.txt
@@ -91,8 +93,8 @@ data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe
 data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.english-client[3].txt = Recipes (US client / recipe)  |  958 records  |  2501 Making Transmutation Alchemy Equipment through 3458 Shennong's Elixir Making Techniques
 data US Ivyro drain = 2149 recipe files with a US Ivyro block (2010 with value checks, 139 evidence only); fills: product quantity 357, material quantity 114, material list 115, second skill 67; conflicts: rank 107, material quantity 158, product quantity 117, material list 56; 12 designs superseded; 423 book files with a US Ivyro block
 data Specification readiness = draft
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/production.runsettings passed 2931/2931
 data Publication scope = planned
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-craft.runsettings passed 3025/3025
 ref [1] artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt | Recipes (US client / recipe) / English block 4, recipe, all rows, native key at array offset 0, 3458 records, native IDs 1 to 3458
 ref [2] artifacts.i.craft/artifact.00313.shared.catalog.production-book.experiment-furnace.txt | Experiment furnace (US client / experiment_furnace) / English block 4, experiment_furnace, all rows, native key at array offset 0, 19 records, native IDs 1 to 19
 ref [3] artifacts.i.craft/artifact.00313.shared.catalog.production-book.transmutation-alchemy.txt | Transmutation alchemy (US client / transmutation_alchemy) / English block 4, transmutation_alchemy, all rows, native key at array offset 0, 282 records, native IDs 1 to 282
@@ -118,6 +120,10 @@ test RecipeCatalog_should_require_casting_17_when_designing_cannon_20_from_canno
 test RecipeCatalog_should_use_fewer_materials_when_english_wiki_and_us_ivyro_disagree
 test RecipeCatalog_should_require_arabic_rank_1_when_making_mystical_seal
 test RecipeCatalog_should_consume_two_fine_peacock_feather_work_when_sewing_fine_ladys_hats_vol_1
+test Material_should_be_held_when_only_identity_and_category_are_recorded
+test Material_should_share_a_stack_when_granted_twice
+test Material_should_be_consumed_when_crafting_from_a_stack
+test Material_should_use_market_cargo_when_fs_record_names_trade_goods
 open Complete the explicitly listed item mappings and source-text-only execution fields before claiming playable coverage. Individual file coverage is not runtime implementation or proof of exhaustive current UWO content.
 open 284 US client recipes have only a name and text in every edition; their skills, ranks, materials, products and sources are Sailing Era design. Recheck them when a Japanese wiki lead (Ship/Investment, AncientTechnology, Update, Company/LocalFleet) is parsed.
 open Material and product names without an item file are listed in the missing-items register; many are machine-translated names of existing items.

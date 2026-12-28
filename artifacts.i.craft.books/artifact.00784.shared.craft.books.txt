@@ -1,5 +1,5 @@
 title Recipe books
-status undone
+status done
 depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source
 identity 00784 shared.craft.books
 term recipe book = a portable inventory item that teaches a list of recipes while the captain carries it
@@ -12,10 +12,13 @@ rule A book file lists its book item, acquisition, price, sale records and every
 rule Offer a book recipe only while the captain carries that book, in addition to every skill rank the recipe lists.
 rule Sailing Era choice: a book's purchase gates (price, development, investment) apply when the book is bought, not when a recipe is crafted.
 rule A source that only awards a book is recorded as an 'Awarded by' line in the book file, not as its own source file.
+rule Keep the contents of an owned book browsable even if an edition conflict blocks confirmation. Refuse stale prices and sales away from the recorded shop port.
+rule When a shop requires development or investment without recording a numeric threshold, withhold that offer until the threshold is known.
 data Books = 605 files | 3555 recipe links
 data Resource index = artifacts.i.craft.books/artifact.00784.shared.craft.books.resource-index.txt
 data Town index = artifacts.i.craft.town-recipes/artifact.00785.shared.craft.town-recipes.town-index.txt
 data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-craft.runsettings passed 3025/3025
 ref [1] artifacts.i.craft.books/artifact.00784.shared.craft.books.elaborate-scandinavian-cuisine.txt | Recipe book block: Acquisition, Price, Book purchase, Recipe lines
 ref [2] resources.fandom/pages/Elaborate-Scandinavian-cuisine.txt | page Elaborate Scandinavian cuisine, revision 74937, aqs, price, recipe1-4
 ref [3] resources.fandom/pages/Expert-craftsman-s-training-book.txt | page Expert craftsman's training book, revision 100605, aqs
@@ -24,5 +27,9 @@ test RecipeBook_should_hide_beef_and_pork_stew_when_book_is_not_carried
 test RecipeBook_should_reject_purchase_when_captain_has_49999_ducats
 test RecipeBook_should_sell_book_when_captain_has_50000_ducats_and_riga_development_is_met
 test RecipeBook_should_list_four_recipes_when_elaborate_scandinavian_cuisine_is_opened
+test RecipeBook_should_refuse_sale_when_riga_development_is_14999
+test RecipeBook_should_grant_fabric_secrets_when_bought_through_the_hub_in_lisbon
+test RecipeBook_should_withhold_trainer_recipes_when_a_client_item_represents_a_fixed_menu
+test RecipeBook_should_withhold_purchase_when_development_is_required_without_an_amount
 open Some books are recorded only by Korean or Japanese editions; their names are provisional translations and their acquisition is often unrecorded.
 open Is the Korean development requirement on book sales a purchase gate in the Sailing Era market, and which development measure does it use?

@@ -1,5 +1,5 @@
 title Town recipes and workshops
-status undone
+status done
 depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source
 identity 00785 shared.craft.town-recipes
 term town recipe = a recipe list used at a fixed NPC or machine in a town; the captain does not carry it
@@ -31,6 +31,7 @@ data Town index = artifacts.i.craft.town-recipes/artifact.00785.shared.craft.tow
 data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
 data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.vigor-cost.txt
 data Sea of Wonders town recipe = artifacts.i.craft.town-recipes/artifact.00785.shared.craft.town-recipes.production-techniques-of-the-great-lighthouse.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-craft.runsettings passed 3025/3025
 ref [1] artifacts.i.craft.town-recipes/artifact.00785.shared.craft.town-recipes.factory-cooking-table.txt | Town recipe block: Additional access, Korean production NPC, Recipe lines
 ref [2] resources.fandom/pages/Factory-Cooking-Table.txt | page Factory Cooking Table, revision 122010, lv, addnfo2, recipe1-10
 ref [3] resources.jp/wiki/Ship__FreeStyle__ShipParts.txt | row Shipside Tank, line 155

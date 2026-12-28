@@ -1,5 +1,5 @@
 title Meister apprentice
-status undone
+status done
 depends server.production.execute-recipe, server.progression.equip-title
 identity 00384 server.production.meister-apprentice
 fact Rank 15 in a listed production skill allows its Meister title. A Meister can form an exclusive apprenticeship with a registered friend. [1]
@@ -14,6 +14,9 @@ data Title touching this = Handicraft Meister | artifacts.c.titles/artifact.0081
 data Title touching this = Storage Meister | artifacts.c.titles/artifact.00810.shared.catalog.titles.storage-meister.txt
 data Title touching this = Alchemist Meister | artifacts.c.titles/artifact.00810.shared.catalog.titles.alchemist-meister.txt
 data Title touching this = Linguist Meister | artifacts.c.titles/artifact.00810.shared.catalog.titles.linguist-meister.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-craft.runsettings passed 3025/3025
 ref [1] artifacts.i.craft/artifact.00384.server.production.meister-apprentice.meister-source-notes.txt | Japanese wiki / Meister / page.title=Meister, #j378ceaf
 test MeisterApprentice_should_reject_rank_fourteen_when_claiming_meister
 test MeisterApprentice_should_reject_second_mentor_when_apprenticeship_is_active
+test MeisterApprentice_should_free_both_partners_when_either_dissolves
+test MeisterApprentice_should_bind_only_one_pair_when_two_mentors_accept_concurrently
