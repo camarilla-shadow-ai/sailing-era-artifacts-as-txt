@@ -1,5 +1,5 @@
 title Luxury Goods trade goods
-status processing
+status done
 depends shared.trade-goods.catalog
 identity 00750 shared.trade-goods.luxuries
 fact The US English client trade_good table lists 41 goods in category 3 Luxury Goods. [1]
@@ -10,6 +10,7 @@ rule Nanban goods of this category are in the .nanban folder; how other goods ar
 data Resource index artifacts.d.trade-goods.luxuries/artifact.00750.shared.trade-goods.luxuries.resource-index.txt = 34 goods by English name
 data Market purchase summary = yes 31, no 3
 data Korean register artifacts.d.trade-goods.luxuries/artifact.00750.shared.trade-goods.luxuries.korean-unmatched.txt = Korean records without a confident English match
+data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 1897/1897 | ./command.e.tests.endtoend.run.sh --no-terminal passed 57/57
 ref [1] resources.uwo-client/english-tables/trade_good.txt | trade_good rows whose last value is 3
 ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.luxuries-trading.txt | resources.jp/wiki/Skill__List.txt | row Luxuries Trading; red rank and red job markers read from the original page markup, gvo.2026-11-26 snapshot, page Skill/List, additional effects
 test LuxuriesGoods_should_use_luxuries_trading_limit_when_buying_good_of_this_folder
