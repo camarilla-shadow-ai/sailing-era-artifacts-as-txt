@@ -44,6 +44,7 @@ rule Sailing Era choice, the friendlier reading: a required Shipbuilding rank on
 rule Allow carried ordinary Cooking, Sewing, Casting, Handicrafts and Storage recipe books in town and at sea. Require the exact book item and reciprocal recipe link. A fixed NPC, installation or unreviewed access requirement does not grant portable access.
 rule Sailing Era choice (2026-12-29, owner D67): Normal success always gives one Karelian Stew for Beef and pork stew and one Distiller for Make distillers. Preserve the separate great success and failure outcomes.
 rule Sailing Era choice (2026-12-29, owner D69): Only the primary skill and its own required rank determine extra yield on a two-skill recipe. Check both ranks for access.
+rule Sailing Era choice (2026-12-29, D95) Publish the D67 yields under the existing recipe access and skill checks.
 data Catalog navigation = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Source access navigation = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
 data Album acquisition contract = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
@@ -101,7 +102,7 @@ data Production proficiency and rank gate = artifacts.i.craft/artifact.00796.ser
 data Outcome chances = artifacts.i.craft/artifact.00797.server.production.great-success-chance.txt
 data Specification readiness = draft
 data Publication scope = planned
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se29/eight.runsettings passed 3464/3464
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
 ref [1] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[1].txt | Recipes (Nojoy / recipe) / recipe.id=9426, recipe_book_id,required_Skill,ingredients,success,consumption_contribution
 ref [2] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[2].txt | Recipes (Nojoy / recipe) / recipe.id=10227, required_Skill,ingredients,success,greatsuccess,failure
 ref [3] artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt | English wiki / Simple recipes / page.title=Simple recipes, revision 117906

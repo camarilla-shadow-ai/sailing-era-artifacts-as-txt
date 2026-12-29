@@ -21,6 +21,7 @@ rule Sailing Era choice: editions that record different consumption or different
 rule Keep a quantity the editions disagree on visible in a Conflict line. Do not publish the recipe for play until the conflict is reviewed.
 rule A Korean-only or Japanese-only recipe keeps its translated name marked provisional. The native ID decides identity, not the name.
 rule A recipe with an unknown product, an unrecorded quantity or no recorded source stays visible for research and is not playable.
+rule Sailing Era choice (2026-12-29, D95) Publish Beef and pork stew with D67 success 1 and great success 2.
 data Skill = Cooking | artifacts.c.skills/artifact.00694.shared.catalog.skills.cooking.txt
 data Recipes = 624 files | 36 need a second skill | 151 Korean-only | 284 with an edition conflict | 38 with an unnamed or unlinked product | 1 without a recorded source
 data Resource index = artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.resource-index.txt
@@ -28,7 +29,7 @@ data Recipe file = data Resource, data Parent, then the Recipe block (Name, Prim
 data Execution contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
 data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/tmp.R8vmNRRMQl/production.runsettings passed 3128/3128
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
 ref [1] artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.beef-and-pork-stew.txt | Recipe block, Beef and pork stew
 ref [2] resources.fandom/pages/Elaborate-Scandinavian-cuisine.txt | page Elaborate Scandinavian cuisine, revision 74937, recipe4
 ref [3] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[5].txt | Nojoy recipe 44932, success and greatsuccess
@@ -44,4 +45,3 @@ test CookingCatalog_should_file_recipe_here_when_cooking_is_first_required_skill
 test CookingCatalog_should_list_recipe_under_also_requires_when_cooking_is_second_required_skill
 open Outcome probabilities for success, great success and failure are not recorded in any edition. The server needs a reviewed outcome policy before play.
 open Korean names and Korean-to-English matches are machine-aligned and provisional; each 'Korean match' line needs review before the Korean values are used for play.
-open The English wiki gives Karelian Stew 1-2 and the Japanese and Korean editions give 1 on success. Which edition sets the Sailing Era success quantity?

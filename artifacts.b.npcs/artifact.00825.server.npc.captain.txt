@@ -6,11 +6,11 @@ rule Sailing Era choice (owner 2026-12-29, D92): A functional NPC has an ordinar
 rule Sailing Era choice: Store a biography with its source, goals, relations to captains and nations, and append-only history per NPC captain. Record committed command outcomes and emitted events once in the transaction, including actions by others affecting it without their private details.
 rule Sailing Era choice: Show the decision maker its own state, memories and local player-visible offers and available actions. Never expose another player's private state or remote market prices.
 rule Sailing Era choice (owner 2026-12-29, D92): A backend decision maker chooses one game action at a time through an interface. No client, hub, login session, prompts or external AI service are needed.
-rule Sailing Era choice: Reuse player services, row locks, costs, limits, refusals and receipts. Buy and sell through market quotes and settlement. Charge investment through the local office and record its value once as NPC development under D91 without personal benefits.
+rule Sailing Era choice: Reuse player services, row locks, costs, limits, refusals and receipts. Buy and sell through market quotes and settlement. Charge pooled investment through the local office and record its value once as NPC development under D91 without personal benefits.
 rule Sailing Era choice: Sail to a port by normal departure, server sea movement and checked docking. Continue without asking for helm orders. Ask again on completion or interruption including storm, battle or wreck.
 rule Sailing Era choice: No automatic enrolment or starting property from the seed. Use an explicit two-port fixture and a scripted decision maker for verification.
 rule Sailing Era choice: Use the shared course checkpoints for an accountless captain, addressed by its captain identity.
-rule Sailing Era choice: Attack an NPC fleet passage visible in the same seas as for a player, through normal engagement checks. Flee by sailing outward under ordinary battle movement until retreat or interruption. No instant exit or player target.
+rule Sailing Era choice: Attack an NPC fleet passage visible in the same seas as for a player, through normal engagement checks. Flee by sailing outward under ordinary battle movement until retreat or interruption. No instant exit. Passage engagement addresses fleet targets only.
 rule Sailing Era choice: Ask once off the sea tick after an action ends, without a database session, transaction or captain lock. While waiting, hold helm and lower sail outside combat. Discard failed or expired answers. Check a fresh local view before invoking player services.
 rule Sailing Era choice: Retry after Npc:RetrySeconds or sooner on battle, storm or wreck changes. The fixture defaults to the existing sea grace and Npc:TimeoutSeconds to the wire timeout. Production decision frequency stays open.
 rule Sailing Era choice: Read the latest Npc:HistoryLimit entries in committed order, including event sequence ties. Default to the seven events of the trade fixture. Keep older entries and the optional summary untouched.
@@ -19,7 +19,18 @@ rule Sailing Era choice: Persist destination and request identity on departure. 
 rule Log decision failures and deadlines with captain identity and reason.
 rule Sailing Era choice: Search one course at a time per sea world, reuse completed port-to-port courses and replot from moving positions.
 rule Sailing Era choice: Use the nearest clear offshore texel connected to the Baltic for St. Petersburg (1154, 1946). The nearer lake is disconnected.
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3547/3547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/towns/e.runsettings passed 81/81
+rule Sailing Era choice (owner 2026-12-29, D98, D99): First roster is Piri Reis, Aydin Reis, Uluc Ali, Andrea Doria, John Hawkins and Kemal Reis. The owner sets starting property. A reviewed profile grants the ship, purse, levels and skills once. Earn all subsequent property. Leave all six disabled pending review.
+rule Sailing Era choice (owner 2026-12-29, D100): A personal NPC investment uses ordinary deposits, rank competition including first place, benefits and development. Keep separate D91 pool contributions without personal credit.
+rule Sailing Era choice (owner 2026-12-29, D101): NPC captains may attack players under the same notoriety rules as players.
+rule Sailing Era choice (owner 2026-12-29, D102): On ship loss recover like a player in the last port. The captain and memories survive.
+rule Sailing Era choice: D92 actions include hiring crew, provisioning, repairs, gathering and fishing at sea and crafting a known recipe. Show local choices and limits. Use player checks, costs and history. Recheck before applying a decision.
+rule Sailing Era choice: Offer attack, board, defend and run plans only in a live battle. Apply ordinary steering and battle orders. Never force boarding or escape. Record the accepted order. A malformed or late answer cannot stop the sea clock.
+rule Sailing Era choice: Show each known craft as one attempt with required materials, fee and vigor. Show gathering vigor, recovery time and fishing sailing interval. Suppress collecting while a previous attempt is pending.
+data Additional NUnit regression = NpcCaptain_should_hire_supply_and_repair_with_local_offers
+data Additional NUnit regression = NpcCaptain_should_gather_and_fish_only_in_current_water
+data Additional NUnit regression = NpcCaptain_should_craft_only_a_known_recipe
+data Additional NUnit regression = NpcCaptain_should_choose_attack_board_defend_or_run_in_a_live_battle
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
 test NpcCaptain_should_exclude_account_login_when_linked_to_an_npc
 test NpcCaptain_should_remember_both_directions_once_when_commands_commit_and_replay
 test NpcCaptain_should_offer_only_local_actions_when_reading_a_captain
@@ -41,7 +52,13 @@ test NpcCaptain_should_log_captain_and_reason_when_decision_fails_or_expires
 test NpcRoute_should_share_completed_port_courses_when_requests_overlap
 test NpcRoute_should_queue_searches_when_another_course_is_pending
 test NpcRoute_should_reach_st_petersburg_when_sailing_from_lisbon
-open Which NPCs come first, how many, and with what starting property?
+test NpcCaptain_should_enter_once_with_ship_wallet_levels_skills_and_home_when_profile_is_supplied
+test NpcCaptain_should_overtake_player_when_investing_personally
+test NpcCaptain_should_keep_identity_at_last_port_when_flagship_is_lost
+test NpcCaptain_should_keep_ticking_when_an_invalid_order_arrives
+test NpcCaptain_should_limit_hiring_and_provisions_when_money_is_short
+test NpcCaptain_should_show_gathering_cost_and_wait_when_collecting_at_sea
+test NpcCaptain_should_show_recipe_cost_and_materials_when_a_book_is_known
+test NpcCaptain_should_ignore_a_battle_plan_when_its_target_has_sunk
 open When should each captain decide?
-open May NPC captains attack players?
-open What happens when an NPC captain loses its ship?
+open Which proposed profiles in resources.domain/npc-captains.txt does the owner approve? How do the six behave before AI control?

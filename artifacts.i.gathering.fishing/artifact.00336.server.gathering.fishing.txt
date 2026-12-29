@@ -55,6 +55,7 @@ rule Sailing Era choice: Use 1 to 5 timed targets, one per level up to the fish'
 rule Sailing Era choice: At the deadline settle once even offline. Preserve the UWO cast [2] including training by quantity, ordinary cargo space and price. Missing or imperfect reports keep the entire plain result. Perfect timing earns one additional fish, the smallest landed unit to reward play, capped by the existing 10 unit largest sea catch. No bonus for the single-unit species, a discovery first catch, a break, a miss or salvage. Play cannot accelerate the sailing cast cadence or mint a second map roll.
 rule Sailing Era choice: D89 adds two methods using the same UWO skill, tackle, costs and local catch table [2] [3] [9]. A net uses the existing sailing timer and storm checks, takes stock and payment where hauled after 60 sailing seconds and then stops. A pot reserves and pays where set and lands its plain catch after 60 elapsed seconds even if the ship moves. One interval per deployment follows the sea cast value and prevents unlimited unattended income. No new priced items, timing bonus or automatic redeployment.
 rule Sailing Era choice: Place a spot at the centre of the first texel in the second row of each four by four texel square of the chart, only on navigable water in the current sea. Reach is half the grid step. Show spots within one grid step of the nearest grid square in each direction, nearest first, wrapping longitude. Reserve the nearest in reach at deployment or net haul. Ordinary casts are unchanged.
+rule Sailing Era choice (2026-12-29, D97) Use independent real animal feeding and adult habitat evidence for each period and coast band. Leave ambiguous species and mixed habits unrestricted. Check day and night access in every stocked sea.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Skill__Collect__Fish.txt / page.title=Skill/Collect/Fish, #Sea
 data Resource artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.skill-collect-fish-source-notes.txt = Japanese wiki / Skill/Collect/Fish
@@ -145,6 +146,7 @@ test Fishing_should_haul_a_net_once_when_a_full_sailing_interval_passes
 test Fishing_should_land_a_fixed_pot_once_when_its_interval_ends
 test Fishing_should_keep_separate_stock_when_sailing_to_the_next_chart_spot
 test Fishing_should_show_nearby_water_and_refuse_between_spots_when_out_of_reach
+test Fishing_should_keep_catches_by_day_and_night_when_real_habitats_apply
 open What town table quantities apply to the missing fish and the blank Extra large entries for Eel and Striped Bonito?
 open Which client fish is Megane Mochinou, listed in the Celebes Sea? No client name matches.
 open Where exactly does fishing land Seaweed in UWO? The EN wiki says Fishing without places; the JP wiki lists places only for Collection at sea.
@@ -154,4 +156,3 @@ open What were UWO's real bite, size, line break and fish choice odds? All value
 open Was there a hard minimum rank per fish in UWO, or only rising odds? Players recall rare fish needing rank 18 to 20; no source gives a table.
 open What is the boost value subtracted in the JP training formula, and is a broken line really 0.4 fish?
 open How often did the automatic sea cast repeat in UWO, and what was the Shipwreck Map Piece chance?
-open Which fish in resources.domain/fishing-habitat-review.txt have a documented bite period or depth range?

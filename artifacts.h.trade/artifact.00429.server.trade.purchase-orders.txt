@@ -1,13 +1,18 @@
 title Purchase orders
-status undone
+status done
 depends server.trade.specialty-sale, server.trade.negotiate-quote
 identity 00429 server.trade.purchase-orders
 fact The guide awards purchase orders for qualifying multiple-specialty sales with at least fifty per good and a successful markup. Count equals qualifying kinds plus markup successes minus two. [1]
 rule On a qualifying receipt draw one listed order category and credit the computed number. A category order spent at a port resets the captain's matching local allowance under its configured stock profile.
 rule Sailing Era choice: this owner is the only grantor. Require at least 2 qualifying goods, at least 50 units of each, positive profit and at least 1 retained successful raise. Award kinds plus retained raises minus 2. A failed raise never increases the retained count. Without Accounting Support a failure that clears the markup sets retained raises to 0 and grants nothing. With Accounting Support the previous retained count stays, so one success plus one such failure still grants 1. A duplicate receipt grants nothing again.
+rule Sailing Era choice: Use regular order items 1500228 through 1500231 and their US descriptions. Grant via inventory and acquisition in the selling transaction. Spend one carried order against consumed allowances for the matching local stock and captain only.
 data Evidence 1 = resources.jp/wiki/TradeItem.txt / page.title=TradeItem, #ta11a3e7
-data Specification readiness = draft
-data Publication scope = planned
+data Category sources = 00698 inventory-sources.tsv US item records 1500228 to 1500231, in order. Trade class native IDs from 00743.
+data Category 1 = 0, 1, 5, 13, 19
+data Category 2 = 2, 3, 8, 10, 18
+data Category 3 = 6, 7, 14, 15, 16, 17
+data Category 4 = 4, 9, 11, 12
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
 ref [1] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #ta11a3e7
 test PurchaseOrders_should_grant_one_order_when_two_kinds_and_one_markup_qualify
 test PurchaseOrders_should_grant_none_when_no_markup_succeeds
@@ -15,3 +20,4 @@ test PurchaseOrders_should_grant_one_order_when_accounting_support_keeps_one_rai
 test PurchaseOrders_should_grant_nothing_when_a_failure_clears_retained_raises
 test PurchaseOrders_should_grant_nothing_again_when_the_same_receipt_is_replayed
 test PurchaseOrders_should_restore_only_matching_allowance_when_category_order_is_spent
+test PurchaseOrders_should_group_wheat_and_chickens_separately_from_trading_skills_when_seeded

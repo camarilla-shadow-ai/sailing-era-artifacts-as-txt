@@ -32,6 +32,7 @@ rule Sailing Era choice: a designed recipe whose skills, ranks and materials US 
 rule Import an exact named client item linked by a recipe as a plain possession when its category is recorded. Consumable materials share ordinary stacks. Add no use, price or stack limit. Keep missing identities and required effects withheld.
 rule Resolve FS links with a trade_good record to the exact market cargo ID.
 rule Sailing Era choice (2026-12-29, owner D64): Resolve a renamed recipe material or product only when its edition item number identifies the linked item. Leave unproved aliases and undecided edition differences closed.
+rule Sailing Era choice (2026-12-29, D95) Use item 132300 for Open Crown volume 1. Keep the separate book check. Publish D64 number matches and the two D67 yields only with reviewed access and complete costs and outcomes.
 data Recipes = 4302 recipe files, 284 of them Sailing Era design
 data Skill folder Cooking = 624 recipes | artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.txt
 data Skill folder Casting = 1143 recipes | artifacts.i.craft.casting/artifact.00789.shared.craft.casting.txt
@@ -95,7 +96,7 @@ data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe
 data US Ivyro drain = 2149 recipe files with a US Ivyro block (2010 with value checks, 139 evidence only); fills: product quantity 357, material quantity 114, material list 115, second skill 67; conflicts: rank 107, material quantity 158, product quantity 117, material list 56; 12 designs superseded; 423 book files with a US Ivyro block
 data Specification readiness = draft
 data Publication scope = planned
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se29/eight.runsettings passed 3464/3464
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
 ref [1] artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt | Recipes (US client / recipe) / English block 4, recipe, all rows, native key at array offset 0, 3458 records, native IDs 1 to 3458
 ref [2] artifacts.i.craft/artifact.00313.shared.catalog.production-book.experiment-furnace.txt | Experiment furnace (US client / experiment_furnace) / English block 4, experiment_furnace, all rows, native key at array offset 0, 19 records, native IDs 1 to 19
 ref [3] artifacts.i.craft/artifact.00313.shared.catalog.production-book.transmutation-alchemy.txt | Transmutation alchemy (US client / transmutation_alchemy) / English block 4, transmutation_alchemy, all rows, native key at array offset 0, 282 records, native IDs 1 to 282

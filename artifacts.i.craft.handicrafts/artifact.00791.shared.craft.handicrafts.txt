@@ -21,6 +21,7 @@ rule Sailing Era choice: editions that record different consumption or different
 rule Keep a quantity the editions disagree on visible in a Conflict line. Do not publish the recipe for play until the conflict is reviewed.
 rule A Korean-only or Japanese-only recipe keeps its translated name marked provisional. The native ID decides identity, not the name.
 rule A recipe with an unknown product, an unrecorded quantity or no recorded source stays visible for research and is not playable.
+rule Sailing Era choice (2026-12-29, D95) Publish Make distillers with D67 success 1, failure 0 and great success 3.
 data Skill = Handicrafts | artifacts.c.skills/artifact.00694.shared.catalog.skills.handicrafts.txt
 data Recipes = 1070 files | 305 need a second skill | 226 Korean-only | 144 with an edition conflict | 73 with an unnamed or unlinked product | 35 without a recorded source
 data Resource index = artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.resource-index.txt
@@ -28,7 +29,7 @@ data Recipe file = data Resource, data Parent, then the Recipe block (Name, Prim
 data Execution contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
 data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/tmp.R8vmNRRMQl/production.runsettings passed 3128/3128
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
 ref [1] artifacts.i.craft.handicrafts/artifact.00791.shared.craft.handicrafts.make-distillers.txt | Recipe block, Make distillers
 ref [2] resources.fandom/pages/Expert-craftsman-s-training-book.txt | page Expert craftsman's training book, revision 100605, aqs and recipe8
 ref [3] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[1].txt | Nojoy recipe 9735, success, greatsuccess and failure

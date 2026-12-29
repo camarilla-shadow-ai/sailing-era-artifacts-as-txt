@@ -1,5 +1,5 @@
 title Port tariff
-status processing
+status done
 depends server.trade.market-quote, server.history.world-effects
 identity 00417 server.trade.port-tariff
 fact Foreign ports can apply tariffs to both buys and sells. The captain's own national territories and allied ports are exempt. [1]
@@ -17,7 +17,10 @@ rule A buy price is multiplied by (1 + duty); a sale price by (1 - duty).
 rule Investor rank reductions (10, 8, 6, 4, 2 points), the company reduction (8 points) and the Count waiver lower the duty, never below 0; reductions do not stack beyond 0.
 rule Store the applied duty with the quote; a change of allegiance, alliance, rank or hostility makes the next quote use the new duty.
 rule Sailing Era choice (2026-12-29, owner D57, D58): Rank playable nations daily by ports held, then total investment, both descending. At national cities apply -5 through +5 points in relation order from Alliance to Hostile.
+rule Sailing Era choice (2026-12-29, D93) Equal holdings and investment keep the previous daily order for duty and the two weakest nations.
+rule Sailing Era choice (2026-12-29, D94) Without a home world apply the default world ranking and ordinary duty rules.
 data Evidence 1 = resources.jp/wiki/TradeItem.txt / page.title=TradeItem, #i0968ec1
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
 ref [1] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #i0968ec1
 ref [2] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #i0968ec1 (Customs Duty)
 ref [3] resources.jp/wiki/Investment.txt | JP wiki Investment, snapshot 2026-11-26, section #c02d031c (benefits of investment rankers)
@@ -37,7 +40,7 @@ test PortTariff_should_requote_with_new_duty_when_alliance_changes
 test PortTariff_should_use_saved_power_and_hostility_when_world_ranking_exists
 test PortTariff_should_rank_by_holdings_then_investment_when_the_market_day_changes
 test PortTariff_should_apply_all_eleven_adjustments_when_national_relations_change
+test PortTariff_should_keep_previous_order_when_nations_tie_across_minor_cutoff
+test PortTariff_should_use_default_ranking_when_captain_has_no_home_world
 open Did the hostility term add to the power term, and what did the US edition cap the total at (US observations never exceed about 1.14)?
 open Is the sale duty symmetric with the purchase duty? GVDB estimates use 1.14 on purchases and about 1.167 on sales.
-open Should a captain without an assigned home world pay the duty of the default ranking? The current Lisbon sale test requires no deduction.
-open How should a tie on both ports held and investment affect duty rank and the minor nation cutoff?

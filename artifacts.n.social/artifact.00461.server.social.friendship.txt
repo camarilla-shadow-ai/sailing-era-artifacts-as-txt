@@ -1,14 +1,18 @@
 title Friendship
-status undone
+status done
 depends server.session.authority
 identity 00461 server.social.friendship
 fact The English client labels separate commands for the friend list, a friend request and cancelling a request. [1] [2] [3]
 rule Invite another captain by stable identity. Only their acceptance creates a symmetric friendship. Decline, cancellation and stale confirmations create none. Either captain may remove the relationship before a new visit.
+rule Sailing Era choice: Keep a single shared relationship. A decision by the wrong captain or against a finished request cannot create a friendship. Serialize competing decisions by captain pair.
 data Evidence 1 = command.jsonl / English block 4, record 35
 data Evidence 2 = command.jsonl / English block 4, record 66
 data Evidence 3 = command.jsonl / English block 4, record 154
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.txt | Command (US client / command) / English block 4, record 35
 ref [2] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.txt | Command (US client / command) / English block 4, record 66
 ref [3] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.txt | Command (US client / command) / English block 4, record 154
 test Friendship_should_admit_relationship_when_recipient_accepts
 test Friendship_should_remove_both_directions_when_either_captain_unfriends
+test Friendship_should_reject_stale_acceptance_when_declined_or_cancelled
+test Friendship_should_commit_only_one_decision_when_acceptance_and_cancellation_race_over_the_hub

@@ -14,11 +14,12 @@ rule Sailing Era choice: a book's purchase gates (price, development, investment
 rule A source that only awards a book is recorded as an 'Awarded by' line in the book file, not as its own source file.
 rule Keep the contents of an owned book browsable even if an edition conflict blocks confirmation. Refuse stale prices and sales away from the recorded shop port.
 rule When a shop requires development or investment without recording a numeric threshold, withhold that offer until the threshold is known.
+rule Keep a recorded edition conflict visible in book browsing until the reviewed version is published.
 data Books = 605 files | 3555 recipe links
 data Resource index = artifacts.i.craft.books/artifact.00784.shared.craft.books.resource-index.txt
 data Town index = artifacts.i.craft.town-recipes/artifact.00785.shared.craft.town-recipes.town-index.txt
 data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-craft.runsettings passed 3025/3025
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
 ref [1] artifacts.i.craft.books/artifact.00784.shared.craft.books.elaborate-scandinavian-cuisine.txt | Recipe book block: Acquisition, Price, Book purchase, Recipe lines
 ref [2] resources.fandom/pages/Elaborate-Scandinavian-cuisine.txt | page Elaborate Scandinavian cuisine, revision 74937, aqs, price, recipe1-4
 ref [3] resources.fandom/pages/Expert-craftsman-s-training-book.txt | page Expert craftsman's training book, revision 100605, aqs
@@ -31,5 +32,6 @@ test RecipeBook_should_refuse_sale_when_riga_development_is_14999
 test RecipeBook_should_grant_fabric_secrets_when_bought_through_the_hub_in_lisbon
 test RecipeBook_should_withhold_trainer_recipes_when_a_client_item_represents_a_fixed_menu
 test RecipeBook_should_withhold_purchase_when_development_is_required_without_an_amount
+test RecipeBook_should_release_stew_and_distillers_when_reviewed_versions_are_seeded
 open Some books are recorded only by Korean or Japanese editions; their names are provisional translations and their acquisition is often unrecorded.
 open Is the Korean development requirement on book sales a purchase gate in the Sailing Era market, and which development measure does it use?

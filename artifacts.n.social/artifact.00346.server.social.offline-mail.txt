@@ -1,10 +1,13 @@
 title Offline mail
-status undone
+status done
 depends server.session.authority, server.storage.unit-of-work
 identity 00346 server.social.offline-mail
 fact The English guide identifies mail to offline characters. [1]
 rule Resolve the addressed captain and persist mail with one message ID. On next join show unread entries, mark read on opening, and preserve read status across sessions. Blocked or nonexistent recipients receive nothing.
+rule Sailing Era choice: Address mail by stable captain ID. Only the recipient can open mail. Inbox headers show unread state on rejoin.
 data Evidence 1 = resources.fandom/pages/Fleets-and-Companies.txt / page.title=Fleets and Companies, revision 117326
+data Additional NUnit regression = OfflineMail_should_refuse_unknown_and_blocked_recipients_and_protect_the_body
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
 ref [1] artifacts.n.player-fleets/artifact.00117.server.fleet.membership.txt | English wiki / Fleets and Companies / page.title=Fleets and Companies, revision 117326
 test OfflineMail_should_show_unread_message_when_recipient_rejoins
 test OfflineMail_should_preserve_read_state_when_recipient_reconnects

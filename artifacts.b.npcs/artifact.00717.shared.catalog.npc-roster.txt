@@ -32,6 +32,7 @@ rule List the confirmed port posts through the hub with marker coordinates, name
 rule D92 keeps the same person across town and sea. Hide a linked captain from a port while away, including on service selection.
 rule A named resident with an explicit street spot or building in the Position sources uses that named place. Preserve absent minimap coordinates and leave unconfirmed entrances closed. Generic posts still require a client marker.
 rule Recheck confirmed named speech requirements with server.progression.language-access at selection. An uncertain requirement stays closed.
+rule A documented city suffices for an existing direct service even without scene placement. Respect confirmed speech, story, era, colony and absence checks. An uncertain speech note does not remove an existing lesson.
 data Additional street placement NUnit case = NpcRoster_should_keep_named_street_posts_without_assigning_a_minimap_coordinate
 data Resource index artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.resource-index.txt = every roster file in alphabetical order with type and city
 data Counts = 142 named NPC files, 33 tavern maids, 7 monarchs, 41 generic posts, 1 source part
@@ -42,7 +43,7 @@ data Excluded = 56 JP mansion rows marked vacant house or event use; they are bu
 data Court files = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.txt
 data Specification readiness = draft
 data Publication scope = planned
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3547/3547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/towns/e.runsettings passed 81/81
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
 ref [1] resources.jp/wiki/Town__Lisbon.txt | JP wiki Town/Lisbon, snapshot 2026-11-26, section #z7a99358, lines 102 to 109
 ref [2] artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.admiral-dias.txt | Source EN wiki line, addnfo {{Forma|2+}}, English wiki revision 53931
 ref [3] artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.cardinal-tabera.txt | Source EN wiki line, addnfo {{Forma|82+}}
@@ -69,6 +70,7 @@ test NpcRoster_should_offer_local_services_when_read_through_the_hub
 test NpcRoster_should_withhold_lessons_when_a_teacher_sails_away
 test NpcRoster_should_hide_empty_services_when_the_local_counter_has_no_offer
 test NpcRoster_should_resolve_named_street_teacher_when_speech_is_confirmed
+test NpcRoster_should_keep_city_lessons_when_speech_or_position_is_uncertain
 open What formal wear value does UWO require for notables whose English wiki entry has no Forma template, such as Ahmad the Left-handed?
 open What are the exact conditions to enter the residences of Koxinga, Yi Sun-sin, Qin Liangyu and Date Masamune?
 open Where do the head of the dining hall, the mediator, the interpreter and special sales stand in each port? No client marker records them.
