@@ -1,11 +1,18 @@
 title Channel message
-status undone
+status done
 depends server.fleet.membership, server.company.admission
 identity 00345 server.social.channel-message
 fact The English guide lists fleet, world and school channels, offline mail, friends and blocking. [1]
 rule Route a chat message to eligible recipients of its selected channel. Enforce membership at send time and recipient blocks before delivery. A disbanded fleet is no longer a valid channel.
+rule Sailing Era choice (D106): Use online World, Fleet, Company and Private delivery. Check the current roster for every post. Reject blank text and more than 256 UTF-16 units. Keep no chat history. Explicit block and unblock affect future chat and offline mail.
+rule Sailing Era choice (D106): The school channel admits online beginners with all three levels at most 40.
 data Evidence 1 = resources.fandom/pages/Fleets-and-Companies.txt / page.title=Fleets and Companies, revision 117326
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3698/3698 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 88/88
 ref [1] artifacts.n.player-fleets/artifact.00117.server.fleet.membership.txt | English wiki / Fleets and Companies / page.title=Fleets and Companies, revision 117326
 test ChannelMessage_should_deliver_to_roster_when_sender_belongs_to_fleet
 test ChannelMessage_should_exclude_blocked_sender_when_recipient_has_a_block
 test ChannelMessage_should_reject_fleet_post_when_fleet_is_disbanded
+test ChannelMessage_should_refuse_empty_or_oversize_text_when_posting_privately
+test ChannelMessage_should_restore_delivery_when_recipient_unblocks_sender
+test ChannelMessage_should_filter_company_and_world_posts_when_users_are_online
+test ChannelMessage_should_limit_school_posts_when_captain_exceeds_beginner_levels

@@ -7,9 +7,15 @@ rule Sailing Era choice: Check recorded ProsperityEvent dates and SeaHazard area
 rule Sailing Era choice: Announce Epic Sea Feud voting before the configured ballot closes. Check weekly, at least 15 days after the last end, more than 9 days before a clock change and outside historical events. Announce the winning port, contested waters and windows. Keep closed pending D25 and settlement decisions.
 rule Sailing Era choice: Announce Epic Pirate Feud registration, clans, island region, cutoff at 22:00 the preceding day and three 83-minute windows before battle. Keep closed pending the score table and benefits.
 rule Sailing Era choice: Schedule only complete, reviewed, quest-free handlers. Neither an approved list entry nor a decision bypasses these checks.
-rule Sailing Era choice: Reject unsupported gates and rewards. Recheck a reserved event before opening. If review or its period no longer matches, keep it announced until corrected.
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3655/3655 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 85/85
+rule Sailing Era choice: Reject unsupported gates and rewards. Recheck a reserved event before opening. If review or its period no longer matches, apply the cancellation rule below.
+rule Sailing Era choice (D106) superseding indefinite hold: Preserve a transient review hold at the exact opening instant. Cancel on withdrawal before or after that instant, removal from the approved catalog or reaching the exclusive end unopened. Settle once with the cancellation reason in the notice and keep the original decision.
+rule Sailing Era choice (D106): Repeat a World opening weekly from Monday 2026-12-28 00:00 UTC, lasting one day. Alternate historical_period 128 and 132, the third and fourth periods of the 16th century. Use only the reviewed period handler without quests or prizes. Materialize the active or next occurrence with a stable world and date key. Never replay missed weeks.
+data Additional regression = MasterSchedule_should_repeat_periods_without_duplicate_openings_after_restart
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3698/3698 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 88/88
 test MasterSchedule_should_hold_announcement_when_approval_is_withdrawn
 test MasterSchedule_should_reject_unready_feuds_and_quests_when_listed
 test MasterSchedule_should_report_active_prosperity_and_local_hazards_when_choosing
-open Which live event profiles, feud schedules and reward tables are approved?
+test MasterSchedule_should_cancel_once_when_approval_stays_withdrawn
+test MasterSchedule_should_settle_without_opening_when_window_was_missed
+test MasterSchedule_should_skip_missed_weeks_when_postgres_world_restarts
+open Later live profiles, feud schedules and reward tables remain outside the first calendar. See 3800 and 3810.

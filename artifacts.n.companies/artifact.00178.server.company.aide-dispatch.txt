@@ -1,16 +1,19 @@
 title Aide dispatch
-status undone
+status done
 depends server.company.admission, server.crew.hire-aide
 identity 00178 server.company.aide-dispatch
 fact The regional company fleet follows participation and dispatch phases. [1]
 fact The guide credits the company with regional contribution and links aide experience and recipe access to the amount. [2]
 rule Enroll one available aide during registration. Reserve the aide for the selected region while dispatched. Advance its authored event sequence and retain a dated activity report. Release it and award its dispatch receipt once at return.
 rule Credit the dispatch result to the owning company and the assigned aide. Evaluate recipe eligibility against the recorded regional total.
+rule Sailing Era choice (D106): Use the documented monthly phases in UTC at 20:00. Leader or deputy registers on days 1–8. Draw one seeded dispatch circuit uniformly. Members present by day 8 may commit one idle resident aide on days 8–14. Run daily from day 14 until day 1 next month. Read or collect catches up the dated report from the same roster as sea contacts.
+rule Sailing Era choice (D106): Use the circuit ID as region key and rotate regional fleet events 1, 2, 3 in order. A positive roster level in the respective career earns the documented 10, 11, 11 points. Give each returning aide one matching experience per point. First return credits the recorded company once. Regional recipes require one complete cycle of points and the day 1–8 return window.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Company__LocalFleet.txt / page.title=Company/LocalFleet, #he7a7650
 data Evidence 2 = voyage_guide.jsonl / English block 4, record 36
 data Resource artifacts.n.companies/artifact.00178.server.company.aide-dispatch.company-localfleet-source-notes.txt = Japanese wiki / Company/LocalFleet
 data Meet the dispatched aide at sea = artifacts.b.fleets-underway/artifact.00498.server.encounter.aide-fleet-at-sea.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3698/3698 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 88/88
 ref [1] artifacts.n.companies/artifact.00178.server.company.aide-dispatch.company-localfleet-source-notes.txt | Japanese wiki / Company/LocalFleet / page.title=Company/LocalFleet, #he7a7650
 ref [2] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 36
 test AideDispatch_should_reserve_aide_when_dispatch_begins

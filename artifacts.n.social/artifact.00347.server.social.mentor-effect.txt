@@ -1,9 +1,11 @@
 title Mentor effect
-status undone
+status done
 depends server.fleet.membership, server.progression.rank-training
 identity 00347 server.social.mentor-effect
 fact The status guide documents a mentor system with mentor effects and disadvantages. [1]
 rule With both captains' consent bind an eligible senior and junior in the same fleet. Apply the configured effective-level and reward adjustments only during the mentoring session. On leaving restore base levels and skills.
+rule Sailing Era choice (D106): Begin in the same scene or port with a fleet mate. Junior has at least one lower level at most 40. Senior offers, junior accepts. Only one pending or active pair per captain. Either can end it. Leaving the fleet ends it.
+rule Sailing Era choice (D106): Cap the senior at the lower level in each career and shown ranks at one plus the junior highest level divided by five, rounded down. For both participants add 15 percent to earned trade sale or battle victory experience before job scaling, rounded down. No rewards for consent.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Status.txt / page.title=Status, #mentor
 data Resource artifacts.n.social/artifact.00347.server.social.mentor-effect.status-source-notes.txt = Japanese wiki / Status
@@ -20,6 +22,7 @@ data Title touching this = Veteran Admiral | artifacts.c.titles/artifact.00810.s
 data Title touching this = World Traverser | artifacts.c.titles/artifact.00810.shared.catalog.titles.world-traverser.txt
 data Title touching this = Legendary Tycoon | artifacts.c.titles/artifact.00810.shared.catalog.titles.legendary-tycoon.txt
 data Title touching this = Battle-scarred Hero | artifacts.c.titles/artifact.00810.shared.catalog.titles.battle-scarred-hero.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3698/3698 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 88/88
 ref [1] artifacts.n.social/artifact.00347.server.social.mentor-effect.status-source-notes.txt | Japanese wiki / Status / page.title=Status, #mentor
 test MentorEffect_should_apply_mentor_profile_when_both_captains_accept
 test MentorEffect_should_restore_base_level_when_mentoring_ends

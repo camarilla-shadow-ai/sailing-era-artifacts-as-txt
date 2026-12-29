@@ -1,10 +1,12 @@
 title Aide bazaar
-status undone
+status done
 depends server.crew.hire-aide, server.trade.settle-cargo
 identity 00344 server.social.aide-bazaar
 fact An aide can act as a bazaar vendor. [1]
 rule Assign an available aide to a stall with escrowed sale lots. Process purchases against the current lot balance even while the owner is away. Closing the stall releases the aide and returns unsold goods plus sale proceeds once.
+rule Sailing Era choice (D106): Reserve an idle resident aide with one whole cargo lot per stall at the opening port. Allow partial sales there with no company commission. Hold proceeds until the owner closes at the same port.
 data Evidence 1 = resources.jp/wiki/Adjutant.txt / page.title=Adjutant, #bazaar
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3698/3698 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 88/88
 ref [1] artifacts.c.aides/artifact.00116.server.crew.hire-aide.adjutant.japanese-wiki.txt | Japanese wiki / Adjutant / page.title=Adjutant, #bazaar
 test AideBazaar_should_settle_sale_when_owner_is_absent
 test AideBazaar_should_return_unsold_stock_when_stall_closes

@@ -1,10 +1,12 @@
 title Shared skill
-status undone
+status done
 depends server.fleet.membership, server.progression.language-access, server.trade.purchase-skill-match
 identity 00406 server.fleet.shared-skill
 fact The English party guide describes nearby members sharing trading and language skills. [1]
 rule Resolve borrowed trading rank or language for the current interaction from eligible nearby members. Recheck at settlement. Keep base character training unchanged after departure.
+rule Sailing Era choice (D106): Use ten metres within one port scene. Keep the bridge language and interpretation limits. Respect a narrower shared range. Use the highest eligible matching shown trade rank including the buyer. Re-evaluate at settlement.
 data Evidence 1 = resources.fandom/pages/Party-System.txt / page.title=Party System, revision 99957
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3698/3698 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 88/88
 ref [1] artifacts.n.player-fleets/artifact.00117.server.fleet.membership.txt | English wiki / Party System / page.title=Party System, revision 99957
 test SharedSkill_should_allow_conversation_when_nearby_member_knows_language
 test SharedSkill_should_remove_trade_bonus_when_lender_leaves_range
