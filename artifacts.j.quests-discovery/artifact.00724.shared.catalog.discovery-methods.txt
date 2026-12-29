@@ -19,7 +19,7 @@ rule Sailing Era choice: a repeat reward requires a new event for that method. M
 rule On a verified port arrival, entry into a bound sea or landmark, catch at a discovery site, sky observation or completed salvage, use the same captain discovery history and report receipt. A port discovery supplies the corresponding discovered port to permit checks.
 rule At a recorded reporting port and recipient credit the recorded report reputation once. Leave unverified money and other reward amounts unset.
 rule For Fishing use the discovery rank selected in 00336 and the recorded point bounds or explicit whole-area catch site. Keep unbound ranges closed.
-rule Return discovery cards in the separate DiscoveryCards list of the inventory response. Keep their owned item IDs in the journal and retain the existing inventory capacity check.
+rule Return discovery cards in the separate DiscoveryCards list of the inventory response. Sailing Era choice (owner 2026-12-29, D88): Discovery cards take no carried slot. Grant them even at full inventory, retain their owned IDs in the journal and use the discovery-card catalog identity for the separate list.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Source index artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.source-index.txt = 445 GVDB discovery rows outside guild quests and maps, by method
 data Directory artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.discovery.english-client.txt = US client discovery table, 3940 records in 4 parts
@@ -32,7 +32,7 @@ data Publication scope = planned
 data Additional regression test = DiscoveryMethods_should_store_the_first_point_fish_and_credit_the_next_real_catch
 data Additional regression test = DiscoveryMethods_should_require_a_real_catch_for_a_whole_sea_fish
 data Additional regression test = DiscoveryMethods_should_decline_a_second_observation_of_the_same_weather_instance
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-discovery.runsettings passed 3406/3406
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
 ref [1] artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.source-index.txt | GVDB offer methods Port/Settlement, Weather/Phenomena, Fishing, Astronomy without map, Shipwreck
 ref [2] artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.discovery.english-client.txt | Discovery (US client / discovery), English block 4, native IDs 1 to 3940
 ref [3] artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.discovery.nojoy.txt | Discovery (Nojoy / discovery), key=id, 3773 records
@@ -58,6 +58,7 @@ test DiscoveryMethods_should_list_owned_cards_separately_when_reading_inventory_
 test DiscoveryMethods_should_record_wreck_when_salvage_finishes
 test DiscoveryMethods_should_supply_port_evidence_when_permit_checks_discoveries
 test DiscoveryMethods_should_report_once_when_captain_returns_to_lisbon_over_hub
+test DiscoveryMethods_should_keep_cards_outside_carried_slots_when_inventory_is_full
 open Which GVDB discovery rows map to which US client discovery IDs? Opened artifacts.j.quests-discovery/artifact.00724.shared.catalog.discovery-methods.discovery.english-client.txt. That file does not state the GVDB row for each id.
 open What were the exceptions to the report reward of experience times 200? Opened resources.jp/wiki/Discovery.txt. That file does not state the exceptions.
 open What bonus experience did a large discovery total add, and at which totals? Opened resources.jp/wiki/Discovery.txt. That file does not state the bonus or the totals.

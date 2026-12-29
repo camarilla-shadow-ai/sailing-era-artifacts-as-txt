@@ -21,22 +21,22 @@ rule Combat in a storming sea ends at once with the current outcome; fishing fai
 rule Each storm damage tick gives 1 adventure experience, 2 with sails set (Sailing Era choice).
 rule A blizzard applies the same rules; with sails set each tick has a 10% chance of a frozen sail that halves sail power until the blizzard ends (Sailing Era choice).
 rule Sailing Era choice (project owner): storms are deadly; wave resistance alone does not reduce storm damage, it only keeps rudder and following at 11 or more.
-rule Storm damage per in-game hour = 4% of maximum hull durability x storm class x 2 with sails set (1 furled) x aide factor; aide factor is 1 without a Windbreak aide and max(0.15, 1 - wave resistance / 30) with one.
+rule Storm damage per in-game hour = 0.4% of maximum hull durability x storm class x 2 with sails set (1 furled) x aide factor; aide factor is 1 without a Windbreak aide and max(0.15, 1 - wave resistance / 30) with one.
 rule Sailing Era choice time-v1: each in-game hour in the damage and crew-loss formulas is one environment hour of 7.5 simulated seconds. One damage step occurs at 7.5 simulated seconds and not at 7.4. A storm of 2 environment days lasts 360 simulated seconds. Retired: counting storm hours on a clock that is not the environment hour.
-rule Crew loss per in-game hour = 2% of crew x storm class x aide factor; each in-game hour a 10% chance of cargo shift (one cargo slot loses 10 to 30%).
+rule Crew loss per in-game hour = 0.2% of crew x storm class x aide factor; each in-game hour a 10% chance of cargo shift (one cargo slot loses 10 to 30%).
 rule A ship sinks in a storm when its hull durability reaches 0; storm sinking follows the ordinary sinking rules.
 rule Galleys keep rowing control in a storm (they can row out) but take storm class 6.
 rule Sailing Era choice: StormDrift adds 0.10 chart units per simulated second downwind, plus the current vector once, while a storm or blizzard is active and wave resistance is below 11. Wave resistance 11 or more keeps the ordinary anchor hold. This magnitude is authored tuning.
 rule The wind push changes ship drift only. Use the seasonal current for wave bearing under 00042.
 rule A storm sinking uses the same recorded wreck and recovery as other voyage losses outside combat.
-rule Sailing Era choice: D50 applies one tenth of the listed hull and crew damage each hour on the live profile. Keep the original profile for the earlier tests. Weather, cargo checks and experience keep their clock.
-data Storm survival (furled, 48-hour storm) = Cargo ship, no aide: 4%/h, sinks after 25 h | Cargo ship, Windbreak aide, WR 25: 0.7%/h, about 33% lost | Battle ship, no aide: 12%/h, sinks after 9 h | Battle ship, Windbreak aide, WR 25: 2%/h, about 96% lost | Galley, no aide: 24%/h, sinks after 5 h | Galley, Windbreak aide, WR 25: 4%/h, sinks after 25 h
+rule Sailing Era choice (owner 2026-12-29, D50 and D82): Use the slower hourly hull and crew damage in every profile. Weather, cargo checks and experience keep their clock.
+data Storm survival (furled, 48 hours) = Cargo no aide 0.4% per hour, 19.2% lost | Cargo with Windbreak WR 25 loses 3.2% | Battle no aide 1.2% per hour, 57.6% lost | Battle with Windbreak WR 25 loses 9.6% | Galley no aide 2.4% per hour, sinks after 42 hours | Galley with Windbreak WR 25 loses 19.2%
 data Evidence 1 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #m9b571e5 storms and blizzards
 data Linked owners = artifacts.f.seas/artifact.00046.server.voyage.sea-weather.txt | artifacts.f.seas/artifact.00042.server.voyage.sea-waves.txt
 data Specification readiness = draft
 data Publication scope = planned
 data Additional regression test = StormResponse_should_keep_frozen_sails_until_the_blizzard_ends_after_rejoining
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3364/3364 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 74/74
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
 ref [1] artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5 storms and blizzards
 ref [2] resources.jp/wiki/Unusual.txt | JP wiki Unusual, snapshot 2026-11-26, rows Storm and Blizzard
 ref [3] resources.fandom/pages/Disasters.txt | EN fandom Disasters, revision 116348 (2021-11-30), section Storms

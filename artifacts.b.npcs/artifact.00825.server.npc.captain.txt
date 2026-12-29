@@ -1,0 +1,27 @@
+title NPC captains as functional players
+status done
+depends server.storage.command-receipt, server.voyage.departure, server.port.arrival, server.trade.market-quote, server.trade.settle-cargo, server.trade.port-investment, shared.catalog.npc-roster
+identity 00825 server.npc.captain
+rule Sailing Era choice (owner 2026-12-29, D92): A functional NPC has an ordinary captain linked to its NPC record, with its own ships, crew, wallet, cargo, skills, standing and place. No account can log in as that captain.
+rule Sailing Era choice: Store a biography with its source, goals, relations to captains and nations, and append-only history per NPC captain. Record committed command outcomes and emitted events once in the transaction, including actions by others affecting it without their private details.
+rule Sailing Era choice: Show the decision maker its own state, memories and local player-visible offers and available actions. Never expose another player's private state or remote market prices.
+rule Sailing Era choice (owner 2026-12-29, D92): A backend decision maker chooses one game action at a time through an interface. No client, hub, login session, prompts or external AI service are needed.
+rule Sailing Era choice: Reuse player services, row locks, costs, limits, refusals and receipts. Buy and sell through market quotes and settlement. Charge investment through the local office and record its value once as NPC development under D91 without personal benefits.
+rule Sailing Era choice: Sail to a port by normal departure, server sea movement and checked docking. Continue without asking for helm orders. Ask again on completion or interruption including storm, battle or wreck.
+rule Sailing Era choice: No automatic enrolment or starting property from the seed. Use an explicit two-port fixture and a scripted decision maker for verification.
+rule Sailing Era choice: Use the shared course checkpoints for an accountless captain, addressed by its captain identity.
+rule Sailing Era choice: Attack an NPC fleet passage visible in the same seas as for a player, through normal engagement checks. Flee by sailing outward under ordinary battle movement until retreat or interruption. No instant exit or player target.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
+test NpcCaptain_should_exclude_account_login_when_linked_to_an_npc
+test NpcCaptain_should_remember_both_directions_once_when_commands_commit_and_replay
+test NpcCaptain_should_offer_only_local_actions_when_reading_a_captain
+test NpcCaptain_should_keep_costs_and_refusals_when_buying_and_investing
+test NpcCaptain_should_trade_sail_and_invest_when_scripted_without_a_session
+test NpcCaptain_should_request_a_new_action_when_a_voyage_is_interrupted
+test NpcCaptainEndToEnd_should_retain_trade_voyage_and_investment_when_server_restarts
+test NpcCaptain_should_save_course_without_an_account_when_at_sea
+test NpcCaptain_should_engage_only_visible_fleets_and_sail_for_the_ring_when_fleeing
+open Which NPCs come first, how many, and with what starting property?
+open When should each captain decide?
+open May NPC captains attack players?
+open What happens when an NPC captain loses its ship?

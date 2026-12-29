@@ -65,7 +65,9 @@ rule Sailing Era choice: Import the leading whole level from each fleet's NPC co
 rule Sailing Era choice: Only victory in an ordinary NPC battle awards battle experience once, in the settlement transaction. Multiply the defeated fleet's level by the stored rate and apply 00136.
 rule Sailing Era choice: Serialize settlement with the captain's day writer so both career awards survive.
 rule Sailing Era choice (2026-12-29, owner D48): Restore live battles and their passage reservations at the last committed step. Do not simulate downtime. The entry seed and accepted inputs reproduce crew, timers, contact locks and pending actions.
-data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 560/560
+rule Sailing Era choice: At startup log and disengage each live battle with a missing entry or failed replay, release its captain and resume its passage with the pause delay. Restore other battles independently.
+rule Sailing Era choice: Append only new orders atomically with each checkpoint. Keep the previous order list readable and replay every committed input once across restarts.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
 ref [1] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, opening fleet and defeat description, accessed 2026-12-22
 ref [2] https://kamurai.fan.coocan.jp/gunjin.htm | JP beginner maritime guide, accessed 2026-12-22, attacking NPC ships after naval training, Engage button and national relations
 ref [3] resources.fandom/pages/Sea-Battle.txt | EN fandom wiki page id=2578 revision=112901 timestamp=2020-10-09T19:15:37Z, line 98, lines 97-108, incapacitation and recovery
@@ -108,6 +110,9 @@ test BattleCore_should_deny_loot_when_both_admirals_sink_together
 test BattleCore_should_continue_when_step_17999_completes
 test BattleCore_should_disengage_when_step_18000_completes
 test BattleCore_should_prefer_defeat_when_final_step_is_lethal
+test BattleCore_should_release_captain_and_passage_when_entry_is_missing
+test BattleCore_should_resume_next_fight_when_first_replay_fails
+test BattleCore_should_append_only_new_orders_when_checkpointing_across_restarts
 test BattleCore_should_restore_random_cursor_and_locks_when_host_restarts
 test BattleCore_should_keep_last_helm_when_controller_disconnects
 test BattleCore_should_restore_all_balances_when_terminal_transaction_fails

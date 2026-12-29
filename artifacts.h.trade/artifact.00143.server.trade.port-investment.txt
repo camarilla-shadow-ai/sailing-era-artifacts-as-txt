@@ -50,6 +50,8 @@ rule Sailing Era choice: where US sources disagree on a gate, the lower gate app
 rule Sailing Era choice (designer, 2026-12-10: fair and player-friendly): city development never decreases, and a good once unlocked for a captain by personal investment or by rank stays unlocked for that captain even if the rank is lost.
 rule Sailing Era choice: a range gate in the sources (for example I-120-150K) uses its lower end.
 rule At Kaffa and Trebizond grant Patriot Award 1500263 every 200,000 ducats. Allow the home clerk exchange of 200 awards for one Original Ship Permit 1500264 under 00338. Replaying either request preserves the original result.
+rule Sailing Era choice (owner 2026-12-29, D91): Credit an NPC or aide fleet contribution once by its event ID, recording source kind, source ID, port state and supplied ducats. Settle previous hours before adding to the same world and port pool as captain deposits.
+rule Sailing Era choice: Development contributions give no captain personal shares, rank, fame, training, reward or unlock and add no national influence. Use the same carry, hourly limit and development cap.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Town__Lisbon.txt / page.title=Town/Lisbon, #q3693fda
 data Evidence 3 = resources.fandom/pages/Special-Shipbuilding.txt / page.title=Special Shipbuilding, revision 120468
@@ -65,7 +67,7 @@ data Title touching this = Minister of History | artifacts.c.titles/artifact.008
 data Title touching this = Railway King | artifacts.c.titles/artifact.00810.shared.catalog.titles.railway-king.txt
 data Title touching this = Sea Passage Pioneer | artifacts.c.titles/artifact.00810.shared.catalog.titles.sea-passage-pioneer.txt
 data Title touching this = Sound Inventor | artifacts.c.titles/artifact.00810.shared.catalog.titles.sound-inventor.txt
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 2713/2713 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/era.l7Se3GKg/eight.runsettings passed 61/61
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
 ref [1] artifacts.b.world/artifact.00018.shared.world.port-position.town-lisbon-source-notes.txt | Japanese wiki / Town/Lisbon / page.title=Town/Lisbon, #q3693fda
 ref [2] https://www.gamecity.ne.jp/dol/sup_app/faqview?aid=611&c=a | Official FAQ 267, effects of town investment
 ref [3] artifacts.h.trade/artifact.00143.server.trade.port-investment.special-shipbuilding-source-notes.txt | English wiki / Special Shipbuilding / page.title=Special Shipbuilding, revision 120468
@@ -130,6 +132,8 @@ test PortInvestment_should_use_existing_native_item_when_reward_name_differs
 test PortInvestment_should_retry_both_contributions_when_captains_race_for_first_deposit
 test PortInvestment_should_restore_capital_investment_when_docked_captain_replays_and_reconnects
 test PortInvestment_should_exchange_200_awards_for_one_permit_when_investment_and_exchange_repeat
+test PortInvestment_should_pool_sourced_ducats_once_when_npc_and_aide_join_a_deposit
+test PortInvestment_should_credit_one_contribution_when_workers_race
 open Which item is the investment ticket NO.1 to NO.16, and the Aide Voyage Record? 65 of 181 rewards match no item file by name; until then the ticket tests use a fixture item.
 open Which Formal Wear and Disguise Level did each port require?
 open How much Sociability proficiency does one investment give?
@@ -138,3 +142,4 @@ open What is the Hosehead I- ladder (60K to 720K): fixed steps in the game's inv
 open Which development gate is right where Hosehead and klankamakazee disagree (12 of 20 pairs, for example Kaffa Iron Ore 18000 or 60000)?
 open What do the WalkerPedia 69 item prefixes mean (6-diamond, c-lumber, cc-lumber, 1c-silver, 1v-silver*)?
 open Does a captain keep a personal unlock when city development falls, and can development fall in the US edition?
+open Which NPCs invest and where, how can a player lead them and how many ducats does an aide fleet add?

@@ -1,5 +1,5 @@
 title Sea weather: climate, storms and blizzards per sea
-status processing
+status done
 depends server.voyage.ship-day, shared.catalog.sea-areas, server.world.seasonal-wind
 identity 00046 server.voyage.sea-weather
 term Weather = the current sky state of a sea area: clear, cloudy, rain, snow, storm or blizzard
@@ -26,7 +26,7 @@ rule A storm that moves on moves only to a neighbour ocean sea.
 rule Sailing Era choice: a fleet with an aide on Navigator duty who has Windbreak is warned 6 in-game hours before a storm starts in its sea or a neighbour sea.
 rule Sailing Era choice time-v1: an in-game day on this owner is one environment day of 180 simulated seconds, and an in-game hour is 7.5 simulated seconds. A storm of 2 in-game days lasts 360 simulated seconds and is still active at 359. The 6 in-game hour warning is 45 simulated seconds. Retired: leaving 2 in-game days unbound beside the voyage clock.
 rule Save shared sky and storm times together so captains see the same event after a host restart.
-rule Sailing Era choice: D53 checks food spoilage once per sea day at 2 percent, 4 percent in hot rain. Record the incident separately from theft. The quantity is unresolved.
+rule Sailing Era choice: D53 checks food spoilage once per sea day at 2 percent, 4 percent in hot rain. Record the incident separately from theft. Sailing Era choice (owner 2026-12-29, D84): One spoilage incident removes 5 percent of the food on board.
 rule Sailing Era choice: D54 selects a random neighbouring ocean sea at the six hour warning boundary for a successful move. End the moving storm if the destination is occupied at arrival. Save the forecast and warn as for a new storm.
 rule Sailing Era choice: D56 gives the weather by sea table priority over the summary. Neither Eastern East Asia nor Chile Sea Basin starts storms.
 data Weather by sea = artifacts.f.seas/artifact.00046.server.voyage.sea-weather.weather-by-sea.txt
@@ -35,6 +35,7 @@ data Linked owners = artifacts.f.sailing/artifact.00233.server.voyage.storm-resp
 data Additional regression test = SeaWeather_should_apply_summer_threshold_in_northwest_pacific_basin
 data Additional regression test = SeaWeather_should_change_sky_every_two_hours_and_use_snow_in_local_winter
 data Additional regression test = SeaWeather_should_check_spoilage_once_per_day_at_two_percent_or_four_in_hot_rain
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
 ref [1] resources.jp/wiki/Unusual.txt | JP wiki Unusual, snapshot 2026-11-26, rows Storm, Blizzard, Food spoils
 ref [2] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, section Seasons & Wind Directions (#e4adfb56)
 ref [3] resources.jp/wiki/Discovery__Weather.txt | JP wiki Discovery/Weather, snapshot 2026-11-26, Discoveries at Sea table
@@ -56,7 +57,7 @@ test SeaWeather_should_change_cloud_to_snow_when_two_hours_pass_in_southern_wint
 test SeaWeather_should_record_spoiled_food_when_hot_rain_hits_the_four_percent_boundary
 test SeaWeather_should_move_a_storm_to_a_random_ocean_neighbour_when_the_warning_is_due
 test SeaWeather_should_end_a_moving_storm_when_its_destination_is_occupied
+test SeaWeather_should_remove_five_percent_of_remaining_food_once_when_spoilage_hits
 open What is the UWO storm frequency of each sea, and does it depend on season? Opened resources.jp/wiki/Unusual.txt. That file does not state a frequency.
 open Which exact seas does UWO treat as blizzard seas beyond the Baltic Sea? Opened resources.jp/wiki/Unusual.txt. That file does not state the list.
 open Does UWO have fog or calm weather states at sea? Opened resources.jp/wiki/Map.txt. That file does not state fog or calm.
-open How many units of food does one successful spoilage check remove?

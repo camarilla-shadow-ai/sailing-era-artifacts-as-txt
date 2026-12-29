@@ -1,5 +1,5 @@
 title Sea waves: wave level, high waves and wave resistance
-status processing
+status done
 depends shared.catalog.sea-areas, server.voyage.sea-speed-up
 identity 00042 server.voyage.sea-waves
 term Sea wave = the wave level of a sea area (KR value 2 to 31)
@@ -25,9 +25,11 @@ rule Sea wave also slows the ship: the wave factor in 00373 uses max(0, sea wave
 rule Wave resistance 11 or more keeps rudder and following in a storm; it does not reduce storm damage unless a Windbreak aide is aboard (00233).
 rule Sailing Era choice: the five seas with no KR value use real-world sea state between their neighbours: Baltic Sea wave 4 current 2; Jutland Peninsula Open Sea wave 6 current 3; Southern Britain Island wave 6 current 4 (English Channel tides); Northern Britain Island wave 10 current 5; Norwegian Sea wave 13 current 8 (Norwegian Current).
 rule Sailing Era choice: D52 checks waves once per completed sea day under way against the seasonal current. High waves start ordinary flooding under 00234. Record the percentage even when the crew loss is fractional.
+rule Sailing Era choice (owner 2026-12-29, D87): Save the fractional part of each beam wave crew loss with that ship. Combine it with the next loss and remove only whole sailors.
 data Wave levels = per sea in artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.resource-index.txt (line Wave)
 data Filled values (Sailing Era) = Baltic Sea 4/2 | Jutland Peninsula, Open Sea 6/3 | Southern Britain Island 6/4 | Northern Britain Island 10/5 | Norwegian Sea 13/8 (wave/current)
 data Linked owners = artifacts.f.sailing/artifact.00456.server.voyage.wave-impact.txt | artifacts.f.sailing/artifact.00233.server.voyage.storm-response.txt | artifacts.e.ships/artifact.00373.server.ship.performance-profile.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
 ref [1] artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.resource-index.txt | per-sea Wave and Sea current lines from resources.general/nojoy/sea.txt
 ref [2] resources.jp/wiki/Status.txt | JP wiki Status, snapshot 2026-11-26, lines Wave Resistance and Wave height
 ref [3] resources.jp/wiki/Unusual.txt | JP wiki Unusual, snapshot 2026-11-26, rows High Waves, Beam Waves, Insomnia, Rudder damage
@@ -45,7 +47,7 @@ test SeaWaves_should_use_filled_wave_4_when_sea_is_baltic_sea
 test SeaWaves_should_remove_the_recorded_crew_loss_when_the_percentage_gives_whole_sailors
 test SeaWaves_should_allow_insomnia_only_when_wave_level_reaches_14
 test SeaWaves_should_apply_one_high_wave_when_a_sea_day_completes
+test SeaWaves_should_carry_partial_sailor_losses_when_beam_waves_hit_again
 open Is a high-sea area in UWO a wave threshold, a fixed list of seas, or something else?
 open UWO hazard rates are unknown; the chance formula is a Sailing Era choice to tune in play tests.
 open Sail damage and leaking in storms belong to step 6 (weather and storms).
-open How should a fractional sailor lost to a beam wave round or carry into later checks?

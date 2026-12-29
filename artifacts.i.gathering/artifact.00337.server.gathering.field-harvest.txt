@@ -1,5 +1,5 @@
 title Field harvest
-status processing
+status done
 depends server.world.landing-site, server.progression.learn-skill
 identity 00337 server.gathering.field-harvest
 term gathering method = Search, Collection, Sea collection, Procurement or Pet area search; each has its own owner and one companion per good
@@ -21,7 +21,7 @@ rule Any method stops before rolling when the inventory or the cargo hold has no
 rule Count activations per captain per real-time day across Search, Collection and Procurement; from activation 601 the gain gives no adventure experience but still trains the skill.
 rule Sailing Era choice: the day counter resets at 00:00 server time.
 rule When Collection, Sea collection or Procurement resolves, pass the action, captain, method and resolved landing site or sea area once to artifacts.i.gathering.pet-search/artifact.00802.server.gathering.pet-search.txt; a stopped action passes nothing.
-rule Sailing Era choice: D72 weights each local reward by (shown rank - required rank + 1) / required rank. Withhold undefined weights.
+rule Sailing Era choice: D72 weights each local reward by (shown rank - required rank + 1) / required rank. Sailing Era choice (owner 2026-12-29, D86): For selection weight only, treat required rank 0 as rank 1. Keep the actual rank for eligibility and yield. Withhold undefined weights.
 rule Sailing Era choice: D73 requires 60 seconds between tries of Search, Collection or Procurement on land or at sea.
 rule Sailing Era choice: D74 grants one item per successful Search.
 rule Sailing Era choice: D76 grants 5 adventure experience for each successful gathering among the first 600 attempts per captain per UTC day through career progression.
@@ -29,6 +29,7 @@ data Quantity steps = margin 0: 1 | margin 1: 2 | margin 4: 3 | margin 6: 4 | ma
 data Daily activation limit = 600 | Search, Collection and Procurement together
 data Field Activities = artifacts.c.skills/artifact.00694.shared.catalog.skills.field-activities-1.txt | artifacts.c.skills/artifact.00694.shared.catalog.skills.field-activities-2.txt
 data Evidence 1 = resources.general/nojoy/field.txt / field.id=11785, gatherable
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
 ref [1] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.field.nojoy[1].txt | Landing sites (Nojoy / field) / field.id=11785, gatherable
 ref [2] resources.jp/wiki/Skill__Collect__Collection.txt | JP wiki Skill/Collect/Collection, snapshot 2026-11-26, section #ia635e9d Overview
 ref [3] resources.jp/wiki/Skill__Collect__Procurement.txt | JP wiki Skill/Collect/Procurement, snapshot 2026-11-26, section #t87508a9 Overview
@@ -55,6 +56,6 @@ test FieldHarvest_should_use_rank_weights_and_one_unit_when_searching
 test FieldHarvest_should_wait_sixty_seconds_when_changing_method_or_site
 test FieldHarvest_should_award_five_adventure_experience_when_gathering_succeeds
 test FieldHarvest_should_give_a_local_find_when_searching_or_procuring_on_shore
+test FieldHarvest_should_use_rank_one_weight_and_keep_the_yield_margin_when_required_rank_is_zero
 open When does the 600 activation day reset in UWO? The JP wiki says "real-time day" without an hour.
 open Does each extra piece roll separately or is the quantity fixed by the step table? The sources give only the maximum.
-open What selection weight applies when required rank is zero for Brine, Rocks, Sand or Common Grass?

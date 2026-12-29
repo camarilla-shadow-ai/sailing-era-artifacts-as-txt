@@ -14,21 +14,21 @@ fact An Ivyro player answer (2015) says hull damage from ice floes in the northe
 rule Sailing Era choice (project owner): every sea of the far north is an ice sea: all seas of ocean groups 20, 21, 22, 23, 25 and 26 at full ice damage, and the Greenland seas (North and South Greenland Sea, Fram Strait, Denmark Basin) at half; the warm Gulf Stream basins (Lofoten, Norway), the Labrador Sea and the Icelandic basin are not ice seas.
 rule Ice damage costs hull durability only, never cargo or crew; protection items against natural disasters do not stop it.
 rule Sailing Era choice (project owner): ice is deadly for trade and battle ships; only expedition (adventure) ships cross ice seas safely.
-rule Ice damage every 10 in-game minutes in an ice sea = 5% of maximum hull durability x ice class x zone factor (1 full, 0.5 Greenland); none in port or anchored at a landing site.
+rule Ice damage every 10 in-game minutes in an ice sea = 0.5% of maximum hull durability x ice class x zone factor (1 full, 0.5 Greenland); none in port or anchored at a landing site.
 rule Charting the sea (00114) halves ice damage for that captain; northern summer halves it again (real-world ice retreat).
 rule Ice Breaker can be installed only on Expedition Ships with a metal hull: iron, steel, national military metal or Sea of Wonders phantom paneling (hull-materials); wooden hulls such as teak or oak cannot carry it; it lowers the ice class from 0.5 to 0.1.
 rule Installing Ice Breaker consumes 2 Iron Plating (FS parts) at a shipyard, like other ship skills.
 rule Changing a hull with Ice Breaker back to wooden paneling disables Ice Breaker until a metal paneling is fitted again.
 rule An Expedition Ship never sinks from ice: its durability stops at 1 and a warning is sent; every other ship sinks at 0.
-rule Sailing Era choice: D50 applies one tenth of the listed hull loss at each interval on the live profile. Carry fractions. Full uncharted winter ice sinks a cargo ship in 250 simulated seconds. Keep the original profile for the earlier tests.
-data Ice survival (uncharted winter, 6 in-game hours = 36 ticks) = Expedition Ship with Ice Breaker 0.5% per tick, 18% lost | Expedition Ship without it 2.5% per tick, 90% lost (charted or summer: 45% or less) | Cargo ship 5% per tick, sinks after 20 ticks (3 h 20 min) | Battle ship 7.5% per tick, sinks after 14 ticks | Galley 10% per tick, sinks after 10 ticks
+rule Sailing Era choice (owner 2026-12-29, D50 and D82): Use the slower ice pace in every profile and direct strike. Carry fractional damage. Uncharted full winter ice sinks a cargo ship in 250 simulated seconds.
+data Ice survival (uncharted winter, 36 ticks) = Expedition with Ice Breaker 0.05% per tick, 1.8% lost | Expedition without it 0.25%, 9% lost | Cargo 0.5%, sinks after 200 ticks | Battle 0.75%, sinks after 134 ticks | Galley 1%, sinks after 100 ticks
 data Ice seas (full) = Arctic Archipelago, Open Sea; Baffin Bay; Baffin Island, Open Sea; Chukchi Sea; East Bering Sea; East Kara Sea; East Siberia Sea; Eastern Barents Sea; Ellesmere Island, Open Sea; Hudson Bay; Hudson Strait; Kamchatka Peninsula Shores; Kotelny Island shores; Laptev Sea; North Norwegian Sea; Point Barrow, Open Sea; Sea of Okhotsk; The Beaufort Sea; West Bering Sea; West Kara Sea; Western Barents Sea; White Sea
 data Ice seas (half, Greenland) = Denmark Basin; Fram Strait; North Greenland Sea; South Greenland Sea
 data Hull materials = artifacts.f.seas/artifact.00135.server.voyage.polar-ice-damage.hull-materials.txt
 data Ice Breaker materials = 2 x Iron Plating = artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.iron-plating.txt
 data Cold = artifacts.f.seas/artifact.00139.server.voyage.polar-cold.txt (crew, food and fuel in ice seas)
 data Linked owners = artifacts.j.quests-charting/artifact.00114.server.chart.survey.txt | artifacts.j.quests-charting/artifact.00726.server.quest.mercator-commission.txt | artifacts.f.seas/artifact.00044.server.world.seasonal-wind.txt
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3364/3364 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 74/74
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
 ref [1] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, section List of Seas, note on damage in northern seas
 ref [2] resources.fandom/pages/Sea-Region-Charting.txt | EN fandom Sea Region Charting, page.id 22715, revision 122865, skill list
 ref [3] resources.uwo-client/english-tables/item.txt | US client items 1510231 to 1510235 and 1500722 (Veil of Virtue to Veil of Seraphim), descriptions

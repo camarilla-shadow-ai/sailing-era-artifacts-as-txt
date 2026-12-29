@@ -1,5 +1,5 @@
 title Procurement
-status processing
+status done
 depends server.gathering.field-harvest
 identity 00801 server.gathering.procurement
 term Ship supply = water, food or repair material carried for the voyage.
@@ -45,6 +45,7 @@ rule A land Procurement action can renew automatically while the shared harvest 
 rule Apply the captain's effective Procurement rank including equipment bonuses to the place rank check.
 rule Sailing Era choice: D72 and D73 use the shared rank weights and minute interval for Procurement.
 rule Sailing Era choice: D75 gives 5 units of ship water per try in rain or snow at sea.
+rule Sailing Era choice (owner 2026-12-29, D85): Each land Procurement try that finds Water, Timber or Food grants 5 units of that supply to the ship, subject to available hold space.
 data Skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.procurement.txt
 data Resource index = artifacts.i.gathering.procurement/artifact.00801.server.gathering.procurement.resource-index.txt
 data Resources = 54 trade goods and 3 ship supplies.
@@ -73,6 +74,7 @@ data Edition scope = EN rank, by-type and landinfo pages can share a source. A r
 data Ivyro list = 412 rows at 111 places; 222 ranked pairs agree with this catalogue and none differ; new pairs are Earthworms at Australia Northwest Coast, Eggs at Central Nile and Rocks at Mayan Lowlands.
 data Player reports = dated comments under the Ivyro lists, 2012-03-10 to 2018-10-04, cited on Place lines as US Ivyro comment with the date and the reporting player's rank.
 data WalkerPedia = tab 35 Landings, 23 American landings, goods without ranks, cited on Place lines by row.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
 ref [1] resources.jp/wiki/Skill__Collect__Procurement.txt | JP wiki Skill/Collect/Procurement, snapshot 2026-11-26, lines 8-85
 ref [2] resources.fandom/pages/Procurement.txt | EN wiki Procurement revision 111172, SkillInfo, Training and Procurement Items by Type
 ref [3] resources.fandom/pages/Procurement-booster.txt | EN wiki Procurement booster revision 99584, Body Equipment, Justaucorps and Admiral Justaucorps
@@ -131,6 +133,7 @@ test Procurement_should_use_the_berries_rank_when_walkerpedia_lists_berries_at_s
 test Procurement_should_allow_stone_when_rank_one_at_amazon_river_upstream
 test Procurement_should_credit_five_water_when_using_the_live_rain_and_snow_terms
 test Procurement_should_fill_the_ship_with_five_water_when_a_captain_uses_the_hub_in_rain
+test Procurement_should_add_five_units_to_the_matching_ship_supply_when_found_on_land
 open Do the Japanese rank 0 rows represent a different skill threshold from the rank 1 rows for Common Grass, Rocks and Sand?
 open Do the lower Korean ranks for Onions at Yellow River Downstream, Onions, Red Beans and Olives at Caucasus, and Rye at West Siberian Plain reflect local exceptions?
 open Which Athens location did the EN by-type table mean for Rocks and Berries?
@@ -151,4 +154,3 @@ open Which dedicated place files correspond to the 15 named fields linked only t
 open Which good does WalkerPedia tab 35 mean by Nuts at four American places?
 open Can Procurement yield Stone at the ten American places where only WalkerPedia lists it?
 open Which update removed Earthworms from Australia Northwest Coast?
-open Which volumes apply to Water, Food and Timber on land?

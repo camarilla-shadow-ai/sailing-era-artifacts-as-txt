@@ -39,6 +39,7 @@ rule Search uses the shared storage check before drawing a find. A full personal
 rule A provisional rank alone does not unlock a find. A port association alone does not establish an excavation point.
 rule Apply documented equipment boosts to the effective Search rank before testing the local minimum.
 rule Sailing Era choice: D72 to D74 use the shared rank weights and minute interval and give one find per Search.
+rule Sailing Era choice (owner 2026-12-29, D81): Equipment found by gathering sells for 10 percent of the normal sale price. Identify the individual piece by its gathering acquisition. Use the matching seller and apply the existing buyback cap before taking the percentage.
 data Resource index artifacts.i.gathering.search/artifact.00798.server.gathering.search.resource-index.txt = 366 Search finds in English name order
 data Japanese wiki = 168 item rows and 168 distinct finds | 117 individually matched Japanese client keys | 51 rows without a resolved client variant | Odysseus and Rameses II have no Japanese place
 data English wiki = SearchTable revision 63788 contains 12 ranked entries for 9 names at 6 places | 156 named landinfo page revisions contain 1208 item entries for 233 names | union 235 names
@@ -54,7 +55,7 @@ data WalkerPedia = tab 35 Landings column G, 19 American landings, finds without
 data Rank resolution = 78 conflicting place ranks resolve by family majority, all on a tie to the lower rank | 303 unranked place pairs take the find's most frequent required rank | 5 pairs of 4 finds (Ducks, Elite's karabela, Jewellery, Longsword) have no rank anywhere and stay withheld.
 data Edition keys = Japanese client keys come from the original item name and table | Korean nojoy IDs use a separate namespace | US UWOIDs identify variants | English wiki numbered name suffixes remain in the source tags
 data Source reading = a blank wiki template rank gives no minimum | a question mark leaves the rank provisional | a struck-through Japanese rank is superseded | empty example templates give no finds
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3364/3364 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 74/74
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
 ref [1] resources.jp/wiki/Skill__Collect__Search.txt | Skill/Collect/Search, 2026-11-26 snapshot, Overview lines 8-17 and tables under Exploration Discoveries
 ref [2] resources.fandom/pages/SearchTable.txt | SearchTable revision 63788, Gulf of Bothnia West Coast, Viking Mail template parameter in original page markup
 ref [3] resources.general/nojoy/field.txt | field.id=11959, gatherable[3] and gatherable[5], method, item, type and rank
@@ -89,6 +90,7 @@ test Search_should_use_the_most_frequent_required_rank_when_adventurers_notes_is
 test Search_should_offer_viking_mail_when_equipment_raises_effective_rank_to_ten
 test Search_should_withhold_find_when_only_a_provisional_rank_is_recorded
 test Search_should_require_site_confirmation_when_only_a_nearby_port_is_recorded
+test Search_should_pay_ten_percent_of_normal_buyback_when_selling_found_equipment
 open Which ordinary item finds award Search proficiency without a discovery?
 open What are the minimum ranks for Ducks, Jewellery, Longsword and Elite's karabela at their listed places?
 open Which exact client variants correspond to the 51 Japanese rows marked with an unknown native ID?
