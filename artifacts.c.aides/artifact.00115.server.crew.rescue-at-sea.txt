@@ -1,12 +1,26 @@
 title Rescue at sea
-status undone
+status done
 depends server.voyage.sailing-leg
 identity 00115 server.crew.rescue-at-sea
 fact A captain must anchor to speak to a distressed vessel. The supply remedy lists ten each of food and water for one letter and one hundred each for two. [1]
 rule Anchor within range and choose an available remedy. For supply relief consume exactly the selected bundle, clear the distress and grant its letter count in one commit. Use rescue owner and encounter ID to reject duplicate relief.
+rule An outstanding raise-sails order prevents anchoring even before the next sailing step.
+rule On crossing between seas roll the reported approximately ten percent once, privately. No roll on undocking or refreshing. Raising sails or entering battle releases the rescue anchor. Recheck owner, anchor, stopped ship, position and remedy at payment.
+rule Sailing Era choice (D106): pick one unresolved survivor from that sea per successful roll, offering the two supply bundles. Resolve each person once per captain across all seas.
+rule Sailing Era choice (D106): use the first navigable survey point or chart cell centre in the reported sea and ship greeting range (32 chart units). Require lowered sails, zero speed through water and no storm or wreck.
 data Evidence 1 = resources.jp/wiki/RescueNPC.txt / page.title=RescueNPC, #b0685f57
+data Evidence 2 = resources.jp/wiki/RescueNPC.txt / #w01c6945 personal crossing roll and sightings [1]
+data Supplemental NUnit case = RescueAtSea_should_roll_once_on_crossing_and_ignore_refreshes
+data Supplemental NUnit case = RescueAtSea_should_require_a_live_anchor_in_range_and_matching_remedy
+data Supplemental NUnit case = RescueAtSea_should_unlock_only_the_rescuers_offer_and_replay_one_payment
+data Supplemental NUnit case = RescueAtSea_should_offer_a_navigable_site_for_every_reported_sea
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~RescueAtSea_|Name~HireAide_|Name~CrewRoster_|FullyQualifiedName~SeaWorldTests|Name~SailingLeg_|Name~RaiseAndTow_|Name~Follow_|Name~Departure_' passed 48/48
+data Test result = 2026-12-29 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings --filter 'Name~RescueAtSea_|Name~HireAide_|Name~AideExperience_' passed 3/3
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3871/3871 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 97/97
 ref [1] artifacts.c.aides/artifact.00352.server.crew.rescue-benefit.rescuenpc-source-notes.txt | Japanese wiki / RescueNPC / page.title=RescueNPC, #b0685f57
 test RescueAtSea_should_grant_one_letter_when_ten_of_each_are_given
 test RescueAtSea_should_grant_two_letters_when_hundred_of_each_are_given
 test RescueAtSea_should_preserve_supplies_when_ship_is_moving
 test RescueAtSea_should_refuse_bundle_when_water_is_short
+test RescueAtSea_should_grant_letters_once_when_relief_commands_race
+test RescueAtSea_should_refuse_anchor_when_raise_sails_is_pending

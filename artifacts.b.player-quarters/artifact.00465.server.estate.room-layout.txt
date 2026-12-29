@@ -1,15 +1,29 @@
 title Room layout
-status undone
+status done
 depends server.estate.quarters, server.estate.pet-care, server.estate.visit-quarters, server.estate.station-aide
 identity 00465 server.estate.room-layout
 fact Objects and aides have adjustable positions and facing. The steward and installed room fittings are fixed. [1] [2]
 rule Store room-local position and horizontal facing per placed furnishing, mannequin, ornament, pet or standby aide. Permit owner preview, cancel, confirm and reset. On confirmation validate room bounds and keep the entrance usable. Bank reset restores the default positions. The steward and built-in fittings stay fixed.
 rule Replicate each committed transform to occupants and restore it on reentry. Rotating an aide changes the displayed facing and preserves standby duties. An aide has no mannequin pose selector.
+rule Sailing Era choice (D106): Map dormitory to first base room 3088 and Basic to second 3089. Use local X and Z offsets from the floor minimum. Round floor bounds inward to 1200 by 1500 and 1300 by 1800. Inset 100 scene units and reserve 300 at the entrance wall, west in 3088 and east in 3089. [4] [5]
+rule Sailing Era choice (D106): Place the fixed steward by the entrance, furniture in slot order along the upper wall, aides on the left and pets on the right. Default facing is zero degrees. Store angles modulo 360. Only current occupants can see saved layouts. A stale preview cannot overwrite a newer edit.
 data Evidence 1 = resources.jp/wiki/Apartment.txt / page.title=Apartment, #ed912d96
+data Floor records = resources.uwo-extracted/areas/3088/objects.tsv and 3089/objects.tsv row 0; wall details in rows 12 and 16 respectively.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~RoomLayout_|Name~StewardService_|Name~StationAide_|Name~HouseholdStorage_|FullyQualifiedName~Quarters|FullyQualifiedName~Tavern|FullyQualifiedName~NpcType|Name~CrewRoster_|Name~HireAide_|Name~PetSearch_|Name~EstateInventory_|FullyQualifiedName~SceneArea' passed 127/127
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3871/3871 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 97/97
 ref [1] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / page.title=Apartment, #ed912d96
 ref [2] https://www.gamecity.ne.jp/dol/cruzdelsur/ottoman3.htm | Chapter 5, adjustable residence layout
 ref [3] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | layout editor and bank reset, figure 10
+ref [4] artifacts.o.art/artifact.00472.client.art.quarters-interiors.quarters-scene-geometry.source-notes[1].txt | Quarters 3088 object bounds
+ref [5] artifacts.o.art/artifact.00472.client.art.quarters-interiors.quarters-scene-geometry.source-notes[2].txt | Quarters 3089 object bounds
 test RoomLayout_should_restore_position_and_facing_when_owner_reenters
 test RoomLayout_should_preserve_layout_when_visitor_moves_aide
 test RoomLayout_should_restore_defaults_when_owner_resets_at_bank
 test RoomLayout_should_refuse_move_when_target_is_fixed_steward
+test RoomLayout_should_preserve_duties_when_turning_resident
+test RoomLayout_should_preserve_room_when_preview_is_cancelled
+test RoomLayout_should_refuse_move_when_position_blocks_the_entrance_or_leaves_room
+test RoomLayout_should_keep_built_in_fitting_fixed_when_owner_moves_it
+test RoomLayout_should_hide_room_when_visit_has_ended
+test RoomLayout_should_keep_new_position_when_old_revision_arrives
+test RoomLayout_should_send_pet_and_display_changes_only_to_current_occupants_when_confirmed

@@ -1,5 +1,5 @@
 title Aides and specialties
-status undone
+status done
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00308 shared.catalog.crew-roster
 fact The US English client aide_post table contains 6 records. [1]
@@ -13,6 +13,10 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Only an assigned qu
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use rank ceil(trait / 10) capped at ten and reduce ordinary damage by 5 percent per rank or critical damage by 3 percent per rank once.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Test learned Obstruction once per hostile melee item at 20 percent before effect but after cost, then route eligible Seize Cargo events to 00494.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Keep the demo without aides by default and reject unreviewed enhancement, reinforcement and aide fleet actions.
+rule Sailing Era choice (D106): Publish all 126 Nojoy aides under 00116 using native job, skill, hiring city and rescue keys. Match English names by skill level triples and port, then Japanese role, gender and city. The two Vincents have different skills and ports.
+rule Sailing Era choice (D106): The Japanese rescue tables separate 15 recruitable aides from 17 other survivors. Combine confirmed seas by person. The latter give relief rewards only. Keep Adela listed in the catalog but closed without the required endorsement. [11][12][13]
+rule Sailing Era choice (D106): Use the complete Nojoy level and post requirements where translated guides disagree. The Japanese skill table identifies Byron's defence as fracturing, consistent with the other three gunners. Activate skills only at all three required levels and the required duty and trait, with no duty restriction for languages without a trait. [14][15]
+rule Sailing Era choice (D106): Match Evasion for shot defence activation, 20 vigor before adjustments, one sustained slot, one second action delay and 60 plus 10 seconds per rank. Round remaining damage down. A captain orders their own lieutenant by contract and skill. Only hostile effects trigger Obstruction.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = aide_post.jsonl / English block 4, aide_post, all rows, native key at array offset 0, 6 records, native IDs 0 to 5
 data Evidence 2 = rescue_npc.jsonl / English block 4, rescue_npc, all rows, native key at array offset 0, 32 records, native IDs 1 to 32
@@ -95,6 +99,10 @@ data Remaining source fields, in order = 6  |  32
 data End = Rescue npc (US client / rescue_npc)
 data Part artifacts.c.aides/artifact.00308.shared.catalog.crew-roster.aide.nojoy.txt = Aides (Nojoy / aide)  |  126 records  |  14488 Vincent, please through 3227697 Donnie, you know what?
 data Resource index artifacts.c.aides/artifact.00308.shared.catalog.crew-roster.resource-index.txt = 126 named files in alphabetical order
+data Roster review = Fiore is a priest as in Nojoy and the Japanese guide. Vallerie's Marseilles means Marseille. All 126 hiring locations resolve by port ID. Luciana, Leicha and Deni use provisional Japanese names.
+data Part artifacts.c.aides/artifact.00308.shared.catalog.crew-roster.reviewed-links.txt = Nojoy aide and skill identities, Japanese and English sea reports [18][5][11][12][14][15][16][17]
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'FullyQualifiedName~CrewRosterTests|FullyQualifiedName~AideHiringTests|FullyQualifiedName~AideTraitsTests|FullyQualifiedName~AideExperienceTests|FullyQualifiedName~StartTests|FullyQualifiedName~BattleAideTests|FullyQualifiedName~BattleServiceTests|FullyQualifiedName~MeleeTests|FullyQualifiedName~SecondaryShotTests|Name~NavalVolley_|Name~AideAmbush_|Name~Windbreak_|Name~LanguageAccess_|Name~ProfessionSkills_|Name~CrewRoster_' passed 454/454
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3871/3871 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 97/97
 ref [1] artifacts.c.aides/artifact.00308.shared.catalog.crew-roster.txt | Aide post (US client / aide_post) / English block 4, aide_post, all rows, native key at array offset 0, 6 records, native IDs 0 to 5
 ref [2] artifacts.c.aides/artifact.00308.shared.catalog.crew-roster.txt | Rescue npc (US client / rescue_npc) / English block 4, rescue_npc, all rows, native key at array offset 0, 32 records, native IDs 1 to 32
 ref [3] artifacts.c.aides/artifact.00308.shared.catalog.crew-roster.thank-you-letter.txt | Thank you letter (US client / thank_you_letter) / English block 4, thank_you_letter, all rows, native key at array offset 0, 7 records, native IDs 1 to 7
@@ -105,6 +113,14 @@ ref [7] resources.uwo-client/english-tables/skill.txt | UWO English client table
 ref [8] resources.uwo-client/english-tables/aide_post.txt | UWO English client table aide_post (text/4), line 10, Lieutenant post 4
 ref [9] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, Cannon Fight defensive effects, Shot Defense at Lieutenant trait above 90, accessed 2026-12-22
 ref [10] resources.walkerpedia/sheet.66.formulas.txt | US community workbook 2026-12-07, WalkerPedia workbook, tab 66 of 76: Formulas, line 21, rows 20-21 and 43, conflicting defence estimates
+ref [11] resources.jp/wiki/RescueNPC__Adjutant.txt | Japanese wiki 2026-11-26, both recruitment tables, towns and sea areas
+ref [12] resources.jp/wiki/RescueNPC__table.txt | Japanese wiki 2026-11-26, other survivors and sea areas
+ref [13] resources.jp/wiki/Adjutant-0b378b08ed.txt | Japanese wiki 2026-11-26, Adela, location, required endorsement and skills
+ref [14] resources.jp/wiki/Adjutant__Soldier.txt | Japanese wiki 2026-11-26, Luciana, Leicha, Deni and Byron, duties and shells
+ref [15] resources.jp/wiki/Adjutant-17ae89ee89.txt | Japanese wiki 2026-11-26, Byron, fracturing defence 4/8/20, lieutenant 70
+ref [16] resources.jp/wiki/Adjutant__Adventure.txt | Japanese wiki 2026-11-26, Fiole and Isaac, occupations and towns
+ref [17] resources.jp/wiki/Adjutant__Merchant.txt | Japanese wiki 2026-11-26, Miyo in Sakai and Adela in London
+ref [18] resources.fandom/pages/Rescue-NPCs.txt | English wiki revision 123176, additional rescue sightings in the Aides section
 test CrewRoster_should_withhold_location_when_rescue_record_contains_only_identity
 test BattleAide_should_ignore_defence_when_lieutenant_post_is_vacant
 test BattleAide_should_ignore_normal_defence_when_shell_is_double
@@ -115,4 +131,8 @@ test BattleAide_should_retain_seventy_percent_when_matching_rank_ten_critical
 test BattleAide_should_cancel_item_effect_when_obstruction_roll_is_2000
 test BattleAide_should_retain_item_effect_when_obstruction_roll_is_2001
 test BattleAide_should_withhold_aide_orders_when_demo_has_no_aide
+test CrewRoster_should_offer_every_ordinary_aide_once_when_visiting_all_hiring_ports
+test CrewRoster_should_require_personal_relief_when_fifteen_aides_share_the_rescue_catalog
+test CrewRoster_should_apply_only_qualified_skills_when_duty_levels_and_trait_match
+test BattleAide_should_spend_vigor_and_expire_when_captain_orders_learned_defence
 open What are the actual aide rank intervals, activation costs, durations, Obstruction odds and enhancement values for these posts?

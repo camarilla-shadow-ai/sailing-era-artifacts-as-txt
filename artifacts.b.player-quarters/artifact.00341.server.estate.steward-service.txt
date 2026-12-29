@@ -1,17 +1,30 @@
 title Steward service
-status undone
+status done
 depends server.estate.quarters
 identity 00341 server.estate.steward-service
 fact The quarters guide includes stationing a steward in the residence. [1]
 fact The Japanese guide lists a fee of 30000 ducats to change stewards. Home food and drink orders restore vigor. [2] [3]
 rule Choose an unlocked steward and assign that character to the captain's residence. Return its authored household service menu only to permitted visitors. Replacing a steward retains stored items and furniture.
 rule Only the owner can change the steward. Charge the replacement fee once. Serve the assigned steward menu in the residence and charge the owner zero for a home meal.
+rule At acquisition assign the old steward. Offer the three initial attendants from the Apartment table. The second steward inherits the British Isles menu of the preceding row, and the maid shares the initial unlock. All quest unlocks remain closed. [2] [4]
+rule Sailing Era choice (D106): Use the existing regional tavern entries with their matching vigor cap and food plus drink bonus. The replacement cost is carried cash, once per actual change. A permitted guest can view the assigned menu and leave. Only the owner can order the free meal or choose staff.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 30
 data Evidence 2 = resources.jp/wiki/Apartment.txt / page.title=Apartment, #butler
+data Initial household menus = old steward Lisbon 2, second steward London 6, maid St. Petersburg 195. Charge 30000 ducats to change the assigned attendant. [2]
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~StewardService_|Name~StationAide_|Name~HouseholdStorage_|FullyQualifiedName~Quarters|FullyQualifiedName~Tavern|FullyQualifiedName~NpcType|Name~CrewRoster_|Name~HireAide_' passed 81/81
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3871/3871 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 97/97
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 30
 ref [2] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / page.title=Apartment, #butler
 ref [3] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | inside the apartment, orders and steward changes
+ref [4] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / Butler table, source rows with inherited cells, lines 92-101
 test StewardService_should_replace_attendant_when_new_steward_is_assigned
 test StewardService_should_preserve_storage_when_attendant_changes
 test StewardService_should_refuse_change_when_visitor_requests_it
 test StewardService_should_restore_vigor_without_charge_when_owner_orders_home_meal
+test StewardService_should_keep_wallet_when_assignment_retries
+test StewardService_should_preserve_attendant_when_replacement_fee_is_missing
+test StewardService_should_hide_service_when_viewer_has_no_active_visit
+test StewardService_should_refuse_locked_character_when_changing_staff
+test StewardService_should_refuse_old_menu_when_steward_changes
+test StewardService_should_use_regional_pair_bonus_when_dining_at_home
+test StewardService_should_keep_owner_actions_private_when_guest_reads_menu

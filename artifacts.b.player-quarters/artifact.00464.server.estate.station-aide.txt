@@ -1,11 +1,15 @@
 title Station aide
-status undone
+status done
 depends server.crew.hire-aide, server.crew.home-production, server.crew.national-service, server.estate.steward-service, server.social.aide-bazaar, server.estate.redesign, server.estate.visit-quarters
 identity 00464 server.estate.station-aide
 fact The steward can station an aide when several aides are employed. A Japanese update ejects visitors on aide reassignment. [1] [2] [3]
 rule At the steward, let the owner exchange a traveling aide with an available standby aide within the home and traveling limits. Keep at least one traveling aide. Send the actual named standby aide to the household roster. Talk to that aide for production or service. A busy aide must finish or relinquish an incompatible duty before reassignment.
 rule For the Japanese October 2025 behavior, a confirmed change of standby assignment sends all guests to the guard and publishes the new roster. An unchanged selection or a cancelled exchange leaves everyone in place.
+rule Sailing Era choice (D106): Use the steward at the home capital with the two travelling positions and the plan's standby limit. Clear the ship post when stationing. On return restore unconditional skills and leave the post vacant for the owner. End active guest visits at the guard in both profiles. A new revision of the named roster is available only after a real change.
+rule Keep assigned captains, bazaar attendants and aides with active production orders in place. Reject stale selections and contracts from another owner.
 data Evidence 1 = resources.jp/wiki/Apartment.txt / page.title=Apartment, #q806394e
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'FullyQualifiedName~Aide|Name~CrewRoster_|Name~Windbreak_|Name~LanguageAccess_|Name~Correspondence|FullyQualifiedName~Loadout|FullyQualifiedName~Equipment|Name~ProductionPrice_|FullyQualifiedName~BattleServiceTests|FullyQualifiedName~Quarters|Name~HouseholdStorage_|Name~Standby' passed 413/413
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3871/3871 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 97/97
 ref [1] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / page.title=Apartment, #q806394e
 ref [2] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | inside the apartment, aide deployment, figure 06
 ref [3] https://www.gamecity.ne.jp/dol/news_cms/update/3623.html | October 2025, functional changes to standby aide deployment
@@ -13,3 +17,11 @@ test StationAide_should_spawn_named_aide_when_owner_commits_exchange
 test StationAide_should_refuse_standby_when_only_one_aide_is_employed
 test StationAide_should_release_guest_slots_when_standby_assignment_changes
 test StationAide_should_preserve_visitors_when_exchange_is_cancelled
+test StationAide_should_keep_guests_when_selection_is_unchanged
+test StationAide_should_clear_ship_duty_and_restore_free_skills_when_returning_to_sea
+test StationAide_should_protect_busy_contracts_when_swapping
+test StationAide_should_keep_limits_when_selecting_a_third_traveller
+test StationAide_should_preserve_the_roster_when_another_captains_contract_is_selected
+test StationAide_should_allow_third_hire_when_experienced_aide_stays_home
+test StationAide_should_refuse_old_revision_when_an_exchange_already_committed
+test StationAide_should_refuse_access_when_owner_is_away

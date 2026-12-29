@@ -5,11 +5,17 @@ identity 00342 server.company.shop-consignment
 fact The Japanese company guide lists a company shop. [1]
 rule Escrow a member's goods at the asking price. Buyer confirmation transfers stock and pays the seller net of the displayed fee atomically. Concurrent buyers cannot buy the same last unit. Cancellation returns the unsold balance only.
 rule Sailing Era choice (D106): Escrow a whole clean trade cargo lot at the company base. Allow partial purchases there. Charge the guide's 5% commission on confirmed value at settlement as the owner rule specifies. Round down to whole ducats. Require the exact buyer, row version, quantity, price and fee. Reload unsold units at their proportional original cost.
+rule Refuse non-tradable goods before escrow. Omit restricted stock from offers and quotes and recheck on purchase. The seller can still cancel and recover their cargo.
 data Additional regression = ShopConsignment_should_return_only_unsold_goods_on_cancellation
 data Evidence 1 = resources.jp/wiki/Company.txt / page.title=Company, #qfa0dd9a
 data Title touching this = Superior Company Membership | artifacts.c.titles/artifact.00810.shared.catalog.titles.superior-company-membership.txt
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3698/3698 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 88/88
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~CaptainTrade_|Name~ShopConsignment_|Name~AideBazaar_|Name~YardImprovement_|FullyQualifiedName~ImprovementTests|Name~RecipeBook_|Name~HireAide_|Name~AideExperience_' passed 72/72
+data Test result = 2026-12-29 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings --filter 'Name~CaptainTrade_|Name~ShopConsignment_|Name~Check_providers_' passed 5/5
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3871/3871 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 97/97
 ref [1] artifacts.n.companies/artifact.00176.server.company.delivery-competition.company-source-notes.txt | Japanese wiki / Company / page.title=Company, #qfa0dd9a
 test ShopConsignment_should_pay_seller_when_goods_are_purchased
 test ShopConsignment_should_settle_once_when_two_buyers_request_last_unit
 test ShopConsignment_should_pay_once_when_postgres_buyers_race
+test ShopConsignment_should_keep_cargo_when_non_tradable_goods_are_listed
+test ShopConsignment_should_allow_only_return_when_a_listed_good_becomes_non_tradable

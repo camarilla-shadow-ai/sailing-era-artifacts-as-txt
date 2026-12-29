@@ -1,15 +1,22 @@
 title Household storage
-status undone
+status done
 depends server.estate.quarters, server.estate.redesign
 identity 00469 server.estate.household-storage
 fact Housing storage has five inventory categories. The bank excludes trade goods. Moving goods entirely inside base capacity avoids furniture wear. [1] [2] [3]
 rule Maintain equipment, ship parts, consumables, documents and trade goods as separate stores. Resolve limits by plan and furnishing and use base slots before furniture overflow. The owner can transfer goods at home and use the bank for eligible non-trade categories. Apply the bank fee before transfer.
 rule For an occupied furniture extension, apply one durability charge for a single combined store/withdraw operation in that category. Retain access to deposited items when furniture wears out and block new deposits beyond available capacity.
 rule Start ordinary furniture at durability 100 and restore five per master repair tool up to that cap. Validate the selected owned piece and debit one tool per successful repair.
+rule Home transfers at the capital are free. Limit consumables and trade goods to 999 units per identity in each store. Reserve the first available slot for each incoming lot. A swap frees the outgoing slot only on full withdrawal. Keep quantity, source and total purchase cost across splits. Never move equipped, pledged or displayed goods. Check free inventory or ship space before withdrawal. [1]
+rule Sailing Era choice (D106): Charge carried funds once per bank operation. Use 1000 ducats at the capital plus one ducat per started chart unit between ports by shortest wrapped chart distance. Refuse an unpriced route. Match the reported increase with distance where no rate was published. [1]
+rule Sailing Era choice (D106): Assign inventory category Others to documents, following the recipe book catalog. Match the other categories directly. Trade goods use the active ship. Only installed household furnishings can be repaired at home, up to their recorded maximum.
+rule Preserve occupied slot numbers after withdrawals. Refuse removal or replacement that would leave an occupied slot above the new limit.
 data Evidence 1 = resources.jp/wiki/Apartment.txt / page.title=Apartment, #e20649ab
 data Evidence 2 = resources.jp/wiki/Apartment.txt / page.title=Apartment, #h6679054
 data Evidence 3 = resources.fandom/pages/Quarters.txt / page.title=Quarters, revision 123165
 data Evidence 4 = resources.fandom/pages/Furniture.txt / page.title=Furniture, revision 123084
+data Household repair = Master's Repair Tools 1500038, 5 points per tool, 100 ordinary maximum. [2]
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'FullyQualifiedName~Quarters|FullyQualifiedName~SkillBook|FullyQualifiedName~Alchemy|FullyQualifiedName~Experiment|FullyQualifiedName~Transmutation|FullyQualifiedName~BankTransfer|FullyQualifiedName~CourtRank|Name~HireAide_|FullyQualifiedName~Vault|FullyQualifiedName~Furniture|Name~EstateInventory_|Name~PetSearch_|Name~LocalizedRecord_|Name~HouseholdStorage_|FullyQualifiedName~InventoryTests|FullyQualifiedName~CargoLot' passed 231/231
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3871/3871 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 97/97
 ref [1] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / page.title=Apartment, #e20649ab
 ref [2] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / page.title=Apartment, #h6679054
 ref [3] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.quarters-source-notes.txt | English wiki / Quarters / page.title=Quarters, revision 123165
@@ -18,3 +25,14 @@ test HouseholdStorage_should_refuse_trade_goods_when_accessed_from_bank
 test HouseholdStorage_should_preserve_durability_when_transfer_uses_only_base_capacity
 test HouseholdStorage_should_charge_one_use_when_swapping_in_extended_slot
 test HouseholdStorage_should_restore_five_durability_when_owner_uses_one_repair_tool
+test HouseholdStorage_should_refuse_overflow_and_allow_withdrawal_when_furniture_breaks
+test HouseholdStorage_should_charge_once_by_distance_when_bank_transfer_retries
+test HouseholdStorage_should_leave_items_in_place_when_bank_fee_is_unaffordable
+test HouseholdStorage_should_keep_cost_and_quantities_when_moving_partial_cargo
+test HouseholdStorage_should_refuse_excess_when_consumable_total_would_exceed_999
+test HouseholdStorage_should_refuse_another_captains_item_when_depositing
+test HouseholdStorage_should_cap_repairs_when_furniture_has_two_points_missing
+test HouseholdStorage_should_keep_tool_when_piece_is_already_repaired
+test HouseholdStorage_should_preserve_item_cost_when_splitting_a_consumable_deposit
+test HouseholdStorage_should_refuse_withdrawal_when_inventory_is_full
+test HouseholdStorage_should_preserve_extension_when_only_high_slot_remains_occupied

@@ -3,14 +3,33 @@ status done
 depends server.session.authority, server.storage.unit-of-work, server.storage.command-receipt
 identity 00828 server.social.captain-trade
 fact The English client labels commands 64 and 150 Exchange and Cancel Exchange. [1]
+fact Twenty ship components carry Ivyro restrictions. The English wiki also marks North American Teak and Rosewood Paneling and individual consumables. Only starter copies of the special shipbuilding permit are described as restricted. [2][3][4][5][6]
+fact The Japanese guide prohibits transfer of ship exchange tickets and names bonus items. Three short permits in Value Storage Pack carry the restriction in the US item text. Ivyro marks Crystal of Blessing. [7][8][9][10]
 rule Require separate explicit confirmations by the two captains on the same final offer. Creating or revising an offer never confirms it. Each change replaces the revision and clears both confirmations. Only participants see or act on their trade. Each offers only their own property.
 rule Recheck both sides under ordered captain locks. Reject wrong or closed revisions, duplicate consents, changed goods and lack of space. Store the exact request result so retries cannot move stock twice. Cancellation and settlement exclude each other.
 rule Move actual property in one transaction on second confirmation. Preserve stack identity, condition, cost, acquisition and origin. Mark custody PlayerTrade. A transferred fish gives its recipient no new acquisition, catch, experience or album progress.
 rule Sailing Era choice (D106): Require two different online players docked in the same port at proposal, revision and confirmation. Keep one open trade per pair for 30 seconds from proposal, using the fleet invitation lifetime as a model. Either party may cancel before settlement, even after leaving port.
 rule Sailing Era choice (D106): Each party can offer one whole carried stack or free active ship cargo lot. Allow a gift, never an empty exchange. No currency, fee or reward. Exclude equipped, stored, displayed, discovery, treasure, expired, listed and seized property. Calculate capacity after outgoing stock.
+rule Refuse source-marked non-tradable inventory and cargo when proposing, revising or confirming a direct exchange. Preserve restrictions on ship components. Match native identity, never a substring of an item name. Apply restrictions only to published objects.
+rule Sailing Era choice (D106): retain the common Ivyro permit 1510016 as tradable and bind starter copy 1510167. Apply undifferentiated pendant and charm restrictions to both same-effect client copies. Keep origin-only restrictions off ordinary purchase orders and unrelated festival equipment.
 data Related acceptance = 00692 lines 7-11, independent Fishing Beginner acquisition
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3747/3747 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 95/95
+data Trade source links = resources.tools/non-tradable.export.py maps the item names and codes in Seed/inventory-sources.tsv by exact identity. Unobtainable Astro Ticket has no matching client name. Do not mark the outer Value Storage Pack or random reward tickets by their contents.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~CaptainTrade_|Name~ShopConsignment_|Name~AideBazaar_|Name~YardImprovement_|FullyQualifiedName~ImprovementTests|Name~RecipeBook_|Name~HireAide_|Name~AideExperience_' passed 72/72
+data Test result = 2026-12-29 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings --filter 'Name~CaptainTrade_|Name~ShopConsignment_|Name~Check_providers_' passed 5/5
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3871/3871 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 97/97
 ref [1] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | English client commands 64 and 150
+ref [2] artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.txt | US Ivyro list 85000050
+ref [3] resources.fandom/pages/North-American-Teak-Paneling.txt | addnfo
+ref [4] resources.fandom/pages/North-American-Rosewood-Paneling.txt | addnfo
+ref [5] resources.fandom/pages/Mysterious-Spices.txt | addnfo, explicit Untradeable and corresponding consumable addnfo entries
+ref [6] resources.fandom/pages/Special-Shipbuilding-Improvement-Permit.txt | starter pack and regular SSIPs
+ref [7] resources.jp/wiki/Privilege__Coin.txt | Ship Exchange Tickets, 2020/05/25
+ref [8] resources.jp/wiki/Privilege__Past.txt | Thunder and Sea God charms
+ref [9] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.value-storage-pack.txt | English description
+ref [10] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=01500946.txt | Non-Tradable Item
+ref [11] resources.jp/wiki/Privilege__Coin__2019.txt | Feather Broom, Temporary Tax Exemption Licence, Map Creation Brochure
+ref [12] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=70002764.txt | Thunder and Flame King charms
 test CaptainTrade_should_move_fish_without_credit_when_both_confirm_a_gift
 test CaptainTrade_should_clear_consent_and_swap_once_when_recipient_adds_an_item
 test CaptainTrade_should_refuse_outsiders_and_invalid_stock_when_proposing_or_editing
@@ -20,4 +39,7 @@ test CaptainTrade_should_reject_stale_consent_when_cancelled_expired_or_apart
 test CaptainTrade_should_commit_once_when_duplicate_final_requests_race
 test CaptainTrade_should_move_a_real_catch_when_two_players_confirm_over_the_hub
 test CaptainTrade_should_move_only_one_lot_when_two_recipients_confirm_competing_offers
+test CaptainTrade_should_block_restricted_parts_and_consumables_when_published_from_source
+test CaptainTrade_should_keep_stock_when_cargo_or_counteroffer_is_non_tradable
+test CaptainTrade_should_recheck_both_definitions_when_a_restriction_changes_before_confirmation
 open What exchange limits, timeout and location were used by the original server?

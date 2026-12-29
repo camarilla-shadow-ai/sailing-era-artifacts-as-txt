@@ -1,5 +1,5 @@
 title Buying player quarters
-status undone
+status done
 depends server.bank.transfer-funds
 identity 00195 server.estate.quarters
 fact The client guide offers quarters at a bank and lists storage, furniture, a steward and production among their uses. [1]
@@ -12,10 +12,17 @@ rule Use the home-capital purchase profile. Carry stored goods across a dormitor
 rule Enable Set Furniture from the bank or home at rank two. Equip one appropriate piece per storage or skill-book category. Project replacement preserves stored contents, requires sufficient new capacity and consumes the installed piece on a successful replacement.
 rule Use the English rank-one purchase gates and five-category capacity table for this profile. Preserve the later Japanese storage figures and different court-rank entry as a separately labeled profile. For the documented beginner-school profile grant the dormitory on first graduation if the captain has no home. Carry its stored items into the purchased residence.
 rule On defection move the residence with every installed piece, stored item and customization to the new nation's capital at no cost; the old capital keeps no copy.
+rule Sailing Era choice (D106): Pay the residence price from carried ducats at the home bank, matching other purchases there. Never combine a deposit and a purse. Use the five English rank-zero and rank-one categories. Keep the Japanese rank-one variant outside the purchase menu.
+rule Sailing Era choice (D106): Separate installed pieces from carried and stored goods. Reserve one slot per category, including workstations in their storage category, and a separate slot for skill books. Store one piece per slot, with the recorded alchemy durability or the household default of 100. On replacement or removal destroy the old piece only after checking occupied storage and skill books.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 30
 data Evidence 2 = resources.fandom/pages/Quarters.txt / page.title=Quarters, revision 123165
 data Evidence 3 = resources.fandom/pages/Furniture.txt / page.title=Furniture, revision 123084
 data Evidence 5 = resources.jp/wiki/Apartment__class.txt / page.title=Apartment/class, #c7e85ac2
+data Dormitory = rank 0, one per category, five visitors. Purchased Basic = rank 1, two per category, one standby aide, mannequin and ornament, five visitors. The separate Japanese rank-one plan has seven per category. [2][5]
+data Furniture = 2303000 Double Door Bookcase adds one document slot. Skill Bookshelf 2306001 to 2306005 grants one through five book slots. Kilns, lab benches and transmutation equipment use the reviewed production item keys. [3][8]
+data Bookshelf = 2303110 adds two document slots. [9]
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'FullyQualifiedName~Quarters|FullyQualifiedName~SkillBook|FullyQualifiedName~Alchemy|FullyQualifiedName~Experiment|FullyQualifiedName~Transmutation|FullyQualifiedName~BankTransfer|FullyQualifiedName~CourtRank|Name~HireAide_|FullyQualifiedName~Vault|FullyQualifiedName~Furniture' passed 164/164
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3871/3871 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 97/97
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 30
 ref [2] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.quarters-source-notes.txt | English wiki / Quarters / page.title=Quarters, revision 123165
 ref [3] artifacts.o.art/artifact.00473.client.art.quarters-furnishings.furniture-source-notes.txt | English wiki / Furniture / page.title=Furniture, revision 123084
@@ -23,6 +30,8 @@ ref [4] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | buying quar
 ref [5] artifacts.b.player-quarters/artifact.00462.server.estate.redesign.apartment-class-source-notes.txt | Japanese wiki / Apartment/class / page.title=Apartment/class, #c7e85ac2
 ref [6] resources.jp/wiki/Government.txt | JP wiki Government, snapshot 2026-11-26, section #we2c5b00
 ref [7] resources.jp/wiki/Apartment.txt | JP wiki Apartment, snapshot 2026-11-26, section #r0dd26ed
+ref [8] resources.fandom/pages/Double-Door-Bookcase.txt | English furniture item page, Documents +1
+ref [9] resources.fandom/pages/Bookshelf.txt | English furniture item page, Documents +2
 test Quarters_should_unlock_workstation_when_matching_furniture_is_installed
 test Quarters_should_preserve_furniture_when_storage_would_overflow
 test Quarters_should_preserve_dormitory_contents_when_rank_one_is_purchased
@@ -31,3 +40,6 @@ test Quarters_should_refuse_purchase_when_fame_is_4999
 test Quarters_should_consume_old_piece_when_replacement_commits
 test Quarters_should_preserve_purchased_home_when_captain_finishes_beginner_school
 test Quarters_should_move_with_contents_to_new_capital_when_captain_defects
+test Quarters_should_charge_once_when_eligible_captain_retries_at_home_bank
+test Quarters_should_reject_purchase_when_capital_bank_level_or_rank_is_missing
+test Quarters_should_retain_shelf_when_recorded_skills_would_be_lost

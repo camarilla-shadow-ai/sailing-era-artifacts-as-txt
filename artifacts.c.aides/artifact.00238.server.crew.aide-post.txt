@@ -1,10 +1,33 @@
 title Aide post
-status undone
+status done
 depends server.crew.hire-aide
 identity 00238 server.crew.aide-post
 fact The aide guide includes a change-of-assignment procedure. [1]
+fact Aides take cosmetic equipment except decorations, with only the gender restriction. It never wears out and can only be discarded. Names are free up to ten full-width or twenty half-width characters. [1][2]
+fact One Captain's Secret Log teaches or overwrites one additional skill. Level 50 combined widens support choices. Defence and already learned skills are excluded. Later overlap cancels the additional effect. The guide lists individual reports and prerequisites. [1]
+fact Two accompanying aides cannot hold the same duty. Vacate the occupied role first. [1]
 rule Assign an available aide to an eligible post. Replace the previous post's effects with the new post's qualifying skills on the next server revision. A dispatched aide cannot simultaneously fill a shipboard post.
-data Evidence 1 = resources.jp/wiki/Adjutant.txt / page.title=Adjutant, #redeployment
-ref [1] artifacts.c.aides/artifact.00116.server.crew.hire-aide.adjutant.japanese-wiki.txt | Japanese wiki / Adjutant / page.title=Adjutant, #redeployment
+rule Consume one free carried equipment piece permanently. Respect its recorded gender and slot, excluding accessories. Replacing or discarding a piece destroys the previous appearance without stat changes or wear. Keep the original person and their hiring restrictions when renaming the contract.
+rule Sailing Era choice (D106): Manage only the captain's own available shipboard aides, following the existing duty menu. Reject blank, control and invisible formatting names, count normalized East Asian wide characters as two units and other text as one. Use exact Nojoy equipment links first, then unambiguous gender reports by matching English equipment name, leaving unreported pieces unrestricted.
+rule Consume one carried Captain's Secret Log per successful instruction. Keep one taught skill, reject defence, identical, already learned and incompatible skills. Suppress its effect if learned naturally later. Follow individual reports ahead of tentative general conditions. Apply nationality, gender, Handicrafts and language, fire and cat exclusions where reported.
+rule Sailing Era choice (D106): Offer reported successes below total level 50 and all remaining skills represented in the reviewed aide roster at 50 except individual failures and unmet conditions. Use native skill lists for compatibility, the most common recorded post for each taught skill, and no extra trait threshold. Keep passive languages independent of post. Do not model account editions.
+rule Count active taught Ambush and Correspondence for lookout actions just as learned skills.
+rule Offer the available aide's eligible shipboard posts without another accompanying aide's duty. Allow releasing the current post. Commit the replacement and its effects together on the command receipt revision.
+data Evidence 1 = resources.jp/wiki/Adjutant.txt / page.title=Adjutant, #redeployment, #additionalskill, #xc11da7e, #equipment, #name
+data Instruction = Captain's Secret Log 1500647, one per use. Nojoy roster skill keys and names from 00308. Individual reports from Adjutant #xc11da7e. Equipment gender from Nojoy and iteminfo in 00307, 992 codes. The 234 individual instruction reports use the translated person links in resources.tools/aides.export.py.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'FullyQualifiedName~Aide|Name~CrewRoster_|Name~Windbreak_|Name~LanguageAccess_|Name~Correspondence|FullyQualifiedName~Loadout|FullyQualifiedName~Equipment|Name~ProductionPrice_|FullyQualifiedName~BattleServiceTests' passed 368/368
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3871/3871 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 97/97
+ref [1] artifacts.c.aides/artifact.00116.server.crew.hire-aide.adjutant.japanese-wiki.txt | Japanese wiki / Adjutant / page.title=Adjutant, #redeployment, #additionalskill, #xc11da7e, #equipment, #name
+ref [2] resources.fandom/pages/Aides.txt | English guide / Aide Equipment
 test AidePost_should_replace_post_effect_when_aide_changes_duty
 test AidePost_should_refuse_post_when_aide_is_assigned_away
+test AideEquipment_should_consume_without_stats_or_refund_when_replaced_and_discarded
+test AideEquipment_should_preserve_stock_when_gender_slot_or_custody_fails
+test AideName_should_preserve_identity_when_renamed_at_width_limit
+test AideName_should_refuse_when_name_is_empty_invisible_or_too_wide
+test AideInstruction_should_spend_one_log_when_learning_or_replacing_one_compatible_skill
+test AideInstruction_should_preserve_log_when_duplicate_defence_or_incompatible
+test AideInstruction_should_suppress_taught_effect_when_natural_skill_is_learned
+test AideInstruction_should_expand_choices_when_combined_level_reaches_fifty
+test AideInstruction_should_enable_lookout_action_when_skill_is_taught_and_active
+test AidePost_should_keep_current_duty_when_requested_post_is_occupied_or_ineligible
