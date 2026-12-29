@@ -1,5 +1,5 @@
 title Land charting task kinds
-status undone
+status done
 depends server.chart.land-unlock, server.chart.land-survey
 identity 00816 server.chart.land-task
 term fleet half = half of the goods a fleet member collects or procures, added to the captain's land task
@@ -24,8 +24,11 @@ rule Early collection stops one short of a later collection task: 20 goods colle
 rule Using a landmark ribbon does not clear recognition points already placed in that region.
 rule Sailing Era choice: Procurement counts, as the US client record says. Which goods the JP atlas excludes stays open.
 rule Keep North Beirut, Olympia, Southwest Salonika, Turkey West Coast, Egypt North Coast and Phocis incomplete until the discovery task for that region is done.
+rule Sailing Era choice (D106): Keep half goods as decimals like the sea survey. Two separate single goods contributed by a fleet member count as one. Accept stored goods from either listed gathering method, as the client states. No item exclusions without named evidence.
+rule Sailing Era choice (D106): Count a non-player land victory only for the captain who fought, as for own landmark actions. The client explicitly shares recognition, gathering and discovery.
 data Client land records = sea_survey_guide records 9 to 14
 data Triangle area = artifacts.j.quests-charting/artifact.00430.server.chart.land-survey.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~LandTask_' passed 18/18
 ref [1] resources.uwo-client/english-tables/sea_survey_guide.txt | US client sea_survey_guide, records 9 to 14, lines 14 to 19
 ref [2] resources.fandom/pages/Land-Region-Investigation.txt | EN fandom Land Region Investigation, page.id 21118, revision 122863 (2026-07-20), additional notes and discovery regions, lines 65 to 80
 ref [3] resources.jp/wiki/WorldAtlas.txt | JP GVO wiki WorldAtlas, snapshot 2026-11-26, #ic6e752f, lines 136 to 142
@@ -37,6 +40,9 @@ ref [8] resources.jp/wiki/Skill__Collect__Procurement.txt | JP GVO wiki Skill/Co
 ref [9] resources.jp/wiki/Skill__Collect__Procurement.txt | JP GVO wiki Skill/Collect/Procurement, snapshot 2026-11-26, Crickets row, line 60
 ref [10] resources.jp/wiki/WorldAtlas.txt | JP GVO wiki WorldAtlas, snapshot 2026-11-26, #ic6e752f procurement note, line 143
 ref [11] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000066.txt | Ivyro procurement page 85000066, capture 2025-04-03, Guilder 2016-06-29, line 764
+test LandTask_should_increase_gain_when_longitude_measurement_is_active
+test LandTask_should_reject_allied_win_when_captain_did_not_fight
+test LandTask_should_keep_two_halves_when_fleet_member_collects_twice
 test LandTask_should_share_recognition_when_a_fleet_member_places_a_point
 test LandTask_should_not_count_landmark_when_a_fleet_member_investigates_it
 test LandTask_should_not_count_pvp_win_when_the_land_battle_is_against_a_player

@@ -1,5 +1,5 @@
 title Survey
-status processing
+status done
 depends server.world.sea-boundary, server.world.landing-site, shared.catalog.sea-areas
 identity 00114 server.chart.survey
 fact The Japanese atlas separates chart-making tasks at sea from land survey tasks. [1]
@@ -8,18 +8,32 @@ fact Required entries are Recognition at given coordinates or sailing a few days
 fact Most seas complete with sailing, recognition and fishing; South Caribbean Sea also needed trading. Surveying finds the coordinates and Repair fixes ice floe damage in the northern passages. [2]
 fact klankamakazee lists charting locations (game x, y) for 114 sea areas; 16 playable seas have none, among them North Sea, Northern and Southern Britain Island, Western and Eastern Barents Sea and Labrador Sea. [3]
 fact The US client sea survey guide lists the sea entry kinds: Recognition at given coordinates (found with Surveying, or Telescope and Quadrant), sinking enemies in sea battle (not PvP), trading more than 20,000 ducats in a city of the region (fleet members more than 40,000; sales must profit), fishing or collecting at sea (half of fleet members' gains count), staying a number of days in the region (fleet members do not count), a discovery in the sea, salvaging a shipwreck (first salvage only), and completing a quest there (not by fleet members). [4]
+fact The four JP atlas tables give separate mandatory stages, score, cap, optional tasks and sailing days. North Sea has two mandatory points (94,2357 and 194,2372), one optional (144,2212), and a shared fishing and collection target of five. Lisbon has two required points worth 40 and 50, and five days give 10. [5] [6] [7] [8]
 rule Select an eligible region and accumulate its required survey actions only inside its bounds. Once all mandatory objectives and the target score are met publish a completed chart. Track resurvey as a distinct run.
 rule Each sea area of the catalog (00040) is one chart; its required recognition points are the charting points on its sea file.
 rule A required recognition entry counts when the captain uses Recognition within 40 world units of the point (Sailing Era choice) and is listed with Surveying.
 rule Progress never exceeds the maximum; the maximum starts at 10% and each required entry raises it by its value.
 rule Sailing Era choice: a sea with no recorded charting points uses three points inside its KR boundary box, at one quarter, one half and three quarters of its diagonal.
 rule Sea entries are exactly the client kinds: Recognition at coordinates, sea battle win (not PvP), trade over 20,000 ducats (fleet member 40,000, profitable sales only), fishing or collection at sea (fleet members count half), days in the region (own days only), a discovery, the first shipwreck salvage, and an own completed quest.
+rule Sailing Era choice (D106): Prefer the JP atlas tables over the unlabelled point list where they distinguish required and optional points, give a cap, or supply missing sites. Bind by the majority of coordinates inside each verified sea. Preserve fallback for seas without recorded sites. The three Southwest Indian Ocean coordinates from the older list fall outside its verified bounds.
+rule Sailing Era choice (D106): Open the next stage on completing the preceding required action. Pool fishing and collection units and carry earlier quantities to higher targets of that activity. Use the stated days over conflicting generic one-action cells. The missing cap series for three Pacific charts follows the adjacent three-step 50, 80, 100 progression.
+rule Sailing Era choice (D106): Start local surveys in the current sea and list coordinates with Surveying 1. Use Recognition 1 at each point with its normal cost. A published chart grants no commission, permit or quest completion. Mercator stays under D25.
+rule Sailing Era choice (D106): Use the adjacent three-point Pacific table (40, 80 by successive fishing objective) for eight blank fishing cells and the adjacent optional 15 points for the Balearic Islands. Read the duplicated stage 2 in sea 23 as stage 3 because its cap rises from 80 to 100. Use decimal points as separators in three coordinate pairs confirmed inside the matched sea.
 data Evidence 1 = resources.jp/wiki/WorldAtlas.txt / page.title=WorldAtlas, #SeaExploration
 data Charting points = per sea in artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.resource-index.txt (line klankamakazee, charting points)
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Survey_' passed 15/15
 ref [1] artifacts.j.quests-charting/artifact.00430.server.chart.land-survey.worldatlas-source-notes.txt | Japanese wiki / WorldAtlas / page.title=WorldAtlas, #SeaExploration
 ref [2] resources.fandom/pages/Sea-Region-Charting.txt | EN fandom Sea Region Charting, page.id 22715, revision 122865 (2026-07-20), introduction and research menu
 ref [3] resources.klankamakazee/sea-areas.txt | klankamakazee uwo_seaareas, captured 2026-12-04, charting locations
 ref [4] resources.uwo-client/english-tables/sea_survey_guide.txt | US client table sea_survey_guide, records 1 to 8 (sea) and 18 to 19 (timed recognition, days)
+ref [5] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/79a7d04d6750071f.txt | WorldAtlas/SeaExploration/EuropeMed, North and AtlanticNorth
+ref [6] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/6c18b5d0399b1560.txt | WorldAtlas/SeaExploration/AfricaIndia
+ref [7] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/8c468690c90c9746.txt | WorldAtlas/SeaExploration/America
+ref [8] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/91437ec357e3fea4.txt | WorldAtlas/SeaExploration/AsiaPacific
+test Survey_should_publish_lisbon_when_three_successive_observations_are_made
+test Survey_should_complete_lisbon_when_two_observations_and_five_sea_days_are_recorded
+test Survey_should_keep_later_points_closed_when_the_first_observation_is_missing
+test Survey_should_publish_north_sea_when_two_required_points_and_five_fish_are_recorded
 test Survey_should_complete_chart_when_required_work_and_score_match
 test Survey_should_keep_chart_open_when_mandatory_observation_is_missing
 test Survey_should_ignore_distance_when_ship_is_outside_region

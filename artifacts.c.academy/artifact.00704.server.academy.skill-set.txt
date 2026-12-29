@@ -1,5 +1,5 @@
 title Academic skill set: College and Academic Association tabs
-status undone
+status done
 depends server.academy.job-research, server.academy.university-thesis, shared.catalog.academic-subjects, server.progression.skill-rank-cap
 identity 00704 server.academy.skill-set
 term credits = College credits, the English client name for the Japanese "units" and the Korean "Academic Credit"; one balance per captain shared by the College and the Academic Association
@@ -47,6 +47,9 @@ rule Set entries of the same line add their effects. Exception: Pre-emptive Stri
 rule A rank bonus from a set entry is a boost under server.progression.skill-rank-cap: it raises the shown rank, limited there to 20, and never counts as real rank for learning, research subject or job research requirements.
 rule Each tab shows the balance as current / 60,000, slots used / total, each set entry with its cost and effect, and the available list with costs. Entries the balance cannot pay for are marked. Sailing Era choice: the tab also shows the lifetime counter and the next slot threshold, which the source client hid.
 rule Layouts, balance, lifetime counters and enrollment records persist through relogging, job changes and server restarts.
+rule Sailing Era choice (D106): Temporary route until D25: DirectEnrollmentEnabled on each AcademicProgram starts on. Oxford requires Adventure, Trade and Battle 5 each. Boston has no recorded minimum and opens independently at Franklin. Switching it off preserves existing enrollments.
+rule Sailing Era choice (D106): For a set College speed line use 00704 (stacking confirmed by the guide and GM) instead of adding the learned-only 00041 bonus as well. Keep the 00041 result for a learned-only calculation.
+rule Sailing Era choice (D106): For Fisher’s Skills 1 (3314) take the nearest small fishing reward rate, 0.5 percent as for a map piece. Roll independently after pet support on an ordinary landed sea fish, adding one to the same lot if there is space. Keep the ten-fish limit, single-fish exceptions and original training and map rolls.
 data Opening records = SE-COLLEGE-ENROLLED: College tab, set by the opening stage of artifacts.j.quests-academy/artifact.00705.server.academy.college-chain.txt (Professor Hugh Smith and his daughter Justine) | SE-ASSOCIATION-JOINED: Academic Association tab, set by Franklin's opening conversation (separate quest line)
 data Credit balance = minimum 0 | maximum 60,000 | shared by both tabs
 data College slot table = lifetime 0: 1 | 1,000: 2 | 5,000: 3 | 20,000: 4 | 50,000: 5 (maximum)
@@ -59,6 +62,9 @@ data Resource artifacts.c.academy/artifact.00704.server.academy.skill-set.job-sp
 data Thesis owner = artifacts.c.academy/artifact.00249.server.academy.university-thesis.txt | College research, reports and credit awards
 data Job research owner = artifacts.c.academy/artifact.00193.server.academy.job-research.txt | job research, reports and credit awards
 data Rank cap owner = artifacts.c.skills/artifact.00701.server.progression.skill-rank-cap.txt | boosts, shown rank limit 20 and the rank 17 job cap
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~SkillSet_' passed 49/49
+data Test result = 2026-12-29 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/academy.runsettings --filter 'Name~SkillSetEndToEnd_' passed 1/1
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~SkillSet_' passed 52/52
 ref [1] resources.jp/wiki/University.txt | page.title=University, #o123e372 Overview, #m5f410c5 About Special Skills, #xf4bd7ce Special Skills List
 ref [2] resources.jp/wiki/University.txt | page.title=University, #o52ffc8e Research Themes and Progression
 ref [3] resources.fandom/pages/Oxford-Guide.txt | EN wiki page 25253 revision 120845, Enrollment, Rewards, Oxford Skills and References sections
@@ -69,6 +75,13 @@ ref [7] artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.
 ref [8] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/emperor_skill.jsonl | rows 17 Research Support and 31 Support Special Skills
 ref [9] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | client UI text rows 9134, 9135, 9136, 9156 to 9158, 9163, 9164 and 9166
 ref [10] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000046.txt | Ivyro id 85000046, captured 2025-04-04, line 8 first Used Credits, line 473 Research Knowledge 2 id 30003085, 85 Used Credits blocks
+test SkillSet_should_land_one_extra_fish_when_fisher_wins_the_bonus_roll
+test SkillSet_should_land_only_the_original_fish_when_fisher_misses_the_bonus_roll
+test SkillSet_should_land_only_the_original_fish_when_the_job_no_longer_matches
+test SkillSet_should_add_twenty_percent_only_to_college_reports_when_scholarship_recognition_is_set
+test SkillSet_should_open_association_independently_when_visiting_boston
+test SkillSet_should_refuse_direct_enrollment_when_disabled_or_at_another_port
+test SkillSet_should_refuse_direct_college_enrollment_when_any_level_is_four
 test SkillSet_should_show_locked_college_tab_with_professor_hint_when_college_enrollment_record_is_missing
 test SkillSet_should_open_college_tab_with_1_slot_when_college_enrollment_record_is_set
 test SkillSet_should_keep_association_tab_locked_when_only_college_enrollment_record_is_set

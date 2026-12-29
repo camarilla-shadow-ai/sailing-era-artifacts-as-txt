@@ -1,0 +1,17 @@
+title Carriages to inland towns
+status done
+depends server.world.facility-entry
+identity 00830 server.travel.carriage
+fact The voyage guide names Naples to Rome, Pisa to Florence and London to Oxford. [1]
+fact The English menu has separate commands Ride Carriage, Ride the special carriage and To Small Port Town. [2]
+rule Use the captain's current town to choose the route. Keep the ship moored at the coast and return to the same coastal port. Reject other towns and travel while at sea or inside a facility.
+rule Sailing Era choice (D106): ordinary paired carriages are free and immediate both ways, like entering a facility, with no allowance reset.
+data Routes = London to Oxford | Naples to Rome | Pisa to Florence
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Carriage_' passed 4/4
+ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | voyage guide rows 21, 23 and 37, lines 66, 72 and 114
+ref [2] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | command rows 136, 332 and 417
+test Carriage_should_return_to_the_same_port_when_visiting_oxford
+test Carriage_should_reach_rome_when_riding_from_naples
+test Carriage_should_reach_florence_when_riding_from_pisa
+test Carriage_should_refuse_when_no_local_route_exists
+open Which fare and duration applied historically, and what was the destination of the separate small port command?

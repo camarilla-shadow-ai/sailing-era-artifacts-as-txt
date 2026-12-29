@@ -1,13 +1,19 @@
 title Cultural trend
-status undone
+status done
 depends server.collection.museum-exhibit, server.trade.settle-cargo
 identity 00258 server.collection.cultural-trend
 fact An exhibit can cause a trend in its owner's national capital. Ottoman exhibitors use their original national capital. [1]
 rule On a scheduled trend activation record the exhibit's culture and eligible capital. During the window credit matching specialty sales and discovery reports there. End credit at expiry. Resolve an Ottoman exhibitor's capital from starting nation.
+rule Sailing Era choice (D106): Schedule the exhibit 24 hours after lending, cancelled by earlier return. For later activations in the same capital use the observed average eight-day gap after the previous trend ends. Retain the documented 168-hour duration. One active trend per capital.
+rule Sailing Era choice (D106): Award one cultural contribution point once per qualifying specialty settlement, using the existing profitable 50-unit gate. Use normal discovery report reputation as cultural points once per confirmed first report, independent of citizenship and the reporting NPC. For a port discovery use its own culture sphere.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Museum.txt / page.title=Museum, #Trend
 data Resource artifacts.k.collections/artifact.00258.server.collection.cultural-trend.museum-source-notes.txt = Japanese wiki / Museum
 data Title touching this = Trendsetter | artifacts.c.titles/artifact.00810.shared.catalog.titles.trendsetter.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~CulturalTrend_' passed 5/5
 ref [1] artifacts.k.collections/artifact.00258.server.collection.cultural-trend.museum-source-notes.txt | Japanese wiki / Museum / page.title=Museum, #Trend
+test CulturalTrend_should_cancel_pending_trend_when_exhibit_is_returned_early
+test CulturalTrend_should_stop_credit_when_the_seventh_day_ends
+test CulturalTrend_should_grant_report_reputation_when_first_report_matches_the_trend
 test CulturalTrend_should_credit_sale_when_culture_and_capital_match
 test CulturalTrend_should_use_original_capital_when_exhibitor_is_ottoman

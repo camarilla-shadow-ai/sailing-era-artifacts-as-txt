@@ -1,5 +1,5 @@
 title Recognition
-status processing
+status done
 depends server.gathering.field-harvest, server.world.sea-boundary, server.adventure.weather-discovery, server.adventure.celestial-observation, server.chart.survey
 identity 00803 server.gathering.recognition
 term Recognition rank = effective skill rank after equipment boosts.
@@ -47,6 +47,8 @@ rule Sailing Era choice: transfer the recorded item or stack and remove the drop
 rule Flotsam Search invokes sea-drop recovery automatically. Its activation cannot register a weather discovery or consume a map.
 rule An area with no eligible observation, map find or recoverable drop returns no find.
 rule A successful discovery trains Recognition. Apply the discovery experience bonus and fatigue recovery only when Recognition is refined.
+rule Sailing Era choice (D106): The existing refinement example gives 7 Adventure experience and recovers 3 crew fatigue for one confirmed discovery. Use that example as the default for Recognition.
+rule Sailing Era choice (D106): One eligible held map yields one confirmed physical stack per use. Consume the held copy only after transfer succeeds. Keep acquisition of maps outside this route under D25.
 data Resource index = artifacts.i.gathering.recognition/artifact.00803.server.gathering.recognition.resource-index.txt
 data Named finds = 203 | 76 weather discoveries | 126 physical map finds | 1 observed flotsam fitting
 data Physical kinds = 43 trade goods | 50 equipment | 23 consumables | 7 treasure chests | 2 recipe books | 2 ship equipment
@@ -63,6 +65,8 @@ data Ship skill = artifacts.e.ship-skills/artifact.00447.server.ship.activate-sk
 data Korean direct discoveries = 130 Recognition records | 77 weather phenomena | 53 astronomy records
 data Celestial observations = artifacts.j.quests-discovery/artifact.00155.server.adventure.celestial-observation.txt | 53 Korean astronomy records | JP Discovery/Astronomy/Recogn and Skill/Collect/CelestialObjects
 data Survey steps = artifacts.j.quests-charting/artifact.00114.server.chart.survey.txt | 529 Korean field survey rows of type Recognition
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Recognition_' passed 18/18
+data Test result = 2026-12-29 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/academy.runsettings --filter 'Name~Recognition_should_transfer_drop_once_' passed 1/1
 ref [1] resources.fandom/pages/Recognition.txt | EN page 2952 revision 99294, SkillInfo
 ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.recognition.txt | JP Skill/List Recognition row, 2026-11-26, preferred and expert job markers
 ref [3] resources.fandom/pages/Recognition-booster.txt | EN page 29890 revision 99592, Weapon Equipment
@@ -87,6 +91,8 @@ ref [21] resources.klankamakazee/items.treasure-map.txt | US map IDs 5962, 5418 
 ref [22] resources.general/nojoy/treasuremap.txt | KR map IDs 15362, 14912 and 15000, destination, required_skill and reward_item
 ref [23] resources.jp/gvdb/quests.txt | quests.csv ID 3235 line 4228, ID 2970 line 4219, ID 841 line 3980 and ID 6283 line 3986, required skills, items and notes
 ref [24] resources.general/nojoy/tradegoods.txt | KR tradegoods.id=2612, translated name and jewel description
+test Recognition_should_consume_one_held_map_when_its_stack_is_recovered
+test Recognition_should_use_default_bonus_when_refined_discovery_is_confirmed
 test Recognition_should_exclude_whirlpool_when_effective_rank_is_five
 test Recognition_should_offer_whirlpool_west_of_sakai_when_effective_rank_is_six
 test Recognition_should_return_no_find_when_area_has_no_eligible_target

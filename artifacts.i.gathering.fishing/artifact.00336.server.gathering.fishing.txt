@@ -1,5 +1,5 @@
 title Fishing
-status processing
+status done
 depends server.world.sea-boundary, server.progression.learn-skill, server.progression.rank-training
 identity 00336 server.gathering.fishing
 term cast = one fishing attempt
@@ -22,6 +22,7 @@ fact The JP wiki says that at higher Fishing rank larger fish are caught more ea
 fact The JP wiki sea table gives a price for 78 of our fish, a food conversion rate based on Provisions rank 2 and a training coefficient for 16 of them, from Sardine 2.5 to Mako Shark and Swordfish 37. [2]
 fact The JP wiki gives fishing training per catch as fish caught x the fish coefficient minus a boost value that includes skill rank, at least 1, decimals dropped; a broken line counts as about 0.4 fish (marked uncertain). [2]
 fact Fishing discoveries require Fishing rank 1 to 12. [4]
+fact Fish Searching can obtain additional fish trade goods after fishing, with higher success at greater intimacy. [10] [11]
 rule A cast costs 10 vigour. At sea a cast repeats automatically while Fishing is active and the ship is sailing; in a port with town fishing each cast is started by the captain.
 rule Sailing Era choice: an automatic sea cast happens every 60 seconds of sailing (rework value); a town cast takes 5 seconds.
 rule The client starts fishing with StartFishing. In town the method returns the saved pending action and its deadline immediately.
@@ -56,6 +57,15 @@ rule Sailing Era choice: At the deadline settle once even offline. Preserve the 
 rule Sailing Era choice: D89 adds two methods using the same UWO skill, tackle, costs and local catch table [2] [3] [9]. A net uses the existing sailing timer and storm checks, takes stock and payment where hauled after 60 sailing seconds and then stops. A pot reserves and pays where set and lands its plain catch after 60 elapsed seconds even if the ship moves. One interval per deployment follows the sea cast value and prevents unlimited unattended income. No new priced items, timing bonus or automatic redeployment.
 rule Sailing Era choice: Place a spot at the centre of the first texel in the second row of each four by four texel square of the chart, only on navigable water in the current sea. Reach is half the grid step. Show spots within one grid step of the nearest grid square in each direction, nearest first, wrapping longitude. Reserve the nearest in reach at deployment or net haul. Ordinary casts are unchanged.
 rule Sailing Era choice (2026-12-29, D97) Use independent real animal feeding and adult habitat evidence for each period and coast band. Leave ambiguous species and mixed habits unrestricted. Check day and night access in every stocked sea.
+rule Sailing Era choice (D106): Complete Eel at 40 and Striped Bonito at 50 for Extra large by the 1:2:4:10 size ratio.
+rule Sailing Era choice (D106): Anchovy town amounts [2, 4, 8, 20]. Take the majority at the closest documented base price, lower yield on a tie. Preserve existing sea yields.
+rule Sailing Era choice (D106): Black Rockfish, Herring, Octopus, Silverside town amounts [4, 8, 16, 40]. Take the majority at the closest documented base price, lower yield on a tie. Preserve existing sea yields.
+rule Sailing Era choice (D106): Grunt town amounts [5, 10, 20, 50]. Take the majority at the closest documented base price, lower yield on a tie. Preserve existing sea yields.
+rule Sailing Era choice (D106): Bigfin Reef Squid, Cutlassfish, Cuttlefish town amounts [6, 12, 24, 60]. Take the majority at the closest documented base price, lower yield on a tie. Preserve existing sea yields.
+rule Sailing Era choice (D106): Bluefish, Grouper, Largescale Blackfish, Mako Shark, Red Snapper, Sole, Striped Beakfish, Swordfish, Yellowtail Amberjack town amounts [1, 1, 1, 1]. Take the majority at the closest documented base price, lower yield on a tie. Preserve existing sea yields.
+rule Sailing Era choice (D106): Use the 13 KR Fish Searching assignments with explicit rank and intimacy gates over the JP species list without gates. Roll the 00802 intimacy curve once for the raised pet after a stored ordinary sea fish. Area Search, misses, breaks, first discoveries, fallback goods, full holds and town exchange do not qualify.
+rule Sailing Era choice (D106): The same fish adds one unit to that lot, at most ten per sea catch as in D89. Each-one species remain single. Use only the original quantity for proficiency and roll for a map piece once.
+rule Use the active Fisher’s Skills 1 catch effect in 00704 within the existing sea catch limit.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Skill__Collect__Fish.txt / page.title=Skill/Collect/Fish, #Sea
 data Resource artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.skill-collect-fish-source-notes.txt = Japanese wiki / Skill/Collect/Fish
@@ -78,6 +88,8 @@ data Additional fishing check = Fishing_should_bound_perfect_rewards_and_preserv
 data Additional fishing check = Fishing_should_refuse_parallel_methods_or_an_empty_spot_without_charge
 data Additional fishing check = Fishing_should_set_the_minimum_duration_by_rarity
 data Additional fishing check = Fishing_should_serialize_simultaneous_claims_for_one_played_cast
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'FullyQualifiedName~FishingCatchTests' passed 43/43
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~SkillSet_' passed 52/52
 ref [1] artifacts.i.gathering.fishing/artifact.00336.server.gathering.fishing.skill-collect-fish-source-notes.txt | Japanese wiki / Skill/Collect/Fish / page.title=Skill/Collect/Fish, #Sea
 ref [2] resources.jp/wiki/Skill__Collect__Fish.txt | JP wiki Skill/Collect/Fish, snapshot 2026-11-26, sections #Sea, #ce80c9ea Town Fishing, #v4997498 Main Fish Fishing Spots
 ref [3] resources.jp/wiki/Skill__Collect__Fish__area_town.txt | JP wiki Skill/Collect/Fish/area_town, snapshot 2026-11-26, sections #wa2bb633 Sea Area and #j008ffb4 Town List
@@ -87,6 +99,15 @@ ref [6] artifacts.d.trade-goods.food/artifact.00744.shared.trade-goods.food.seaw
 ref [7] resources.jp/wiki/Skill__Collect__Collection.txt | JP wiki Skill/Collect/Collection, snapshot 2026-11-26, section #r66da078, row Seaweed
 ref [8] resources.jp/wiki/Skill__Collect__Collection__Sea.txt | JP wiki Skill/Collect/Collection/Sea, snapshot 2026-11-26, section #ecdad77a, all 126 rows
 ref [9] resources.fandom/pages/Fishing.txt | EN wiki Fishing revision 120722, SkillInfo cost, vigour, maxrank, addnfo
+ref [10] artifacts.c.pet-skills/artifact.00696.shared.catalog.pet-skills.fish-searching.txt | skill 1535414, EN revision 116499, KR gates
+ref [11] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/8f0d1b30eba57426.txt | Pet wikitext line 53
+test Fishing_should_store_one_extra_fish_when_eligible_pet_finds_a_school
+test Fishing_should_keep_one_catch_when_pet_roll_misses_at_sixty_intimacy
+test Fishing_should_leave_catch_unchanged_when_pet_training_is_too_low
+test Fishing_should_skip_pet_bonus_when_only_area_search_is_assigned
+test Fishing_should_preserve_catch_when_no_room_for_pet_fish
+test Fishing_should_skip_pet_bonus_when_line_breaks
+test Fishing_should_exchange_missing_quantities_when_landing_extra_large_town_fish
 test Fishing_should_repeat_only_after_60_sailing_seconds_when_active_at_sea
 test Fishing_should_require_five_seconds_for_each_cast_when_in_town
 test Fishing_should_settle_one_saved_town_cast_when_start_and_cast_share_the_request

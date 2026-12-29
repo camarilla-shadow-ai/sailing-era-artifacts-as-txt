@@ -1,5 +1,5 @@
 title Ecological Research discovery survey
-status undone
+status done
 depends server.gathering.field-harvest, server.world.landing-site, server.world.sea-boundary
 identity 00805 server.gathering.ecological-research
 term Survey rank = the Ecological Research rank printed on the selected quest or map.
@@ -35,6 +35,7 @@ rule A successful survey records one discovery for the route and grants survey p
 rule Sailing Era choice: on successful discovery with refined Ecological Research add 5% of base discovery experience rounded down and recover one fatigue point down to zero.
 rule Return no discovery, training or refinement reward when the survey fails.
 rule Keep a route unavailable until its survey spot and required skill rank have been verified for the selected edition.
+rule Sailing Era choice (D106): Use verified discovery grade stars for the discovery level in the Japanese proficiency formula and round down before progression modifiers. With no recorded grade fall back to D24. JP GVDB 3847 rank 2 agrees with EN and KR, ahead of the undated rank 5 list.
 data Skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.ecological-research.txt
 data Identification = artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.txt
 data Pruning Shears = artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.pruning-shears.txt
@@ -66,6 +67,7 @@ data EN wiki evidence keys = page ID, revision and template field or numbered ma
 data KR evidence keys = resources.general/nojoy/discovery.txt and treasuremap.txt use record IDs, quest files use quest/<id>.txt and survey skill field skills.2283
 data US evidence keys = resources.klankamakazee/items.treasure-map.txt uses item site ID, map UWOID and discovery Di, resources.uwo-client/english-tables/map.txt uses map.id
 data Inquest acceptance = artifacts.j.quests-adventure-events/artifact.00732.server.quest.additional-investigation.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~EcologicalResearch_' passed 16/16
 ref [1] resources.fandom/pages/Ecological-Research.txt | EN wiki page 2981 revision 99269, SkillInfo
 ref [2] resources.general/nojoy/skill.txt | KR nojoy skill 2283, action_point, acquire_cost, acquire_requirement and refinement_effect
 ref [3] resources.jp/wiki/Skill__List.txt | JP wiki snapshot 2026-11-26, Adventure rows Ecological Research and Biology

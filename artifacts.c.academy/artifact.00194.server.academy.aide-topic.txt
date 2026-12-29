@@ -1,10 +1,13 @@
 title Aide topic
-status undone
+status done
 depends server.crew.hire-aide
 identity 00194 server.academy.aide-topic
 fact The first aide academy topic begins in Sagres. Later topics and reports are available from scholars elsewhere. [1]
 rule Bind topic progress to its enrolled aide. Require Sagres for initial enrollment, then accept eligible reports at other scholars. Completing a topic adds the listed academic skill to that aide only.
+rule Sailing Era choice (D106): Aide Field Techniques uses the two Field Techniques 1 theses (2956900 and 2956906), including their activity pages, thresholds and skill rewards. They grant no captain credits.
+rule Sailing Era choice (D106): Check first enrollment per aide and use confirmed Archives scholar posts outside Sagres.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 48
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~AideTopic_' passed 2/2
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 48
 test AideTopic_should_refuse_first_topic_when_outside_sagres
 test AideTopic_should_credit_enrolled_aide_when_report_is_made_elsewhere

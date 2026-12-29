@@ -1,11 +1,17 @@
 title Weather discovery
-status processing
+status done
 depends server.voyage.sailing-leg
 identity 00154 server.adventure.weather-discovery
 fact The guide describes a sailor alert, approaching a rare phenomenon in time, using Recognition and reporting to Robert Boyle in Oxford. [1]
 rule Spawn a configured weather observation in its region and time window. Alert nearby captains. Register the discovery only when Recognition is used in range during that window. At Oxford redeem a first report once.
+rule Sailing Era choice (D106): For the 29 sea sites in 00803 prefer the named sea and KR route rank backed by the JP route over contributor sightings. Take JP coordinates before EN, using the midpoint for coordinate ranges. For Virga use the Pinjarra approach (5564,6477). For Morning Glory and Fibratus use the first recorded local survey point. Use native 00724 reputation at Boyle and the recorded discovery and card experience.
+rule Sailing Era choice (D106): Use the documented clear or cloudy weather with the narrow common JP and KR window, EN afternoon for Whirlpool. In world hours morning is 06–12, day 06–18, afternoon 12–18, evening 17–19 and night 18–06. Use the consistent dusk sightings of Pororoca over the general JP day and night listing. Use the JP dusk entry for Fibratus.
+rule Sailing Era choice (D106): Open once per matching sky window with an occupied sea. Recheck weather at observation. Use 40 chart units to observe like sea survey, 20 for narrow sightings, and five times that range for one sailor alert per captain and event as in the 10 to 2 fixture. Limit very short windows to one world hour.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 5
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~WeatherDiscovery_' passed 5/5
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 5
+test WeatherDiscovery_should_skip_daytime_event_when_sky_time_is_outside_the_window
+test WeatherDiscovery_should_announce_once_when_the_captain_approaches_during_the_window
 test WeatherDiscovery_should_register_weather_when_recognition_matches_window
 test WeatherDiscovery_should_reject_survey_when_phenomenon_has_expired
 test WeatherDiscovery_should_grant_report_reward_when_boyle_receives_first_report

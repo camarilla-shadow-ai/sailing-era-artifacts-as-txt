@@ -11,6 +11,7 @@ rule Allow exactly the bank commands in the access matrix below. Refuse every ot
 rule Apply the bank development and technology factor, floor 80%, to Develop and Maintain run at any bank. Apply the fee table of artifact 00707.
 rule Treat a bank as a capital bank only when it stands in a city listed on the capital bank term of artifact 00196. A captain's nationality never changes the list.
 rule Close the remote farm session when the captain leaves the bank or the farm is relocated. A command already committed keeps its receipt.
+rule A refresh at the same bank returns the active session without running a command or writing another receipt.
 data Begin = Access matrix  |  Records 9
 data Reading guide = Command | on the farm | any bank | capital bank | owner
 data Access Possess / Relocate = allowed, free | refused | refused | artifact 00196
@@ -36,7 +37,7 @@ data Capital Stockholm = Sweden (major city)
 data Capital Saint Petersburg = Russia
 data End = Capital banks
 data Excluded bank = Frankfurt, Holy Roman Empire capital in the US client, is not a farm capital bank.
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~FarmBankAccess_' passed 9/9
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~FarmBankAccess_' passed 10/10
 ref [1] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm, snapshot 2026-11-26 / JP command table, JP capital note, JP development 3
 ref [2] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | English wiki Private Farm, revision 123062 / EN 5
 ref [3] resources.uwo-client/english-tables/country.txt | rows 1 to 11
@@ -50,4 +51,5 @@ test FarmBankAccess_should_refuse_possess_when_captain_is_at_any_bank
 test FarmBankAccess_should_refuse_technician_production_when_captain_is_at_capital_bank
 test FarmBankAccess_should_offer_no_farm_menu_when_captain_owns_no_farm
 test FarmBankAccess_should_close_session_when_captain_leaves_bank
+test FarmBankAccess_should_write_no_receipt_when_refreshing_an_open_session
 open Which non-capital banks in UWO show the Private Farm menu, every port bank or only some? Sailing Era offers it at every bank.

@@ -1,5 +1,5 @@
 title Pet area search
-status processing
+status done
 depends server.gathering.field-harvest, server.world.sea-boundary, shared.catalog.pet-skills, server.progression.equip-title
 identity 00802 server.gathering.pet-search
 term Area Search = an automatic pet support ability triggered by the captain's gathering action
@@ -23,6 +23,8 @@ fact The JP map gives the Black Sea Northwest Coast four different finds from th
 fact On the Africa North Coast in the South Mediterranean Sea, the JP map includes Sail Paint (No.9) and the KR Pet group lists only three other items. [6] [18]
 fact At Nagasaki North, Japanese Archipelago Southeast Coast and Omi the JP map lists Hay where KR lists Provender. [6] [19]
 fact The JP map lists Lifesavers at West Pohang while the KR Pet group lists Tow Permit in the fourth slot. [6] [19]
+rule Show the current configured Area Search chance for an eligible raised pet.
+rule Pet Training (00694, skill 46) costs 100,000 ducats at Queen Consort Maria in Antwerp at Adventure 5. Use the standard training rates once per successful feeding and once per day underway with a raised pet.
 rule Use the selected pet's unlocked Area Search ability from the pet skill catalog.
 rule After Collection or Procurement resolves on land, use Area Search (Land) or Area Search (Land & Sea) at the current field.
 rule After Collection or Procurement resolves at sea, use Area Search (Sea) or Area Search (Land & Sea) in the current sea area.
@@ -40,6 +42,8 @@ rule With Master Breeder equipped, award six units of a selected consumable if t
 rule Sailing Era choice: Master Breeder equipment uses one item with ordinary stats until its enhancement roll is reviewed.
 rule Sailing Era choice: if the item cannot fit, report full inventory and skip the pet reward. Preserve the captain's gathering result.
 rule A successful inventory grant reports the pet name, item name and quantity.
+rule Sailing Era choice (D106): Use 25 percent at 30 intimacy and 50 at 60 as in the activation fixtures. Interpolate from zero and approach 90 at the 190 intimacy cap, the existing prevention ceiling. Rank and species gates still apply.
+rule Sailing Era choice (D106): Give each distinct listed KR item weight one, the equal weight used for the local reward tests. One find at most per paid attempt.
 data Land ability = artifacts.c.pet-skills/artifact.00696.shared.catalog.pet-skills.area-search-land.txt
 data Sea ability = artifacts.c.pet-skills/artifact.00696.shared.catalog.pet-skills.area-search-sea.txt
 data Combined ability = artifacts.c.pet-skills/artifact.00696.shared.catalog.pet-skills.area-search-land-sea.txt
@@ -65,6 +69,9 @@ data Sea alias = KR sea 3220 contains the charting coordinates for Icelandic Oce
 data Captain skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.pet-training.txt
 data Equipped title = artifacts.c.titles/artifact.00248.server.progression.equip-title.txt
 data Title touching this = Master Breeder | artifacts.c.titles/artifact.00810.shared.catalog.titles.master-breeder.txt
+data Additional coverage = PetSearch_should_teach_pet_training_in_antwerp_at_adventure_5_for_100000
+data Additional coverage = PetSearch_should_use_live_cat_thresholds_and_local_weights_after_collection
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~PetSearch_|Name~AcademicSubjects_' passed 39/39
 ref [1] resources.fandom/pages/Area-Search-Land.txt | EN page 26637 revision 91134, SkillInfo description
 ref [2] resources.fandom/pages/Area-Search-Sea.txt | EN page 27974 revision 93425, SkillInfo description
 ref [3] resources.fandom/pages/Area-Search-Land-Sea.txt | EN page 36039 revision 116160, SkillInfo description
@@ -101,6 +108,10 @@ ref [33] resources.klankamakazee/sea-areas.txt | uwo_seaareas ID 94 charting coo
 ref [34] resources.jp/gvdb/items.txt | items.csv, native ID and source line given in each matched item companion
 ref [35] resources.fandom/pages/Area-Search-Land-__Pets.txt | EN page 26638 revision 111206, Cat rank and intimacy thresholds
 ref [36] resources.fandom/pages/Pets.txt | EN page 16100 revision 119199, Pet Overview, support skills column
+test PetSearch_should_show_adventure_5_when_requesting_pet_training_at_level_4
+test PetSearch_should_show_50_percent_when_eligible_cat_has_60_intimacy
+test PetSearch_should_train_at_sea_when_raised_pet_is_aboard
+test PetSearch_should_train_once_when_feeding_is_replayed
 test PetSearch_should_award_listed_item_when_land_collection_triggers_successful_land_roll
 test PetSearch_should_roll_land_reward_when_land_procurement_resolves_with_combined_ability
 test PetSearch_should_roll_sea_reward_when_collection_resolves_at_sea_with_combined_ability

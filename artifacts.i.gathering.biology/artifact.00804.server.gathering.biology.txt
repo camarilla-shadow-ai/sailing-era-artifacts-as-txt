@@ -1,5 +1,5 @@
 title Biology identification of discoveries
-status processing
+status done
 depends server.gathering.recognition, server.quest.discovery-report, server.progression.skill-rank-cap, server.progression.rank-training, server.gathering.search, server.gathering.fishing
 identity 00804 server.gathering.biology
 term Biology rank = effective scholarship rank including applicable equipment boosts
@@ -45,6 +45,7 @@ rule Apply the configured Biology refinement bonus when the qualifying academic 
 rule Sailing Era choice: passive identification consumes no separate vigour, occupies no cargo or inventory slot and awards one discovery event for the successful route.
 rule Sailing Era choice: retain distinct native discovery IDs under the same displayed name and evaluate the selected variant's route.
 rule Sailing Era choice: a category-only or site-only candidate stays unavailable until its acquisition route is verified.
+rule Sailing Era choice (D106): Count a first discovery report requiring Biology in its eight categories as academic. Use the existing refinement example of 9 Adventure fame once and 3 percent less archive headache risk, recorded without stacking. English and Japanese agree on reputation and fewer headaches, use the English discovery scope under D25.
 data Skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.biology.txt
 data Resource index artifacts.i.gathering.biology/artifact.00804.server.gathering.biology.resource-index.txt = 1,167 distinct displayed names
 data Biology scope = 1,080 names with an explicit Biology rank including one with a separate fishing variant
@@ -80,6 +81,7 @@ data Reading guide = Place rank means required Biology at that site when that so
 data Reading guide = A quest issuer, archive port or habitat mentioned in a description does not by itself establish the final site
 data Reading guide = Source-index links identify a specific GVDB row | map title groups may contain other discoveries | copied wiki and workbook records can share evidence
 data Survey owner = artifacts.i.gathering.ecological-research/artifact.00805.server.gathering.ecological-research.txt | Ecological Research survey for plant and animal routes; 1011 discoveries have a companion in both owners
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Biology_' passed 21/21
 ref [1] resources.fandom/pages/Biology.txt | revision 99259, SkillInfo
 ref [2] resources.jp/wiki/Skill__List.txt | Skill/List, snapshot 2026-11-26, Biology row
 ref [3] artifacts.c.skills/artifact.00694.shared.catalog.skills.biology.txt | Japanese skill list, favoured and expert job fields
@@ -99,6 +101,7 @@ ref [16] resources.general/nojoy/quest/3619136.txt | discovery 3620520, guide st
 ref [17] resources.jp/gvdb/quests.txt | quests.csv ID 6739, discovery Reef Manta Ray, required skills and note 3
 ref [18] resources.jp/wiki/Skill__Collect__Fish__Discovery.txt | snapshot 2026-11-26, lines 7 to 9, Fishing R definition
 ref [19] resources.jp/wiki/Quest__Adventure__Polaris__Table.txt | snapshot 2026-11-26, line 206, Map of the Long-tentacled Creature
+test Biology_should_pay_fame_once_when_reporting_a_refined_biology_route
 test Biology_should_withhold_spectacled_bear_when_effective_rank_is_seven
 test Biology_should_identify_spectacled_bear_when_effective_rank_is_eight_and_survey_succeeds
 test Biology_should_delegate_survey_when_route_requires_recognition
