@@ -1,5 +1,5 @@
 title Exhibition room
-status undone
+status done
 depends server.collection.museum-exhibit, server.estate.redesign, server.estate.room-layout
 identity 00470 server.estate.exhibition-room
 fact The exhibition room is a separate rank-five purchase. Ornament points determine available effects and five can be active together. [1] [2]
@@ -11,9 +11,12 @@ rule In the exhibition room reject duplicate ornament identities. Sum installed 
 rule The captain composes the exhibition: choose up to 10 different ornaments, then choose up to 5 effects whose points reach rank 1.
 rule Sailing Era choice: ranks 4 and 5 need 70 and 90 points; an effect never exceeds its rank limit.
 rule Sailing Era choice: effect strength per rank. Skill Effect Duration Up +10% duration per rank. Dungeon Chest Reward Up and Clue Gain Up: 10% chance per rank of one extra item or 2 extra Relic Pieces. Reduce Incidence of Attacks, Lower The Risk of Disasters and Headache Reduction: -10% chance per rank. Reduce Supply Consumption -5% per rank. Gained Cul. Contrib. Up +5% per rank. Land Speed Up +5% per rank. Reduce Vigour Consumption -1 vigor per rank on non-production skills, never below 1.
+rule Sailing Era choice (D106): Pay the exhibition price out of the purse at the home bank, matching the original quarters purchase.
+rule Sailing Era choice (D106): Apply percentage changes to the current rate. Round fractional supply requirements up to a whole unit after other savings, and round bonus duration down to whole combat steps.
 data Evidence 1 = resources.jp/wiki/Apartment.txt / page.title=Apartment, #p9d884ae
 data Ornament commissions = artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.txt
 data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.vigor-cost.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~ExhibitionRoom_' passed 11/11
 ref [1] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / page.title=Apartment, #p9d884ae
 ref [2] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | discovery ornaments and exhibition room, figures 08 and 13 through 16
 ref [3] resources.jp/wiki/Apartment__Ornaments.txt | snapshot 2026-11-26, #TheEffectfFOrnaments, #g9be4382 effect table, #k81782a2 rank table
@@ -25,5 +28,8 @@ test ExhibitionRoom_should_allow_no_effect_when_effect_has_9_points
 test ExhibitionRoom_should_allow_rank_1_when_effect_has_10_points
 test ExhibitionRoom_should_cap_land_speed_up_at_rank_3_when_points_reach_90
 test ExhibitionRoom_should_keep_casting_cost_5_when_reduce_vigour_consumption_is_active
+test ExhibitionRoom_should_reduce_food_and_water_by_five_percent_when_supply_rank_is_one
+test ExhibitionRoom_should_extend_skill_duration_and_lower_risk_when_effects_are_active
+test ExhibitionRoom_should_apply_higher_land_speed_when_equipment_also_gives_speed
 open What strength does each display effect rank give in UWO? The project uses its own per-rank values.
 open Which points do ranks 4 and 5 need? The Japanese wiki table stops at rank 3.

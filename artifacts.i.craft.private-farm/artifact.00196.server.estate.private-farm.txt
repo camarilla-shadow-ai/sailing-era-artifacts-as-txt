@@ -1,5 +1,5 @@
 title Private farm: islands, claim, relocation and farm state
-status undone
+status done
 depends server.storage.unit-of-work, server.voyage.ship-day, server.world.facility-entry, server.world.landing-site, server.progression.port-permit
 identity 00196 server.estate.private-farm
 term farm day = one server calendar day; the boundary is 00:00 server time and the farm processes it at its next operation or at the owner's next login
@@ -43,6 +43,9 @@ rule Accept a farm as the start or end of auto navigation. Reject it as a return
 rule Delegate development, tools, daily output, output change, warehouse, bank access, boost items and technicians to the owners listed in the farm resource index. Each daily step reads and writes this farm state only.
 rule Sailing Era choice, the friendlier reading: when the Japanese wiki, Nojoy and Ivyro give different initial yields for a product of the same lineage, use the highest. Keep each lineage's product list from the Japanese wiki; a product missing from one source stays in the lineage.
 rule Sailing Era choice: Savaii offers Ivyro's extra orchard lineage SAV-ORCH-5 (Berries 48, Beehives 48, Logs 90) as a fifth orchard lineage. Its required land technology follows the lineage position rule of farm development.
+rule Sailing Era choice (D106): Use the world server zone, defaulting to UTC, to count calendar days.
+rule Sailing Era choice (D106): Bind East Bering access to permit 354709, the sea survey after Far East Eurasia in the permit sequence. Keep it closed without that grant.
+rule Sailing Era choice (D106): Only the owner on that island may rest or resupply. Other captains see the same named landing and may claim a separate farm there.
 data Commands = US client command 206 Possess / Relocate | command 207 Private Farm | command 208 Warehouse
 data Begin = Farm islands  |  Records 5
 data Reading guide = Island | sea area | Sailing Era chart position from the Japanese wiki | Farm, Mine, Fishery and Ranch facility limit / required development | permit gate | island companion
@@ -61,6 +64,7 @@ data Resource artifacts.i.craft.private-farm/artifact.00196.server.estate.privat
 data Resource artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.product-index.txt = Private farm product index
 data Resource artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.modifier-index.txt = Private farm modifier index
 data Resource artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt = Private farm source observations
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~PrivateFarm|Name~CapitalBank_' passed 24/24
 ref [1] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm, snapshot 2026-11-26 / JP overview 1 to 7, JP command table, JP claim 1 to 3, JP island table, JP development 1, JP facility types, JP tools 6
 ref [2] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | English wiki Private Farm, revision 123062 / EN 2 to 5
 ref [3] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Korean Nojoy privatefarm / KR 1, KR 2
@@ -100,6 +104,7 @@ test CapitalBank_should_exclude_frankfurt_when_bank_is_entered
 test PrivateFarmLineage_should_yield_120_olives_when_ascension_orch_1_sources_give_108_and_120
 test PrivateFarmLineage_should_keep_mandrake_when_ivyro_omits_it_from_a_herb_lineage
 test PrivateFarmLineage_should_offer_savaii_orch_5_when_savaii_orchard_technology_reaches_250
+test PrivateFarmClaim_should_offer_five_landings_when_the_world_chart_is_loaded
 open May a captain who does not own the farm rest and resupply on a farm island? The sources describe only the owned island.
 open Which server time zone defines 00:00 for Sailing Era farm days?
 open The English client labels every farm "Private Farm" and every port "Uninhabited Island Port, <sea area>". Which island names should the Sailing Era interface show? Unalaska is a tentative Japanese wiki name.

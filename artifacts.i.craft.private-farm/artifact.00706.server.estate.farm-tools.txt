@@ -1,5 +1,5 @@
 title Private farm development tools
-status undone
+status done
 depends server.estate.private-farm, server.storage.unit-of-work
 identity 00706 server.estate.farm-tools
 term tool slot = one of three farm slots that holds a loaded Reserve tool
@@ -31,6 +31,7 @@ data Gain sum 9 = 64 | 51 | 32
 data End = Tool values and technology gain
 data Days to technology 1000 = Develop once a day on site: no matching tool 100 days; three value 1 tools 36 days; three value 2 tools 22 days; three value 3 tools 16 days.
 data Resource artifacts.i.craft.private-farm/artifact.00706.server.estate.farm-tools.tool-catalog.txt = Private farm tool catalog: 12 Reserve tools, values, durability, acquisition, item, icon and craft links
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~FarmTools_' passed 15/15
 ref [1] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm, snapshot 2026-11-26 / JP tools 1 to 6, JP tool table
 ref [2] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | US English client text / Client equipment reserve tools
 ref [3] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm / JP Gijon recipes; English wiki / EN 8

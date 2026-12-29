@@ -1,5 +1,5 @@
 title Ornament commissions
-status undone
+status done
 depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source
 identity 00787 shared.craft.ornament-commission
 term ornament commission = an order to a town craftsman to make an ornament from one discovery card for ducats
@@ -33,12 +33,15 @@ rule Sailing Era choice: a Korean commission with no Japanese name is named in t
 rule Sailing Era choice: a commission with no recorded cost costs its family's plain-flower cost plus the variant step (table 26,100, vase 8,400, vase on table 34,500, urn 25,700, urn on table 51,800, white urn 12,200, white urn on table 38,300). A flower without a family cost starts at 90,000; another piece costs the median single-piece Craft Shop Artisan cost, 104,600.
 rule Sailing Era choice: a commission with no recorded town goes to the Craft Shop Artisan of the town nearest its theme: Greek and Roman pieces to Venice, American pieces to Seville, African and Indian pieces to Lisbon, Egyptian pieces to Marseille, Japanese pieces to Amsterdam, other pieces to London; flower families are spread over the six artisan towns.
 rule Sailing Era choice: a commission with no recorded effect gets one designed effect of 2 or 3 display points; a flower family follows the Irises pattern by variant.
+rule Sailing Era choice (D106): For Nojoy 13865 use the specific English small Tower of Babel 2315080. The generic 2315070 is the full-size tower.
+rule Sailing Era choice (D106): Keep Chrysanthemums 24022 separate from Cornflowers 13935. The shared decoration 2332300 names Cornflowers in English.
 data Commissions = 383 files | 28 stations | 383 station links
 data Resource index = artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.resource-index.txt
 data Discovery exhibition = Museum exhibition of an ornament is a later action and is not part of the commission.
 data Exhibition room contract = artifacts.b.player-quarters/artifact.00470.server.estate.exhibition-room.txt
 data Museum exhibit contract = artifacts.k.collections/artifact.00204.server.collection.museum-exhibit.txt
 data Unmatched Japanese ornaments = artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.japanese-wiki-unmatched-ornaments.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~OrnamentCommission_' passed 11/11
 ref [1] artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.commission-silver-candlestick.txt | Ornament commission block and Korean Nojoy record 13708
 ref [2] artifacts.d.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.ornament.nojoy.txt | Korean Nojoy ornament table, crafter and city fields
 ref [3] resources.jp/wiki/Apartment__Ornaments.txt | snapshot 2026-11-26, #edbf199d Overview, #TheEffectfFOrnaments, #k81782a2, #flower rows

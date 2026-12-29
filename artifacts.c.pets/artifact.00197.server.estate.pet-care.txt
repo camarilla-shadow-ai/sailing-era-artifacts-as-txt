@@ -1,5 +1,5 @@
 title Pet care
-status undone
+status done
 depends server.estate.quarters
 identity 00197 server.estate.pet-care
 term pet deed = tradable item that holds one pet that is not being raised; its description shows the pet's colour
@@ -15,21 +15,31 @@ fact Carrying a pet deed in the inventory while sailing sharply lowers its affec
 fact Pet Arrangement at the Trainer changes the raised pet. The pet's name is reset by the exchange. [2]
 fact A paid Delfin Shop item raised the limit to two registered pets. With it, Pet Arrangement also appears at the Butler (the quarters steward) and at the departure point. [2]
 fact Pet support skills take effect only when the captain has the Pet Training adventure skill. [2][3]
+fact At sea the pet may be hungry, excited, scared in a storm, affectionate or lonely. The loneliness notice permits a toy. The pet toy collection is made in Amsterdam. [4]
 rule Present the listed certificate at eligible quarters to register the pet. Feeding an owned compatible food applies its closeness gain once. Unlock the pet's gated actions when closeness and rank qualify.
 rule Registering a deed at a Trainer needs owned quarters whose rank is at least the pet's required rank and a free pet slot. Success consumes the deed and makes the pet a raised pet; otherwise nothing changes and the missing condition is shown.
 rule A captain has one pet slot. Sailing Era choice: extra pet slots are never sold; until a way to earn the second slot is designed, every captain has exactly one.
 rule Pet Arrangement at a Trainer swaps the raised pet with one held deed: the raised pet becomes a deed item in the captain's inventory and the deed's pet becomes the raised pet. Its name resets to the species name.
 rule A captain with two pet slots can also use Pet Arrangement with the steward in their quarters and at the departure point; with one slot only the Trainer offers it.
 rule Owning any number of pet deeds is allowed; deeds are ordinary tradable items.
+rule Sailing Era choice (D106): A new deed starts at 0 intimacy. Returning a raised animal to a deed preserves its intimacy and variant.
+rule Sailing Era choice (D106): Bound intimacy at 190, the highest recorded support gate among mapped pets.
+rule For a raised pet expose the latest sea notice by name. A storm gives fear. Spending one carried Pet Toy Collection while lonely at sea clears the notice once. Compatible feeding clears hunger. Neither toys nor messages award items, experience or money.
+rule Only a carried deed loses intimacy on a settled voyage day. Stored deeds and raised pets are exempt. Intimacy never falls below zero.
+rule Sailing Era choice (D106): Use the four non-storm notices in source order on successive voyage days, beginning with hunger, then excitement, affection and loneliness. Storm fear takes precedence. The latest notice replaces the previous one.
+rule Sailing Era choice (D106): Each completed voyage day costs a carried deed 5 intimacy, the strongest recorded single feeding gain.
+data Pet toy = item 1504999, Pet Toy Collection, artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.item.english-client[2].txt
 data Pet directory = artifacts.c.pets/artifact.00695.shared.catalog.pets.resource-index.txt
 data Support abilities = artifacts.c.pet-skills/artifact.00696.shared.catalog.pet-skills.resource-index.txt
 data Captain skill = artifacts.c.skills/artifact.00694.shared.catalog.skills.pet-training.txt
 data Quarters and steward = artifacts.b.player-quarters/artifact.00195.server.estate.quarters.txt | artifacts.b.player-quarters/artifact.00341.server.estate.steward-service.txt
 data Rank interpretation = Support-skill rank gates are captain Pet Training ranks, not pet levels; compare rank and intimacy independently
 data Evidence 1 = resources.general/nojoy/pet.txt / pet.id=1537592, apartment_rank,certificate,feed,skills
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~PetCare_|Name~PetSlots_|Name~PetArrangement_|Name~PetVoyage_' passed 17/17
 ref [1] artifacts.c.pets/artifact.00695.shared.catalog.pets.pet.txt | Pet (Nojoy / pet) / pet.id=1537592, apartment_rank,certificate,feed,skills
 ref [2] resources.jp/wiki/Pet.txt | JP wiki Pet, snapshot 2026-11-26, sections Acquisition (2025 addendum, Pet Deed, Pet Arrangement, Delfin Shop) and Breeding (Trainer location)
 ref [3] https://www.gamecity.ne.jp/dol/topics_cms/update/4109.html | 2017-01-31, Pet support skills and new Pet Training skill
+ref [4] resources.jp/wiki/Pet.txt | Japanese wiki Pet, snapshot 2026-11-26, #hac73335 lines 41-46 and #feed lines 146-150
 test PetCare_should_register_bear_when_rank_two_and_certificate_match
 test PetCare_should_add_two_closeness_when_food_5854_is_given
 test PetCare_should_refuse_adoption_when_quarters_are_rank_one
@@ -41,7 +51,12 @@ test PetArrangement_should_return_raised_pet_as_deed_when_swapped_with_held_deed
 test PetArrangement_should_reset_name_to_species_when_pet_is_swapped
 test PetArrangement_should_be_offered_only_by_trainer_when_captain_has_one_slot
 test PetArrangement_should_be_offered_by_steward_and_departure_point_when_captain_has_two_slots
+test PetVoyage_should_show_hunger_when_first_sea_day_ends
+test PetVoyage_should_show_fear_when_a_storm_overrides_a_calm_notice
+test PetVoyage_should_spend_one_toy_when_lonely_at_sea_even_on_replay
+test PetVoyage_should_keep_toy_when_pet_is_not_lonely
+test PetVoyage_should_clear_hunger_when_compatible_food_is_given
+test PetVoyage_should_lower_only_carried_deed_intimacy_when_a_voyage_day_is_saved_twice
 open How does a Sailing Era captain earn the second pet slot (UWO sold it in the Delfin Shop)? Quest, quarters upgrade or Pet Training rank are candidates.
-open Does a deed keep the pet's affection, and does a deed carried at sea lose affection in Sailing Era? UWO lowered affection for deeds carried while sailing; the amount is unrecorded.
 open "Departure point" is a provisional translation of the Japanese wiki's term; confirm the English client name of that port service.
 open Which Trainer NPC stands in which major city, with exact position, is not yet bound in artifacts.b.npcs.

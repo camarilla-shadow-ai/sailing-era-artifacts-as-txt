@@ -1,5 +1,5 @@
 title Private farm development, maintenance and land clearing
-status undone
+status done
 depends server.estate.private-farm, server.estate.farm-tools, server.bank.transfer-funds, server.academy.skill-set
 identity 00707 server.estate.farm-development
 term total level = sum of the captain's adventure, trade and battle levels
@@ -55,6 +55,7 @@ data Fee Clear Land = 100,000 | refused | 150,000 | 75,000
 data Fee Change output = free | refused | 150,000 | 75,000 (owned by artifact 00709)
 data End = Command fees
 data Worked example = Total level 90, Reserve Hoe and Reserve Spade loaded, Saint Lucia farm land required 50. Day 1 on the farm: development 18, technology +28, fee 34,500. Day 2 at Lisbon bank: development 32, technology +22. Day 3 on the farm: development 50, facility completes, technology +28, farm-land technology 78.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~FarmDevelopment_' passed 21/21
 ref [1] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm, snapshot 2026-11-26 / JP development 2 to 7, JP tools 2, JP output 2
 ref [2] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | English wiki Private Farm, revision 123062 / EN 5
 ref [3] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm / JP command table

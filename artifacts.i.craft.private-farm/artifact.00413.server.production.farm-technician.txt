@@ -1,5 +1,5 @@
 title Farm technician
-status undone
+status done
 depends server.estate.private-farm, server.production.execute-recipe
 identity 00413 server.production.farm-technician
 term technician = one of five farm NPCs, Tailor, Store Master, Casting Expert, Artisan and Chef, each teaching the recipes of one Secret Notes book
@@ -26,6 +26,8 @@ rule Refuse technician production at any bank and away from the farm.
 rule Sailing Era choice: a product amount the Japanese list leaves unrecorded takes Ivyro's amount, read as the number without dashes (-1 gives 1). Such a recipe is no longer hidden for its amount; any other value marked not recorded still hides it.
 rule Sailing Era choice, the friendlier reading where sources disagree: Mass produce flour gives 50 Flour for 25 Wheat; Make strengthened haul rope gives 2-3 Improved Haul Rope; Mass produce cannonballs and Mass produce cannons take Iron Ore (100 and 80) instead of Iron.
 rule Keep every technician recipe of the Japanese list, including the four Ivyro does not show. Show client item names, for example Sail Paint (No.2), not Ivyro's names.
+rule Apply artifact 00795, the matching production skill costs 5 vigor before assistance. Use D7 for unpriced recipes. The corrected US item 1600011 for Wheat agrees with the ingredient and client row in 00788.
+data Reviewed availability = 57 playable, 28 hidden by missing gates, Carabine and Explorer's Pickaxe hidden by missing quantities. See farm-technicians.tsv.
 data Resource artifacts.i.craft.private-farm/artifact.00413.server.production.farm-technician.tailor.txt = Tailor recipes, 23
 data Resource artifacts.i.craft.private-farm/artifact.00413.server.production.farm-technician.store-master.txt = Store Master recipes, 19
 data Resource artifacts.i.craft.private-farm/artifact.00413.server.production.farm-technician.casting-expert.txt = Casting Expert recipes, 16
@@ -38,6 +40,7 @@ data Resource artifacts.i.craft.private-farm/artifact.00413.server.production.fa
 data Resource artifacts.i.craft.private-farm/artifact.00413.server.production.farm-technician.the-custodians-writ-of-certiorari-nojoy-10692.txt = Korean Nojoy farm recipe book The custodian's writ of certiorari (translated name, provisional) | Storage Specialist
 data Resource artifacts.i.craft.private-farm/artifact.00413.server.production.farm-technician.the-non-statutory-file-of-the-shareholders-nojoy-10690.txt = Korean Nojoy farm recipe book The non-statutory file of the shareholders (translated name, provisional) | Caster
 data Gate example = Casting Expert, Mass produce iron: product Iron 50 from Iron Ore 50; required output Iron Ore in a completed Mine; mine technology 50; completed facilities 1; all five islands.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~FarmTechnician_' passed 19/19
 ref [1] artifacts.i.craft.private-farm/artifact.00413.server.production.farm-technician.privatefarm-recipe-source-notes.txt | Japanese wiki Privatefarm/Recipe / General notes 1 to 9
 ref [2] artifacts.i.craft.private-farm/artifact.00413.server.production.farm-technician.tailor.txt | Tailor recipes, Japanese wiki #azu30dge
 ref [3] artifacts.i.craft.private-farm/artifact.00413.server.production.farm-technician.store-master.txt | Store Master recipes, Japanese wiki #r4sz1fts
@@ -66,6 +69,8 @@ test FarmTechnician_should_give_50_flour_when_mass_produce_flour_uses_25_wheat
 test FarmTechnician_should_take_100_iron_ore_when_mass_produce_cannonballs_runs
 test FarmTechnician_should_give_2_to_3_improved_haul_rope_when_make_strengthened_haul_rope_succeeds
 test FarmTechnician_should_show_dye_refinement_red_with_1_copper_red_dye_when_farm_is_owned
+test FarmTechnician_should_recheck_output_gate_when_plot_is_cleared_after_preview
+test FarmTechnician_should_apply_aide_benefits_when_paymaster_has_production_assistance
 open What does "cannot use the recipe while products remain in the warehouse" mean? Sailing Era ignores warehouse stock; the alternative reading blocks the recipe while the warehouse holds its product.
 open How many action points does each technician recipe cost? Sailing Era takes the cost from the matching client recipe when execute-recipe reviews it.
 open Does required technology depend on character level or island, as one unconfirmed report says?

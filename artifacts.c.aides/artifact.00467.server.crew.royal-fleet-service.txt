@@ -1,13 +1,16 @@
 title Assigning aides to the Royal Fleet
-status undone
+status done
 depends server.crew.national-service, server.estate.station-aide
 identity 00467 server.crew.royal-fleet-service
 fact The Japanese profile requires all three levels at 50, trust and every trait at 100. Royal Fleet service leaves one skill book which a later royal commission may replace. [1] [2]
 rule At the owner conversation with a standby aide, offer Royal Fleet service when adventure, trade and battle are each at least 50, trust is 100 and all six traits are 100. Keep ordinary commissioning available under its separate rule. Preview the eligible skills and the consequence of departure.
 rule Only on confirmation retire the aide from the household roster, register the royal commission with the nation and replace the existing household instruction book with the selected eligible skill. The book can teach compatible employed aides repeatedly. Preserve the old book on cancellation.
+rule Sailing Era choice (D106): Start new royal commissions at Ensign, the first documented service rank. No automatic promotion.
+rule Sailing Era choice (D106): Offer mastered natural skills unless explicitly ineligible and include the taught skill. Exclude defence codes 1400 to 1407 and use the receiving aide's existing instruction pool and level gate.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Adjutant__Succeed.txt / page.title=Adjutant/Succeed, #a2070ecb
 data Resource artifacts.c.aides/artifact.00467.server.crew.royal-fleet-service.adjutant-succeed-source-notes.txt = Japanese wiki / Adjutant/Succeed
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~RoyalFleetService_' passed 7/7
 ref [1] artifacts.c.aides/artifact.00467.server.crew.royal-fleet-service.adjutant-succeed-source-notes.txt | Japanese wiki / Adjutant/Succeed / page.title=Adjutant/Succeed, #a2070ecb
 ref [2] https://www.gamecity.ne.jp/dol/gran_atlas/chapter2_2.htm | ordinary and Royal Fleet commands, reusable book and replacement
 test RoyalFleetService_should_offer_royal_commission_when_all_thresholds_are_met

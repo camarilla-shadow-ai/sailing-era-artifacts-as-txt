@@ -1,5 +1,5 @@
 title Private farm warehouse
-status undone
+status done
 depends server.estate.private-farm, server.estate.farm-daily-output, server.bank.transfer-funds, server.crew.home-production
 identity 00710 server.estate.farm-warehouse
 term set cost = the farm product's purchase price for trade profit, about half the market price
@@ -15,6 +15,61 @@ rule Received trade goods carry purchase price floor(base price / 2) for trade p
 rule Delete a row when it reaches 0 units so its type slot frees for another product.
 rule When a captain's aide runs home production, draw ingredients from this warehouse before home storage and production storage. Each draw runs in the home production transaction.
 rule Never transfer goods from cargo into the warehouse (Sailing Era choice; no source describes deposits).
+rule Sailing Era choice (D106): Use 432 ducats for Bark where the catalog base is empty (lower median of Dyes market bases).
+rule Sailing Era choice (D106): Use 32 ducats for Barley where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 96 ducats for Beehives where the catalog base is empty (lower median of Foodstuffs market bases).
+rule Sailing Era choice (D106): Use 568 ducats for Black Ore where the catalog base is empty (lower median of Ores market bases).
+rule Sailing Era choice (D106): Use 568 ducats for Blue Ore where the catalog base is empty (lower median of Ores market bases).
+rule Sailing Era choice (D106): Use 280 ducats for Cattle where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 572 ducats for Clay where the catalog base is empty (Stone).
+rule Sailing Era choice (D106): Use 416 ducats for Coal where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 432 ducats for Common Grass where the catalog base is empty (lower median of Dyes market bases).
+rule Sailing Era choice (D106): Use 692 ducats for Copper Ore where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 2720 ducats for Coral where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 272 ducats for Coriander where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 48 ducats for Corn where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 268 ducats for Cotton where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 1229 ducats for Cummin where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 96 ducats for Exotic Fruit where the catalog base is empty (lower median of Foodstuffs market bases).
+rule Sailing Era choice (D106): Use 168 ducats for Flax where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 832 ducats for Fragrant Wood where the catalog base is empty (lower median of Fragrances market bases).
+rule Sailing Era choice (D106): Use 2766 ducats for Gold Dust where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 568 ducats for Green Ore where the catalog base is empty (lower median of Ores market bases).
+rule Sailing Era choice (D106): Use 304 ducats for Hemp where the catalog base is empty (lower median of Fibres market bases).
+rule Sailing Era choice (D106): Use 108 ducats for Horses where the catalog base is empty (lower median of Livestock market bases).
+rule Sailing Era choice (D106): Use 568 ducats for Iron Ore where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 600 ducats for King Salmon where the catalog base is empty (existing fishing estimate).
+rule Sailing Era choice (D106): Use 432 ducats for Large Leaves where the catalog base is empty (lower median of Dyes market bases).
+rule Sailing Era choice (D106): Use 304 ducats for Logs where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 72 ducats for Onions where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 420 ducats for Oregano where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 96 ducats for Oysters where the catalog base is empty (lower median of Foodstuffs market bases).
+rule Sailing Era choice (D106): Use 108 ducats for Peafowl where the catalog base is empty (lower median of Livestock market bases).
+rule Sailing Era choice (D106): Use 96 ducats for Pearl Shells where the catalog base is empty (lower median of Foodstuffs market bases).
+rule Sailing Era choice (D106): Use 116 ducats for Potatoes where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 324 ducats for Red Flowers where the catalog base is empty (lower median of Luxury Goods market bases).
+rule Sailing Era choice (D106): Use 568 ducats for Red Ore where the catalog base is empty (lower median of Ores market bases).
+rule Sailing Era choice (D106): Use 832 ducats for Resin where the catalog base is empty (Benzoin Resin).
+rule Sailing Era choice (D106): Use 32 ducats for Rye where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 108 ducats for Sheep where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 2508 ducats for Silver where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 8 ducats for Spring Water where the catalog base is empty (dock water).
+rule Sailing Era choice (D106): Use 3800 ducats for Tyrian Purple where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 317 ducats for Vanilla Beans where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 672 ducats for Vegetable Oil where the catalog base is empty (lower median of Wares market bases).
+rule Sailing Era choice (D106): Use 108 ducats for Venison where the catalog base is empty (lower median of Livestock market bases).
+rule Sailing Era choice (D106): Use 432 ducats for Walnuts where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 40 ducats for Wheat where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 324 ducats for White Flowers where the catalog base is empty (lower median of Luxury Goods market bases).
+rule Sailing Era choice (D106): Use 32 ducats for Wild Oats where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 108 ducats for Wild Rabbits where the catalog base is empty (lower median of Livestock market bases).
+rule Sailing Era choice (D106): Use 324 ducats for Wool where the catalog base is empty (most common price in market stock, higher price on ties).
+rule Sailing Era choice (D106): Use 568 ducats for Yellow Ore where the catalog base is empty (lower median of Ores market bases).
+rule Use a recorded market buy price or fishing base when the catalog base is absent. Use a verified production receipt for each withdrawn batch. Home draws and relocation discard outstanding quantities without a withdrawal award.
+data Additional regression = FarmWarehouse_should_refuse_short_purse_without_moving_stock
+data Additional regression = FarmWarehouse_should_credit_only_unspent_production_receipts_across_partial_draws
+data Additional regression = FarmWarehouse_should_link_login_output_to_one_committed_receipt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~FarmWarehouse_' passed 12/12
 ref [1] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm, snapshot 2026-11-26 / JP output 6, JP output 7
 ref [2] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm / JP command table, JP capital note
 ref [3] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki related pages / Related aide home production
@@ -28,5 +83,6 @@ test FarmWarehouse_should_free_type_slot_when_row_reaches_0
 test FarmWarehouse_should_set_purchase_price_to_half_base_when_goods_are_received
 test FarmWarehouse_should_use_farm_stock_first_when_aide_home_production_runs
 test FarmWarehouse_should_refuse_deposit_when_captain_offers_cargo
+test FarmWarehouse_should_move_materials_into_inventory_only_when_space_remains
 open Is the bank fee exactly half the market price, and which market price applies? Sailing Era uses floor(catalog base price / 2).
 open Does a warehouse belong to the captain's account at any port bank or only capitals? The Japanese command table marks receipt as capital-only.

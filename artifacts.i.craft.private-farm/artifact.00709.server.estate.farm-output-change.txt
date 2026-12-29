@@ -1,5 +1,5 @@
 title Private farm output change
-status undone
+status done
 depends server.estate.private-farm, server.estate.farm-development, server.estate.farm-daily-output, server.bank.transfer-funds
 identity 00709 server.estate.farm-output-change
 term productions since change = productions completed since the facility's last output change or completion
@@ -12,6 +12,7 @@ rule On commit set the new product, set production count and productions since c
 rule Charge nothing on the farm. Charge 150,000 ducats at a capital bank and refuse the command at any other bank. Apply the Colony Use refund of artifact 00707 to the capital-bank fee.
 rule Keep existing warehouse stock of the old product. The change takes effect from the next day step.
 rule Refuse a change to the current product, to a product outside the lineage and to a facility with 9 or fewer productions since its last change.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~FarmOutputChange_' passed 9/9
 ref [1] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm, snapshot 2026-11-26 / JP output 2 to 5, JP table notes
 ref [2] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm / JP command table
 ref [3] resources.jp/wiki/Privatefarm.txt | #Products output and #saba3667 table notes

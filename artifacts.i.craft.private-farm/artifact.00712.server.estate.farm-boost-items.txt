@@ -1,5 +1,5 @@
 title Private farm boost items
-status undone
+status done
 depends server.estate.private-farm, server.estate.farm-development, server.estate.farm-daily-output, shared.catalog.consumables
 identity 00712 server.estate.farm-boost-items
 term redevelopment credit = one extra Develop or Maintain run on any later or the same farm day
@@ -16,6 +16,7 @@ rule Using a Harvest Order Paper requires an owned farm and runs one extra day s
 rule Activating the Develop boost special item sets development gain to floor(gain x 1.5) for Develop runs during its activation (Sailing Era: until the end of the farm day). It does not change technology gain.
 rule Opening an item pack grants its reviewed item list from the consumables catalog. Refuse opening until the list is reviewed.
 rule Every boost use and its effect commit in one transaction with the item consumption. A replayed use request consumes one item only.
+rule Sailing Era choice (D106): Keep special item 4 as a consumed inventory activation for the stated farm day. Refuse a second activation that day without spending it. No undocumented award source.
 data Begin = Boost items  |  Records 6
 data Reading guide = Item | US client id | item skill | Sailing Era effect | catalog lookup | client icon
 data Boost Land Redevelopment Handbook = 1510011 | 722 Land Redevelopment | +1 redevelopment credit | artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.land-redevelopment-handbook.txt | resources.uwo-extracted/groups/images/sb/b758fd9a61d9dc1b381e/block-08111.png
@@ -26,6 +27,7 @@ data Boost Complete Techniques for Production = 1500959 | none | pack, contents 
 data Boost Increases effects of Develop = special item 4 | none | development x1.5 for the farm day | US client special_item 4 | not located
 data End = Boost items
 data Skill records = artifacts.c.skills/artifact.00694.shared.catalog.skills.land-redevelopment.txt; artifacts.c.skills/artifact.00694.shared.catalog.skills.yield-up.txt; artifacts.c.skills/artifact.00694.shared.catalog.skills.private-farm-re-production.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~FarmBoostItems_' passed 11/11
 ref [1] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | US English client text / Client items 1500876, 1500959, 1503026, 1503031, 1510011; Client skill 622, 626, 722; Client special_item 4
 ref [2] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki Privatefarm / JP development 2
 ref [3] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | Japanese wiki related pages / Related consumables, Related token exchange, Related bonus quest, Related privilege
@@ -40,6 +42,7 @@ test FarmBoostItems_should_refuse_order_paper_when_no_facility_would_produce
 test FarmBoostItems_should_add_27_development_when_develop_boost_is_active_and_total_level_is_90
 test FarmBoostItems_should_consume_one_item_when_use_request_is_replayed
 test FarmBoostItems_should_delete_credits_when_farm_relocates
+test FarmBoostItems_should_keep_pack_closed_when_contents_are_unreviewed
 open What do the two Complete Techniques packs contain in the US edition?
 open How is the special item "Increases effects of Develop" obtained and how long does activation last?
 open Does a Harvest Order Paper production advance the 10-production output-change gate and the 30-production decline? Sailing Era counts it like any day step.
