@@ -1,10 +1,13 @@
 title Overland passage
-status undone
+status done
 depends server.world.landing-site
 identity 00111 server.world.overland-passage
 fact The Songsan-ri middle tier specifies entrance 12181 and prerequisite 18335. [1]
 rule Walk to a linked passage in the current field. Check the passage's own discovery or quest flags and transfer to the linked entrance with a return point. Preserve location on failure.
+rule Sailing Era choice (D106): Use paired reachable field anchors in both directions. A walk command moves to a local anchor and crosses to its paired entrance. Resolve completed quest flags through captain unlocks linked to the definition, without starting quests. Reject unknown gates or active fights. Connect West Candia and Inland Crete with the same chart access as the existing survey walk. Do not open any more landing sites.
 data Evidence 1 = resources.general/nojoy/dungeon.txt / dungeon.id=34528, entrance,requirements
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~OverlandPassage_|Name~DirectLand_|Name~LandingSite_|Name~LandStrikes_' passed 19/19
 ref [1] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.dungeon.nojoy.txt | Dungeon sites and tiers (Nojoy / dungeon) / dungeon.id=34528, entrance,requirements
 test OverlandPassage_should_reach_interior_when_link_and_flags_match
 test OverlandPassage_should_preserve_location_when_quest_flag_is_missing
+test OverlandPassage_should_refuse_other_scenes_and_locked_links_when_walking

@@ -1,5 +1,5 @@
 title Expedition objectives
-status undone
+status done
 depends server.world.dungeon-floor, server.wonders.lighthouse-route, server.wonders.rhodes-route, server.world.labyrinth-layout, server.world.expedition-party
 identity 00479 server.world.expedition-objectives
 rule Load the selected row puzzle, boss and response for each retained site. Present its clue before activating controls. Collect actor, target, order and time server-side. One actor cannot occupy two simultaneous stations. A solved puzzle opens its route. The listed boss response opens the damage window. Each expedition uses its own discovery and reward selection.
@@ -9,8 +9,11 @@ rule For the authored difficulty profiles, standard objectives preview the clue 
 rule Use authored_boss_pattern to specify the tier's version of the site's encounter. Where it changes the general response, validate the tier version once. In the approach give the party a safe demonstration of its main clue. During the fight show the tell before the attack, allow ordinary damage between attacks and reward a correct response with a clear opening. Deep Fort pinnacle uses its specified guarded windows. Keep route-specific naval beasts and their entry conditions independent of expedition guardian objectives.
 rule On standard use ordinary controls at every supported party size. A failed read costs position or the current opening. Repeat the tell and offer a matching landmark hint after two consecutive errors. A single puzzle error cannot wipe a full-health standard party. Support symbol pings for distant clues and a visual equivalent for sound cues.
 rule Use small_party_solution for one or two captains in both modes. Keep sequentially set devices latched while a solo captain travels, fights or carries an object. A duo may divide the same work. Apply this to the selected solution, boss and detour as well as the approach. Replace simultaneous bearings or handoffs with logged signals or secured objects. For three to five, distribute concurrent jobs across at most three people outside pinnacle. Size enemy pressure and recovery windows for the admitted count. A solo captain can evade, operate each device and finish the fight without a second character.
+rule Sailing Era choice (D106): Use the named controls in the authored puzzles as station orders. On standard or veteran approach completion unlock the first exit. Each intermediate checkpoint validates the demonstrated action, and only the tier-specific guardian response grants the opening. Both water expeditions use their own bearing controls aboard the moored ships. Use the matching source battle level and health when reviewed, otherwise upper Giza level 10 and 115 HP. Add one half base health per extra participant and one second per extra participant to the standard recovery window. Keep repeatable sectors independent of reward issuance.
+rule Sailing Era choice (D106): Use normal timed land strike damage and one additional strike of damage in an opening. The guardian answers a missed tell against the exposed captain, using the battle-level part of ordinary health.
 data Evidence 1 = expedition-roster.tsv / all 16 named sites, authored puzzle, boss and response by native tier
 data Evidence 2 = resources.jp/wiki/Labyrinth.txt / page.title=Labyrinth, #h3c5bcc4
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ExpeditionObjectives_|Name~ExpeditionParty_|Name~ExpeditionVariation_|Name~LabyrinthLayout_|Name~DungeonFloor_|Name~DungeonEntry_|Name~WaterInstance_|Name~BeastEncounter_' passed 51/51
 ref [1] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.txt | Playable expeditions by site and tier / all 16 named sites, authored puzzle, boss and response by native tier
 ref [2] artifacts.k.dungeons/artifact.00253.server.world.labyrinth-layout.labyrinth-source-notes.txt | Japanese wiki / Labyrinth / page.title=Labyrinth, #h3c5bcc4
 ref [3] https://www.newworld.com/en-us/news/articles/introducing-expeditions | design influence, unique bosses, puzzles and loot
@@ -25,3 +28,5 @@ test ExpeditionObjectives_should_offer_landmark_hint_when_standard_party_misses_
 test ExpeditionObjectives_should_use_the_selected_tier_pattern_when_a_site_has_multiple_boss_fights
 test ExpeditionObjectives_should_accept_latched_devices_when_one_captain_solves_in_sequence
 test ExpeditionObjectives_should_use_saved_bearings_when_one_ship_solves_two_passages
+test ExpeditionObjectives_should_keep_the_tier_guarded_when_a_party_tries_to_skip_its_controls
+test ExpeditionObjectives_should_attach_the_selected_approach_when_starting_at_a_reviewed_entrance

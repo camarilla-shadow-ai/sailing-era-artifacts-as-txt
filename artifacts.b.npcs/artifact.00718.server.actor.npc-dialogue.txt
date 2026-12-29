@@ -1,5 +1,5 @@
 title NPC dialogue
-status undone
+status done
 depends shared.catalog.npc-roster, server.actor.scene-interaction, server.progression.court-rank, server.progression.language-access
 identity 00718 server.actor.npc-dialogue
 term dialogue set = the original Sailing Era lines one group of NPCs speaks, sorted by situation
@@ -24,6 +24,9 @@ rule Sailing Era choice: notables, court officials and tavern maids speak person
 rule A language-gated NPC refuses only when ResolveLanguageAccess fails for that service mode. Aide speech and successful Body Language pass Speech. Body Language alone fails Reading and QuestGate. Retired: requiring the captain's own skill, dictionary or notes and ignoring the aide.
 rule Placeholders <captain>, <city>, <rank title>, <palace>, <sea area> and <place> are filled by the server; a line with any other placeholder fails the load.
 rule All shown lines are original Sailing Era text. Source dialogue companions are evidence only and are never shown to players.
+rule Sailing Era choice (D106): Read completed rank level 19 for Knight in every nation using the shared order in 00148. Reduce formal wear needed for a notable by one per rank above the starting rank, down to zero. Use the original lines in the 00718 sets and 00717 personal records. Give a short language refusal when the service mode cannot be met.
+rule Sailing Era choice (D106): For a named confirmed town post without a scene binding, use its known minimap coordinates in the local plaza at one scene unit per marker unit. Use the 70-unit town contact range. Never substitute an unverified marker for an active scene actor.
+rule Sailing Era choice (D106): When the only service of a confirmed town post requires a language, use that service mode even on the first greeting. A captain cannot use a post to reach a bound actor outside its radius.
 data Set guild-master = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.guild-master.txt
 data Set shopkeeper = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.shopkeeper.txt
 data Set shipwright = artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.shipwright.txt
@@ -46,6 +49,7 @@ data Source dialogue artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.s
 data Personal lines = in each roster file as Personal line 1 and Personal line 2
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~NpcDialogue_|Name~SceneInteraction_|Name~NpcRoster_|Name~RoyalAudience_|Name~CourtRank_|Name~LanguageAccess_' passed 99/99
 ref [1] resources.jp/wiki/Peerage.txt | JP wiki Peerage, snapshot 2026-11-26, section #af78d2bd Effects by Rank
 ref [2] resources.uwo-extracted/texts/english/story-portugal.txt | English client text dt000102.bin block 4, rows 1 and 2
 ref [3] artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.source-dialogue.txt | quests-and-events rows 2123 to 2128 and 2058 to 2067; Speaker count lines
@@ -66,6 +70,12 @@ test NpcDialogue_should_allow_speech_when_only_the_aide_knows_the_language
 test NpcDialogue_should_refuse_reading_when_only_body_language_succeeded
 test NpcDialogue_should_repeat_the_only_line_when_castaway_greeting_has_one_variant
 test NpcDialogue_should_avoid_immediate_repeat_when_two_greeting_lines_are_eligible
+test NpcDialogue_should_refuse_when_actor_is_out_of_range
+test NpcDialogue_should_apply_rank_reduction_when_notable_requires_formal_wear
+test NpcDialogue_should_prioritize_a_permit_when_a_guard_would_greet_by_name
+test NpcDialogue_should_accept_body_language_when_speech_is_requested
+test NpcDialogue_should_apply_speech_when_a_confirmed_town_post_has_only_one_service
+test NpcDialogue_should_reject_a_marker_when_the_bound_actor_is_too_far_away
 open Which court rank ID is Knight in each nation's title list? Opened resources.jp/wiki/Peerage.txt. That file does not state a title-list ID per nation.
 open What did UWO NPCs say as counter greetings? Opened resources.uwo-extracted/texts/english/story-portugal.txt. That file does not state counter greetings.
 open How much does each rank lower the formal wear value for notable NPCs? Opened resources.jp/wiki/Peerage.txt. That file does not state the reduction.

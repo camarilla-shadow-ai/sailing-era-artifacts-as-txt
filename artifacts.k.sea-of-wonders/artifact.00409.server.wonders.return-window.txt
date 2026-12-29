@@ -1,10 +1,12 @@
 title Return window
-status undone
+status done
 depends server.wonders.water-instance
 identity 00409 server.wonders.return-window
 fact The August 2020 patch changed ordinary route reentry to one hour. [1]
 fact The original route guide specified a three-hour lockout after exit. [2]
 rule At exit write the ordinary route's next-entry time for the captain. Report the remaining time at Ibn. Permit reentry at exactly one hour, including after reconnect.
+rule Sailing Era choice (D106): Use the later August 2020 patch over the launch guide for ordinary reentry, separately per captain and route.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ReturnWindow_|Name~WaterInstance_|Name~LighthouseRoute_|Name~BeastEncounter_' passed 17/17
 ref [1] https://www.gamecity.ne.jp/dol/news_cms/update/2219.html | Japanese Windows 12.003 patch, August 18 2020, reentry time
 ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/9787.html | exit and reentry after leaving mysterious waters
 test ReturnWindow_should_reject_reentry_when_3599_seconds_have_elapsed

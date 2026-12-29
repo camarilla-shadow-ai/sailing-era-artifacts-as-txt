@@ -1,0 +1,16 @@
+title Walking in town
+status done
+depends server.world.facility-entry, server.actor.scene-interaction
+identity 00833 server.world.walk-in-town
+fact The offline avatar normalizes diagonal input, walks 350 or runs 850 scene units per second, keeps a 35-unit wall clearance and tries each axis separately when blocked. [1]
+rule A docked captain can walk in the local town after admission. Recheck disguise, scene, doors and active combat. Accept direction and pace. Derive time and final position on the server and persist it for local interaction. Publish only to the same scene. Replays cannot move a second time.
+rule Keep the captain inside the street boundary. Reject movement across walls, including a long step through a thin wall. Slide along a clear axis.
+rule Sailing Era choice (D106): Limit one move to 250 milliseconds of elapsed time including the first move. Use local SceneArea boundaries and Wall anchor polylines on a flat street. A port with no mapped street has its own square plaza, ten seconds' walk in either direction from centre. Its scene identity defaults to the port identity.
+data Source = offline avatar movement and collision
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~WalkInTown_|Name~FacilityEntry_|Name~SceneInteraction_|Name~Disguise_|Name~LandStrikes_' passed 22/22
+ref [1] ../sailing-era-artifacts-as-txt.archieves/resources.tools/uwo-offline-avatar.c | blocked and movement lines 64-75, 131-150
+test WalkInTown_should_limit_distance_when_running_diagonally_after_idle
+test WalkInTown_should_slide_along_wall_when_diagonal_step_would_cross_it
+test WalkInTown_should_keep_clearance_when_a_thin_wall_or_plaza_edge_blocks_the_step
+test WalkInTown_should_persist_one_position_when_a_walk_command_is_retried
+test WalkInTown_should_refuse_when_at_sea_in_an_interior_or_in_combat

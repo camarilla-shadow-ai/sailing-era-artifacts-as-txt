@@ -1,16 +1,18 @@
 title Lighthouse route
-status undone
+status done
 depends server.progression.port-permit, server.quest.clue-sequence
 identity 00160 server.wonders.lighthouse-route
 fact The Japanese guide dates a change to 2020-08-18 that reduces the initial prerequisite to the Indian Ocean permit. [1]
 fact The English guide describes a relic prerequisite. The Japanese August 2020 update instead starts the event at the home port official with an Indian Ocean permit. [2] [3]
 rule Use the updated Japanese access profile. After the official and Ibn introduction, collect the Tunis, Naples and Cairo testimony in any order and return to Ibn. Open the approach northwest of Alexandria only for the eligible captain.
+rule Sailing Era choice (D106): Use the home official with an active Indian Ocean permit, then two talks with Ibn in Alexandria. Record visits to the craftsman at Tunis, young merchant at Naples and middle-aged man at Cairo in any order. A final talk with Ibn opens the approach. The temporary switch replaces the missing quest introduction, not the permit. Prefer the August 2020 revision over the older relic condition.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Tradition.txt / page.title=Tradition, #m5cbcfc4
 data Evidence 3 = resources.fandom/pages/Sea-of-Wonders.txt / page.title=Sea of Wonders, revision 122525, #Introduction
 data Evidence 4 = resources.jp/wiki/Tradition.txt / page.title=Tradition, #Alexandria
 data Resource artifacts.k.sea-of-wonders/artifact.00160.server.wonders.lighthouse-route.sea-of-wonders-source-notes.txt = English wiki / Sea of Wonders
 data Resource artifacts.k.sea-of-wonders/artifact.00160.server.wonders.lighthouse-route.tradition-source-notes.txt = Japanese wiki / Tradition
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~LighthouseRoute_|Name~PortPermit_|Name~CombatTechniques_' passed 20/20
 ref [1] artifacts.k.sea-of-wonders/artifact.00160.server.wonders.lighthouse-route.tradition-source-notes.txt | Japanese wiki / Tradition / page.title=Tradition, #m5cbcfc4
 ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/16150.html | changes to access requirements, August 18 2020
 ref [3] artifacts.k.sea-of-wonders/artifact.00160.server.wonders.lighthouse-route.sea-of-wonders-source-notes.txt | English wiki / Sea of Wonders / page.title=Sea of Wonders, revision 122525, #Introduction
@@ -18,3 +20,4 @@ ref [4] artifacts.k.sea-of-wonders/artifact.00160.server.wonders.lighthouse-rout
 test LighthouseRoute_should_unlock_entry_when_three_testimonies_and_permit_match
 test LighthouseRoute_should_keep_entrance_closed_when_cairo_testimony_is_missing
 test LighthouseRoute_should_refuse_introduction_when_indian_ocean_permit_is_missing
+test LighthouseRoute_should_reject_a_visit_when_the_switch_is_off_or_the_captain_is_elsewhere

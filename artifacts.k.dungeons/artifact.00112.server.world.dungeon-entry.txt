@@ -1,12 +1,17 @@
 title Dungeon entry
-status undone
+status done
 depends server.world.overland-passage
 identity 00112 server.world.dungeon-entry
 fact The English guide requires discovery of the Pyramids of Giza before exploring their dungeon. [1]
 rule At the authored ruins entrance check discovery and tier prerequisites. Allocate a fresh floor instance for the admitted party. Preserve the party outside when a required leader flag is absent.
 rule Retain the source entrance and tier identity for every site. Use its travel mode and discovery, quest or equipped-item requirements. Allocate the project expedition for the admitted party and persist its site, tier and roster before moving anyone.
+rule Sailing Era choice (D106): Preserve Nojoy 34488 and 12001 on the upper Giza route. Before quests, Dungeons:DirectGiza allows the documented Recognition 1, Theology 2 and Arabic 1 at Shore Opposite Cairo to register discovery 3238. No quest or quest payout. Keep a genuine discovery valid with this route off. Bind other land tiers only at reviewed entrances. Validate a consenting roster before transferring it.
+rule A dungeon shares the existing discovery and ornament card for the same Nojoy record. Importing a chart or seeding again must preserve its card and earlier awards.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 9
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~DungeonEntry_|Name~OverlandPassage_|Name~DungeonDirectory_|Name~OrnamentCommission_|Name~LabyrinthLayout_|Name~FortDeepExpedition_' passed 25/25
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 9
 test DungeonEntry_should_allocate_first_floor_when_pyramid_is_discovered
 test DungeonEntry_should_reject_entry_when_discovery_is_missing
 test DungeonEntry_should_leave_party_outside_when_required_equipped_item_is_missing
+test DungeonEntry_should_require_documented_skills_when_direct_giza_is_enabled
+test DungeonEntry_should_keep_the_pyramid_card_for_ornament_commissions_when_reseeding_the_entrance

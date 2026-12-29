@@ -1,5 +1,5 @@
 title Land enemies, their drops and the techniques they teach
-status undone
+status done
 depends shared.catalog.combat-techniques
 identity 00806 shared.catalog.land-enemies
 term land enemy = an NPC fought in a land battle at a landing site, outside a city or on another open field; dungeon enemies are in 00807
@@ -37,6 +37,7 @@ data Dungeon enemies and chest loot = artifacts.b.npcs.dungeon/artifact.00807.sh
 data Raw Korean transcription = artifacts.l.combat/artifact.00309.shared.catalog.fleet-enemies.land-enemies.nojoy.txt
 data Counts = 766 enemy files: 394 Korean records and 372 Japanese rows. The drop index has 3,157 lines for 718 item names. The place index has 1,385 lines.
 data Builder = ../sailing-era-artifacts-as-txt.archieves/resources.tools/script.build-npc-land-dungeon.py (one-off, 2026-12-08)
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~LandEnemies_|Name~CombatTechniques_|Name~DungeonDirectory_' passed 10/10
 ref [1] resources.general/nojoy/landnpc.txt | landnpc records, fields name, level, fields, techniques, drop_items, feature, description, ps
 ref [2] resources.general/nojoy2/landnpc.txt | second Korean export, fields lv, fieldname, technique, item_id, additionalname
 ref [3] resources.jp/wiki/ | page.title=LandingEnemy/EuropeMed, AfricaInd, AsiaPacific, America, Arctic; one file per enemy row with anchor and line

@@ -1,0 +1,19 @@
+title Tavern hosts and overnight stays
+status done
+depends shared.catalog.npc-roster
+identity 00835 server.actor.tavern-host
+fact Drinking together can raise rapport at random. Presents improve rapport. Persuasion lets a captain tell an adventure story, and a successful stay fills vigor. Only the three closest guests qualify. Seven home cities can give a random Amethyst Earring, Red Flower Broach or Jade Necklace. [1]
+fact Drink Together, Present, Tale of Adventure and Stay are commands 118 to 121. Persuasion 32 improves the effect of tales, and trains from drinking, presenting and tales. [2] [3]
+rule Only the named host at a local tavern post may accept a visit. Keep rapport per captain and host. Charge the quoted local drink price or take a carried tradable equipment gift once. Recheck that a story is the captain's own discovery. Apply the top three rule, full vigor and limited host gifts independently of meal service.
+rule Sailing Era choice (D106): Charge one menu drink for the host. Half chance of one rapport. Present gives two. One story per discovery and host gives one plus Persuasion rank. Train one unit per drink and two for a present or tale until the 100 rapport cap. Break ties by captain identity.
+rule Sailing Era choice (D106): At three rapport, Persuasion one and a top three place, a stay succeeds once per UTC day per host. With at least ten rapport roll one percent per stay for one of 501300, 528700 or 508900 once per host for life at the seven named home cities. Full bags receive no item and retain eligibility.
+data Evidence = Bar lines 53-59, command labels, Persuasion training
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~TavernHost_|Name~TavernService_|Name~NpcRoster_|Name~SkillTraining_' passed 28/28
+ref [1] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/95d64cacce0f0e5b.txt | Japanese Bar
+ref [2] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | English tavern commands
+ref [3] artifacts.c.skills/artifact.00694.shared.catalog.skills.persuasion.txt | Persuasion 32
+test TavernHost_should_charge_once_and_roll_rapport_when_drinking_together
+test TavernHost_should_take_only_tradable_carried_gear_when_giving_a_present
+test TavernHost_should_accept_a_discovery_once_when_persuasion_is_learned
+test TavernHost_should_refuse_when_no_local_host_or_below_top_three
+test TavernHost_should_restore_full_vigor_and_limit_gifts_when_staying_overnight

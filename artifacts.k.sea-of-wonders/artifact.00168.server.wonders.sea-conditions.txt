@@ -1,5 +1,5 @@
 title Sea of Wonders: sea conditions inside the instance
-status undone
+status done
 depends shared.catalog.sea-areas, server.voyage.sea-speed-up, server.voyage.sea-waves, server.world.seasonal-wind, server.voyage.sea-current, server.voyage.sea-weather, server.wonders.water-instance
 identity 00168 server.wonders.sea-conditions
 term Sea of Wonders (SoW) = the instanced phantom sea of the wonder routes (00160, 00162); not one of the 126 catalog seas
@@ -17,11 +17,13 @@ rule Sailing Era choice (project owner's recollection): no storm, blizzard or wa
 rule Sailing Era choice: no sea current and no sea speed-up inside the SoW (KR gives no speed-up); skill and item boosters still apply, including Acceleration Up and Turn Speed Up in Sea of Wonders.
 rule Water, food and equipment durability do not decrease inside the SoW.
 rule Losing to a SoW fleet restores durability and crew and returns the ship to the floor start.
+rule Sailing Era choice (D106): Use the four-floor resolution of 00162 over the English term above. Restore crew and durability to their floor-entry values on defeat, clear the encounter and keep the original floor deadline. Use the ship's current rig, applied boosters, full deployment and half-strength abeam performance for a server-timed helm order. Allow matching installed rank 1 to 3 acceleration and turn skills, highest of each.
 data Entrance sea = East Mediterranean Sea | artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.east-mediterranean-sea.txt
 data Route owners = artifacts.k.sea-of-wonders/artifact.00160.server.wonders.lighthouse-route.txt | artifacts.k.sea-of-wonders/artifact.00162.server.wonders.water-instance.txt | artifacts.k.sea-of-wonders/artifact.00409.server.wonders.return-window.txt | artifacts.k.sea-of-wonders/artifact.00411.server.wonders.report-to-ibn.txt
 data Skills = Ext. Time in Seas of Wonders = artifacts.c.skills/artifact.00694.shared.catalog.skills.ext-time-in-seas-of-wonders.txt | Sea of Wonders Benefit = artifacts.c.skills/artifact.00694.shared.catalog.skills.sea-of-wonders-benefit.txt
 data Rewards = Paper Fragment with a Tower = artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.paper-fragment-with-a-tower.txt | Lighthouse of Alexandria = artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.lighthouse-of-alexandria.txt
 data Related = Fish in the Sea of Wonders album = artifacts.k.memorial-albums/artifact.00673.shared.memorial.fish-in-the-sea-of-wonders.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~SeaOfWonders_|Name~RhodesRoute_|Name~WaterInstance_|Name~BeastEncounter_|Name~LionRelics_|Name~ReturnWindow_|Name~SeaSpeedUp_|Name~SeaCurrent_|Name~SeaWaves_' passed 55/55
 ref [1] resources.fandom/pages/Sea-of-Wonders.txt | EN fandom Sea of Wonders, page.id 30704, revision 122525 (2026-06-08), Mysterious Waters, Additional info, Sea of Wonders maps
 ref [2] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=90009204.txt | Ivyro zone page 90009204 Sea of Wonders, header fields
 ref [3] artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.sea.nojoy.txt | Record 3100759 A strange sea
@@ -34,6 +36,7 @@ test SeaOfWonders_should_give_same_speed_when_heading_changes
 test SeaOfWonders_should_ignore_sea_current_when_inside
 test SeaOfWonders_should_apply_acceleration_up_when_ship_has_the_skill_inside
 test SeaOfWonders_should_restore_crew_and_return_to_floor_start_when_fleet_loses
+test SeaOfWonders_should_apply_turn_and_item_boosts_when_sailing_inside
 open Is there wind, a current or a storm inside the UWO SoW? Rules follow the project owner's memory until a source is found.
 open Does KR "A strange sea" wave 10 mean SoW floors have waves that matter?
 open Are the 5 oc100 client maps the SoW floors? Their shapes do not clearly match the EN floor names.

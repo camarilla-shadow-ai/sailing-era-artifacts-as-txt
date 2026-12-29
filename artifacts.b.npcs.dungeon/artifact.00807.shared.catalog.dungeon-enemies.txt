@@ -1,5 +1,5 @@
 title Dungeon enemies, chest loot and hidden-passage sales
-status undone
+status done
 depends shared.catalog.combat-techniques, shared.catalog.dungeon-directory, shared.catalog.land-enemies
 identity 00807 shared.catalog.dungeon-enemies
 term dungeon enemy = an NPC fought on a dungeon floor or in a ruins interior
@@ -28,6 +28,7 @@ data Sites, tiers and Sailing Era expedition designs = artifacts.k.dungeons/arti
 data Land enemies and technique teachers = artifacts.b.npcs.land/artifact.00806.shared.catalog.land-enemies.txt
 data Counts = 304 enemy files: 166 Korean records and 138 Japanese rows. 16 loot files. The drop index has 3,475 lines for 1,344 item names.
 data Builder = ../sailing-era-artifacts-as-txt.archieves/resources.tools/script.build-npc-land-dungeon.py (one-off, 2026-12-08)
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~DungeonEnemies_|Name~LandEnemies_|Name~DungeonDirectory_|Name~CombatTechniques_' passed 15/15
 ref [1] resources.general/nojoy/landnpc.txt | landnpc records whose fields are dungeon tiers or Ruins Interior fields
 ref [2] resources.general/nojoy/field.txt | field.fieldtype = Ruins Interior
 ref [3] resources.general/nojoy/dungeon.txt | dungeon records: name, floors, dungeon_rank, boarding_pass, requirements, discoveries, acquisition_items

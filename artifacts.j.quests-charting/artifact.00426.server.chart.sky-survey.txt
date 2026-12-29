@@ -3,9 +3,23 @@ status done
 depends server.chart.survey, server.adventure.celestial-observation
 identity 00426 server.chart.sky-survey
 fact The atlas separates starry-sky survey objectives from land and sea survey work. [1]
+fact The atlas names Galileo at Pisa, prior Ursa Major discovery and a return to Galileo to report. [2]
+fact Ursa Major requires Recognition 2, Astronomy 4 and Theology 3, with a night observation off Cape Cod. [3]
+fact Astronomy has conflicting level requirements of 52 and 76. The English learning fee is 50000 ducats. [4]
 rule For an active sky zone count the required observations by celestial ID. Complete the chart only when the zone's objective set is satisfied, then hand its reward to the survey report service.
+rule Sailing Era choice (D106): Until D25, Charting:DirectSky enabled by default lets Galileo open a first Ursa Major observation chart in Pisa in lieu of the prior quest. Require Adventure 52 and the three ranks of the Ursa Major observation. No quest, discovery, card or money is granted on admission.
+rule Sailing Era choice (D106): As no teacher or early astronomy training route exists, Galileo offers a temporary 50000 ducat lesson per missing rank to Adventure 52 captains, up to Astronomy 4, Recognition 2 and Theology 3. Only Astronomy may be learned from scratch and consumes a free slot. Use the seeded JP level 52, also supported by Astronomer, above the English 76.
+rule Sailing Era choice (D106): Measure Ursa Major off Cape Cod between 18 and 06 world time with those ranks and normal Recognition vigor. The initial chart can be reported once at Pisa. Use the same sky observation progress for the existing verified celestial sites. Preserve earned access if disabled.
 data Evidence 1 = resources.jp/wiki/WorldAtlas.txt / page.title=WorldAtlas, #tb92dcea
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~SkySurvey_' passed 2/2
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~DirectSky_|Name~SkySurvey_|Name~CelestialObservation_|Name~SkillLearning_|Name~DirectLand_' passed 14/14
 ref [1] artifacts.j.quests-charting/artifact.00430.server.chart.land-survey.worldatlas-source-notes.txt | Japanese wiki / WorldAtlas / page.title=WorldAtlas, #tb92dcea
+ref [2] artifacts.j.quests-charting/artifact.00430.server.chart.land-survey.worldatlas-source-notes.txt | lines 159 to 174, start and report
+ref [3] artifacts.j.quests-adventure-guild/artifact.00721.shared.catalog.adventure-guild-quests.shapeshifting-of-a-young-maiden.txt | revision 114555, discovery, reqSkills and stepfinal
+ref [4] artifacts.c.skills/artifact.00694.shared.catalog.skills.astronomy.txt | English revision 122331 and JP Skill List 2026-11-26
 test SkySurvey_should_complete_chart_when_all_required_stars_are_observed
 test SkySurvey_should_ignore_duplicate_when_observing_same_star_twice
+test DirectSky_should_refuse_when_disabled_outside_pisa_or_below_level
+test DirectSky_should_charge_only_for_missing_ranks_when_taking_galileo_lessons
+test DirectSky_should_require_the_three_ranks_when_opening_and_keep_existing_charts
+test DirectSky_should_complete_once_at_night_off_cape_cod_when_galileo_has_opened_the_chart
+open No documented quest-free training sequence for Astronomy before Ursa Major.

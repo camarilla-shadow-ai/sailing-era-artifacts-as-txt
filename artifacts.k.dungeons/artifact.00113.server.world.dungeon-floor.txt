@@ -1,16 +1,20 @@
 title Dungeon floor
-status undone
+status done
 depends server.world.dungeon-entry
 identity 00113 server.world.dungeon-floor
 fact Tier 34528 spans floors 4 through 8 and distinguishes boss-floor discovery from hidden-room chest discovery. [1]
 rule Completing the authored encounter objective unlocks its exit. Killing all ordinary enemies alone cannot bypass an unsolved gate. At the tier endpoint issue the boss-clear discovery once. Opening a hidden chest grants only its own configured result. Key cleared rooms and opened chests by instance.
+rule Sailing Era choice (D106): Upper Giza assigns one reviewed JP upper encounter per floor by listed level, then the shaft keeper uses the leader's stats. Both mirrors and the lit seal must be set for the final clear. Use the ordinary strike interval and recovery. A dungeon victory gives no additional field payment. Refuse return to sea from a private floor.
 data Evidence 1 = resources.general/nojoy/dungeon.txt / dungeon.id=34528, floors,discoveries,acquisition_items
 data Title touching this = Relic Hunter | artifacts.c.titles/artifact.00810.shared.catalog.titles.relic-hunter.txt
 data Title touching this = Relic Chaser | artifacts.c.titles/artifact.00810.shared.catalog.titles.relic-chaser.txt
 data Title touching this = The Keeper of Secrets | artifacts.c.titles/artifact.00810.shared.catalog.titles.the-keeper-of-secrets.txt
 data Title touching this = Deepseeker | artifacts.c.titles/artifact.00810.shared.catalog.titles.deepseeker.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~DungeonFloor_|Name~DungeonEntry_|Name~LandStrike|Name~ItemCombination|Name~LandingSite_' passed 27/27
 ref [1] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.dungeon.nojoy.txt | Dungeon sites and tiers (Nojoy / dungeon) / dungeon.id=34528, floors,discoveries,acquisition_items
 test DungeonFloor_should_unlock_exit_when_floor_is_cleared
 test DungeonFloor_should_grant_boss_discovery_when_floor_eight_is_cleared
 test DungeonFloor_should_preserve_hidden_reward_when_chest_is_unopened
 test DungeonFloor_should_keep_exit_closed_when_puzzle_is_unsolved_and_enemies_are_defeated
+test DungeonFloor_should_record_hidden_result_once_when_chest_is_opened_twice
+test DungeonFloor_should_return_to_the_entrance_when_leaving_mid_run

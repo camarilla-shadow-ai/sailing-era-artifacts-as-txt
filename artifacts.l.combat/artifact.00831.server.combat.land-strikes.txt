@@ -1,0 +1,21 @@
+title Ordinary strikes in voluntary land combat
+status done
+depends server.world.landing-site, shared.catalog.land-enemies
+identity 00831 server.combat.land-strikes
+fact Health is 30 plus five times job career level plus the floored half of the two other levels inside the multiplier. Fatigue reduces current health. [1]
+fact Attack adds equipment, career level (1.1 times for battle) and 0.8 times the sum of four per matching skill rank, two per melee Sword Mastery rank and mastery points divided by 25. [1]
+fact Defense adds equipment and the same career contribution. Four attack adds one damage, ten defense prevents one. The four academic attack bonuses are 5, 10, 10 and 15 percent and the last two also improve defense. [1]
+rule Start only on explicit request, against a listed local non-player enemy. Check current scene, living actors, interaction range and server clock on every strike. Never infer consent to fight a captain.
+rule Save health, gauge, time and outcome with the captain's place. Record each strike as a LandHit. Count a victory once for the victor's field chart. Allow retreat without reward.
+rule Sailing Era choice (D106): Select Japanese field rows with positive level and HP and exact field names. Place the opponent one scene unit from the captain. Use one second between strikes as for battle remedies, one reply per surviving defender and one minute before another fight as for gathering.
+rule Sailing Era choice (D106): Use Battle level for an unassigned career and zero unrecorded weapon mastery and personal fatigue. Give enemies their level as attack and defense. Floor attack and defense separately, damage is max(1, 5 + floor(attack / 4) - floor(defense / 10)) using the documented minimum attack item damage as base. Each successful normal strike builds 25 gauge to 200.
+rule Sailing Era choice (D106): Pay a listed positive integer ducat amount once per captain and enemy. One first-victory draw at 1 percent for a listed rare War Sword (US equipment 400305) or Firebomb (1500027), one unit if space permits. No award for duplicate requests or subsequent victories. These two are deliberate game selections, not cross-edition identity claims.
+data Source catalog = artifacts.b.npcs.land/artifact.00806.shared.catalog.land-enemies.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~LandStrikes_|Name~LandEnemies_|Name~LandTask_|Name~DirectLand_|Name~LandingSite_|Name~PersonalLoadout_' passed 50/50
+ref [1] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/49fcf2c78b506b3e.txt | Japanese wiki Combat wikitext lines 88-107 and 190
+test LandStrikes_should_apply_career_skills_equipment_and_armour_when_computing_damage
+test LandStrikes_should_refuse_when_opponent_is_not_a_local_field_enemy
+test LandStrikes_should_trade_hits_only_when_server_wait_has_elapsed
+test LandStrikes_should_record_victory_and_pay_once_when_replayed_or_fought_again
+test LandStrikes_should_end_without_reward_when_retreating_or_defeated
+open No documented base damage, ordinary swing time or per-enemy rare drop probabilities.

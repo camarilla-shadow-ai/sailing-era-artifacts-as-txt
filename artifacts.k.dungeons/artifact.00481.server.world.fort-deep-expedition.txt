@@ -1,5 +1,5 @@
 title Fort San Domingo deep floors
-status undone
+status done
 depends server.world.expedition-party, server.world.expedition-objectives, server.world.expedition-recovery
 identity 00481 server.world.fort-deep-expedition
 fact The deep source tier spans 9-15. It lists discovery 5078 and equipment 7725 as prerequisites, and discoveries 5082 and 309112 from different triggers. [1] [4]
@@ -9,12 +9,16 @@ rule On pinnacle floor 15 the commander calls one flag pattern above two shutter
 rule On boss completion grant Tamsui Dictionary (5082). On the optional hidden-room chest grant Contract of a Bloodless Surrender (309112). Keep both distinct across reconnect and retries. This is the sole pinnacle tier, an authored difficulty choice.
 rule Show call, target order and window start on all clients. On pinnacle accept station occupancy only from five distinct active party members inside their marked areas. Confirm before the eight-second deadline using server time. Reset all transient flags on wipe and re-arm the phase at full boss health.
 rule On standard deep floors 9-11 record the signals and latch the posts in order. On floors 12-14 secure the lantern at a marked mooring before crossing, then recover it. On floor 15 read the call, latch the posts and open the matching shutter; allow travel between actions. Broadcast the half-health reversal and validate the reversed order. For three to five standard captains offer lookout, posts and gate in parallel. Both standard and pinnacle preserve the dictionary and independent hidden chest.
+rule Sailing Era choice (D106): At Tamsui the Nanban merchant opens the survey temporarily with Dungeons:DirectFortUpper on. Require 47000 adventure fame, Recognition 10, Archaeology 12 and Chinese 1. Register 5064, no quest pay. Dungeons:DirectFortMiddle separately accepts 5076 and Chinese 1 at Tamsui. Use the expedition lobby for every tier. Both settings default on.
+rule Sailing Era choice (D106): Mark discrete stations with Go followed by Use. Relay red, blue, gold with alternating readers then hold west, east and gate. Alternate port and starboard on floors 12-14, moor before crossing. Use the west shutter first and the east shutter after reversal. Standard latches have no response deadline. Require a fresh call before damage resumes at half health.
 data Evidence 1 = resources.fandom/pages/Dungeons.txt / page.title=Dungeons, revision 122858
 data Evidence 2 = resources.general/nojoy/dungeon.txt / dungeon.id=34538, floors,entrance,discoveries
 data Evidence 3 = resources.general/nojoy/dungeon.txt / dungeon.id=34540, floors,requirements,discoveries
 data Evidence 4 = resources.general/nojoy/dungeon.txt / dungeon.id=34542, floors,requirements,discoveries,acquisition_items
 data Evidence 5 = dungeon.jsonl / English block 4, record 6
 data Evidence 6 = resources.fandom/pages/List-of-Abbreviations.txt / page.title=List of Abbreviations, revision 118681
+data Evidence 7 = resources.quests/english-pages/32675.txt revision 108019, Abandoned Quest / reqSkills, fameAdv, steps 3-4 and unlocking deeper sections.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~FortDeep_|Name~ExpeditionRecovery_|Name~ExpeditionObjectives_|Name~ExpeditionParty_|Name~ExpeditionVariation_|Name~DungeonFloor_|Name~DungeonEntry_' passed 64/64
 ref [1] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.dungeons.english-wiki.txt | English wiki / Dungeons / page.title=Dungeons, revision 122858
 ref [2] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.dungeon.nojoy.txt | Dungeon sites and tiers (Nojoy / dungeon) / dungeon.id=34538, floors,entrance,discoveries
 ref [3] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.dungeon.nojoy.txt | Dungeon sites and tiers (Nojoy / dungeon) / dungeon.id=34540, floors,requirements,discoveries
@@ -28,3 +32,9 @@ test FortDeep_should_reverse_signal_order_when_boss_crosses_half_health
 test FortDeep_should_restart_floor_fifteen_when_final_party_wipes
 test FortDeep_should_grant_dictionary_only_when_boss_dies_with_hidden_chest_closed
 test FortDeep_should_complete_reversed_call_solo_when_standard_posts_are_latched
+test FortDeep_should_require_fame_and_skills_when_surveying_at_tamsui
+test FortDeep_should_require_two_readers_and_three_operators_when_relaying_the_flags
+test FortDeep_should_switch_the_crossing_when_the_tide_changes
+test FortDeep_should_close_the_shutter_when_the_deadline_arrives
+test FortDeep_should_allow_parallel_lookout_when_three_standard_captains_answer
+test FortDeep_should_require_chinese_and_upper_clear_when_middle_route_is_enabled

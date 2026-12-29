@@ -1,0 +1,20 @@
+title Solar Barge research and travel
+status done
+depends server.research.ancient-technology
+identity 00836 server.travel.solar-barge
+fact Command 384 is Research the Solar Barge. [1]
+fact The palace secretary at the national capital handles the initial construction. The bow, hull and stern are separate tasks. [2]
+fact Board at the departure port for the Acropolis, disengage to return immediately to the departure capital. The move on Monday morning invalidates the passage. [3]
+fact Title 71 describes repeated use and is lost when Atlantis moves. [4]
+rule Keep the title effect gated. No unlimited rides. Check the server world for Atlantis, captain's origin, home capital and construction progress. Save the return port across disconnects. Do not let a normal departure escape the Acropolis. Always allow return from a valid passage even when access has closed.
+rule Sailing Era choice (D106): Use SolarBarge:DirectResearch (default on) to bypass the episode and decrees at the home palace secretary after ancient navigation research. Record Bow, Hull and Stern in order, with no quest or quest rewards. At most one trip per captain and move cycle. Use Monday 10:00 Japan time (01:00 UTC) for the weekly reset. Keep the existing world availability setting.
+data Source = ImperialOrder section Atlantis, AncientTechnology sections arrival and Acropolis
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~SolarBarge_|Name~AncientTechnology_|Name~Carriage_|Name~PortDeparture_|Name~TitleCatalog_' passed 13/13
+ref [1] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | command 384
+ref [2] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/cce683d5564d9b6b.txt | ImperialOrder 179-216
+ref [3] artifacts.p.research/artifact.00257.server.research.ancient-technology.ancienttechnology-source-notes.txt | arrival and Acropolis
+ref [4] artifacts.c.titles/artifact.00810.shared.catalog.titles.master-of-ancient-technologies.txt | Master of Ancient Technologies
+test SolarBarge_should_require_home_research_and_switch_when_starting_construction
+test SolarBarge_should_refuse_when_any_part_is_missing_or_atlantis_is_absent
+test SolarBarge_should_restore_departure_port_when_disengaging_after_access_closes
+test SolarBarge_should_invalidate_the_passage_when_monday_arrives_even_with_title

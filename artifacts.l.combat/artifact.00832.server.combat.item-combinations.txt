@@ -1,0 +1,24 @@
+title Item combinations and weapon mastery
+status done
+depends server.combat.land-strikes
+identity 00832 server.combat.item-combinations
+fact Directed attacks form combinations. The second and third effective ranks are about 1.5 and 2 times normal. Minimum damage is 5. Trade careers pay 75 percent of gauge. Reuse time units are tenths of a second. [1]
+fact Mastery caps at 1000, affects attack, speed, accuracy and critical chance. Switching to another copy of the same weapon gives two points. Prior experience with the family accelerates learning. Unused weapons can lose mastery. [1]
+fact Korean listings give native consumable IDs, ports and shop prices. The drop index clarifies machine translated names. [2] [3]
+rule Only a living participant can spend one carried attack item during a ready fight. Use server time, position, defense and career. Reject insufficient gauge or reuse before changing either actor or the inventory. No repeated effect on replay.
+rule Apply the directed item chain, effective rank, damage, status duration and cooldown at impact. A third link followed by a rank three or higher technique gives a finishing attack. Reset an interrupted chain.
+rule Count successfully used weapons per captain and award capped mastery once on victory. Recheck the equipped weapon on attacks.
+rule Sailing Era choice (D106): Use a rank three starter for each family, mapped to Nojoy 5535 dart, 5536 poison, 5561 torch, 5464 intoxicant, 5560 stone, 5533 sticky oil, 5548 explosive and 5553 blinding powder. Prefer the named drop index and Lisbon price over literal machine translations. Follow the horizontal chains and alternating vertical arrows. Floor rank and round gauge up. Consecutive items only, three links maximum. Poison ticks each elapsed second through its duration. Oil halves reply frequency. Blind blocks ordinary replies and intoxication blocks special replies. Finish adds a base damage step per rank.
+rule Sailing Era choice (D106): For an armed ordinary attack start at 90 percent accuracy, gain one point of accuracy and critical chance and save 10 milliseconds per 100 mastery. Critical damage is 1.5 times normal. At victory award one point per weapon model used, two instead if switched between copies or catching up to a better known family member. Reduce unused models by one on a 10 percent roll. No mastery from retreat, or repeated requests.
+data Source = Combat lines 174-240 and 414-423
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ItemCombinations_|Name~ItemShop_|Name~LearnTechnique_|Name~CustomTechnique_|Name~LandTechnique_|Name~LandStrikes_|Name~CombatTechniques_|Name~ElementalMatch_' passed 44/44
+ref [1] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/49fcf2c78b506b3e.txt | Japanese Combat attack items and mastery
+ref [2] ../sailing-era-remake/SailingEra.Migrations.PostgreSQL/Seed/vendor-listings.tsv | Nojoy npcsale, Consumable (Land battle)
+ref [3] artifacts.b.npcs.land/artifact.00806.shared.catalog.land-enemies.drop-index.txt | Nojoy item IDs
+test ItemCombinations_should_raise_rank_when_three_linked_items_hit
+test ItemCombinations_should_preserve_supplies_when_reuse_or_gauge_blocks_the_attack
+test ItemCombinations_should_use_the_documented_price_when_buying_a_torch_in_lisbon
+test ItemCombinations_should_apply_two_capped_points_when_switching_to_another_copy
+test ItemCombinations_should_accelerate_practice_when_a_family_is_already_known
+test ItemCombinations_should_apply_status_and_merchant_cost_when_using_control_items
+test ItemCombinations_should_improve_speed_accuracy_and_critical_hits_when_mastery_increases

@@ -1,12 +1,17 @@
 title Beast encounter
-status undone
+status done
 depends server.wonders.water-instance, server.combat.naval-volley
 identity 00163 server.wonders.beast-encounter
 fact The Colossus guide describes Leviathan engaging nearby ships and taking cannon damage, with some items and skills ineffective. [1]
 fact The Cetus chapter places its beast in a Lighthouse-route area and describes attacks on approaching ships. [2]
 rule Spawn the route's configured beast only in its eligible chamber. Enter naval combat on approach. Resolve the encounter from the beast profile, including immune effects and a configured attack warning before impact. Award the clear only to participating survivors.
+rule Sailing Era choice (D106): Use the Lighthouse's Cetus and Rhodes's Leviathan with a voluntary approach to the second-floor chamber. Start at twice minimum cannon range from the beast, move one minimum range per approach and engage at 30 metres. Warn for the naval charge time of 6 seconds before each 20 durability strike. Use 100 health, no armour, one round per volley, two seconds reload, functional fitted cannons only. Reject attempts to end battle or inflict a ship ailment on the beast without spending the item. Only participating surviving ships get clear credit, once per battle, with no farmable item reward.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~BeastEncounter_|Name~WaterInstance_|Name~LighthouseRoute_|Name~NavalVolley_|Name~LandEnemies_|Name~DungeonEnemies_' passed 147/147
 ref [1] https://www.gamecity.ne.jp/dol/topics_cms/update/11236.html | Colossus world guide 2, new sea battle
 ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/12738.html | chapter 3, new mythical beast
 test BeastEncounter_should_begin_fight_when_ship_approaches_leviathan
 test BeastEncounter_should_ignore_immune_effect_when_item_is_used
 test BeastEncounter_should_credit_clear_when_beast_is_defeated
+test BeastEncounter_should_apply_the_warning_before_damage_when_the_captain_waits
+test BeastEncounter_should_refuse_approach_when_outside_the_eligible_chamber
+test BeastEncounter_should_allow_personal_supplies_when_their_effect_is_not_immune

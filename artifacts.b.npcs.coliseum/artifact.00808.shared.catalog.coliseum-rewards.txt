@@ -1,5 +1,5 @@
 title Coliseum missions, opponents and coin awards
-status undone
+status done
 depends shared.catalog.land-enemies, server.competition.coliseum-mission
 identity 00808 shared.catalog.coliseum-rewards
 term Rome coin = the Coliseum currency, earned in missions and land battles and exchanged for award chests
@@ -21,6 +21,7 @@ rule Look up what the Coliseum gives by award, mission or NPC. Show the coin pri
 rule List the fixed awards always, and show which pattern supplies the rest of the weekly lineup.
 rule Keep award contents as the source wrote them. Link an award to its client item record when one exists.
 rule Sailing Era choice: this catalog is evidence only. Mission flow stays in 00187 coliseum mission, and the land battle rework decides which rewards Sailing Era keeps.
+rule Sailing Era choice (D106): Link duplicated first-volume names by the numbered US client name. Read Maritime and Adventurer High-Rank Reward 1 as Advanced Award 1 alongside the listed Advanced Award 2 entries. Keep the original display names. Unnamed exchange rows remain evidence only.
 data Coin awards (fixed and Patterns A to D) = artifacts.b.npcs.coliseum/artifact.00808.shared.catalog.coliseum-rewards.coin-awards.txt
 data Pattern calendar = artifacts.b.npcs.coliseum/artifact.00808.shared.catalog.coliseum-rewards.pattern-calendar.txt
 data Advanced missions and their exchanges = artifacts.b.npcs.coliseum/artifact.00808.shared.catalog.coliseum-rewards.advanced-missions.txt
@@ -29,6 +30,7 @@ data Score and coin table = artifacts.b.npcs.coliseum/artifact.00808.shared.cata
 data NPCs and clerk shops = artifacts.b.npcs.coliseum/artifact.00808.shared.catalog.coliseum-rewards.english-wiki-npcs-and-shops.txt
 data Mission flow = artifacts.m.competition/artifact.00187.server.competition.coliseum-mission.txt
 data Land enemies that also give coins = artifacts.b.npcs.land/artifact.00806.shared.catalog.land-enemies.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ColiseumRewards_|Name~LandEnemies_|Name~DungeonEnemies_' passed 19/19
 ref [1] resources.jp/wiki/Colosseum.txt | Colosseum: Overview #o123e372, Coin Exchange #Trade, Pattern Prediction Table #l5970aac, Aide Co-op Missions #Adjutant, Advanced Missions #Senior
 ref [2] resources.fandom/pages/Rome__Coliseum.txt | EN wiki Rome/Coliseum page id=14916 revision 117886
 ref [3] resources.googledrive/docs/techs-heroforever.txt | HeroForEver's Techs guide, How to obtain techs
@@ -38,6 +40,9 @@ test ColiseumRewards_should_give_249_coins_when_score_is_19999
 test ColiseumRewards_should_show_fixed_awards_and_pattern_b_when_the_week_uses_pattern_b
 test ColiseumRewards_should_allow_one_exchange_when_cook_the_glutton_mission_is_cleared
 test ColiseumRewards_should_link_client_item_1500527_when_land_battle_advanced_award_is_shown
+test ColiseumRewards_should_keep_entrance_clerk_and_source_when_looking_up_a_vendor
+test ColiseumRewards_should_preserve_unverified_dates_and_unknown_scores_when_reading_the_tables
+test ColiseumRewards_should_keep_numbered_client_identity_when_a_first_volume_label_repeats
 open Opponent rosters for normal missions are not listed; the source says only that strength follows Maritime Level and weapons are random.
 open Chest contents give no rates; it is unknown whether an award gives all listed items or a random pick.
 open The other four Coliseum entrances are not described in any local source.

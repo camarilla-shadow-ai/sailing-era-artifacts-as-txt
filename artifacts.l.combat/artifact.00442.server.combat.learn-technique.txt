@@ -1,12 +1,18 @@
 title Learn technique
-status undone
+status done
 depends server.combat.land-technique, server.progression.learn-skill
 identity 00442 server.combat.learn-technique
 fact Eligible land victories can teach a technique based on skills, weapon and technique rank. The revised rules allow learning a technique unused by the opponent. [1]
 rule On a settled land victory evaluate learnable techniques against the winner's skills and equipped weapon. Use a configured draw and persist at most one new technique for the victory receipt. Keep already learned entries out of the pool.
+rule Sailing Era choice (D106): Prefer the revised JP rank table to the earlier guide requiring use. Uniformly select one eligible published move. Rank 1 or 2 has 75 percent chance, rank 3 has 10 percent or 90 percent if used by the enemy, rank 4 has 50 percent if used, otherwise none. Rank 5 stays closed. A landed technique advances its own attribute by one up to the highest linked requirement of 5. Start with 1. Only actual moves used in this battle count as observed.
+rule Sailing Era choice (D106): Activate basic rank 1 attacks with unambiguous weapon families and no recorded prerequisites. Place melee challengers at half a scene unit to fit their documented range. For 1018972 enforce Sniping 3 and 1018020 with Power 5 from the Korean row.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Combat__Technic.txt / page.title=Combat/Technic, #d01debac
 data Resource artifacts.l.combat/artifact.00442.server.combat.learn-technique.combat-technic-source-notes.txt = Japanese wiki / Combat/Technic
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~LearnTechnique_|Name~LandTechnique_|Name~LandStrikes_|Name~CombatTechniques_|Name~ElementalMatch_' passed 20/20
 ref [1] artifacts.l.combat/artifact.00442.server.combat.learn-technique.combat-technic-source-notes.txt | Japanese wiki / Combat/Technic / page.title=Combat/Technic, #d01debac
 test LearnTechnique_should_learn_eligible_technique_when_opponent_did_not_use_it
 test LearnTechnique_should_preserve_skill_list_when_weapon_requirement_fails
+test LearnTechnique_should_draw_once_when_victory_is_replayed_or_all_moves_are_known
+test LearnTechnique_should_use_rank_and_observation_when_drawing_at_the_probability_boundary
+test LearnTechnique_should_require_skill_and_practice_when_learning_the_second_crossbow_move

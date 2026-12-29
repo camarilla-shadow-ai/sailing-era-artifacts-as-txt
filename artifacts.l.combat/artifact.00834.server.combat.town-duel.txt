@@ -1,0 +1,18 @@
+title Town duel permission and invitations
+status done
+depends server.world.walk-in-town, server.combat.land-strikes
+identity 00834 server.combat.town-duel
+fact The town duel option enables land combat between players. Equipment takes no wear in a duel. [1]
+fact Command 57 requests a duel. [2]
+rule Both players must opt in. Only the invited captain can accept a current invitation. Check location, distance, permission, blocks, and the two participants again before each hit. Either side can stop. Permission is off initially.
+rule Resolve hits with land combat statistics and server time. Preserve equipment, inventory, mastery, currency, experience, field chart progress and the outcome of ordinary land fights.
+rule Sailing Era choice (D106): Match the fleet invitation lifetime of 30 seconds, use twice walking clearance for range and the 60 second land recovery period for inactivity. Either participant may decline or yield. Use the existing one second basic strike interval for each duellist.
+data Source = Combat lines 14-15, main menu command 57
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~TownDuel_|Name~WalkInTown_|Name~LandStrikes_|Name~ElementalMatch_|Name~FleetInvitation_' passed 20/20
+ref [1] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/49fcf2c78b506b3e.txt | Japanese Combat town duel permission and durability
+ref [2] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | English Duel Request
+test TownDuel_should_require_both_permissions_when_inviting_another_captain
+test TownDuel_should_require_the_invitee_and_current_invitation_when_accepting
+test TownDuel_should_refuse_when_expired_blocked_or_apart
+test TownDuel_should_stop_damage_when_either_side_withdraws_permission
+test TownDuel_should_resolve_timed_hits_without_wear_or_prizes_when_both_agree

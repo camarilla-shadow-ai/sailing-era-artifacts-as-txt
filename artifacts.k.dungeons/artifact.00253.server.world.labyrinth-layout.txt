@@ -1,14 +1,18 @@
 title Labyrinth layout
-status undone
+status done
 depends server.world.dungeon-floor
 identity 00253 server.world.labyrinth-layout
 fact In the great labyrinth, room contents change between entries and rooms can contain devices or strong enemies. [1]
 rule Generate a connected room layout from an instance seed. Retain it for reconnecting explorers. Verify each room device before unlocking its gate. A fresh expedition may choose a new seed.
+rule Sailing Era choice (D106): Nojoy 505167 uses Inland Crete 11937. Dungeons:DirectLabyrinth temporarily replaces the two quest chains with on-site registration of Knossos Palace and Cretan Pottery at 10000 adventure fame (Labyrinthos), Recognition, Archaeology, Theology, Search and English 1 per 00321. No quest payouts. Closing the switch blocks fresh direct entries.
+rule Sailing Era choice (D106): Generate three linked rooms per sector like upper Giza. Mark each thread turn on the saved room. Peg the return gate, follow the two turns, then lead the charge to the pillar. The server saves each activated device.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Labyrinth.txt / page.title=Labyrinth, #o508a5a8
 data Resource artifacts.k.dungeons/artifact.00253.server.world.labyrinth-layout.labyrinth-source-notes.txt = Japanese wiki / Labyrinth
 data Title touching this = Deepseeker | artifacts.c.titles/artifact.00810.shared.catalog.titles.deepseeker.txt
 data Title touching this = Seeker of the Unknown | artifacts.c.titles/artifact.00810.shared.catalog.titles.seeker-of-the-unknown.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~LabyrinthLayout_|Name~DungeonEntry_|Name~DungeonFloor_|Name~OverlandPassage_' passed 16/16
 ref [1] artifacts.k.dungeons/artifact.00253.server.world.labyrinth-layout.labyrinth-source-notes.txt | Japanese wiki / Labyrinth / page.title=Labyrinth, #o508a5a8
 test LabyrinthLayout_should_restore_same_rooms_when_rejoining_existing_expedition
 test LabyrinthLayout_should_keep_gate_closed_when_device_is_unsolved
+test LabyrinthLayout_should_require_the_switch_and_both_surveys_when_entering_without_quests
