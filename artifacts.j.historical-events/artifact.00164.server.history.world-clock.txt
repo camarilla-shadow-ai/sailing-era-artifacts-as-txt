@@ -1,10 +1,12 @@
 title World clock
-status undone
+status done
 depends server.session.authority, server.storage.unit-of-work
 identity 00164 server.history.world-clock
 fact The guide ties historical events to World Clock period changes and allows divergence from recorded history. [1]
 rule Maintain one authoritative period and event phase per world. When the configured transition arrives publish the matching event and its participation window. Persist the transition before notifying sessions. Advance it once across a server restart.
+rule Sailing Era choice: A reviewed period-only program publishes the new historical period without any intervention, quest or reward. Keep incomplete branch handlers closed.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 39
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3655/3655 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 85/85
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 39
 test WorldClock_should_open_matching_event_when_period_changes
 test WorldClock_should_preserve_event_instance_when_world_restarts

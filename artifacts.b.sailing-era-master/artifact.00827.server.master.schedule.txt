@@ -1,0 +1,15 @@
+title Sailing Era event schedule
+status done
+depends server.master.direction, server.history.world-clock, server.history.event-program, server.history.limited-event, server.competition.sea-feud, server.competition.pirate-faction
+identity 00827 server.master.schedule
+rule Sailing Era choice: A reviewed ClockCycle and HistoricalPeriod select the matching HistoricalEvent. Announce the period and participation window. Route verified activity through the event program. A scheduled LiveEvent supplies hourly appearances, eligibility and exchanges.
+rule Sailing Era choice: Check recorded ProsperityEvent dates and SeaHazard areas for world context. Leave their effects to their own services.
+rule Sailing Era choice: Announce Epic Sea Feud voting before the configured ballot closes. Check weekly, at least 15 days after the last end, more than 9 days before a clock change and outside historical events. Announce the winning port, contested waters and windows. Keep closed pending D25 and settlement decisions.
+rule Sailing Era choice: Announce Epic Pirate Feud registration, clans, island region, cutoff at 22:00 the preceding day and three 83-minute windows before battle. Keep closed pending the score table and benefits.
+rule Sailing Era choice: Schedule only complete, reviewed, quest-free handlers. Neither an approved list entry nor a decision bypasses these checks.
+rule Sailing Era choice: Reject unsupported gates and rewards. Recheck a reserved event before opening. If review or its period no longer matches, keep it announced until corrected.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3655/3655 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 85/85
+test MasterSchedule_should_hold_announcement_when_approval_is_withdrawn
+test MasterSchedule_should_reject_unready_feuds_and_quests_when_listed
+test MasterSchedule_should_report_active_prosperity_and_local_hazards_when_choosing
+open Which live event profiles, feud schedules and reward tables are approved?

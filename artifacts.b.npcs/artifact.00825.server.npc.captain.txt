@@ -26,11 +26,18 @@ rule Sailing Era choice (owner 2026-12-29, D102): On ship loss recover like a pl
 rule Sailing Era choice: D92 actions include hiring crew, provisioning, repairs, gathering and fishing at sea and crafting a known recipe. Show local choices and limits. Use player checks, costs and history. Recheck before applying a decision.
 rule Sailing Era choice: Offer attack, board, defend and run plans only in a live battle. Apply ordinary steering and battle orders. Never force boarding or escape. Record the accepted order. A malformed or late answer cannot stop the sea clock.
 rule Sailing Era choice: Show each known craft as one attempt with required materials, fee and vigor. Show gathering vigor, recovery time and fishing sailing interval. Suppress collecting while a previous attempt is pending.
+rule Sailing Era choice (owner 2026-12-29, D103): Free NPC captains can join a player and NPC captains may fight one another.
+rule Sailing Era choice (owner 2026-12-29, D104): Read how often they fight, join and decide from live backend settings.
+rule Sailing Era choice: An accepted battle plan continues every battle tick with ordinary reload and helm rules until replaced, its target sinks or battle ends.
+rule Sailing Era choice: Joining, fighting and attacking players start off. Each per-world interval starts at 60 real seconds for joining, fighting and automatic decisions. Read settings while running. Keep explicit fixture scripts and all six profiles separate.
+rule Sailing Era choice: A free captain marked Ally toward the player quotes its configured wage when the player's granted rank is at least its own. Require a live ordinary invitation and matching quote. No wage without an explicit amount. Transfer the quoted wage once at acceptance. Both retain property, history and identity. The captain may leave or the hiring leader may release it. Both reuse ordinary membership.
+rule Sailing Era choice: An independent NPC pursues a visible Hostile captain, passes friends, fleet mates and protected targets, and stops on lost sight. Use ordinary engagement range, sea protection, battle, recovery and notoriety. Restore both ships after a restart. Apply the separate player permission in addition to the fight switch. Notify connected participants through the ordinary battle channel.
+data Storage = WorldProvider reads World.Npcs from worlds.npc_settings. NpcMemoryProvider stores the optional wage, employer and last hiring and battle times in npc_memories.contract.
 data Additional NUnit regression = NpcCaptain_should_hire_supply_and_repair_with_local_offers
 data Additional NUnit regression = NpcCaptain_should_gather_and_fish_only_in_current_water
 data Additional NUnit regression = NpcCaptain_should_craft_only_a_known_recipe
 data Additional NUnit regression = NpcCaptain_should_choose_attack_board_defend_or_run_in_a_live_battle
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3655/3655 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 85/85
 test NpcCaptain_should_exclude_account_login_when_linked_to_an_npc
 test NpcCaptain_should_remember_both_directions_once_when_commands_commit_and_replay
 test NpcCaptain_should_offer_only_local_actions_when_reading_a_captain
@@ -60,5 +67,18 @@ test NpcCaptain_should_limit_hiring_and_provisions_when_money_is_short
 test NpcCaptain_should_show_gathering_cost_and_wait_when_collecting_at_sea
 test NpcCaptain_should_show_recipe_cost_and_materials_when_a_book_is_known
 test NpcCaptain_should_ignore_a_battle_plan_when_its_target_has_sunk
+test NpcContract_should_join_and_pay_once_when_ally_accepts_offer
+test NpcContract_should_decline_when_rank_relation_or_wage_is_missing
+test NpcContract_should_recheck_wage_and_frequency_when_owner_changes_settings
+test NpcContract_should_keep_ship_and_history_when_released_or_resigning
+test NpcEncounter_should_restore_both_ships_when_server_restarts
+test NpcEncounter_should_announce_battle_when_player_attacks_are_enabled
+test NpcEncounter_should_use_battle_and_notoriety_when_hostile_captains_meet
+test NpcEncounter_should_pass_by_when_friendly_protected_or_player_attacks_disabled
+test NpcEncounter_should_chase_only_visible_enemies_when_outside_engagement_range
+test NpcCaptain_should_repeat_volley_after_reload_when_plan_is_unchanged
+test NpcCaptain_should_keep_steering_until_replaced_when_boarding
+test NpcCaptain_should_respect_live_interval_when_choosing_again
+open Which wage and payment interval should apply per captain? Approve the proposed eligibility, hostility and frequency settings?
 open When should each captain decide?
 open Which proposed profiles in resources.domain/npc-captains.txt does the owner approve? How do the six behave before AI control?

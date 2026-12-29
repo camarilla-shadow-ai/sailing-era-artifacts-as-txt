@@ -1,12 +1,15 @@
 title Limited event
-status undone
+status done
 depends server.encounter.regional-fleet, server.reward.numbered-lot
 identity 00424 server.history.limited-event
 fact The 2025 smuggler event used hourly fleet appearances and notebooks obtained as spoils for reward exchanges. [1]
 rule Define event instances with their own window, eligibility and coupon ledger. During the authored window publish one eligible fleet per hourly slot and accept the notebook at its named exchanger. Retire spawns at closure. Expired historical promotions require an expressly scheduled project event.
+rule Sailing Era choice: Use the server interaction at the named exchanger. Charge the configured notebook stack and grant only a fully supported catalog reward through ordinary inventory and wallet rules. Record one credit for the exchange in the same command.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/LiveEvent__SmugglersHiddenNotebook.txt / page.title=LiveEvent/SmugglersHiddenNotebook, #h968b205
 data Resource artifacts.j.historical-events/artifact.00424.server.history.limited-event.liveevent-smugglershiddennotebook-source-notes.txt = Japanese wiki / LiveEvent/SmugglersHiddenNotebook
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3655/3655 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 85/85
 ref [1] artifacts.j.historical-events/artifact.00424.server.history.limited-event.liveevent-smugglershiddennotebook-source-notes.txt | Japanese wiki / LiveEvent/SmugglersHiddenNotebook / page.title=LiveEvent/SmugglersHiddenNotebook, #h968b205
+test LimitedEvent_should_spend_notebook_once_when_exchanger_matches
 test LimitedEvent_should_spawn_once_when_clock_revisits_same_hour
 test LimitedEvent_should_reject_exchange_when_event_window_is_closed

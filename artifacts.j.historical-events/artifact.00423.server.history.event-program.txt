@@ -1,9 +1,10 @@
 title Event program
-status undone
+status done
 depends shared.catalog.clock-event-register, server.history.world-clock, server.history.trade-intervention, server.history.imperial-election, server.history.race-return
 identity 00423 server.history.event-program
 fact The guide distinguishes quest, investment and election interventions. Historical quests occupy the imperial-order slot. An election has a winning candidate and no third outcome. [1]
 rule Register each reviewed event by period, intervention type, branch table and effect schedule. Route a verified activity only to the active event's handler. Require its actual participation for personal benefits. Reject an election profile with a draw branch before activation.
+rule Sailing Era choice: Refuse a commission fixture when the imperial slot is occupied. Accept a verified activity receipt once for a matching enrolled captain, handler and open window. Keep live commissions closed under D25.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/WorldClock.txt / page.title=WorldClock, #qa5ba85c
 data Evidence 2 = resources.jp/wiki/WorldClock__GIW.txt / page.title=WorldClock/GIW, #p7f7b202
@@ -48,11 +49,13 @@ data Resource artifacts.j.historical-events/artifact.00423.server.history.event-
 data Title touching this = Pioneer of History | artifacts.c.titles/artifact.00810.shared.catalog.titles.pioneer-of-history.txt
 data Title touching this = Minister of History | artifacts.c.titles/artifact.00810.shared.catalog.titles.minister-of-history.txt
 data Title touching this = Vanquisher of History | artifacts.c.titles/artifact.00810.shared.catalog.titles.vanquisher-of-history.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3655/3655 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 85/85
 ref [1] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-source-notes.txt | Japanese wiki / WorldClock / page.title=WorldClock, #qa5ba85c
 ref [2] artifacts.j.historical-events/artifact.00423.server.history.event-program.worldclock-giw-source-notes.txt | Japanese wiki / WorldClock/GIW / page.title=WorldClock/GIW, #p7f7b202
 ref [3] artifacts.j.historical-events/artifact.00423.server.history.event-program.worldclock-election-source-notes.txt | Japanese wiki / WorldClock/Election / page.title=WorldClock/Election, #g191b81f
 ref [4] artifacts.j.historical-events/artifact.00423.server.history.event-program.txt | Japanese wiki / WorldClock/Ganador / page.title=WorldClock/Ganador, #c383851b
 ref [5] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-the-battle-of-pavia-source-notes.txt | Japanese wiki / WorldClock/The Battle of Pavia / page.title=WorldClock/The Battle of Pavia, #d4c85f27
+test EventProgram_should_count_verified_activity_once_when_handler_matches
 test EventProgram_should_reject_draw_branch_when_registering_electoral_event
 test EventProgram_should_reject_commission_when_imperial_slot_is_occupied
 test EventProgram_should_withhold_personal_benefit_when_captain_did_not_intervene

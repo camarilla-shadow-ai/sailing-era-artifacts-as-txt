@@ -1,0 +1,21 @@
+title Sailing Era Master
+status done
+depends server.storage.unit-of-work, server.storage.command-receipt
+identity 00826 server.master.direction
+rule Sailing Era choice (owner 2026-12-29, D105): An algorithm directs world events. A local or remote AI can later choose through the same interface under the same rules.
+rule Sailing Era choice: Show only eligible approved windows and recent event memory for this world. Prefer the earliest opening then stable occurrence ID. Choose off the tick without a transaction. Fall back on a late, failed or invalid answer. Recheck against live settings and world state before committing.
+rule Sailing Era choice: Announce once per approved occurrence, open at the start, close at the exclusive end and settle once, catching up after restart. Store the reason and each phase in the transaction. Ordinary handlers own outcomes and rewards. Never activate a quest or an unimplemented handler.
+rule Sailing Era choice: One world lock serializes transitions. Use EventInstance for identity, window and past events, EventPhase for progress, DurableEvent for notifications and MasterDecision for selection history.
+rule Sailing Era choice: MasterSettings starts disabled with no approved occurrences or regions. Limit concurrent reservations to 1, announcements to one per 3600 seconds, quiet time after closure to 3600 seconds, maximum reward to 0 ducats, decision deadline to 5 seconds and view to 16 candidates and 16 recent events.
+rule Sailing Era choice: Read settings on every pass. A disabled director pauses. Existing reservations keep their windows. No new reservation may exceed the limits or overlap quiet time.
+rule Sailing Era choice: Check once per second. An empty captain list addresses all connected captains in the world. Send the same occurrence ID and phase on retry.
+data Storage = WorldProvider reads World.Master from worlds.master_settings. EventInstanceProvider stores the selected period, audience and reason in event_instances.master_decision. Settled rows remain the decision log and memory.
+data Window = One unique occurrence ID, region, UTC opening and closing times, sea areas and eligible captain IDs, with either a live event ID or a historical event ID and clock cycle ID.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3655/3655 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 85/85
+test Master_should_deliver_only_committed_notices_when_restarted
+test Master_should_announce_open_close_and_settle_once_when_restarted
+test Master_should_use_algorithm_when_answer_is_invalid_late_or_failed
+test Master_should_recheck_limits_when_settings_change_during_decision
+test Master_should_skip_unapproved_or_excess_events_when_limits_apply
+test Master_should_open_once_when_two_servers_compete
+open Does the owner approve the settings and which windows and regions may be enabled?
