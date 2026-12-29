@@ -1,5 +1,5 @@
 title Items and treasure chests
-status undone
+status done
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00325 shared.catalog.item-awards
 fact The Korean Nojoy treasurebox table contains 7482 records. [1]
@@ -8,6 +8,7 @@ rule Return the documented contents of a selected box with its region, acquisiti
 rule A currency-priced dated sale is a provenance record. Do not enable purchase or copy its pool to a battle chest.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
 rule Stage each relation row by pinned database snapshot and SQLite rowid. Retain its native grouping ID. Never deduplicate listings or awards solely by grouping ID. Group rows for display only after preserving their original identities.
+rule Inspect the Korean Nojoy treasurebox rows by group in source row order, including all sale metadata. Battle payouts require a published, matched, non-sale award and container. Unknown weights stay empty.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.general/nojoy/treasurebox.txt / Korean Nojoy, treasurebox, all rows, occurrence key=snapshot and rowid, grouping field=id, 7482 records, native IDs 351464 to 3919669
 data Evidence 2 = resources.general/nojoy/treasurebox.txt / treasurebox, rowid 66 and 67, id and row contents
@@ -19,7 +20,9 @@ data Part artifacts.d.rewards/artifact.00325.shared.catalog.item-awards.treasure
 data Part artifacts.d.rewards/artifact.00325.shared.catalog.item-awards.treasure-chests.nojoy[5].txt = Treasure chest contents (Nojoy / treasurebox)  |  1007 records  |  2049771 13th Anniversary through 2915535 Sun Red
 data Part artifacts.d.rewards/artifact.00325.shared.catalog.item-awards.treasure-chests.nojoy[6].txt = Treasure chest contents (Nojoy / treasurebox)  |  984 records  |  2915535 Sun Red through 3620460 18th Birthday
 data Part artifacts.d.rewards/artifact.00325.shared.catalog.item-awards.treasure-chests.nojoy[7].txt = Treasure chest contents (Nojoy / treasurebox)  |  929 records  |  3620460 18th Birthday through 3919669 Babylon
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ItemAwards|Name~EraEligibility|Name~LocalizedRecord|Name~ItemCatalog|Name~VendorListing|Name~LootSettlement|Name~InventorySource' passed 35/35
 ref [1] artifacts.d.rewards/artifact.00325.shared.catalog.item-awards.txt | Treasure chest contents (Nojoy / treasurebox) / Korean Nojoy, treasurebox, all rows, occurrence key=snapshot and rowid, grouping field=id, 7482 records, native IDs 351464 to 3919669
 ref [2] artifacts.d.rewards/artifact.00325.shared.catalog.item-awards.treasure-chests.nojoy[1].txt | Treasure chest contents (Nojoy / treasurebox) / treasurebox, rowid 66 and 67, id and row contents
 test ItemAwards_should_exclude_historical_sale_when_listing_battle_rewards
 test ItemAwards_should_keep_both_award_rows_when_box_key_351464_repeats
+test ItemAwards_should_keep_origin_period_and_weight_unknowns_when_reading_a_dated_offer

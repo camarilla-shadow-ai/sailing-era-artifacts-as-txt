@@ -1,5 +1,5 @@
 title Rare goods
-status undone
+status done
 depends server.trade.market-quote
 identity 00205 server.trade.rare-goods
 term Rare price level = one of five sale levels of a rare trade good: Spike, High, Medium, Low, Bottom (US names; JP Surge, High Price, Mid-value, Low Price, Low-value)
@@ -17,6 +17,8 @@ rule A good is never rare at a port that sells it or within its source region; t
 rule Sailing Era choice: the rare price level moves every 10 minutes on the minute; it rises one level per tick while fewer than 100 units were sold in the world in that tick and falls one level per 100 units sold; after 3 ticks at High it goes to Spike or Bottom with equal chance.
 rule Sailing Era choice: the price within a level is drawn from the US Seville band of that level, scaled by the port's distance from the source.
 rule Sailing Era choice (friendly): if the level changes while the sale screen is open, the sale is not lost; the new quote is shown for confirmation.
+rule Sailing Era choice (D106): use the ten 2026 JP group pools intersected with US-priced ordinary goods having a known selling port. Use specialty home or otherwise the cheapest US supplier as source. Missing band levels use the adjacent recorded endpoint toward Medium. Only a port outside that culture with no purchase listing can pay a premium. Add 5% per specialty distance step relative to Seville, with the ordinary sale price as a floor. An unknown distance gives no adjustment. Other goods retain their ordinary rules.
+rule Sailing Era choice (D106): draw uniformly from 168 to 216 whole hours, start at Medium, keep unsold selections and redraw sold ones without duplicates. A Spike lasts one tick then returns to High if demand holds. Draw once per level and tick across the world. The keeper gives the group hint. A changed level or rotation replaces the affected quote for a fresh confirmation without settling any of the basket.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 33
 data Rotation register = artifacts.h.trade/artifact.00205.server.trade.rare-goods.rotation-2026.txt
 data Rare price bands = block "US rare trade good prices (English wiki)" in 43 goods files of artifacts.d.trade-goods*
@@ -24,6 +26,7 @@ data Model check = rare rotation every 7-9 days (JP 2026 table: 7 d 19x, 8 d 37x
 data Model check = unsold rare good climbs to High, then Spike or a plunge (EN wiki) | levels seen: ['Bottom', 'High', 'Low', 'Medium', 'Spike'] | pass (simulator, seed 7)
 data Model check = a large sale drops the level at the next tick (EN and JP wiki) | level after 500 units: Bottom | pass (simulator, seed 7)
 data Simulator = ../sailing-era-artifacts-as-txt.archieves/resources.tools/trade-step6b/simulate.py | one-off replay of the model rules; run from the repository root
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~RareGoods|Name~Market|Name~TradeGood|Name~SettleCargo|Name~PurchaseOrder|Name~Haggle|Name~Specialty|Name~Nanban|Name~CulturalRestriction|Name~PriceFluctuation' passed 382/382
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 33
 ref [2] resources.fandom/pages/Rare-Trade-Goods.txt | English wiki Rare Trade Goods, revision 122708 (2026-07-01), paragraphs Selling price, Market Update, Area
 ref [3] resources.jp/wiki/TradeItem__Rare.txt | JP wiki TradeItem/Rare, snapshot 2026-11-26, sections Price Fluctuation, How to Read the Sell Price, Rare Trade Goods History
@@ -38,6 +41,11 @@ test RareGoods_should_not_mark_good_rare_when_port_sells_it
 test RareGoods_should_rise_one_level_when_99_units_sell_in_a_tick
 test RareGoods_should_fall_one_level_when_100_units_sell_in_a_tick
 test RareGoods_should_show_new_quote_when_level_changes_while_sale_screen_is_open
+test RareGoods_should_warn_once_when_one_hour_remains
+test RareGoods_should_scale_from_seville_when_source_distance_changes
+test RareGoods_should_exclude_the_source_when_no_shop_lists_the_good
+test RareGoods_should_draw_spike_or_bottom_when_high_lasts_three_ticks
+test RareGoods_should_keep_the_hint_when_two_keepers_share_a_culture
 open What are the exact rules for the level moves (units per step, how long High lasts, chance of Spike)? Sources give only the behaviour.
 open What does "too close to its source" mean in distance or regions?
 open No US rotation history was found; only the JP 2026 and 2018-2025 tables exist locally.

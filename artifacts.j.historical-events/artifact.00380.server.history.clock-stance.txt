@@ -1,16 +1,25 @@
 title Clock stance
-status undone
+status done
 depends server.history.world-clock
 identity 00380 server.history.clock-stance
 fact A captain's answers to Alias determine a stance and the fortune can later be retaken in Frankfurt. [1]
 fact Stances determine direction and player actions affect distance. [2]
 rule Keep the latest eligible answer per captain for the open clock cycle. At closure use the majority stance for direction and the configured activity thresholds for distance. A tie holds the period. Persist the decision before entering the new cycle.
+rule Sailing Era choice (D106) | Offer Alias's fortune at any port office, including Frankfurt. Answer Advance or Reverse. Retake the fortune at Frankfurt. One activity point for each distinct captain who answers, never for a revision. Use the highest met cycle threshold. One point moves one period, ten points move two. Limit distance to the number of other approved periods. Wrap in the Master program order. With no answers use the normal calendar. Equal nonzero totals hold. No payment or prizes.
+rule Sailing Era choice (D106) | Enable voting on the existing Master calendar by seeding StanceThresholds. Save the thresholds on opening each cycle and decide under the world lock before publishing a period. Legacy decided cycles keep their selected program.
+rule Alias accepts revisions in the city named by the resident catalog when the Frankfurt record has no map marker.
 data Evidence 1 = resources.jp/wiki/WorldClock.txt / page.title=WorldClock, #xa59717e
 data Evidence 2 = resources.jp/wiki/WorldClock.txt / page.title=WorldClock, #n17f15b9
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ClockStance_|Name~Master|Name~WorldClock_|Name~SeaFeud_|Name~EventProgram_|Name~Calendar_|Name~ClockCycle_' passed 50/50
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ClockStance_|Name~Master|Name~WorldClock_|Name~SeaFeud_|Name~EventProgram_|Name~Calendar_|Name~ClockCycle_' passed 51/51
 ref [1] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-source-notes.txt | Japanese wiki / WorldClock / page.title=WorldClock, #xa59717e
 ref [2] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-source-notes.txt | Japanese wiki / WorldClock / page.title=WorldClock, #n17f15b9
 ref [3] https://www.gamecity.ne.jp/dol/topics/10th_anniversary/memorial_monthly.htm | historical events in Memorial World, period changes
 test ClockStance_should_hold_period_when_stances_tie
 test ClockStance_should_use_latest_stance_when_a_captain_revises_answer
 test ClockStance_should_ignore_vote_when_cycle_is_closed
+test ClockStance_should_follow_activity_thresholds_when_a_majority_advances
+test ClockStance_should_reject_a_revision_when_away_from_frankfurt
+test ClockStance_should_resume_the_calendar_when_a_tied_period_has_been_published
+test ClockStance_should_allow_revision_when_alias_is_listed_in_frankfurt_without_a_marker
 open What stock weighting converts player actions and stances into the distance moved by the World Clock?

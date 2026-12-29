@@ -1,12 +1,17 @@
 title Login stamp
-status undone
+status done
 depends server.session.authority, server.storage.command-receipt
 identity 00402 server.reward.login-stamp
 fact The login stamp is shared among an account's characters and can be collected by one character per day. [1]
 rule Return the active day and award to eligible sessions. Claim atomically against account and reward day and grant to the winning character.
+rule Sailing Era choice (D106) | Use the documented Queen Christina column in order, fifteen accepted account claims then repeat. Keep progress through absence. The daily day is UTC midnight to midnight. Require a current selected captain, account and binding and the displayed award and date. Reject a date at or before the last accepted date across sessions. Grant the named items only, with no cash substitute or purchase.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Item__LoginStamp.txt / page.title=Item/LoginStamp, #t16c68bb
 data Resource artifacts.d.rewards/artifact.00402.server.reward.login-stamp.item-loginstamp-source-notes.txt = Japanese wiki / Item/LoginStamp
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~LoginStamp_|Name~NumberedLot_|Name~CommandReceipt_|Name~Session_|Name~SessionAuthority_|Name~Inventory_|Name~PortInvestment_' passed 107/107
 ref [1] artifacts.d.rewards/artifact.00402.server.reward.login-stamp.item-loginstamp-source-notes.txt | Japanese wiki / Item/LoginStamp / page.title=Item/LoginStamp, #t16c68bb
 test LoginStamp_should_grant_once_when_two_characters_claim_same_stamp
 test LoginStamp_should_allow_claim_when_next_reward_day_begins
+test LoginStamp_should_keep_the_limit_when_a_new_session_replays_or_the_clock_moves_back
+test LoginStamp_should_leave_the_stamp_available_when_inventory_is_full
+test LoginStamp_should_return_to_the_first_award_when_fifteen_claims_finish

@@ -1,0 +1,23 @@
+title Company Nanban trade
+status done
+depends server.trade.nanban-permit, server.company.admission
+identity 00839 server.company.nanban-trade
+fact The representative offers 4000 points of one good at a town official in one delivery. The rates are the personal gift rates. [1]
+fact Members send one kind of 10 to 100 goods from the company office to one trading town. Shipments cannot be consecutive. The stock increase is about four times a direct exchange. [1]
+fact Partner town exchanges also affect company performance. On the 15th at noon personal performance resets and grants one random company good per ten points up to 50. [1]
+fact The monthly sailing threshold is 500 times one more than the roster size. The merchant distributes ten Master's Smithy Tools at high performance. [1] [2]
+rule At the local official consume only the necessary cargo for the first company permit. Require the leader. Keep this grant separate from the captain's. Allow a single partner. Members ship only owned unreserved foreign goods at the home office.
+rule Sailing Era choice (D106) | Reuse the destination exchange value, stock and contribution formula. Use a stock tick for the shipping cooldown. Post four times the units to stock with the trade. No East Asian or Premium returns can fund shipments. A member's direct exchange there gives the same performance change. Count once.
+rule Sailing Era choice (D106) | Assess at 12 UTC on the 15th. Keep company points. Rotate one shared random partner good. Pay earned units at the office once before the next assessment. Carry no unclaimed prize into the following month. Require positive personal performance and liner eligibility for one ten-tool award at the partner. Track membership and do not grant backdated awards to new members.
+data Tool = 1500014 Master's Smithy Tools, Casting recipe 1306
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~CompanyNanban_|Name~Company|Name~NanbanPermit_|Name~EasternExchange_|Name~ShipSheet_|Name~HoldCargo_|Name~SettleCargo_' passed 127/127
+ref [1] https://wikiwiki.jp/gvo/NanbanTrade | JP NanbanTrade 2026-11-26 #company, #b84c8c4e, #jbb603e5, #ja5af5d1
+ref [2] https://wikiwiki.jp/gvo/NanbanTrade/OceanLiner | JP NanbanTrade/OceanLiner 2026-11-26 lines 1 to 8
+test CompanyNanban_should_open_only_the_company_route_when_the_leader_gives_four_thousand_points
+test CompanyNanban_should_leave_cargo_when_a_deputy_or_a_short_gift_applies
+test CompanyNanban_should_accept_ten_to_one_hundred_when_a_member_uses_the_home_office
+test CompanyNanban_should_block_immediate_repeats_when_the_stock_tick_has_not_passed
+test CompanyNanban_should_credit_the_company_once_when_a_member_trades_at_the_partner
+test CompanyNanban_should_pay_at_most_fifty_goods_once_when_monthly_assessment_arrives
+test CompanyNanban_should_forbid_a_resale_loop_when_a_member_returns_a_company_prize
+test CompanyNanban_should_pay_ten_tools_once_when_the_partner_and_member_qualify

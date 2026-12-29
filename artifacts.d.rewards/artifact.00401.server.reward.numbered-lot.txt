@@ -1,12 +1,20 @@
 title Numbered lot
-status undone
+status done
 depends shared.catalog.item-awards, server.storage.command-receipt
 identity 00401 server.reward.numbered-lot
 fact A numbered lot requires free inventory space and has a common award pool plus awards specific to its number. [1]
 rule Resolve one configured draw for one held lot. Record the chosen award in its receipt before granting it and removing the lot. Retain the lot if space is unavailable.
+rule Sailing Era choice (D106) | Offer the 16 English numbered tickets only, with a single opening per captain per server UTC day. Refuse earlier dates even after reconnect. Require a free slot before opening. Only the numbered service may resolve these earned tickets. No ticket sale, quest action or real currency.
+rule Sailing Era choice (D106) | Use the survey frequencies as relative weights, with equal selection within each intrinsic group. Use the explicit numbered list for group membership where the probability table has garbled translations. Use neighbouring number 12 for 13 and number 15 for 14 and 16. Omit unidentified rank cards and divide their group among the named items. Common items include the four purchase orders, investment book and mediation permit.
+rule Bind existing numbered ticket investment awards by exact English client name at their documented port thresholds. Reuse the port investment receipt.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Item__Consumer__lot.txt / page.title=Item/Consumer/lot, #we95159f
 data Resource artifacts.d.rewards/artifact.00401.server.reward.numbered-lot.item-consumer-lot-source-notes.txt = Japanese wiki / Item/Consumer/lot
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~NumberedLot_|Name~InventoryCatalog_|Name~ItemCatalog_|Name~Consumable_|Name~ItemAwards_|Name~Inventory_|Name~CommandReceipt_' passed 59/59
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~NumberedLot_|Name~InventoryCatalog_|Name~ItemCatalog_|Name~Consumable_|Name~ItemAwards_|Name~Inventory_|Name~CommandReceipt_|Name~PortInvestment_' passed 113/113
 ref [1] artifacts.d.rewards/artifact.00401.server.reward.numbered-lot.item-consumer-lot-source-notes.txt | Japanese wiki / Item/Consumer/lot / page.title=Item/Consumer/lot, #we95159f
 test NumberedLot_should_award_number_specific_item_when_selected
 test NumberedLot_should_preserve_lot_when_inventory_is_full
+test NumberedLot_should_keep_one_draw_per_date_when_reconnecting_or_rewinding_time
+test NumberedLot_should_draw_common_orders_when_any_of_the_sixteen_numbers_is_held
+test NumberedLot_should_open_the_earned_ticket_when_visby_reaches_its_threshold

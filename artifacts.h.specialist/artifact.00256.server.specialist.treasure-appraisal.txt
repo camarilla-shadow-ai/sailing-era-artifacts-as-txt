@@ -1,12 +1,20 @@
 title Treasure appraisal
-status undone
+status done
 depends server.combat.loot-settlement
 identity 00256 server.specialist.treasure-appraisal
 fact Enemy NPCs at land or sea may yield treasure boxes of different rarities. [1]
 rule For an eligible NPC victory draw from the configured box pool for that opponent's tier. Preserve rarity and unopened identity in inventory. At appraisal consume one box, choose from its tier's contents and issue a receipt.
+rule Sailing Era choice (D106): ordinary field wins below enemy level 30 use Plain and Normal boxes with 90 and 10 chances per thousand. Level 30 and above and the five-ship Juan de Garay world fleet use Plain, Normal, Splendid and Sparkling at 60, 30, 8 and 2 chances per thousand. No box in a special battle, on defeat or without space. Sealed boxes are single non-tradable possessions tied to their victory, original pool, tier and rarity.
+rule Use the command centre treasure hunter at Ganador headquarters and the source's five appraisal points per server UTC date with costs 1, 2, 3 and 4 in rarity order. Reject other locations, unsealed substitutes, expired or already spent boxes. A single successful claim spends the box and records the reward and daily cost together. A retry returns that receipt.
+rule Sailing Era choice (D106): equal draws between two reviewed items per tier from the later December 2021 table. Plain gives five Patriot Awards or Simple Sailor Equip. Repair Tools, Normal a Silver Tarot or Master's Thesis on Navigation, Splendid two Silver Tarot or an Ultimate Ship Blueprint, Sparkling an Ultimate Ship Blueprint or Wind God's Improved Pendant. Each unspecified quantity is one. No shop or cash offers.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/TreasureAppraisal.txt / page.title=TreasureAppraisal, #ud1b48f4
 data Resource artifacts.h.specialist/artifact.00256.server.specialist.treasure-appraisal.treasureappraisal-source-notes.txt = Japanese wiki / TreasureAppraisal
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~TreasureAppraisal|Name~ItemAwards|Name~Ganador|Name~LootSettlement|Name~LandStrikes|Name~LandItem|Name~Coliseum|Name~Inventory|Name~CaptainTrade|Name~BattleCore' passed 296/296
 ref [1] artifacts.h.specialist/artifact.00256.server.specialist.treasure-appraisal.treasureappraisal-source-notes.txt | Japanese wiki / TreasureAppraisal / page.title=TreasureAppraisal, #ud1b48f4
 test TreasureAppraisal_should_preserve_box_tier_when_it_is_carried_to_appraiser
 test TreasureAppraisal_should_grant_contents_once_when_same_box_is_appraised_twice
+test TreasureAppraisal_should_exclude_special_battles_when_the_opponent_also_sails_in_the_world
+test TreasureAppraisal_should_deliver_a_sealed_box_when_an_eligible_land_enemy_falls
+test TreasureAppraisal_should_require_a_new_utc_day_when_five_points_are_spent
+test TreasureAppraisal_should_reject_a_bought_substitute_when_no_victory_is_attached

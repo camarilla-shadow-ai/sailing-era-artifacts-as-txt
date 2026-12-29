@@ -1,10 +1,30 @@
 title Caravan leg
-status undone
+status done
 depends server.travel.caravan-formation
 identity 00199 server.travel.caravan-leg
 fact Leg Strength Upgrade 1 reduces the wait before the next overland trip by six minutes. [1]
 rule At a connected stop start an available caravan leg with its cargo and camels. Apply the selected rank's time reduction to the next departure with a zero floor. Save cargo, arrival and eligibility time together.
+rule Use the documented one-way instant leg from Xi’an to Turkey North Coast. Require a hired leader, rank 8, ten camels, and twenty with cargo. Check the whole ship hold against the rank cargo cap in 00198. Reserved goods cannot travel. Apply the hired leader policy at ranks 3, 6, 9 and 16. Leg Strength ranks cut the wait by 6, 12, 30 and 30 minutes.
+rule Sailing Era choice (D106) | The base wait is 60 real minutes, twice the highest reduction. A caravan starts with one cargo type plus one if Handling applies. Leave the original goods on the captain’s active ship, record an allocation snapshot and moor the ship at the published landing for the normal return to sea. Without a published chart connection there is no route. A new coach trip back to Xi’an repositions the caravan without clearing its wait.
+rule The Xi’an broker and banks dispatch a single expedition on the home world from rank two with a hired leader and an idle resident aide. Block further dispatch through collection or cancellation. Reserve the aide and keep the last camel while away. Show one report every four hours up to six after 24 hours. Cancel to discard all gains and release the aide. Pay the six item and point results together once and release the aide. Keep the expedition if the bag cannot fit the awards.
+rule Sailing Era choice (D106) | Publish three directly identified report tiers for each policy from the Japanese table. Adventure gives Crystal Eye 5, Effective Plague Cure 10 or Headache Medication x2 15. Trade gives Purchase Order category 4 for 5, Request Investment Book 10 or Sun-faded Old Map 15. Battle gives Asclepius’ Medicated Bath 5, Master Craftsman’s Carpentry Tools 10 or Roast Lamb 15. Points are land trade contribution. A dispatch snapshots career level, plus five for matching profession, learned skills and summed caravan abilities. A 0–99 draw plus this score at 70 or 100 selects the better reports. Use the journal to cancel or collect by dispatch ID.
+data Dispatch evidence = Japanese Caravan 954f97238b5afd7a lines 67 and 205–226, exploration table aab5394eca3ccf15, menu commands 488 and 489.
+data Travel evidence = Japanese Caravan page 954f97238b5afd7a, lines 65–85 and 157–164, rank table and instant route
 data Evidence 1 = overland_effect.jsonl / English block 4, record 2
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Caravan|Name~Carriage|Name~OverlandPassage|Name~DiscoveryReport|Name~PassengerLiner|Name~ShipDay|Name~PetVoyage|Name~SeaDay|Name~ActionCost|Name~RuntimeClock|Name~LandingSite_|Name~LandRegion|Name~ReturnToShip' passed 112/112
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ExpeditionDispatch_|Name~Caravan|Name~CamelPoints_|Name~EasternExchange_|Name~Aide|Name~HomeProduction_|Name~PortInvestment_' passed 243/243
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ExpeditionDispatch_|Name~Caravan|Name~CamelPoints_|Name~EasternExchange_|Name~Aide|Name~HomeProduction_|Name~PortInvestment_' passed 243/243
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/era-work/eight.runsettings --filter 'Name=Check_providers_should_round_trip_every_provider_on_a_fresh_database' passed 1/1
 ref [1] artifacts.g.travel/artifact.00324.shared.catalog.passage-services.txt | Overland effect (US client / overland_effect) / English block 4, record 2
 test CaravanLeg_should_reduce_wait_by_six_minutes_when_upgrade_one_applies
 test CaravanLeg_should_reject_departure_when_next_leg_is_still_locked
+test CaravanLeg_should_keep_goods_aboard_once_when_arriving_at_turkey_north_coast
+test CaravanLeg_should_reject_the_trip_when_camel_or_cargo_limits_are_exceeded
+test CaravanLeg_should_floor_the_wait_at_zero_when_reduction_exceeds_base
+test ExpeditionDispatch_should_require_a_free_resident_when_the_caravan_is_rank_two
+test ExpeditionDispatch_should_refuse_when_the_leader_rank_or_home_world_is_missing
+test ExpeditionDispatch_should_show_one_report_each_four_hours_when_read_from_the_journal
+test ExpeditionDispatch_should_grant_six_reports_once_when_the_party_returns
+test ExpeditionDispatch_should_discard_reports_when_the_captain_cancels
+test ExpeditionDispatch_should_preserve_rewards_when_the_bag_is_full
+test ExpeditionDispatch_should_apply_the_aide_and_caravan_scores_when_selecting_trade_results

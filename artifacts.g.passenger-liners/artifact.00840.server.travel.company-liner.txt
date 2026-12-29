@@ -1,0 +1,24 @@
+title Company and colony liners
+status done
+depends server.travel.passenger-liner, server.company.nanban-trade
+identity 00840 server.travel.company-liner
+fact De Liefde links the company office to the Nanban partner, 35 minutes each way. Outbound departures cost ten company points on even hours. Odd hour returns are free and require the outward ticket. [1] [2]
+fact Monthly access needs 500 performance points times the roster size plus one extra share. Relocation suspends outbound travel until reassessment. The free return survives leaving and relocation but ends on returning home by other means in the same world. [1]
+fact Visitors without the entry permit can visit the partner but cannot discover it or take their own ship to sea there. [1]
+fact Godspeed connects the company and its colony. The schedule suggests 50000 ducats and 25 minutes each way. Logging in does not disembark the captain, who must leave after the crossing and before the next departure. [1] [2] [3]
+rule Use the normal five minute UTC boarding window and passenger restrictions. Debit De Liefde performance only once for accepted outward boarding. Preserve the original endpoints on the paid ticket. Check current membership and a matching world for new outbound offers. Require ordinary port permission for discovery and sailing from the partner.
+rule Sailing Era choice (D106) | Use the listed 50000 ducats per Godspeed crossing, even hours out and odd hours back. Require a company colony port state. Keep a passenger aboard after a missed landing until the next terminal. No second fare for staying aboard.
+data Liners = 17 De Liefde and 51 Godspeed
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~CompanyLiner_|Name~PassengerLiner_|Name~CompanyNanban_|Name~PlayerPresence_|Name~EnterSea_|Name~HoldCargo_|Name~CanalTransit_|Name~ShipRace_|Name~OfflinePassage_|Name~DiscoveryMethod|FullyQualifiedName~PortVoyageTests' passed 140/140
+ref [1] https://wikiwiki.jp/gvo/NanbanTrade/OceanLiner | JP NanbanTrade/OceanLiner 2026-11-26 lines 1 to 34
+ref [2] artifacts.g.passenger-liners/artifact.00235.server.travel.passenger-liner.liner.txt | US liner records 17 and 51
+ref [3] https://wikiwiki.jp/gvo/OceanLiner | JP OceanLiner 2026-11-26 line 32
+test CompanyLiner_should_charge_ten_points_once_when_monthly_performance_qualifies
+test CompanyLiner_should_refuse_outbound_when_below_the_assessment_threshold
+test CompanyLiner_should_stop_outbound_when_the_office_moves_after_assessment
+test CompanyLiner_should_preserve_the_free_return_when_the_member_leaves_after_boarding
+test CompanyLiner_should_refuse_free_return_when_the_captain_has_no_outward_ticket
+test CompanyLiner_should_block_sailing_when_visiting_without_a_permit
+test CompanyLiner_should_wait_for_manual_landing_when_login_follows_the_colony_crossing
+test CompanyLiner_should_carry_the_passenger_back_when_the_colony_landing_is_missed
+test CompanyLiner_should_discover_the_partner_when_a_permitted_passenger_logs_in

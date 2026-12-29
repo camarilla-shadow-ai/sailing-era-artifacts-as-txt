@@ -22,9 +22,14 @@ rule Run the occurrence check at 19:00, 20:00 and 21:00 for ally ports; skip it 
 rule Sailing Era choice: 5 Patriot Awards per piece (JP) rather than the EN cap of 50 per visit; the exact trigger thresholds are configured per world.
 rule Sailing Era choice (D106): Check ally port deposits in the preceding hour for more than 100000000 ducats and at least two nations with 1000000 each. Use 19, 20 and 21 UTC. Do not consume or create quests. Use supplied eligibility and open request only.
 rule Sailing Era choice (D106): Retain the JP five awards per piece. Minor nations get one additional award per piece. Actual quest reporting stays closed under D25.
+rule Sailing Era choice (D106): Master.DirectInvestmentBattleRegistration enables temporary direct registration at a port office, replaced later by the quest (D25). Use an office outside the target and verify its port permit. One unreported investment blocks reapplication.
+rule Sailing Era choice (D106): Report each paid request once at an outside office within the event for five base trade experience per piece and the national awards. Keep fame at deposit. Block liner travel while the investment is outstanding. Use the Master threshold on by default after proving the complete route.
+rule Sailing Era choice (D106): Start Ceuta as a Portuguese ally port open also to Spanish investors so both nations can contribute to the existing trigger. Keep local shares, triple event influence and single personal merit.
+rule During battle the target office quotes million-ducat pieces up to twenty affordable pieces to holders of an unused request only.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 43
 data Patriot Awards by pieces = 1 piece 5; 2 pieces 10; 5 pieces 25; 10 pieces 50; 20 pieces 100 (JP table)
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~InvestmentBattle_|Name~Investment_|Name~PortInvestment_|Name~CourtRank_|Name~BankTransfer_|Name~MasterSchedule_' passed 95/95
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~SeaFeud_|Name~PirateFaction_|Name~InvestmentBattle_|Name~PortInvestment_|Name~Master_|Name~MasterSchedule_|Name~WorldClock_|FullyQualifiedName~BattleServiceTests|Name~NpcSeed_|Name~PirateFeud|Name~PassengerLiner_|FullyQualifiedName~MarketOrderTests|Name~BcMatch_' passed 536/536
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 43
 ref [2] resources.fandom/pages/Epic-Investment-Battle.txt | EN wiki Epic Investment Battle, page.id 31328, revision 104393
 ref [3] resources.jp/wiki/GreatInvestmentWar.txt | JP wiki GreatInvestmentWar, snapshot 2026-11-26, sections Participation, Conditions for occurrence, How to Participate, Basic Rules, End, Information
@@ -38,6 +43,11 @@ test InvestmentBattle_should_record_single_amount_when_court_rank_merit_updates
 test InvestmentBattle_should_abandon_quest_when_captain_logs_out
 test InvestmentBattle_should_refuse_withdrawal_when_bank_is_in_target_town
 test InvestmentBattle_should_skip_occurrence_when_6_days_since_last_battle
+test InvestmentBattle_should_require_permit_and_outside_office_when_requesting_once
+test InvestmentBattle_should_pay_once_and_allow_another_request_when_reporting_a_real_deposit
+test InvestmentBattle_should_block_liner_when_request_is_unfinished
+test InvestmentBattle_should_open_at_ceuta_when_two_seeded_nations_pass_threshold
+test InvestmentBattle_should_quote_affordable_pieces_when_holding_an_unused_request
 open Which total and per-nation investment amounts trigger a battle? JP calls them progression elements and only reports a 100M tendency.
 open Patriot Awards per visit: 50 (EN) or 100 for 20 pieces (JP)? Editions disagree.
 open How many extra awards do minor nations receive by influence?

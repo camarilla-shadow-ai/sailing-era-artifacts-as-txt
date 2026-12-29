@@ -24,9 +24,15 @@ rule Cancel a clan leader attack when its attacking fleet dissolves, a member lo
 rule Sailing Era choice (D106): Check every third Wednesday at 17 UTC. Day 1 is the following Thursday eight days later at 21 UTC, then Friday and Saturday. Preparation starts at the application cutoff and each prior battle end. Rotate Nassau, Port Royal and Jolo. Use 09 UTC on day eight after the last battle for benefit expiry.
 rule Sailing Era choice (D106): A verified enemy sinking pays the destroyer 5 points multiplied by the lesser of one and each opposing/own ratio for total level, clan membership and fleet size. Floor the product with a minimum of one. Only three encounters per fleet pairing. A leader retreat is worth 25 points, once per attack, with a five-minute return delay. No scoring for nonparticipants.
 rule Sailing Era choice (D106): A positive personal score entitles a captain to one 500 ducat mediator payment per event. Only a sole positive winning clan gives scoring members its nickname and one 5 percent daily chance of one free trade good on purchase. Quest money bonus 5 percent is a D25 fixture. A tie or all zero scores give no winner. Pirate Feud moves no influence. Keep schedule disabled pending live combat and market integration.
+rule Sailing Era choice (D106): Master.DirectPirateFeudRegistration enables temporary direct registration at a port office, replaced later by the quest (D25). The capital or announced island office stands in for the mediator until cutoff.
+rule Sailing Era choice (D106): Claim once after settlement at a capital or the announced island. End the nickname and free cargo roll at the documented cutoff. The first paid purchase each day consumes the chance even if the hold is full.
+rule Sailing Era choice (D106): Use the same live challenge between opposing homogeneous fleets. For a patrol challenge spawn a hostile clan galleon and large carrack with the existing naval battery and level profiles, at 200 and 300 metres in clear water. Pair by clan and fleet, three encounters maximum, no regular loot, scores only for sinkings.
+rule Sailing Era choice (D106) 2026-12-30: Use Kidd and Drake at the three documented islands in rotation. Use the chart waters Antilles for Nassau and Port Royal, Celebes for Jolo. Announce the selected area only. The tested direct path supersedes the launch hold.
+rule After reconnect the office lists open competitions and the captain’s outstanding feud claims and benefits in this world with clan names and result.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 41
 data Awards = JP lists the Epic Pirate Feud Award, a Deluxe Award and leader rewards from Kidd, Drake, Hawkins, Kemal Reis, Mehmed II, Hayreddin, Leclerc, Vein, Bartholomew and Bellamy (contents only partly recorded).
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~PirateFaction_|Name~SeaFeud_|Name~Master_|Name~InvestmentBattle_' passed 52/52
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~SeaFeud_|Name~PirateFaction_|Name~InvestmentBattle_|Name~PortInvestment_|Name~Master_|Name~MasterSchedule_|Name~WorldClock_|FullyQualifiedName~BattleServiceTests|Name~NpcSeed_|Name~PirateFeud|Name~PassengerLiner_|FullyQualifiedName~MarketOrderTests|Name~BcMatch_' passed 536/536
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 41
 ref [2] resources.jp/wiki/GrandPiratesBattle.txt | JP wiki GrandPiratesBattle, snapshot 2026-11-26, sections Overview, Participation, Leader Ship, Special Equipment, Nation Bribing and Defaulting, Award
 test PirateFaction_should_enroll_captain_when_mediator_accepts_application
@@ -46,5 +52,12 @@ test PirateFaction_should_reserve_one_mediator_reward_when_positive_score_is_rep
 test PirateFaction_should_credit_only_enrolled_destroyer_once_when_two_clans_fight
 test PirateFaction_should_consume_one_daily_roll_when_scoring_winner_buys_goods
 test PirateFaction_should_cancel_active_leader_attack_when_master_observes_dissolution
+test PirateFaction_should_require_open_mediator_office_and_switch_when_selecting_clan
+test PirateFaction_should_pay_only_the_connected_scorer_when_claiming_at_a_capital
+test PirateFaction_should_load_one_extra_unit_daily_when_winner_buys_before_expiry
+test PirateFaction_should_score_live_clan_fight_when_both_fleets_are_enrolled
+test PirateFaction_should_score_patrol_once_when_enrolled_ship_sinks_pirate_flagship
+test PirateFaction_should_offer_two_clans_in_local_waters_when_seeded_master_opens
+test PirateFaction_should_find_named_clans_and_outstanding_claim_when_reconnecting
 open What score does a leader-ship retreat give, and how is a PvP score scaled by clan size and fleet size?
 open Does the EN edition use Port Royal as a third region? The EN client guide names only Nassau and Jolo.

@@ -1,5 +1,5 @@
 title Passenger services
-status undone
+status done
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00324 shared.catalog.passage-services
 fact The US English client liner table contains 51 records. [1]
@@ -7,6 +7,7 @@ rule Display the selected travel service, using local menus and typed journey be
 rule The six-minute overland wait reduction cannot change liner departure times.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
 rule Keep railway companies and investment effects in their own source namespaces. An increase in train freight capacity applies only to rail journeys.
+rule Stage the six US tables under their original keys, including tavern rows that have no playable local menu. Show a scheduled liner by its passenger service name both before boarding and on the ticket. Return only a station's published railway companies and effects. Apply the best matching freight level once to base train capacity. Railway investment effect 2 gives 10 percent per level through level 10, from the transportable goods growth table in 00388. No investment is conferred by viewing the service.
 data Evidence 1 = liner.jsonl / English block 4, liner, all rows, native key at array offset 0, 51 records, native IDs 1 to 51
 data Evidence 2 = overland_effect.jsonl / English block 4, overland_effect, all rows, native key at array offset 0, 20 records, native IDs 1 to 20
 data Evidence 3 = tavern_menu.jsonl / English block 4, tavern_menu, all rows, native key at array offset 0, 244 records, native IDs 1 to 244
@@ -77,6 +78,7 @@ data Text = Increase Tech EXP and Forte Points obtained from Land Battles in Nor
 data End = Railway investment (US client / railway_investment)
 data Resource artifacts.g.travel/artifact.00324.shared.catalog.passage-services.overland-effect.txt = Overland effect (US client / overland_effect)
 data Resource artifacts.g.travel/artifact.00324.shared.catalog.passage-services.tavern-menu.txt = Tavern menu (US client / tavern_menu)
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~PassageServices|Name~PassengerLiner|Name~Tavern|Name~Caravan|Name~Camel|Name~LocalizedRecord|Name~ShipHold|Name~InvestmentBattle' passed 71/71
 ref [1] artifacts.g.passenger-liners/artifact.00235.server.travel.passenger-liner.liner.txt | Liner (US client / liner) / English block 4, liner, all rows, native key at array offset 0, 51 records, native IDs 1 to 51
 ref [2] artifacts.g.travel/artifact.00324.shared.catalog.passage-services.overland-effect.txt | Overland effect (US client / overland_effect) / English block 4, overland_effect, all rows, native key at array offset 0, 20 records, native IDs 1 to 20
 ref [3] artifacts.g.travel/artifact.00324.shared.catalog.passage-services.tavern-menu.txt | Tavern menu (US client / tavern_menu) / English block 4, tavern_menu, all rows, native key at array offset 0, 244 records, native IDs 1 to 244
@@ -85,3 +87,4 @@ ref [5] artifacts.g.travel/artifact.00324.shared.catalog.passage-services.txt | 
 ref [6] artifacts.g.travel/artifact.00324.shared.catalog.passage-services.txt | Railway investment (US client / railway_investment) / English block 4, railway_investment, all rows, native key at array offset 0, 12 records, native IDs 1 to 12
 test PassageServices_should_leave_liner_time_unchanged_when_overland_reduction_applies
 test PassageServices_should_preserve_ship_hold_when_train_capacity_increases
+test PassageServices_should_offer_only_local_railway_effects_when_station_matches

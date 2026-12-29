@@ -1,9 +1,16 @@
 title Offline passage
-status undone
+status done
 depends server.port.arrival
 identity 00237 server.travel.offline-passage
 fact The official web manual requires logout at a port, a passage permit and a discovered reachable destination. [1]
 rule Commit an offline passage only for an offline captain at the originating dock. Reserve the permit and any cargo disposition stated in the accepted offer. At the saved arrival time move to the destination exactly once. Reject concurrent voyage commands.
+rule Sailing Era choice (D106) | Quote a discovered permitted destination with the NPC water planner. Use the ordinary Lisbon-Manila reference of 167 minutes and 1300000 ducats per 6264 chart units of wrapped port distance, rounded up. Require one Tow Permit 1500233 and no trade cargo on any ship. Confirm by logging out under the account guard. Only after the captain leaves the session may the server take the permit and fare and save the terms. Use the Master tick and login to settle once.
+data Evidence 2 = Japanese wiki Port #Forwarding normal course example and #AutoPilot Tow Permit, artifact 00024 port-source-notes.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~OfflinePassage_|Name~PassengerLiner_|Name~CanalTransit_|Name~DelegatedNavigation_|Name~SessionAuthority_|FullyQualifiedName~PlayerPresence|FullyQualifiedName~PortVoyageTests' passed 61/61
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name=PortPermit_should_open_room_when_required_permit_is_held|FullyQualifiedName~FacilityEntryTests|Name~OfflinePassage_|Name~PassengerLiner_|Name~CompanyLiner_|Name~RegisterBase_|Name=CulturalRestriction_should_block_wild_boar_and_exempt_goats_when_selling_in_arabia|Name=HoldCargo_should_reject_load_when_explorer_barca_total_is_54|Name=RepairDamage_should_preserve_material_when_hull_is_full' passed 33/33
 ref [1] https://www.gamecity.ne.jp/dol/web/smartphone/html/manual.html | Automatic forwarding, required conditions
 test OfflinePassage_should_move_once_when_offline_passage_matures
 test OfflinePassage_should_refuse_booking_when_captain_is_online
+test OfflinePassage_should_preserve_fare_and_permit_when_cargo_or_discovery_blocks_departure
+test OfflinePassage_should_refuse_a_second_passage_and_voyage_when_transit_is_active
+test OfflinePassage_should_restore_the_saved_arrival_when_login_follows_the_due_time

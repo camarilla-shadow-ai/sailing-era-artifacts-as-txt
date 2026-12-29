@@ -1,10 +1,12 @@
 title Railway investment
-status undone
+status done
 depends server.travel.rail-passage, server.bank.transfer-funds
 identity 00388 server.trade.railway-investment
 fact Rail investment is once per day on the home world. The four-day rail event blocks investment. [1]
 fact Transportable goods is a rail investment benefit. [2]
 rule At a participating station accept one paid investment per captain and home-world day. Resolve the selected company's unlocked benefit from its own threshold schedule. Refuse a closed event day before debiting.
+rule Use each of the seven US companies’ main and two secondary effect IDs in the recorded order. Seed the Japanese effect and position threshold rows. Keep the best unlocked level per effect, without stacking duplicate grants. Apply 10 percent freight and 5 percent fare discount per level to rail travel and 5 percent per level to the Nanban return before the existing hard cap. Keep the other effect levels in the station ledger for their owning activities.
+rule Sailing Era choice (D106) | Ordinary investment at Omaha or Sacramento costs 1, 10 or 50 million from the bank, the lower three documented capital amounts. One successful payment across all companies per UTC home-world date. Decline dates before the last investment. An active four-day rail event closes the office from first midnight before its effects. Event fixtures under D25, no new scheduler.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/TranscontinentalRailroad.txt / page.title=TranscontinentalRailroad, #CompanyandInvestment
 data Evidence 2 = railway_investment.jsonl / English block 4, record 2
@@ -14,8 +16,14 @@ data Resource artifacts.j.quests-railway/artifact.00388.server.trade.railway-inv
 data Resource artifacts.j.quests-railway/artifact.00388.server.trade.railway-investment.railway-2-1-start-1201.txt = Railway(2.1 Start 1201) (source.08.01 worksheet / Railway(2.1 Start 1201))
 data Resource artifacts.j.quests-railway/artifact.00388.server.trade.railway-investment.railway-2-2-start-1128.txt = Railway(2.2 Start 1128) (source.08.01 worksheet / Railway(2.2 Start 1128))
 data Title touching this = Railway King | artifacts.c.titles/artifact.00810.shared.catalog.titles.railway-king.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~RailPassage_|Name~PassageServices_|Name~Carriage_|Name~CanalTransit_|Name~PassengerLiner_|Name~Market_|Name~MarketQuote_|Name~PortDeparture_|Name~RailwayInvestment_|Name~Nanban|Name~EasternExchange_|Name~BankTransfer_' passed 162/162
 ref [1] artifacts.j.quests-railway/artifact.00388.server.trade.railway-investment.transcontinentalrailroad-source-notes.txt | Japanese wiki / TranscontinentalRailroad / page.title=TranscontinentalRailroad, #CompanyandInvestment
 ref [2] artifacts.g.travel/artifact.00324.shared.catalog.passage-services.txt | Railway investment (US client / railway_investment) / English block 4, record 2
 ref [3] artifacts.j.quests-railway/artifact.00388.server.trade.railway-investment.txt | Railway(1. ECI X) (source.08.01 worksheet / Railway(1. ECI X)) / Railway(1. ECI X), E2:F2, investment closure on first day
 test RailwayInvestment_should_reject_second_investment_when_day_matches
 test RailwayInvestment_should_preserve_deposit_when_rail_event_closes_investment
+test RailwayInvestment_should_refuse_payment_when_away_from_a_home_station
+test RailwayInvestment_should_charge_the_bank_and_discount_the_train_when_southern_florida_reaches_fifty_million
+test RailwayInvestment_should_use_company_thresholds_when_another_company_shares_a_benefit
+test RailwayInvestment_should_keep_the_latest_day_when_the_clock_goes_back
+test RailwayInvestment_should_raise_the_exchange_rate_without_breaking_the_cap_when_nanban_freight_is_unlocked

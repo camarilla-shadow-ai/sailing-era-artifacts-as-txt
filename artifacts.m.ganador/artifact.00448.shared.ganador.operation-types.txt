@@ -12,16 +12,24 @@ rule On a regular offer carry event eligibility, guest entry and the recommendat
 rule For an available Ancient Research offer show its research briefing and weathered-parts reward. For Emergency show its restrictions, support and coin award. Display costs and limits at the headquarters coin exchange independently of the battle result.
 rule For Grande headquarters defence preview the separate departures and officer objectives. For Grande Boss Rush preview the joint departure and ordered opponents. If the planner enables magical item effects, every participant sees zero operation reward items before readying and receives zero on victory. Keep the configured pool for the ordinary setting.
 rule Route the five Sailing Era Sea of Wonders offers directly to Beast Basin. Use their one-sail settlement and expedition-credit exclusion for all five.
+rule Sailing Era choice (D106) | Publish Emergency Hayreddin on Strait under the original red conditions. Reduce outgoing cannon damage to half and pay one Ganador Coin. The coin exchange remains separate content.
+rule Sailing Era choice (D106) | Publish Ancient Research for the unidentified fleet 707849 of 00309, with its recorded 1875 durability, 72 crew and fire attack. Use the Heavy Galleass on Strait, five Patriot Awards in place of quest access under D25 and one Weathered Cannon 1500885 on victory.
+rule Sailing Era choice (D106) | Grande costs the documented 100 Patriot Awards. Defence on Strait requires one previous red regular victory by the leader. Each member departs individually from their own port and the fight waits for regrouping. Defeat a Light Galley officer before Hayreddin for five Ripped Sails. Boss Rush departs jointly on Strait against Santa Cruz, Hayreddin and then Drake for five Broken Cannons. Both use the current opponent’s hull and restrict docking. No era gate on these special encounters. No additional magical effects in these pools.
+rule Ancient fleet 707849 uses its recorded single fire bomb, followed by ordinary broadsides.
+rule A captain who has already departed cannot depart again while the other ships are regrouping. The operation remains at the regrouping stage until the remaining captains depart or withdraw.
 data Begin = Operation coverage in the Sailing Era specifications  |  Records 6
 data Regular | named compact offers for Santa Cruz, Hayreddin and Francis Drake in server.ganador.boss-roster. The source also lists era, historical-event, guest and recommended variants.
-data Emergency (Urgent) | restriction, coin and cleanup rules in server.competition.urgent-operation. The compact roster has no named Emergency opponent with a modifier set and coin payout.
-data Ancient Research | access through an available Ancient encounter, including the skill 570 planning effect. Skill 571 affects weathered parts. The compact roster has no named Ancient encounter or settlement table.
-data Grande headquarters defence | qualifying high-difficulty victories trigger access. Separate departures, officer objectives and reward policy distinguish this operation. The compact roster has no Grande defence scenario.
-data Grande Boss Rush | sequence and docking rules in server.competition.boss-rush. The compact roster has no named sequence with a final opponent and reward pool.
+data Before D106 publication | Emergency (Urgent) | restriction, coin and cleanup rules in server.competition.urgent-operation. The compact roster has no named Emergency opponent with a modifier set and coin payout.
+data Before D106 publication | Ancient Research | access through an available Ancient encounter, including the skill 570 planning effect. Skill 571 affects weathered parts. The compact roster has no named Ancient encounter or settlement table.
+data Before D106 publication | Grande headquarters defence | qualifying high-difficulty victories trigger access. Separate departures, officer objectives and reward policy distinguish this operation. The compact roster has no Grande defence scenario.
+data Before D106 publication | Grande Boss Rush | sequence and docking rules in server.competition.boss-rush. The compact roster has no named sequence with a final opponent and reward pool.
 data Sea of Wonders | Sailing Era board encounters for Leviathan, Burning Leviathan, Frozen Leviathan, Cetus and Azure Cetus. All five have named offers, a chart and a payout.
 data End = Operation coverage in the Sailing Era specifications
 data Related content = The historical fleet catalog has 95 source records including difficulty variants (artifacts.l.combat/artifact.00309.shared.catalog.fleet-enemies.ganador.nojoy.txt). The compact maps, workshop, salvage and command board are indexed under group artifacts.m.ganador. The workshop covers the three original trades and 13 recipes. Grande victory recipes, rare drops and the Emergency exchange require separate content.
+data Additional coverage = GanadorOperationType_should_require_red_victory_before_departing_separately_for_defence
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Ganador|Name~BossRush_|Name~UrgentOperation_' passed 21/21
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Ganador|Name~UrgentOperation_|Name~BossRush_|Name~BeastEncounter_|Name~Inventory_|Name~EnterTown_|Name~FleetRestriction' passed 134/134
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Ganador|Name~UrgentOperation_|Name~BossRush_|Name~BeastEncounter_|Name~Inventory_|Name~EnterTown_|Name~FleetRestriction' passed 135/135
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.command.txt | US command IDs 325, 460 and 465
 ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/17064.html | Rhodes and Ephesos, Ancient Ganador mission planning, December 2020
 ref [3] https://www.gamecity.ne.jp/dol/topics_cms/update/17704.html | Grande Ganador qualification, regrouping and headquarters defence
@@ -43,5 +51,10 @@ test GanadorOperationType_should_award_zero_items_to_all_when_grande_magic_optio
 test GanadorOperationType_should_keep_configured_pool_when_grande_magic_option_is_disabled
 test GanadorOperationType_should_keep_archive_record_off_board_when_no_battle_offer_exists
 test GanadorOperationType_should_select_basin_pool_when_sea_of_wonders_offer_is_launched
+test GanadorOperationType_should_reduce_fire_and_credit_one_coin_when_emergency_hayreddin_falls
+test GanadorOperationType_should_pay_one_weathered_cannon_when_ancient_fleet_falls
+test GanadorOperationType_should_pay_only_after_three_distinct_hulls_when_boss_rush_launches
+test GanadorOperationType_should_switch_to_broadsides_when_ancient_fire_bomb_is_spent
+test GanadorOperationType_should_refuse_second_departure_when_regrouping_at_headquarters
 open Which opponents, maps, objectives and reward quantities should populate the first compact Emergency, Ancient, Grande defence and Grande Boss Rush offers?
 open Which historical events and rotations should supply guest and recommended opponents, and which bonus payouts, exchange stock and victory recipes should the compact board offer?

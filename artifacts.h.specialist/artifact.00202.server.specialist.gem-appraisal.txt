@@ -1,10 +1,21 @@
 title Gem appraisal
-status undone
+status done
 depends server.specialist.gold-appraisal
 identity 00202 server.specialist.gem-appraisal
 fact After unlocking gold excavation the guide opens Kimberley gemstone excavation and appraisal in Luanda. [1]
 rule At Kimberley require the prior gold access flag to excavate a gemstone. Bind its size and identity to the find. At Luanda redeem that find under the gem appraisal table only.
+rule Use the Cape Town entrance to Kimberley. Require Search rank 1 and the captain’s supplied gold access unlock. No gold quest or grant. The Luanda appraiser consumes the actual one-unit lot on the active ship. Match the find, owner, gemstone, size, cargo identity and appraiser. No reserved goods, purchased substitutes or repeated payouts.
+rule Sailing Era choice (D106) | One paid attempt per UTC date for 1,000 ducats with a guaranteed find. Draw uniformly from the six Kimberley mining rows. One in twenty is large if no unredeemed large nugget or stone is held. Otherwise issue ordinary size. Record the server date. A rollback never opens a second attempt.
+rule Sailing Era choice (D106) | Pay the lowest documented allied price of one matching finished good for an ordinary find. Use the lowest of these for unpriced Amethyst. A 30-carat large find pays one Clay under both documented patterns. Lock the reward at excavation.
+data Mining evidence = Japanese GoldRush 5f30fbd575be4c90 lines 129–179, voyage guide 29, and Kimberley Mine Search 20 rows in gathering.tsv
+data Ordinary ducats = Sapphire 3240 | Garnet 4600 | Emerald 2117 | Amethyst 2117 | Diamond 2776 | Platinum 4000
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 29
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~GemAppraisal|Name~Inventory|Name~HoldCargo|Name~LandCollection|Name~Gathering|Name~ShipHold|Name~GrantItem_|Name~ActionCost|Name~GoodsPurchase' passed 201/201
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 29
 test GemAppraisal_should_unlock_gem_dig_when_gold_access_exists
 test GemAppraisal_should_refuse_redemption_when_presented_to_gold_appraiser
+test GemAppraisal_should_pay_once_when_the_identified_lot_is_redeemed_at_luanda
+test GemAppraisal_should_refuse_a_bought_substitute_when_attempting_a_profit_loop
+test GemAppraisal_should_keep_the_find_when_the_lot_is_reserved_or_the_wallet_is_full
+test GemAppraisal_should_restrict_excavation_when_reconnecting_or_rolling_back_the_server_date
+test GemAppraisal_should_exchange_a_large_stone_for_one_clay_when_the_correct_appraiser_receives_it

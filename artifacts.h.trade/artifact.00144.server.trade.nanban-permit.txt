@@ -1,5 +1,5 @@
 title Nanban permit
-status undone
+status done
 depends server.trade.settle-cargo
 identity 00144 server.trade.nanban-permit
 term Gift points = value of goods offered to a city official for a nanban permit; 1,000 needed
@@ -53,6 +53,13 @@ rule Sailing Era choice (model 6b): S = 1.2 when the brought category is a bonus
 rule Sailing Era choice (model 6b): after an exchange b_in rises by 1 point per 100 units brought and b_out falls by 1 point per 100 units received.
 rule Sailing Era choice (model 6b): culture contribution gained = round(n x V x g / 2,300); when b_in is 80% or more the captain loses round(n x V / 4,600) instead.
 rule Sailing Era choice (model 6b): gift points per unit by origin of the good: Europe 4.0; Turkey, Near East, North Africa 3.0; West and East Africa, Arabia, Persia, the Americas 1.5; India, Southeast Asia, Indo-China, Oceania 1.0; times g / 1.2 for the city backstock of that category; origin is the region of the good's cheapest US purchase port.
+rule Sailing Era choice (D106) | The official at each first port grants a single culture permit. Other towns of that culture recognize it once the contribution gate is met. Different cultures never share a grant. Contribution cannot fall below zero.
+rule Sailing Era choice (D106) | Start towns at Normal and redraw uniformly among the ten statuses every two hours. Apply the last twelve-minute step before each change. Show the next status. Version every refresh.
+rule Use the cheapest documented purchase port for gift origin. A gift must be a single type of unreserved cargo in the captain’s active ship. New submissions or retries after grant take nothing further.
+rule Sailing Era choice (D106) | Use the port list on each guide good and the 24 guide regions mapped to the existing port cultures. Only published returns with an identified town are offered. Apply the model’s sale factor once as the ordinary market base, rounded to the nearest ducat. No local Nanban buyback. The merchant must never take its own culture’s goods or return any offered good.
+rule Bind the offer to real cargo, bills, resulting quantity, conditions and stock versions. Consume supplied holding items once on acceptance only. Leaving the sea area or docking at a different port restores eligibility. Use the best shared trading rank within normal fleet skill range.
+rule Sailing Era choice (D106) | The three named Korean markets and 24 US guide prices for Sansho Pepper outweigh the generic no flag in 00752. Treat it as an exchange return there. Keep ordinary catalog classification. Short Bows and Sichuan Pepper have neither an identified Nanban town nor a guide price so offer no new return for them.
+rule Sailing Era choice (D106) | For multiple goods of one category use the quantity-weighted average exchange value. Apply the matching skill to the received category. For the same category in both directions change stock once by the net units.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 22
 data Title touching this = Fortune Maker | artifacts.c.titles/artifact.00810.shared.catalog.titles.fortune-maker.txt
 data Title touching this = Legendary Tycoon | artifacts.c.titles/artifact.00810.shared.catalog.titles.legendary-tycoon.txt
@@ -122,6 +129,7 @@ data Model check = Huzhou Brush sells at 0.78 x guide within 10% of the 2017 rep
 data Model check = Wuxu Porcelain sells at 0.78 x guide within 10% of the 2017 report | 46,179 vs reported 46,900 (-1.5%) | pass (simulator, seed 7)
 data Model check = Paper lantern sells at 0.78 x guide within 10% of the 2017 report | 46,931 vs reported 43,000 (+9.1%) | pass (simulator, seed 7)
 data Simulator = ../sailing-era-artifacts-as-txt.archieves/resources.tools/trade-step6b/simulate.py | one-off replay of the model rules; run from the repository root
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Nanban|Name~Market|Name~SettleCargo_|Name~PortInvestment_|Name~TradeGoods|Name~CulturalRestriction_|Name~HoldCargo_|Name~Specialty|Name~ShipHold_|Name~PurchaseOrder_|Name~GoodsPurchase_|FullyQualifiedName~PassengerLinerTests|FullyQualifiedName~DockServiceTests|FullyQualifiedName~PortTests' passed 470/470
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 22
 ref [2] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000040.txt | US Nanban Trade Official Guide, section 6 Useful Items (lines 214-220) and comments lines 694-705, 864-900
 ref [3] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=01510015.txt | US Ivyro item page $$$Nanban Purveyor Certificate; id=01510014 for $$$New Nanban Permit Bill
@@ -166,6 +174,13 @@ test NanbanPermit_should_use_normal_factor_when_brought_category_backstock_is_79
 test NanbanPermit_should_grant_699_contribution_when_870_sulphur_arrive_at_45_percent_wares_backstock
 test NanbanPermit_should_need_250_european_units_for_1000_gift_points_when_backstock_is_40_percent
 test NanbanPermit_should_settle_backstock_at_baseline_plus_4_steps_when_status_holds
+test NanbanPermit_should_consume_only_needed_units_once_when_captain_offers_surplus
+test NanbanPermit_should_show_local_gift_and_city_stock_when_seeded_at_macau
+test NanbanPermit_should_reject_same_goods_and_local_resale_when_attempting_a_profit_loop
+test NanbanPermit_should_leave_cargo_and_bill_untouched_when_stock_quote_expires
+test NanbanPermit_should_restore_exchange_when_crossing_sea_boundary_or_docking_elsewhere
+test NanbanPermit_should_show_local_returns_and_sell_only_abroad_when_sailing_from_macau
+test NanbanPermit_should_add_ship_preference_and_bill_when_matching_effects_are_held
 open Which quests give the Nanban Purveyor Certificate, Nanban Trade Bill and New Nanban Permit Bill, how many, and how often? Decide in the quests group; tune the nanban model so trading works with and without them.
 open UWO's exchange formula was never published; the model is fitted to four player reports (about 3 in for 1 out, 1:1 with the certificate, never 1:1 in Recession, never 1:1 for Artwork at Chongqing). Recheck it when more US reports are found.
 open Does the 50-unit minimum apply to the goods the captain offers or to the city stock? The JP text is ambiguous.

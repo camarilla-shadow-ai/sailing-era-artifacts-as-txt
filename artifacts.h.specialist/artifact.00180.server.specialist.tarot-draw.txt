@@ -1,11 +1,14 @@
 title Tarot draw
-status undone
+status done
 depends server.world.facility-entry
 identity 00180 server.specialist.tarot-draw
 fact A reader charges 1000 ducats and a displayed card prevents a new draw. The guide measures nearly three hours of logged-in time. [1]
 fact The English account presents five face-down choices for a 1000-ducat draw. [2]
 fact The WalkerPedia skill-obtain sheet lists a city and an effect string for each named tarot card from Chariot through World. That sheet names 15 cards. [5]
 rule Draw from the selected reader's eligible deck and start a three-hour online timer. Reject a second draw while the card persists. Pause elapsed time on logout. Apply the card modifier only during the configured active phase and clear it on expiry.
+rule Sailing Era choice (D106) | Publish Queen Consort Maria in Antwerp with the two documented local cards whose effects are enabled here, High Priestess and Temperance, equal weights. Choose one of five faces at the local reader for 1000 ducats. Both are active for the full 10800 seconds online. High Priestess uses the production vigor reduction and floor. Temperance saves one daily food and water unit when consumption exceeds one. The English and Walker accounts both specify supply saving, preferred over the uncertain wage report. Other readers remain unpublished.
+rule Charge at most once per captain per UTC date. A displayed card bars another even across midnight. Keep the last draw date after expiry and reject earlier dates.
+rule Sailing Era choice (D106) | Until a dedicated room exists, meet Maria in Antwerp town, or on its waterfront if the town has no scene.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Tarot.txt / page.title=Tarot, #v612197a
 data Evidence 2 = resources.fandom/pages/Tarot-cards.txt / page.title=Tarot cards, revision 109197, #Obtaining tarot cards
@@ -13,6 +16,7 @@ data Evidence 4 = resources.general/nojoy/tarotcard.txt / tarotcard.id=8617, des
 data Resource artifacts.h.specialist/artifact.00180.server.specialist.tarot-draw.tarot-cards-source-notes.txt = English wiki / Tarot cards
 data Resource artifacts.h.specialist/artifact.00180.server.specialist.tarot-draw.tarot-source-notes.txt = Japanese wiki / Tarot
 data Resource artifacts.h.specialist/artifact.00180.server.specialist.tarot-draw.walker-card-cities.txt = WalkerPedia tarot card cities
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~TarotDraw_|Name~PersonalEffects_|Name~ProductionVigor_|Name~ShipDay_|Name~Production_|Name~Session_|Name~PlayerPresence_' passed 65/65
 ref [1] artifacts.h.specialist/artifact.00180.server.specialist.tarot-draw.tarot-source-notes.txt | Japanese wiki / Tarot / page.title=Tarot, #v612197a
 ref [2] artifacts.h.specialist/artifact.00180.server.specialist.tarot-draw.tarot-cards-source-notes.txt | English wiki / Tarot cards / page.title=Tarot cards, revision 109197, #Obtaining tarot cards
 ref [3] https://w.atwiki.jp/corazones/pages/188.html | Eos company reader survey, methodology and observation limits
@@ -22,5 +26,8 @@ test TarotDraw_should_charge_once_when_eligible_reader_draws
 test TarotDraw_should_pause_timer_when_captain_logs_out
 test TarotDraw_should_reject_redraw_when_card_is_displayed
 test TarotDraw_should_remove_modifier_when_card_expires
+test TarotDraw_should_keep_the_daily_limit_when_the_timer_expires_and_the_session_changes
+test TarotDraw_should_reduce_supplies_when_temperance_is_active
+test TarotDraw_should_offer_a_reading_when_visiting_antwerp_after_full_seed
 open What activates each card and what weights select cards at each reader?
 open Which cities teach the tarot cards that WalkerPedia tab 67 does not name?

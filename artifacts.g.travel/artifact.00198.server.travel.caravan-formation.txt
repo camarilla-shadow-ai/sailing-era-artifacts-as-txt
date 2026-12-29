@@ -1,11 +1,50 @@
 title Caravan formation
-status undone
+status done
 depends server.world.overland-passage
 identity 00198 server.travel.caravan-formation
 fact The caravan guide requires discovery of Xian, 100 million ducats for formation and one million for a leader. [1]
 rule At the Xian broker found a caravan only after verifying discovery and the formation fee. Hire an available leader with the separate fee. A caravan without its leader cannot depart.
+rule Formation starts at rank 1 with one camel. Offer the ten documented leaders in policy order. A hire or change costs 1,000,000 ducats at Xi’an, independent of the 100,000,000 formation fee. Do not charge again to retain the same leader.
+rule Under D25 the Xi’an discovery record is supplied. A captain with this record may take the Yuntaishan coach to the broker and return to the same dock. Never grant discovery from the coach. Do not take the ship to sea.
+rule Sailing Era choice (D106) | Use the Xi’an port identity as the discovery key until the quest links an actual discovery. The coach has no separate charge and carries no goods away from Yuntaishan.
+rule Every ten settled sea days add one intimacy up to 100. At each 120 days, gain one camel if below rank capacity. Unused opportunities expire. Each gain adds one point to the hired leader’s policy ability. Grade thresholds are 100, 200, 300, 380 and 500.
+rule At Xi’an or a bank a captain with a hired leader may upgrade five times a UTC day. Each further attempt consumes one held Caravan Emergency Upgrade Request 1511203. Charge 500,000 per attempt. Require next rank’s combined levels, fame and intimacy. A full gauge raises one rank and discards overflow. Stop at rank 20.
+rule An ordinary attempt adds 5 gauge plus the supplied quantities of repair timber, Carpentry Tools and Effective Plague Cure at 5 each, camel Hay at 15, Nutritious Camel Feed at 30 and Special Camel Feed at 50. Use held materials only.
+rule Sailing Era choice (D106) | Prefer the explicit 380 grade-one threshold to the tentative 400 in the Japanese guide. Use one guaranteed camel for an available slot. Treat repair timber as the wood material. Use the documented first fee at all ranks.
+data Rank evidence = Japanese Caravan page 954f97238b5afd7a lines 61–96, 2024 expansion. Rank | camels | cargo units | levels | fame | intimacy | gauge
+data Caravan rank = 1 | 1 | 0 | 0 | 0 | 0 | 0
+data Caravan rank = 2 | 5 | 0 | 30 | 5000 | 20 | 500
+data Caravan rank = 3 | 10 | 0 | 35 | 10000 | 40 | 800
+data Caravan rank = 4 | 15 | 0 | 35 | 10000 | 50 | 1200
+data Caravan rank = 5 | 20 | 0 | 42 | 13000 | 60 | 1700
+data Caravan rank = 6 | 25 | 0 | 42 | 13000 | 70 | 2300
+data Caravan rank = 7 | 30 | 0 | 45 | 14000 | 80 | 3000
+data Caravan rank = 8 | 35 | 0 | 45 | 14000 | 80 | 3800
+data Caravan rank = 9 | 40 | 20 | 50 | 15000 | 80 | 4700
+data Caravan rank = 10 | 50 | 50 | 50 | 15000 | 80 | 5700
+data Caravan rank = 11 | 55 | 100 | 52 | 15000 | 80 | 5800
+data Caravan rank = 12 | 60 | 150 | 55 | 15000 | 80 | 5900
+data Caravan rank = 13 | 65 | 200 | 57 | 15000 | 82 | 6000
+data Caravan rank = 14 | 70 | 250 | 60 | 15000 | 82 | 6100
+data Caravan rank = 15 | 75 | 300 | 65 | 15000 | 82 | 6200
+data Caravan rank = 16 | 80 | 350 | 68 | 15000 | 82 | 6300
+data Caravan rank = 17 | 85 | 400 | 72 | 15000 | 85 | 6400
+data Caravan rank = 18 | 90 | 450 | 75 | 15000 | 85 | 6500
+data Caravan rank = 19 | 95 | 500 | 77 | 15000 | 85 | 6600
+data Caravan rank = 20 | 100 | 600 | 80 | 15000 | 85 | 6700
 data Evidence 1 = source.22.01-edit.621c46134837.txt / Forming a Caravan, Requirements and Procedure
 data Resource artifacts.g.travel/artifact.00198.server.travel.caravan-formation.source-22-01-edit-621c46134837-txt.txt = Source 22 01 edit 621c46134837 txt (Source notes / source.22.01-edit.621c46134837.txt)
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Caravan|Name~Carriage|Name~OverlandPassage|Name~DiscoveryReport|Name~PassengerLiner|Name~ShipDay|Name~PetVoyage|Name~SeaDay|Name~ActionCost|Name~RuntimeClock' passed 87/87
 ref [1] artifacts.g.travel/artifact.00198.server.travel.caravan-formation.txt | Source 22 01 edit 621c46134837 txt (Source notes / source.22.01-edit.621c46134837.txt) / Forming a Caravan, Requirements and Procedure
 test CaravanFormation_should_create_caravan_when_discovery_and_formation_fee_match
 test CaravanFormation_should_reject_departure_when_leader_is_missing
+test CaravanFormation_should_leave_wallet_untouched_when_discovery_or_fee_is_missing
+test CaravanFormation_should_charge_once_when_hiring_an_available_leader
+test CaravanFormation_should_return_to_yuntaishan_when_discovered_captain_uses_coach
+test CaravanGrowth_should_add_one_camel_when_120_sailing_days_finish_below_capacity
+test CaravanGrowth_should_cap_intimacy_and_camels_when_many_days_pass
+test CaravanGrowth_should_advance_one_rank_when_fee_gauge_and_requirements_match
+test CaravanGrowth_should_preserve_fee_and_feed_when_rank_gate_is_missing
+test CaravanGrowth_should_require_a_consumed_request_when_a_sixth_attempt_is_made_before_midnight
+test CaravanGrowth_should_allow_upgrades_at_a_bank_when_away_from_xian
+test CaravanGrowth_should_refuse_changes_when_rank_is_twenty

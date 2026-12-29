@@ -1,13 +1,19 @@
 title Rail passage
-status undone
+status done
 depends server.travel.passenger-liner
 identity 00387 server.travel.rail-passage
 fact The Japanese railroad guide restricts routes while a timed quest is active. [1]
 fact The English guide names Omaha and Sacramento and permits taking trade goods on the railway. [2]
 rule At a station quote the cataloged route, fare and transportable cargo cap. On boarding validate timed-quest restrictions, funds and cargo before moving the captain to the destination station. Preserve the sailing ship's dock.
+rule Sailing Era choice (D106) | The North American connection is an instant Boston–Omaha coach, Omaha–Sacramento train and Sacramento–San Francisco coach in both directions. The coastal transfers use the existing free carriage precedent. Southern Florida operates the trunk. Use 55000 ducats per crossing from the passenger fare and the 100-unit base used in passage services. Carry the same lots under one fleet cap on all legs. Reserved or seized cargo cannot travel. Keep the ship moored at the original port, allow trade at the destination station and restore docking only on return. Honor the timed restriction on the train, including a pending Investment Battle assignment, and reject stale fares.
 data Evidence 1 = resources.jp/wiki/TranscontinentalRailroad.txt / page.title=TranscontinentalRailroad, #CompanyandInvestment
 data Evidence 2 = voyage_guide.jsonl / English block 4, record 35
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~RailPassage_|Name~PassageServices_|Name~Carriage_|Name~CanalTransit_|Name~PassengerLiner_|Name~Market_|Name~MarketQuote_|Name~PortDeparture_' passed 49/49
 ref [1] artifacts.j.quests-railway/artifact.00388.server.trade.railway-investment.transcontinentalrailroad-source-notes.txt | Japanese wiki / TranscontinentalRailroad / page.title=TranscontinentalRailroad, #CompanyandInvestment
 ref [2] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 35
 test RailPassage_should_refuse_restricted_route_when_timed_quest_is_active
 test RailPassage_should_keep_ship_docked_when_captain_takes_train
+test RailPassage_should_refuse_excess_fleet_cargo_when_the_ship_has_more_room_than_the_train
+test RailPassage_should_restore_the_original_dock_when_the_passenger_returns
+test RailPassage_should_decline_without_moving_when_funds_or_the_quote_are_wrong
+test RailPassage_should_offer_the_western_market_when_eastern_cargo_reaches_san_francisco

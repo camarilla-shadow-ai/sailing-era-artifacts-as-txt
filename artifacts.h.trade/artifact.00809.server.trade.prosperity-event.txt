@@ -1,5 +1,5 @@
 title Prosperity event (hidden boom town)
-status undone
+status done
 depends server.trade.market-quote, server.trade.price-fluctuation
 identity 00809 server.trade.prosperity-event
 term Prosperity town = the one town where a prosperity event boosts one category on a given day
@@ -22,12 +22,15 @@ rule Sailing Era choice (fair): the prosperity town and category are drawn by th
 rule Sailing Era choice: within one event a week of seven town and category pairs repeats, as in the 2023 JP events, so a captain who missed a day can still use the hints.
 rule Rare trade goods take precedence when they coincide with a prosperity town.
 rule Sailing Era choice: run at least one prosperity event each season, rotating the culture sphere; no event is ever sold.
+rule Sailing Era choice (D106) | The Master schedules a fourteen day hunt from the first day of each UTC calendar quarter on worlds with SeasonalProsperity. Rotate among culture spheres with markets. Draw seven town and category pairs from sellable stock before trading. Reuse pairs when fewer exist. Save one shared week under the world lock. No second calendar.
+rule Sailing Era choice (D106) | Use the later JP sale terms through midnight. Leave purchases and stock unchanged and keep the paid price ceiling on local buyback. Only a settled boosted sale earns the next UTC day's town name at a market. Rare sales earn no clue. A boost quote ends at the tick boundary.
 data Event register = artifacts.h.trade/artifact.00809.server.trade.prosperity-event.event-register.txt
 data Default rate range = 250% to 300%
 data Sale cap before markup = 100,000 ducats per unit
 data Default daily window = 20:00 to 23:59 server time
-data Specification readiness = draft
-data Publication scope = planned
+data Specification readiness = ready
+data Publication scope = server markets, seasonal Master calendar
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ProsperityEvent_|Name~RareGoods_|Name~MarketQuote_|Name~SettleCargo_|Name~PriceFluctuation_|Name~Master_|Name~PortTariff_|Name~NegotiateQuote_|Name~Haggle_|Name~Nanban' passed 253/253
 ref [1] resources.jp/wiki/LiveEvent__EconomicBoom1.txt | JP wiki LiveEvent/EconomicBoom1, snapshot 2026-11-26, sections Implementation, Event Procedure, Progression
 ref [2] resources.jp/wiki/LiveEvent__EconomicBoom30.txt | JP wiki LiveEvent/EconomicBoom30, snapshot 2026-11-26, lines 21-30 (rule, hint, daily table)
 ref [3] resources.jp/wiki/LiveEvent__EconomicBoom__List.txt | JP wiki LiveEvent/EconomicBoom/List, snapshot 2026-11-26, Prosperity Event Common Features and event list
@@ -43,6 +46,10 @@ test ProsperityEvent_should_repeat_town_after_seven_days_when_event_lasts_two_we
 test ProsperityEvent_should_price_as_rare_trade_good_when_both_apply
 test ProsperityEvent_should_quote_120000_when_base_72800_event_250_and_markup_20
 test ProsperityEvent_should_leave_100000_cap_when_markup_is_absent
+test ProsperityEvent_should_keep_the_buy_price_and_block_profit_when_reselling_locally
+test ProsperityEvent_should_reject_yesterdays_boost_when_the_window_ends
+test ProsperityEvent_should_rotate_culture_when_master_opens_the_next_season
+test ProsperityEvent_should_apply_duty_once_when_haggling_after_the_cap
 open Did the US edition ever run a prosperity hunt, and with which rate range and hint text?
 open How did UWO choose the prosperity town and category: fixed by schedule, or drawn at random each day?
 open Did the boost also change purchase prices or stock at the prosperity town?

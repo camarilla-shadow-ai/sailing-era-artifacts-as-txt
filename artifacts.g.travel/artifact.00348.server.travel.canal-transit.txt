@@ -1,13 +1,19 @@
 title Canal transit
-status undone
+status done
 depends server.travel.passenger-liner
 identity 00348 server.travel.canal-transit
 fact The port guide gives canal transport distinct boarding and route sections. [1]
 fact An unfinished timed quest or merchandise on board prevents canal boarding. The guide allows departure at any time. [2]
 rule At a canal terminal require the route's access flag, allowed cargo and displayed fare. Start the configured transit duration on boarding and deliver only at the opposite terminal. Refuse restricted cargo before charging.
+rule Sailing Era choice (D106): the 2016-12-06 update supersedes the older transit examples. Set zero minutes in each direction between Portobelo and Panama and between Cairo and Suez. Use the lower last observed shortened-service fare of 596,000 ducats for either canal. Retain a configurable duration for other reviewed settings.
+rule Each canal shares its own supplied access flag in both directions under D25. No merchandise anywhere in the sailing fleet, no unfinished timed assignment or investment battle request, no second booking and no stale fare. Use the normal passenger arrival restrictions. A delayed crossing can finish on return or on request, once.
 data Evidence 1 = resources.jp/wiki/Port.txt / page.title=Port, #Canal
 data Evidence 2 = resources.jp/wiki/Port.txt / page.title=Port, #e4466d03
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~CanalTransit|Name~PassengerLiner|Name~PassageServices|Name~InvestmentBattle|Name~PlayerPresence|Name~ShipRace|Name~PortService|Name~SiegePort' passed 36/36
 ref [1] artifacts.f.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt | Japanese wiki / Port / page.title=Port, #Canal
 ref [2] artifacts.f.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt | Japanese wiki / Port / page.title=Port, #e4466d03
 test CanalTransit_should_arrive_at_other_terminal_when_permitted_crossing_finishes
 test CanalTransit_should_refuse_fare_when_restricted_cargo_is_loaded
+test CanalTransit_should_keep_wallet_when_access_is_missing_or_deadline_is_active
+test CanalTransit_should_charge_once_when_immediate_return_is_retried
+test CanalTransit_should_refuse_old_price_when_fare_changes
