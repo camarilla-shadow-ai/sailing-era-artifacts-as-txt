@@ -4,7 +4,9 @@ depends server.world.sea-security
 identity 00367 server.progression.notoriety
 fact The Japanese status guide distinguishes national hostility from criminal notoriety. [1]
 rule Resolve each eligible hostile action once. Update the victim nation's relation independently from the captain's notoriety and bounty. Exempt sanctioned combat according to the active encounter rules. Check current diplomatic access at harbor entry.
-rule Sailing Era choice: D60 requests a proposal only. Keep the proposed numbers out of play until the owner reviews resources.domain/proposal.notoriety-bounty.txt in the remake repository.
+rule Sailing Era choice: D79 approves the D60 schedule. Start scores at zero. Only the initiating admiral earns notoriety once on unlawful victory, 50 against a flagged NPC fleet or 250 against a player. Defence, sanctioned fights and other results earn none.
+rule Sailing Era choice: Post bounty in ducats and award hunter Honor by prior notoriety. Below 1000 both zero, 1000 to 2999 gives 10000 and 100, 3000 to 9999 gives 30000 and 200, from 10000 gives 100000 and 300.
+rule Sailing Era choice: On lawful hunting victory transfer at most the posted amount once from carried money alone to the winner. Only full payment awards Honor and halves notoriety rounded down, then repost the bounty.
 data Evidence 1 = resources.jp/wiki/Status.txt / page.title=Status, #hostile
 data Title touching this = Cassador | artifacts.c.titles/artifact.00810.shared.catalog.titles.cassador.txt
 data Title touching this = Cranio Espada | artifacts.c.titles/artifact.00810.shared.catalog.titles.cranio-espada.txt
@@ -12,3 +14,8 @@ data Title touching this = Ruler of the Sea | artifacts.c.titles/artifact.00810.
 ref [1] artifacts.n.social/artifact.00347.server.social.mentor-effect.status-source-notes.txt | Japanese wiki / Status / page.title=Status, #hostile
 test Notoriety_should_increase_victim_nation_hostility_when_illicit_attack_settles
 test Notoriety_should_preserve_notoriety_when_combat_is_sanctioned
+test Notoriety_should_raise_scores_once_when_flagged_fleet_is_defeated
+test Notoriety_should_post_the_band_when_notoriety_crosses_a_threshold
+test Notoriety_should_post_a_bounty_when_an_unlawful_player_victory_reaches_1000
+test Notoriety_should_pay_only_carried_money_once_when_a_lawful_hunt_settles
+open Should Notoriety_should_increase_victim_nation_hostility_when_illicit_attack_settles replace its supplied 37 notoriety and 2400 bounty with D79 scores? Preserve supplied out-of-band scores pending that answer.
