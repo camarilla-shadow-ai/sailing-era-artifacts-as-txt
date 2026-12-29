@@ -1,5 +1,5 @@
 title Crafting at furniture
-status undone
+status done
 depends server.production.alchemy-experiment, server.production.transmute-item, server.estate.quarters, shared.catalog.production-book
 identity 00466 server.estate.workstation-menu
 fact The housing manual separates making tools and reagents, running an experiment at rank ten, and transmutation. Complex equipment supports both alchemy systems. [1] [2] [4]
@@ -7,6 +7,8 @@ fact In Nojoy book 10714 is common to bench and kiln. Book 10715 is for kiln exp
 rule Resolve the selected installed furnishing by residence, piece ID and current installation revision. A bench or kiln exposes production of apparatus and reagents plus the experiment command. A transmutation installation exposes its own action, and complex equipment exposes both service families. Ordinary storage furniture offers neither.
 rule List only recipes attached to that piece and its applicable skill or quest conditions. Opening or cancelling the menu spends nothing. On confirmation recheck owner, location, installation, recipe and inputs and dispatch once to the production, experiment or transmutation service.
 rule Use every recipe with the corresponding recipe_book_id: common production 10714 (9 rows), kiln experiments 10715 (41), bench experiments 10716 (60) and complex experiments 705681 (58). Map US decoration IDs 2302904-2302906 to kilns, 2304902-2304904 to benches, 2303903 to transmutation and 2303904 to complex equipment. Lower-rank ordinary recipe gates remain independent of the rank-ten experiment gate.
+rule Sailing Era choice (D106): Complex equipment uses the advanced furniture durability of 100.
+rule Sailing Era choice (D106): For book 10714 use the recorded Nojoy quantities by outcome, including one pot on success, two on great success and none on failure. Use the matching English black ointment recipe for the missing sulphur link. Keep the reviewed 00181 grid and add native routes by exact inputs, combining duplicate routes. D66 still applies.
 data Evidence 2 = resources.fandom/pages/Complex-Alchemy-Equipment.txt / page.title=Complex Alchemy Equipment, revision 99494
 data Evidence 3 = resources.general/nojoy/furniture.txt / furniture.id=705400, name,description,installation_effect
 data Evidence 4 = resources.general/nojoy/furniture.txt / furniture.id=705503, name,description,installation_effect
@@ -27,6 +29,9 @@ data |addnfo = Stored Documents +3
 data |relbook1 =
 data }}
 data End = English wiki / Complex Alchemy Equipment
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~WorkstationMenu_should|FullyQualifiedName~AlchemyTests|FullyQualifiedName~ProductionBookTests|Name~Quarters_should|Name~ExecuteRecipe_should' passed 228/228
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3918/3918
+data Test result = 2026-12-29 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 100/100
 ref [1] https://www.gamecity.ne.jp/dol/start/manual/chap06-017.htm | advanced alchemy and transmutation, figures 11 and 12 and command icons 04 to 06
 ref [2] artifacts.b.player-quarters/artifact.00466.server.estate.workstation-menu.txt | English wiki / Complex Alchemy Equipment / page.title=Complex Alchemy Equipment, revision 99494
 ref [3] artifacts.d.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.furniture.txt | Furniture (Nojoy / furniture) / furniture.id=705400, name,description,installation_effect

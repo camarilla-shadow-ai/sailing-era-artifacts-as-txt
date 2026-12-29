@@ -1,5 +1,5 @@
 title Renovating quarters
-status undone
+status done
 depends server.estate.quarters
 identity 00462 server.estate.redesign
 fact Basic rank two lists level 35, fame 10000 and 500 preparation. Preparation at home and bank uses different aide-level bonuses. [1] [3]
@@ -7,14 +7,26 @@ rule Bind each redesign to the chosen regional style and published rank/plan row
 rule Accept one preparation payment per captain per world date at home or bank. Apply the cited location formula, aide level and supplied materials. Complete the selected plan only at its threshold. Revalidate contents against the new limits before switching.
 rule In the English preparation profile use 100 plus half the highest standby aide level at home, and 80 plus one quarter at a bank, rounding the level contribution down. Read the allowed optional materials and multiplier from the selected plan. A switched plan must apply its published preparation loss before accepting the next payment.
 rule Use English revision 123165 for the playable thresholds, preparation amounts, visitor slots and storage. Preserve Japanese variants separately where the preparations or slots differ.
+rule Sailing Era choice (D106): Switching retains half the points. The source reports a decrease without a rate.
+rule Sailing Era choice (D106): Use the highest single career level of any resident and the world server date, falling back to UTC.
+rule Sailing Era choice (D106): Accept at most four distinct materials per English payment including rank five, following the English limit over the Japanese five-material bonus. Use the exact shipyard Carpentry Tools and Master Craftsman's Carpentry Tools when listed. A catalog without shipyard parts uses the US 1500009 tools for ordinary plans.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.fandom/pages/Quarters.txt / page.title=Quarters, revision 123165
 data Evidence 2 = resources.jp/wiki/Apartment__class.txt / page.title=Apartment/class, #j3999e0c
 data Evidence 3 = resources.jp/wiki/Apartment.txt / page.title=Apartment, #j7835ca0
 data Resource artifacts.b.player-quarters/artifact.00462.server.estate.redesign.apartment-class-source-notes.txt = Japanese wiki / Apartment/class
+data Additional regression = Redesign_should_apply_aide_and_material_bonus_only_for_supplied_resources
+data Additional regression = Redesign_should_apply_plan_loss_before_paying_for_another_style
+data Additional regression = Redesign_should_refuse_ineligible_plans_without_payment
+data Additional regression = Redesign_should_reach_rank_five_through_basic_plans
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~Redesign_should|Name~Quarters_should|Name~StationAide_should|Name~HouseholdStorage_should|Name~HomeProduction_should|Name~RoomLayout_should|Name~WorkstationMenu_should|Name~Transmutation_should|FullyQualifiedName~AlchemyTests' passed 155/155
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3918/3918
+data Test result = 2026-12-29 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 100/100
 ref [1] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.quarters-source-notes.txt | English wiki / Quarters / page.title=Quarters, revision 123165
 ref [2] artifacts.b.player-quarters/artifact.00462.server.estate.redesign.apartment-class-source-notes.txt | Japanese wiki / Apartment/class / page.title=Apartment/class, #j3999e0c
 ref [3] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / page.title=Apartment, #j7835ca0
 test Redesign_should_unlock_furniture_when_basic_rank_two_reaches_500
 test Redesign_should_charge_once_when_two_banks_submit_same_day
 test Redesign_should_keep_prior_capacity_when_new_plan_would_overflow
+test Redesign_should_record_one_payment_when_bank_requests_race
+test Redesign_should_consume_master_carpentry_tools_when_preparing_rank_five

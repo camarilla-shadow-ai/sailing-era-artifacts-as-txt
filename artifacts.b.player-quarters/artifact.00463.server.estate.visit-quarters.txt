@@ -1,12 +1,16 @@
 title Visit quarters
-status undone
+status done
 depends server.fleet.membership, server.company.admission, server.estate.quarters, server.social.friendship, server.estate.redesign
 identity 00463 server.estate.visit-quarters
 fact Friends, fleetmates and company members can visit when permission is enabled. The housing guide requires the owner to be present for entry. [1] [2] [3]
 rule At the home-capital doorkeeper admit the owner. Admit another captain only while the owner is inside, visits are enabled, a visitor slot is free, and an accepted friendship, current fleet or current company connects the pair. Reserve the slot atomically.
 rule Recheck relationships on each new entry. Existing guests may remain when the owner leaves or disconnects. A guest can exit through the steward, the owner can expel a guest, and a character who logs out indoors reconnects at the guard. Guests can see the household but cannot edit layout, stores or assignments.
+rule Sailing Era choice (D106): Keep the captain at the capital doorkeeper outside other facilities. An active visit marks the interior, slot zero for the owner. A return clears that visit, preserving the capital. Visiting another facility or departing ends the visit.
 data Evidence 2 = resources.jp/wiki/Apartment.txt / page.title=Apartment, #d6508a24
 data Evidence 3 = resources.fandom/pages/Quarters.txt / page.title=Quarters, revision 123165
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~VisitQuarters_should|Name~Quarters_should|Name~StationAide_should|FullyQualifiedName~RoomLayoutTests|FullyQualifiedName~StewardServiceTests|FullyQualifiedName~Presence|Name~Departure_should|Name~Facility_should|Name~Friendship_should|Name~FleetMembership_should|Name~CompanyAdmission_should' passed 84/84
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3918/3918
+data Test result = 2026-12-29 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 100/100
 ref [1] https://www.gamecity.ne.jp/dol/lafrontera/aztec9.htm | visit permission and three eligible relationships
 ref [2] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.apartment-source-notes.txt | Japanese wiki / Apartment / page.title=Apartment, #d6508a24
 ref [3] artifacts.b.player-quarters/artifact.00471.server.estate.mannequin-display.quarters-source-notes.txt | English wiki / Quarters / page.title=Quarters, revision 123165
@@ -19,3 +23,7 @@ test VisitQuarters_should_admit_one_guest_when_two_claim_last_slot
 test VisitQuarters_should_keep_admitted_guest_when_owner_leaves
 test VisitQuarters_should_return_to_guard_when_guest_reconnects
 test VisitQuarters_should_remove_guest_when_owner_expels_them
+test VisitQuarters_should_deny_reentry_when_friendship_ends_during_visit
+test VisitQuarters_should_refuse_admission_when_away_from_the_capital
+test VisitQuarters_should_keep_guests_when_host_disconnects
+test VisitQuarters_should_reserve_only_one_slot_when_hosts_race
