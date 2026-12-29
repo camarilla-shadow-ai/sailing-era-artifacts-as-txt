@@ -1,5 +1,5 @@
 title Battle Campaign battlefield catalog and playable layouts playable chart
-status undone
+status done
 depends none
 identity 00500 shared.bc.battlefields
 term Layout = a private combat chart, independent of the campaign's geographical region
@@ -34,6 +34,7 @@ data Resource artifacts.m.battle-campaign/artifact.00500.shared.bc.battlefields.
 data Resource artifacts.m.battle-campaign/artifact.00500.shared.bc.battlefields.island-chain.txt = Island Chain playable chart
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~BcMap_|Name~BattleCampaign_|Name~CampaignSide_|Name~GanadorMap' passed 27/27
 ref [1] resources.uwo-extracted/environment/scene-areas.tsv | US client dt000000 block 4, record_id and scene_key | BattleField01_BF_000 through BattleField05_BF_000
 ref [2] resources.jp/wiki/BattleCampaign.txt | snapshot 2026-11-26, page.title=BattleCampaign | campaign history rows 108 through 113
 test BcMap_should_load_five_distinct_obstacle_sets_when_each_catalog_layout_is_selected

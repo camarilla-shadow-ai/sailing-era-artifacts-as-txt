@@ -1,5 +1,5 @@
 title Battle Campaign skill and reinforcement options
-status undone
+status done
 depends server.bc.mission-lobby
 identity 00503 server.bc.mission-options
 fact The client exposes battlefield selection, NPC consorts, skill rank limit, rout points by zone and extra-effect switches for refinement and College/Association battle skills. [1]
@@ -9,6 +9,7 @@ rule Require the host skill catalog to declare complete battle-effect tags for a
 rule Display NPC consorts as unavailable until an authoritative BC NPC roster and spawn contract exist. Reject crafted requests enabling consorts. Display fixed rout points as read-only; the source exposes controls but its permitted ranges have not been recovered. No NPCs are silently added to fill empty human slots.
 data Supported preset = bc-standard-v1 | consorts false | cap 20 or none or integer 1..20 | refinement effects enabled by default | College/Association battle effects enabled by default | PC points friendly 2, neutral 4, enemy 6
 data Client controls = 7930 Mission Options; 7931 Battlefield List; 7932 Consorts Y/N; 7935 Skill Rank Limit; 7936 No Limit; 7940 Rout Points; 7944 NPC reinforcements; 7945 cap applies to all; 7946 zone points; 7952 and 7958..7960 battle-effect switches
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~BcOptions_|Name~BcLobby_|Name~SkillRefinement_|Name~SkillRank_|Name~AcademySkill_' passed 35/35
 ref [1] resources.uwo-extracted/texts/english/interface.txt | US client dt000002.bin, English block 4 | entries 7930..7960
 test BcOptions_should_cap_effective_25_at_20_when_rank_limit_is_20
 test BcOptions_should_keep_effective_25_when_rank_limit_is_none

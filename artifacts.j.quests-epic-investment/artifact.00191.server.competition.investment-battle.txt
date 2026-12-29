@@ -1,5 +1,5 @@
 title Epic Investment Battle
-status undone
+status done
 depends server.trade.port-investment
 identity 00191 server.competition.investment-battle
 term piece = one investment unit of 1,000,000 ducats during the battle
@@ -20,8 +20,11 @@ rule Abandon an open quest when the 4-hour window ends, the captain logs out or 
 rule Refuse bank withdrawals at the target town while the battle is open.
 rule Run the occurrence check at 19:00, 20:00 and 21:00 for ally ports; skip it within 7 days of the last battle and during an Epic Sea Feud.
 rule Sailing Era choice: 5 Patriot Awards per piece (JP) rather than the EN cap of 50 per visit; the exact trigger thresholds are configured per world.
+rule Sailing Era choice (D106): Check ally port deposits in the preceding hour for more than 100000000 ducats and at least two nations with 1000000 each. Use 19, 20 and 21 UTC. Do not consume or create quests. Use supplied eligibility and open request only.
+rule Sailing Era choice (D106): Retain the JP five awards per piece. Minor nations get one additional award per piece. Actual quest reporting stays closed under D25.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 43
 data Patriot Awards by pieces = 1 piece 5; 2 pieces 10; 5 pieces 25; 10 pieces 50; 20 pieces 100 (JP table)
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~InvestmentBattle_|Name~Investment_|Name~PortInvestment_|Name~CourtRank_|Name~BankTransfer_|Name~MasterSchedule_' passed 95/95
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 43
 ref [2] resources.fandom/pages/Epic-Investment-Battle.txt | EN wiki Epic Investment Battle, page.id 31328, revision 104393
 ref [3] resources.jp/wiki/GreatInvestmentWar.txt | JP wiki GreatInvestmentWar, snapshot 2026-11-26, sections Participation, Conditions for occurrence, How to Participate, Basic Rules, End, Information

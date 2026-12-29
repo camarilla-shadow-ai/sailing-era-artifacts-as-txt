@@ -1,5 +1,5 @@
 title Battle Campaign (BC): protected combat
-status undone
+status done
 depends server.combat.loot-settlement
 identity 00190 server.competition.battle-campaign
 term BC = Battle Campaign, an instanced naval PvP event
@@ -30,6 +30,7 @@ data Owner server.bc.campaign-results = artifacts.m.battle-campaign/artifact.005
 data Owner shared.testing.battle-campaign = artifacts.a.acceptance-tests/artifact.00509.shared.testing.battle-campaign.txt
 data Title touching this = Marechal | artifacts.c.titles/artifact.00810.shared.catalog.titles.marechal.txt
 data Title touching this = Vainqueur | artifacts.c.titles/artifact.00810.shared.catalog.titles.vainqueur.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~BattleCampaign_|Name~LootSettlement_|Name~Notoriety_|Name~NationalHostility_|Name~DefeatPenalty_' passed 88/88
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 45
 ref [2] https://www.gamecity.ne.jp/dol/btlcamp/index.htm | defeat section; retrieved 2026-11-29
 ref [3] resources.jp/wiki/BattleCampaign.txt | page.title=BattleCampaign, FAQ durability question, sailor-equipment update 2020-04-07

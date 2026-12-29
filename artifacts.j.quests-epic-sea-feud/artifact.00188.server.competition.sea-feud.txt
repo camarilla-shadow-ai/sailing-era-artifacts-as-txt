@@ -1,5 +1,5 @@
 title Epic Sea Feud
-status processing
+status done
 depends server.combat.naval-volley, server.progression.port-permit, server.trade.port-investment
 identity 00188 server.competition.sea-feud
 term Epic Sea Feud = a scheduled national war around one target city; attacking and defending nations with their allies fight in the battle sea areas
@@ -24,8 +24,12 @@ rule Run the weekly occurrence check; refuse to start a feud within 15 days of t
 rule At close compute both win rates, apply the influence transfer formula with the 2:1 or 2:1:1 split and the 0 floor, then block investment in the target for min(winner rate - 50, 7) days.
 rule Build a fortress in each eligible town of the battle areas; add 100 points per standing fortress and 50 to the opponent per fallen one; accept supply deliveries from quest start to small-ship start.
 rule Sailing Era choice: feud points from ships defeated also feed the court-rank Epic Sea Feud merit (server.progression.court-rank) and never the battle merit.
+rule Sailing Era choice (D106): Check on Wednesday at 16 UTC, retaining the 15-day gap, nine-day clock exclusion and seven-day investment block cap including fallen forts. Use a 24-hour ballot and three days of combat. Tied ballots take the first tied configured candidate. No ballots cancel the event. Accept one latest vote from each supplied eligible captain. Only supplied enrollments may fight under D25.
+rule Sailing Era choice (D106): Use exact decimal point shares until settlement. Equal and zero totals move nothing and block nothing. Round each capped loss and each gain to six places. The last winning nation gets the exact remainder. Begin the block at next UTC midnight.
+rule Sailing Era choice (D106): Use configured battle-area ports and adjacent waters. Exclude capitals and uninvolved allies. Each eligible supplied delivery consumes one configured material in the six hours before combat. Each verified opposing ship defeat gives one feud point and one Epic Sea Feud merit once.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 40
 data Worked example = Attackers A 10% and B 20% lose to defenders C 40% and D 30% at 55%: A loses min(13.33, 10) = 10, B loses 6.67, total 16.67; C gains 11.11 to 51.11%, D gains 5.55 to 35.55%; investment block 5 days.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~SeaFeud_|Name~Master|Name~PortInvestment_|Name~WorldClock_' passed 87/87
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 40
 ref [2] resources.fandom/pages/Epic-Sea-Feud.txt | EN wiki Epic Sea Feud, page.id 37134, revision 122094
 ref [3] resources.jp/wiki/GrandNavalBattle.txt | JP wiki GrandNavalBattle, snapshot 2026-11-26, sections Overview, Epic Sea Feud Info, Discussion, Change in Influence, Investment Prohibition Period, Awards, Fortress Battle, Fortress Construction
@@ -42,6 +46,11 @@ test SeaFeud_should_allow_occurrence_when_15_days_passed_since_last_feud
 test SeaFeud_should_floor_influence_at_zero_when_loser_share_exceeds_holding
 test SeaFeud_should_block_investment_for_seven_days_when_win_rate_is_60
 test SeaFeud_should_add_50_points_to_opponent_when_fortress_falls
+test SeaFeud_should_preserve_total_and_limit_loss_when_loser_cannot_cover_share
+test SeaFeud_should_change_nothing_when_scores_are_equal_or_zero
+test SeaFeud_should_resolve_tied_ballot_and_settle_once_when_master_window_finishes
+test SeaFeud_should_credit_only_enrolled_opponents_when_defeat_is_recorded_twice
+test SeaFeud_should_consume_only_supplied_material_when_preparation_is_open
 open Was the minimum gap 15 days (JP) or a 12-day declaration (EN)? The editions describe different schedules.
 open How exactly is a side's win rate computed from points, and how are ties handled?
 open How long does the investment block last after a fortress capture? JP reports one case of about 8 days.

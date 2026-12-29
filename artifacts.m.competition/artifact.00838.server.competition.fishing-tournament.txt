@@ -1,0 +1,27 @@
+title Fishing tournament
+status done
+depends server.competition.academy-standing
+identity 00838 server.competition.fishing-tournament
+fact Lisbon hosted Special Fishing Battle on Wednesday 2020-07-22. Registration from 19:00 until 22:00 required total fame 500 in the home world. Fishing at the waterfront counted from 20:00 until 22:00. Exchange ran until 2020-08-04 10:30. [1]
+fact Ranking and exchange use the catch points. Tuna gives 10, Spanish mackerel 5, horse mackerel, mackerel and spear squid 1 each. Activity adds 2 and chum adds 7, together 9. Chum lasts ten minutes. [1] [3]
+fact The client lists Fishing Tournament and Fishing Point Exchange. [2]
+fact Premium lottery prizes were 5 for first, 3 for places 2 to 3, 2 for 4 to 10 and 1 for 11 to 100. Lower ranks won a summer gift box. The lottery could pay 5 carpentry tools and the box could pay a fruit platter. [1]
+rule The Master announces registration through close. Accept captains with 500 total fame or more at Lisbon during registration and play. Use the existing fishing action, dock, skill, vigor, timing and hold checks. Count a landed qualifying catch once for its registered captain during play. No sea, broken line or released catch points.
+rule Keep ranked points separate from the balance. Freeze places and one prize per positive scorer at close. Award actual items from the listed prizes in place of excluded random payouts per 00698. Allow the captain at Lisbon to exchange available points for listed items after close and before expiry. Reject unknown items, insufficient points and inventory overflow without charging. Replaying a request never grants twice.
+rule Sailing Era choice (D106): Run every second Wednesday in UTC, exchange for 300.5 hours. Permit four concurrent Master entries for clock, race, campaign and fishing. Count the five listed species once per landed cast regardless of stack size. Activity is the first ten minutes of each fishing hour. Offer one event-only chum activation per entrant. Equal scores share place.
+rule Sailing Era choice (D106): Grant five Legendary Craftsman carpentry tools per lottery entitlement or one Assorted Fruits instead of the random gift box. Use standard Banador 49800 and 49900 where the colour is not matched.
+data Exchange = 1 Fried Fish 1505003 | 5 Luxury Fishing Bait 1500746 | 10 Tuna Olive Steak 1505043 or Legendary Craftsman's Carpentry Tools 1500674 | 50 Simple Sailor Equip. Repair Tools 1503503 or Shennong's Elixir 1501132 | 70 Shipwright's Emergency Repair Tools 1500999 | 300 Banador for men or women | 1000 Skilled Sailor Treasure Chest 1500747
+data Evidence = Japanese wiki LiveEvent/SpecialFishingBattle, 2026-11-26 snapshot, archive resources.quests/japanese-pages/dfc03cc45b35d28e.txt, decoded wikitext lines 16 to 84
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~FishingTournament_|FullyQualifiedName~Fishing|Name~Master_|Name~MasterSchedule_|Name~AcademyStanding_' passed 137/137
+ref [1] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/dfc03cc45b35d28e.txt | Lisbon tournament, procedure, prizes, fishing tips and base points
+ref [2] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | commands 463 and 464
+ref [3] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.item.english-client[2].txt | item 1504107 Chum
+test FishingTournament_should_accept_500_fame_when_registration_opens_in_lisbon
+test FishingTournament_should_reject_entry_when_below_500_or_away_from_host
+test FishingTournament_should_count_catch_once_when_town_cast_finishes_in_play
+test FishingTournament_should_ignore_catch_when_only_registration_is_open
+test FishingTournament_should_add_nine_when_activity_and_chum_coincide
+test FishingTournament_should_freeze_place_and_grant_once_when_master_closes
+test FishingTournament_should_preserve_score_when_spending_points_after_close
+test FishingTournament_should_preserve_balance_when_exchange_fails_or_expires
+test FishingTournament_should_open_alongside_campaign_when_both_are_scheduled

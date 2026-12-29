@@ -1,14 +1,16 @@
 title Command center workshop
-status undone
+status done
 depends server.production.execute-recipe, shared.catalog.production-book, server.ganador.battle-rewards
 identity 00490 server.ganador.workshop
 fact The headquarters Sailmaker lists three sail upgrades at Sewing 15. The Shipwright lists three plating upgrades at Casting 15 and the Weaponsmith lists seven cannon upgrades at Casting 15. [1] [2] [3]
 fact The upgraded 16-gun carronade uses one 4-gun fitting. [4]
 rule At headquarters open the three recipe lists from one Workshop. Use each linked recipe's inputs, quantities, required skill and product. Show owned versus needed beside each ingredient, the required rank beside the captain's rank and the resulting equipment before confirmation.
 rule On confirmation revalidate location, skill and inventory and execute one production command. On success debit the full recipe and return the product and updated counts. A repeat of the same confirmation returns its receipt. A failed check returns the missing requirement and preserves inventory.
+rule Sailing Era choice (D106): For missing quantities use one fitting and one tool set as in the documented example. Use gun sizes as variants. Cannon, Carronade, Cheminee, Exploder, High Perrier, Seraphim and Volkan take 707000, 707500, 710911, 705400, 706914, 704517 and 709411 respectively. The matching Grand 16-gun fittings are 707411, 707912, 710923, 705511, 706927, 704525 and 709424. Use 1500302 for the improved sheet in the first plating recipe, as in the other two plates.
 data Sails = Sailmaker recipes 1-3 [1]. The first takes 1 Main Royal Staysail, 5 Ripped Sails and 1 Specially Fashioned Rope for 1 Special Fore Royal Staysail.
 data Armour = Shipwright recipes 1-3 [2]. The first takes 1 Improved Steel Sheet, 5 Broken Armour and 1 Set of Repair Tools for 1 Special Steel Armouring.
 data Guns = Weaponsmith recipes 1-7 [3]. A Grand Carronade takes a 4-gun Carronade, 5 Broken Cannon and 1 Set of Repair Tools for a 16-gun Grand Carronade.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Ganador|Name~BossRush_|Name~UrgentOperation_|Name~Production|Name~RecipeBook' passed 304/304
 ref [1] artifacts.i.craft.books/artifact.00784.shared.craft.books.ganador-sailmaker.txt | Ganador/Sailmaker revision 102434, recipes 1-3
 ref [2] artifacts.i.craft.books/artifact.00784.shared.craft.books.ganador-shipwright.txt | Ganador/Shipwright revision 65127, recipes 1-3
 ref [3] artifacts.i.craft.books/artifact.00784.shared.craft.books.ganador-weaponsmith.txt | Ganador/Weaponsmith revision 65117, recipes 1-7, recipe inputs and outputs

@@ -1,5 +1,5 @@
 title Ganador operation types and board coverage
-status undone
+status done
 depends server.competition.ganador-mission, server.competition.boss-rush, server.competition.urgent-operation
 identity 00448 shared.ganador.operation-types
 fact The English client names Ganador Mission Info (325), Emergency Ganador Mission (460) and Ancient Ganador Research Mission (465). The Ancient planning command appears when an Ancient opponent is available. [1] [2]
@@ -21,6 +21,7 @@ data Grande Boss Rush | sequence and docking rules in server.competition.boss-ru
 data Sea of Wonders | Sailing Era board encounters for Leviathan, Burning Leviathan, Frozen Leviathan, Cetus and Azure Cetus. All five have named offers, a chart and a payout.
 data End = Operation coverage in the Sailing Era specifications
 data Related content = The historical fleet catalog has 95 source records including difficulty variants (artifacts.l.combat/artifact.00309.shared.catalog.fleet-enemies.ganador.nojoy.txt). The compact maps, workshop, salvage and command board are indexed under group artifacts.m.ganador. The workshop covers the three original trades and 13 recipes. Grande victory recipes, rare drops and the Emergency exchange require separate content.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Ganador|Name~BossRush_|Name~UrgentOperation_' passed 21/21
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.command.txt | US command IDs 325, 460 and 465
 ref [2] https://www.gamecity.ne.jp/dol/topics_cms/update/17064.html | Rhodes and Ephesos, Ancient Ganador mission planning, December 2020
 ref [3] https://www.gamecity.ne.jp/dol/topics_cms/update/17704.html | Grande Ganador qualification, regrouping and headquarters defence

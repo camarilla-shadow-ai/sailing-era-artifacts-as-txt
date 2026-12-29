@@ -1,5 +1,5 @@
 title Ganador flagships and Sea of Wonders challenges
-status undone
+status done
 depends server.competition.ganador-mission, server.wonders.beast-encounter, shared.catalog.ship-register, shared.ganador.battle-maps
 identity 00488 server.ganador.boss-roster
 fact The Japanese Ganador list identifies Santa Cruz's Spanish Galleon and armour reinforcement, Hayreddin's Heavy Galleass and boarding strength, and Drake's Golden Hind and increased gunnery range and reload speed. The field guide records all three captains and their difficulty colours. [1] [2]
@@ -9,6 +9,10 @@ fact Frozen Leviathan rewards close flagship positioning with cannon combo oppor
 rule Offer the three named flagships in their listed era periods. The server accepts one to five ready player captains with their selected optional support and takes the listed entry cost from the leader on launch. The escorts, counts, opening positions and combat patterns below are Sailing Era choices.
 rule In a flagship fight, the escorts follow the tactics in the selected row. Sinking or capturing the flagship wins immediately and removes its escorts. Losing the last active player ship ends the fight in defeat.
 rule Offer each of the five Sea of Wonders variants independently at headquarters in every era. Bind the selected variant to the operation. Spawn exactly that beast in Beast Basin with zero enemy escorts. Use its cannon vulnerability, immunities and warning pattern. The compact patterns below are Sailing Era choices. Record a Ganador board result only. Wonder route discovery, route clear and first-victory rewards belong to the expedition.
+rule Sailing Era choice (D106): Flagships use three-second exchanges, a lane one formation spacing either side, and the same guns as players. Guards fire half a volley and can hit support. Santa Cruz braces beam-on. Hayreddin advances two spacings each exchange and boards within minimum cannon range. Capture within 30 metres requires a flagship at or below one quarter hull.
+rule Sailing Era choice (D106): Use headquarters transport at any dock. Before the world first sets an era use the first seed calendar period 16-3. The English Patriot Award is the national merit certificate.
+rule Sailing Era choice (D106): Use the Wonders encounter immunities to end battle, inflict conditions and force withdrawal by item. Each variant takes cannon damage, has 100 hull and warns six seconds before 20 damage.
+rule Sailing Era choice (D106): Roar radius is three minimum gun ranges. Breath and frost lanes are one minimum gun range wide. The central whirlpool and lightning radius are one formation spacing. An evaded frost strike allows a single double hit at 30-60 metres. Cetus charges to the mark and takes double damage while turning until the next strike.
 data Begin = Sailing Era battle offers  |  Records 8
 data Santa Cruz | 16th century periods 3-5, yellow, 5 Certificates of National Merit | Island Pass | Spanish Galleon [121] with two Battle Galleons [41] | escorts hold the island gaps. The flagship braces its exposed broadside, giving captains a reason to round the nearer island for a stern shot.
 data Hayreddin | 16th century periods 1-3, red, 20 certificates | Strait | Heavy Galleass [135] with two Light Galleys [28] | galleys close from opposite flanks. The flagship rows to board the nearest player. Keeping the channel open gives the fleet room to turn away.
@@ -23,6 +27,7 @@ data Santa Cruz combat rule = During a brace, halve incoming port and starboard 
 data Hayreddin combat rule = Both escorts target the flagship's chosen opponent from their respective flanks. If that ship leaves combat, select the closest active player ship, breaking distance ties by roster order.
 data Drake combat rule = Display a broadside warning for 3 seconds before firing along the indicated bearing. Commit the bearing when the warning appears so a captain can turn out of the firing lane.
 data Historical roster lookup = artifacts.l.combat/artifact.00309.shared.catalog.fleet-enemies.ganador.nojoy.txt contains 95 source records including difficulty variants. The eight offers above define the compact board selection.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Ganador|Name~UrgentOperation_|Name~BossRush_|Name~BeastEncounter_' passed 73/73
 ref [1] resources.jp/wiki/Ganador__List.txt | Ganador/List, 16th century, Santa Cruz yellow, Hayreddin red and Francis Drake red, ship type and special ability columns
 ref [2] artifacts.k.field-guides/artifact.00486.shared.research.historical-field-guides.ganador.world-guide.txt | worksheet rows 183-193, 219-228 and 239-244
 ref [3] https://www.gamecity.ne.jp/dol/topics_cms/update/11236.html | Colossus world guide 2, new sea battle and victory rewards, 15 January 2019

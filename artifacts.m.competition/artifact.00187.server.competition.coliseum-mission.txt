@@ -1,10 +1,12 @@
 title Coliseum mission
-status undone
+status done
 depends server.combat.land-technique
 identity 00187 server.competition.coliseum-mission
 fact Rome Coliseum offers land battle missions with rewards and the Naples carriage gives access to Rome. [1]
 rule Enroll at the Coliseum in a mission whose difficulty is unlocked. Track only the listed opponents and objectives in its arena instance. Pay the mission reward once when all required objectives hold.
+rule Sailing Era choice (D106): At Rome offer a solo Standard arena against one Naples Remnant Soldier level 2. Standard is open on arrival. Defeat that opponent in the assigned instance for its documented 60 ducats once per captain. A completion unlock prevents repeat farming.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 21
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Coliseum|Name~Land|Name~Carriage|Name~Dungeon' passed 243/243
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 21
 test ColiseumMission_should_award_mission_when_arena_objectives_are_complete
 test ColiseumMission_should_exclude_victory_when_opponent_is_outside_instance

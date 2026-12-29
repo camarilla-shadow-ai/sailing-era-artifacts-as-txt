@@ -11,9 +11,11 @@ rule Sailing Era choice: Read settings on every pass. A disabled director pauses
 rule Sailing Era choice: Check once per second. An empty captain list addresses all connected captains in the world. Send the same occurrence ID and phase on retry.
 rule Sailing Era choice: Read unfinished directed events and at most ViewLimit latest settlements for memory. Keep occurrence identities unique even after falling out of memory.
 rule Sailing Era choice (D106): D110 enables the seeded world for all captains in World. Keep the documented limits of one place, 3600 seconds between announcements and quiet after close, zero ducats, five seconds for decisions and sixteen recent events. Keep unconfigured worlds paused. Read each world setting on every pass.
+rule Sailing Era choice (D106): With the four reviewed contest programs enabled, allow four concurrent reservations on a newly populated chart so the period, ship race, campaign and fishing tournament can coexist. Supersedes the first one-slot seed only. Retain announcement and quiet intervals. A valid competition window must have a matching enabled program and a supported provider-backed handler. Existing worlds retain their settings.
 data Storage = WorldProvider reads World.Master from worlds.master_settings. EventInstanceProvider stores the selected period, audience and reason in event_instances.master_decision. Settled rows remain the decision log and memory.
 data Window = One unique occurrence ID, region, UTC opening and closing times, sea areas and eligible captain IDs, with either a live event ID or a historical event ID and clock cycle ID.
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3698/3698 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 88/88
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 4897/4897 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 105/105
 test Master_should_deliver_only_committed_notices_when_restarted
 test Master_should_announce_open_close_and_settle_once_when_restarted
 test Master_should_use_algorithm_when_answer_is_invalid_late_or_failed

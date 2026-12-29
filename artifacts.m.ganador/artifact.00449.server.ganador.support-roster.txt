@@ -1,5 +1,5 @@
 title Ganador companions and aide watches
-status undone
+status done
 depends server.storage.command-receipt, server.crew.hire-aide, server.company.aide-dispatch, server.crew.aide-captain, server.social.aide-bazaar
 identity 00449 server.ganador.support-roster
 fact The ordinary aide contract costs 100000 ducats. The existing aide-captain assignment gives an eligible aide command of a second owned hull. [1] [2]
@@ -11,6 +11,7 @@ rule At launch reserve every selected aide and aide hull for the operation toget
 rule A support ship requires its owner's active flagship. On owner defeat or withdrawal, remove that captain's support from combat. Release sortie reservations on departure or operation end. NPCs take zero player berths, cast zero ready votes and receive zero salvage. A support ship can deliver the winning hit while its owner is afloat.
 data Sailing Era contract = Escort Captain, one permanent Ganador companion per player captain, 100000 ducats, Light Galleon [14]. The contract occupies its own slot. The existing one-to-five player limit applies to human captains.
 data Sailing Era formation = Relative to each player's start, station the aide's owned ship 15 m astern and the contract escort 30 m astern, on the same bearing. Shipboard aides use their owner's deck. Empty stations stay open.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Ganador|Name~AideCaptain_|Name~AideDispatch_|Name~AideBazaar_|Name~StationAide_|Name~BattleAide_|Name~HireAide_' passed 81/81
 ref [1] artifacts.c.aides/artifact.00116.server.crew.hire-aide.txt | ordinary aide price and ownership rule
 ref [2] artifacts.c.aides/artifact.00239.server.crew.aide-captain.txt | second owned hull, eligibility and serving costs
 test GanadorSupport_should_keep_wallet_and_contract_unchanged_when_balance_is_99999
@@ -26,3 +27,4 @@ test GanadorSupport_should_restore_same_watch_and_escort_damage_when_captain_rec
 test GanadorSupport_should_release_reserved_aides_when_captain_withdraws
 test GanadorSupport_should_end_solo_fight_when_flagship_sinks_with_escort_afloat
 test GanadorSupport_should_restore_contract_escort_when_next_sortie_starts_after_escort_loss
+test GanadorSupport_should_apply_one_normal_defence_when_a_qualified_lieutenant_has_the_watch

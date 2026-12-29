@@ -10,12 +10,15 @@ rule Sailing Era choice: Schedule only complete, reviewed, quest-free handlers. 
 rule Sailing Era choice: Reject unsupported gates and rewards. Recheck a reserved event before opening. If review or its period no longer matches, apply the cancellation rule below.
 rule Sailing Era choice (D106) superseding indefinite hold: Preserve a transient review hold at the exact opening instant. Cancel on withdrawal before or after that instant, removal from the approved catalog or reaching the exclusive end unopened. Settle once with the cancellation reason in the notice and keep the original decision.
 rule Sailing Era choice (D106): Repeat a World opening weekly from Monday 2026-12-28 00:00 UTC, lasting one day. Alternate historical_period 128 and 132, the third and fourth periods of the 16th century. Use only the reviewed period handler without quests or prizes. Materialize the active or next occurrence with a stable world and date key. Never replay missed weeks.
+rule Sailing Era choice (D106): Use one independent enabled flag, UTC anchor, repeat interval and duration per competition. The earliest valid period change already due after a restart must run before admitting catch-up contests. Once the period is set, allow a race to overlap the period and other competitions, and allow fishing alongside Battle Campaign. Keep announcement spacing. Never replay expired contests. See 00184, 00185, 00501 and 00838 for seeded dates and entry. Keep both feuds and investment admission off on the published calendar.
 data Additional regression = MasterSchedule_should_repeat_periods_without_duplicate_openings_after_restart
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3698/3698 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 88/88
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 4897/4897 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 105/105
 test MasterSchedule_should_hold_announcement_when_approval_is_withdrawn
 test MasterSchedule_should_reject_unready_feuds_and_quests_when_listed
 test MasterSchedule_should_report_active_prosperity_and_local_hazards_when_choosing
 test MasterSchedule_should_cancel_once_when_approval_stays_withdrawn
 test MasterSchedule_should_settle_without_opening_when_window_was_missed
 test MasterSchedule_should_skip_missed_weeks_when_postgres_world_restarts
-open Later live profiles, feud schedules and reward tables remain outside the first calendar. See 3800 and 3810.
+test MasterSchedule_should_apply_due_period_before_race_when_world_restarts_mid_contest
+open Later live profiles and quest participation remain outside this calendar. Supplied feud schedules and tables are covered by 3800 and 3810.

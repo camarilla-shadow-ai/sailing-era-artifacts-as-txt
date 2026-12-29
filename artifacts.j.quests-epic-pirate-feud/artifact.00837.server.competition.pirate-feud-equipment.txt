@@ -1,0 +1,23 @@
+title Pirate Feud special equipment
+status done
+depends server.competition.pirate-faction
+identity 00837 server.competition.pirate-feud-equipment
+fact English commands 424 and 427 load and use Pirate Feud equipment. [1]
+fact Equipment depends on ship type, loads at a port in the battle sea and can only be used once per battle across all types. Changing ships or moving in town removes it. [2]
+fact Provisions cancel an attack on the allied leader, demolition tools increase damage on the attacked enemy leader, a wall prevents an attack, and a bomb forces an unattacked enemy to retreat. A bomb requires notoriety. [2]
+rule Load only for an enrolled captain at a port in the announced sea during that battle window. Clear the load on town movement or changing ship. Reject a second successful use or reload by that captain in the same window, including after switching ships. Invalid targets do not consume equipment.
+rule Apply supplies only to an attacked friendly leader. Apply tools only to an enemy under attack by the user's clan. Shield only an idle friendly leader. Bomb only an idle enemy. Reject attacks on shielded or absent leaders. A forced retreat gives the normal leader score only once. No attacks outside the event.
+rule Sailing Era choice (D106): Each battle is one 83-minute window. All hulls carry supplies, medium or large hulls carry tools or a wall, and large hulls with 1000 notoriety may load a bomb. Check notoriety on loading. The wall lasts 60 seconds. Tools double leader damage for that attack without stacking or damage on deck.
+data Equipment = Provisions and Supplies | Demolition Work Tools | Special Defense Wall | Large Bomb
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~PirateFeudEquipment_|Name~PirateFaction_' passed 25/25
+ref [1] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | commands 424 and 427
+ref [2] resources.jp/wiki/GrandPiratesBattle.txt | Special Equipment and Leader Ship, snapshot 2026-11-26
+test PirateFeudEquipment_should_reject_loading_when_captain_or_port_is_outside_event
+test PirateFeudEquipment_should_clear_load_when_ship_changes_or_captain_moves_in_town
+test PirateFeudEquipment_should_cancel_attack_and_block_all_reloads_when_supplies_are_used
+test PirateFeudEquipment_should_double_damage_only_when_own_clan_attacks_with_tools
+test PirateFeudEquipment_should_block_for_60_seconds_when_idle_friendly_leader_is_shielded
+test PirateFeudEquipment_should_require_large_hull_and_1000_notoriety_when_loading_bomb
+test PirateFeudEquipment_should_force_one_retreat_when_bomb_targets_idle_rival
+test PirateFeudEquipment_should_restore_use_when_next_battle_window_opens
+open Exact hull mapping, notoriety threshold, demolition factor and protection time in earlier editions are unknown.

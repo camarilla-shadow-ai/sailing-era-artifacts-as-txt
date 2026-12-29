@@ -1,5 +1,5 @@
 title Epic Pirate Feud
-status processing
+status done
 depends server.combat.naval-volley
 identity 00189 server.competition.pirate-faction
 term Pirate Clan = one of the factions a captain joins for one Epic Pirate Feud; leaders include Kidd, Drake, Hawkins, Hayreddin, Bartholomew and others
@@ -20,8 +20,13 @@ rule Let a captain use the recruitment ship once per preparation period, only wi
 rule Allow battle only between fleets whose members all belong to one clan and whose clans differ; score only the members who destroyed ships, reduced against lower total levels, and stop scoring a pairing after its third fight.
 rule Grant winner benefits for the documented window to members of the top clan who earned score; score rewards are claimed at the Mercenary Mediator.
 rule Sailing Era choice: keep the three pirate-island regions and the three 83-minute battle windows; the exact score values are configured and stay open.
+rule Cancel a clan leader attack when its attacking fleet dissolves, a member logs out, the ship sinks, it leaves range, it loses to defenders or retreats or loses on deck. Pause damage in a deck battle. A captain enrolled in this occurrence may attempt only one bribe or extortion per UTC day from enrollment through the final battle. Even failed extortion consumes the shared attempt.
+rule Sailing Era choice (D106): Check every third Wednesday at 17 UTC. Day 1 is the following Thursday eight days later at 21 UTC, then Friday and Saturday. Preparation starts at the application cutoff and each prior battle end. Rotate Nassau, Port Royal and Jolo. Use 09 UTC on day eight after the last battle for benefit expiry.
+rule Sailing Era choice (D106): A verified enemy sinking pays the destroyer 5 points multiplied by the lesser of one and each opposing/own ratio for total level, clan membership and fleet size. Floor the product with a minimum of one. Only three encounters per fleet pairing. A leader retreat is worth 25 points, once per attack, with a five-minute return delay. No scoring for nonparticipants.
+rule Sailing Era choice (D106): A positive personal score entitles a captain to one 500 ducat mediator payment per event. Only a sole positive winning clan gives scoring members its nickname and one 5 percent daily chance of one free trade good on purchase. Quest money bonus 5 percent is a D25 fixture. A tie or all zero scores give no winner. Pirate Feud moves no influence. Keep schedule disabled pending live combat and market integration.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 41
 data Awards = JP lists the Epic Pirate Feud Award, a Deluxe Award and leader rewards from Kidd, Drake, Hawkins, Kemal Reis, Mehmed II, Hayreddin, Leclerc, Vein, Bartholomew and Bellamy (contents only partly recorded).
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~PirateFaction_|Name~SeaFeud_|Name~Master_|Name~InvestmentBattle_' passed 52/52
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 41
 ref [2] resources.jp/wiki/GrandPiratesBattle.txt | JP wiki GrandPiratesBattle, snapshot 2026-11-26, sections Overview, Participation, Leader Ship, Special Equipment, Nation Bribing and Defaulting, Award
 test PirateFaction_should_enroll_captain_when_mediator_accepts_application
@@ -34,5 +39,12 @@ test PirateFaction_should_score_third_fight_when_same_opponent_meets_again
 test PirateFaction_should_not_score_fourth_fight_when_same_opponent_meets_again
 test PirateFaction_should_cancel_leader_attack_when_attacking_fleet_dissolves
 test PirateFaction_should_refuse_second_bribe_or_extortion_when_used_today
+test PirateFaction_should_reduce_lower_level_and_large_side_scores_when_opponents_are_outnumbered
+test PirateFaction_should_open_three_island_windows_and_expire_benefits_when_master_advances
+test PirateFaction_should_withhold_benefits_when_clans_tie_or_score_zero
+test PirateFaction_should_reserve_one_mediator_reward_when_positive_score_is_replayed
+test PirateFaction_should_credit_only_enrolled_destroyer_once_when_two_clans_fight
+test PirateFaction_should_consume_one_daily_roll_when_scoring_winner_buys_goods
+test PirateFaction_should_cancel_active_leader_attack_when_master_observes_dissolution
 open What score does a leader-ship retreat give, and how is a PvP score scaled by clan size and fleet size?
 open Does the EN edition use Port Royal as a third region? The EN client guide names only Nassau and Jolo.

@@ -1,5 +1,5 @@
 title Compact battle salvage
-status undone
+status done
 depends server.ganador.boss-roster, server.storage.unit-of-work
 identity 00489 server.ganador.battle-rewards
 fact The Ganador account records damaged sails, cannons and armour as battle salvage. [1]
@@ -15,6 +15,9 @@ data Frozen Leviathan = 1 Ripped Sails
 data Cetus = 1 Ripped Sails
 data Azure Cetus = 1 Ripped Sails
 data End = Sailing Era guaranteed rewards per eligible captain
+data Hub coverage = GanadorSalvage_should_restore_live_battle_and_credit_one_sail_through_the_hub
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --filter 'Name~GanadorSalvage_' --settings /tmp/sailing8.runsettings passed 1/1
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Ganador|Name~UrgentOperation_|Name~BossRush_|Name~BeastEncounter_|Name~Inventory_' passed 108/108
 ref [1] artifacts.m.ganador/artifact.00397.server.competition.boss-rush.ganador-source-notes.txt | Ganador, offensive section #pc48694a, damaged equipment after battle
 test GanadorSalvage_should_credit_five_ripped_sails_when_hayreddin_falls
 test GanadorSalvage_should_credit_one_ripped_sail_when_basin_leviathan_falls

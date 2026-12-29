@@ -1,11 +1,17 @@
 title Ship race
-status undone
+status done
 depends server.port.arrival
 identity 00185 server.competition.ship-race
 fact A port official registers a race between the host and destination city ranked by elapsed time. [1]
+fact The Japanese race guide lists Tuesday 22:00 to next Tuesday 06:00, one event per world, destination permit, registration at the host and time including logout. [2]
 rule Start the official timer on a registered departure. Stop on verified arrival at the race destination via an eligible ship. Publish each captain's best valid time for that event. Disqualify transport shortcuts.
+rule Sailing Era choice (D106): Weekly race from Seville to Lisbon on the JP schedule in UTC. Require any destination permit and a current playable ship. A new official departure at the start after a finish or disqualification permits a new attempt. Announce best times only. Allow this long race to overlap the clock and Battle Campaign with three active slots.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 44
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ShipRace_|Name~PassengerLiner_|Name~Master_|Name~MasterSchedule_|FullyQualifiedName~PortVoyageTests' passed 65/65
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 44
+ref [2] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/dc9bcf0207e343bf.txt | Port/Race line 8, Overview and Procedure
 test ShipRace_should_publish_time_when_racer_reaches_destination
 test ShipRace_should_ignore_arrival_when_wrong_port_is_reached
 test ShipRace_should_disqualify_run_when_captain_uses_liner
+test ShipRace_should_keep_faster_time_when_later_valid_legs_are_slower
+test ShipRace_should_open_beside_world_clock_when_tuesday_schedule_starts

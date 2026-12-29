@@ -1,5 +1,5 @@
 title Battle Campaign personal records, ranking and time-based statistics
-status undone
+status done
 depends server.bc.match, server.storage.unit-of-work
 identity 00505 server.bc.personal-records
 term Net combat points = project measure: player defeat points earned minus points conceded through player-caused defeats
@@ -16,6 +16,7 @@ data Example = three neutral PC kills yield 12 earned; one neutral PC death yiel
 data Reward separation = net score, rate and ranking position do not mint currency or titles. Reward claims use server.bc.rewards; lifetime match wins unlock titles.
 data Historical cross-world rule = JP: a character that moved to another world with the cross-world feature and took part there lost the records and points earned in the original world; cumulative wins were kept [3] | Sailing Era has no cross-world transfer
 data Evidence gap = No personal formula or time multiplier found in JP BattleCampaign FAQ, English interface entries 7901..7960 and 20701..20717, official BC walkthrough or official web manual. Papaya article 1526 returned an application shell. Searches in English and Japanese on 2026-11-29 did not establish it.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~BcRecords_|Name~BcMatch_|Name~BcOptions_|Name~Title_|Name~TitleAwards_' passed 42/42
 ref [1] resources.uwo-extracted/texts/english/interface.txt | US client dt000002.bin, English block 4 | entry 7904
 ref [2] https://www.gamecity.ne.jp/dol/web/smartphone/html/manual.html | BC information: current and previous records, retrieved 2026-11-29
 ref [3] https://www.gamecity.ne.jp/dol/btlcamp/index.htm | Japanese official BC guide, retrieved 2026-11-29 | FAQ: cross-world transfer

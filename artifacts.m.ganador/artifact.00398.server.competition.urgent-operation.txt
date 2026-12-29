@@ -1,5 +1,5 @@
 title Urgent operation
-status undone
+status done
 depends server.competition.ganador-mission
 identity 00398 server.competition.urgent-operation
 fact Urgent Ganador operations impose restrictions such as unavailable skills or items and weaker cannon fire. [1]
@@ -35,7 +35,9 @@ data “spy”through[Reward Trading]You can exchange it from the command.
 data #table_edit(Ganador/Urgent/table)
 data >Direct editing>Ganador/Urgent/table
 data End = Japanese wiki / Ganador/Urgent
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~UrgentOperation_|Name~GanadorMission_|Name~FleetRestriction|Name~CaptainInventory_|Name~SkillUse_' passed 38/38
 ref [1] artifacts.m.ganador/artifact.00398.server.competition.urgent-operation.txt | Japanese wiki / Ganador/Urgent / page.title=Ganador/Urgent, #n5de26ca
 ref [2] artifacts.m.ganador/artifact.00398.server.competition.urgent-operation.txt | Japanese wiki / Ganador/Urgent / page.title=Ganador/Urgent, #Urgent
 test UrgentOperation_should_refuse_listed_skill_when_operation_disables_it
 test UrgentOperation_should_restore_skill_when_captain_leaves_operation
+test UrgentOperation_should_credit_coins_once_when_final_volley_is_replayed
