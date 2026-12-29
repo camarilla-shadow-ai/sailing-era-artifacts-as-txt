@@ -32,9 +32,10 @@ rule Sailing Era choice: an experiment costs 20 vigor, more than a fixed alchemy
 rule Sailing Era choice (tune by simulation): in a cell with several products, roll great success first with the experiment chance of great-success-chance; a great success grants the cell's great-success (red) product, or its top success product when it has none. Otherwise pick one success product: each plain (black) product weighs 3, each rare (blue) product weighs 1.
 rule Sailing Era choice: alchemy furniture durability is 30 for a basic piece, 60 for a standard piece and 100 for a modified or advanced piece.
 rule Sailing Era choice: damaged alchemy furniture is repaired at the quarters workstation menu, back to full, for 1000 ducats per missing point; it never has to be rebuilt.
-rule Sailing Era choice (friendly): a cell marked unverified is offered as recorded until simulation says otherwise.
+rule Sailing Era choice (friendly): an unverified ordinary result may be offered only if the great success is established.
 rule Sailing Era choice (friendly, tune by simulation): an experiment with the right apparatus first rolls failure: 20% - 1% x Alchemy rank margin, never below 10%. A failure is No Change (main material kept) three times in four and Furniture Damaged once in four. Without failure the great success and product rolls follow. Wrong apparatus still overreacts every time.
 rule Sailing Era choice: the 20% failure start is below the designer's 25% recollection on purpose, so experiments stay hard without driving players away.
+rule Sailing Era choice (2026-12-29, owner D66): Withhold a cell until its great success is known. A confirmed single success is unambiguous. Wrong apparatus still overreacts.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 26
 data Evidence 2 = resources.jp/wiki/Skill__Product__Alchemy__Higher.txt / #f6c2115d, main material and Ignis reagent row
@@ -82,6 +83,8 @@ test AlchemyExperiment_should_use_20_percent_failure_when_rank_margin_is_0
 test AlchemyExperiment_should_use_10_percent_failure_when_rank_margin_is_10
 test AlchemyExperiment_should_use_11_percent_failure_when_rank_margin_is_9
 test AlchemyExperiment_should_keep_main_material_when_failure_roll_hits
+test AlchemyExperiment_should_stay_closed_when_great_success_is_unverified
+test AlchemyExperiment_should_refuse_multiple_successes_when_top_product_is_unknown
 open What were UWO's outcome weights in a multi-result cell? No source records them; the project weighs plain 3, rare 1 after a great success roll.
 open What were UWO's furniture durability values? No source records them; the project uses 30, 60 and 100 by tier.
 open Could UWO repair damaged alchemy furniture? The project repairs it for 1000 ducats per point.

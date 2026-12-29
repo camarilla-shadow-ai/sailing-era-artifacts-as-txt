@@ -32,7 +32,7 @@ rule Replaying a committed request ID returns the existing receipt without consu
 rule A reconnecting captain who repeats a committed production request through the game hub receives the original receipt and products.
 rule Emit item-acquisition notifications from the committed receipt through a durable outbox. Include recipe version, source, actual product variant, quantity, result category and receipt identity. Album credit, skill progress and quest progress each deduplicate by receipt and product event. A disconnect after commit must not lose the receipt or duplicate credit.
 rule Sailing Era choice (designer recollection): the quantity of a success is uniform over the documented yield range, so its average is the middle of the range.
-rule Sailing Era choice: each effective rank above the highest required rank raises the floor of the yield range by one, never above its maximum. Flour 1~3 gives 1 to 3 at the required rank, 2 to 3 one rank above, and always 3 two or more ranks above.
+rule Sailing Era choice: each effective rank above the primary skill requirement raises the floor of the yield range by one, never above its maximum. Flour 1~3 gives 1 to 3 at the required rank, 2 to 3 one rank above, and always 3 two or more ranks above.
 rule When a recipe names a great-success product, a great success grants that product instead of the success product. Otherwise a great success grants the success product at the top of its yield range.
 rule A recipe with a usage price, commission cost, Sophia cost or contribution cost charges it once per craft in the batch. Validate the whole batch cost before settlement. A captain who cannot pay is rejected and nothing is consumed.
 rule Sailing Era choice (D7, 2026-12-28): Select 0 ducats for every recipe without a recorded fee. Preserve recorded fees.
@@ -42,6 +42,8 @@ rule Check the rank gate and credit production proficiency as server.production.
 rule Select the outcome with the chances server.production.great-success-chance defines, including the ship skill yield roll and the friendly failure rule.
 rule Sailing Era choice, the friendlier reading: a required Shipbuilding rank on a crafting recipe is met by the captain's shown rank or an active same-place fleet member's shown rank. Every other required skill uses the captain's production gate rank. The apprentice point and the fleet rank do not raise outcome margin. Revalidate provider, place and apprenticeship at confirmation. Losing the provider rejects the uncommitted batch.
 rule Allow carried ordinary Cooking, Sewing, Casting, Handicrafts and Storage recipe books in town and at sea. Require the exact book item and reciprocal recipe link. A fixed NPC, installation or unreviewed access requirement does not grant portable access.
+rule Sailing Era choice (2026-12-29, owner D67): Normal success always gives one Karelian Stew for Beef and pork stew and one Distiller for Make distillers. Preserve the separate great success and failure outcomes.
+rule Sailing Era choice (2026-12-29, owner D69): Only the primary skill and its own required rank determine extra yield on a two-skill recipe. Check both ranks for access.
 data Catalog navigation = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Source access navigation = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
 data Album acquisition contract = artifacts.k.memorial-albums/artifact.00518.server.collection.album-acquisition.txt
@@ -99,7 +101,7 @@ data Production proficiency and rank gate = artifacts.i.craft/artifact.00796.ser
 data Outcome chances = artifacts.i.craft/artifact.00797.server.production.great-success-chance.txt
 data Specification readiness = draft
 data Publication scope = planned
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-craft.runsettings passed 3025/3025
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se29/eight.runsettings passed 3464/3464
 ref [1] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[1].txt | Recipes (Nojoy / recipe) / recipe.id=9426, recipe_book_id,required_Skill,ingredients,success,consumption_contribution
 ref [2] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe.nojoy[2].txt | Recipes (Nojoy / recipe) / recipe.id=10227, required_Skill,ingredients,success,greatsuccess,failure
 ref [3] artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt | English wiki / Simple recipes / page.title=Simple recipes, revision 117906
@@ -151,6 +153,9 @@ test ExecuteRecipe_should_fail_publication_when_selected_ducat_cost_is_absent
 test ExecuteRecipe_should_charge_nothing_when_wallet_is_one_short_of_a_positive_fee
 test RecipeLocation_should_allow_town_and_sea_when_a_portable_book_teaches_an_ordinary_craft
 test RecipeLocation_should_withhold_bench_access_when_a_book_names_an_installation
+test ExecuteRecipe_should_give_one_stew_when_normal_success_is_above_required_rank
+test ExecuteRecipe_should_give_one_distiller_when_normal_success_is_above_required_rank
+test ExecuteRecipe_should_use_only_primary_rank_for_extra_yield_when_two_skills_are_required
 open What are the runtime item mappings for these recipes? Opened resources.jp/wiki/Skill__Product.txt. That file does not state those mappings.
 open What are UWO's probabilities for minor success, success, great success and failure? Opened resources.jp/wiki/Skill__Product.txt. That file does not state them.
 open How do boosts shift the yield range in UWO? Opened resources.jp/wiki/Skill__Product.txt. That file does not state the shift.

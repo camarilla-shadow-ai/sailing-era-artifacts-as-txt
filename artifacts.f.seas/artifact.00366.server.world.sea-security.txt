@@ -1,5 +1,5 @@
 title Sea security
-status processing
+status done
 depends server.combat.loot-settlement, shared.catalog.sea-areas
 identity 00366 server.world.sea-security
 term Safe sea = no player-versus-player combat except in sanctioned events
@@ -20,7 +20,8 @@ rule Security is held per client ocean group as in security-by-group (the JP map
 rule Always-safe groups never change; the other groups start dangerous.
 rule Sailing Era choice: safety level starts at 0; +1 for each reward-target loss to a non-target fleet and each no-nation NPC fleet loss; -1 for each non-target fleet loss in player-versus-player and each national NPC fleet loss; ambushes do not count.
 rule Sailing Era choice: the group turns safe at +200 and lawless at -200, at most 3 groups changed at once; after 168 hours it returns to dangerous with level 0.
-rule Lawless seas: tribute cannot avoid combat, auto navigation is off, brigand tribute and ceasefire effects are halved (Sailing Era choice for "reduced"), cooldowns are 1 minute.
+rule In lawless seas tribute cannot avoid player combat. Automatic navigation is off, ceasefire effects are halved and cooldowns are 1 minute.
+rule Sailing Era choice (2026-12-29, owner D44): Use 00403 for NPC brigand tribute. In lawless waters the offer fails 20% of the time and consumes the goods on either outcome.
 rule A fleet meeting any protection condition (total level below 50, highest level below 30, attacker level at least twice its own, paid evasion) cannot be attacked in dangerous or lawless seas, except reward targets, Epic Sea Feud and Mock Battle.
 rule Notoriety, Wanted status and pirate rules belong to their own owners (00367 and the later pirating task).
 rule Count a settled battle once, including after a repeated settlement request. Security changes do not change notoriety.
@@ -30,6 +31,7 @@ data Evidence 1 = resources.jp/wiki/Map.txt / page.title=Map, #change
 data Resource artifacts.f.seas/artifact.00366.server.world.sea-security.map-source-notes.txt = Japanese wiki / Map
 data Additional regression test = SeaSecurity_should_score_fleet_losses_and_exclude_ambushes
 data Additional regression test = SeaSecurity_should_share_state_across_seas_and_reset_on_expiry
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se29/eight.runsettings passed 3464/3464
 ref [1] resources.jp/wiki/Map.txt | JP wiki Map, snapshot 2026-11-26, sections List of Seas, Types of Seas, Conditions to Avoid PK Actions, Dangerous Sea Variation System (#change)
 ref [2] artifacts.f.seas/artifact.00366.server.world.sea-security.map-source-notes.txt | Japanese wiki / Map / page.title=Map, #change
 test SeaSecurity_should_refuse_pirate_attack_when_target_is_protected_by_area

@@ -1,5 +1,5 @@
 title Production vigor cost
-status processing
+status done
 depends server.production.execute-recipe, shared.catalog.skills, server.production.meister-apprentice
 identity 00795 server.production.vigor-cost
 term vigor = the captain's pool spent to use a skill; the Japanese wiki calls it Action Points, Mobility or Stamina
@@ -37,6 +37,7 @@ rule Sailing Era choice: Improve Production Efficiency makes one production cost
 rule Ornament, Legend and net cafe vigor reductions never apply to production.
 rule Reject a production when the captain has less vigor than its final cost. Deduct the cost once per craft, before the outcome is rolled.
 rule Sailing Era choice: production itself charges no ducats. Ducats are charged only by a town facility usage price, an NPC production cost or an ornament commission. Alchemy experiments charge none.
+rule Sailing Era choice (2026-12-29, owner D65): From the first career level the level pool is 30 plus 5 times total level, capped at 1485. The starting maximum is a floor. Raising the maximum does not refill spent vigor.
 data Skill vigor Cooking = 5 | artifacts.c.skills/artifact.00694.shared.catalog.skills.cooking.txt
 data Skill vigor Casting = 5 | artifacts.c.skills/artifact.00694.shared.catalog.skills.casting.txt
 data Skill vigor Sewing = 5 | artifacts.c.skills/artifact.00694.shared.catalog.skills.sewing.txt
@@ -50,6 +51,7 @@ data Worked example = base 10 with The High Priestess and all three reductions: 
 data Execute recipe contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
 data Meister contract = artifacts.i.craft/artifact.00384.server.production.meister-apprentice.txt
 data Tarot contract = artifacts.h.specialist/artifact.00180.server.specialist.tarot-draw.txt
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se29/eight.runsettings passed 3464/3464
 ref [1] artifacts.c.skills/artifact.00694.shared.catalog.skills.casting.txt | block English skill costs, levels and effects, field Vigor; same field in cooking, sewing, handicrafts, storage and linguistics
 ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.alchemy.txt | field Vigor in the English skill costs block (10) and the Japanese skill list block (20)
 ref [3] resources.jp/wiki/Meister.txt | snapshot 2026-11-26, lines 23-29 and 38-44
@@ -83,6 +85,7 @@ test VigorCost_should_cost_5_when_reduce_vigour_consumption_ornament_is_active
 test VigorCost_should_reject_production_when_captain_has_4_vigor_and_cost_is_5
 test VigorCost_should_produce_when_captain_has_5_vigor_and_cost_is_5
 test VigorPool_should_hold_35_when_total_level_is_1
+test VigorPool_should_keep_starting_maximum_when_level_formula_is_lower
 open How much more does Sailors' Basics on Production Assistance reduce aide production vigor? The project uses 40% of the base.
 open How much does New Alchemy Method reduce alchemy vigor? The project counts it as one 20% reduction.
 open What chance does Improve Production Efficiency give? The project uses 10%.

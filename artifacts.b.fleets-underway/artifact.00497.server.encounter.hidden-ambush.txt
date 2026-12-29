@@ -7,6 +7,7 @@ fact The English Caution entry describes lower ambush chances and longer duratio
 rule On entry into a reviewed hidden footprint, check its sea, eligibility and trigger against the swept sailing segment, including a crossing that ends outside. Evaluate the captain's combined levels only for a formation with a reviewed combined-level gate. Keep a lone observed level as a search hint.
 rule Apply active High Lookout before drawing for a hidden attack. Otherwise draw once against the site's chance, using its lower Caution chance when Caution is active. A successful draw reveals one formation and starts one battle. A failed draw leaves the voyage underway. Re-evaluate only on a fresh eligible entry. Persist the decision per voyage, site and entry so retries give the same result.
 rule Keep hidden fleets off the visible sea-contact list before success. A visible NPC that gives chase continues through the regional fleet encounter with its existing identity. The hidden ambush draw applies only to incoming hidden encounters.
+rule Sailing Era choice (2026-12-29, owner D46): Reviewed hidden sites use 30% unprotected or 15% with Caution unless a fixture supplies explicit thresholds.
 data NPC identity = The waters directory gives the recorded NPC or formation name and the fleet nationality available in that source. The Japanese national-fleet supplement gives the flag for each of its twelve ambush observations, including the unnamed Portuguese fleet. [1] [2]
 data Timing and ships = A hidden ambush starts at the successful trigger on the captain’s sailing segment and ends with the encounter outcome. It has no departure port, destination, cruising speed or public sailing time. Use the formation linked from the waters directory for its ship count and reported hulls.
 data Resource artifacts.b.fleets-underway/artifact.00497.server.encounter.hidden-ambush.waters.txt = All 363 hidden and ambush sightings ordered by appearance area, with player level and named formation links.
@@ -26,4 +27,6 @@ test HiddenAmbush_should_start_one_battle_at_roll_4_and_continue_at_5_when_cauti
 test HiddenAmbush_should_skip_the_draw_when_high_lookout_is_active
 test HiddenAmbush_should_reuse_the_result_when_replaying_an_entry_and_roll_again_on_reentry
 test HiddenAmbush_should_keep_the_visible_fleet_identity_when_a_patrol_attacks
-open Which source establishes original probabilities, Caution exceptions, trigger boundaries and re-entry intervals by sea and edition?
+test HiddenAmbush_should_use_30_percent_when_site_has_no_override
+test HiddenAmbush_should_use_15_percent_when_caution_is_active_without_override
+open Which live site footprints are approved for the sightings in the waters directory?

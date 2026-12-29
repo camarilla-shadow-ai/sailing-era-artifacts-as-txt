@@ -34,6 +34,7 @@ rule Sailing Era choice (friendly): when editions disagree, the recipe uses the 
 rule Sailing Era choice: a missing quantity is designed from other recipes: a material takes the median quantity other recipes use; equipment, ship parts, furniture and a product without a recorded yield take 1; anything else takes 5.
 rule Sailing Era choice: weapon training consumes the chosen weapon of its class and returns the same weapon trained; on failure the weapon is lost, as the client text says.
 rule Sailing Era choice: test kilns use Caustic lime 1, as the client and Japanese editions record; the English wiki omits it.
+rule Sailing Era choice (2026-12-29, owner D68): Successful alchemy weapon training adds 1 attack to the selected weapon. Its improvement applies when equipped.
 data Skill = Alchemy | artifacts.c.skills/artifact.00694.shared.catalog.skills.alchemy.txt
 data Recipes = 233 files | 110 need a second skill | 68 Korean-only | 18 with an edition conflict | 22 with an unnamed or unlinked product | 0 without a recorded source
 data Resource index = artifacts.i.craft.alchemy/artifact.00793.shared.craft.alchemy.resource-index.txt
@@ -42,7 +43,7 @@ data Execution contract = artifacts.i.craft/artifact.00149.server.production.exe
 data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
 data Design coverage = 230 recipe files: 98 designed quantities, 18 friendly conflict resolutions, 8 Prayer for Guidance variants from the Japanese table, 3 condensing-element recipes filled from their Korean twins, 3 Korean recipes read from their raw ingredients
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/tmp.R8vmNRRMQl/production.runsettings passed 3128/3128
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se29/eight.runsettings passed 3464/3464
 ref [1] artifacts.i.craft.alchemy/artifact.00793.shared.craft.alchemy.building-basic-test-kiln.txt | Recipe block, Building Basic Test Kiln
 ref [2] resources.fandom/pages/John-Dee-s-alchemy.txt | page John Dee's alchemy, revision 80937, aqs and recipe16
 ref [3] artifacts.i.craft.alchemy/artifact.00793.shared.craft.alchemy.a-copy-of-a-valuable-book-nojoy-10403.txt | Recipe block, book source
@@ -65,8 +66,8 @@ test FixedAlchemy_should_refuse_another_weapon_class_when_training_a_sword
 test PrayerForGuidance_should_require_alchemy_12_when_variant_uses_sun_gemstone
 test PrayerForGuidance_should_refuse_when_alchemy_is_11_and_variant_needs_12
 test PrayerForGuidance_should_consume_emerald_100_when_variant_uses_gemstone_of_wisdom
+test FixedAlchemy_should_add_one_attack_to_the_chosen_weapon_when_training_succeeds
 open UWO's success, great success and failure chances for fixed recipes are not recorded; the project uses server.production.great-success-chance (10% + 2% x rank margin) until simulation.
 open Korean names and Korean-to-English matches are machine-aligned and provisional; each 'Korean match' line needs review before the Korean values are used for play.
 open The 8 Prayer for Guidance client records share one text; pairing them with the Japanese rows in table order is provisional.
 open The 98 designed quantities and the friendly conflict choices need a balance pass after simulation.
-open Which stat and amount does successful weapon training add? The selected weapon records its training recipe pending this value.

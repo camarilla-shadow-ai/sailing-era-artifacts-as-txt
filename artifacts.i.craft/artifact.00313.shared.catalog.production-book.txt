@@ -31,6 +31,7 @@ rule A US Ivyro block fills a quantity, a material list or a second skill that t
 rule Sailing Era choice: a designed recipe whose skills, ranks and materials US Ivyro confirms drops the design edition and keeps its design lines as history.
 rule Import an exact named client item linked by a recipe as a plain possession when its category is recorded. Consumable materials share ordinary stacks. Add no use, price or stack limit. Keep missing identities and required effects withheld.
 rule Resolve FS links with a trade_good record to the exact market cargo ID.
+rule Sailing Era choice (2026-12-29, owner D64): Resolve a renamed recipe material or product only when its edition item number identifies the linked item. Leave unproved aliases and undecided edition differences closed.
 data Recipes = 4302 recipe files, 284 of them Sailing Era design
 data Skill folder Cooking = 624 recipes | artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.txt
 data Skill folder Casting = 1143 recipes | artifacts.i.craft.casting/artifact.00789.shared.craft.casting.txt
@@ -94,7 +95,7 @@ data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe
 data US Ivyro drain = 2149 recipe files with a US Ivyro block (2010 with value checks, 139 evidence only); fills: product quantity 357, material quantity 114, material list 115, second skill 67; conflicts: rank 107, material quantity 158, product quantity 117, material list 56; 12 designs superseded; 423 book files with a US Ivyro block
 data Specification readiness = draft
 data Publication scope = planned
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-craft.runsettings passed 3025/3025
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se29/eight.runsettings passed 3464/3464
 ref [1] artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt | Recipes (US client / recipe) / English block 4, recipe, all rows, native key at array offset 0, 3458 records, native IDs 1 to 3458
 ref [2] artifacts.i.craft/artifact.00313.shared.catalog.production-book.experiment-furnace.txt | Experiment furnace (US client / experiment_furnace) / English block 4, experiment_furnace, all rows, native key at array offset 0, 19 records, native IDs 1 to 19
 ref [3] artifacts.i.craft/artifact.00313.shared.catalog.production-book.transmutation-alchemy.txt | Transmutation alchemy (US client / transmutation_alchemy) / English block 4, transmutation_alchemy, all rows, native key at array offset 0, 282 records, native IDs 1 to 282
@@ -124,11 +125,12 @@ test Material_should_be_held_when_only_identity_and_category_are_recorded
 test Material_should_share_a_stack_when_granted_twice
 test Material_should_be_consumed_when_crafting_from_a_stack
 test Material_should_use_market_cargo_when_fs_record_names_trade_goods
+test ProductionBook_should_make_flour_from_wheat_when_nojoy_labels_both_as_wheat
 open Complete the explicitly listed item mappings and source-text-only execution fields before claiming playable coverage. Individual file coverage is not runtime implementation or proof of exhaustive current UWO content.
 open 284 US client recipes have only a name and text in every edition; their skills, ranks, materials, products and sources are Sailing Era design. Recheck them when a Japanese wiki lead (Ship/Investment, AncientTechnology, Update, Company/LocalFleet) is parsed.
 open Material and product names without an item file are listed in the missing-items register; many are machine-translated names of existing items.
 open 113 designed recipes make a product with no item file yet, for example Sword, Sachertorte and Spanish Paneling. They are in the missing-items register (238 names) and need item files before production.
 open Tie decisions assume the recipe file's current value is the English wiki value; a file whose value came from another edition may need its English wiki block rechecked.
 open 25 US Ivyro recipes match two or more recipe files equally on name only and got no block (for example the unobtainable US Weapon Training Technique book, Casting 10 with Pure Iron Sheet and Metal Work, against the Paracelsus alchemy trainings); Develop Potential variants and Ultimate staff training match none.
-open 485 matched recipes name their product differently in US Ivyro (for example Angel and Angel Figurehead); the product item links were not changed.
+open Which remaining alternate labels identify the same item? D64 resolves only those with a matching item number.
 open 118 US Ivyro books map to no book file: pseudo-books (Quarters Production, Florentine Recipe lists, advanced alchemy pages) and 64 books whose recipes the captures do not list.

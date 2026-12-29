@@ -30,6 +30,7 @@ rule Sailing Era choice: Invador and Pacifista take their rank from all successf
 rule Sailing Era choice: the plunder count is kept for good; a title that cannot be selected because the score fell below 1000 returns at the same rank when the score is back.
 rule Sailing Era choice: Invador and Pacifista raise the plunder chance by 15%, 30% and 45% of the base chance at rank 1, 2 and 3, one step above Prize Captain (40%) and below Cranio Espada (50%); both sides get the same numbers because their texts are the same.
 rule Sailing Era choice: Invador and Pacifista work against everything, NPC fleets and players alike (decided by the project owner 2026-12-10; the sources say only "pirates"); a lawful raider who never wants pirate status uses Prize Captain instead (00814).
+rule Sailing Era choice (2026-12-29, owner D62): Red takes precedence when a captain is both pirate and bounty hunter.
 data Title records = artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.english-client.txt
 data JP wiki rows = artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.jp-wiki.txt
 data Nickname word codes = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-prefix.txt | artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-suffix.txt
@@ -67,6 +68,7 @@ test NotorietyTitles_should_raise_plunder_chance_by_45_percent_when_invador_is_r
 test NotorietyTitles_should_restore_invador_rank_when_notoriety_returns_to_1000
 test NotorietyTitles_should_give_pacifista_same_bonus_when_rank_is_equal
 test NotorietyTitles_should_raise_plunder_chance_when_pacifista_defeats_wanted_player
+test NotorietyTitles_should_show_red_name_when_captain_is_both_pirate_and_bounty_hunter
 open What score or deed raised a notoriety title from rank 1 to 2 to 3 in UWO (Infamy, Valor, PvP wins), and what was needed to hold one at all?
 open What were the effect sizes per rank (speed, turn penalty, gain rate, plunder rate, lock duration, water change rate)?
 open Is Invador's effect the plunder rate (US client) or a Notoriety gain rate (Ivyro US)?

@@ -1,5 +1,5 @@
 title Pirate tribute
-status processing
+status done
 depends server.encounter.regional-fleet, server.combat.retreat
 identity 00403 server.combat.pirate-tribute
 fact The wealthy merchants in Lisbon and London list player-pirate tributes by ship size and a separate regional pirate tribute for NPCs. [1]
@@ -16,6 +16,7 @@ rule Sailing Era choice (2026-12-04, project owner): the flagship size decides. 
 rule Sailing Era choice (2026-12-04, project owner recollection): in lawless waters an NPC tribute offer fails with 20% chance and the item is still consumed; elsewhere it always succeeds.
 rule Sailing Era choice: Temporary Tribute Goods for Brigands works as Tribute Goods for Brigands, comes only from a starter pack, cannot be traded or sold, and is removed when it expires.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Reject tribute without item or ducat loss when the player initiated the ordinary Portuguese fleet battle.
+rule Sailing Era choice (2026-12-29, owner D44, D45): Lawless NPC offers consume the goods even on a roll below 20%, which leaves combat live. Starter pack goods 1510051 expire 30 days after grant.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Trader.txt / page.title=Trader, #WealthyMerchant
 data Begin = Japanese wiki / Trader  |  Records 13
@@ -53,6 +54,7 @@ data -Crest>ShipItem/Arms
 data Section = Sculptor [#j68009e6]
 data -Figurehead>ShipItem/Figurehead
 data End = Japanese wiki / Trader
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se29/eight.runsettings passed 3464/3464
 ref [1] artifacts.l.combat/artifact.00403.server.combat.pirate-tribute.txt | Japanese wiki / Trader / page.title=Trader, #WealthyMerchant
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | rows 1500254, 1500255, 1500256, 1500258, 1510051 (name and description)
 ref [3] artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.tribute-goods-for-brigands.txt | Korean Nojoy / native item 5675 (description and usage effect 1411); fine-tribute-goods-small-ships.txt and fine-tribute-goods-mid-size-ships.txt hold Nojoy 5722, 5723 with effect 1410
@@ -72,7 +74,6 @@ test PirateTribute_should_accept_npc_offer_when_lawless_roll_is_20_percent
 test PirateTribute_should_accept_temporary_goods_when_opponent_is_npc
 test PirateTribute_should_remove_temporary_goods_when_expiry_passes
 test OrdinaryTribute_should_retain_tribute_when_garay_is_defending
+test PirateTribute_should_expire_after_30_days_when_granted_from_starter_pack
 open UWO size class of each Fine Tribute Goods size, and whether UWO checked the flagship or the whole fleet, is not recorded; the flagship rule is a project choice.
-open UWO failure chance of an NPC tribute offer in lawless waters is not recorded; 20% is the project owner's recollection.
-open Expiry period of Temporary Tribute Goods for Brigands is not recorded.
 open Were there any non-pirate exceptions to the defender requirement in ordinary flag fleet encounters?

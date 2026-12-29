@@ -52,7 +52,7 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Restore a partially
 rule Sailing Era choice (proposed 2026-12-22, owner review): Use independent repeatable streams for combat, loot and each AI member from the persisted encounter seed, drawing inclusive integers from 1 to 10000 for percentage checks and passing at or below floor(percentage times 100).
 rule Sailing Era choice (owner 2026-12-23): Add the armour of intact extra armour fittings to the hull armour on engagement. The demo has 18 hull armour plus 22 from plates before Evasion.
 rule Sailing Era choice (owner 2026-12-23): Use a fresh fixture only on explicit demo creation. Restore the active demo galley to full hull on the 00496 voyage reset. Preserve equipment wear, stores and charges. Resume keeps saved damage.
-rule Sailing Era choice (owner 2026-12-22, first slice): Keep a live battle in server memory and persist only the entry and the terminal result. A host restart ends every live battle as disengaged with no winner and returns the surviving ships to sea. The per-step checkpoint rules above stay for a later slice.
+rule The first slice restart behaviour ended on 2026-12-29 with D48.
 rule Sailing Era choice (first slice, until 00129 lands; owner review): A lost player flagship stays where it is, restored to the 00129 recovery hull max(1, floor(maximum durability / 4)) and at least its minimum crew.
 rule Sailing Era choice (owner 2026-12-22, battle channel): Give every live battle its own hub group holding only the participants' connections. Send each step snapshot only to that group, and send the sea zone a sighting with the ring and ship positions at the start, once a second, and a clearance at the end.
 rule Sailing Era choice (owner 2026-12-22, battle channel): A participant who enters the sea again during a live battle rejoins its group and receives the battle view.
@@ -64,6 +64,7 @@ rule Sailing Era choice (owner 2026-12-23): Carry the same sea reef field into c
 rule Sailing Era choice: Import the leading whole level from each fleet's NPC combat level beside the source text. Ignore numbers in notes and use the stored default when no level is given.
 rule Sailing Era choice: Only victory in an ordinary NPC battle awards battle experience once, in the settlement transaction. Multiply the defeated fleet's level by the stored rate and apply 00136.
 rule Sailing Era choice: Serialize settlement with the captain's day writer so both career awards survive.
+rule Sailing Era choice (2026-12-29, owner D48): Restore live battles and their passage reservations at the last committed step. Do not simulate downtime. The entry seed and accepted inputs reproduce crew, timers, contact locks and pending actions.
 data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 560/560
 ref [1] https://uwoelnavegante.wordpress.com/maritimer-guide-by-ogplanet/ | Maritime Guide, opening fleet and defeat description, accessed 2026-12-22
 ref [2] https://kamurai.fan.coocan.jp/gunjin.htm | JP beginner maritime guide, accessed 2026-12-22, attacking NPC ships after naval training, Engage button and national relations
@@ -141,8 +142,9 @@ test BattleCore_should_resume_shifted_passage_when_player_withdraws_across_midni
 test BattleCore_should_restore_dock_and_surviving_passage_when_defeat_is_retried_after_disconnect
 test BattleCore_should_retry_same_step_when_third_serialization_retry_is_available
 test BattleCore_should_hold_last_committed_state_when_fourth_retry_would_be_required
-test BattleCore_should_end_live_battle_as_disengaged_when_host_restarts_in_first_slice
+test BattleCore_should_keep_live_battle_and_passage_reserved_when_host_restarts
 test BattleCore_should_restore_quarter_hull_and_minimum_crew_when_player_flagship_is_lost_in_first_slice
+test BattleCoreEndToEnd_should_rejoin_same_fight_when_server_restarts
 test BattleCoreEndToEnd_should_fight_garay_until_a_result_when_a_player_engages_over_the_wire
 test BattleService_should_start_the_battle_when_traffic_saves_the_passage_during_engage
 test BattleCoreEndToEnd_should_send_steps_only_to_participants_when_battle_runs

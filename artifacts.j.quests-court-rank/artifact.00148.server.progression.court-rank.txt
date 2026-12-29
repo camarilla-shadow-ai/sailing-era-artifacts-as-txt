@@ -31,6 +31,7 @@ rule Sailing Era choice: use the JP merit thresholds; investment level n from 7 
 rule A rank never goes down when thresholds change; a captain above the recomputed rank receives no promotion until earned rank catches up, as in the JP report on specification changes.
 rule Apply rank effects at grant: vault at rank 3, Royal Fleet entry at rank 10, crest at rank 19, tariff waiver at rank 25 in ports where the nation holds at least 10% influence.
 rule On defection (server.progression.defection) keep the court rank, merit values and held promotions; grant an announced but unreceived rank at the new nation's capital, with the new nation's title.
+rule Sailing Era choice (2026-12-29, owner D59): The two weakest nations in the daily power ranking (00417) receive the minor nation reduction.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.general/nojoy/courtrank.txt / courtrank.id=2021, level,ottoman,royal_fleet_rank,fame
 data Resource artifacts.j.quests-court-rank/artifact.00148.server.progression.court-rank.rank-ladder.txt = 28 ranks with European, Ottoman and Royal Fleet titles, reputation by edition, vault frames and the Sailing Era threshold
@@ -73,9 +74,9 @@ test CourtRank_should_grant_archduke_when_earned_rank_is_28_and_reputation_is_15
 test CourtRank_should_keep_rank_and_merit_when_captain_defects
 test CourtRank_should_grant_announced_rank_at_new_capital_when_captain_defected_before_ceremony
 test CourtRank_should_unlock_vault_and_gear_when_third_rank_is_granted
+test CourtRank_should_discount_only_two_weakest_nations_when_daily_ranking_exists
 open Which total reputation ladder did each edition really use? JP gives several "or less" bounds (rank 7 at 5,000 or less, rank 17 above rank 18), EN gives estimates and Korean gives exact values that are lower from rank 7 to 21.
 open Adventure levels 2, 3 and 8 to 14 differ between JP (4,000 / 10,000 / 200,000 ... 800,000) and EN (3,000 / 7,000 / level 8 missing / 700,000 at 14); is EN off by one row?
 open Battle merit levels 2 to 5 are unverified in both wikis and nothing is documented above level 5; was battle merit capped by maximum level as a JP rumour suggests?
 open Does the minor-nation reduction exclude Epic Sea Feud (EN) or Royal Fleet (JP)?
-open Which nations count as minor in Sailing Era, and when? The sources name three great powers without a list in these pages.
 open What exact text and scene does the ceremony use per nation? Only the English client rows 2007 to 2025 are cited.
