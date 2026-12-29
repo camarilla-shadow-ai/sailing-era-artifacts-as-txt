@@ -1,0 +1,23 @@
+title Exchange between captains
+status done
+depends server.session.authority, server.storage.unit-of-work, server.storage.command-receipt
+identity 00828 server.social.captain-trade
+fact The English client labels commands 64 and 150 Exchange and Cancel Exchange. [1]
+rule Require separate explicit confirmations by the two captains on the same final offer. Creating or revising an offer never confirms it. Each change replaces the revision and clears both confirmations. Only participants see or act on their trade. Each offers only their own property.
+rule Recheck both sides under ordered captain locks. Reject wrong or closed revisions, duplicate consents, changed goods and lack of space. Store the exact request result so retries cannot move stock twice. Cancellation and settlement exclude each other.
+rule Move actual property in one transaction on second confirmation. Preserve stack identity, condition, cost, acquisition and origin. Mark custody PlayerTrade. A transferred fish gives its recipient no new acquisition, catch, experience or album progress.
+rule Sailing Era choice (D106): Require two different online players docked in the same port at proposal, revision and confirmation. Keep one open trade per pair for 30 seconds from proposal, using the fleet invitation lifetime as a model. Either party may cancel before settlement, even after leaving port.
+rule Sailing Era choice (D106): Each party can offer one whole carried stack or free active ship cargo lot. Allow a gift, never an empty exchange. No currency, fee or reward. Exclude equipped, stored, displayed, discovery, treasure, expired, listed and seized property. Calculate capacity after outgoing stock.
+data Related acceptance = 00692 lines 7-11, independent Fishing Beginner acquisition
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3747/3747 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 95/95
+ref [1] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | English client commands 64 and 150
+test CaptainTrade_should_move_fish_without_credit_when_both_confirm_a_gift
+test CaptainTrade_should_clear_consent_and_swap_once_when_recipient_adds_an_item
+test CaptainTrade_should_refuse_outsiders_and_invalid_stock_when_proposing_or_editing
+test CaptainTrade_should_preserve_both_stacks_when_final_capacity_or_stock_changes
+test CaptainTrade_should_exchange_full_bags_when_outgoing_items_free_room
+test CaptainTrade_should_reject_stale_consent_when_cancelled_expired_or_apart
+test CaptainTrade_should_commit_once_when_duplicate_final_requests_race
+test CaptainTrade_should_move_a_real_catch_when_two_players_confirm_over_the_hub
+test CaptainTrade_should_move_only_one_lot_when_two_recipients_confirm_competing_offers
+open What exchange limits, timeout and location were used by the original server?

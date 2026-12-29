@@ -4,11 +4,15 @@ depends server.session.authority
 identity 00117 server.fleet.membership
 fact The English guide describes a fleet as a player party and company membership as a separate association. [1]
 fact The English party guide limits fleets to five including the admiral and transfers leadership to the first invitee on an admiral disconnect. [2]
+fact The party guide permits handing command to a member. Client commands 10 to 12 name Assign Admiral, Expel and Disband Fleet. [2][3]
 rule An admitted captain invites another online captain. Acceptance joins the fleet under its leader. Ignore expired invitations and refuse membership in two fleets. On leader departure transfer leadership to the earliest remaining member, or close an empty fleet.
 rule Require nearby captains for invitations and reserve no slot until acceptance. At five members refuse the sixth.
 rule Sailing Era choice: Use captain identity and server presence. Form the fleet on first acceptance and recheck proximity, expiry, membership and room. Recheck against current server positions. Leave invitations disabled until lifetime and applicable range are set in FleetRules.
 rule Sailing Era choice: When the leader disconnects transfer command to the earliest remaining member.
 rule Sailing Era choice (D106): Seed a 30 second invitation, five scene units or ten chart units at sea. Preserve any configured limits.
+rule Only the current admiral may explicitly hand over to another member, expel another member or disband. Recheck command and roster under fleet locks. Preserve join order on handover and retain existing succession on departure.
+rule Sailing Era choice (D106): Explicit handover requires an online player. Cancel following of the former leader on handover or disband. Expulsion stops the departing member following.
+rule Sailing Era choice (D106): End mentoring and outstanding invitations sent by removed captains, including invitations sent before formation. Disband removes everyone. Release hired NPC contracts without refund, preserving property and history. Do not force a captain out during battle.
 data Evidence 1 = resources.fandom/pages/Fleets-and-Companies.txt / page.title=Fleets and Companies, revision 117326
 data Evidence 2 = resources.fandom/pages/Party-System.txt / page.title=Party System, revision 99957
 data Begin = English wiki / Fleets and Companies  |  Records 1
@@ -56,12 +60,18 @@ data You can get bonus fame when another member report completed quest if they a
 data Category:Guides
 data End = English wiki / Party System
 data Additional NUnit regression = Membership_should_ignore_expired_or_distant_invitations_and_require_configured_limits
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3698/3698 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 88/88
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3747/3747 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 95/95
 ref [1] artifacts.n.player-fleets/artifact.00117.server.fleet.membership.txt | English wiki / Fleets and Companies / page.title=Fleets and Companies, revision 117326
 ref [2] artifacts.n.player-fleets/artifact.00117.server.fleet.membership.txt | English wiki / Party System / page.title=Party System, revision 99957
+ref [3] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | English client command rows 10, 11, 12
 test Membership_should_join_fleet_when_invitation_is_accepted
 test Membership_should_refuse_second_fleet_when_already_enrolled
 test Membership_should_transfer_leadership_when_leader_leaves
 test Membership_should_refuse_sixth_member_when_fleet_is_full
 test Membership_should_transfer_command_when_leader_disconnects
 test Membership_should_expire_after_thirty_seconds_when_using_seeded_limits
+test FleetLeadership_should_keep_join_order_and_stop_following_when_admiral_hands_over
+test FleetLeadership_should_keep_roster_when_actor_or_target_is_invalid
+test FleetLeadership_should_end_mentoring_and_sent_invitations_when_member_is_expelled
+test FleetLeadership_should_release_hired_captains_and_close_invitations_when_fleet_disbands
+test FleetLeadership_should_accept_only_one_order_when_handover_and_expulsion_race

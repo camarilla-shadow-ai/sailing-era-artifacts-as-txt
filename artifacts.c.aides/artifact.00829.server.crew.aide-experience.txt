@@ -1,0 +1,34 @@
+title Aide experience and trust
+status done
+depends server.crew.hire-aide, server.progression.career-level
+identity 00829 server.crew.aide-experience
+fact A travelling aide shares the captain's awarded career experience and also gains sailing experience according to duty. The ordinary wage is five ducats per combined level. [1]
+fact The English guide gives a declining chance of a one point trust gain every 30 sailing days and a loss on an unpaid day. Command requires 50 trust. [2]
+rule Each travelling aide shares the actual career award after career adjustments, even at the captain's cap. No further profession adjustment. Each promotion costs ten times the captain's requirement, at most three promotions per award, bounded by the captain's released career cap. Never add aide awards to the captain.
+rule At each saved day boundary pay the ordinary wage from carried funds for a travelling aide. Give duty experience on a moving or storm day. A stopped calm day consumes no bonus and grants no sailing experience or trust. Home, dispatched and commissioned aides earn no shipboard gains and owe no ordinary wage.
+rule Start with 20 bonus days. Add 20 once per active calendar day on login or at sea, maximum 200. No credit for missed dates. Spend one per qualifying day. With bonus days replace the ordinary amount by 30 times the next level, at most 400, split duties use 15 times each next level, at most 200 each.
+rule Apply Aide's Cabin 2007 only when its technology requirements are met. Add 20 percent to both award types. Apply earned stage bonuses to sailing experience. Round down once per career award.
+rule Sailing Era choice (D106): Use the first free duty in the documented post order on hire. Use UTC dates. Add the cabin and stage percentages before rounding. Discard excess after the third promotion or at the released cap. Do not mirror passive calm stationary day experience.
+rule Sailing Era choice (D106): Each 30 paid sailing days roll a percent chance of 100 minus current trust for one point, up to 100. An unpaid day costs one trust down to zero and gives no duty training or trust progress. Pay in roster order. Escort command fees belong to 00239.
+rule Include the actual post, current experience in each career and remaining bonus days on the private roster.
+data Duties = Navigator adventure, paymaster trade, lieutenant battle earn 20. Lookout adventure and battle, store keeper adventure and trade, surgeon trade and battle earn 10 each.
+data Evidence = resources.quests/japanese-pages/0c7d6ec5df7b1d98.txt lines 51-52 and 221-295. The detailed Japanese table distinguishes bonus days from the ordinary English table. English Aides.txt lines 53-71 and 100.
+data Related work = 00238 changes posts and applies skills, 00239 assigns command and charges the escort rate. No quests, campaigns or cafe benefits.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3747/3747 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 95/95
+ref [1] artifacts.c.aides/artifact.00116.server.crew.hire-aide.adjutant.japanese-wiki.txt | Japanese wiki / Adjutant / requirement, experience, expperday and expbyplayer
+ref [2] resources.fandom/pages/Aides.txt | Aide Captain and Aide Experience Formula
+test AideExperience_should_assign_distinct_duties_and_twenty_bonus_days_when_hired
+test AideExperience_should_copy_actual_award_once_when_captain_earns_outside_profession
+test AideExperience_should_limit_promotions_to_three_when_award_is_large
+test AideExperience_should_obey_released_limit_when_captain_has_reached_cap
+test AideExperience_should_reach_twenty_when_training_totals_287000
+test AideExperience_should_split_ordinary_awards_when_post_has_two_careers
+test AideExperience_should_apply_level_caps_and_boosts_when_bonus_days_remain
+test AideExperience_should_credit_twenty_days_once_when_login_or_date_changes
+test AideExperience_should_pay_and_train_once_when_sea_day_save_repeats
+test AideExperience_should_preserve_bonus_when_stopped_unless_in_storm
+test AideTrust_should_gain_at_most_one_when_thirty_paid_sailing_days_complete
+test AideTrust_should_lose_one_without_debit_when_pay_is_short
+test AideExperience_should_show_post_progress_and_bonus_when_owner_reads_roster
+test AideExperience_should_persist_training_when_contract_is_reloaded
+test AideExperience_should_add_cabin_bonus_when_management_reaches_seven

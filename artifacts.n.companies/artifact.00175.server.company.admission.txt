@@ -3,11 +3,33 @@ status done
 depends server.session.authority, server.storage.unit-of-work
 identity 00175 server.company.admission
 fact The Japanese guide has the company representative or deputy approve a membership application. [1]
+fact Company offices in thirteen cities register or relocate for 1000000 ducats. Only the representative relocates. Capitals except Genoa require own nationality. [2]
+fact The guide gives formality 50 or about 50 disguise in Islamic cities. Successful zero fame registrations contradict earlier fame guesses. [2]
+fact Moving forfeits open shop stock and outstanding sales, resets current deliveries and loses current benefits. Leaving forfeits personal listings and unpaid sales. [2]
+fact Automatic dissolution during maintenance has a separate bank refund rule. [2]
 rule Submit one pending application to a named company. Only its leader or deputy may approve it while a vacancy exists. Add the captain to the persistent roster and notify that captain. A fleet invitation grants no company rights.
+rule Found at the docked office city with no membership or outstanding application. Charge registration once, create the company there and enter the founder as leader. Only the leader can move to another eligible office for the same charge.
+rule Use the seven player capitals, Genoa, Tunis, Naples, Athens, Alexandria and Calicut. Require the captain's nationality at player capitals. No fame gate.
+rule Sailing Era choice (D106): Require 50 total worn disguise at Tunis, Alexandria or Istanbul and 50 formal wear elsewhere without speculative discounts. Respect local admission.
+rule Sailing Era choice (D106): Reserve a trimmed nonempty exact name once per world. Start with 50 places. Allow all members to deposit, officers to withdraw.
+rule On moving forfeit open company lots, retire current delivery scores and eligibility until the next period. Keep regional points. Shop proceeds were already paid at settlement.
+rule Nonleaders may leave at any office, forfeiting their own remaining listings. The leader stays until dissolution.
+rule Sailing Era choice (D106): Voluntary dissolution by the sole remaining leader at an office clears pending applications and the name, never refunds the fee. Require no open listings, stored assets, colony or outstanding aide assignments. This command does not simulate automatic maintenance.
 data Evidence 1 = resources.jp/wiki/Company.txt / page.title=Company, #f5163b6e
 data Title touching this = Superior Company Membership | artifacts.c.titles/artifact.00810.shared.catalog.titles.superior-company-membership.txt
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3747/3747 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 95/95
 ref [1] artifacts.n.companies/artifact.00176.server.company.delivery-competition.company-source-notes.txt | Japanese wiki / Company / page.title=Company, #f5163b6e
+ref [2] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/de4743c879734dc3.txt | Japanese wiki Company, wikitext lines 22-56, 66-70
 test Admission_should_add_member_when_deputy_approves
 test Admission_should_preserve_application_when_ordinary_member_attempts_approval
 test Admission_should_reject_admission_when_company_is_full
+test Company_should_register_leader_once_when_formality_and_funds_meet_minima
+test Company_should_refuse_registration_when_dress_funds_nation_or_office_fails
+test Company_should_require_disguise_when_registering_in_tunis
+test Company_should_preserve_fee_when_name_or_applicant_is_taken
+test Company_should_move_and_retire_stock_and_scores_when_leader_registers_elsewhere
+test Company_should_release_member_and_own_listings_only_when_leaving
+test Company_should_keep_company_when_dissolution_would_strand_members_or_property
+test Company_should_release_name_and_applicants_without_refund_when_last_leader_dissolves
+test Company_should_charge_one_founder_when_two_captains_race_for_name
+open What exact disguise and social discounts apply to registration and what starting capacity does a new company have?

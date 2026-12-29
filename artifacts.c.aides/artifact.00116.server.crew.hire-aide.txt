@@ -1,17 +1,44 @@
 title Hire aide
-status undone
+status done
 depends server.world.facility-entry
 identity 00116 server.crew.hire-aide
 fact The Korean aide catalog associates the priest Fiore with hiring locations, a job and skills. [1]
 fact The Japanese guide specifies 100000 ducats for a new hire and at least one career at level 20 for the first aide. [2]
+fact Starting traits are random on each hire. All six begin hidden. A dismissed aide loses progress. [2]
 rule Offer ordinary aides at listed hiring locations. For rescue-gated aides also require the documented rescue flag. Accept a contract only with a free aide slot and sufficient funds. Persist the named aide and initial assignment.
+rule Sailing Era choice (D106): Reserve every 00825 person and alias for NPC captain play. Admit only reviewed 00308 aide identities to hiring. A captain joins through fleet membership with their own ship, never through AideContract. Reject any future roster overlap before publication.
+rule A new or repeat contract costs 100000 carried ducats and starts aboard. First hire requires any career at 20, second requires any career at 40 and any aide career at 20. At most two travel. A third requires an aide career at 20, purchased quarters with a stationed aide and a vacant shipboard berth. [2]
+rule Sailing Era choice (D106): Use the docked port, one contract per named person per captain, the first free roster number and the highest concurrent employment for skill capacity. A cleared rescue with a relief receipt for this captain and person is the rescue flag. Recheck every offer on acceptance and charge once.
+rule Roll one permanent starting value for each post when a new contract is signed. Show unknown points and grade until the corresponding career reaches 10 for navigator, paymaster or lieutenant. For lookout, store keeper or surgeon reveal at 12 in either relevant career or 8 in both. [2]
+rule In town the owner can dismiss an idle travelling aide. Remove the contract, preserve other aides and skill slot history. Rehiring starts with no previous experience, levels, trust or traits and costs the full fee. [2]
+rule Sailing Era choice (D106): Draw each starting trait independently and uniformly in grade C, 20 to 39 inclusive. Ordinary cap 100. No quest increases. Dismissal gives no refund and requires release from command or other duties that occupy the aide.
+data Grade lower bounds = D 0, C 20, B 40, A 60, S 80. Navigator adventure, paymaster trade, lieutenant battle. Lookout adventure and battle, store keeper adventure and trade, surgeon trade and battle.
+data Dismissal evidence = resources.fandom/pages/Aides.txt lines 74-94 and 106-107 identify the two travelling positions. Combine this with the town requirement in the Japanese guide.
+data Third contract = resources.fandom/pages/Aides.txt lines 24-29 confirm the residence condition and level 20 requirement.
+data Interim 00308 offers = 14491 Isaac in Lisbon and London, 14521 Fiore in Athens and Venice, 2015297 Jolanda after rescue in Lisbon. Use the two common ports for Fiore. The job labels disagree and do not determine hiring. Task 3160 loads the full roster. Task 3030 produces rescues. Purchased homes and stationing follow in 3070 and 3270.
+data Identity review = 2026-12-29 | 1507 npc-captains.tsv | UWNH2 fleet codes 254 and 255 give 50 unattached people, 8 with schedules and 42 still free. No full name or UWName alias matched the 00308 Nojoy and English aide names after case, punctuation and accent folding. Shared given names alone do not identify a person.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.general/nojoy/aide.txt / aide.id=14521, job,hiring_city,skills,rescue_needed
 data Evidence 2 = resources.jp/wiki/Adjutant.txt / page.title=Adjutant, #requirement
 data Part artifacts.c.aides/artifact.00116.server.crew.hire-aide.adjutant.japanese-wiki.txt = Japanese wiki / Adjutant  |  49 records  |  Aides [#Adjutanttop] through Subcommittee Letter Box(NO.?) [#RecommendationBox99]
+data Additional NUnit coverage = HireAide_should_refuse_other_ports_duplicate_people_and_short_payment
+data Additional NUnit coverage = HireAide_should_require_captain_40_and_aide_20_for_second_berth
+data Additional NUnit coverage = HireAide_should_reject_captain_alias_before_publishing_aide
+data Additional NUnit coverage = HireAide_should_require_purchased_standby_space_for_third_contract
+data Additional NUnit coverage = HireAide_should_exclude_a_person_with_a_captain_record
+data Additional NUnit coverage = HireAide_should_require_an_experienced_aide_for_third_contract
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3747/3747 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 95/95
 ref [1] artifacts.c.aides/artifact.00308.shared.catalog.crew-roster.aide.nojoy.txt | Aides (Nojoy / aide) / aide.id=14521, job,hiring_city,skills,rescue_needed
 ref [2] artifacts.c.aides/artifact.00116.server.crew.hire-aide.adjutant.japanese-wiki.txt | Japanese wiki / Adjutant / page.title=Adjutant, #requirement
 test HireAide_should_hire_listed_aide_when_berth_is_free
 test HireAide_should_hide_rescue_contract_when_flag_is_missing
 test HireAide_should_refuse_hire_when_roster_is_full
 test HireAide_should_withhold_first_contract_when_highest_level_is_19
+test HireAide_should_charge_once_when_requests_race_for_first_berth
+test AideTraits_should_roll_six_hidden_values_once_when_hire_is_replayed
+test AideTraits_should_reveal_single_career_traits_when_level_reaches_ten
+test AideTraits_should_reveal_paired_traits_when_either_level_is_twelve_or_both_are_eight
+test AideDismissal_should_start_fresh_at_full_fee_when_rehired
+test AideDismissal_should_preserve_others_when_an_idle_travelling_aide_is_dismissed
+test AideDismissal_should_refuse_when_at_sea_or_contract_belongs_to_another
+test AideDismissal_should_refuse_when_unavailable_or_commanding
