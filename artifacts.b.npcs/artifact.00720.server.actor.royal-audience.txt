@@ -1,5 +1,5 @@
 title Royal court and audience
-status undone
+status done
 depends shared.catalog.npc-roster, server.actor.npc-dialogue, server.progression.court-rank, server.trade.port-investment
 identity 00720 server.actor.royal-audience
 term court official = the standing palace NPC who acts for the ruler of a nation
@@ -25,6 +25,7 @@ rule A monarch appears only in a throne-room audience started by a national stor
 rule Sailing Era choice: monarchs are addressed by title only and are not tied to a historical person; the Ottoman court uses The Sultan.
 rule Defection: the court official of the target nation offers the Defect command and the Ottoman contract only as decided by server.progression.defection (artifacts.c.characters/artifact.00742.server.progression.defection.txt), which owns every gate, cost and effect.
 rule Investment at a palace follows the port investment artifact with the court official's gate.
+rule The hub selects the confirmed palace of the current capital for a visit to its grounds. Check town admission, issue earned home permits at the door under 00147 and check the official separately. Do not infer a scene position from the palace name.
 data Court portugal = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.portugal.txt
 data Court spain = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.spain.txt
 data Court england = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.england.txt
@@ -33,6 +34,7 @@ data Court france = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.
 data Court venice = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.venice.txt
 data Court ottoman-empire = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.ottoman-empire.txt
 data Source dialogue artifacts.b.npcs/artifact.00720.server.actor.royal-audience.source-dialogue.txt = every client row of the monarchs and court officials, evidence only
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3547/3547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/towns/e.runsettings passed 81/81
 ref [1] resources.jp/wiki/Government.txt | JP wiki Government, snapshot 2026-11-26, section #j716394a
 ref [2] artifacts.b.npcs/artifact.00718.server.actor.npc-dialogue.source-dialogue.txt | quests-and-events rows 2123 to 2128, speaker Port Official
 ref [3] artifacts.b.npcs/artifact.00720.server.actor.royal-audience.source-dialogue.txt | story-portugal row 724, speaker The King of Portugal; Speaker Ibrahim count line
@@ -50,6 +52,8 @@ test RoyalAudience_should_show_monarch_when_national_story_step_starts_audience
 test RoyalAudience_should_hide_monarch_when_no_audience_is_active
 test RoyalAudience_should_offer_defect_command_when_defection_reports_eligible
 test RoyalAudience_should_hide_defect_command_when_defection_reports_ineligible
+test RoyalAudience_should_check_home_permits_when_visiting_the_palace_grounds
+test RoyalAudience_should_refuse_underdressed_visitors_when_read_through_the_hub
 open Did Ibrahim grant Ottoman ranks in the same ceremony? The client promotion rows name only the six other court officials.
 open Who stood for the Ottoman monarch in UWO, and was there an Ottoman audience scene?
 open Did the palace door itself need formal wear, separately from the court official?

@@ -1,5 +1,5 @@
 title NPC roster and placement
-status undone
+status done
 depends shared.catalog.npc-types, shared.catalog.port-directory, shared.research.world-npc-catalog
 identity 00717 shared.catalog.npc-roster
 term roster file = one companion per displayed NPC name or generic post
@@ -28,6 +28,11 @@ rule Conflicting editions are kept: the file uses the JP skills and report kind 
 rule Generic posts are placed in every port where a client marker records them. Ports named only by JP pages stay staged until a marker or review confirms them.
 rule Test records and wiki rows that describe recipes rather than people are excluded; the exclusions are listed below.
 rule A roster Position line that is prose points at the selected anchor. It is not itself the runtime transform.
+rule List the confirmed port posts through the hub with marker coordinates, named places and the local services already available there. A marker is not a scene transform.
+rule D92 keeps the same person across town and sea. Hide a linked captain from a port while away, including on service selection.
+rule A named resident with an explicit street spot or building in the Position sources uses that named place. Preserve absent minimap coordinates and leave unconfirmed entrances closed. Generic posts still require a client marker.
+rule Recheck confirmed named speech requirements with server.progression.language-access at selection. An uncertain requirement stays closed.
+data Additional street placement NUnit case = NpcRoster_should_keep_named_street_posts_without_assigning_a_minimap_coordinate
 data Resource index artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.resource-index.txt = every roster file in alphabetical order with type and city
 data Counts = 142 named NPC files, 33 tavern maids, 7 monarchs, 41 generic posts, 1 source part
 data Part artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.town-residents.nojoy.txt = Town residents (Nojoy / citynpc)  |  214 records  |  moved from the port directory
@@ -37,6 +42,7 @@ data Excluded = 56 JP mansion rows marked vacant house or event use; they are bu
 data Court files = artifacts.b.npcs/artifact.00720.server.actor.royal-audience.txt
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3547/3547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/towns/e.runsettings passed 81/81
 ref [1] resources.jp/wiki/Town__Lisbon.txt | JP wiki Town/Lisbon, snapshot 2026-11-26, section #z7a99358, lines 102 to 109
 ref [2] artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.admiral-dias.txt | Source EN wiki line, addnfo {{Forma|2+}}, English wiki revision 53931
 ref [3] artifacts.b.npcs/artifact.00717.shared.catalog.npc-roster.cardinal-tabera.txt | Source EN wiki line, addnfo {{Forma|82+}}
@@ -58,6 +64,11 @@ test NpcRoster_should_hide_gustav_when_world_clock_is_16th_century
 test NpcRoster_should_place_market_keeper_only_in_ports_with_a_marker_when_posts_load
 test NpcRoster_should_return_only_lisbon_npcs_when_lisbon_is_selected
 test NpcRoster_should_exclude_test_record_when_nojoy_rows_load
+test NpcRoster_should_hide_a_linked_captain_when_at_sea
+test NpcRoster_should_offer_local_services_when_read_through_the_hub
+test NpcRoster_should_withhold_lessons_when_a_teacher_sails_away
+test NpcRoster_should_hide_empty_services_when_the_local_counter_has_no_offer
+test NpcRoster_should_resolve_named_street_teacher_when_speech_is_confirmed
 open What formal wear value does UWO require for notables whose English wiki entry has no Forma template, such as Ahmad the Left-handed?
 open What are the exact conditions to enter the residences of Koxinga, Yi Sun-sin, Qin Liangyu and Date Masamune?
 open Where do the head of the dining hall, the mediator, the interpreter and special sales stand in each port? No client marker records them.

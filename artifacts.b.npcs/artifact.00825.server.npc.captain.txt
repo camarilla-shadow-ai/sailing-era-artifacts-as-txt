@@ -16,7 +16,10 @@ rule Sailing Era choice: Retry after Npc:RetrySeconds or sooner on battle, storm
 rule Sailing Era choice: Read the latest Npc:HistoryLimit entries in committed order, including event sequence ties. Default to the seven events of the trade fixture. Keep older entries and the optional summary untouched.
 rule Sailing Era choice: Plot from the departure or current position to a permitted approach off the sea tick. Reuse fleet water clearance, reefs and chart wrapping. Refuse a disconnected route before departure. Follow waypoints under normal helm rules.
 rule Sailing Era choice: Persist destination and request identity on departure. Reboard from the latest checkpoint and replot without issuing a second departure. Clear the intent at arrival or interruption.
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3486/3486 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/voyage92/e.runsettings passed 79/79
+rule Log decision failures and deadlines with captain identity and reason.
+rule Sailing Era choice: Search one course at a time per sea world, reuse completed port-to-port courses and replot from moving positions.
+rule Sailing Era choice: Use the nearest clear offshore texel connected to the Baltic for St. Petersburg (1154, 1946). The nearer lake is disconnected.
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3547/3547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/towns/e.runsettings passed 81/81
 test NpcCaptain_should_exclude_account_login_when_linked_to_an_npc
 test NpcCaptain_should_remember_both_directions_once_when_commands_commit_and_replay
 test NpcCaptain_should_offer_only_local_actions_when_reading_a_captain
@@ -34,6 +37,10 @@ test NpcRoute_should_follow_water_when_land_blocks_the_direct_course
 test NpcRoute_should_refuse_when_water_is_disconnected
 test NpcRoute_should_cross_the_seam_when_longitude_wraps
 test NpcCaptain_should_resume_without_another_departure_when_server_restarts_at_sea
+test NpcCaptain_should_log_captain_and_reason_when_decision_fails_or_expires
+test NpcRoute_should_share_completed_port_courses_when_requests_overlap
+test NpcRoute_should_queue_searches_when_another_course_is_pending
+test NpcRoute_should_reach_st_petersburg_when_sailing_from_lisbon
 open Which NPCs come first, how many, and with what starting property?
 open When should each captain decide?
 open May NPC captains attack players?

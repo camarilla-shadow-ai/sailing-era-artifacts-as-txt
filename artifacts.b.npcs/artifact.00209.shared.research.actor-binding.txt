@@ -1,5 +1,5 @@
 title Actor binding
-status undone
+status done
 depends shared.research.world-npc-catalog
 identity 00209 shared.research.actor-binding
 fact The stock event reader constructs a position and direction in case 10. [1]
@@ -12,6 +12,7 @@ data Evidence 2 = 00509280.c / FUN_00509280, four output components
 data Evidence 3 = 00509610.c / FUN_00509610, lookup and four output components
 data Evidence 4 = verification.json / appearance_catalog.part_records, body_catalog.body_variant_records, body_samples, verified.body_shapes_rendered
 data Resource artifacts.b.npcs/artifact.00209.shared.research.actor-binding.source-records-verification-json.txt = Source records / verification.json
+data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3547/3547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/towns/e.runsettings passed 81/81
 ref [1] map.txt | Source 19 / FUN_00ae2500, case 10
 ref [2] map.txt | Source 20 / FUN_00509280, four output components
 ref [3] map.txt | Source 21 / FUN_00509610, lookup and four output components
