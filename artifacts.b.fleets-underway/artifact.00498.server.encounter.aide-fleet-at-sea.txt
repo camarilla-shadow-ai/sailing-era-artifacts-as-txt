@@ -1,5 +1,5 @@
 title Meet your dispatched aide aboard a company fleet
-status processing
+status done
 depends server.company.aide-dispatch, shared.catalog.company-dispatch, server.encounter.fleet-passage
 identity 00498 server.encounter.aide-fleet-at-sea
 fact The company sends its members' reserve aides to a dispatch region. The Japanese publisher places the activity period between the 14th at 20:00 and the following 1st at 20:00. The US client names eight dispatch regions. [1] [2] [3]
@@ -18,6 +18,10 @@ data Resource artifacts.b.fleets-underway/artifact.00498.server.encounter.aide-f
 data Resource artifacts.b.fleets-underway/artifact.00498.server.encounter.aide-fleet-at-sea.aide-nationalities.txt = 124 English aide profiles by NPC name and personal nationality. For example, Rachel is from England. The actual greeting resolves against the active dispatch roster. [10]
 data Lisbon sighting = Four ships, no flag, encountered outside Lisbon. The chat also advertises a Lisbon and Nagasaki company liner. That port pair belongs to the liner message. The aide message names Rachel and records recovery, with no amount or destination. [8]
 data Meeting example = During an India dispatch, look between Calicut and Cochin. At vigor 96 of 100 a first greeting restores 4. A second greeting in that dispatch restores 0. A member whose aide stayed at home can see the fleet and receives no greeting grant.
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings --filter Name~AideFleetAtSeaEndToEnd_ passed 1/1
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~AideFleetAtSea_|Name~AideDispatch_|Name~CompanyDispatch_' passed 22/22
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] https://www.gamecity.ne.jp/dol/age_of_revolution/chapter1_4.htm | Age of Revolution, chapter 1, monthly participation, assignment and activity windows.
 ref [2] resources.fandom/pages/Aide-Fleet.txt | Aide Fleet, revision 121115, reserve assignment and eight regional reward headings. The English page credits the OGP update guide.
 ref [3] artifacts.n.companies/artifact.00318.shared.catalog.company-dispatch.txt | US client fleet_dispatch_region, IDs 1 through 8.

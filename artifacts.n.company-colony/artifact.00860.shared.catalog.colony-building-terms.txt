@@ -1,0 +1,23 @@
+title Colony building terms
+status undone
+depends shared.catalog.settlement-plan
+identity 00860 shared.catalog.colony-building-terms
+fact The Japanese table lists footprint, decoration places, materials, first cost, investment bundles, bundles used per cycle, effect and population for every building. [1]
+fact One bundle is 100,000 ducats. The first cost equals the first bundles and the total divided by the bundles per cycle, rounded up, equals the listed shortest number of cycles. [1]
+fact The English table lists the agriculture, industry, technology and culture points of each building. Its investment column agrees with the Japanese bundles except for Residence Rank 2 Types B and E and Shipyard Ranks 2 and 3. [2]
+fact The client names a building that keeps wanted captains out of town, but its name is a placeholder (record 76). [3]
+rule Store one row for each building of the companion and link it to its US client colony_building record.
+rule Sailing Era choice (D106): follow the Japanese bundles where the two tables differ, count Lab points as technology and Town Hall points as culture, and give storehouse points to agriculture, industry, technology and culture in the order Food, Wares, Manufactured Goods, Luxury Goods.
+rule Hide client records named with an asterisk from players.
+rule Keep record 76 unavailable. A building has at most three material lines.
+data Building terms = artifacts.n.company-colony/artifact.00860.shared.catalog.colony-building-terms.buildings.txt
+ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, section #lcbb172e
+ref [2] resources.fandom/pages/Company-Colony__Buildings.txt | EN wiki revision 123091, Description and Utility, Construction and Markets
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/colony_building.jsonl | US client colony_building, record 76
+test ColonyBuildingTerms_should_need_10_bundles_and_1_cycle_when_residence_is_rank_1
+test ColonyBuildingTerms_should_need_4_cycles_when_42_bundles_are_used_12_at_a_time
+test ColonyBuildingTerms_should_hide_unnamed_buildings_when_a_player_lists_them
+test ColonyBuildingTerms_should_link_all_58_buildings_when_the_client_catalog_is_loaded
+open Which bundle totals are right for Residence Rank 2 Types B and E and Shipyard Ranks 2 and 3?
+open Which development category does each storehouse raise?
+open Do the dedicated facilities add development points?

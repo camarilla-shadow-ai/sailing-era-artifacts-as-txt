@@ -1,0 +1,34 @@
+title Colony dedicated facilities
+status undone
+depends server.company.colony-services
+identity 00868 server.company.colony-dedicated-facilities
+fact Three of eight dedicated facilities can stand in one town, one of each, from 5001 people. [1]
+fact West Indies Company: 20 percent more goods and 10 percent better prices for buying and selling. [1]
+fact Manufacture Control: eight production skills get +1 in town, up to rank 20. [1]
+fact Arsenal: ship parts, two refining recipes and one handling research a day for all ships the captain has with them, not for ships in a dock. [1]
+fact College: 20 percent more experience, reputation and credits for research reports. [1]
+fact Government Building: job changes and nine guild skills. Salon: discovery reports in every field. [1]
+fact Physician: less headache, drunkenness and fullness in town, and 3 medicated baths a day for members or 1 for visitors. [1]
+fact Printer: skill books take half the time. The Japanese page gives 2 exchange tickets a day, the client item one ordinary ticket a day and one special ticket a day. [1][2]
+fact With enough immigrants the Government Building gives 20 percent more proficiency, handling research rises from 33 to 50 percent, college credits to 30 and experience and reputation to 32 percent, West Indies goods to 30 percent, Manufacture Control to +2, and the printer adds a special ticket. [1]
+rule Offer each effect only inside a town with the finished facility. Remove it when the captain leaves or the facility is demolished.
+rule Daily gifts, research and tickets are given once per captain and day over all colonies.
+rule Sailing Era choice (D106): the stronger effects need an average immigration status of 50 percent. Handling research adds 33 percent of the maximum.
+rule Sailing Era choice (D106): visitors get the same effects as members except for the smaller medicine gift.
+rule The printer gives one ordinary ticket a day and one special ticket with the stronger effect.
+data Ship parts = Seraphim, Exploder, Motor, Hyperie, Cannon, Caronade, Volcan and Shumine cannon with 8, 10 and 12 guns | Fore and Aft Falcon | Fore and Aft Seiker | Simple Live Oak Plating | Live Oak Plating | Light Live Oak Plating
+data Skills = Adventure guild: Survival, Search, North American Languages | Merchant guild: Jewellery Trading, Spice Trading, Escape | Maritime guild: Penetration, Mine Laying, Request Convoy
+data Production skills = Cooking, Storage, Casting, Sewing, Handicrafts, Alchemy, Linguistics, Shipbuilding
+ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #lcbb172e, #jb66a1a5 and #bc3859a9
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | US client items, 2100049 and 2100119
+test ColonyFacility_should_be_refused_when_three_dedicated_facilities_stand
+test ColonyFacility_should_be_refused_when_the_same_kind_stands
+test ColonyFacility_should_be_refused_when_5000_people_live_there
+test ColonyFacility_should_add_1_to_sewing_when_manufacture_control_is_finished
+test ColonyFacility_should_stop_at_rank_20_when_manufacture_control_applies
+test ColonyFacility_should_train_all_present_ships_once_a_day_when_the_arsenal_is_used
+test ColonyFacility_should_sell_20_percent_more_when_the_west_indies_company_is_finished
+test ColonyFacility_should_give_one_bath_when_a_visitor_asks_the_physician
+test ColonyFacility_should_give_printer_tickets_once_a_day_when_two_colonies_have_printers
+test ColonyFacility_should_accept_every_discovery_when_the_salon_is_finished
+open At which immigrant numbers did the stronger effects begin?

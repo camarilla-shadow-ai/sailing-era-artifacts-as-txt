@@ -1,5 +1,5 @@
 title Memorial Album reward claim
-status undone
+status done
 depends server.storage.unit-of-work, server.storage.command-receipt, server.world.facility-entry
 identity 00179 server.collection.album-claim
 term Completed album = every distinct required slot has qualifying acquisition credit for this captain and the reviewed album version
@@ -24,6 +24,9 @@ data Finish condition = A complete captain receives the selected reviewed prize 
 data Title touching this = Flower Connoisseur | artifacts.c.titles/artifact.00810.shared.catalog.titles.flower-connoisseur.txt
 data Title touching this = Gladiator | artifacts.c.titles/artifact.00810.shared.catalog.titles.gladiator.txt
 data Title touching this = Stargazer | artifacts.c.titles/artifact.00810.shared.catalog.titles.stargazer.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~AlbumClaim_|Name~SceneInteraction_|Name~Inventory_|Name~CaptainCommands_' passed 41/41
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt | memorialalbum.id=2547631, reward_npc.id=18940, reward_item.id=2555912
 ref [2] resources.jp/wiki/MemorialAlbum.txt | page.title=MemorialAlbum, summary anchor t389a182; historical source text replaced here by an English summary
 test AlbumClaim_should_grant_2555912_when_completed_korean_album_is_presented_to_18940

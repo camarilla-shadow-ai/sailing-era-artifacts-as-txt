@@ -1,0 +1,17 @@
+title Colony town status
+status undone
+depends server.company.colony-population
+identity 00865 server.company.colony-prosperity
+fact Every 500,000 ducats of purchases in the town markets raise the status by one of six steps. Sales do not count. [1]
+fact The next cycle starts with half of the purchases of the last cycle, counted up to 2,500,000. [1]
+rule Status by purchases in the cycle: Quiet below 500,000, Low from 500,000, Brisk from 1,000,000, Thriving from 1,500,000, Booming 1 from 2,000,000 and Booming 2 from 2,500,000.
+rule Read the status bonus at the end of the cycle before halving the pool.
+rule Purchases by visitors count like purchases by members. A cancelled purchase never counts.
+rule Show both booming steps with the one client name Booming.
+ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, section #fg234asd
+ref [2] resources.fandom/pages/Company-Colony__Population.txt | EN wiki revision 122466, Status - Population Increase
+test ColonyProsperity_should_stay_quiet_when_499999_was_spent
+test ColonyProsperity_should_become_low_when_500000_was_spent
+test ColonyProsperity_should_start_brisk_when_the_last_cycle_reached_the_second_boom
+test ColonyProsperity_should_not_change_when_goods_are_sold
+test ColonyProsperity_should_carry_1250000_when_3000000_was_spent

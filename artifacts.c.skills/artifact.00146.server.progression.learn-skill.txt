@@ -33,12 +33,17 @@ rule Learning a skill never removes or changes another skill. Language skills fo
 rule Sailing Era choice: Read offers and learn only for the connected captain at the docked port. Check the selected teacher's local post again on purchase. A named guild master means the corresponding local guild, not its posts elsewhere.
 rule Sailing Era choice: Use klankamakazee fees and places, excluding aide-only rows. A missing or unconfirmed zero fee blocks learning. Without a place there is no ordinary offer. Refuse a favoured guild lesson if neither career matches.
 rule Sailing Era choice: Save the fee, learned skill and command receipt together. Return the recorded result on replay, and refuse the same request ID for a different lesson.
+rule At a local guild master forget the named learned row. Remove active mastery and free its slot. A new lesson checks current requirements and charges the ordinary fee again, starting at rank 1 and zero proficiency. A repeated old lesson or forget command cannot affect the new row.
+rule Sailing Era choice (D106): No forgetting fee or refund. Use skill-book native protection and refuse shelved or currently running skills.
 data Skill tree = artifacts.c.skills/artifact.00146.server.progression.learn-skill.skill-tree.txt | current adventure, trade and battle trees, unlocks by parent, 2012 diagrams and conflicts
 data Per-skill requirements = artifacts.c.skills/artifact.00694.shared.catalog.skills.resource-index.txt | each skill file's "Japanese skill list" block holds levels, prerequisites, favoured and expert jobs and teachers
 data Resource artifacts.c.skills/artifact.00146.server.progression.learn-skill.walker-obtain-locations.txt = WalkerPedia skill obtain locations
 data Resource artifacts.c.skills/artifact.00146.server.progression.learn-skill.klankamakazee-teachers.txt = Klankamakazee skill teachers
 data Evidence 1 = resources.general/nojoy/skill.txt / skill.id=2365, acquire_cost,description,acquire_requirement
 data Test result = 2026-12-27 ./command.a.all.tests.run.sh --no-terminal passed 1140/1140
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~ForgetSkill_|Name~LearnSkill_|Name~SkillBook_|Name~SkillCapacity_|Name~SkillRefinement_|Name~LanguageAccess_' passed 73/73
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.c.skills/artifact.00694.shared.catalog.skills.skill.nojoy.txt | Skills (Nojoy / skill) / skill.id=2365, acquire_cost,description,acquire_requirement
 ref [2] resources.jp/wiki/Skill__List.txt | JP wiki Skill/List, snapshot 2026-11-26, header notes and rows Recognition, Navigation, Sail Handling, Accounts, Gunnery
 ref [3] resources.fandom/pages/Intermediate-Merchant.txt | EN wiki revision 117658, lecture "Regarding jobs and skills", Favored Skills and Expert Skills
@@ -83,6 +88,8 @@ test LearnSkill_should_check_trade_then_battle_when_several_levels_are_missing
 test LearnSkill_should_require_only_casting_two_when_learning_alchemy_at_required_levels
 test LearnSkill_should_exclude_aide_only_and_unplaced_rows_when_listing_teachers
 test LearnSkillEndToEnd_should_keep_one_rank_and_one_fee_when_replayed_and_reconnected
+test ForgetSkill_should_start_again_without_refund_or_extra_rank_when_relearning
+test ForgetSkill_should_keep_known_skill_when_native_shelved_or_at_a_remote_guild
 open Nine 2012 diagram edges differ from the current list (see the tree companion conflicts). Confirm whether these were game changes or diagram errors before a historical mode uses them.
 open Alchemy: the current Japanese list needs Casting 2 only; the Korean and English records add Theology 5. Choose one requirement for Sailing Era.
 open The English wiki block conflicts with the Japanese list for 36 skills, mostly on maximum rank (see the tree companion). English learning fees are recorded in 132 skill files only; fees for the rest are unknown.

@@ -1,11 +1,14 @@
 title Imperial election candidates
-status undone
+status done
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00320 shared.catalog.electoral-ballot
 fact The US English client elector table contains 9 records. [1]
 rule Display an election ballot and the documented effects of candidate, elector and office choices. Preserve personal and party benefits under separate scopes.
 rule General Advisor occurs in both office tables. A personal appointment must not automatically award every nearby player its party variant.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
+rule Sailing Era choice (D106): Open the Charles V and Francis I ballot on the first period of the 16th century. Use the first seven elector rows. Use the Master period window and at least 77 days between starts. Run policies for the remaining 76 days from settlement.
+rule Sailing Era choice (D106): Apply the three documented changes of each 1519 outcome at Ceuta rates. For the French influence rise use French-owned ports. Award the personal General Advisor office to the biggest backer of the winner, then earliest payment and captain ID.
+rule NPCs may submit the same clock and election orders through their captain action service with ordinary location, cost and time checks.
 data Evidence 1 = elector.jsonl / English block 4, elector, all rows, native key at array offset 0, 9 records, native IDs 1 to 9
 data Evidence 2 = emperor.jsonl / English block 4, emperor, all rows, native key at array offset 0, 28 records, native IDs 1 to 28
 data Evidence 3 = emperor_combo.jsonl / English block 4, emperor_combo, all rows, native key at array offset 0, 9 records, native IDs 1 to 9
@@ -139,6 +142,9 @@ data Resource artifacts.j.historical-events/artifact.00320.shared.catalog.electo
 data Resource artifacts.j.historical-events/artifact.00320.shared.catalog.electoral-ballot.emperor-skill.txt = Emperor skill (US client / emperor_skill)
 data Resource artifacts.j.historical-events/artifact.00320.shared.catalog.electoral-ballot.office-party.txt = Office party (US client / office_party)
 data Resource artifacts.j.historical-events/artifact.00320.shared.catalog.electoral-ballot.office-self.txt = Office self (US client / office_self)
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~ElectoralBallot_|Name~ImperialElection_|Name~NpcCaptain_|Name~WorldEffects_|Name~MasterSchedule_|Name~Master_should_|Name~WorldClock_|Name~ClockBallot_' passed 70/70
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.j.historical-events/artifact.00320.shared.catalog.electoral-ballot.txt | Elector (US client / elector) / English block 4, elector, all rows, native key at array offset 0, 9 records, native IDs 1 to 9
 ref [2] artifacts.j.historical-events/artifact.00320.shared.catalog.electoral-ballot.txt | Emperor (US client / emperor) / English block 4, emperor, all rows, native key at array offset 0, 28 records, native IDs 1 to 28
 ref [3] artifacts.j.historical-events/artifact.00320.shared.catalog.electoral-ballot.txt | Emperor combo (US client / emperor_combo) / English block 4, emperor_combo, all rows, native key at array offset 0, 9 records, native IDs 1 to 9
@@ -150,4 +156,7 @@ ref [8] artifacts.j.historical-events/artifact.00320.shared.catalog.electoral-ba
 ref [9] artifacts.j.historical-events/artifact.00320.shared.catalog.electoral-ballot.txt | Imperial reward (US client / imperial_reward) / English block 4, imperial_reward, all rows, native key at array offset 0, 28 records, native IDs 1 to 28
 ref [10] artifacts.j.historical-events/artifact.00320.shared.catalog.electoral-ballot.office-party.txt | Office party (US client / office_party) / English block 4, office_party, all rows, native key at array offset 0, 24 records, native IDs 1 to 24
 ref [11] artifacts.j.historical-events/artifact.00320.shared.catalog.electoral-ballot.office-self.txt | Office self (US client / office_self) / English block 4, office_self, all rows, native key at array offset 0, 24 records, native IDs 1 to 24
+ref [12] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-source-notes.txt | 1519 policies and 77 days between elections, lines 207–211 and 350
 test ElectoralBallot_should_choose_personal_description_when_office_scope_is_self
+test ElectoralBallot_should_publish_both_candidates_when_the_master_opens_the_charles_period
+test ElectoralBallot_should_charge_the_same_amount_when_an_npc_funds_an_elector

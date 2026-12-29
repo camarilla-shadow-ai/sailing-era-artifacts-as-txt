@@ -1,12 +1,17 @@
 title Visiting world
-status undone
+status done
 depends shared.network.session-handshake, server.session.authority
 identity 00392 server.social.visiting-world
 fact The Japanese guide lists facilities unavailable outside the captain's home world. [1]
 rule Bind the authenticated captain to a home-world ID and one active host. On a visit resume a permitted location and evaluate home-only commands against the saved ID before mutation. On return release the visit lease.
+rule Sailing Era choice (D106): Resume the saved dock or sea position in the trusted realm. If configured, the visit list must match that location. Refuse a liner or interior arrival. Logout releases the generation. A home login in a trusted realm claims the same exclusive lease.
+rule Visitors can buy shop goods and use personal bazaars. Reserve company management, consignment listing, aide bazaars, gift collection, liner boarding, race registration, Nanban exchange, railway investment, feud votes, electoral participation and historical records for the saved home world.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/CrossWorld.txt / page.title=CrossWorld, #vcf72a99
 data Resource artifacts.n.social/artifact.00392.server.social.visiting-world.crossworld-source-notes.txt = Japanese wiki / CrossWorld
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~VisitingWorld_|Name~WorldLease_|Name~SessionAuthority_|Name~PlayerPresence_|Name~CompanyAdmission_|Name~ShopConsignment_|Name~EventOffice_|Name~SeaFeud_|Name~RailInvestment_|Name~EasternExchange_' passed 44/44
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.n.social/artifact.00392.server.social.visiting-world.crossworld-source-notes.txt | Japanese wiki / CrossWorld / page.title=CrossWorld, #vcf72a99
 test VisitingWorld_should_refuse_home_only_service_when_visiting
 test VisitingWorld_should_resume_home_identity_when_captain_returns

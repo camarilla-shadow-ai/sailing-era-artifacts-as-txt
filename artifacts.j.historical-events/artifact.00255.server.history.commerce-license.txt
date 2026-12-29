@@ -1,15 +1,20 @@
 title Commerce license
-status undone
+status done
 depends server.competition.sea-feud
 identity 00255 server.history.commerce-license
 fact The national commerce license is available to members of a royal fleet. [1]
 rule Issue a national license to a qualifying enrolled captain. Count verified commerce actions toward the issuing nation's active campaign and allow the captain to exchange settled merit for the configured reward. Prevent reuse of credited merit.
+rule Sailing Era choice (D106): Use each Master clock window as the campaign. Issue one license per captain and current enrollment per window. Credit only home-world sales settled after issue and before close. Sum national and personal profit merit at the documented donation rate, 30 per whole million ducats per sale. At Master close freeze personal balances. Exchange 100 settled merit for two Patriot Awards per request (Fifth Order).
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/CommerceLicense.txt / page.title=CommerceLicense, #y4b944e7
 data Resource artifacts.j.historical-events/artifact.00255.server.history.commerce-license.commercelicense-source-notes.txt = Japanese wiki / CommerceLicense
 data Title touching this = Veteran Agent | artifacts.c.titles/artifact.00810.shared.catalog.titles.veteran-agent.txt
 data Title touching this = Master Agent | artifacts.c.titles/artifact.00810.shared.catalog.titles.master-agent.txt
 data Title touching this = Great Agent | artifacts.c.titles/artifact.00810.shared.catalog.titles.great-agent.txt
+data Additional exchange test = CommerceLicense_should_exchange_settled_sale_merit_once_per_earned_block
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~CommerceLicense_|Name~RoyalFleetMembership_|Name~Market_|Name~Master_|Name~ImperialElection_' passed 16/16
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.j.historical-events/artifact.00255.server.history.commerce-license.commercelicense-source-notes.txt | Japanese wiki / CommerceLicense / page.title=CommerceLicense, #y4b944e7
 test CommerceLicense_should_issue_license_when_royal_fleet_enrollment_is_current
 test CommerceLicense_should_refuse_credit_when_license_has_lapsed

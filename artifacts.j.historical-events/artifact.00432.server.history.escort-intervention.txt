@@ -1,9 +1,10 @@
 title Escort intervention
-status undone
+status done
 depends server.history.world-clock, server.combat.naval-volley
 identity 00432 server.history.escort-intervention
 fact The historical naval commission requires defeating the enemy while avoiding destruction of the entire allied fleet. [1]
 rule Track allied hulls independently of the player fleet. At the terminal encounter snapshot require enemy defeat and at least one allied survivor for a reportable victory.
+rule Sailing Era choice (D106): Master.DirectEscortIntervention opens enrollment at a home dock for the active naval profile. Send two independent allied hulls using local escort loadouts with a captain engaging the Garay fleet at sea. Place them three hull lengths abeam on either side. A dock report requires the terminal victory snapshot during this commission, a defeated opposing admiral and at least one allied hull still fighting. Credit once.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/WorldClock__Quest__NavalBattle.txt / page.title=WorldClock/Quest/NavalBattle, #q926613e
 data Begin = Japanese wiki / WorldClock/Quest/NavalBattle  |  Records 3
@@ -29,6 +30,9 @@ data |30|19|Heavily Armoured Sterncastle||
 data |40|25|Conqueror of the Ages Hat|He won the title, and he broke history>Appellation|
 data |50|32|Treasure Box of Courage>Item/Consumer/strongbox||
 data End = Japanese wiki / WorldClock/Quest/NavalBattle
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~EscortIntervention_|Name~BattleCore_|Name~BattleCaptain_|Name~NavalVolley_|Name~BattleReturn_' passed 242/242
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.j.historical-events/artifact.00432.server.history.escort-intervention.txt | Japanese wiki / WorldClock/Quest/NavalBattle / page.title=WorldClock/Quest/NavalBattle, #q926613e
 test EscortIntervention_should_allow_report_when_one_allied_ship_survives
 test EscortIntervention_should_fail_objective_when_all_allies_sink

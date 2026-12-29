@@ -1,5 +1,5 @@
 title Continuous hull contact and ramming
-status processing
+status done
 depends server.ship.damaged-rigging, server.combat.battle-core
 identity 00822 server.combat.hull-contact
 fact WalkerPedia relates damage to ram value, rammer speed, hull size and angle with maximum effect perpendicular to the broadside. [2]
@@ -23,7 +23,13 @@ rule Sailing Era choice (owner 2026-12-24): Show the own ship and every battle s
 rule Sailing Era choice: D78 approves the D49 proposal. Count a fresh fitted bow contact once at the bounce gate. Take the lesser of own forward speed and relative closing speed along the bow before impulses, in metres per second.
 rule Sailing Era choice: Multiply summed working rating by speed, by (1 + absolute sine of heading difference) / 2 and by the square root of rammer to target mass ratio clamped after the root to 0.5 through 2.
 rule Sailing Era choice: Subtract half effective armour including plates from force for the target and from quarter force for the rammer. Floor each nonnegative loss. Roll independently for each damaged hull, 10 percent for one point of maximum wear above the wear floor.
+rule Sailing Era choice (D106): After bow impact, apply 00125 to surviving enemies at their post-bounce positions. Use its 5 metre reach, Aboardage and Corvus, and existing pair cooldown. No additional suppression by angle or speed. A bounce outside reach or a disabled ship prevents melee.
 data Hull sizes = ../sailing-era-remake/SailingEra.BLL/Rules/Physics/hull.sizes.tsv, 189 waterlines measured by resources.tools/HullMeasure
+data Contact after a ram = Covered by BattleCaptain_should_accept_contact_melee_when_opening_ram_leaves_both_afloat in 00823.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~Collision_|Name~Prediction_|Name~MeleeStart_|Name~MeleePause_|Name~BattleCaptain_should_accept_contact|Name~BattleCore_should_block_fire_line' passed 43/43
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~Collision_|Name~GarayRoster_|Name~BattleShipSkill_|Name~MeleeStart_' passed 140/140
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] resources.fandom/pages/Ram.txt | EN fandom wiki page id=6771 revision=100146 timestamp=2019-03-06T21:33:34Z, line 8, bow collision, mutual damage and maximum loss
 ref [2] resources.walkerpedia/sheet.66.formulas.txt | US community workbook 2026-12-07, WalkerPedia workbook, tab 66 of 76: Formulas, line 41, rows 46-53, ram damage, angle and melee
 ref [3] resources.jp/wiki/ShipItem__Special.txt | JP GVO wiki (snapshot 2026-11-26) ShipItem/Special, line 20, rows 20-26 and 31-34, collision attack and boarding effect
@@ -54,5 +60,6 @@ test Prediction_should_ease_the_shown_ship_when_the_server_corrects_it
 test Prediction_should_not_run_away_when_the_server_stops_answering
 test Collision_should_apply_armour_and_recoil_when_a_ram_hits
 test Collision_should_use_prebounce_speed_and_roll_each_wear_once_when_bow_strikes
+test Collision_should_damage_only_with_working_fittings_when_captain_rams_garay
 open What boarding reach applies after a ram?
 open Does UWO suppress boarding for particular successful ram angles or speeds?

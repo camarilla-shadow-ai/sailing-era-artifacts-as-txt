@@ -1,0 +1,15 @@
+title Shipboard Strongboxes
+status done
+depends server.inventory.captain-inventory
+identity 00846 server.inventory.strongbox
+fact The English client describes two 30-slot Strongboxes at sea, a 30-day permit 1510663 and a special box for money and equipment repair when both are active. Expiry locks contents. [1]
+rule Allow one captain to move a whole carried stack between one free place and a live box, once. Store outside the carried set so use, wear, plunder and shipwreck leave these stacks alone. Preserve stack identity, expiry and acquisition. Never sell cash access.
+rule Sailing Era choice (D106): Follow the English pair over the four official boxes as directed by 00820. Issue or renew expired permissions free at a dock. Give the special box 30 slots like its neighbours and recover one durability per full day of active storage on withdrawal, capped at the original maximum. Stop at the first lapse. Only the special box takes ducats.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~Strongbox_|Name~PersonalVault_|Name~CaptainInventory_|Name~ConsumableUse_|Name~WreckRecovery_' passed 46/46
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
+ref [1] artifacts.a.interface/artifact.00820.client.ui.game-menus.txt | lines 25–31 and 124
+test Strongbox_should_keep_one_stack_out_of_use_when_stored_at_sea
+test Strongbox_should_lock_contents_until_renewal_when_permit_expires
+test Strongbox_should_transfer_funds_once_and_repair_gear_when_both_boxes_active
+test Strongbox_should_refuse_entry_when_thirty_slots_occupied

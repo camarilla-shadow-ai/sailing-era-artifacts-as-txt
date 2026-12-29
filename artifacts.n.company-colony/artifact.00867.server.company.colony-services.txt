@@ -1,0 +1,28 @@
+title Colony bank, tavern, shipyard, archives and craft shop
+status undone
+depends server.company.colony-construction
+identity 00867 server.company.colony-services
+fact The bank offers deposits, withdrawals, the vault and item receipt, but no quarters or shared storage. The first talk after completion adds 5 vault slots for members and visitors who already have vault slots. [1]
+fact The tavern has no hostess and offers neither aides nor crew. [1]
+fact Shipyard Rank 1 has a shipwright, Rank 2 a master who sells ships, and Rank 3 both with 20 percent lower rebuild cost and 20 percent higher success. [1]
+fact Special ships appear at Shipyard Rank 2, but some only from 3000 people. [2]
+fact The six archives show the maps of Seville, Lisbon, Venice, Marseille, Amsterdam and London without a language. Reports are possible but no new college research. [1]
+fact The craft shop gives recipes for North American clothes and accessories and neither buys nor sells. [1]
+rule Each finished building opens only the services listed here and closes them when it is demolished.
+rule Grant the 5 vault slots once per captain, whatever number of colonies they visit.
+rule Offer a ship or hull listed for the Company Colony only when the shipyard rank and its population requirement are reached.
+rule Apply the Rank 3 rebuild cost and success once.
+rule Offer a craft shop recipe only when its population requirement is reached.
+data Craft shop recipes = artifacts.n.company-colony/artifact.00867.server.company.colony-services.craft-shop-recipes.txt
+data Archives = A Seville | B Lisbon | C Venice | D Marseille | E Amsterdam | F London
+ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #a00dfd42, #t154718d, #l5ee4bdd, #p6e81877 and #tbaa9086
+ref [2] resources.fandom/pages/Company-Colony__Tips.txt | EN wiki revision 122575, items 3 and 4
+test ColonyBank_should_add_5_vault_slots_once_when_a_captain_visits_two_colony_banks
+test ColonyBank_should_refuse_shared_storage_when_a_member_asks
+test ColonyTavern_should_refuse_crew_and_aides_when_a_captain_asks
+test ColonyShipyard_should_only_repair_when_it_is_rank_1
+test ColonyShipyard_should_hide_a_3000_people_ship_when_2999_live_there
+test ColonyShipyard_should_reduce_rebuild_cost_by_20_percent_when_it_is_rank_3
+test ColonyArchives_should_show_seville_maps_when_type_a_is_finished
+test ColonyCraftShop_should_offer_a_2000_people_recipe_when_2000_live_there
+open Is the 20 percent success bonus added in points or as a share?

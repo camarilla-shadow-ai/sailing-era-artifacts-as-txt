@@ -1,0 +1,17 @@
+title Storage shared within an account
+status done
+depends server.inventory.strongbox, server.session.create-captain
+identity 00847 server.inventory.account-shared-storage
+fact The English client describes two 50-slot stores with funds for the same account and world. The permit 1510468 lasts 30 days. Commands name corresponding ship storage and a special section. [1] [2]
+rule Keep single creation unchanged. Existing captains with the same account may share these stores. Use the authenticated account in its home world. Serialize access under the account and commit a whole stack, hull or sum with the receipt once. Refuse non-tradable stacks and keep fleet limits on retrieval.
+rule Sailing Era choice (D106): Use the same free 30-day renewal as a Strongbox at any dock. Require docking for access. Each numbered store has one separate berth for an inactive, unassigned, unfitted fleet hull without cargo. Keep special storage closed because only its label is known.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~AccountStorage_|Name~Strongbox_|Name~DockStorage_|Name~CreateCaptain_|Name~ShipOrder_|Name~VisitingWorld_' passed 42/42
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings --filter 'Name~_when_two_database_sessions_race' passed 3/3
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
+ref [1] artifacts.a.interface/artifact.00820.client.ui.game-menus.txt | lines 32–34 and 124
+ref [2] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | commands 279–284 and 352–354
+test AccountStorage_should_release_the_stack_and_balance_once_when_two_captains_race
+test AccountStorage_should_keep_stack_private_when_at_sea_visiting_or_on_another_account
+test AccountStorage_should_move_one_spare_hull_when_the_receiving_fleet_has_room
+test AccountStorage_should_lock_the_account_when_two_database_sessions_race

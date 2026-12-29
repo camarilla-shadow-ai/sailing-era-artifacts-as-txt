@@ -1,0 +1,18 @@
+title Colony information for the windows
+status undone
+depends server.company.colony-decoration, server.company.colony-visiting, server.company.colony-visitors
+identity 00873 server.company.colony-information
+fact The client has windows for colony information, management, features, map, population, status, immigration and registered colonies. [1]
+rule A member or registered captain can read region, place, population, capacity, slots, status, purchases of the cycle, the four development levels, the four immigration bars, next cycle time and the building map.
+rule For each building show type, rank, place, orientation, builder, bundles used, bundles waiting, bundles missing and cycles left.
+rule For each building choice show price, materials, population, limit and every reason why it cannot be started now.
+rule For each offered good show price and quantity. Members also see which requirements the next goods still miss.
+rule Reading changes nothing and writes no receipt. A captain without access learns nothing except name and region.
+rule Captains inside the town are told when a cycle, building, status or guest changes.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | US client window texts, rows 8901 to 8994, 2331 to 2335 and 45101 to 45105
+test ColonyInformation_should_list_every_reason_when_a_building_cannot_start
+test ColonyInformation_should_show_cycles_left_when_a_building_is_funded
+test ColonyInformation_should_write_nothing_when_it_is_read_twice
+test ColonyInformation_should_hide_details_when_the_captain_has_no_access
+test ColonyInformation_should_report_a_finished_building_when_a_member_is_in_town
+test ColonyEndToEnd_should_found_build_trade_and_receive_a_visitor_when_two_captains_play

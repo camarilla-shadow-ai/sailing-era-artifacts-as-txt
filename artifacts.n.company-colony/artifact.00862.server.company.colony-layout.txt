@@ -1,0 +1,34 @@
+title Colony land and building places
+status undone
+depends server.company.colony-founding, shared.catalog.colony-building-terms
+identity 00862 server.company.colony-layout
+fact The town area is 40x42 blocks. A central street of 40x2 blocks divides two building areas of 40x20 blocks. [1]
+fact Five 3x3 brush patches exist at the start. Clearing one costs 100,000 ducats and they cannot come back. [1]
+fact Orientation is chosen when construction starts. Only the leader changes a place or orientation later, for a fee. [1]
+fact Leader and deputy may demolish a finished building at once for its construction cost. It cannot be cancelled. [1]
+fact The client map has 42 columns and 42 rows. Columns 21 and 22 are the street in rows 1 to 40. Rows 41 and 42 are the port side, with the port in columns 14 to 29. [2]
+fact The client accepts one to three changed buildings in one rearrangement and charges whole units of 100,000 ducats. [3]
+fact The client allows one square, three storehouses of each kind and three dedicated facilities. [4]
+rule A building must lie fully inside one building area, on whole blocks, without touching the street, brush or another footprint. Check this before any charge.
+rule Brush and every building, finished or not, use one building slot each. Demolishing or clearing frees the slot and the land.
+rule Demolition costs the first cost of the building, is refused during construction and removes its effects at once.
+rule Sailing Era choice (D106): moving or turning a building costs a tenth of its first bundles, rounded up to whole bundles of 100,000 ducats and at least one, and does not interrupt its service. Footprints are square, so four orientations use the same blocks.
+rule Buildings may use columns 1 to 20 and 23 to 42 in rows 1 to 40. Nothing may be built in rows 41 and 42.
+rule One rearrangement changes one to three buildings. Check the final map as a whole, so two buildings can change places. Charge once or not at all.
+rule Sailing Era choice (D106): the five brush patches start with their upper left block at 4,5 | 14,24 | 7,34 | 27,10 | 36,30.
+ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #l0330e07, #lcbb172e, #qe6cb40e, #z4496676 and #x9a662d2
+ref [2] resources.uwo-decompiled/c/0065e730.c | client map geometry
+ref [3] resources.uwo-decompiled/c/0075dae0.c | rearrangement count; the charge is in 0075da60.c beside it
+ref [4] resources.uwo-decompiled/c/0075a430.c | building limits
+test ColonyLayout_should_accept_a_building_when_it_touches_the_edge_of_the_area
+test ColonyLayout_should_charge_nothing_when_the_footprint_crosses_the_street
+test ColonyLayout_should_charge_nothing_when_the_footprint_overlaps_another_building
+test ColonyLayout_should_free_a_slot_when_brush_is_cleared_for_100000
+test ColonyLayout_should_refuse_demolition_when_the_building_is_under_construction
+test ColonyLayout_should_refuse_demolition_when_a_plain_member_asks
+test ColonyLayout_should_move_a_building_when_the_leader_pays
+test ColonyLayout_should_refuse_a_building_when_it_touches_the_port_rows
+test ColonyLayout_should_refuse_a_rearrangement_when_four_buildings_change
+test ColonyLayout_should_let_two_buildings_change_places_when_the_final_map_is_valid
+open How much did changing the arrangement cost?
+open Which exact blocks hold the five brush patches at the start?

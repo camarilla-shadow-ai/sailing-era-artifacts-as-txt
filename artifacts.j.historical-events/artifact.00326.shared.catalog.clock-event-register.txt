@@ -1,9 +1,11 @@
 title World clock events
-status undone
+status done
 depends shared.catalog.historical-register
 identity 00326 shared.catalog.clock-event-register
 fact The Japanese World Clock guide indexes historical events by century and period. Its Pavia entry leaves two effects in the third branch unknown. [1] [2]
 rule Index all period tables in the Japanese WorldClock page and its WorldClock/ companion pages. Keep dated results by world. Distinguish event profiles, logs, reused handlers and numbered branch effects. Expose complete profiles for play and return pending evidence for incomplete effects.
+rule Sailing Era choice (D106): Append period 15-1 to the two seeded periods. Link the reviewed Ceuta profile only when that period and the feud target match. Keep Pavia effects 3.1 and 3.3 explicitly unknown. Store guide logs separately from resolved game events.
+rule Sailing Era choice (D106): Use the 5 point national relation adjustment as the nearest rate and a 5 percent investment bonus. Use a single point per influence or prestige change, the smallest whole change. Store these values on the numbered effects.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/WorldClock__The-Battle-of-Pavia.txt / page.title=WorldClock/The Battle of Pavia, #d4c85f27
 data Evidence 2 = resources.jp/wiki/WorldClock.txt / page.title=WorldClock, #qa5ba85c
@@ -11,6 +13,9 @@ data Evidence 3 = resources.jp/wiki/WorldClock__table.txt / page.title=WorldCloc
 data Resource artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-source-notes.txt = Japanese wiki / WorldClock
 data Resource artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-table-source-notes.txt = Japanese wiki / WorldClock/table
 data Resource artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-the-battle-of-pavia-source-notes.txt = Japanese wiki / WorldClock/The Battle of Pavia
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~ClockEventRegister_|Name~MasterSchedule_|Name~WorldClock_|Name~ClockBallot_|Name~SeaFeud_|Name~HistoricalRegister_|Name~EventProgram_|Name~Ceuta' passed 44/44
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-the-battle-of-pavia-source-notes.txt | Japanese wiki / WorldClock/The Battle of Pavia / page.title=WorldClock/The Battle of Pavia, #d4c85f27
 ref [2] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-source-notes.txt | Japanese wiki / WorldClock / page.title=WorldClock, #qa5ba85c
 ref [3] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-table-source-notes.txt | Japanese wiki / WorldClock/table / page.title=WorldClock/table

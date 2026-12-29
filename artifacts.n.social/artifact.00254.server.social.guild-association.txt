@@ -1,14 +1,26 @@
 title Guild association
-status undone
+status done
 depends server.quest.guild-offer
 identity 00254 server.social.guild-association
 fact Guild associations provide a guild shop for exchanging listed offerings. [1]
+fact Seven associations fall under adventure, trade and maritime guilds. The Japanese guide also describes cross-guild and random fallback payment. [1]
 rule Record the captain's selected association. At its guild shop validate membership, required currency and current stock before granting the selected item. Joining an association does not change fleet or company membership.
+rule The named wrong-shop refusal takes precedence over cross-guild exchange. Use the stated currency only. Confirm the quoted price at a local matching guild master. Record one stock debit and purchase per receipt. NPC captains use the same service.
+rule Sailing Era choice (D106): GuildAssociation:DirectEntry defaults on until D25. Join once and receive 2500 points once, the common repair tool price, without quests. No repeated joining or credit conversion.
+rule Sailing Era choice (D106): Start each published association offer with 999 units per world like the documented weekly industrial point ceiling. Reseeding never refills a depleted stock.
+data Published offers = Simple Sailor Equip. Repair Tools 1503503 for 2500 in all seven associations. Trade also offers orders 1500228 through 1500231 at 300, 2500, 1000 and 2500.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Association.txt / page.title=Association, #GuildShop
 data Evidence 2 = resources.jp/wiki/Association.txt / page.title=Association, #pca6ba29
 data Resource artifacts.n.social/artifact.00254.server.social.guild-association.association-source-notes.txt = Japanese wiki / Association
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~GuildAssociation_|Name~ItemShop_|Name~ChangeJob_|Name~Membership_' passed 45/45
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.n.social/artifact.00254.server.social.guild-association.association-source-notes.txt | Japanese wiki / Association / page.title=Association, #GuildShop
 ref [2] artifacts.n.social/artifact.00254.server.social.guild-association.association-source-notes.txt | Japanese wiki / Association / page.title=Association, #pca6ba29
 test GuildAssociation_should_exchange_reward_when_association_and_cost_match
 test GuildAssociation_should_preserve_credits_when_member_uses_wrong_shop
+test GuildAssociation_should_require_a_local_master_when_joining_directly
+test GuildAssociation_should_keep_stock_and_credits_when_price_changes_credit_runs_out_or_bag_is_full
+test GuildAssociation_should_preserve_depleted_stock_when_reseeding_seven_associations
+open What stock and replenishment rates applied at each guild shop?

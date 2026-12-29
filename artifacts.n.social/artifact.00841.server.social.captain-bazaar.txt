@@ -1,0 +1,23 @@
+title Captain bazaar
+status done
+depends server.social.captain-trade, server.social.aide-bazaar
+identity 00841 server.social.captain-bazaar
+fact The community menu offers Bazaar and View Bazaar Goods. [1]
+fact A character may exhibit alongside an aide, disable search purchases, and buy from the search list on land for a 1 percent fee. [2]
+fact Updated listing caps are 200000 for goods, 1000000 for consumables, 100000000 for equipment and 150000000 for ships. [2]
+rule List a carried stack or active cargo at a positive unit price within its cap. Inspect one seller directly or search the port. Search respects seller opt-out and charges the buyer 1 percent. Only the seller may withdraw.
+rule Sailing Era choice (D106): Use whole stacks like direct trade, no time limit, same dock and world, online players or resident NPC captains. Use the equipment cap for ship parts and consumable cap for other items. Round the search fee down like company commission.
+rule Check the displayed stock version, condition and tradability again under both captain locks. Refuse changed stock, self purchase, lack of capacity, insufficient funds and wallet overflow. Close the listing and transfer custody as Bazaar and the exact asking amount once. Never award an acquisition.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~CaptainBazaar_|Name~CaptainTrade_|Name~ShopConsignment_|Name~AideBazaar_' passed 22/22
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings --filter 'Name~_when_two_database_sessions_race' passed 3/3
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
+ref [1] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | commands 33 and 51
+ref [2] resources.jp/wiki/Update__13TheLionOfTheNorth.txt | translated JP update lines 73-74 and 113-121
+test CaptainBazaar_should_settle_once_when_buyer_reconnects_or_another_buyer_tries
+test CaptainBazaar_should_refuse_stale_or_unaffordable_sales_when_state_changes
+test CaptainBazaar_should_limit_search_and_allow_withdrawal_when_seller_disables_search
+test CaptainBazaar_should_enforce_category_prices_when_listing_cargo_and_items
+test CaptainBazaar_should_charge_search_fee_when_buying_from_an_npc
+test CaptainBazaar_should_charge_one_buyer_when_two_database_sessions_race
+open How did the original server round search fees and handle changes to listed stock?

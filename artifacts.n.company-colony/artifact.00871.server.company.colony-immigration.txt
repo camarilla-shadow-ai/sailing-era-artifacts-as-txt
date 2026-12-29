@@ -1,0 +1,37 @@
+title Colony immigration status
+status undone
+depends server.company.colony-population, server.company.colony-market
+identity 00871 server.company.colony-immigration
+fact Four kinds of immigrants exist: agricultural, industrial, technical and social. [1]
+fact Immigrants raise the maximum population, the goods and the services. A total status of 5 percent raises a residence capacity of 5300 by 5 percent. [2]
+fact With bars at 87 to 90 percent a colony passed 9500 people, so the total is the average of the four bars. [3]
+fact The Japanese colony page says immigrants leave after 30 days without a report. The immigration quest page says 15 days. [2]
+fact Extra residents from reports are at most 1 percent of the residence capacity per cycle. [2][4]
+fact Each of the four bars ends at 50000 points in both clients. [5]
+fact Recruital papers and bonds exist for each kind. Papers have a small and bonds a large effect. [6]
+rule Capacity from the next cycle on is the residence capacity times 100 plus the average status percent, plus the square.
+rule Sailing Era choice (D106): a report adds 50 points per rank to the bar of its kind and its rank as residents, within the 1 percent limit of the cycle. Points above the resident limit still count for the bar.
+rule Sailing Era choice (D106): every bar also raises its own development level by its percent: agricultural for agriculture, industrial for industry, technical for technology and social for culture.
+rule Sailing Era choice (D106): until the new quests exist (D25), each member may once a day give the colony officer 100 units of goods from another region as supplies for settlers. This counts as a report of rank 5. Food goods bring agricultural, wares industrial, manufactured goods technical and luxury goods social immigrants. No quest reward is paid.
+rule Sailing Era choice (D106): after 30 days without a report every bar loses 1 percent of its points a day. A new report stops the loss.
+rule Quest reports from artifact 00728 use the same entry when they exist.
+rule A bar is full at 50000 points.
+rule Sailing Era choice (D106): a recruital paper adds 250 points and a bond 1000 points to its bar. The item is used up only when points were added.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | US client window texts, rows 5531 to 5534 and 45101 to 45105
+ref [2] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #ImmigrationAttract and #k831828c, and resources.jp/wiki/Quest__ImmigrationAttract.txt
+ref [3] resources.fandom/pages/Company-Colony__Tips.txt | EN wiki revision 122575, coloured ore guide
+ref [4] resources.fandom/pages/Company-Colony__Immigration.txt | EN wiki revision 122638, introduction
+ref [5] resources.uwo-decompiled/c/007dd730.c | lines 71, 94, 117 and 140
+ref [6] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | US client items, 1510760 to 1510767
+test ColonyImmigration_should_raise_capacity_to_5665_when_residences_hold_5300_and_status_is_5_percent
+test ColonyImmigration_should_add_at_most_54_residents_in_a_cycle_when_capacity_is_5400
+test ColonyImmigration_should_keep_points_when_the_resident_limit_is_reached
+test ColonyImmigration_should_raise_the_agricultural_bar_when_food_supplies_are_given
+test ColonyImmigration_should_accept_supplies_once_when_a_member_returns_the_same_day
+test ColonyImmigration_should_refuse_supplies_when_the_goods_come_from_the_colony
+test ColonyImmigration_should_keep_immigrants_when_the_last_report_was_30_days_ago
+test ColonyImmigration_should_lose_1_percent_when_the_last_report_was_31_days_ago
+test ColonyImmigration_should_stop_a_bar_when_it_reaches_50000_points
+test ColonyImmigration_should_add_250_points_when_a_matching_paper_is_used
+open How many points did one report, paper or bond add?
+open How strongly do the bars raise the development levels?

@@ -1,11 +1,16 @@
 title Cultural investment
-status undone
+status done
 depends server.trade.port-investment
 identity 00349 server.history.cultural-investment
 fact The guide selects one cultural area and up to five cities for a shipbuilding investment event. [1]
 rule Publish the selected area, city set and window before taking contributions. Credit funds only in announced cities during investment. At the reward phase compute each participant's tier once from that event's contributions.
+rule Sailing Era choice (D106): Attach Iberia (Seville, Lisbon, Porto, Malaga and Valencia) to each Master clock announcement. Require home-world enrollment in Sagres (Master.DirectCulturalInvestment under D25). First qualifying ordinary deposit selects the sole city. Keep actual ducats separate from influence. Use the revised cumulative table over first-edition milestones. Publish the highest tier only at close.
+data Revised thresholds in millions = 50, 100, 200, 300, 500, 700, 1000, 2000, 3000, 6000. Japanese Ship/Investment/table1 c8c76770d100c589 after the update. Enrollment and one city from Ship/Investment f0a8af047e5288ae.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 47
 data Title touching this = Cultural Contributor | artifacts.c.titles/artifact.00810.shared.catalog.titles.cultural-contributor.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~CulturalInvestment_|Name~PortInvestment_|Name~InvestmentBattle_|Name~WorldClock_|Name~Master_|Name~CommerceLicense_' passed 84/84
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 47
 test CulturalInvestment_should_credit_event_when_announced_city_receives_investment
 test CulturalInvestment_should_exclude_normal_investment_when_city_is_outside_event

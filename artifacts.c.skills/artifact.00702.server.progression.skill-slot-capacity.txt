@@ -1,5 +1,5 @@
 title Skill slot capacity
-status processing
+status done
 depends server.progression.learn-skill, server.progression.level-cap, server.crew.hire-aide, server.quest.imperial-order
 identity 00702 server.progression.skill-slot-capacity
 term skill slot = room for one learned, usable skill; a stored skill book does not use one
@@ -30,12 +30,17 @@ rule Sailing Era choice: follow the maritime guides for three sustained battle s
 rule Sailing Era choice (proposed 2026-12-22, owner review): Count sustained captain, ship and aide activations together and release on cancellation, expiry or battle end, keeping cooldowns independent of the slot.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Do not consume an active slot for a passive, immediate action or melee command and omit letter expansion from the demo.
 rule Sailing Era choice (owner 2026-12-22): A sustained skill whose duration ends switches off and frees its slot. It is never re-activated automatically; the player activates it again.
+rule Sailing Era choice (D106): The opener of the last chest of native wreck 20035 receives SE-SLOT-WRECK-3 once. Same normal map, salvage rank 1 or rope, full lift, tow and exploration. The find is guaranteed after these steps. No transferable item. The new Memorial Album Atlantic Ship Logs records personal final chests from 20035 and 20064 once each. Report both to the Lisbon archives scholar for SE-SLOT-ALBUM-1.
+rule Sailing Era choice (D106): DirectQuestSlot at Sagres replaces the unassigned quest until D25 ends. The scholar and Henrique grants are available on a visit at St. Petersburg and Sagres respectively. Retain verified bestowal as a separate source.
 data Level slot table = total 1: 12 | 10: 17 | 20: 22 | 29: 26 | 30: 27 | 40: 29 | 49: 30 | 50: 31 | 100: 36 | 150: 41 | 180: 44 | 190: 45 | 200: 46 | 210: 47 | 240: 50
 data Historical grant sources = Skill Training Request +3 (paid) | St. Petersburg scholar +1 | account stages +4 (account age) | first skill bestowal +1 | battle cap 95 at level 91 +1 | battle cap 97 at level 96 +1 (unverified) | Skill Notes +5 outside the limit (paid)
-data Sailing Era grant = SE-SLOT-WRECK-3 +3 | once per character | shipwreck find in place of the paid Skill Training Request | wreck not chosen
+data Sailing Era grant = SE-SLOT-WRECK-3 +3 | once per character | shipwreck find in place of the paid Skill Training Request | 20035
 data Sailing Era grant = SE-SLOT-QUEST-1 +1 | once per character | a quest | quest not chosen
-data Sailing Era grant = SE-SLOT-ALBUM-1 +1 | once per character | a new Memorial Album prize | album not chosen
+data Sailing Era grant = SE-SLOT-ALBUM-1 +1 | once per character | a new Memorial Album prize | Atlantic Ship Logs
 data Skill notes = artifacts.c.skills/artifact.00703.server.progression.skill-notes.txt | 5 places outside the limit, unlock SE-NOTES-WRECK-1 from a shipwreck
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~SkillSlotCapacity_|Name~ActiveSkillSlots_|Name~AlbumClaim_|Name~ExploreHold_|Name~SkillNotes_|Name~LearnSkill_' passed 95/95
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.c.skills/artifact.00332.server.progression.rank-training.skill-source-notes.txt | Japanese wiki / Skill / #capacity, #ne8dcfc7
 ref [2] resources.fandom/pages/Skills.txt | EN wiki revision 116078, Acquiring more skill slots and slot table
 ref [3] resources.fandom/pages/Skill-Training-Request.txt | EN wiki revision 106636, ItemInfo
@@ -74,6 +79,9 @@ test ActiveSkillSlots_should_preserve_learned_capacity_when_battle_ends
 test ActiveSkillSlots_should_not_reactivate_skill_when_its_duration_ends
 test SkillSlotCapacity_should_show_and_use_new_slot_when_total_level_reaches_30
 test SkillSlotCapacity_should_stop_at_50_when_levels_alone_exceed_the_limit
+test SkillSlotCapacity_should_unlock_training_once_when_last_biscay_chest_opens
+test SkillSlotCapacity_should_unlock_album_slot_when_two_distinct_wreck_logs_are_reported
+test SkillSlotCapacity_should_check_port_and_switch_when_visiting_slot_grant_sources
 open Which quest carries SE-SLOT-QUEST-1, and which new Memorial Album carries SE-SLOT-ALBUM-1? Both grants stay. Two of the four historical account-age slots still have no grant.
 open Which shipwreck carries the Skill Training +3 find, and what are its rarity and salvage requirements?
 open Whether 50 slots are reachable without aides (level slots alone reach 50 only at total level 240) is unconfirmed historically.

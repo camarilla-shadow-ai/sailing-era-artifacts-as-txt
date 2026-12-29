@@ -1,5 +1,5 @@
 title Resolve a hidden NPC ambush on a sailing leg
-status processing
+status done
 depends server.encounter.regional-fleet, shared.catalog.npc-fleets, server.ship.activate-skill
 identity 00497 server.encounter.hidden-ambush
 fact The Japanese South British Isles table lists a Norman Pirates ambush at combined level 5 or below. The Korean report records a sighting at combined level 3–4. [1] [2]
@@ -8,6 +8,8 @@ rule On entry into a reviewed hidden footprint, check its sea, eligibility and t
 rule Apply active High Lookout before drawing for a hidden attack. Otherwise draw once against the site's chance, using its lower Caution chance when Caution is active. A successful draw reveals one formation and starts one battle. A failed draw leaves the voyage underway. Re-evaluate only on a fresh eligible entry. Persist the decision per voyage, site and entry so retries give the same result.
 rule Keep hidden fleets off the visible sea-contact list before success. A visible NPC that gives chase continues through the regional fleet encounter with its existing identity. The hidden ambush draw applies only to incoming hidden encounters.
 rule Sailing Era choice (2026-12-29, owner D46): Reviewed hidden sites use 30% unprotected or 15% with Caution unless a fixture supplies explicit thresholds.
+rule Sailing Era choice (D106): Enable only sea bandits on reviewed, clear footprints. Use squares ten chart units wide around the four explicit pirate sightings. Keep each anchor on its sighting. For 862607 centre the square three units west of (2594, 5488), the nearest offset that clears the coast and reef check. For Plymouth use the sea south of the approach. Keep all other sightings as hints. No NPC captain, named passage or quest may trigger these attacks. Reuse the actual patrol encounter, arena and settlement, without passage rewards.
+rule Sailing Era choice (D106): Use the recorded single Galleon for 13396, two neighbouring Light Galleons for 13349, one Large Galley for 862607, one Galleon for 13669 and one Battle Barca for 35909. Keep only the verified Norman level ceiling. Use the pirate patrol admiral battery limited to the hull and one light gun for the Barca. Caution costs 10 vigor and lasts one minute per rank.
 data NPC identity = The waters directory gives the recorded NPC or formation name and the fleet nationality available in that source. The Japanese national-fleet supplement gives the flag for each of its twelve ambush observations, including the unnamed Portuguese fleet. [1] [2]
 data Timing and ships = A hidden ambush starts at the successful trigger on the captain’s sailing segment and ends with the encounter outcome. It has no departure port, destination, cruising speed or public sailing time. Use the formation linked from the waters directory for its ship count and reported hulls.
 data Resource artifacts.b.fleets-underway/artifact.00497.server.encounter.hidden-ambush.waters.txt = All 363 hidden and ambush sightings ordered by appearance area, with player level and named formation links.
@@ -15,6 +17,9 @@ data Encounter directory = artifacts.b.npc-fleets/artifact.00493.shared.catalog.
 data Resource artifacts.b.fleets-underway/artifact.00497.server.encounter.hidden-ambush.national-fleets.txt = Named Japanese flag-table ambushes and the unnamed Portuguese row.
 data Norman Pirates = South British Isles, Battle Barca, possible Barca, combined adventure + trade + battle at most 5. Historical footprint unknown. Benin Privateers 13396 have a reported ambush near (446, 5041). Each site needs its own reviewed footprint.
 data Sailing Era chance fixture = Roll an integer from 0 through 99. Succeed below the configured threshold. The unprotected test site uses 20, Caution uses 5 and active High Lookout prevents the draw. These numbers supply repeatable tests. Historical rates remain unknown.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~HiddenAmbush_|Name~RegionalFleet_|Name~CorsairAdvice_|Name~SeaFeud_|Name~PirateFaction_|Name~SeaTicker_|Name~ShipSkill_|Name~SkillUse_' passed 205/205
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] resources.jp/wiki/EnemyShip__SeaArea__Europe.txt | EnemyShip/SeaArea/Europe, South British Isles ambush, line 93. EnemyShip/Flag national ambush sections are identified in the supplement.
 ref [2] resources.general/nojoy/marinenpc.txt | marinenpc.description, Norman Pirates 35909 and Benin Privateers 13396.
 ref [3] artifacts.c.skills/artifact.00694.shared.catalog.skills.caution.txt | English Caution, revision 99263, US client skills 75 and 6275.
@@ -29,4 +34,10 @@ test HiddenAmbush_should_reuse_the_result_when_replaying_an_entry_and_roll_again
 test HiddenAmbush_should_keep_the_visible_fleet_identity_when_a_patrol_attacks
 test HiddenAmbush_should_use_30_percent_when_site_has_no_override
 test HiddenAmbush_should_use_15_percent_when_caution_is_active_without_override
+test HiddenAmbush_should_reserve_a_live_battle_and_close_the_site_when_a_bandit_strikes
+test HiddenAmbush_should_spend_advice_only_once_when_a_sailing_captain_is_ambushed
+test HiddenAmbush_should_ignore_a_named_captain_when_crossing_the_site
+test HiddenAmbush_should_lower_the_live_draw_threshold_when_caution_was_used
+test HiddenAmbush_should_bind_only_bandits_when_seeding_reviewed_waters
+test HiddenAmbush_should_attack_at_all_five_sightings_when_crossing_the_sailing_chart
 open Which live site footprints are approved for the sightings in the waters directory?

@@ -1,10 +1,17 @@
 title Imperial election
-status undone
+status done
 depends server.history.world-clock
 identity 00203 server.history.imperial-election
 fact The guide describes Frankfurt candidates, ducat support and policies of the winning emperor. [1]
+fact The election guide describes seven electors, two candidates, daily certificates, units of 100000 ducats, ten units without Trading and a maximum of 1000. [2]
 rule During an open election record each funded contribution against one active candidate. At close tally the stored support, publish the winner and activate only that candidate's policy set for the term. Use an announced tie policy.
+rule Sailing Era choice (D106): Announce ballot order as the tie policy, as for feud targets. One funded piece counts as one point at the selected elector. Award each elector to the greater total and break ties by the announced order.
+rule Sailing Era choice (D106): At Frankfurt issue and consume one authorization with the first funded transaction per captain per UTC day. Use the largest learned trading rank. Publish policies from close until the end of the configured term. Use the same entry for NPC captains.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 34
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~ImperialElection_|Name~MasterSchedule_|Name~ClockBallot_|Name~WorldClock_|Name~EventProgram_|Name~WorldEffects_' passed 23/23
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 34
+ref [2] resources.jp/wiki/WorldClock__Election.txt | Imperial Election, lines 9–15
 test ImperialElection_should_activate_winning_policy_when_election_closes
 test ImperialElection_should_reject_support_when_ballot_has_closed

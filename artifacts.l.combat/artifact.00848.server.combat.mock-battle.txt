@@ -1,0 +1,28 @@
+title Mock battles and reinforcements
+status done
+depends server.combat.battle-core, server.combat.loot-settlement, server.social.chat-rooms, server.fleet.membership
+identity 00848 server.combat.mock-battle
+fact English command 54 is Mock Battle and commands 164 and 165 are Reinforcements. [1]
+fact Mock battles allow no plunder, loss of trade goods or money. Winning one does not earn valor. [2] [3] [4]
+fact Safe waters permit mock battles. An active pirate feud prevents mock battles in the contested area. [5] [6]
+rule Sailing Era choice (D106): Start a mock battle between two different connected player captains who both enable mock battles. Use their current sea, normal engagement window, clear hulls, empty ring and current ships. Reject a blocked pair. Permission changes govern new admissions only.
+rule Sailing Era choice (D106): Allow an opted-in captain to join a live mock battle on either side. Both admirals must still opt in. Check blocks against participants. Limit each side to the normal fleet size. Use the same sea, admit inside the ring or up to one maximum engagement distance outside, confine the incoming hull at the near edge and reject overlaps or land.
+rule Keep normal helm, shots, boarding and flagship victory. Resume the participants on their own hulls, on their chosen sides and at the committed steps after restart. Never admit a reinforcement twice. Block mock entry in an active pirate feud area.
+rule Sailing Era choice (D106): Treat combat as practice. Keep the entry courses, crews, ship condition, cargo, ammunition and held property. Separately paid commands keep their costs. Record one empty loot receipt per fight. No training, experience, fame, hostility, wreck, plunder or event points follow settlement.
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings --filter Name~MockBattleEndToEnd_ passed 1/1
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~MockBattle_|Name~SeaFeud_|Name~PirateFaction_|Name~BattleCore_|Name~BattleService_|Name~LootSettlement_|Name~CaptainCommands_|Name~BattleCargo_|Name~PlayerPresence_' passed 145/145
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
+ref [1] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | commands 54, 164 and 165
+ref [2] artifacts.l.combat/artifact.00128.server.combat.loot-settlement.txt | no plunder
+ref [3] resources.jp/wiki/Boarding.txt | line 19, mock battle
+ref [4] resources.jp/wiki/Status.txt | line 122, no valor
+ref [5] resources.jp/wiki/Map.txt | line 63, safe waters
+ref [6] resources.jp/wiki/GrandPiratesBattle.txt | line 36, exclusion during fighting
+test MockBattle_should_check_both_permissions_blocks_and_range_when_starting
+test MockBattle_should_refuse_entry_when_pirate_feud_contests_the_area
+test MockBattle_should_limit_each_side_and_recheck_consent_when_reinforcements_join
+test MockBattle_should_restore_reinforcements_on_separate_hulls_when_host_restarts
+test MockBattle_should_release_everyone_without_loot_losses_or_awards_when_capture_is_replayed
+test MockBattleEndToEnd_should_show_the_new_side_to_all_captains_when_a_reinforcement_joins
+test MockBattle_should_keep_the_entry_course_when_a_reinforcement_disconnects

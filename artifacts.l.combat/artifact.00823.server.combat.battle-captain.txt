@@ -1,5 +1,5 @@
 title Ordinary NPC battle orders
-status processing
+status done
 depends server.combat.hull-contact
 identity 00823 server.combat.battle-captain
 fact The Accuracy notes distinguish NPCs that approach for melee and NPCs firing from close range. [1]
@@ -28,6 +28,9 @@ rule Sailing Era choice: For an NPC entering with empty guns, start steering and
 rule Sailing Era choice (owner 2026-12-24): Check the path the hull will really take, its turning circle at the present speed and then the new course for the longer of 130 metres and 3 seconds of sailing, against reefs, land, allies and the ring. When every course is blocked take the one that stays clear longest under 0.2 sail.
 rule Sailing Era choice: Prefer the opposite tangent when a reef blocks the nearer orbit even between probes.
 data Test result = 2026-12-23 ./command.a.all.tests.run.sh --no-terminal passed 560/560
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~BattleCaptain_|Name~BattleCore_should_restore|Name~BattleGunnery_|Name~NavalVolley_' passed 160/160
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] https://w.atwiki.jp/wiki11_dol/pages/9.html | JP skill research wiki, Accuracy details, revision 2026-09-04, close-range NPC behaviour
 ref [2] resources.battle/uwo-battle-ring.txt | English research notes 2026-12-23, lines 40-44 and resources.battle/uwo-battle-ring.pdf page 1, player tactics from sources 4 and 8
 ref [3] https://www.youtube.com/watch?v=IeOnbBu8fBo | Fighting Ghost Ship Fleet, 0:10-0:35, video frames viewed 2026-12-23

@@ -19,7 +19,16 @@ rule Sailing Era choice (2026-12-25): The All log reports item use, vigor restor
 rule Sailing Era choice (owner 2026-12-25): Send whether carried equipment has a use effect. Use it through the same command as a consumable. When an effect spends charges in battle, show and settle the charges spent.
 rule Sailing Era choice (owner 2026-12-25): Include effect summaries from the item catalog in the owner's inventory for the Use Item tooltip.
 rule Sailing Era choice (owner 2026-12-25): Mark carried items for melee when their use readies an attack or a withdrawal for the round.
+rule Sailing Era choice (D106): Voluntary discards of tradable carried items in a port or scene are available for five minutes to a different captain at the same location and world. Keep wear, charges, expiry and cost share. Pickup needs space, transfers the drop exactly once and never creates an album acquisition. Non-tradable items and at-sea discards remain disposal.
+rule Sailing Era choice (D106): An owner may lock or unlock a whole carried stack. Keep it visible and count its place until expiry. Exclude locked units from sale including pending offers, trade, gifts, splitting, discard, consumption, storage and automatic costs. Do not allow another captain to change the lock.
+rule Keep a protected 16-place Binder for maps and books. The Captain's Bag starts at one place and grows with career levels. Move whole stacks through carried inventory, keeping identity and history.
+rule Sailing Era choice (D106): Accept consumables in the bag and documented recipe books and discovery maps in the Binder. Count one more place per ten total levels up to 16, using the high-level skill interval from 00702 and the adjacent Binder capacity. Both are permanent, available at sea.
 data Test result = 2026-12-25 ./command.a.all.tests.run.sh --no-terminal passed 688/688
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~DiscardPickup_|Name~CaptainInventory_|Name~InventoryWire_|Name~CaptainGifts_' passed 30/30
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~ItemLock_|Name~CaptainInventory_|Name~InventoryWire_|Name~CaptainTrade_|Name~CaptainBazaar_|Name~CaptainGift_|Name~Strongbox_|Name~AccountStorage_|Name~ConsumableUse_|Name~Spending_|Name~Vendor_|Name~BattleItem_' passed 66/66
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~ItemBags_|Name~ItemLock_|Name~Strongbox_|Name~AccountStorage_|Name~CaptainInventory_|Name~DemoCaptain_|Name~InventoryWire_' passed 40/40
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 test CaptainInventory_should_list_nothing_when_captain_is_new
 test CaptainInventory_should_list_only_own_items_when_two_captains_own_items
 test CaptainInventory_should_refuse_discard_when_item_belongs_to_another_captain
@@ -49,6 +58,15 @@ test InventoryWire_should_restore_vigor_once_when_meal_request_is_retried
 test InventoryWire_should_report_meal_and_remaining_stock_when_used_in_battle
 test GameMenus_should_use_only_consumables_when_inventory_stack_is_clicked
 test VoyageLog_should_report_result_when_consumable_is_used
+test DiscardPickup_should_transfer_only_the_discarded_quantity_when_another_captain_picks_up
+test DiscardPickup_should_leave_drop_when_captain_is_distant_or_full
+test DiscardPickup_should_hide_drop_when_window_ends
+test ItemLock_should_prevent_sale_and_gifts_when_a_listed_stack_is_locked
+test ItemLock_should_prevent_discard_split_use_and_storage_when_locked
+test ItemLock_should_preserve_quantity_and_capacity_when_unlocking_after_reconnect
+test ItemBags_should_limit_documents_to_the_binder_when_storing_books_and_maps
+test ItemBags_should_add_a_place_when_total_level_reaches_ten
+test ItemBags_should_keep_one_stack_when_moving_between_bag_strongbox_and_shared_storage
 open What is the historical base capacity and the size of skill 559 Inventory Space Expansion?
 open What is the largest size of one stack? No source gives it, so consumable stacks have no limit yet.
 open Which quests raise the 50 places, and by how much?

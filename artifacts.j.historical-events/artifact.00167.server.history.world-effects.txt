@@ -1,5 +1,5 @@
 title World effects
-status undone
+status done
 depends server.history.ceuta-resolution, server.trade.port-investment
 identity 00167 server.history.world-effects
 fact The Japanese event schedule gives the branch effect 14 days from day 8 through day 21. [1]
@@ -7,6 +7,8 @@ fact Ceuta lists three effects for each of three outcomes. [2]
 rule Activate each branch modifier on its specified nation, region and operation. Load all effects from the Ceuta branch table, including influence, prestige, tariff or investment changes. Apply temporary rates to new quotes during the effect window. At expiry remove the rates, retain history and invalidate stale quotes.
 rule Portuguese victory increases Portuguese influence in Iberia and Dutch influence in Germany, and lowers tariffs in Portuguese cities. A draw reduces Spanish influence in Iberia and Portuguese influence in West Africa, and increases Iberian investment effectiveness. Spanish victory increases Spanish influence in Iberia, lowers Spanish prestige and increases investment effectiveness in French cities.
 rule Gate personal rewards on a recorded intervention; publish world-level changes at the port or nation scope identified by the event.
+rule Sailing Era choice (D106): Use the effect values in 00326. Settlement starts day 8. Rates last 14 days. Apply influence once by transferring percentage points proportionally to or from other holders, and prestige once at settlement. Only influence credit of ordinary investment changes. Always charge and record the real payment.
+rule Sailing Era choice (D106): Where no holdings exist an influence gain comes from the unclaimed share and a loss to the sole holder returns that share to the unclaimed pool.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/WorldClock.txt / page.title=WorldClock, #n58dd0b4
 data Evidence 2 = resources.jp/wiki/WorldClock__Battle-of-Ceuta.txt / page.title=WorldClock/Battle of Ceuta, #m0b73ed5
@@ -38,6 +40,9 @@ data -Rewards for achievement
 data -Title
 data --Vanquisher of History>Item/Consumer/strongbox
 data End = Japanese wiki / WorldClock/Battle of Ceuta
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~WorldEffects_|Name~Ceuta|Name~PortTariff_|Name~PortInvestment_|Name~MarketQuote_|Name~InvestmentBattle_|Name~Master_should_|Name~SeaFeud_' passed 152/152
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-source-notes.txt | Japanese wiki / WorldClock / page.title=WorldClock, #n58dd0b4
 ref [2] artifacts.j.historical-events/artifact.00167.server.history.world-effects.txt | Japanese wiki / WorldClock/Battle of Ceuta / page.title=WorldClock/Battle of Ceuta, #m0b73ed5
 ref [3] artifacts.j.historical-events/artifact.00326.shared.catalog.clock-event-register.worldclock-source-notes.txt | Japanese wiki / WorldClock / page.title=WorldClock, #qa5ba85c
@@ -46,3 +51,5 @@ test WorldEffects_should_raise_iberian_investment_when_ceuta_draws
 test WorldEffects_should_affect_french_investment_when_spain_wins
 test WorldEffects_should_retire_rate_when_effect_window_ends
 test WorldEffects_should_withhold_participant_reward_when_captain_has_no_intervention
+test WorldEffects_should_transfer_influence_and_change_prestige_once_when_settling
+test WorldEffects_should_raise_dutch_influence_when_german_port_has_no_holdings

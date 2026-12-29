@@ -1,0 +1,30 @@
+title Colony guests, wares and recipes
+status undone
+depends server.company.colony-services, server.company.colony-immigration
+identity 00872 server.company.colony-visitors
+fact Guests come at the first cycle after the date changes and stay for one day. More immigrants bring more guests. [1][2]
+fact Port guests came after their settlement quest. Other guests need a building: Craft Shop, Bank, Tavern, Archives, Lab Rank 2, Town Hall Rank 2 or Square. [1][2]
+fact Guests sell clothes, a pistol and purchase request tickets for 500,000 ducats, teach recipes, or give repair tools once a day. [1]
+fact The immigration reward tickets 1 to 6 and the purchase request tickets 1 to 6 are different items with different prizes. [3]
+rule At the first cycle of each day choose the guests once and store them until the next day.
+rule Sailing Era choice (D106): a guest with a building comes with a chance equal to the average immigration status, at least 10 percent, when the building is finished. One port guest comes each day once the average status is 5 percent.
+rule Sailing Era choice (D106): until settlement quests exist (D25), all port guests can come except the Nomad, who needs the Xanadu discovery of a member.
+rule Repair tools are given once per captain and day. Wares and recipes follow the ordinary purchase rules.
+rule Opening a purchase request ticket needs free inventory space and gives one listed prize with equal chances.
+rule Hide a recipe or ware until its product, materials and prices are matched to real records.
+rule Use the English prize lists of the twelve ticket pages where they exist, and the Japanese row otherwise.
+data Wares = artifacts.n.company-colony/artifact.00872.server.company.colony-visitors.wares.txt
+data Tickets = artifacts.n.company-colony/artifact.00872.server.company.colony-visitors.tickets.txt
+data Recipes = artifacts.n.company-colony/artifact.00872.server.company.colony-visitors.recipes.txt
+data Places = artifacts.n.company-colony/artifact.00872.server.company.colony-visitors.places.txt
+ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #bc3859a9, #q2ff949b, #item and #n6b6ab41
+ref [2] resources.fandom/pages/Company-Colony__Immigration.txt | EN wiki revision 122638, People
+ref [3] resources.fandom/pages/Purchase-Request-Ticket-No.1.txt | EN wiki, tickets 1 to 6; the pages Immigration-Attraction-Reward-Ticket-No.1 to No.6 are beside it
+test ColonyGuest_should_stay_the_same_when_a_new_cycle_starts_on_the_same_day
+test ColonyGuest_should_not_come_when_the_building_is_missing
+test ColonyGuest_should_sell_a_ticket_when_the_captain_pays_500000
+test ColonyGuest_should_give_tools_once_when_a_captain_returns_the_same_day
+test ColonyGuest_should_keep_the_ticket_when_the_inventory_is_full
+test ColonyGuest_should_teach_a_recipe_only_when_the_guest_is_in_town
+test ColonyGuest_should_hide_a_recipe_when_its_product_is_unknown
+open What were the real chances of guests and ticket prizes?

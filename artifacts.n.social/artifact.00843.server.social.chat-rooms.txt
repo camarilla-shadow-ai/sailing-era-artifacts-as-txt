@@ -1,0 +1,18 @@
+title Chat rooms and status
+status done
+depends server.social.channel-message
+identity 00843 server.social.chat-rooms
+fact English commands include creating a chat room, invitations, invitation cancellation, away and mock battle status and world chat settings. [1]
+fact Regular rooms require an invitation while company chat admits members automatically. [2]
+rule Create a room, invite online captains, revoke or decline invitations, accept and leave. Blocked invitations and posts never reach the recipient. Recheck membership, length and the same chat rate before delivery.
+rule Display away and mock battle permission. World chat can be turned off for sending and receiving without affecting private messages.
+rule Sailing Era choice (D106): One room per connection. Only its creator invites. Leaving closes the room for a creator. End membership, invitations and preferences at disconnect. Away and mock battle consent default off, world chat on.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~ChatRoom_|Name~Tell_|Name~ChannelMessage_|Name~OfflineMail_' passed 16/16
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
+ref [1] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | commands 38, 40, 153, 269
+ref [2] resources.jp/wiki/Company.txt | line 16
+test ChatRoom_should_admit_only_invited_members_when_invitations_are_answered
+test ChatRoom_should_stop_delivery_when_blocked_or_owner_leaves
+test ChatRoom_should_show_status_and_filter_world_when_captain_opts_out
+open How many simultaneous rooms and how long were invitations available?

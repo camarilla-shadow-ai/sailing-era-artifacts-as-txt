@@ -1,0 +1,33 @@
+title Found a company colony
+status undone
+depends server.company.admission, shared.catalog.settlement-plan
+identity 00861 server.company.colony-founding
+fact The company leader lands at one of 20 candidate places in 8 regions and confirms the choice. [1][2]
+fact If the company is dissolved, the town disappears. Moving the colony to another place loses all progress. [1][2]
+fact The colony is shown on the port permit map under the company name. No Caribbean permit is needed. [1]
+fact The client asks before founding and before destroying a colony. [3]
+rule Only the leader of a company without a colony may found one, ashore at a candidate place, after a confirmation. Repeating the request returns the first result.
+rule Each colony is its own town with its own state. Several companies may use the same place and never share buildings, stock or population.
+rule A new colony has population 0, no buildings except five brush patches and the region of its place.
+rule The leader may abandon the colony after a second confirmation. All buildings, bundles, population and immigrants are lost and nothing is refunded. Founding again is then allowed at any place.
+rule Sailing Era choice (D106): founding is free of charge. A company with a colony cannot dissolve until the leader abandons the colony. Captains inside are moved to the landing place.
+rule Company members may enter without a port permit.
+data Sites New France = Blanc Sablon 13116,2247 | Saint Pierre 13053,2382 | Moncton 13173,2450 | Halifax 13190,2675
+data Sites New England = Saint John 13063,2742 | Portland 13095,2893 | Portsmouth 13147,2974 | Boston 13191,3029
+data Sites New Netherland = New Haven 13142,3120 | New York 13066,3158
+data Sites Virginia = Philadelphia 13014,3215 | Baltimore 12962,3290
+data Sites Carolina = Jacksonville 12945,3427 | Charleston 12859,3460
+data Sites Georgia = Savannah 12787,3507 | Brunswick 12725,3546
+data Sites Florida = Miami 12798,3714 | Tampa 12644,3707
+data Sites Louisiana = Pensacola 12420,3620 | New Orleans 12335,3627
+ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #yd5bf035 and #efa1da5e
+ref [2] resources.fandom/pages/Company-Colony__Location.txt | EN wiki revision 76718; introduction in Company-Colony.txt, revision 122086
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | US client window texts, rows 8901, 8914 and 8919
+test ColonyFounding_should_create_a_town_with_five_brush_patches_when_the_leader_confirms_at_a_candidate_place
+test ColonyFounding_should_be_refused_when_a_deputy_asks
+test ColonyFounding_should_be_refused_when_the_company_already_has_a_colony
+test ColonyFounding_should_be_refused_when_the_place_is_no_candidate
+test ColonyFounding_should_keep_towns_apart_when_two_companies_use_one_place
+test ColonyFounding_should_lose_all_progress_when_the_leader_abandons_the_town
+test ColonyFounding_should_create_one_town_when_the_request_repeats
+open Did founding cost ducats or need a minimum company rank?

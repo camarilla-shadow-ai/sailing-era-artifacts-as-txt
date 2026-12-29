@@ -3,20 +3,38 @@ status done
 depends server.world.facility-entry
 identity 00245 server.port.tavern-service
 fact The guide doubles action-point recovery when food and drink are ordered together. [1]
+fact The five-course menu requires 200 maximum vigor. A course causes fullness and alcohol causes intoxication. Milk and four pea soups give 101. [2] [3]
 rule At the tavern list the local menu and confirm affordable food, drink or a pair. Debit the quoted price and restore action points up to the captain's maximum. Apply the pair bonus only to a qualifying meal.
 rule Use the connected captain's docked port. Include only local barkeep servings with a recorded price and vigor value. Exclude crew treats and portable food.
 rule A meal has one food, one drink or one of each. Double their combined recovery only when both servings qualify. Charge their ordinary prices once.
 rule Recheck the local entries, serving types, quote and funds at confirmation. Refuse invalid orders without changing funds or vigor. Return paid ducats, actual recovery and current vigor on the receipt.
 rule Sailing Era choice (D29, 2026-12-28): Nantes serves Bordeaux Wine (tavern_menu 30) at 30 ducats. Keep 26 at other Northern France locations.
+rule Sailing Era choice (D106): Treat the active crew to one local drink apiece at the ordinary price. Check the quote and pay once. Use the corrected 34 fatigue recovery from the Japanese Bar page over the older struck-through 40 retained by 00820. Roll for five loyalty with percent chance equal to missing loyalty, slowing near 100. Cap loyalty at 100 and fatigue at zero. Crew drinks are separate from captain meals.
+rule Offer a separate course order at maximum vigor 200 or above. Check local drink, appetizer, two mains, dessert, quoted sum and funds together. Reject courses when full or drunk. Fill vigor on success without the pair bonus, mark full and mark drunk for alcohol. Permit soft drinks for possible sobering.
+rule Sailing Era choice (D106): Use the European 100 times local price throughout. Accept a soft drink as dessert. Use the matched Bar/Course combinations with interchangeable mains and ordinary varied courses. For repeated dishes outside the list use the explicit Bar recovery example over the generic zero warning. Grant Hamburg training or listed fatigue effects only where supported, with one training or 34 fatigue.
+rule Sailing Era choice (D106): Fullness and intoxication each last five minutes. For regular orders use the food or alcoholic serving vigor as a percentage chance, respecting listed non-intoxicating exceptions. A soft drink clears intoxication half the time. Block food while full and alcohol while drunk or full.
 data Resource index artifacts.b.cities/artifact.00245.server.port.tavern-service.resource-index.txt = 219 indexed entries in 201 tavern menu files (food and drink served at the tavern, not inventory items), each with its client tavern_menu record and icon
 data Evidence 1 = resources.jp/wiki/Bar.txt / page.title=Bar, #dc410d77
 data Title touching this = Flower Connoisseur | artifacts.c.titles/artifact.00810.shared.catalog.titles.flower-connoisseur.txt
 data Port name = Yuntaisha in the menu links to Yuntaishan through Yuntaisha West in artifacts.b.cities/artifact.00300.shared.catalog.port-directory.towns-and-coordinates.gvdb.txt row 17
 data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2374/2374
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~TreatCrew_|Name~TavernService_|Name~TavernHost_|Name~CrewFatigue_|Name~CrewLoyalty_|Name~StewardMeal_' passed 14/14
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~CourseMeal_|Name~TreatCrew_|Name~TavernService_|Name~TavernHost_|Name~StewardMeal_|Name~CrewFatigue_' passed 18/18
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.j.quests-core/artifact.00246.server.quest.tavern-report.bar-source-notes.txt | Japanese wiki / Bar / page.title=Bar, #dc410d77
+ref [2] resources.jp/wiki/Bar.txt | Course Meal, menu and drink classifications, lines 25–33 and 107 onward
+ref [3] resources.jp/wiki/Bar__Course.txt | five servings and successful regional combinations
 test TavernService_should_double_recovery_when_food_and_drink_are_paired
 test TavernService_should_cap_recovery_when_captain_is_near_maximum
 test TavernService_should_preserve_wallet_and_vigor_when_one_ducat_short
 test TavernService_should_refuse_stale_or_foreign_entries_when_confirming_a_meal
 test TavernService_should_apply_only_base_recovery_when_pair_does_not_qualify
 test TavernService_should_charge_thirty_when_ordering_bordeaux_wine_in_nantes
+test TreatCrew_should_charge_one_round_and_recover_fatigue_when_replayed
+test TreatCrew_should_preserve_crew_and_funds_when_quote_or_serving_invalid
+test TreatCrew_should_gain_loyalty_less_often_when_already_loyal
+test CourseMeal_should_restore_full_vigor_and_apply_conditions_once_when_hamburg_course_matches
+test CourseMeal_should_recover_only_the_raw_sum_when_ordering_milk_and_four_pea_soups
+test CourseMeal_should_refuse_without_charge_when_ineligible_foreign_or_misquoted
+test CourseMeal_should_allow_soft_drinks_and_clear_conditions_when_time_passes

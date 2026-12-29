@@ -1,0 +1,25 @@
+title Captain gifts
+status done
+depends server.social.captain-trade, server.social.offline-mail
+identity 00842 server.social.captain-gifts
+fact The English Delivery Pack item 1510501 attaches an item to player mail. [1]
+fact The Japanese update allows one purchase at the town item shop per day and collection at the bank. [2]
+fact The vendor list records paper at 274 ducats in London, Marseille and Beirut. [3]
+rule Buy one pack per day. Sending a gift consumes one pack and puts the actual tradable inventory stack in mail custody. A blocked, unknown or identical recipient, restricted property or invalid message consumes nothing.
+rule Show the parcel on its inbox header only while awaiting collection.
+rule Lock both captains on send and collection, record receipts and require the addressed captain at a bank with room to collect once. Opening the message alone never takes the contents. Keep provenance and mark PlayerGift without acquisition credit.
+rule Sailing Era choice (D106): Price one pack at 274 ducats like local paper, one per captain per UTC day. Attach one whole stack like direct trade. Apply the existing chat text limit.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~CaptainGift_|Name~CaptainTrade_|Name~CaptainBazaar_|Name~OfflineMail_|Name~ChannelMessage_|Name~ItemShop_|Name~PersonalVault_' passed 52/52
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings --filter 'Name~_when_two_database_sessions_race' passed 3/3
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
+ref [1] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.delivery-pack.txt | English client description
+ref [2] resources.jp/wiki/Update__11Atlantic.txt | lines 116-118
+ref [3] ../sailing-era-remake/SailingEra.Migrations.PostgreSQL/Seed/vendor-listings.tsv | vendor rows 1030, 1947 and 3138
+test CaptainGift_should_show_pending_attachment_only_when_waiting_for_collection
+test CaptainGift_should_sell_one_pack_when_a_new_day_begins
+test CaptainGift_should_deliver_one_original_stack_when_sender_and_recipient_retry_after_reconnect
+test CaptainGift_should_preserve_pack_and_gift_when_blocked_or_untradable
+test CaptainGift_should_keep_parcel_in_mail_when_wrong_captain_away_or_full
+test CaptainGift_should_release_one_parcel_when_two_database_sessions_race
+open What was the original Delivery Pack price and daily reset time?

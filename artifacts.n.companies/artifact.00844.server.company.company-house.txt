@@ -1,0 +1,19 @@
+title Company shop and house
+status done
+depends server.company.delivery-competition, server.company.shop-consignment
+identity 00844 server.company.company-house
+fact Five accounts enable new listings. Below five previously earned proceeds remain available. [1][2]
+fact Monthly competition compares the lowest holder and best challenger by contribution. Ties consider members and reputation. Loss adds 30 contribution for the next month. [1]
+fact The Japanese guide gives 10 members and 70000 reputation for retention, earlier purchase figures and a later report of free allocation. The English guide estimates 11 to 15 members and three months. [1][2]
+rule Gate new player company shop exhibitions on five distinct member accounts. Preserve existing escrow, quote, payment and cancellation. Count no empty account IDs.
+rule Sailing Era choice (D106): Use the explicit Japanese maintenance thresholds for award and retention and later automatic grants over uncertain estimates. Allocate one house per base after each closed delivery round. Require positive challenger points. Higher points win, then membership, total career fame and stable company ID.
+rule Record the winner once at assessment. Give a displaced holder 30 points in the following round only. Recheck active members and reputation before reporting possession at the base. Loss never dissolves a company.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~CompanyHouse_|Name~DeliveryCompetition_|Name~ShopConsignment_|Name~CompanyRegistration_' passed 11/11
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
+ref [1] resources.jp/wiki/Company.txt | translated Japanese guide, lines 90-115 and 155-178
+ref [2] resources.fandom/pages/Company.txt | revision 119324, lines 7-18
+test CompanyHouse_should_require_five_distinct_accounts_when_exhibiting_new_goods
+test CompanyHouse_should_award_once_and_recheck_members_and_fame_when_a_round_closes
+test CompanyHouse_should_compensate_only_next_round_when_a_challenger_wins
+open How many houses are available in each city and what were the last acquisition thresholds?

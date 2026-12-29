@@ -1,0 +1,42 @@
+title Colony markets and goods
+status undone
+depends server.company.colony-population
+identity 00866 server.company.colony-market
+fact Goods need a market of their kind, a production building, population and four development levels. [1][2]
+fact Development levels are the sums of the points of the finished buildings. [3]
+fact A town offers at most 5 kinds of goods, 6 from 201, 7 from 251, 8 from about 475, 9 from 1001 and 10 from 1301 people. At most 8 are normal and 2 are North American specialties. Higher goods replace lower ones. [4]
+fact Prices are random for each cycle without rise or fall. Sale prices are low. A purchase order restores the purchase quantity. Members can buy more than visitors. [1]
+fact After buying in one colony, another colony at the same place sells nothing to that captain for a while. [1]
+fact Each storehouse adds 20 percent to its market, up to 3 of a kind. [1][3]
+rule A good can be offered when its market is finished, one of its listed production buildings is finished, and population and all four levels reach its row.
+rule Sailing Era choice (D106): when more goods qualify than the town may offer, keep the ones with the highest population requirement, then the highest sum of levels, then the name. Specialties take their two places first.
+rule Sailing Era choice (D106): a specialty needs any finished production building. Where a row lists several buildings, one of them is enough.
+rule Sailing Era choice (D106): Florida and Louisiana use the Georgia table, because their own tables were not saved.
+rule Sailing Era choice (D106): the price of a cycle is 90 to 110 percent of the base price. The colony buys goods at 70 percent of an ordinary port price. Visitors get half of the member quantity. The block at the same place lasts until the next cycle of the first colony.
+rule The offered goods are fixed at the start of a cycle, so a finished building changes them at that cycle.
+rule Buying and selling follow the ordinary trade rules for hold, skills, experience and receipts.
+data Goods North American specialties = artifacts.n.company-colony/artifact.00866.server.company.colony-market.goods-north-american-specialties.txt
+data Goods New France = artifacts.n.company-colony/artifact.00866.server.company.colony-market.goods-new-france.txt
+data Goods New England = artifacts.n.company-colony/artifact.00866.server.company.colony-market.goods-new-england.txt
+data Goods New Netherland = artifacts.n.company-colony/artifact.00866.server.company.colony-market.goods-new-netherland.txt
+data Goods Virginia = artifacts.n.company-colony/artifact.00866.server.company.colony-market.goods-virginia.txt
+data Goods Carolina = artifacts.n.company-colony/artifact.00866.server.company.colony-market.goods-carolina.txt
+data Goods Georgia = artifacts.n.company-colony/artifact.00866.server.company.colony-market.goods-georgia.txt
+data Kinds = 0:5 | 201:6 | 251:7 | 475:8 | 1001:9 | 1301:10
+ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, section #z58bb4d3
+ref [2] ../sailing-era-artifacts-as-txt.archieves/resources.fandom/pages.sqlite3 | EN wiki pages NA Specialty, New France, New England, New Netherland, Virginia, Carolina and Georgia, revisions 122585 and 122644 to 122649
+ref [3] resources.fandom/pages/Company-Colony__Buildings.txt | EN wiki revision 123091, Description and Utility
+ref [4] resources.fandom/pages/Company-Colony__Population.txt | EN wiki revision 122466, Maximum Number of Trade Goods Types
+test ColonyMarket_should_offer_barley_when_new_france_has_a_farm_a_food_market_and_one_resident
+test ColonyMarket_should_not_offer_corn_when_100_people_live_there
+test ColonyMarket_should_offer_corn_when_101_people_live_there_and_agriculture_is_500
+test ColonyMarket_should_offer_five_kinds_when_200_people_live_there
+test ColonyMarket_should_replace_the_lowest_good_when_a_higher_good_qualifies
+test ColonyMarket_should_offer_two_specialties_at_most_when_five_qualify
+test ColonyMarket_should_add_60_percent_when_three_storehouses_are_finished
+test ColonyMarket_should_sell_nothing_when_the_captain_bought_in_another_colony_at_the_same_place
+test ColonyMarket_should_give_visitors_half_when_a_member_can_buy_the_full_quantity
+test ColonyMarket_should_keep_its_prices_when_the_cycle_has_not_ended
+open Which goods did Florida and Louisiana offer?
+open What are the base prices and quantities of the colony markets?
+open Is population 465 or 475 the limit for the eighth kind?

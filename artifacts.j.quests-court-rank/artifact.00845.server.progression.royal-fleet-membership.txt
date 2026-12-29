@@ -1,0 +1,15 @@
+title Captain Royal Fleet membership
+status done
+depends server.progression.national-hostility
+identity 00845 server.progression.royal-fleet-membership
+fact The English commands name Join Royal Fleet, Withdraw from Royal Fleet and Change Divisions. [1]
+fact The Japanese commerce guide lowers the requirement from Knight to 5th Knight. [2]
+rule Require completed 5th Knight rank and no Distrust or worse toward the home nation when joining. An aide commission grants no membership. Keep only one active enrollment tied to the captain and nation. Withdrawal or a different nationality invalidates that enrollment.
+rule Sailing Era choice (D106): Prefer the later relaxed rank 10 over Knight. Join, change division and withdraw at the national capital. Offer Adventure, Trade and Battle divisions. Preserve the enrollment ID on transfer. A new entry gets a fresh ID, with no payment or grant.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~RoyalFleetMembership_|Name~CourtPromotion|Name~NationalHostility' passed 61/61
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
+ref [1] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | commands 242–244
+ref [2] artifacts.j.historical-events/artifact.00255.server.history.commerce-license.commercelicense-source-notes.txt | Royal Navy relaxation, lines 9–14
+test RoyalFleetMembership_should_refuse_entry_when_rank_or_relation_is_insufficient
+test RoyalFleetMembership_should_preserve_enrollment_on_transfer_and_end_it_when_withdrawing

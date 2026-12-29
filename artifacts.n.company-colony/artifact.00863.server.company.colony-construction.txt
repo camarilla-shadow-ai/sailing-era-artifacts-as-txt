@@ -1,0 +1,36 @@
+title Colony construction and investment
+status undone
+depends server.company.colony-layout
+identity 00863 server.company.colony-construction
+fact A construction cycle is 2.5 hours since 2016-08-02 and was 5 hours before. It starts from the founding time, rounded to ten minutes. [1]
+fact All members may start and fund buildings. Each bundle is 100,000 ducats. At most 250 bundles can wait on a building at once. [1]
+fact A building is finished only after all bundles were paid and used. [1]
+fact Construction without lumber is possible for ten times the first cost. [1]
+fact One person can have one building under construction at a time. [2]
+fact The client multiplies only the first cost by ten and then skips the check for all materials. [3]
+fact A Mass Construction Permit (item 1510025) allows several buildings at once. [4]
+rule Starting a building needs a free slot, the listed population and the listed limit. It takes the first cost from the captain and the materials from the company colony store, both or nothing.
+rule Members put building materials from their hold into the company colony store at the colony port.
+rule With the ten times price no materials are used. Only the first cost is multiplied, not decorations or later bundles. The normal first bundles count as paid.
+rule At each cycle use up to the listed bundles per cycle. Finish the building in the cycle in which the last bundle is used. A cycle without waiting bundles makes no progress.
+rule Refuse bundles above 250 waiting or above the remaining total before charging.
+rule Missed cycles after a server stop are settled in order, each once.
+rule A finished building opens its service and points once for the whole company.
+rule Sailing Era choice (D106): one Mass Construction Permit allows its captain one more open building and is used up only when that building starts.
+rule Justine advances funded buildings by two stages in the affected cycle.
+ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #l0330e07, #fg234asd and #peaeafc1
+ref [2] resources.fandom/pages/Company-Colony__Buildings.txt | EN wiki revision 123091, introduction
+ref [3] resources.uwo-decompiled/c/00759ae0.c | lines 112 to 119
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | US client items, 1510025
+test ColonyConstruction_should_finish_rank_1_residence_after_one_cycle_when_all_10_bundles_are_paid
+test ColonyConstruction_should_wait_when_a_bundle_is_missing
+test ColonyConstruction_should_use_at_most_12_bundles_when_rank_2_residence_is_funded
+test ColonyConstruction_should_accept_250_waiting_bundles_when_the_building_needs_more
+test ColonyConstruction_should_refuse_bundle_251_when_250_are_waiting
+test ColonyConstruction_should_use_no_materials_when_ten_times_the_cost_is_paid
+test ColonyConstruction_should_refuse_a_second_site_when_the_captain_has_one_open
+test ColonyConstruction_should_settle_each_missed_cycle_once_when_the_server_returns
+test ColonyConstruction_should_refuse_an_outsider_when_a_bundle_is_offered
+test ColonyConstruction_should_multiply_only_the_first_cost_when_materials_are_bought
+test ColonyConstruction_should_allow_one_more_site_when_a_permit_is_used
+test ColonyConstruction_should_use_two_funded_stages_once_when_justine_was_met

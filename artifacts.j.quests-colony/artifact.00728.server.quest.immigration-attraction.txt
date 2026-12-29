@@ -25,11 +25,10 @@ rule Offer immigration quests only to captains whose company owns a colony at Ch
 rule Accept a report only at a Company Administration Office or the colony's Develop Street Officer.
 rule On report add pending immigrants equal to the quest difficulty, times the fleet multiplier, to the colony's immigrant kind named by the quest.
 rule At each construction cycle move pending immigrants into the population up to 1% of the residence capacity, excluding the square.
-rule When 15 days pass after the last report, start removing immigrants gradually.
+rule Idle time, departure and the resident limit follow server.company.colony-immigration (00871).
 rule Pay the reward voucher that matches the quest type and difficulty band.
 rule A settlement quest, once reported, unlocks its named NPC for the colony's daily visitor roll.
 rule Sailing Era choice: the fleet multiplier is 1.0 for one captain and +0.1 per extra member up to 1.5; the historical value is unknown.
-rule Sailing Era choice: departure after 15 idle days removes 1% of immigrants per day; the historical rate is unknown.
 data Quest board = artifacts.j.quests-colony/artifact.00728.server.quest.immigration-attraction.quest-board.txt
 data Source index = artifacts.j.quests-colony/artifact.00728.server.quest.immigration-attraction.source-index.txt
 data Voucher bands = No.1 delivery or coordinates 1-3 | No.2 delivery or coordinates 4-9 | No.3 delivery 1-4 | No.4 delivery 5-9 | No.5 combat 1-4 | No.6 combat 5-9
@@ -44,8 +43,6 @@ test ImmigrationReport_should_be_accepted_when_reported_at_develop_street_office
 test ImmigrationReport_should_add_difficulty_as_pending_immigrants_when_solo
 test ColonyGrowth_should_add_58_when_residence_population_is_5800_and_square_is_100
 test ColonyGrowth_should_cap_at_one_percent_when_pending_exceeds_cap
-test Immigrants_should_stay_when_last_report_was_15_days_ago
-test Immigrants_should_start_leaving_when_last_report_was_16_days_ago
 test ImmigrationReward_should_pay_voucher_3_when_delivery_difficulty_is_4
 test ImmigrationReward_should_pay_voucher_4_when_delivery_difficulty_is_5
 test SettlementQuest_should_unlock_named_npc_when_reported

@@ -3,12 +3,21 @@ status done
 depends server.fleet.membership, server.company.admission
 identity 00345 server.social.channel-message
 fact The English guide lists fleet, world and school channels, offline mail, friends and blocking. [1]
+fact English command 65 is Tell. The Japanese guide mentions local chat logs. [2][3]
 rule Route a chat message to eligible recipients of its selected channel. Enforce membership at send time and recipient blocks before delivery. A disbanded fleet is no longer a valid channel.
-rule Sailing Era choice (D106): Use online World, Fleet, Company and Private delivery. Check the current roster for every post. Reject blank text and more than 256 UTF-16 units. Keep no chat history. Explicit block and unblock affect future chat and offline mail.
+rule Sailing Era choice (D106): Use online World, Fleet, Company and Private delivery. Check the current roster for every post. Reject blank text and more than 256 UTF-16 units. Keep no persistent chat history. Explicit block and unblock affect future chat and offline mail.
 rule Sailing Era choice (D106): The school channel admits online beginners with all three levels at most 40.
+rule Tell and Private route only to the specified online captain. Reuse block edits and expose only the caller’s block list. Verify delivery after a bazaar sale.
+rule Sailing Era choice (D106): No persisted chat history. Allow the two current connections to review their last 20 sent or received private lines, cleared at disconnect. All channels share a rolling limit of 5 accepted messages per 10 seconds per connection.
 data Evidence 1 = resources.fandom/pages/Fleets-and-Companies.txt / page.title=Fleets and Companies, revision 117326
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3698/3698 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 88/88
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings --filter 'Name~Tell_|Name~CaptainTrade_' passed 4/4
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~Tell_|Name~ChannelMessage_|Name~OfflineMail_|Name~CaptainGift_|Name~CaptainBazaar_' passed 23/23
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.n.player-fleets/artifact.00117.server.fleet.membership.txt | English wiki / Fleets and Companies / page.title=Fleets and Companies, revision 117326
+ref [2] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | command 65
+ref [3] resources.jp/wiki/NetCafe.txt | line 123
 test ChannelMessage_should_deliver_to_roster_when_sender_belongs_to_fleet
 test ChannelMessage_should_exclude_blocked_sender_when_recipient_has_a_block
 test ChannelMessage_should_reject_fleet_post_when_fleet_is_disbanded
@@ -16,3 +25,8 @@ test ChannelMessage_should_refuse_empty_or_oversize_text_when_posting_privately
 test ChannelMessage_should_restore_delivery_when_recipient_unblocks_sender
 test ChannelMessage_should_filter_company_and_world_posts_when_users_are_online
 test ChannelMessage_should_limit_school_posts_when_captain_exceeds_beginner_levels
+test Tell_should_restrict_delivery_when_recipient_blocks_or_disconnects
+test Tell_should_keep_only_recent_private_lines_when_current_connection_reads_history
+test Tell_should_share_the_rate_limit_when_switching_channels
+test Tell_should_reach_the_seller_when_two_captains_trade_in_the_bazaar
+open What private message rate and scrollback size did the original server allow?

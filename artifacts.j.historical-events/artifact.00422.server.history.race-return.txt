@@ -1,12 +1,17 @@
 title Race return
-status undone
+status done
 depends server.competition.ship-race, server.history.world-clock
 identity 00422 server.history.race-return
 fact A historical race runs through logout. A national gift for a race achievement renews emergency return, which cannot be used with trade cargo. [1]
 rule Record start and finish as server instants. On the qualifying gift renew the captain's return use. Check the hold before consuming the use and moving to the event return port.
+rule Sailing Era choice (D106): Each valid sailing finish of a historical leg issues a national emergency return gift tied to the arrival receipt. One use, no stacking. Return from the finish dock to the profile start within that clock window. An ordinary race gives none.
+data Routes = Azores Lisbon–The Azores, WestAfrica Lisbon–Cabo Verde, NewContinent Seville–San Juan, Drake London–Rio de Janeiro, EastIndiaCompany London–Cape Town.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/WorldClock__Race.txt / page.title=WorldClock/Race, #v80156ce
 data Resource artifacts.j.historical-events/artifact.00422.server.history.race-return.worldclock-race-source-notes.txt = Japanese wiki / WorldClock/Race
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~RaceReturn_|Name~ShipRace_|Name~ClockEventRegister_|Name~WorldClock_|Name~PortArrival_' passed 12/12
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
 ref [1] artifacts.j.historical-events/artifact.00422.server.history.race-return.worldclock-race-source-notes.txt | Japanese wiki / WorldClock/Race / page.title=WorldClock/Race, #v80156ce
 test RaceReturn_should_preserve_elapsed_time_when_racer_logs_out
 test RaceReturn_should_preserve_return_use_when_trade_cargo_is_aboard
