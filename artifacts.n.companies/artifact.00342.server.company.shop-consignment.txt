@@ -1,11 +1,14 @@
 title Shop consignment
-status done
+status processing
 depends server.company.admission, server.trade.settle-cargo
 identity 00342 server.company.shop-consignment
 fact The Japanese company guide lists a company shop. [1]
 rule Escrow a member's goods at the asking price. Buyer confirmation transfers stock and pays the seller net of the displayed fee atomically. Concurrent buyers cannot buy the same last unit. Cancellation returns the unsold balance only.
 rule Sailing Era choice (D106): Escrow a whole clean trade cargo lot at the company base. Allow partial purchases there. Charge the guide's 5% commission on confirmed value at settlement as the owner rule specifies. Round down to whole ducats. Require the exact buyer, row version, quantity, price and fee. Reload unsold units at their proportional original cost.
 rule Refuse non-tradable goods before escrow. Omit restricted stock from offers and quotes and recheck on purchase. The seller can still cancel and recover their cargo.
+rule Decision D112 (owner 2026-12-30): each member has 3 slots. One slot holds up to 999 units of one trade good, consumable or piece of equipment. Highest unit price: trade goods 200,000, consumables 1,000,000, equipment 100,000,000 ducats.
+rule Commission stays 5 percent when goods are sold, and the seller is paid at once. Listings made before D112 stay until they are sold or withdrawn, and count as used slots.
+rule Consumables and equipment keep their durability, grade and other state while listed. Bound, worn, fitted or non-tradable items are refused.
 data Additional regression = ShopConsignment_should_return_only_unsold_goods_on_cancellation
 data Evidence 1 = resources.jp/wiki/Company.txt / page.title=Company, #qfa0dd9a
 data Title touching this = Superior Company Membership | artifacts.c.titles/artifact.00810.shared.catalog.titles.superior-company-membership.txt
@@ -19,3 +22,9 @@ test ShopConsignment_should_settle_once_when_two_buyers_request_last_unit
 test ShopConsignment_should_pay_once_when_postgres_buyers_race
 test ShopConsignment_should_keep_cargo_when_non_tradable_goods_are_listed
 test ShopConsignment_should_allow_only_return_when_a_listed_good_becomes_non_tradable
+test ShopConsignment_should_refuse_when_a_member_opens_a_fourth_slot
+test ShopConsignment_should_refuse_when_one_slot_gets_1000_units
+test ShopConsignment_should_refuse_when_a_trade_good_costs_more_than_200000
+test ShopConsignment_should_sell_a_consumable_when_the_price_is_1000000
+test ShopConsignment_should_keep_equipment_state_when_a_sword_is_sold
+test ShopConsignment_should_refuse_when_equipment_is_worn

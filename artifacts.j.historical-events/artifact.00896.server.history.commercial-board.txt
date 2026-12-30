@@ -1,0 +1,16 @@
+title Commercial standings and railway finance
+status done
+depends server.history.commerce-license, server.trade.railway-investment, server.quest.railway-events
+identity 00896 server.history.commercial-board
+rule Show campaign dates, priority region, merit by nation in descending order, town donations and personal report. Exchange settled merit through 00255. Returning a license ends credit for this enrollment but keeps the report.
+rule Donate at a town once each UTC day per captain with an active license. Charge 1 to 5 million in whole millions, grant ticket 1580059 and 30 merit per million. Require room. Replay by receipt.
+rule Show company leaders and emergency beneficiary separately. During an emergency only the selected company accepts emergency money, after crossing per 00727. Extra amounts include 100 and 200 million. Rank by event payments alone.
+rule Sailing Era choice (D106) | Use campaign region or rotate through available port regions by opening date. Double verified trade merit there. Rotate emergency company by cycle in code order. Break ties by captain or nation ID.
+rule Award Railway King to the last completed emergency winner until the next settlement, following the JP funding table.
+data Additional status test = CommercialBoard_should_keep_railway_king_only_for_the_last_settled_campaign_winner
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~CommercialBoard_|Name~CommerceLicense_|FullyQualifiedName~RailPassageTests|Name~RailwayInvestment_|Name~TitleStatus_' passed 60/60
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
+test CommercialBoard_should_return_license_without_erasing_report_when_merit_was_earned
+test CommercialBoard_should_charge_once_and_issue_tickets_when_donating_in_town
+test CommercialBoard_should_double_sale_merit_when_in_the_priority_region
+test CommercialBoard_should_rank_emergency_payments_separately_when_lifetime_leader_differs

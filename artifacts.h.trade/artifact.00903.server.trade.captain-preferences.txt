@@ -1,0 +1,16 @@
+title Earned offers and trade preferences
+status done
+depends none
+identity 00903 server.trade.captain-preferences
+rule Use daily_dialogue and the existing daily stamp, campaign, mail and earned currency services. Present one list with the actual eligible claims and exchange balances. No new reward source, paid benefits or quest rewards.
+rule M50601 discards Rocks, Common Grass, Sand and Brine only from Search, Collection and Procurement on opt-in. Never remove existing stock.
+rule M50801 reserves nothing on quote. Extend the displayed allowance with matching carried orders. Charge the chosen number once per matching category only at trade settlement. Preserve single manual use.
+rule Use M45300 filters, captain levels, build towns and skills for ship and aide suggestions.
+rule Sailing Era choice (D106) | 447 daily stamp, 448 progress, 449 guild exchange, 450 event information, 461 Ganador coin exchange and 467 attached gift. Disabled by default. Select zero through ten orders, require a sufficient carried stack. Ship speed score is combined sails and rowing. Exclude premium ships and quest-rescue aides.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Preferences_|Name~MarketOrderTests|Name~PurchaseOrder|Name~Gathering_|Name~Harvest_|Name~LoginStamp|Name~MarketQuote_|Name~MarketRead_' passed 223/223
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
+test Preferences_should_keep_valuable_and_purchased_goods_when_dumping_finds
+test Preferences_should_spend_two_orders_once_when_a_trade_settles
+test Preferences_should_leave_orders_alone_when_a_trade_fails
+test Preferences_should_recommend_eligible_ships_and_aides_when_filtering
+test Preferences_should_show_earned_balances_when_reviewing_exchanges

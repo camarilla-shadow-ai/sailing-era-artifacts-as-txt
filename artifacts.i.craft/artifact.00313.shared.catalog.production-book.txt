@@ -33,6 +33,11 @@ rule Import an exact named client item linked by a recipe as a plain possession 
 rule Resolve FS links with a trade_good record to the exact market cargo ID.
 rule Sailing Era choice (2026-12-29, owner D64): Resolve a renamed recipe material or product only when its edition item number identifies the linked item. Leave unproved aliases and undecided edition differences closed.
 rule Sailing Era choice (2026-12-29, D95) Use item 132300 for Open Crown volume 1. Keep the separate book check. Publish D64 number matches and the two D67 yields only with reviewed access and complete costs and outcomes.
+rule Sailing Era choice (D106) | Accept a provisional Nojoy label only when the native recipe JSON names the same role, quantity and item ID as its linked row and the linked file proves one corresponding client code (D64). Keep unmatched aliases and ambiguous variants closed.
+rule Sailing Era choice (D106) | Apply 00313 to edition differences with explicit English values. Preserve the original comparison and the selected header range. Keep differences without deciding evidence withheld under D64. Fixed alchemy uses its own recorded 00793 resolutions.
+rule Sailing Era choice (D106) | Garam Masala and Mysterious spices share the same outcome at Fandi and in the book. Publish one recipe with both routes and retain their separate access checks.
+rule Sailing Era choice (D106) | A question mark (13 rows) or the location Angela, London (2 rows) gives no numeric fee. Preserve that evidence, apply D7 zero and keep any separate access and product restrictions. No fee is charged for experiment or transmutation beyond their separate listed inputs.
+rule D7 (2026-12-28) | Write Selected ducat cost in every Recipe block. Use each recorded numeric fee and zero when no fee is recorded. A recipe without this selection is withheld from publication. Check vendor resale and maximum-yield recipe chains for repeatable profit without a limited input.
 data Recipes = 4302 recipe files, 284 of them Sailing Era design
 data Skill folder Cooking = 624 recipes | artifacts.i.craft.cooking/artifact.00788.shared.craft.cooking.txt
 data Skill folder Casting = 1143 recipes | artifacts.i.craft.casting/artifact.00789.shared.craft.casting.txt
@@ -96,7 +101,11 @@ data Part artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe
 data US Ivyro drain = 2149 recipe files with a US Ivyro block (2010 with value checks, 139 evidence only); fills: product quantity 357, material quantity 114, material list 115, second skill 67; conflicts: rank 107, material quantity 158, product quantity 117, material list 56; 12 designs superseded; 423 book files with a US Ivyro block
 data Specification readiness = draft
 data Publication scope = planned
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
+data Prior test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
+data Prior test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ProductionBook_|Name~RecipeBook_|Name~RecipeCatalog_|Name~RecipeSource_|Name~CookingRecipe_|Name~CastingRecipe_|Name~SewingRecipe_|Name~StorageRecipe_|Name~HandicraftsRecipe_|Name~AlchemyRecipe_|Name~LinguisticsRecipe_|Name~Material_' passed 75/75
+data Prior test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ProductionBook_|Name~RecipeBook_|Name~RecipeCatalog_|Name~RecipeSource_|Name~CookingRecipe_|Name~CastingRecipe_|Name~SewingRecipe_|Name~StorageRecipe_|Name~HandicraftsRecipe_|Name~AlchemyRecipe_|Name~LinguisticsRecipe_|Name~Material_|Name~ColonyGuest_' passed 86/86
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ProductionBook_|Name~RecipeBook_|Name~RecipeCatalog_|Name~RecipeSource_|Name~CookingRecipe_|Name~CastingRecipe_|Name~SewingRecipe_|Name~StorageRecipe_|Name~HandicraftsRecipe_|Name~AlchemyRecipe_|Name~LinguisticsRecipe_|Name~Material_|Name~Workbench_|Name~TransmuteItem_|Name~AlchemyExperiment_|Name~ExecuteRecipe_' passed 187/187
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
 ref [1] artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt | Recipes (US client / recipe) / English block 4, recipe, all rows, native key at array offset 0, 3458 records, native IDs 1 to 3458
 ref [2] artifacts.i.craft/artifact.00313.shared.catalog.production-book.experiment-furnace.txt | Experiment furnace (US client / experiment_furnace) / English block 4, experiment_furnace, all rows, native key at array offset 0, 19 records, native IDs 1 to 19
 ref [3] artifacts.i.craft/artifact.00313.shared.catalog.production-book.transmutation-alchemy.txt | Transmutation alchemy (US client / transmutation_alchemy) / English block 4, transmutation_alchemy, all rows, native key at array offset 0, 282 records, native IDs 1 to 282
@@ -105,6 +114,10 @@ ref [5] artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt | Re
 ref [6] artifacts.i.craft/artifact.00313.shared.catalog.production-book.recipe-books.nojoy.txt | Recipe books (Nojoy / recipebook) / Korean Nojoy, recipebook, all rows, key=id, 532 records, native IDs 9376 to 3620888
 ref [7] artifacts.i.craft/artifact.00313.shared.catalog.production-book.transmutation.nojoy.txt | Transmutation (Nojoy / transmutation) / Korean Nojoy, transmutation, all rows, key=id, 235 records, native IDs 729410 to 3924962
 ref [8] resources.ivyro/text/ | US Ivyro recipe book pages eg main.php?id=018xxxxx and 01885xxx, recipe lists eg main.php?id=152 chp tabs, captures 2011 to 2025-10-08
+test ProductionBook_should_allow_free_gratin_when_the_only_cost_evidence_is_a_question_mark
+test RecipeCatalog_should_merge_both_routes_when_a_colony_recipe_also_has_a_book
+test RecipeCatalog_should_publish_almond_biscuits_when_english_sources_agree
+test ProductionBook_should_keep_bow_angel_variants_distinct_when_nojoy_names_are_translated
 test ProductionBook_should_exclude_industrial_recipes_when_loading_sailing_era_book
 test ProductionBook_should_find_flour_in_trade_when_reading_milling_recipe
 test ProductionBook_should_link_shipbuilding_material_when_product_is_processed_lumber

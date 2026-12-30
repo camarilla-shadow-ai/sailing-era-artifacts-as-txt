@@ -1,0 +1,14 @@
+title World calendar and imperial advice
+status done
+depends none
+identity 00898 server.history.advisor-journal
+rule List current century, period, transition, announced and active events, and historical results with effects for this world. Allow one historical return to an open event port from a dock, with no trade cargo or hostile siege. Keep race return separate.
+rule In Frankfurt recommend a candidate to one elector through a donation, or discuss the candidate with that elector. Show support records, daily availability, appointments, expertise descriptions and combinations. Use the existing election tally and term. Only the appointee can select an expertise.
+rule Sailing Era choice (D106) | One Patriot Award replaces one unit of support. Share the daily limit with cash funding. Discussion records advice once per election with zero votes. Pair personal and party expertise by office number. Permit one return per event and one expertise selection per term.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~AdvisorJournal_|Name~ImperialElection_|Name~Clock|Name~Historical|Name~ShipRace_' passed 37/37
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
+test AdvisorJournal_should_show_the_transition_and_results_when_the_clock_has_history
+test AdvisorJournal_should_refuse_return_when_the_ship_has_trade_goods
+test AdvisorJournal_should_return_once_when_the_event_is_open
+test AdvisorJournal_should_record_advice_and_debit_one_award_when_recommending
+test AdvisorJournal_should_pair_appointed_expertise_when_the_term_is_active

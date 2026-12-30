@@ -1,5 +1,5 @@
 title Alchemy experiment (advanced alchemy)
-status processing
+status done
 depends server.production.execute-recipe
 identity 00181 server.production.alchemy-experiment
 term advanced alchemy = an experiment at alchemy furniture in the captain's quarters: the captain picks a main material, an apparatus operation and a reagent
@@ -36,6 +36,7 @@ rule Sailing Era choice (friendly): an unverified ordinary result may be offered
 rule Sailing Era choice (friendly, tune by simulation): an experiment with the right apparatus first rolls failure: 20% - 1% x Alchemy rank margin, never below 10%. A failure is No Change (main material kept) three times in four and Furniture Damaged once in four. Without failure the great success and product rolls follow. Wrong apparatus still overreacts every time.
 rule Sailing Era choice: the 20% failure start is below the designer's 25% recollection on purpose, so experiments stay hard without driving players away.
 rule Sailing Era choice (2026-12-29, owner D66): Withhold a cell until its great success is known. A confirmed single success is unambiguous. Wrong apparatus still overreacts.
+rule Sailing Era choice (D106) | Knife reproduction at the Test Kiln uses one Iron for ordinary Flask with Ignis or Terra (Flask with Ventus), two Suspicious Lump for ordinary Distiller with Terra (other three Distiller reagents). All three remain closed under D66 because every great result is unverified.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 26
 data Evidence 2 = resources.jp/wiki/Skill__Product__Alchemy__Higher.txt / #f6c2115d, main material and Ignis reagent row
@@ -47,6 +48,8 @@ data Furniture recipes = artifacts.i.craft.alchemy/artifact.00793.shared.craft.a
 data Resource artifacts.i.craft.alchemy.experiment/artifact.00181.server.production.alchemy-experiment.gvo-experimental-alchemy-ja-txt.txt = Gvo experimental alchemy ja txt (Source notes / resources.jp/wiki/Skill__Product__Alchemy__Higher.txt)
 data Production vigor cost = artifacts.i.craft/artifact.00795.server.production.vigor-cost.txt
 data Title touching this = Adept | artifacts.c.titles/artifact.00810.shared.catalog.titles.adept.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~AlchemyExperiment_|Name~AlchemyFurniture_|Name~Workstation_' passed 29/29
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 26
 ref [2] artifacts.i.craft.alchemy.experiment/artifact.00181.server.production.alchemy-experiment.txt | Gvo experimental alchemy ja txt (Source notes / resources.jp/wiki/Skill__Product__Alchemy__Higher.txt) / #f6c2115d, main material and Ignis reagent row
 ref [3] https://www.gamecity.ne.jp/dol/hangame/static/chapter/ha_cpexexpedition_3.htm | advanced alchemy, selection of operation and reagent

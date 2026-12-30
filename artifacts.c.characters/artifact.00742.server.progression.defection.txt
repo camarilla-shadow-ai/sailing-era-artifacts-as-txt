@@ -1,5 +1,5 @@
 title Defection: changing the captain's nation
-status undone
+status done
 depends server.actor.royal-audience, server.progression.national-hostility, server.progression.notoriety, server.progression.court-rank, server.progression.port-permit, server.trade.port-investment, server.estate.quarters, server.shipyard.dock-storage, server.history.national-story, server.crew.national-service, server.quest.writ-of-release
 identity 00742 server.progression.defection
 term defection = the captain leaves the current nation and joins another playable nation at the court of the new nation
@@ -67,11 +67,19 @@ rule Keep each nation's ship color right earned by investment at its ports after
 rule Writ of release: a captain holding the writ may defect to any of the six European nations without the reputation and relation gates and without reputation loss or hostility change; the accepted-quest gate still applies; the writ is consumed. A writ cannot be used for the Ottoman contract.
 rule Sailing Era choice: no waiting period between defections beyond the gates above.
 rule Sailing Era choice: the source item's paid route is not used; the writ is earned only through server.quest.writ-of-release.
+rule Sailing Era choice (D106) | Use the established notoriety threshold 1000 for reward targets (00367, EN agrees). JP Caution and Trust override EN neutral and the older Affection estimate. Compare summed current port percentages, not the daily national power rank. Ties are minor. Investment reputation is separate from the three careers.
+rule Sailing Era choice (D106) | Writ (1510005) replaces ordinary European terms, including termination payment, only for a European target. Retain the reward-target exclusion. Acquisition returns QuestRequired under D25. Patriot Awards use 1500263 and the Suez grant uses 354667.
+rule Sailing Era choice (D106) | Keep company membership and aide service independent. Restore the existing free reacquisition right after a return. Keep story restart closed (QuestRequired, D25). Compare the full current terms to the confirmation including influence.
 data Gates = minor: reputation 20,000, Caution or better | major: reputation 200,000 (estimate), Trust or better | Ottoman contract: level 90, reputation 200,000, rank 10, Suez permit, 10,000,000 D, Affection or better | termination: reputation 200,000, 200 Patriot Awards
 data Losses = minor: -5,000 per reputation type, former nation hostility +80 | major: -50,000 per type, former nation +100 | Ottoman contract: -50,000 per type, former nation = 100, other European nations = 80 | termination: -50,000 per type, Ottoman = 100 | writ: none
 data Kept = court rank, port permits, personal investment totals and purchase rights, quarters and contents (moved), dock storage expansions, ship color rights, completed story chapters (server.history.national-story)
 data Reset = national story to new prologue, Royal Fleet membership and performance, colony dock use until reacquired, influence of later investment
 data Worked example = adventure 0 / trade 210,000 / battle 10,000, major defection: 0 / 160,000 / 0, former nation hostility 0 becomes 100
+data Prior test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Defection_|Name~RoyalAudience_|Name~CourtRank_|Name~NationalHostility_' passed 104/104
+data Prior test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Defection_|Name~RoyalAudience_' passed 41/41
+data Prior test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Defection_|Name~RoyalAudience_|Name~DockStorage_|Name~PortInvestment_' passed 128/128
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Defection_' passed 46/46
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
 ref [1] resources.jp/wiki/Government.txt | JP wiki Government, snapshot 2026-11-26, sections #defection, #we2c5b00, #Ottoman and #Ottoman_repeal
 ref [2] resources.jp/wiki/Status.txt | JP wiki Status, snapshot 2026-11-26, Country and Infamy paragraphs, sections #c3d85db2, #vd63e876 and #m18ef1c8
 ref [3] resources.jp/wiki/Update__060607update.txt | JP wiki Update/060607update, snapshot 2026-11-26, section #nca20d98 and header
@@ -88,6 +96,7 @@ ref [13] resources.general/nojoy/citynpc.txt | nojoy / citynpc / id=18896 Barnev
 ref [14] resources.jp/wiki/Town.txt | JP wiki Town, snapshot 2026-11-26, section #permit
 ref [15] resources.general/nojoy/consumable.txt | nojoy / consumable / id=6006 Secret Escape Request Form
 ref [16] resources.uwo-client/english-tables/item.txt | official English client item table, row 1510005 Secret Defection Application
+test Defection_should_remove_spent_writ_from_inventory_when_confirmation_is_replayed
 test Defection_should_hide_defect_command_when_any_gate_fails
 test Defection_should_show_defect_command_when_all_gates_pass
 test Defection_should_refuse_defection_when_target_is_npc_nation

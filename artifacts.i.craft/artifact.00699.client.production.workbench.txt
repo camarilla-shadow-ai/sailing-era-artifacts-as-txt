@@ -1,5 +1,5 @@
 title Browse sources and confirm crafting
-status undone
+status processing
 depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source
 identity 00699 client.production.workbench
 rule Let the captain browse crafts by skill, source, town or resulting item. Display portable books, fixed workshops, book acquisition routes and ingredient suppliers with distinct action labels. A source offering no executable recipe cannot display a Produce action.
@@ -8,9 +8,14 @@ rule Show each recorded source variant independently. Display the edition in res
 rule A town workshop lists the recipes accessible at the selected actor. A book acquisition entry explains how to obtain the book and opens its recipes; it does not start production at the reward location. An item lookup lists every reviewed recipe that creates that exact item and every known route to its required source.
 rule Display unmet requirements before confirmation and update the preview when the selected batch changes. Require an explicit confirmation containing recipe version, source and batch; retain the request ID until the server returns a receipt or a definitive rejection.
 rule After rejection show the specific unmet requirement and refresh the preview without deducting client inventory. After a confirmed receipt show the actual outcome and update inventory from authoritative state. On disconnect, query or resend the same request identity before presenting another confirmation.
+rule Sailing Era choice (D106) | Use the current captain and original request to read the settled production, including failed rolls. Quote the entire requested batch and retain the separate maximum. Match products by their exact catalog code.
 data Source navigation = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
 data Individual crafts = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Item routes = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Workbench_|Name~RecipeBook_|Name~ProductionBook_|Name~ExecuteRecipe_|Name~RecipeDesk_|Name~RecipeSource_' passed 65/65
+test Workbench_should_return_only_the_captains_actual_outcome_when_reconnecting
+test Workbench_should_total_costs_without_spending_when_previewing_two_crafts
+test Workbench_should_find_milling_when_looking_up_flour_by_code
 test Workbench_should_open_trade_good_when_clicking_flour_result
 test Workbench_should_show_ten_cities_when_opening_english_processed_lumber_workshop_recipe
 test Workbench_should_show_book_reward_when_opening_dungeon_acquisition_route

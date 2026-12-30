@@ -1,5 +1,5 @@
 title Court rank
-status processing
+status done
 depends server.progression.port-permit
 identity 00148 server.progression.court-rank
 term merit category = one of investment, adventure (discovery report), battle, Epic Sea Feud and Royal Fleet; each holds a hidden cumulative value
@@ -32,6 +32,7 @@ rule A rank never goes down when thresholds change; a captain above the recomput
 rule Apply rank effects at grant: vault at rank 3, Royal Fleet entry at rank 10, crest at rank 19, tariff waiver at rank 25 in ports where the nation holds at least 10% influence.
 rule On defection (server.progression.defection) keep the court rank, merit values and held promotions; grant an announced but unreceived rank at the new nation's capital, with the new nation's title.
 rule Sailing Era choice (2026-12-29, owner D59): The two weakest nations in the daily power ranking (00417) receive the minor nation reduction.
+rule Sailing Era choice (D106) | JP is the selected schedule. Take its lower documented bounds for battle levels 4 and 5 at 7000 and 10000, retaining the JP cap of five. EN 5000 to 6000 conflicts with JP at four, and EN confirms 10000 at five. D59 gives the two minor nations 6300 and 9000.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.general/nojoy/courtrank.txt / courtrank.id=2021, level,ottoman,royal_fleet_rank,fame
 data Resource artifacts.j.quests-court-rank/artifact.00148.server.progression.court-rank.rank-ladder.txt = 28 ranks with European, Ottoman and Royal Fleet titles, reputation by edition, vault frames and the Sailing Era threshold
@@ -44,11 +45,15 @@ data Title touching this = Veteran Admiral | artifacts.c.titles/artifact.00810.s
 data Title touching this = World Traverser | artifacts.c.titles/artifact.00810.shared.catalog.titles.world-traverser.txt
 data Title touching this = Legendary Tycoon | artifacts.c.titles/artifact.00810.shared.catalog.titles.legendary-tycoon.txt
 data Title touching this = Battle-scarred Hero | artifacts.c.titles/artifact.00810.shared.catalog.titles.battle-scarred-hero.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~CourtRank_|Name~Merit_|Name~CourtMerit|Name~CourtPromotion' passed 28/28
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
 ref [1] artifacts.c.characters/artifact.00306.shared.catalog.profession-skills.court-ranks.txt | Court ranks (Nojoy / courtrank) / courtrank.id=2021, level,ottoman,royal_fleet_rank,fame
 ref [2] resources.uwo-extracted/texts/english/quests-and-events.txt | English client text dt000005.bin block 4, rows 2007 to 2025
 ref [3] resources.fandom/pages/Ranks-and-Promotions.txt | EN wiki Ranks and Promotions, page.id 4776, revision 123585, sections Conditions for Promotion, Investments, Reporting Discoveries, Battle Achievements, Epic Sea Feud, Fame
 ref [4] resources.jp/wiki/Peerage.txt | JP wiki Peerage, snapshot 2026-11-26, sections Effects by Rank (#af78d2bd), Rank Advancement Conditions (#f9efa978), Conditions List (#s3ed683c), Titles List (#j60b9993), Title Limit (#eaf9df91), Specification Changes (#ef97c4bb)
 ref [5] resources.jp/wiki/Government.txt | JP wiki Government, snapshot 2026-11-26, section #we2c5b00
+test CourtRank_should_award_battle_level_four_when_points_reach_7000
+test CourtRank_should_award_battle_level_five_when_points_reach_10000
 test CourtRank_should_award_rank_when_service_and_fame_match
 test CourtRank_should_withhold_rank_when_fame_is_9999
 test CourtRank_should_show_national_title_when_ottoman_captain_is_promoted

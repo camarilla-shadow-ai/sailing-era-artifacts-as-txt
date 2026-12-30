@@ -1,0 +1,15 @@
+title Public galleries and home displays
+status done
+depends server.estate.mannequin-display
+identity 00899 server.estate.gallery-management
+rule List the Paris museum and inspect any gallery. Small rooms have 30 slots each, free for a week. Large gallery has 60 slots with bids from 100000 for up to 100 days. Charge twice the bid to remove early in week one up to 100 million, then reduce to zero at expiry. Keep expired or displaced exhibits for free collection by the owner only. Permit moves and replacements with a receipt. Show active trends and their contribution actions.
+rule Install ordinary ornaments up to the plan limit. Preview exhibition room replacement effects and remove lost effects on atomic exchange. Preserve an outfit on a compatible replacement mannequin.
+rule Sailing Era choice (D106) | Slots 1 to 900 are small, 901 to 960 large. First preferential large display per captain is free for seven days. Small retrieval costs 100000 after the first day. Large fee decreases linearly after seven days. Displace only when full. Use Basic and Lean mannequin models of the same equipment gender.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~GalleryDesk_|Name~Museum|Name~CulturalTrend|Name~Exhibition|Name~Mannequin|Name~Quarters' passed 50/50
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
+test GalleryDesk_should_release_the_slot_and_store_the_ornament_when_a_week_passes
+test GalleryDesk_should_charge_the_bid_and_early_fee_when_moving_a_large_exhibit
+test GalleryDesk_should_waive_one_bid_when_using_preferential_display
+test GalleryDesk_should_store_an_ordinary_ornament_when_the_plan_has_space
+test GalleryDesk_should_preview_and_clear_lost_effects_when_swapping_ornaments
+test GalleryDesk_should_preserve_clothing_when_changing_the_mannequin

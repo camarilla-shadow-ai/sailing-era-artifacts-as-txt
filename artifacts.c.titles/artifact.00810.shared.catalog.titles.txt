@@ -1,5 +1,5 @@
 title Title catalog: conditions and effects
-status processing
+status done
 depends none
 identity 00810 shared.catalog.titles
 term Title = a name a captain may select in character information; while selected it grants its effects to the holder and, for some titles, to nearby apprentices
@@ -54,6 +54,7 @@ rule Sailing Era choice (best shot): Ruler of the Sea is a status title held by 
 rule Sailing Era choice (best shot): The All-Knowing Voyager is earned when every discovery in the discovery catalog is reported, reading the nojoy requirement "The discovery, O'Clair" as "all discoveries clear" (provisional).
 rule Sailing Era choice (best shot): Fortune Maker is suspended like Legendary Tycoon when the deposit falls below 800 million.
 rule Sailing Era choice: Cranio Espada raises the item plunder chance by 50% against everything, NPC fleets and players alike, and keeps its UWO costs: NPC ambush chance +50% and no bank or market in the major cities and territories of nations hostile to the captain (decided by the project owner 2026-12-10).
+rule Sailing Era choice (D106) | Cranio uses the matching JP, KR and US gates, Filibuster with Battle 60, Battle fame 30000 and notoriety 10000 at Nassau. Activate on pirate islands. Apply the documented 50 percent increase to the ordinary chance, round down for an integer roll and cap at 100. Hostile means the existing Hostile relation band.
 data Title files = artifacts.c.titles/artifact.00810.shared.catalog.titles.resource-index.txt
 data JP rows placed outside this catalog (2026-12-10) = Keeper of Time is the Adept of Ages family row (added to the 24 Adept of Ages files) | 10 pirate and bounty hunter rows: artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.jp-wiki.txt | 34 nickname unlock rows: artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.jp-wiki-titles.txt
 data Equip and switch titles = artifacts.c.titles/artifact.00248.server.progression.equip-title.txt
@@ -66,6 +67,8 @@ data Build script = ../sailing-era-artifacts-as-txt.archieves/resources.tools/tr
 data Effect kinds = production 7 | apprentices 13 | haggling 2 | discovery 2 | NPC critical 2 | supplies 1 | company 1 | guild offers 4 | shipwreck 1 | alchemy 2 | barmaid 1 | ruins 3 | Labyrinth 2 | trend 1 | culture 1 | Ganador 2 | era 24 | mayor 4 | gold nugget 1 | railway 1 | pet 1 | pursuit 7 | trade license 3 | NPC plunder 1 | exclusive equipment 15
 data Condition kinds = skill rank 10 | level and fame 7 | notoriety 3 | deposit 2 | Battle Campaign 2 | Academy 4 | company rank 1 | shipwrecks 1 | ruin points and floors 4 | Labyrinth ranking 1 | culture 1 | theses 1 | historical events 3 | chrono quest 24 | memorial album 3 | Ganador wins 2 | mayor 4 | gold ranking 1 | railway ranking 1 | trade license 3 | pursuit recipe 7
 data Ivyro US title ID = client ID + 88880500, for client IDs 1 to 90
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~TitleEffect_|Name~MeisterApprentice_|Name~HiddenAmbush_|Name~NotorietyTitle_|Name~ProductionChance_|Name~cranio|Name~RegionalFleet_' passed 45/45
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
 ref [1] artifacts.c.titles/artifact.00810.shared.catalog.titles.english-client.txt | US client title table, records 0 to 91
 ref [2] resources.jp/wiki/Appellation.txt | JP wiki Appellation, snapshot 2026-11-26, section Title Type and the tables under it
 ref [3] resources.ivyro/text/uwodbmirror.ivyro.net.eg.main.php.id=88880581.txt | Ivyro US Legendary Tycoon, capture 2022-12-24, Required Conditions, Effect, comment 2019-12-05 (CABlakeC)
@@ -79,6 +82,8 @@ ref [10] resources.jp/wiki/Quest__ChronoQuest.txt | JP wiki Quest/ChronoQuest, s
 ref [11] resources.jp/wiki/Meister.txt | JP wiki Meister, snapshot 2026-11-26, sections Master System, Master Benefits, Apprentice Benefits, Notes
 ref [12] resources.jp/wiki/Ganador__List.txt | JP wiki Ganador/List, snapshot 2026-11-26, line 112 requirement
 ref [13] artifacts.c.skills/artifact.00701.server.progression.skill-rank-cap.txt | skill maximum rank fact, Linguistics 10
+test TitleCondition_should_grant_cranio_once_when_qualified_filibuster_selects_in_nassau
+test TitleEffect_should_block_commerce_when_cranio_holder_visits_hostile_territory
 test TitleCatalog_should_list_91_titles_when_us_client_table_is_loaded
 test TitleEffect_should_raise_haggle_cap_to_30_percent_when_legendary_tycoon_is_selected
 test TitleEffect_should_suspend_legendary_tycoon_when_deposit_falls_below_800_million

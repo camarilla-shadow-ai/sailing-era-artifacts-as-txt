@@ -1,0 +1,15 @@
+title Voyager merit at the guild
+status done
+depends none
+identity 00921 server.progression.voyager-merit
+rule Show Voyager Services at a local guild master (00820 lines 37 and 123). List remaining points, prices and available prizes.
+rule Exchange 150 Voyager Points for one Sha-chuan, Higaki-Kaisen or Wide Ship ornament (00307 GVDB rows 4068, 4072, 4073). Keep the Skill Training Request replacement on the shipwreck route per 00702.
+rule Require the current offer, inventory room and sufficient merit. Record each claim and its inventory grant with the same command receipt. A repeated request returns the original result.
+rule Sailing Era choice (D106) | Earn one point per distinct reported discovery, the permanent Voyager achievement measure from 00810. Each model is available once per captain, decorative in quarters, no resale or museum bonus.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~VoyagerMerit_|Name~GuildAssociation_|Name~Ornament|Name~Exhibition' passed 32/32
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
+test VoyagerMerit_should_list_three_ship_ornaments_when_at_a_guild_master
+test VoyagerMerit_should_refuse_at_149_when_one_report_is_duplicated
+test VoyagerMerit_should_grant_one_displayable_ship_when_redemption_is_replayed
+test VoyagerMerit_should_keep_balance_when_inventory_is_full
+test VoyagerMerit_should_refuse_when_guild_master_is_absent

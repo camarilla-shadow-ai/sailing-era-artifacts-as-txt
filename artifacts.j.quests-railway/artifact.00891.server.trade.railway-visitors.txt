@@ -1,5 +1,5 @@
 title Railway town visitors
-status undone
+status done
 depends server.quest.railway-events, server.trade.railway-benefits
 identity 00891 server.trade.railway-visitors
 fact A Traveling Merchant or a Millionaire sells one Mysterious Bonanza Box for 1 million, one consumable and one piece of clothing. The goods depend on the town. [1][2]
@@ -13,6 +13,8 @@ rule Open one box for one listed prize, with free inventory space, once for each
 rule Sailing Era choice (D106): the Millionaire pays 1.5 times our normal resale price, never more than the cheapest shop price of the item. So no item can be bought and sold in a circle.
 rule Sailing Era choice (D106): each captain may buy three of each ware in one visit. Prizes of a box have equal chances.
 rule Hide a ware or a prize until its name matches one real record. List the hidden names in the task result.
+rule Limit resale in all shops to the lowest offer including railway visitors.
+rule Sailing Era choice (D106): use the ordinary large nugget weight range for the Miner.
 data Merchant San Francisco = Bonanza Box 1580000 at 1000000 | Hanseatic League Seal 1500048 at 5000 | Police Officer Uniform Cap at 100000
 data Millionaire Omaha = Bonanza Box 1580011 at 1000000 | Steel Cannonballs 1500006 at 5000 | Work Cap at 140000
 data Merchant Omaha = Bonanza Box 1580007 at 1000000 | Loud Bomb 1500076 at 500 | Western Gloves at 100000
@@ -22,6 +24,8 @@ data Millionaire Sacramento = Bonanza Box 1580012 at 1000000 | La Pucelle's Bann
 data Merchant Sacramento = Bonanza Box 1580008 at 1000000 | Miser's Chains 1500106 at 3000 | Police Uniform at 240000
 data Millionaire San Francisco = Bonanza Box 1580009 at 1000000 | Analeptic 1500482 at 10000 | Work Vest at 240000
 data Box contents = the Mysterious Discovery table of source 2, with the box records of 00693
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'FullyQualifiedName~RailPassageTests|Name~RecipeBook_|Name~ProductionBook_|Name~Buyback|Name~ItemShop_' passed 84/84
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
 ref [1] resources.jp/wiki/TranscontinentalRailroad__table.txt | JP GVO wiki (snapshot 2026-11-26) TranscontinentalRailroad/table, schedule with wares and prices
 ref [2] resources.jp/wiki/TranscontinentalRailroad.txt | JP GVO wiki (snapshot 2026-11-26) TranscontinentalRailroad, #npc, #Secret and #traveller
 test RailwayVisitor_should_sell_the_box_of_the_town_when_the_calendar_day_matches
@@ -31,5 +35,7 @@ test RailwayVisitor_should_allow_one_more_investment_when_the_executive_is_in_to
 test RailwayVisitor_should_never_pay_more_than_the_shop_price_when_the_millionaire_buys
 test RailwayVisitor_should_keep_the_box_when_the_inventory_is_full
 test RailwayVisitor_should_give_one_prize_when_the_open_request_repeats
+test RailwayVisitor_should_teach_the_local_recipe_when_the_grand_festival_opens
+test RailwayVisitor_should_limit_resale_when_a_local_shop_lists_the_same_good_for_more
 open Which colour variant of the uniform, cap and miner clothes did each visitor sell?
 open Which prize chances did the boxes have?

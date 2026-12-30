@@ -20,6 +20,7 @@ rule Keep a quantity the editions disagree on visible in a Conflict line. Do not
 rule A Korean-only or Japanese-only recipe keeps its translated name marked provisional. The native ID decides identity, not the name.
 rule A recipe with an unknown product, an unrecorded quantity or no recorded source stays visible for research and is not playable.
 rule Sailing Era choice (owner 2026-12-29, D71 and D90): A reviewed factory recipe opens at 50000 development points of the current port in the current world. Check the settled port value when offering and executing. Personal investor bonuses and pending funds do not count. Keep the ordinary station, review, skill and cost checks. This threshold is a Sailing Era value.
+rule Sailing Era choice (D106) | Bind the Factory Canning Machine to John Kay (town-people, Manchester Factory), at the factory counter on Manchester town map two scene units east of entry with interaction radius two under 2730. Use the current port’s D90 threshold. This is a station-only exception for Canning Curry & Rice. Nojoy 1020127 and Japanese group 6 row 1 both give one can. Retain industrial review on the ordinary book.
 data Skill = Storage | artifacts.c.skills/artifact.00694.shared.catalog.skills.storage.txt
 data Recipes = 199 files | 50 need a second skill | 66 Korean-only | 40 with an edition conflict | 18 with an unnamed or unlinked product | 6 without a recorded source
 data Resource index = artifacts.i.craft.storage/artifact.00792.shared.craft.storage.resource-index.txt
@@ -27,9 +28,12 @@ data Recipe file = data Resource, data Parent, then the Recipe block (Name, Prim
 data Execution contract = artifacts.i.craft/artifact.00149.server.production.execute-recipe.txt
 data Recipe catalog contract = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Source contract = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
+data Prior test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~StorageRecipe_|Name~StorageCatalog_|Name~SceneInteraction_|Name~ProductionBook_|Name~RecipeBook_|Name~ExecuteRecipe_' passed 66/66
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
 ref [1] artifacts.i.craft.storage/artifact.00792.shared.craft.storage.canning-curry-rice.txt | Recipe block, Canning Curry & Rice
 ref [2] resources.fandom/pages/Factory-Canning-Machine.txt | page Factory Canning Machine, revision 100765, recipe1
+test StorageRecipe_should_open_a_canning_session_when_near_john_kay_in_developed_manchester
 test StorageRecipe_should_reject_canned_curry_when_management_is_3_and_storage_is_6
 test StorageRecipe_should_allow_canned_curry_when_management_is_4_and_storage_is_6
 test StorageRecipe_should_preserve_materials_when_curry_and_rice_is_104

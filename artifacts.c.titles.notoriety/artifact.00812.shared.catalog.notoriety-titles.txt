@@ -1,5 +1,5 @@
 title Pirate and bounty hunter titles: ranks, effects and nicknames
-status processing
+status done
 depends server.progression.equip-title, server.progression.notoriety
 identity 00812 shared.catalog.notoriety-titles
 term Notoriety title = one of 10 titles in the separate client table pirate_title (IDs 201 to 210); 5 for pirates, 5 for bounty hunters
@@ -31,11 +31,14 @@ rule Sailing Era choice: the plunder count is kept for good; a title that cannot
 rule Sailing Era choice: Invador and Pacifista raise the plunder chance by 15%, 30% and 45% of the base chance at rank 1, 2 and 3, one step above Prize Captain (40%) and below Cranio Espada (50%); both sides get the same numbers because their texts are the same.
 rule Sailing Era choice: Invador and Pacifista work against everything, NPC fleets and players alike (decided by the project owner 2026-12-10; the sources say only "pirates"); a lawful raider who never wants pirate status uses Prize Captain instead (00814).
 rule Sailing Era choice (2026-12-29, owner D62): Red takes precedence when a captain is both pirate and bounty hunter.
+rule Sailing Era choice (D106) | Per rank, Toradore and Exilio give 5% drive and cost 5% turn. Plunderore and Campeon prevent retreat for 5 seconds. Suppressore and Sancion give 5 percentage points of additional leak chance on a failed normal or double shot secondary roll. Use the same 5 step as Meister and 10 points per rank on Duellist and Almirante PvP score gain, with extra loss of one point per rank per sea day while selected. Use the explicit PvP scope for the score pair. Match other effects to the named opponent.
 data Title records = artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.english-client.txt
 data JP wiki rows = artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.jp-wiki.txt
 data Nickname word codes = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-prefix.txt | artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-suffix.txt
 data Rank to nickname records = pirate group 04 records 1 to 45 | bounty hunter group 05 records 46 to 90 | i = record - first record of the group; title = i div 9 (0 Toradore or Exilio ... 4 Suppressore or Sancion), rank = (i div 3) mod 3 + 1
 data Linked owners = artifacts.c.characters/artifact.00367.server.progression.notoriety.txt | artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.txt | artifacts.c.titles/artifact.00810.shared.catalog.titles.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Notoriety|Name~Bounty|Name~NavalVolley|Name~HostileAction|Name~Pursuit|Name~BattleRing|Name~Plunder' passed 177/177
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
 ref [1] artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.english-client.txt | US client pirate_title table (text/4), records 201 to 210
 ref [2] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.chp=71.id=172.txt | Ivyro US Wanted/Bounty Hunter list, capture 2026-03-02, ids 88885201 to 88885210
 ref [3] resources.jp/wiki/Appellation.txt | JP wiki Appellation, snapshot 2026-11-26, sections Pirate, Bounty Hunter, Pirate Title, Bounty Hunter Title
@@ -44,6 +47,10 @@ ref [5] resources.jp/wiki/Status.txt | JP wiki Status, snapshot 2026-11-26, Pira
 ref [6] artifacts.c.titles/artifact.00810.shared.catalog.titles.english-client.txt | US client title table, records 11 and 26
 ref [7] artifacts.c.titles/artifact.00810.shared.catalog.titles.nojoy.txt | Korean nojoy title table, records 62015, 62016, 62020, 62021, 104925 to 104935, 1972566
 ref [8] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.id=85000024.txt | Ivyro US title list, capture 2026-03-02, comments 2012-06-17 and 2014-03-19
+test NotorietyTitles_should_trade_turn_for_speed_when_pursuit_opponent_qualifies
+test NotorietyTitles_should_hold_opponent_inside_ring_when_escape_lock_is_active
+test NotorietyTitles_should_increase_leak_chance_when_water_title_matches
+test NotorietyTitles_should_raise_pvp_score_and_decay_when_score_title_is_selected
 test NotorietyTitles_should_list_5_pirate_and_5_bounty_hunter_titles_when_table_is_loaded
 test NotorietyTitles_should_refuse_pirate_title_when_captain_is_not_a_pirate
 test NotorietyTitles_should_stay_unranked_when_notoriety_is_999

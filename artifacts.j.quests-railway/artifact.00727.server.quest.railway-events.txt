@@ -1,5 +1,5 @@
 title Railway event days and railway quests
-status undone
+status done
 depends server.competition.sea-feud, server.trade.railway-investment
 identity 00727 server.quest.railway-events
 term Railway event = a four-day North American railway event: Gold Vein Discovery, Railways Festival or Grand Festival
@@ -37,12 +37,16 @@ rule Sailing Era choice: the user's "Boston railway quest to buy EA goods" is se
 rule Run the 24-day order of the data line Cycle. The end of the Grand Festival starts the next cycle.
 rule A cancelled Gold Vein Discovery or Railways Festival takes one blank day. A Grand Festival that would start in a sea feud starts the day after the feud ends.
 rule Sailing Era choice (D106): the Sailing Era Master runs this calendar as one more program. It is a world event, not a quest, so it does not wait for D25.
+rule Sailing Era choice (D106): Begin with the first Grand Festival at world activation in UTC. Use day 7 in even cycles and day 16 in every third odd cycle for emergency assistance. Leave other cycles uninterrupted. A previous emergency cancels only Railways Festival, the confirmed case.
+rule Sailing Era choice (D106): Use the 55000 crossing price as the free train fare during Railways Festival. Offer 10 Southern Goods at 55000 base each under normal market limits and rates.
 data Event calendar = Railway event (4 days) | Southern Goods Arrival (1 day) | Emergency Capital Increase Assistance (at most 1 per cycle) | NPC days
 data Railway cities = Boston | Omaha | Sacramento | San Francisco
 data Excluded Nanban goods = Soft Rush | Orange Daylily | Korean Cactus | Luo Han Guo
 data Grand Festival recipes = Boston Native NA Headpiece Sewing Book | Omaha Native NA Shoe Making Book | Sacramento NA Traveler's Tool Making Book | San Francisco NA Work Clothes Sewing Book
 data Nanban benefit = Increase Tradable Nanban Goods: 5% per level, 10 levels, Lakeshore main and North River sub 1
 data Cycle = 1-4 Grand Festival | 5 Merchant San Francisco | 6 blank | 7 Millionaire Omaha or capital increase | 8 Merchant Omaha | 9-12 Gold Vein Discovery | 13 Executive Omaha | 14 Millionaire Boston | 15 Southern Goods Arrival | 16 Merchant Boston and Executive Sacramento or capital increase | 17-20 Railways Festival | 21 Millionaire Sacramento | 22 blank | 23 Merchant Sacramento and Miner Boston | 24 Millionaire San Francisco
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'FullyQualifiedName~RailPassageTests|Name~Railway|Name~SouthernGoods|Name~GrandFestival|Name~Master_|Name~GoldRush_|Name~MarketStock_|Name~Nanban' passed 167/167
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
 ref [1] resources.jp/wiki/TranscontinentalRailroad.txt | JP wiki TranscontinentalRailroad, snapshot 2026-11-26, sections #npc, #Secret, #event, #event1day, #event4days, #traveller
 ref [2] resources.fandom/pages/Railway-Events.txt | EN wiki Railway Events revision 120374, 2024 calendar and schedule notes
 ref [3] resources.fandom/pages/American-Transcontinental-Railway.txt | EN wiki revision 113502, company table rows North River Railway, Lakeshore Railway

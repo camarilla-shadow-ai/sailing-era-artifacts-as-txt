@@ -4,6 +4,7 @@ depends server.crew.hire-aide, server.trade.settle-cargo
 identity 00344 server.social.aide-bazaar
 fact An aide can act as a bazaar vendor. [1]
 fact Reserve aides need Trust 50. Sales proceeds are payable at any bank or the aide, returns only in the original town. Modes last 48 or 60 hours and resuming keeps conditions and closing time. [2]
+rule Require Trust 50 or higher to open a stall (D111). Refuse invalid stock first.
 rule Assign an available aide to a stall with escrowed sale lots. Process purchases against the current lot balance even while the owner is away. Closing the stall releases the aide and returns unsold goods plus any remaining sale proceeds once.
 rule Sailing Era choice (D106): Reserve an idle resident aide with one whole cargo lot per stall at the opening port. Allow partial sales there with no company commission. Use the ordinary 48-hour mode. Preserve the original closing time and price through a pause.
 rule Refuse non-tradable goods before assigning the aide. Use company shop checks on offers, quotes and purchase without blocking returns.
@@ -15,9 +16,11 @@ data Test result = 2026-12-29 ./command.e.tests.endtoend.run.sh --no-terminal --
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3871/3871 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 97/97
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --no-build --filter 'Name~CamelPoints_|Name~Caravan|Name~RescueBenefit_|Name~ExpeditionDispatch_|Name~EasternExchange_|Name~BcMatch_|Name~CompanyLiner_|Name~AideBazaar_|Name~Company_|Name~Strongbox_|Name~AccountStorage_|Name~SkillNotes_|Name~OrnamentCommission_|Name~Colony' passed 239/239
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --output Detailed --filter 'Name~AideBazaar_|Name~DedicatedHost_should_stay_up_and_log_failure|Name~PeerConnection_' passed 12/12
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
 ref [1] artifacts.c.aides/artifact.00116.server.crew.hire-aide.adjutant.japanese-wiki.txt | Japanese wiki / Adjutant / page.title=Adjutant, #bazaar
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | English record 6388–6397 and resources.uwo-decompiled/c/00645be0.c lines 188–200
 test AideBazaar_should_settle_sale_when_owner_is_absent
 test AideBazaar_should_return_unsold_stock_when_stall_closes
 test AideBazaar_should_leave_the_aide_free_when_non_tradable_stock_is_offered
-open Should the two existing AideBazaar tests using zero Trust change to require Trust 50?
+test AideBazaar_should_require_trust_50_when_aide_has_49

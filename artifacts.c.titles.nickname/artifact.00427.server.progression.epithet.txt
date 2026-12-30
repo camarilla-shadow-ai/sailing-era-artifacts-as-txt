@@ -1,5 +1,5 @@
 title Epithet: nickname words and how they unlock
-status undone
+status done
 depends server.progression.equip-title
 identity 00427 server.progression.epithet
 term Nickname = a two-part name shown with the captain: one first word (title_prefix) and one second word (title_suffix)
@@ -21,6 +21,8 @@ rule The chosen nickname is saved with the captain and shown in character inform
 rule Sailing Era choice: Nickname Issuing Documents are earned in play (quest or event reward), never sold.
 rule Sailing Era choice: we write our own nickname words; the client words stay as evidence and as the count of words per group.
 rule Sailing Era choice (best shot): code 0800000800 (Bewitching / The Magician) unlocks with every discovery of the mystery and legend category, and code 0800001000 (Omniscient / Philosopher) when every other group 08 category is complete.
+rule Refuse group 07 word selection with QuestRequired while the Seven Wonders chapters are closed under D25.
+rule Sailing Era choice (D106) | Use 271 original first and second word pairs in nickname-words.tsv. Keep all 82 US deed keys including provisional JP matches. Use recorded astronomical distinctions or Stargazer for 0601000000. Timed title combinations expire with the award. Keep absent event documents and quest chapter groups unavailable. Match existing category synonyms and require a nonempty catalog for every completion.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data First words = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-prefix.txt
 data Second words = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-suffix.txt
@@ -28,12 +30,16 @@ data Unlock groups = artifacts.c.titles.nickname/artifact.00427.server.progressi
 data JP source notes = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.nickname-source-notes.txt
 data JP wiki unlock rows = artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.jp-wiki-titles.txt
 data Linked owners = artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.txt | artifacts.c.titles/artifact.00810.shared.catalog.titles.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Epithet_|Name~NotorietyTitle|Name~Title_|Name~TitleAward|Name~EquipTitle|Name~Advancement_' passed 52/52
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
 ref [1] artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-prefix.txt | US client title_prefix (text/4), records 1 to 271, code field
 ref [2] artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.title-suffix.txt | US client title_suffix (text/4), records 1 to 271, code field
 ref [3] artifacts.c.titles.nickname/artifact.00427.server.progression.epithet.nickname-groups.txt | codes decoded from [1] and [2], matched to JP rows by shared words
 ref [4] artifacts.c.titles.notoriety/artifact.00812.shared.catalog.notoriety-titles.txt | rank to nickname records
 ref [5] resources.jp/wiki/Nickname.txt | JP wiki Nickname, snapshot 2026-11-26, all sections
 ref [6] resources.jp/wiki/Appellation.txt | JP wiki Appellation, snapshot 2026-11-26, section Nickname
+test Epithet_should_require_a_quest_when_a_chapter_word_is_requested
+test Epithet_should_retain_a_tournament_win_when_the_event_has_ended
 test Epithet_should_offer_epithet_when_celestial_distinction_is_earned
 test Epithet_should_clear_timed_combination_when_title_expires
 test Epithet_should_list_271_first_and_271_second_words_when_tables_are_loaded

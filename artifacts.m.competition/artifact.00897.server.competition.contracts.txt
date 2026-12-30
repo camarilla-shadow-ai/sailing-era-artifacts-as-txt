@@ -1,0 +1,17 @@
+title Arena contracts and competition exchanges
+status done
+depends none
+identity 00897 server.competition.contracts
+rule At the Rome Coliseum list available opponents, Entrance 1, crowd and a captain's preparation. Propose, discard or fight. Fleet members can accept a leader's shared proposal in the same entrance and fight their own encounter. An aide must be free and aboard at preparation and combat.
+rule Count the first cleared objective once for Roman coins, including a special victory under the time limit. Exchange saved coins for reviewed Rome awards. At headquarters spend only earned unspent Ganador coins. Transport returns to the original town after five seconds.
+rule Allow the inviter to withdraw a pending deck only. Apply documented positional card effects once on reveal. Keep finished rounds intact.
+rule Sailing Era choice (D106) | Use one score block of 80 per victory and one bonus for a special win in 60 seconds. Use the catalog coin cap. Give fleet or aide support one attack point. Use fleet size 5 for crowd. Sell Navy Dispatch Request for 10 Ganador coins using Rome's cheapest award as a floor. Strengthen by doubling and weaken by halving down.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~CompetitionDesk_|Name~Coliseum|Name~Debate|Name~Ganador|Name~UrgentOperation_' passed 118/118
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
+test CompetitionDesk_should_credit_rome_and_trade_once_when_a_special_contract_succeeds
+test CompetitionDesk_should_share_a_proposal_when_the_fleet_is_at_the_same_entrance
+test CompetitionDesk_should_refuse_a_busy_aide_when_preparing_joint_combat
+test CompetitionDesk_should_debit_only_earned_coins_when_repeating_an_exchange
+test CompetitionDesk_should_hold_the_return_for_five_seconds_when_boarding
+test CompetitionDesk_should_withdraw_only_a_pending_invitation_when_the_sender_cancels
+test CompetitionDesk_should_apply_positional_effects_when_both_hands_are_revealed

@@ -1,0 +1,26 @@
+title NPC captains keep port development going
+status undone
+depends server.trade.port-investment
+identity 00920 server.trade.port-supply
+fact A player calculator shows that the ducats needed for one development point grow with the development of the port: 5 x development + 10,000. [1]
+rule Decision D114 (owner 2026-12-30): development gets slower as a port grows, but NPC captains who keep arriving hold it at full speed. It slows down when they are stuck, something bad happens to them or pirates sink them.
+rule Development never decreases. Late captains change only the speed.
+rule Every captain with a route and without an employer serves the ports of that route. Docking there records the visit once.
+rule Sailing Era choice (D106): a captain is late for a port after twice the usual time between two visits there, and at least 24 hours. Count only time while the world runs. Two recorded visits are needed before a captain can be late.
+rule Sailing Era choice (D106): a captain whose ship is lost is late for every port of the route until the next visit to that port.
+rule Sailing Era choice (D106): the late share is late captains divided by all captains who serve the port. One development point costs 1,000 x (1 + late share x development / 2,000) ducats, rounded up. This is the shape of the calculator on our base price.
+rule A port without serving captains, and every port while NPC captains are switched off, keeps 1,000 ducats for each point.
+rule The hourly settlement uses the late share of that hour. The limit of 100,000,000 ducats, the carry and the cap of 100,000 points stay. A price increase never destroys pooled ducats.
+rule Keep the 24 hours, the factor 2 and the 2,000 points in settings. Give the port window the late share, the current price of a point and the names of the late captains.
+data Example = development 2,000, all captains late: 2,000 ducats for each point | half of them late: 1,500 | none late: 1,000
+ref [1] resources.trade/uworailway.vercel.app.txt | English server player calculator, read 2026-12-30
+test PortSupply_should_cost_1000_per_point_when_every_captain_arrives_on_time
+test PortSupply_should_cost_2000_per_point_when_all_captains_are_late_at_2000_development
+test PortSupply_should_cost_1500_per_point_when_half_of_the_captains_are_late_at_2000_development
+test PortSupply_should_slow_down_when_pirates_sink_the_only_captain
+test PortSupply_should_return_to_full_speed_when_the_late_captain_docks
+test PortSupply_should_keep_development_when_all_captains_are_late
+test PortSupply_should_keep_full_speed_when_no_captain_serves_the_port
+test PortSupply_should_not_count_time_when_the_server_was_down
+test PortSupply_should_carry_pooled_ducats_when_the_price_rises
+test PortSupply_should_record_one_visit_when_the_docking_request_repeats

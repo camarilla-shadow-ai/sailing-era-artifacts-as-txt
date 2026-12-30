@@ -6,7 +6,11 @@ rule One server can connect to another as a server peer. Accept the connection o
 rule On a status request, return the receiving session's connected player count to the admitted peer.
 rule Reject player commands from peer connections. Each server retains authority over its own session.
 rule Bound the startup peer status request with a short timeout. If it fails or admission is refused, log the failure and keep the local host available.
+data Startup measurement = 2026-12-30 dotnet-trace on both peer status cases measured DiscoverHubMethods at 1514 and 1524 ms with custom awaitables and 16 and 7 ms with the standard Task path. The peer limit remains three seconds.
 data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 1833/1833 | ./command.e.tests.endtoend.run.sh --no-terminal passed 46/46
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --output Detailed --filter 'Name~AideBazaar_|Name~DedicatedHost_should_stay_up_and_log_failure|Name~PeerConnection_' passed 12/12
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --output Detailed --filter 'Name~DedicatedHost_should_stay_up_and_log_failure|Name~PeerConnection_|Name~Handshake_|Name~WireProtocol_|Name~DedicatedHost_|Name~GameConnection_|Name~Hub_|Name~InventoryWire_|Name~ChangePassword_|Name~Login_|Name~CharacterWire_' passed 46/46
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
 test PeerConnection_should_return_player_count_when_admitted_peer_requests_status
 test PeerConnection_should_refuse_admission_when_peer_is_unauthenticated
 test PeerConnection_should_refuse_admission_when_peer_is_unauthorized

@@ -1,0 +1,15 @@
+title Captain milestones and Labyrinth standings
+status done
+depends none
+identity 00922 server.progression.captain-milestones
+rule Captain's Milestones (00820 command 292, M6419) shows counted kilometres, every earned stage and its actual gameplay bonuses, and the next distance target from 00811. No account age or paid benefits.
+rule Labyrinth Rankings (00820 command 365, M8575) compares completed sections in the current world. Count the current sector only after clearing its exit. Do not count an entered floor, ordinary dungeon, or practice as a cleared sector. Show one best run per leader.
+rule Seeker of the Unknown is current only for the leading three captains in their home world. Refresh the existing status title when rank changes (00810).
+rule Sailing Era choice (D106) | Use M8575 sections for the dedicated ranking and retain the existing investigation floor view. Break ties by lower elapsed seconds then leader ID like the investigation desk. Use the KR 1 to 3 range for the JP placement condition.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~CaptainMilestones_|Name~LabyrinthRanking_|Name~StageTitles_|Name~TitleStatus_|Name~Investigation' passed 29/29
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
+test CaptainMilestones_should_show_next_distance_and_earned_bonuses_when_first_stage_is_reached
+test CaptainMilestones_should_have_no_next_stage_when_final_rank_is_earned
+test LabyrinthRanking_should_count_cleared_sections_when_floor_and_sector_differ
+test LabyrinthRanking_should_keep_fastest_best_run_when_leader_repeats_in_one_world
+test LabyrinthRanking_should_suspend_seeker_when_leader_drops_to_fourth

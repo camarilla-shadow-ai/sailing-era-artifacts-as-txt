@@ -1,0 +1,15 @@
+title Trial missions and school lecture history
+status done
+depends none
+identity 00902 server.academy.practice
+rule Use training_experience 1 Shipwrecks, 2 Ganadors, 3 Coliseum, 4 Custom Shipbuilding. Show the next action and saved trial state. Never run live commands or write to captain property, money, abilities or progress. Cancel or complete without a reward. Retry by request ID.
+rule At Sagres keep a separate register, enrollment and lecture attendance by subject. Allow review, show no current special lecture (M9113). Refuse training quests with QuestRequired (D25).
+rule Sailing Era choice (D106) | One trial at once at a dock. Salvage then investigate, aim then fire, guard then strike, build then improve. The four introductory lectures use these topics. No entry charge, rewards or real materials.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Practice_|Name~University|Name~Shipwreck|Name~Ganador|Name~Coliseum|Name~CustomShip' passed 119/119
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
+test Practice_should_keep_all_real_assets_and_progress_when_completing_each_trial
+test Practice_should_discard_only_practice_state_when_cancelling_each_trial
+test Practice_should_restore_the_next_step_when_reopening_and_retrying
+test Practice_should_refuse_to_replace_a_trial_when_another_is_active
+test Practice_should_record_attendance_separately_when_reviewing_a_lecture
+test Practice_should_refuse_training_quests_when_visiting_the_school

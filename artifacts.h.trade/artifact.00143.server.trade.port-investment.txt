@@ -52,6 +52,7 @@ rule Sailing Era choice: a range gate in the sources (for example I-120-150K) us
 rule At Kaffa and Trebizond grant Patriot Award 1500263 every 200,000 ducats. Allow the home clerk exchange of 200 awards for one Original Ship Permit 1500264 under 00338. Replaying either request preserves the original result.
 rule Sailing Era choice (owner 2026-12-29, D91): Credit an NPC or aide fleet contribution once by its event ID, recording source kind, source ID, port state and supplied ducats. Settle previous hours before adding to the same world and port pool as captain deposits.
 rule Sailing Era choice: Development contributions give no captain personal shares, rank, fame, training, reward or unlock and add no national influence. Use the same carry, hourly limit and development cap.
+rule Sailing Era choice (D106) | D100 keeps the automatic NpcPortTurn investment at the profitable sale port, under the existing profit share and affordability limits. In addition a captain docked at an eligible port may lead a local hired NPC or an available shipboard aide commanding a ship to develop it. The employer funds one base share (3000) per order. Record the source and receipt in the shared pool only. No free automatic grants.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Town__Lisbon.txt / page.title=Town/Lisbon, #q3693fda
 data Evidence 3 = resources.fandom/pages/Special-Shipbuilding.txt / page.title=Special Shipbuilding, revision 120468
@@ -67,7 +68,9 @@ data Title touching this = Minister of History | artifacts.c.titles/artifact.008
 data Title touching this = Railway King | artifacts.c.titles/artifact.00810.shared.catalog.titles.railway-king.txt
 data Title touching this = Sea Passage Pioneer | artifacts.c.titles/artifact.00810.shared.catalog.titles.sea-passage-pioneer.txt
 data Title touching this = Sound Inventor | artifacts.c.titles/artifact.00810.shared.catalog.titles.sound-inventor.txt
-data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
+data Prior test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~PortInvestment_|Name~NpcTrade_' passed 57/57
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
 ref [1] artifacts.b.world/artifact.00018.shared.world.port-position.town-lisbon-source-notes.txt | Japanese wiki / Town/Lisbon / page.title=Town/Lisbon, #q3693fda
 ref [2] https://www.gamecity.ne.jp/dol/sup_app/faqview?aid=611&c=a | Official FAQ 267, effects of town investment
 ref [3] artifacts.h.trade/artifact.00143.server.trade.port-investment.special-shipbuilding-source-notes.txt | English wiki / Special Shipbuilding / page.title=Special Shipbuilding, revision 120468
@@ -79,6 +82,10 @@ ref [8] resources.klankamakazee/market.prices-by-port.txt | klankamakazee uwo_pr
 ref [9] resources.googledrive/ports-and-services-hosehead/sheet.02.full.txt | Hosehead's UWO Port Guide, tab 2 Full, Market Keeper rows 11 to 353, TS cells with I- and D- gates; tab 3 Notes row 15 explains them
 ref [10] resources.walkerpedia/sheet.69.non-euro-ports.txt | WalkerPedia tab 69 Non-Euro Ports, rows 2 to 92, columns C Development, D TOP5 millions invested, E control formula
 ref [11] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.london.txt | block US prices (English edition), row US buy Iron; same block in the genoa and kaffa companions (Velvet, Milk, Iron Ore)
+test PortInvestment_should_use_the_captain_id_when_the_leader_selects_a_hired_captain
+test PortInvestment_should_fund_one_base_share_when_leading_an_aide_fleet
+test PortInvestment_should_credit_the_hired_npc_when_directed_in_the_same_port
+test PortInvestment_should_refuse_when_an_unhired_npc_is_directed
 test PortInvestment_should_grant_lisbon_book_when_total_reaches_one_million
 test PortInvestment_should_preserve_other_cities_when_investing_in_lisbon
 test PortInvestment_should_reject_amount_when_wallet_is_short
@@ -142,4 +149,3 @@ open What is the Hosehead I- ladder (60K to 720K): fixed steps in the game's inv
 open Which development gate is right where Hosehead and klankamakazee disagree (12 of 20 pairs, for example Kaffa Iron Ore 18000 or 60000)?
 open What do the WalkerPedia 69 item prefixes mean (6-diamond, c-lumber, cc-lumber, 1c-silver, 1v-silver*)?
 open Does a captain keep a personal unlock when city development falls, and can development fall in the US edition?
-open Which NPCs invest and where, how can a player lead them and how many ducats does an aide fleet add?

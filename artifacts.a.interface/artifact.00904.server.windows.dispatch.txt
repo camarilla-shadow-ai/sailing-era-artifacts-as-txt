@@ -1,0 +1,14 @@
+title Original command dispatch and exclusions
+status done
+depends none
+identity 00904 server.windows.dispatch
+rule Preserve US and JP native command identities. Resolve duplicate labels by native ID, supplier and target. Never treat unknown services as enabled. Keep client-only navigation on screen. Poker and dice are deferred to the owner.
+rule Return QuestRequired for D25, EraExcluded for industrial or steam content, ServiceRetired for obsolete paid and placeholder actions. Retain the more specific FSOrderRequired.
+rule Maintain resources.domain/command-coverage.tsv for all 489 IDs, owner, hub family and partial scope. JP-only content keeps edition and native ID under 00028 and grants no entitlement.
+rule Sailing Era choice (D106) | Use the shared icon and place plus the corresponding service. 266 and 267 use ordinary market, 191 tavern, 375 house menu, 322 historical return, 471 national return. Route separate gift sources through 00903. Keep unsupported dispatch closed.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~CommandDispatch_|Name~CommandWindow|Name~SceneInteraction|Name~TownCatalog|Name~ActivityGuide' passed 13/13
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
+test CommandDispatch_should_use_the_supplier_when_buy_labels_match
+test CommandDispatch_should_return_to_the_right_event_when_the_labels_match
+test CommandDispatch_should_give_a_reason_when_a_command_is_excluded
+test CommandDispatch_should_distinguish_private_and_public_information_when_inspecting_a_captain

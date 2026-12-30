@@ -1,5 +1,5 @@
 title Transmute item (transmutation alchemy and Sophia awakening)
-status processing
+status done
 depends server.production.alchemy-experiment
 identity 00182 server.production.transmute-item
 term transmutation alchemy = an alchemy system that improves an item or turns it into another item in three steps: choose the item, choose the policy, execute
@@ -50,6 +50,9 @@ rule Sailing Era choice: a bonus on a durability policy also grants Poseidon's B
 rule Before the captain confirms, the transmutation screen always shows the success rate, the failure rate (100% minus success), the material loss rate and the bonus occurrence rate, with every bonus already applied. The roll uses exactly the shown rates.
 rule Sailing Era choice, the friendlier reading: transmutation policies keep the Japanese material sets; the US sets that consume Special Purchase Bonds and 10-million checks stay as Conflict lines. Ranks follow the English edition (Recover Durability at Alchemy 5 and Handicrafts 5).
 rule For Improve Attack Power and Improve Defence Power, Inventory means the weapon or item slot and Decoration means the accessory slot. Require a positive base value in the stat being improved, as recorded in the policy texts for client 36 to 47.
+rule Sailing Era choice (D106) | Each accepted specimen raises its submitting nation’s transmutation success by one percentage point in this world, up to the documented ten. Credit the nation at submission once. The Metis personal progress bonus does not multiply specimens.
+rule Sailing Era choice (D106) | Improve +1 per step (D68), up to ten points above base. Convert moves one point between attack and defence per step, limited by available stat and the same cap. Use the named client slot and positive base stat. A bonus adds a step where room remains. Duplicate adds one ordinary tradable meal, never equipment, grants or money. Client 90 says consumables, Ivyro shows Tofu (50 vigor) for 1 Orichalcum, 1 Tool Box and 10 Gaseous Drug. Use tiers 1 to 5 by 50 vigor rounded up. Each tier adds 1 Orichalcum, 10 Drug and reduces base success by 10 points from 50 to 10.
+rule Sailing Era choice (D106) | Improved armour and piercing travel with the fitted piece. Count penetration per gun and plate armour once per fitted plate.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.general/nojoy/transmutation.txt / transmutation.id=2726445, base_material,policy,requirements,products
 data Evidence 2 = resources.jp/wiki/Skill__Product__Alchemy__Sophia.txt / page.title=Skill/Product/Alchemy/Sophia, #i3b60f60
@@ -89,6 +92,9 @@ data #table_edit(Skill/Product/Alchemy/Sophia/table14)
 data Direct editing>Skill/Product/Alchemy/Sophia/table14
 data End = Japanese wiki / Skill/Product/Alchemy/Sophia
 data Title touching this = Fuigo Bellows | artifacts.c.titles/artifact.00810.shared.catalog.titles.fuigo-bellows.txt
+data Prior test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~TransmuteItem_|Name~AncientTechnology_' passed 42/42
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~TransmuteItem_|Name~AncientTechnology_|Name~ShipSheet_|Name~Loadout_|Name~Equipment_|Name~BattleService_' passed 85/85
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
 ref [1] artifacts.i.craft/artifact.00313.shared.catalog.production-book.transmutation.nojoy.txt | Transmutation (Nojoy / transmutation) / transmutation.id=2726445, base_material,policy,requirements,products
 ref [2] artifacts.i.craft.alchemy.transmutation/artifact.00182.server.production.transmute-item.txt | Japanese wiki / Skill/Product/Alchemy/Sophia / page.title=Skill/Product/Alchemy/Sophia, #i3b60f60
 ref [3] resources.jp/wiki/Skill__Product__Alchemy.txt | snapshot 2026-11-26, #ItemBoost, #Trace, #y9d04556 Making Transmutation Alchemy Equipment
@@ -105,6 +111,14 @@ ref [13] resources.fandom/pages/Sophia-Points.txt | EN fandom page id 35871, rev
 ref [14] ../sailing-era-artifacts-as-txt.archieves/resources.jp/gvo.2026-11-26.sqlite3 | page.title=AncientTechnology/log, raw wikitext, comments dated 2022-08-23 14:39:06 and 14:51:33 (the translated copy resources.jp/wiki/AncientTechnology__log.txt is empty)
 ref [15] resources.googledrive/sophia-awakening-monarchy/sheet.02.sophia-eng.txt | tab Sophia (Eng), rows 3 to 64, last update 20 December
 ref [16] resources.ivyro/text/dhodb.ivyro.net.eg.main.php.chp=98.id=152.txt | US Ivyro recipe list chp=98, books 01885164 to 01885178, captured 2025-09-27
+test TransmuteItem_should_count_improvements_when_fitting_armour_and_cannons
+test TransmuteItem_should_apply_both_steps_once_when_improving_a_weapon_with_a_bonus
+test TransmuteItem_should_transfer_one_point_when_converting_body_attack_to_defence
+test TransmuteItem_should_refuse_conversion_when_source_power_is_depleted
+test TransmuteItem_should_keep_the_stack_and_add_one_when_duplicating_tofu
+test TransmuteItem_should_scale_cost_and_success_when_duplicating_a_stronger_meal
+test TransmuteItem_should_refuse_duplicate_when_the_target_is_a_weapon
+test AncientTechnology_should_credit_the_nation_once_when_a_specimen_is_accepted
 test TransmuteItem_should_grant_one_2726433_when_policy_succeeds
 test TransmuteItem_should_refuse_attempt_when_sophia_is_1399
 test TransmuteItem_should_reject_policy_when_only_a_fleet_member_has_the_sub_skill
