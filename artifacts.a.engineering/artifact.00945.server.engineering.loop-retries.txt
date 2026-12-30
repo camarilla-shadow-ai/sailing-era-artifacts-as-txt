@@ -1,0 +1,22 @@
+title Isolate server work by identity
+status done
+depends none
+identity 00945 server.engineering.loop-retries
+rule Failure of one captain, NPC, fleet, battle, colony, city or notice leaves other work due on schedule.
+rule Log the failing identity and retry only that work. Never repeat a committed settlement on a notification retry.
+rule Sailing Era choice (D106) Start retries after one second or one slower loop interval and double up to 64 intervals. Success resets the pause.
+rule Host cancellation escapes without a retry.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7043/7043
+test ServerLoops_should_retry_only_the_failed_identity_when_three_items_run_for_many_ticks
+test Battles_should_advance_both_neighbours_when_one_checkpoint_is_missing
+test Fleets_should_keep_sailing_when_one_route_is_missing
+test Colonies_should_commit_each_cycle_once_when_one_plot_is_invalid
+test Notices_should_reach_later_captains_when_one_delivery_keeps_failing
+test Cities_should_develop_both_neighbours_when_one_publication_fails
+test NpcTurns_should_visit_both_neighbours_when_one_identity_is_ambiguous
+test SeaCaptains_should_keep_saving_when_one_course_always_fails
+test Markets_should_advance_other_cities_when_one_stock_is_ambiguous
+test Music_should_retry_only_the_failed_notice_when_three_performances_expire
+test ShipDays_should_pay_once_per_day_when_one_ship_keeps_failing
+test Passages_should_land_two_captains_once_when_the_third_has_duplicate_places
+test Leases_should_renew_neighbours_when_one_captain_has_duplicate_leases

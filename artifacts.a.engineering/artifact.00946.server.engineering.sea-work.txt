@@ -1,0 +1,12 @@
+title Keep movement independent of sea database work
+status done
+depends none
+identity 00946 server.engineering.sea-work
+rule Movement steps and broadcasts use the loaded chart, fleet fixes and last known committed revision. A blocked database write leaves movement running.
+rule Process sea effects in order per captain on a bounded worker. Stop accepting work on graceful shutdown, drain and save the last course.
+rule Sailing Era choice (D106) Buffer one ship grace period of frames (60 seconds at 250 ms = 240 frames). Apply backpressure on saturation. A kill can lose queued work and courses since the last committed save.
+rule When the server starts before its sea areas are seeded, refresh the chart off the movement tick. First entry maps known fleets even when the chart arrives after the latest movement.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7043/7043
+test SeaMovement_should_continue_when_a_course_write_is_blocked
+test SeaWork_should_save_courses_in_order_and_flush_the_last_step_when_stopped
+test SeaWork_should_show_the_first_fleet_when_the_server_starts_before_the_chart_is_seeded

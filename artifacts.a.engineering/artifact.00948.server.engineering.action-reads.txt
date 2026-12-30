@@ -1,0 +1,19 @@
+title Measure action round trips and reuse stable reads
+status done
+depends none
+identity 00948 server.engineering.action-reads
+rule Count database command exchanges for the 25 busiest gameplay methods in the same seeded crowd before and after. Use an isolated stack. Include list setup, transactions and refusals. Record the sample sizes and aim to halve the ten highest costs.
+rule Send list parameters with the query in a single exchange. Preserve empty, duplicate, multi-filter and paging semantics.
+rule Load item, skill, trade good and fixed port definitions once per running server. Company colony ports can appear or disappear. Keep mutable state fresh at the existing lock boundaries.
+rule Reuse a locked captain place within one action only. Recheck on retry and a new action.
+rule Reuse ship cargo and purchase allowances within a market action. A settlement must observe changes made after the quote.
+rule The isolated test stack must wait for PostgreSQL to accept TCP connections before starting migrations or crowd queries.
+data Existing E2E coverage = PortInvestment_should_credit_all_sixteen_first_shares_when_captains_invest_together_over_the_hub and CommandReceipt_should_recheck_the_fleet_builder_when_a_helper_departs_during_rebuild
+data E2E test = ListFilters_should_match_duplicate_ids_and_quoted_codes_in_one_database_round_trip
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7043/7043
+test MarketQuote_should_read_one_place_per_action_when_the_next_quote_is_at_another_port
+test Catalog_should_load_each_definition_once_when_filters_and_pages_change
+test Catalog_should_read_colonies_fresh_when_a_company_founds_or_dissolves_a_port
+test Catalog_should_retry_when_the_first_read_fails
+test Catalog_should_share_one_read_when_actions_arrive_together
+test MarketPurchase_should_read_cargo_and_allowance_once_each_when_stock_uses_cargo

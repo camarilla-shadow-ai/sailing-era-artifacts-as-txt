@@ -1,0 +1,21 @@
+title Protect captain decisions and related writes
+status done
+depends none
+identity 00947 server.engineering.write-guards
+rule Claim due NPC visits under the captain row lock. Record the trade port with the settlement. Protect route changes and patrol relationships under their captain locks.
+rule Check the active captain and dock under lock before saving sea courses. Clear exchange visits, abandoned investment participation and start farm visits under the captain lock. Landmark replacement and arrival each commit together.
+rule Commit server readiness with session closure and captain departure with session membership. Update weather windows atomically before exposing alerts.
+rule Keep operations already protected by their caller, a single conditional write or an independent row version.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7043/7043
+test NpcVisit_should_lock_the_captain_when_sight_is_unavailable
+test NpcTrade_should_remember_the_port_when_an_order_settles
+test NpcCourse_should_lock_the_captain_when_changing_destination_at_sea
+test NpcPatrol_should_lock_both_captains_when_recording_hostility
+test Course_should_lock_the_sailing_captain_when_saving_a_fix
+test Session_should_stay_open_when_closing_the_host_fails
+test Session_should_keep_the_binding_when_departure_cannot_commit
+test Weather_should_publish_no_partial_window_when_the_second_spawn_fails
+test Landmark_should_lock_the_captain_when_finishing_a_walk
+test FarmVisit_should_lock_the_captain_when_starting_island_time
+test Nanban_should_lock_the_captain_when_clearing_departure_at_sea
+test InvestmentBattle_should_lock_the_captain_when_leaving_an_active_battle

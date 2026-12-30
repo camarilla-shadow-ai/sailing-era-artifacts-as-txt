@@ -1,0 +1,16 @@
+title Report failed and slow commands and loop retries safely
+status done
+depends none
+identity 00949 server.engineering.command-logs
+rule Record failed and slow commands, loop failures and retries with structured Action, CaptainId, RequestId and DurationMs. Include the loop identity and retry count. Use null for absent identifiers.
+rule Never include credentials, user text, command bodies or exception messages. Record the failure type. Ordinary refusals are not errors. Fast successful calls are quiet at normal log levels.
+rule Sailing Era choice (D106) Default Commands:SlowMilliseconds to one sea tick (250 ms), configurable by the server operator.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7043/7043
+test CommandLog_should_identify_captain_and_request_without_text_when_mail_fails
+test CommandLog_should_keep_passwords_tokens_and_chat_private_when_calls_fail
+test CommandLog_should_report_duration_and_request_when_a_command_is_slow
+test CommandLog_should_stay_quiet_when_calls_succeed_or_are_refused
+test CommandLog_should_identify_the_request_when_a_write_is_retried
+test LoopLog_should_report_duration_identity_and_recovery_when_a_retry_succeeds
+test NpcLog_should_omit_exception_text_when_decisions_fail
+test NpcLog_should_report_a_longer_pause_when_the_same_decision_keeps_failing
