@@ -1,0 +1,13 @@
+title Community, home and trade refusals
+status done
+depends none
+identity 00963 server.engineering.community-refusals
+rule M1. Explain the first missing colony site, role or confirmation, exhibition requirements, invalid mail and company dispatch times.
+rule Refuse inaccessible offers, companies, quarters and partners without exposing their private state. Send remaining seconds for time gates.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7099/7099
+test ColonyFounding_should_report_site_before_rank_when_deputy_is_away
+test ColonyFounding_should_request_confirmation_when_leader_has_valid_site
+test OfflineMail_should_report_empty_text_when_group_is_valid
+test OfflineMail_should_report_limit_before_empty_text_when_group_is_oversized
+test Dispatch_should_report_time_before_busy_aide_when_selection_is_early
+test Dispatch_should_hide_time_when_mission_belongs_to_another_company

@@ -1,0 +1,9 @@
+title Dungeon, mysterious waters and sky orders
+status done
+depends none
+identity 00968 server.engineering.exploration-actions
+rule M3. Separate dungeon verbs from targets, validate water and sky actions at the hub and preserve old request spelling including numbered skills and puzzle devices.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7159/7159
+test Dungeon_should_refuse_unknown_verb_when_target_is_present
+test SkySurvey_should_refuse_unknown_skill_when_received_at_hub
+test Waters_should_refuse_dungeon_order_when_received_at_hub

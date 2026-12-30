@@ -1,0 +1,11 @@
+title Company registration and consignment limits
+status done
+depends none
+identity 00976 server.engineering.company-requirements
+rule M1. Explain the local office, nationality, required formal wear or disguise and pending application before company fees. Do not reveal other applicants.
+rule Check merchandise and quote the applicable maximum unit price, quantity or number of listings.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7159/7159
+test Company_should_show_formal_wear_before_cost_when_both_are_short
+test Company_should_show_nation_before_clothing_when_both_are_wrong
+test ShopConsignment_should_show_price_before_capacity_when_both_limits_are_exceeded
+test ShopConsignment_should_report_unit_limit_when_listing_is_too_large

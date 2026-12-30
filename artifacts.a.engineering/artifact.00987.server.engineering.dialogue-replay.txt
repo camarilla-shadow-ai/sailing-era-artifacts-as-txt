@@ -1,0 +1,9 @@
+title Old dialogue receipt values
+status done
+depends none
+identity 00987 server.engineering.dialogue-replay
+rule M4. Translate pre-change court lines and NPC speech on replay to the original line codes and values using the published templates and the captain’s recorded interaction. Never forward the old rendered sentence or repeat the action.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7159/7159
+test RoyalAudience_should_recover_captain_and_palace_when_replaying_old_summons
+test RoyalAudience_should_recover_original_rank_when_replaying_old_ceremony
+test NpcDialogue_should_recover_set_and_values_when_replaying_old_speech

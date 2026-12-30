@@ -1,0 +1,10 @@
+title Event, campaign and Ganador actions
+status done
+depends none
+identity 00965 server.engineering.event-actions
+rule M3. Accept exact names of event, quiz, feud, campaign and Ganador actions at the hub. Reject unknown names before game state access.
+rule Use area enums and retain the exact JSON names of receipt inputs, including old quiz commands.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7159/7159
+test Quiz_should_replay_original_receipt_when_professor_action_is_typed
+test Quiz_should_refuse_numeric_and_misspelled_actions_when_received_at_hub
+test EventOffice_should_refuse_unknown_vote_when_event_is_missing

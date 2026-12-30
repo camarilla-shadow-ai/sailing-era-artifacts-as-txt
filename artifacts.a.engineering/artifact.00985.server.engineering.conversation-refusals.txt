@@ -1,0 +1,10 @@
+title Conversation requirements at a town service
+status done
+depends none
+identity 00985 server.engineering.conversation-refusals
+rule M1. A town service reports dock or scene, then speaker, then the unmet clothing or named access condition before an unavailable service. Include the required clothing value. Keep inaccessible services hidden.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7159/7159
+test SceneInteraction_should_show_formal_wear_before_missing_service_when_clothes_are_insufficient
+test SceneInteraction_should_show_disguise_when_service_needs_a_disguise
+test SceneInteraction_should_check_dock_before_speaker_when_away_from_town
+test SceneInteraction_should_show_nation_when_ottoman_access_is_required

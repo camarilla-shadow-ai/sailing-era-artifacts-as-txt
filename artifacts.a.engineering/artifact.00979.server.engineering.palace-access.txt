@@ -1,0 +1,8 @@
+title Court access in capitals
+status done
+depends none
+identity 00979 server.engineering.palace-access
+rule M1. Visiting a palace requires docking, then a capital with a royal court, then the local dress check.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7159/7159
+test RoyalAudience_should_require_docking_before_clothes_when_captain_is_at_sea
+test RoyalAudience_should_require_capital_when_port_has_no_court

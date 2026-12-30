@@ -1,0 +1,16 @@
+title Counter, storage and travel refusals
+status done
+depends none
+identity 00960 server.engineering.counter-refusals
+rule M1. Check location, facility, time and personal requirements before prices and capacity.
+rule Report missing ducats for the connected payer. Distinguish invalid quantities and items from full storage, blocked access and exhausted allowances.
+rule Use the existing specific passage reason for booking and transit. Keep inaccessible accounts private.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7099/7099
+test TransferFunds_should_report_shortfall_when_deposit_exceeds_cash_and_capacity
+test PersonalStore_should_report_funds_first_when_wallet_is_also_full
+test Vault_should_report_wrong_item_when_goods_and_capacity_both_block_storage
+test Course_should_report_full_before_vigor_when_meal_is_too_soon
+test Course_should_report_drunk_when_waiting_to_order
+test Course_should_report_minimum_when_maximum_vigor_is_too_low
+test Facility_should_report_lock_first_when_permit_is_also_missing
+test SkillNotes_should_reject_unknown_action_when_note_is_unlocked

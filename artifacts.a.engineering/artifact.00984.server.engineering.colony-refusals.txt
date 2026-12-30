@@ -1,0 +1,12 @@
+title Colony supplies, recruiting and plot refusals
+status done
+depends none
+identity 00984 server.engineering.colony-refusals
+rule M1. Check ship and usable cargo before the daily allowance. Show supply units. Distinguish a wrong paper from a full immigration group.
+rule Check plot existence and construction status for demolition. Only leaders may rearrange plots. Separate the move count from a placement conflict.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7159/7159
+test ColonyImmigration_should_show_supply_quantity_before_daily_limit_when_cargo_is_short
+test ColonyImmigration_should_require_recruitment_paper_when_food_is_offered
+test ColonyImmigration_should_report_full_group_when_points_reach_the_limit
+test ColonyLayout_should_refuse_role_before_count_when_member_moves_no_buildings
+test ColonyLayout_should_report_plot_status_before_role_when_work_is_unfinished

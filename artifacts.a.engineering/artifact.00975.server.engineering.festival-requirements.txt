@@ -1,0 +1,12 @@
+title Fishing festival delivery and tournament requirements
+status done
+depends none
+identity 00975 server.engineering.festival-requirements
+rule M1. Check the host and visit before event time, membership, required stage and cargo. Explain the daily limit, wrong goods and remaining quantity.
+rule At tournament registration show the port before the local fame requirement. Keep other captains private.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7159/7159
+test FishDelivery_should_check_port_before_merchant_when_both_are_missing
+test FishDelivery_should_check_merchant_before_quantity_when_the_lot_is_small
+test FishDelivery_should_show_the_next_stage_when_a_stage_was_skipped
+test FishDelivery_should_show_fish_needed_when_cargo_is_short
+test FishingTournament_should_require_fame_only_at_the_host_when_both_requirements_fail

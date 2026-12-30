@@ -1,0 +1,9 @@
+title Wonder entrance waits and discovery reports
+status done
+depends none
+identity 00978 server.engineering.wonder-requirements
+rule M1. Check the entrance before the return window and ship readiness. Round positive waits up to seconds. Distinguish the port, missing discovery and repeated report at Ibn. Require the lighthouse report before Rhodes.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7159/7159
+test ReturnWindow_should_check_entrance_before_wait_when_out_of_range
+test ReturnWindow_should_show_last_second_when_reentry_is_almost_ready
+test ReportToIbn_should_ask_for_discovery_when_captain_arrives_without_one

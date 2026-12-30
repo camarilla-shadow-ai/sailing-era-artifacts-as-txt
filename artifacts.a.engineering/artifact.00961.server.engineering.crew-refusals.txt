@@ -1,0 +1,19 @@
+title Crew, academy and progression requirements
+status done
+depends none
+identity 00961 server.engineering.crew-refusals
+rule M1. Show the available local contract before testing the captain and aide levels, berth and cost. Keep hidden offers private.
+rule Show a busy aide separately from an absent contract. Refuse a moving rescue ship before checking its stores.
+rule Keep the existing teaching, book and academy requirements with the first missing level, subject, rank or item.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7099/7099
+test HireAide_should_return_level_before_cost_when_both_are_short
+test HireAide_should_hide_requirements_when_contract_is_not_local
+test HireAide_should_return_shortfall_when_price_is_too_high
+test Aide_should_report_busy_when_dismissal_would_interrupt_work
+test RescueAtSea_should_report_range_when_anchor_is_too_far
+test RescueAtSea_should_require_stop_when_sails_are_up
+test SkillBook_should_report_native_language_before_slots_when_book_is_full
+test Aide_should_report_trust_before_crew_when_both_are_low
+test AideTopic_should_report_required_trait_when_one_point_short
+test HireAide_should_report_aide_level_when_captain_qualifies
+test Tavern_should_require_crew_when_paying_for_a_round_on_empty_ship

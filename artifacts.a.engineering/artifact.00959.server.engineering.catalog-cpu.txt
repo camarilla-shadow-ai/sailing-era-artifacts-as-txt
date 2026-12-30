@@ -1,0 +1,8 @@
+title Cost of editable catalog copies
+status done
+depends none
+identity 00959 server.engineering.catalog-cpu
+rule S7 follow-up. Measure CreateRow thread CPU against server CPU during the 60 second R4 crowd run.
+rule Above three percent use cheaper copies that isolate nested lists and objects. Otherwise keep the existing snapshots.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7060/7060
+test Catalog_should_preserve_definitions_when_source_rows_and_nested_lists_change

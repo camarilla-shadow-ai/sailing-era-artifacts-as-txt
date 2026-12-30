@@ -1,0 +1,13 @@
+title Observe server readiness across requests and restarts
+status done
+depends none
+identity 00973 server.engineering.journey-waits
+rule M1 follow-up. Keep the Ganador request key and wait only for Reloading with a positive remaining time. Apply the existing test timeout to retries.
+rule Observe actual movement before restart and when following a dispatch. Wait for campaign arrival and the opening shot on the server. Other refusal codes fail immediately.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7159/7159
+test Ganador_should_show_remaining_seconds_when_gun_reloads
+test GanadorSortie_should_keep_owned_escort_and_aide_watch_when_solo_captain_reconnects
+test PlayerEndToEnd_should_resume_where_the_server_sailed_the_ship_when_the_server_restarts
+test AideFleetAtSeaEndToEnd_should_show_the_same_moving_fleet_to_two_captains_and_greet_only_the_aides_owner_when_hailed
+test BcMatch_should_pay_one_claim_when_two_captains_fight_and_settle_through_the_hub
+test BcJourney_should_complete_transport_private_lobby_match_claim_and_return_when_four_clients_participate

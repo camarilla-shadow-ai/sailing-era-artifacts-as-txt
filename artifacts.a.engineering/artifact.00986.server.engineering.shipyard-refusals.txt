@@ -1,0 +1,11 @@
+title Shipyard counter and collection refusals
+status done
+depends none
+identity 00986 server.engineering.shipyard-refusals
+rule M1. Return WrongPort to the player at a missing yard before checking the part or order. Keep the service lookup result NotFound where existing callers require it. Do not disclose orders belonging to other captains.
+rule Separate an unavailable operation from a missing hull. Show remaining sea days for an unfinished order and missing ducats for a purchase.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7159/7159
+test Shipyard_should_report_wrong_port_before_unknown_part_when_yard_is_missing
+test Shipyard_should_report_wrong_port_before_unknown_order_when_yard_is_missing
+test TakeDelivery_should_report_remaining_days_when_order_is_pending
+test PlaceOrder_should_report_missing_parts_when_no_hull_is_selected

@@ -1,0 +1,14 @@
+title Adventure, event and world refusals
+status done
+depends none
+identity 00964 server.engineering.world-refusals
+rule M1. Explain missing discoveries and entrance requirements, invalid targets, event windows, stages and quiz answers. Keep private parties and duel details hidden.
+rule Give a missing reporter priority over an old album offer and distinguish a pending question from a missing subject.
+data Additional dispatch cases = Dispatch_should_give_AwaitingOwner_when_using_command_52, Dispatch_should_give_FSOrderRequired_when_using_command_83, Dispatch_should_give_EraExcluded_when_using_command_392, Dispatch_should_give_ServiceRetired_when_using_command_409
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7099/7099
+test AlbumClaim_should_report_wrong_person_before_stale_version_when_reporter_is_absent
+test Quiz_should_report_pending_question_before_subject_when_question_is_open
+test Quiz_should_report_unknown_lesson_when_no_question_is_pending
+test Quiz_should_report_invalid_choice_when_answer_is_out_of_range
+test DungeonEntry_should_report_place_before_skills_when_survey_is_away_from_entrance
+test CommandDispatch_should_give_a_reason_when_a_command_is_excluded

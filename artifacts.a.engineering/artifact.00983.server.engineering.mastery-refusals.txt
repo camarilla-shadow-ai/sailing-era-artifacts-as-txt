@@ -1,0 +1,8 @@
+title Aide mastery selection refusals
+status done
+depends none
+identity 00983 server.engineering.mastery-refusals
+rule M1. Check for a visible aide, a free contract, an unlocked slot and a learned mastery in order. Only a repeat of the other selection is InUse.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7159/7159
+test Mastery_should_report_busy_aide_before_unlearned_skill_when_changing_slots
+test Mastery_should_report_closed_slot_before_duplicate_when_second_mastery_is_locked

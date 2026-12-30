@@ -1,0 +1,12 @@
+title Voyage and combat refusals
+status done
+depends none
+identity 00962 server.engineering.voyage-refusals
+rule M1. Refuse wrong targets, inactive battles and unavailable effects without giving away the other captain’s loadout.
+rule Show the remaining lookout wait, stopped orders and invalid cargo transfers separately. Keep private encounters inaccessible.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7099/7099
+test BattleCargo_should_report_operation_before_shortage_when_feud_prohibits_plunder
+test BattleCargo_should_report_invalid_side_when_ship_targets_itself
+test Retreat_should_explain_blocked_attack_when_escape_is_active
+test Lookout_should_show_remaining_seconds_when_correspondence_follows_ambush
+test HoldCargo_should_report_protection_when_loss_is_prevented
