@@ -20,6 +20,7 @@ fact The client NPC type table names the Korean Carver Sculptor; the Japanese wi
 fact The Japanese wiki names the extra cards Marble Table, The Alabaster Vase, Persian Style Vase (urn) and The Relief Vase (white urn), and names variants '<flower> with Table', 'with Vase', 'Vase on Table', 'with Urn', 'Urn on Table', 'with White Urn' and 'with White Urn on Table'. [3]
 fact The Japanese wiki names ten display effects: Skill Effect Duration Up, Dungeon Chest Reward Up, Clue Gain Up, Reduce Incidence of Attacks, Reduce Vigour Consumption, Lower The Risk of Disasters, Headache Reduction, Reduce Supply Consumption, Gained Cul. Contrib. Up and Land Speed Up. [3]
 fact A flower's variant costs a fixed step over the plain flower: Edelweiss 90k, with Table 116.1k, with Vase 98.4k, Vase on Table 124.5k, with Urn 115.7k, Urn on Table 141.8k, with White Urn 102.2k, with White Urn on Table 128.3k. [3]
+fact Decoration 2315080 is the small Tower of Babel made from a discovery report. [8]
 rule Offer a commission only at its craftsman in its town. Consume the named discovery card and the cost in ducats, then grant the ornament.
 rule Keep the discovery history: the commission consumes the card, not the captain's record of the discovery.
 rule A commission file states the station, actor, town, cost, consumed discovery card, product and installation effects. A station file lists every commission it takes.
@@ -42,6 +43,8 @@ data Exhibition room contract = artifacts.b.player-quarters/artifact.00470.serve
 data Museum exhibit contract = artifacts.k.collections/artifact.00204.server.collection.museum-exhibit.txt
 data Unmatched Japanese ornaments = artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.japanese-wiki-unmatched-ornaments.txt
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~OrnamentCommission_' passed 11/11
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --no-build --filter 'Name~CamelPoints_|Name~Caravan|Name~RescueBenefit_|Name~ExpeditionDispatch_|Name~EasternExchange_|Name~BcMatch_|Name~CompanyLiner_|Name~AideBazaar_|Name~Company_|Name~Strongbox_|Name~AccountStorage_|Name~SkillNotes_|Name~OrnamentCommission_|Name~Colony' passed 239/239
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
 ref [1] artifacts.i.craft.ornament-commission/artifact.00787.shared.craft.ornament-commission.commission-silver-candlestick.txt | Ornament commission block and Korean Nojoy record 13708
 ref [2] artifacts.d.items-furniture-and-ornaments/artifact.00697.shared.catalog.furniture-and-ornaments.ornament.nojoy.txt | Korean Nojoy ornament table, crafter and city fields
 ref [3] resources.jp/wiki/Apartment__Ornaments.txt | snapshot 2026-11-26, #edbf199d Overview, #TheEffectfFOrnaments, #k81782a2, #flower rows
@@ -49,6 +52,7 @@ ref [4] resources.jp/wiki/Museum.txt | snapshot 2026-11-26, #sa14cc18 Overview
 ref [5] resources.general/nojoy/ornament.txt | record id=3520899, crafter, city Alexandria
 ref [6] resources.fandom/pages/Greek-fire_.txt | page Greek fire, revision 93310, step1 and step2
 ref [7] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/city_npc_type.jsonl | row 13 Sculptor
+ref [8] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/decoration.jsonl | English 2315080
 test OrnamentCommission_should_reject_silver_candlestick_when_captain_has_63999_ducats
 test OrnamentCommission_should_grant_silver_candlestick_when_captain_has_64000_ducats_and_the_card
 test OrnamentCommission_should_reject_silver_candlestick_when_discovery_card_is_missing

@@ -3,12 +3,17 @@ status done
 depends server.inventory.captain-inventory
 identity 00846 server.inventory.strongbox
 fact The English client describes two 30-slot Strongboxes at sea, a 30-day permit 1510663 and a special box for money and equipment repair when both are active. Expiry locks contents. [1]
+fact Ordinary boxes 1 and 2 have 30 slots each. Both enable the special repair and money store. [2]
 rule Allow one captain to move a whole carried stack between one free place and a live box, once. Store outside the carried set so use, wear, plunder and shipwreck leave these stacks alone. Preserve stack identity, expiry and acquisition. Never sell cash access.
 rule Sailing Era choice (D106): Follow the English pair over the four official boxes as directed by 00820. Issue or renew expired permissions free at a dock. Give the special box 30 slots like its neighbours and recover one durability per full day of active storage on withdrawal, capped at the original maximum. Stop at the first lapse. Only the special box takes ducats.
+rule Issue two numbered ordinary 30-slot boxes with 30-day permits. Both permits must be active to enable the special box.
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~Strongbox_|Name~PersonalVault_|Name~CaptainInventory_|Name~ConsumableUse_|Name~WreckRecovery_' passed 46/46
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5258/5258
 data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 113/113
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --no-build --filter 'Name~CamelPoints_|Name~Caravan|Name~RescueBenefit_|Name~ExpeditionDispatch_|Name~EasternExchange_|Name~BcMatch_|Name~CompanyLiner_|Name~AideBazaar_|Name~Company_|Name~Strongbox_|Name~AccountStorage_|Name~SkillNotes_|Name~OrnamentCommission_|Name~Colony' passed 239/239
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
 ref [1] artifacts.a.interface/artifact.00820.client.ui.game-menus.txt | lines 25–31 and 124
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/option_service.jsonl | English 7 and 9, item.jsonl 1510663 for thirty days
 test Strongbox_should_keep_one_stack_out_of_use_when_stored_at_sea
 test Strongbox_should_lock_contents_until_renewal_when_permit_expires
 test Strongbox_should_transfer_funds_once_and_repair_gear_when_both_boxes_active

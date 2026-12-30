@@ -1,0 +1,15 @@
+title Company management and public inspection
+status done
+depends server.company.admission, server.company.shared-store, server.company.company-house
+identity 00875 server.company.management
+rule Return up to 100 local companies by partial name, rank and recruiting status. Sort local sale pages by unit price, 30 per page. Public inspection allows name, levels, nation, title, visible equipment, hulls, shipboard aides, company and album counts only. Never publish position or private balances.
+rule Let the leader publish requirements, change officers, transfer leadership, dismiss members and grant or suspend individual withdrawal. Reset individual rights on leaving. Officers reject applications and applicants can retract them. Recheck authority in each transfer and retain history. Only members can inspect the company ledger.
+rule Sailing Era choice (D106) | Use minimum total level for recruitment, default open at zero. Use the ordinary 50-place store size for a new company vault. Reuse the assessed house at the base as a service window with access to store, roster and company shop.
+data Evidence = English messages 7300–7308, 7364–7365, 7381–7390 and study II 34, 36, 58, 59, 128, 129, 168, 169 and 238
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~CompanyDesk_|Name~SharedStore_|Name~Company_|Name~Admission_|Name~CompanyHouse_|Name~ShopConsignment_' passed 25/25
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 121/121
+test CompanyDesk_should_recheck_personal_rights_when_an_officer_suspends_withdrawal
+test CompanyDesk_should_transfer_authority_when_the_leader_hands_over
+test CompanyDesk_should_hide_the_ledger_when_a_visitor_searches_by_name
+test CompanyVault_should_release_one_stack_when_two_members_race

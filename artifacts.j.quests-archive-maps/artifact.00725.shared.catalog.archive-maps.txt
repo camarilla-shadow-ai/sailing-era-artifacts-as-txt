@@ -1,5 +1,5 @@
 title Archive maps by discipline and city
-status undone
+status done
 depends server.quest.discovery-report, server.adventure.library-map, shared.catalog.quest-register, shared.catalog.discovery-methods
 identity 00725 shared.catalog.archive-maps
 term archive map = a map to one discovery obtained by browsing books of one discipline at a city archive; not offered by a guild
@@ -32,6 +32,8 @@ data Publication scope = planned
 data Browse profile = browse-v1 | Sailing Era calibration | weights sum 10000 | rank 1-4 map 2000 training 6500 nothing 1500 | rank 5-9 map 2500 training 6500 nothing 1000 | rank 10+ map 3000 training 6500 nothing 500
 data Training maxima = Sailing Era calibration | base rank 1 gives 1 | rank 13 gives 9 | rank 14 gives 10
 data Empty map pool = Sailing Era calibration | rank 1-4 training 8500 nothing 1500 | rank 5-9 training 9000 nothing 1000 | rank 10+ training 9500 nothing 500
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~ArchiveMaps|Name~LibraryMap|FullyQualifiedName~InvestigationDeskTests|Name~Discovery|Name~Survey|Name~Observation|Name~CommandWindow|Name~Overland' passed 108/108
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
 ref [1] resources.fandom/pages/Archive-Maps.txt | EN wiki Archive Maps, page.id 4469, revision 107321, sections By discovery category and Guide
 ref [2] resources.jp/wiki/Library.txt | JP wiki Library, snapshot 2026-11-26, sections Overview (#uae4a85b), Cities with Archives (#h0487603), Browse Books (#j50592f7)
 ref [3] artifacts.j.quests-archive-maps/artifact.00725.shared.catalog.archive-maps.resource-index.txt | English wiki archive map pages moved from the shared register on 2026-12-02

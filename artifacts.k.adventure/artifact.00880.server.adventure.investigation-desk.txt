@@ -1,0 +1,20 @@
+title Investigation journal, archive and celestial reports
+status done
+depends server.adventure.library-map, shared.catalog.archive-maps, shared.catalog.discovery-collections, server.chart.sky-survey
+identity 00880 server.adventure.investigation-desk
+rule Apply 00153 and 00725 outside the quest system. Consecutive browsing requires 10000 on hand at start. Return each draw and retained map. Limit one request to remaining fatigue. Charge survey vigor on a rolled attempt. Register a success once via discovery reports.
+rule Join own investigation progress and goals for land, sea and sky. Show fourteen constellation rewards, eligibility, claims and observation windows. Publish only completed report rankings and best labyrinth depth by leader. Keep quest gates closed.
+rule Sailing Era choice (D106) = Reading and counters reset on entering another port. Use 5 vigor where absent. Use a 1000 ducat one-time atlas prize. For timed objects use the verified observing area and night window, a seven day reporting period and one report per sighting. Order reports by time and labyrinth by highest floor.
+rule Sailing Era choice (D106) = Separate, nonquest atlas observations for the 45 groups in constellation and three transient objects. Alternate the two reviewed night sites and their skill requirements. No card or XP on these atlas sightings. Report transient objects to Admiral Dias for 5 reputation like the first library find. Headache Medication clears the current fatigue.
+rule Bind the Venice Recognition 2 and Geography 2 map 945744 after Rio de Janeiro 4036, leading to Pantanal Swamp 946045 then map 946175. Link field 12063 to inland 873927 with a reversible walk. Return to the original landing on walking back.
+data Evidence = M7401 to 7411, M43201 to 43233, constellation_reward and 00153, 00321, 00426, 00725.
+data Source = nojoy/treasuremap.txt 945744 and 946175, nojoy/discovery.txt 4036 and 946045.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~ArchiveMaps|Name~LibraryMap|FullyQualifiedName~InvestigationDeskTests|Name~Discovery|Name~Survey|Name~Observation|Name~CommandWindow|Name~Overland' passed 108/108
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 121/121
+test ArchiveDesk_should_require_ten_thousand_when_browsing_consecutively
+test StarAtlas_should_refuse_second_claim_when_milestone_is_paid
+test Investigation_should_rank_best_floor_when_leader_returns
+test AstronomicalReport_should_close_when_seven_days_elapse
+test StarAtlas_should_pay_once_when_request_replays
+test LibraryMap_should_return_to_landing_when_walking_back_from_paraguay

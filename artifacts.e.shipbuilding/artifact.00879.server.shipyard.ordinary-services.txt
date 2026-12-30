@@ -1,0 +1,20 @@
+title Shipwright repairs, resale and appearance
+status done
+depends shared.catalog.era-eligibility, server.shipyard.initialize-improvements
+identity 00879 server.shipyard.ordinary-services
+rule Keep stock purchases closed as FSOrderRequired under 00028. At a yard repair only selected missing durability. Paint a permitted hull colour or consume timed effect paint on the boarded ship. Refuse protected ships. Sell only an empty spare, never the active ship or a ship on duty. Ship parts use existing shop buyback.
+rule Buy and fit through a single shop receipt with atomic replacement. Preview current gains, caps, price, losses and skill slots. Grade reset requires the current quote and loses grade, experience, bonuses and inherited, conversion and extra optional slots. Preserve FS stars and ordinary slots. Never reset wear with grade.
+rule Sailing Era choice (D106) = Resale one quarter of base capped at half the paid order when available. Repair 10 ducats per point. Ordinary paint 1000 for white, red, blue or black. Free grade reset as for FS. Special paint consumes one timed hull paint without a fee.
+data Evidence = M6805, M6816 to 6817, M43401 to 43403, JM40535 to 40537, item 1510070 and 1510087 to 1510089.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~Shipwright|Name~ItemShop|Name~Shipyard|Name~Grade|Name~Equip|Name~Fitting|Name~ShipOrder|Name~CommandWindow|Name~InitializeImprovements' passed 160/160
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 121/121
+test Shipwright_should_charge_only_selected_points_when_hull_is_damaged
+test Shipwright_should_refuse_excess_when_repair_exceeds_damage
+test Shipwright_should_expire_special_paint_when_thirty_minutes_elapse
+test Shipwright_should_preserve_paint_when_hull_is_protected
+test Shipwright_should_cap_resale_when_order_cost_was_discounted
+test Shipwright_should_remove_extra_skills_and_keep_stars_when_resetting_grade
+test Shipwright_should_refuse_stock_when_only_fs_is_approved
+test Shipwright_should_keep_wallet_when_fit_is_invalid
+test Shipwright_should_preview_replacement_and_charge_once_when_buying_fitted_cannon

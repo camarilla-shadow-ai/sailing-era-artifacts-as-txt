@@ -1,5 +1,5 @@
 title Library map
-status undone
+status done
 depends server.quest.discovery-report
 identity 00153 server.adventure.library-map
 fact Map 946175 lists Lima library, prerequisite 946045, two rank-four skills, destination 873927 and discovery 946666. [1]
@@ -9,6 +9,8 @@ rule Sailing Era choice: map-use success is 10000, 7500, 5000 or 2500 basis poin
 data Evidence 1 = resources.general/nojoy/treasuremap.txt / treasuremap.id=946175, library,required_skill,preceding,destination,discovery
 data Specification readiness = draft
 data Publication scope = planned
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~ArchiveMaps|Name~LibraryMap|FullyQualifiedName~InvestigationDeskTests|Name~Discovery|Name~Survey|Name~Observation|Name~CommandWindow|Name~Overland' passed 108/108
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
 ref [1] artifacts.j.quests-treasure-hunting/artifact.00312.shared.catalog.treasure-journal.treasure-maps.nojoy[2].txt | Treasure maps (Nojoy / treasuremap) / treasuremap.id=946175, library,required_skill,preceding,destination,discovery
 ref [2] resources.jp/wiki/Library.txt | JP wiki Library, snapshot 2026-11-26, line 19, map rank sentence
 test LibraryMap_should_record_946666_when_map_location_and_ranks_match

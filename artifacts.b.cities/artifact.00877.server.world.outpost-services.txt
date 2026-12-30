@@ -1,0 +1,17 @@
+title National outpost counter and town investors
+status done
+depends server.quest.outpost-supply
+identity 00877 server.world.outpost-services
+rule Read local investor ranks by descending investment. Admit only the nine listed towns and the matching regional permit for donations. Reject quests (D25).
+rule Charge exactly one marked lot, one listed card or one free improved spare ship. Require confirmation for a card in the current debate deck. M6824 requires two improvements. Match the hull purpose to the track.
+rule Sailing Era choice (D106) = Four lots per captain per town per Monday UTC week as for company deliveries. One presentation per week (M7026). Rotate three published cards weekly by nation and cultural tier. Use 25 experience per card point and per ship improvement. Raise the track by one tenth of base experience, minimum one. Rank ties in cultural, commercial, military order. Monday 11 UTC settles elapsed weeks on access. Use catalog allegiance for allied towns and provisional column names. Unrecorded experience pays five per lot, the lowest recorded payout. No unmarked acceptance.
+rule Sailing Era choice (D106) = Use neighbouring tracks for seven missing marks. Military for combat seals, banner, rifle and armour, commercial for food, cultural for crest. Link only catalogued item names. Skip the three repeated headings.
+rule Show the investor ranking even when the visiting captain has no standing or permit.
+data Additional regression = OutpostDonation_should_require_two_improvements_for_a_spare_ship
+data Additional regression = OutpostDonation_should_warn_before_spending_a_deck_card
+data Additional regression = OutpostDonation_should_stop_after_four_lots_per_week
+data Additional regression = OutpostWindow_should_rank_town_investors_by_total
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~Outpost|Name~ColonialDevelopment|Name~PresentDiscovery|Name~PortInvestment|Name~CommandWindow' passed 72/72
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 121/121
+test OutpostWindow_should_keep_public_ranking_when_captain_has_no_standing

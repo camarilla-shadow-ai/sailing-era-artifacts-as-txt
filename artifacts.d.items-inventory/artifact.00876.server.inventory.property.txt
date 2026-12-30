@@ -1,0 +1,21 @@
+title Property and parcels
+status done
+depends server.social.aide-bazaar, server.social.captain-gifts, server.inventory.account-shared-storage
+identity 00876 server.inventory.property
+rule Show the seller’s resident aides, Trust, listings, town, deadlines, proceeds and remaining stock. Allow pause and free resume without resetting either price or time. Stop buying after expiry. Collect money at any bank separately from the original-town return.
+rule Sailing Era choice (D106) | Use ordinary 48 hours, withhold 60 hours. Preserve current resident checks pending approval for the zero Trust fixtures in 00344. Leave the warning and listing thresholds distinct and unused.
+rule Address parcels only to their recipient. Stop collection after 30 days or earlier item expiry. Display 50 per page. A mail submission reaches at most 128 distinct recipients.
+rule Register a numbered account store at the dock under its account lock. Require an empty hold in storage to move registration. Share its capacity with items and check trade restrictions. Return only at that town.
+rule Sailing Era choice (D106) | Open the private Crest, Decoration and SailorEquipment stores at the item limits 10, 30 and 20, free. A protected item requires explicit release before transfer. Show protection and provenance.
+data Evidence = English 6327, 6355, 6388–6397, 7106–7116, 44401–44408, 50400–50473 and items 1504080, 1504081, 1504108
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~AideBazaar_|Name~AccountStorage_|Name~PersonalStore_|Name~CaptainGift_|Name~OfflineMail_|Name~ItemLock_|Name~ShopConsignment_|Name~Strongbox_' passed 32/32
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 121/121
+test AideBazaar_should_end_sales_when_forty_eight_hours_elapse
+test AideBazaar_should_pay_once_at_another_bank_when_unsold_goods_remain
+test CaptainGift_should_expire_the_parcel_when_thirty_days_elapse
+test AccountStorage_should_bind_cargo_to_the_city_when_registered
+test PersonalStore_should_only_take_matching_fittings_when_storing_crests
+test AideBazaar_should_sell_once_when_buyers_race
+test Parcel_should_return_one_receipt_when_collection_is_replayed_concurrently
+test OfflineMail_should_allow_128_once_and_refuse_129_when_addressing_a_group

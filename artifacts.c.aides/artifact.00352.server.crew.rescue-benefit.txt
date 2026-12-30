@@ -3,12 +3,14 @@ status done
 depends server.crew.rescue-at-sea
 identity 00352 server.crew.rescue-benefit
 fact The rescue guide lists fleet reinforcement, trade goods, recommendations and a wreck map among benefits. [1]
+fact Local wreck maps require Salvage and become more likely with rank. Active investigations and hostile relations block receipt. NPC goods and endorsements require space. A single route map gives one free trip to the giver’s base. Reinforcements exclude special battles and player aggressors. [5]
 rule At a valid redemption point choose an unlocked benefit for the held rescue letters. Validate cost, context and inventory capacity before spending. An aid-in-battle benefit can activate only in an eligible battle. Duplicate redemption returns the same grant.
 rule Count only personal cleared receipts less recorded redemptions. Never use a client balance. Recheck the contact, unlock, price and room under the captain lock. Reject unaffordable or unavailable benefits without spending. Keep unsupported fleets and route maps closed under the reviewed-mappings rule of 00308.
 rule Sailing Era choice (D106): redeem directly within ship greeting range of a live fleet of a different playable nation, below Caution. Each handover consumes its one use immediately. Use documented NPC and nation pairs for job cards. [1][2][3][4]
 rule Sailing Era choice (D106): give one unit of the least expensive starting good at the fleet nation's capital, using the uninvested stock of 00305. [2]
 rule Sailing Era choice (D106): Salvage rank at least one and no unfinished investigation allow a random complete map in the same sea. Reuse the ordinary chart and exclude completed sites. Spend only when a site is available. [1][2][3]
 rule Show a wreck map only with learned Salvage, no open map and a candidate wreck in this sea.
+rule Sailing Era choice (D106) | Roll once per request at five percent per effective Salvage rank up to rank twenty. Keep letters on failure.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/RescueNPC.txt / page.title=RescueNPC, #benefit
 data Resource artifacts.c.aides/artifact.00352.server.crew.rescue-benefit.rescuenpc-source-notes.txt = Japanese wiki / RescueNPC
@@ -16,10 +18,13 @@ data Prices = job card 1, goods 2, wreck map 8, ordinary and strong reinforcemen
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~RescueBenefit_|Name~RescueAtSea_|Name~HireAide_|Name~CrewRoster_|Name~RaiseAndTow_|Name~AssembleMap_|Name~JobChange_|Name~ChangeJob_|FullyQualifiedName~TrafficServiceTests' passed 63/63
 data Test result = 2026-12-29 ./command.e.tests.endtoend.run.sh --no-terminal --filter 'Name~RescueBenefit_' passed 1/1
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3871/3871 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 97/97
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --no-build --filter 'Name~CamelPoints_|Name~Caravan|Name~RescueBenefit_|Name~ExpeditionDispatch_|Name~EasternExchange_|Name~BcMatch_|Name~CompanyLiner_|Name~AideBazaar_|Name~Company_|Name~Strongbox_|Name~AccountStorage_|Name~SkillNotes_|Name~OrnamentCommission_|Name~Colony' passed 239/239
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
 ref [1] artifacts.c.aides/artifact.00352.server.crew.rescue-benefit.rescuenpc-source-notes.txt | Japanese wiki / RescueNPC / page.title=RescueNPC, #benefit
 ref [2] artifacts.c.aides/artifact.00308.shared.catalog.crew-roster.thank-you-letter.txt | US thank_you_letter 1 to 7, prerequisites and exclusions
 ref [3] resources.fandom/pages/Rescue-NPCs.txt | Benefits and prices
 ref [4] resources.fandom/pages/Job-Endorsements-from-NPC-at-Sea.txt | Revision 120835, Endorsements by Area/NPC
+ref [5] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/thank_you_letter.jsonl | English 1–7
 test RescueBenefit_should_spend_letters_when_selected_benefit_is_eligible
 test RescueBenefit_should_preserve_letters_when_reinforcement_is_requested_outside_battle
 test RescueBenefit_should_keep_letters_when_inventory_or_hold_is_full
@@ -29,3 +34,4 @@ test RescueBenefit_should_complete_one_local_map_when_salvage_is_learned_and_no_
 test RescueBenefit_should_offer_documented_job_card_and_capital_goods_when_meeting_enzo_regioni
 test RescueBenefit_should_issue_one_card_when_two_writers_spend_the_last_letter
 test RescueBenefit_should_hide_wreck_map_when_no_local_candidate_or_salvage_or_an_open_investigation
+test RescueBenefit_should_increase_map_chance_when_salvage_rank_rises

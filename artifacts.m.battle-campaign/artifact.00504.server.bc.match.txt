@@ -4,6 +4,7 @@ depends server.bc.mission-options, shared.bc.battlefields, server.combat.naval-v
 identity 00504 server.bc.match
 fact The official guide gives zone-dependent defeat points, a 50-point victory threshold, repeated sorties after defeat and restoration of pre-sortie maximum hull durability at completion. [1]
 fact Client messages expose a 20-second start countdown, a parameterized return-to-attack delay and friendly, neutral and enemy zone transitions. They do not reveal the delay value. [2]
+fact Both camps need at least two participants to start. [3]
 rule After roster lock run the 20-second countdown with attacks disabled. At zero deploy both camps and start a Sailing Era 600-second match clock. Reject damage commands during countdown or after completion. Clamp battle movement to the selected chart.
 rule Accept only authoritative enemy defeat events. Award PC points by the victim's zone from the killer camp's perspective: 2 friendly, 4 neutral, 6 enemy. A defeat event has a unique match/life ID and can score once. Friendly damage is disabled. Environmental defeat records a death but grants no team points and no personal conceded points. No NPCs are spawned in the supported preset.
 rule Process defeat events by server simulation tick then event sequence. Complete immediately when a camp reaches at least 50; ignore later events. At elapsed 600 seconds settle the higher score, or a draw if equal. Events at or beyond the deadline do not score. These ordering and tie decisions are Sailing Era choices.
@@ -14,6 +15,7 @@ rule The BC-only High-speed Sailing command is reserved in the UI but unavailabl
 rule Sailing Era choice (D106): Private matches use the adjacent Ganador chart step and 8-gun Carronade, 340 m range, ordinary reload and Penetration rank after the overlay. Ship radius uses the battlefield fixture.
 rule Sailing Era choice (D106): Separate from the human-only standard preset, the planner may explicitly recruit volunteers before readying. If NPC joining and fighting are enabled, match eligible NPC captains by level and hull to reach the minimum on each side, use the normal spawn slots, and take 1/1/2 for their defeat. Volunteers only act against the enrolled opposition inside this match and cannot earn prizes or player kills.
 rule Prove two human captains can take opposite transports, ready, fight, settle and claim once through the hub. The isolated test world uses shortened travel, countdown and match duration with one starter per camp in gun range. Published settings stay unchanged.
+rule Require at least two seats filled per side under published settings.
 data Timing = countdown 20 seconds, client text | match 600 seconds, project choice | respawn delay 20 seconds, project choice | disconnect grace 60 seconds, project choice
 data Begin = Historical defeat score table  |  Records 2
 data Player target = friendly 2 | neutral 4 | enemy 6
@@ -23,8 +25,11 @@ data Example = west score 48; enemy player defeated at x=1200 gives 4 -> final w
 data Hull example = operation-entry maximum 800, current 700; temporary maximum 760 and HP 0 at defeat; return restores 800/800. Part durability 40 remains 40 throughout.
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~BcMatch_|Name~BcLobby_|Name~BcOptions_|Name~BcTransport_|Name~BcHeadquarters_|Name~CampaignSide_|Name~Master_|Name~BattleCampaign_|Name~NavalVolley_' passed 197/197
 data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/era-work/eight.runsettings --filter 'Name~BcMatch_' passed 1/1
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --no-build --filter 'Name~CamelPoints_|Name~Caravan|Name~RescueBenefit_|Name~ExpeditionDispatch_|Name~EasternExchange_|Name~BcMatch_|Name~CompanyLiner_|Name~AideBazaar_|Name~Company_|Name~Strongbox_|Name~AccountStorage_|Name~SkillNotes_|Name~OrnamentCommission_|Name~Colony' passed 239/239
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
 ref [1] https://www.gamecity.ne.jp/dol/btlcamp/index.htm | Japanese official BC guide, retrieved 2026-11-29 | battlefield, victory, defeat, operation end and High-speed Sailing FAQ
 ref [2] resources.uwo-extracted/texts/english/interface.txt | US client dt000002.bin, English block 4 | entries 20702..20717
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | English record 7913 and resources.uwo-decompiled/c/006ad660.c lines 139–149
 test BcMatch_should_disable_attacks_for_20_seconds_when_countdown_begins
 test BcMatch_should_award_2_4_6_when_enemy_player_is_defeated_in_each_zone
 test BcMatch_should_score_defeat_once_when_same_life_event_is_replayed

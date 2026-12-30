@@ -1,0 +1,22 @@
+title Personal recipes and artisan services
+status done
+depends server.production.vigor-cost, server.production.pursuit-category, shared.craft.aide-production
+identity 00878 server.production.recipe-desk
+rule Create three slots for 30 Patriot Awards. Each further slot costs ten times its number. Gate 11 to 15 in order at St. Petersburg 76, San Francisco 81 and Sagres 88, 91 and 96 Trade. At a secretary register distinct portable recipes from one book, discard it once, charge required rank times 1000 home or 5000 abroad. Support confirmed deletion, rearrangement and discounted production only for registered recipes.
+rule Show maximum payable batch, fees, vigor, contribution and held, cargo, household and farm counts. Share carried trade information outside colonies three times daily. At Monday UTC settle pending contribution up to 999 per discipline into balances capped at 50000. Use published discipline costs.
+rule Use eligibility from the aide fleet report and ordinary home outcome policy for production. Debit Sophia on eligible reviewed pursuit crafts only. Credit expertise with matching rank and title only. Refuse missing wisdom and deferred unlocks under D25.
+rule Sailing Era choice (D106) = Extend slot cost progression to slots 14 and 15, 80 contribution per share using the reviewed macaron price. One expertise per matching craft, 100 per rank. Use one lot per aide action. Bind the related title by category code. Quote at most 999 crafts where no lower batch limit exists.
+data Sources = Recipe.txt lines 37 to 79, Recipe__Special.txt lines 9 to 28, M7010 to 7028, M8701 to 8707 and M51200 to 51202
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~Recipe|Name~Production|Name~Pursuit|Name~AideCraft|Name~Florentine|Name~VigorCost|Name~PersonalBook|Name~CommandWindow' passed 262/262
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 121/121
+test PersonalBook_should_open_three_slots_when_thirty_awards_are_paid
+test PersonalBook_should_consume_one_source_when_registering_multiple_recipes
+test PersonalBook_should_preserve_all_slots_when_reordering_then_deleting
+test PersonalBook_should_gate_higher_capacity_when_trade_level_is_low
+test FlorentineInfo_should_stop_at_three_when_sharing_each_day
+test FlorentineInfo_should_credit_once_with_cap_when_monday_arrives
+test ProductionQuote_should_limit_batch_when_hold_or_vigor_runs_short
+test PursuitCraft_should_debit_sophia_and_train_when_matching_title_and_rank
+test AideCraft_should_refuse_when_assignment_is_missing
+test AideCraft_should_spend_materials_once_when_african_clothes_are_replayed

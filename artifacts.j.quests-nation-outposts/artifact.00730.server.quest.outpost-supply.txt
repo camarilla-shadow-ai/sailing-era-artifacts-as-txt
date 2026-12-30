@@ -1,5 +1,5 @@
 title Supplying and developing nation outposts in Latin America and Southeast Asia
-status undone
+status done
 depends server.world.colonial-development
 identity 00730 server.quest.outpost-supply
 term Nation outpost = a development port owned by one nation or an alliance, grown by player supplies
@@ -28,10 +28,13 @@ rule Pay 1 Patriot Award per 25 experience after the rank modifier, ignoring the
 rule Present Discovery accepts only this week's nation-specific card list; the list changes at 00:00 Monday.
 rule Run the weekly city type check per outpost from one snapshot, then lower each value by 100.
 rule Sailing Era choice: all nine outposts use one supply list; their nations are set in the world catalog, not here.
+rule Sailing Era choice (D106) = Use the allied towns, provisional columns and growth in 00877. M6824 resolves the upgrade floor at two improvements. Quest series excluded (D25).
 data Supply list = artifacts.j.quests-nation-outposts/artifact.00730.server.quest.outpost-supply.supply-list.txt
 data Development actions = Invest (Town Official) | Present Discovery (Town Official) | Donate Ship (Shipyard Master) | Supply Item (Item Shop Owner)
 data Rank modifier = 1st x0.5 | 2nd x1.0 | 3rd x1.2
 data Patriot Award rate = 1 per 25 experience
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~Outpost|Name~ColonialDevelopment|Name~PresentDiscovery|Name~PortInvestment|Name~CommandWindow' passed 72/72
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
 ref [1] resources.jp/wiki/Colony__Delivery.txt | JP wiki Colony/Delivery, snapshot 2026-11-26, header notes and sections #consumer, #dish, #shipItem, #equipmentItem, #recipe
 ref [2] resources.jp/wiki/Town__GrandCayman.txt | JP wiki town pages Grand Cayman, Cayenne, Trujillo, Willemstad, Caracas, Lima, Panama, Ternate, Ambon, Type row
 ref [3] resources.jp/wiki/Colony.txt | JP wiki Colony, snapshot 2026-11-26, sections #o4188e69, #dock, #prosperous, #k8169836
@@ -45,8 +48,3 @@ test OutpostSupply_should_pay_one_patriot_award_when_experience_is_25
 test PresentDiscovery_should_refuse_card_when_card_is_not_on_this_week_list
 test OutpostCheck_should_make_central_city_when_all_values_are_40000
 test OutpostCheck_should_make_trade_city_when_cultural_is_39999_and_commercial_is_highest
-open Which nation owns Panama, Ternate and Ambon as outposts? Their town pages show only Ally Port.
-open Are the first and fifth supply columns Trujillo and Cayenne? The JP headers are machine-split vertical text.
-open What growth value does one supplied item add? JP guesses experience / 10.
-open Which ship upgrade level does Donate Ship require? JP leaves it as "**".
-open Is this the "Caribbean outpost farming" the user remembered, or did a separate quest series exist?

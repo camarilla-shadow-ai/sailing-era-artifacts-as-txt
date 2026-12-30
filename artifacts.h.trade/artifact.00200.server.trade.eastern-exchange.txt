@@ -8,17 +8,20 @@ fact The JP wiki says an exchange is better when the goods brought are low in Xi
 fact The JP wiki says the merchant needs a caravan rank and East Asian culture contribution above set levels (values not given). [2]
 fact The JP wiki says exchanges are home world only, exclude goods on the Bazaar, take one category, need at least 50 units, cannot repeat until the captain visits another town (not Yuntaishan) and returns, and are limited to 5 per day. [2]
 fact The JP table gives sale values of 20 Eastern special goods at a 100% allied port in 22 regions: 17 reach 72,800 to 78,450 in one to four regions and sell for about 46,000 to 60,000 elsewhere in Europe; Premium Gumo Ink reaches 86,555; Premium Yangzhou Chestnut (65,052) and Premium Luo Han Guo (46,500) sell for about 22,000 elsewhere; Premium Shaoxing Wine sells for 0 in 8 regions. [3]
+fact Eastern Premium Goods allow five exchanges a day. Contribution stops at 60000. Offering every camel cancels expeditions and abandons unclaimed rewards. [4]
 rule At Xian quote a stock-sensitive exchange between eligible classes. On confirmation revalidate both stocks and the offered cargo, then post received units, city stocks and contribution together. Refresh an obsolete quote.
 rule One Xi'an exchange takes one category of East Asian goods and at least 50 units from the captain's hold, not from the Bazaar.
 rule After an exchange the captain must dock at another town other than Yuntaishan before the next exchange at Xi'an.
-rule Sailing Era choice: at most 5 Xi'an exchanges per captain per day, counted from 00:00 server time.
+rule Limit Xi'an Eastern Premium Goods to five exchanges per captain per day.
+rule Sailing Era choice (D106) | Reset that allowance at 00:00 server time.
 rule Sailing Era choice: Eastern special goods use the JP sale values per region until US values are found; the values sit in each goods file.
 rule Sailing Era choice (D106) | Require rank 2, the first caravan activity unlock, and at least 10,000 in one East Asian culture, the first South China port gate. Require the home world, Xi’an broker visit and its active caravan. Show stock percentages to captains with Accounts.
 rule Sailing Era choice (D106) | Start each category at 50%, use the Nanban model at reference value 2,500 without bonuses or town status. Update by 1 point per 100 units in or out. Pull 25% back to 50% every 12 minutes. Pay one land trade point per received unit. Preserve the total cargo cost.
 rule Never accept a Premium product as input to either merchant. Require documented East Asian origin, no local sale or direct purchase, and use the JP value without the US Nanban reduction. Zero price means no listing. Real docking outside Yuntaishan resets the visit, crossing a sea boundary does not. Recheck stock and the UTC day limit on settlement.
-rule At Xi’an allow the broker to accept camels from intimacy 20. Consume only owned camels once. Giving the last camel disbands the caravan including its leader. No growth until another formation fee is paid. Keep points and monthly usage for the captain.
+rule At Xi’an allow the broker to accept camels from intimacy 20. Consume only owned camels once. Keep the last camel during an active expedition under 00199. Otherwise giving the last camel disbands the caravan including its leader. No growth until another formation fee is paid. Keep points and monthly usage for the captain.
 rule At Xi’an spend the same contribution earned from eastern trade or camels for the 18 listed rewards. Enforce rank, cost, inventory space and remaining units in one command. Reset counts on the first of a new UTC month, never by going back. Restore exhausted rank-one offers once on reaching rank two.
 rule Sailing Era choice (D106) | Use 1 to 6 points per camel from the six grade bands, one per grade including ungraded. Use the first two caravan ranks for land trade rank. Preserve the highest attained contribution rank on disbanding to prevent repeated restocks by reforming. Use local JP identities for items without matching US records. Only award items, no automatic activation of their effects.
+rule Limit Land Trade Contribution to 60000 from all sources.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/EasternTrade.txt / page.title=EasternTrade, #e4747883
 data Begin = Japanese wiki / EasternTrade  |  Records 8
@@ -58,9 +61,12 @@ data Sale values = block "JP Eastern special good sale values (JP wiki)" in the 
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Nanban|Name~Market|Name~SettleCargo_|Name~PortInvestment_|Name~TradeGoods|Name~CulturalRestriction_|Name~HoldCargo_|Name~Specialty|Name~ShipHold_|Name~PurchaseOrder_|Name~GoodsPurchase_|FullyQualifiedName~PassengerLinerTests|FullyQualifiedName~DockServiceTests|FullyQualifiedName~PortTests|Name~EasternExchange_|Name~Caravan' passed 500/500
 data Evidence 4 = Japanese Caravan page 954f97238b5afd7a lines 176–203, grade and rank, monthly exchange limit and prices. Rank one: three Aide Voyage Memos 3000/10 each, explorer memorandum 5000/20, notes 2000/20, Hearty Camel Feed 200/20, Special Camel Feed 100/20, Master’s Smithing Tool 25/100, Effective Plague Cure 10/50, Gourd Chicken 3/200, Roujiamo 1/200. Rank two: Han staff 10000/1, three Aide Voyage Records 9000/3 each, explorer guide 10000/20, Mutton Hot Pot Soup 4/200, Biangbiang Noodles 2/200.
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~CamelPoints_|Name~Caravan|Name~EasternExchange_|Name~Nanban|Name~PedlarBuyback_|Name~Inventory_' passed 157/157
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --no-build --filter 'Name~CamelPoints_|Name~Caravan|Name~RescueBenefit_|Name~ExpeditionDispatch_|Name~EasternExchange_|Name~BcMatch_|Name~CompanyLiner_|Name~AideBazaar_|Name~Company_|Name~Strongbox_|Name~AccountStorage_|Name~SkillNotes_|Name~OrnamentCommission_|Name~Colony' passed 239/239
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
 ref [1] artifacts.h.trade/artifact.00200.server.trade.eastern-exchange.txt | Japanese wiki / EasternTrade / page.title=EasternTrade, #e4747883
 ref [2] resources.jp/wiki/EasternTrade.txt | JP wiki EasternTrade, snapshot 2026-11-26, sections Overview, Check Inventory, Prerequisites, Condition
 ref [3] resources.jp/wiki/EasternTrade__table1.txt | JP wiki EasternTrade/table1, snapshot 2026-11-26, List of Eastern Special Goods (20 rows)
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | English record 8427, 36009–36010
 test EasternExchange_should_grant_contribution_when_exchange_settles
 test EasternExchange_should_preserve_cargo_when_stock_quote_is_stale
 test EasternExchange_should_refuse_exchange_when_49_units_are_offered
@@ -80,6 +86,8 @@ test CamelPoints_should_disband_and_keep_credit_when_the_last_camel_is_given
 test CamelPoints_should_pay_from_eastern_trade_credit_once_when_an_item_is_claimed
 test CamelPoints_should_preserve_points_when_inventory_is_full_or_the_captain_is_away
 test CamelPoints_should_refresh_exhausted_stock_when_rank_two_or_a_new_month_opens
+test CamelPoints_should_stop_at_sixty_thousand_when_donating_above_the_limit
 open What caravan rank and East Asian contribution open the Xi'an merchant?
 open No US source for Xi'an exchange or Eastern special good prices was found; are US values lower like the 2nd Age nanban cut?
 open How does Xi'an stock set the received amount? Same open as the nanban exchange formula (server.trade.nanban-permit).
+open Should ExpeditionDispatch_should_require_a_free_resident_when_the_caravan_is_rank_two allow giving the last camel and losing expedition rewards under M36009?

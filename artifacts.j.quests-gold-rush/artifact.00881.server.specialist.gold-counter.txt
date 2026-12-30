@@ -1,0 +1,22 @@
+title Mining tools, measured nugget custody and weekly exchange
+status done
+depends server.quest.gold-vein-digging, server.specialist.gold-appraisal, server.specialist.gem-appraisal
+identity 00881 server.specialist.gold-counter
+rule Only a supplied gold unlock enables work. D25 leaves the San Francisco entry quest closed with QuestRequired. Show tools, prices, counters, known points, appraisals, public world standings and the weekly pattern. No other captain's holdings. A pickaxe bought at San Francisco costs 10000 and activation consumes it for one minute.
+rule Bind every ordinary gold find to the exact one-unit lot on the active ship, never a purchase or reservation. In San Francisco show its ducats before confirming payment. A large gold nugget occupies the personal large-find slot until measured here and exchanged. No sale, no change, one item only, confirm any lost weight.
+rule Use the JP pattern rows of 00729, fixed plus A through E from a Monday epoch. The existing daily Kimberley dig keeps its one guaranteed stone and Luanda payout under 00202. Share counters, cost multipliers and large slot with gold.
+rule Sailing Era choice (D106) = Five yields use the five US nonprovisional nugget variants, 1 through 5 grams at 1000 per gram. Gold hit chance rises by 10 percentage points per colour starting at 10. Two missed Chance periods improve visibility by a tier. Each modifier adds one tier to yield, capped at five. Fever is guaranteed, red at peak. Large odds 1 in 20 as at Kimberley, uniform 10 to 50000 grams from exchange bounds. Rank best measured find per captain for two weeks starting on Mondays from 1970-01-05, earlier first on ties.
+rule Sailing Era choice (D106) = One point per mine. Use Search vigor 5, one Search proficiency and one adventure experience per paid dig up to 100 paid gold digs per UTC day (five ordinary cycles). Never advance on refused digs. No retroactive extra turns.
+rule Match weekly items by client ID or catalog name. An unmapped reward is a named collectible only, without an invented effect. Appraise a large find once before offering exchange.
+data Evidence = 00693 miners-pickaxe, 00810 gold-dreamer, trade_good 1600570 to 1600574, M42902 to 42918 and 00729 exchange companion.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~Gold|Name~ChanceTime|Name~FeverTime|Name~Nugget|Name~MiningTools|Name~Kimberley|Name~GemAppraisal|Name~Title|Name~CommandWindow' passed 120/120
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 121/121
+test MiningTools_should_expire_when_one_minute_passes
+test GoldRush_should_require_quest_when_captain_lacks_access
+test ChanceTime_should_reopen_after_fifteen_when_all_six_miss
+test LargeGoldNugget_should_block_fever_when_already_held
+test GoldRanking_should_count_one_best_per_captain_when_weights_repeat
+test GoldExchange_should_require_confirmation_when_remainder_would_be_lost
+test GoldRush_should_charge_once_when_paid_dig_replays
+test GoldAppraisal_should_pay_the_original_lot_once_when_the_captain_returns_to_port

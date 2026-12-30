@@ -3,15 +3,21 @@ status done
 depends server.crew.hire-aide, server.trade.settle-cargo
 identity 00344 server.social.aide-bazaar
 fact An aide can act as a bazaar vendor. [1]
-rule Assign an available aide to a stall with escrowed sale lots. Process purchases against the current lot balance even while the owner is away. Closing the stall releases the aide and returns unsold goods plus sale proceeds once.
-rule Sailing Era choice (D106): Reserve an idle resident aide with one whole cargo lot per stall at the opening port. Allow partial sales there with no company commission. Hold proceeds until the owner closes at the same port.
+fact Reserve aides need Trust 50. Sales proceeds are payable at any bank or the aide, returns only in the original town. Modes last 48 or 60 hours and resuming keeps conditions and closing time. [2]
+rule Assign an available aide to a stall with escrowed sale lots. Process purchases against the current lot balance even while the owner is away. Closing the stall releases the aide and returns unsold goods plus any remaining sale proceeds once.
+rule Sailing Era choice (D106): Reserve an idle resident aide with one whole cargo lot per stall at the opening port. Allow partial sales there with no company commission. Use the ordinary 48-hour mode. Preserve the original closing time and price through a pause.
 rule Refuse non-tradable goods before assigning the aide. Use company shop checks on offers, quotes and purchase without blocking returns.
+rule Pay available proceeds once at any bank or at the aide. Return unsold stock only in the original town. See 00876 for seller controls.
 data Evidence 1 = resources.jp/wiki/Adjutant.txt / page.title=Adjutant, #bazaar
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3698/3698 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 88/88
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~CaptainTrade_|Name~ShopConsignment_|Name~AideBazaar_|Name~YardImprovement_|FullyQualifiedName~ImprovementTests|Name~RecipeBook_|Name~HireAide_|Name~AideExperience_' passed 72/72
 data Test result = 2026-12-29 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings --filter 'Name~CaptainTrade_|Name~ShopConsignment_|Name~Check_providers_' passed 5/5
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3871/3871 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 97/97
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --no-build --filter 'Name~CamelPoints_|Name~Caravan|Name~RescueBenefit_|Name~ExpeditionDispatch_|Name~EasternExchange_|Name~BcMatch_|Name~CompanyLiner_|Name~AideBazaar_|Name~Company_|Name~Strongbox_|Name~AccountStorage_|Name~SkillNotes_|Name~OrnamentCommission_|Name~Colony' passed 239/239
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
 ref [1] artifacts.c.aides/artifact.00116.server.crew.hire-aide.adjutant.japanese-wiki.txt | Japanese wiki / Adjutant / page.title=Adjutant, #bazaar
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | English record 6388–6397 and resources.uwo-decompiled/c/00645be0.c lines 188–200
 test AideBazaar_should_settle_sale_when_owner_is_absent
 test AideBazaar_should_return_unsold_stock_when_stall_closes
 test AideBazaar_should_leave_the_aide_free_when_non_tradable_stock_is_offered
+open Should the two existing AideBazaar tests using zero Trust change to require Trust 50?

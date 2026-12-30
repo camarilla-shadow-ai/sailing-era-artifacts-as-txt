@@ -1,5 +1,5 @@
 title Gold Rush gold vein digging and Kimberley gem digging
-status undone
+status done
 depends server.specialist.gold-appraisal
 identity 00729 server.quest.gold-vein-digging
 term Digging point = pickaxe icon on the Surveying map of the North America West Coast landing area
@@ -38,10 +38,13 @@ rule A Kimberley Mine dig yields one of the six raw stone trade goods: Sapphire 
 rule Sailing Era choice: the gemstone appraiser stands in Luanda as in UWO; Cape Town gives the route to the mine.
 rule Sailing Era choice: Chance Time opens after 20 digs (JP value); the EN value 14 stays recorded as conflicting evidence.
 rule Sailing Era choice: the Golden Dreamer title goes to the top 9 captains of a two-week ranking per world.
+rule Sailing Era choice (D106) = 00881 settles the yield and odds. Use JP fixed plus A to E and 00:00 Monday UTC, the more complete named list. Retain 00202 equal Kimberley odds across colours. The 20-dig JP rule and 15 after six misses supersede the conflicting English count.
 data Exchange lists = artifacts.j.quests-gold-rush/artifact.00729.server.quest.gold-vein-digging.large-nugget-exchange.txt
 data Digging point colours = grey | blue | yellow | green | red (best)
 data Dig cost = 1,000 ducats | pickaxe x10 | Golden Dreamer x10
 data Title touching this = Gold Dreamer | artifacts.c.titles/artifact.00810.shared.catalog.titles.gold-dreamer.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~Gold|Name~ChanceTime|Name~FeverTime|Name~Nugget|Name~MiningTools|Name~Kimberley|Name~GemAppraisal|Name~Title|Name~CommandWindow' passed 120/120
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
 ref [1] resources.jp/wiki/GoldRush.txt | JP wiki GoldRush, snapshot 2026-11-26, sections #rdf6e8e8, #f928f643, #ndf2d400, #m5dfd61b, #Kimberley, #b69ec2af, #r4cf1fef
 ref [2] resources.fandom/pages/Gold-Rush.txt | EN wiki Gold Rush revision 122456, Requirements, Mechanics, Fever Time, Other Info, Gold Nugget Exchange
 ref [3] resources.jp/wiki/TranscontinentalRailroad.txt | JP wiki TranscontinentalRailroad, #npc row Cheerful Miner

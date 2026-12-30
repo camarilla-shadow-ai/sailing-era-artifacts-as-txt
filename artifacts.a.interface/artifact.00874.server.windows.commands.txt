@@ -1,0 +1,16 @@
+title Local command availability
+status done
+depends server.session.authority
+identity 00874 server.windows.commands
+rule Resolve the authenticated captain’s current port and scene. Return local facility, resident, workshop and nearby actor choices with their target IDs. Disable quest gates and unbound services with reasons.
+rule Show private voyage deadlines, available counts, insurance quotes and the caller’s matching receipt only. A fresh read resolves the new state. Recheck confirmation in the existing action.
+rule Prove the bank and personal quarters round trip over the live game hub. Prove independent entry to Macau, a personal gift, Nanban exchange and sale abroad with no company rights. Use isolated starting supplies and voyages.
+data Evidence = client-window-study sections II, III 2.1 and V 1, English command, city_npc_type and building tables
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~CommandWindow_|Name~TownRoster_|Name~FacilityEntry_|Name~BuyInsurance_|Name~SceneInteraction_|Name~BankTransfer_' passed 20/20
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings --filter 'Name~BankWindows|Name~NanbanWindows' passed 2/2
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5485/5485
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 121/121
+test CommandWindow_should_refresh_quotes_and_receipts_when_the_captain_buys_insurance
+test CommandWindow_should_exclude_foreign_targets_and_bookings_when_quest_access_is_closed
+test BankWindows_should_store_and_return_property_when_buying_quarters_vault_and_insurance_over_hub
+test NanbanWindows_should_gift_exchange_and_sell_when_a_captain_sails_in_without_company_rights
