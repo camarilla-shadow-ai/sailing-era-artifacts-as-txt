@@ -1,0 +1,16 @@
+title Game loop readiness and operational meters
+status done
+depends server.host.dedicated, server.engineering.loop-retries
+identity 01102 server.operations.health
+rule Return sessionId, database reachability and loop progress on /health and respond 503 while a dependency is unhealthy.
+rule Sailing Era choice (D106) Use 2 seconds for a database probe and one wire timeout of grace after a scheduled tick.
+rule Meter reply times, refusals by code, failures, database trips and active connections, loop durations and delays without personal data.
+rule Ship day saves wait for work without becoming stale. Measure delay from the first queued request.
+rule Count plain command refusal codes and exclude mail, advice and other text replies.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7199/7199 | timeout 2400 ./command.e.tests.endtoend.run.sh --no-terminal --no-build passed 197/197 | timeout 2400 ./command.e.crowd.run.sh --no-terminal --no-build (six modes) passed 6/6
+test Health_should_report_failure_and_recovery_when_database_restarts
+test GameLoops_should_detect_stalls_and_measure_delay_when_ticks_run_late
+test CommandMeters_should_count_refusals_and_failures_without_player_data_when_commands_finish
+test DatabaseMeters_should_track_trips_and_connections_when_a_session_returns_to_the_pool
+test GameLoops_should_allow_idle_ship_days_and_detect_a_stalled_save_when_work_arrives
+test CommandMeters_should_count_plain_refusals_when_other_text_is_private

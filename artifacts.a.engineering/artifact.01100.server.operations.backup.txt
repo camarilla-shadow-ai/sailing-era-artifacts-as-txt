@@ -1,0 +1,9 @@
+title Game database backup and restore
+status done
+depends server.host.dedicated
+identity 01100 server.operations.backup
+rule Back up one consistent PostgreSQL snapshot and check the archive before publishing it.
+rule Restore only into an empty database and check the restored migration history, ledgers, captains and world clock.
+rule The restore must leave the changed source database intact.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7199/7199 | timeout 2400 ./command.e.tests.endtoend.run.sh --no-terminal --no-build passed 197/197 | timeout 2400 ./command.e.crowd.run.sh --no-terminal --no-build (six modes) passed 6/6
+test Backup_should_recover_ledgers_captains_and_world_time_when_play_continues_after_snapshot

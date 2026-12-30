@@ -1,0 +1,19 @@
+title Login and hub input safety
+status done
+depends server.session.authority, shared.network.session-handshake, server.engineering.command-logs
+identity 01103 server.operations.input
+rule Each failed login for an existing account counts toward its lockout even when transactions overlap.
+rule Reject absent credentials and malformed commands before mutation. Bound passwords by the registration limit and accept only one token kind at a time.
+rule Sailing Era choice (D106) Limit a connection to 80 commands per second and 10 authentication requests per 10 seconds.
+rule Sailing Era choice (D106) Bound otherwise unbounded player text and textual request keys to the chat limit of 256 characters. Reject empty request keys.
+rule Sailing Era choice (D106) Bound initial sea coordinates to the chart and heading to one turn either side of zero.
+rule Preserve domain refusals for invalid transfers and existing ownership checks for target identifiers.
+rule No query strings, credentials, session tokens or player text in server logs.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7199/7199 | timeout 2400 ./command.e.tests.endtoend.run.sh --no-terminal --no-build passed 197/197 | timeout 2400 ./command.e.crowd.run.sh --no-terminal --no-build (six modes) passed 6/6
+test Login_should_lock_after_five_failures_when_password_checks_overlap
+test ServerLogs_should_omit_credentials_and_query_values_when_a_player_connects
+test HubInput_should_reject_invalid_credentials_when_login_or_resume_is_malformed
+test HubInput_should_reject_invalid_chart_positions_when_entering_the_sea
+test HubInput_should_protect_receipts_and_captains_when_keys_or_text_are_invalid
+test HubInput_should_keep_the_wallet_when_amounts_are_invalid
+test HubInput_should_refuse_until_refill_when_a_connection_exceeds_its_budget
