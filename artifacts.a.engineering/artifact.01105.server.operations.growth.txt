@@ -1,0 +1,14 @@
+title World storage growth and bounded retention
+status processing
+depends server.storage.command-receipt, server.operations.settings, server.npc.captain
+identity 01105 server.operations.growth
+rule Measure physical bytes including indexes and row counts by table over seven simulated ship days with 500 captains and 571 NPCs. Report the unbounded 365 day projection separately.
+rule Sailing Era choice (D106) Keep complete receipts including the request key, original result, digest and revision indefinitely for replay, quote settlement and loot. Use PostgreSQL compression for large results.
+rule Preserve append-only NPC history (00825), ship day wages and active voyage progress, trade settlements and prices in ledgers, journals, mail, event consumption and all other player records.
+rule Sailing Era choice (D106) Keep published Master notices for 30 days after publication. Keep pending messages and events for other consumers. Keep open market volumes, future windows and seven days after a scheduled condition ends, beyond the one day catch-up.
+rule Sailing Era choice (D106) Keep expired or revoked token families for seven more days. Keep all spent tokens while the family still has access or a usable successor. Delete child rows before the family.
+rule Sailing Era choice (D106) Retain 2 to 3650 days for market conditions and 1 to 3650 days for notices and tokens. Clean 256 rows per table every 5 seconds by default, 1 to 1000 rows and 1 to 3600 seconds. Skip locked rows, bound waits and retry from committed state after restart.
+test Growth_should_measure_each_table_when_five_hundred_captains_play_a_week
+test Retention_should_refuse_unsafe_limits_when_loading_settings
+test Retention_should_keep_live_rows_and_ledgers_when_cleaning_old_data
+test Retention_should_resume_in_batches_when_a_locked_row_is_released_after_restart
