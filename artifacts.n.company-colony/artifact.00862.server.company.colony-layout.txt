@@ -1,5 +1,5 @@
 title Colony land and building places
-status undone
+status done
 depends server.company.colony-founding, shared.catalog.colony-building-terms
 identity 00862 server.company.colony-layout
 fact The town area is 40x42 blocks. A central street of 40x2 blocks divides two building areas of 40x20 blocks. [1]
@@ -16,6 +16,7 @@ rule Sailing Era choice (D106): moving or turning a building costs a tenth of it
 rule Buildings may use columns 1 to 20 and 23 to 42 in rows 1 to 40. Nothing may be built in rows 41 and 42.
 rule One rearrangement changes one to three buildings. Check the final map as a whole, so two buildings can change places. Charge once or not at all.
 rule Sailing Era choice (D106): the five brush patches start with their upper left block at 4,5 | 14,24 | 7,34 | 27,10 | 36,30.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5375/5375 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/col.runsettings passed 116/116
 ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #l0330e07, #lcbb172e, #qe6cb40e, #z4496676 and #x9a662d2
 ref [2] resources.uwo-decompiled/c/0065e730.c | client map geometry
 ref [3] resources.uwo-decompiled/c/0075dae0.c | rearrangement count; the charge is in 0075da60.c beside it

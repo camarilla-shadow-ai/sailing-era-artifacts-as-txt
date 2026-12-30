@@ -1,5 +1,5 @@
 title Colony guests, wares and recipes
-status undone
+status done
 depends server.company.colony-services, server.company.colony-immigration
 identity 00872 server.company.colony-visitors
 fact Guests come at the first cycle after the date changes and stay for one day. More immigrants bring more guests. [1][2]
@@ -13,13 +13,19 @@ rule Repair tools are given once per captain and day. Wares and recipes follow t
 rule Opening a purchase request ticket needs free inventory space and gives one listed prize with equal chances.
 rule Hide a recipe or ware until its product, materials and prices are matched to real records.
 rule Use the English prize lists of the twelve ticket pages where they exist, and the Japanese row otherwise.
+rule Sailing Era choice (D106): Use English ticket lists over machine translations, one per unspecified quantity. Give each eligible building guest an independent daily roll. Use the 40 durability Xanadu chest variants. Craft one wearable per verified recipe. Use verified catalog outputs Garam Masala, Mysterious spices and Medicine Pot for blank rows 22, 23 and 27.
+rule Sailing Era choice (D106): Match translated products by unique English equipment name, durability, defence and formality. Use the owner ingredients Iron 5 instead of Steel, Leather Cord 40 instead of 30. The brooch recipe and English book specify Sapphire 5 for First Mate.
+rule Sailing Era choice (D106): An immigration ticket may be opened if already owned. Never issue one for the temporary daily supply action.
 data Wares = artifacts.n.company-colony/artifact.00872.server.company.colony-visitors.wares.txt
 data Tickets = artifacts.n.company-colony/artifact.00872.server.company.colony-visitors.tickets.txt
 data Recipes = artifacts.n.company-colony/artifact.00872.server.company.colony-visitors.recipes.txt
 data Places = artifacts.n.company-colony/artifact.00872.server.company.colony-visitors.places.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5375/5375 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/col.runsettings passed 116/116
 ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #bc3859a9, #q2ff949b, #item and #n6b6ab41
 ref [2] resources.fandom/pages/Company-Colony__Immigration.txt | EN wiki revision 122638, People
 ref [3] resources.fandom/pages/Purchase-Request-Ticket-No.1.txt | EN wiki, tickets 1 to 6; the pages Immigration-Attraction-Reward-Ticket-No.1 to No.6 are beside it
+test ColonyGuest_should_issue_one_prize_when_the_open_request_repeats
+test ColonyGuest_should_make_the_verified_recipes_when_the_guest_arrives
 test ColonyGuest_should_stay_the_same_when_a_new_cycle_starts_on_the_same_day
 test ColonyGuest_should_not_come_when_the_building_is_missing
 test ColonyGuest_should_sell_a_ticket_when_the_captain_pays_500000

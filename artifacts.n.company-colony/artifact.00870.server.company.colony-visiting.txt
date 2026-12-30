@@ -1,5 +1,5 @@
 title Visit other company colonies
-status undone
+status done
 depends server.company.colony-founding
 identity 00870 server.company.colony-visiting
 fact A captain registers a colony through the character information of one of its members, only while in a town. Up to 3 can be registered and removed in the port permit window. [1]
@@ -9,9 +9,12 @@ rule Register a colony only in a town, from a member of a company whose colony i
 rule When a colony closes or is abandoned, remove its registrations. A captain already inside may stay until they leave.
 rule Visitors can enter, supply, repair, trade and use services, but never build, invest, decorate or move anything.
 rule Sailing Era choice (D106): only the leader or a deputy opens or closes the colony. A new colony is open.
+rule Sailing Era choice (D106): At abandonment restore moored ships at the landing so captains can return to sea. Passengers without a ship go back to their last port.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5375/5375 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/col.runsettings passed 116/116
 ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #yd5bf035 and #p082d4de
 ref [2] resources.fandom/pages/Company-Colony__Tips.txt | EN wiki revision 122575, item 2
 ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | US client window texts, rows 8902, 8916 to 8918 and 25219
+test ColonyVisit_should_restore_the_moored_ship_when_the_colony_is_abandoned
 test ColonyVisit_should_open_when_a_member_of_that_company_is_selected_in_town
 test ColonyVisit_should_be_refused_when_the_captain_is_at_sea
 test ColonyVisit_should_be_refused_when_three_colonies_are_registered

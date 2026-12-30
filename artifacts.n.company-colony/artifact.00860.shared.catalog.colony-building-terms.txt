@@ -1,5 +1,5 @@
 title Colony building terms
-status undone
+status done
 depends shared.catalog.settlement-plan
 identity 00860 shared.catalog.colony-building-terms
 fact The Japanese table lists footprint, decoration places, materials, first cost, investment bundles, bundles used per cycle, effect and population for every building. [1]
@@ -11,6 +11,7 @@ rule Sailing Era choice (D106): follow the Japanese bundles where the two tables
 rule Hide client records named with an asterisk from players.
 rule Keep record 76 unavailable. A building has at most three material lines.
 data Building terms = artifacts.n.company-colony/artifact.00860.shared.catalog.colony-building-terms.buildings.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5375/5375 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/col.runsettings passed 116/116
 ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, section #lcbb172e
 ref [2] resources.fandom/pages/Company-Colony__Buildings.txt | EN wiki revision 123091, Description and Utility, Construction and Markets
 ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/colony_building.jsonl | US client colony_building, record 76

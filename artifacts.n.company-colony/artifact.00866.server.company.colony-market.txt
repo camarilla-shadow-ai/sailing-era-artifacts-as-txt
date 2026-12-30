@@ -1,5 +1,5 @@
 title Colony markets and goods
-status undone
+status done
 depends server.company.colony-population
 identity 00866 server.company.colony-market
 fact Goods need a market of their kind, a production building, population and four development levels. [1][2]
@@ -15,6 +15,7 @@ rule Sailing Era choice (D106): Florida and Louisiana use the Georgia table, bec
 rule Sailing Era choice (D106): the price of a cycle is 90 to 110 percent of the base price. The colony buys goods at 70 percent of an ordinary port price. Visitors get half of the member quantity. The block at the same place lasts until the next cycle of the first colony.
 rule The offered goods are fixed at the start of a cycle, so a finished building changes them at that cycle.
 rule Buying and selling follow the ordinary trade rules for hold, skills, experience and receipts.
+rule Sailing Era choice (D106): Use upper middle ordinary buy price and quantity per good, then trade category, then all listings. Stock per cycle covers one base allotment per standard company seat (50). Use 475 over disputed 465. Use 70 percent of middle ordinary regional sale value where available, with ordinary local resale safeguards.
 data Goods North American specialties = artifacts.n.company-colony/artifact.00866.server.company.colony-market.goods-north-american-specialties.txt
 data Goods New France = artifacts.n.company-colony/artifact.00866.server.company.colony-market.goods-new-france.txt
 data Goods New England = artifacts.n.company-colony/artifact.00866.server.company.colony-market.goods-new-england.txt
@@ -23,6 +24,7 @@ data Goods Virginia = artifacts.n.company-colony/artifact.00866.server.company.c
 data Goods Carolina = artifacts.n.company-colony/artifact.00866.server.company.colony-market.goods-carolina.txt
 data Goods Georgia = artifacts.n.company-colony/artifact.00866.server.company.colony-market.goods-georgia.txt
 data Kinds = 0:5 | 201:6 | 251:7 | 475:8 | 1001:9 | 1301:10
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5375/5375 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/col.runsettings passed 116/116
 ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, section #z58bb4d3
 ref [2] ../sailing-era-artifacts-as-txt.archieves/resources.fandom/pages.sqlite3 | EN wiki pages NA Specialty, New France, New England, New Netherland, Virginia, Carolina and Georgia, revisions 122585 and 122644 to 122649
 ref [3] resources.fandom/pages/Company-Colony__Buildings.txt | EN wiki revision 123091, Description and Utility

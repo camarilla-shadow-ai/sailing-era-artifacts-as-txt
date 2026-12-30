@@ -1,5 +1,5 @@
 title Colony population and building slots
-status undone
+status done
 depends server.company.colony-construction
 identity 00864 server.company.colony-population
 fact While there is room, 30 people arrive in each cycle. The town status adds 0, 2, 4, 6, 8 or 10. [1][2]
@@ -14,6 +14,7 @@ rule When a residence is demolished and capacity falls below the population, the
 rule Sailing Era choice (D106): Justine visits with a chance of 10 percent per cycle, stays one cycle and doubles the next arrivals once, however many captains talk to them.
 rule Capacity never exceeds 20000. A residence above the limit is allowed after a warning.
 data Slots = 0:10 | 100:15 | 250:20 | 400:25 | 600:30 | 900:35 | 1300:40 | 1800:45 | 2400:50
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5375/5375 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/col.runsettings passed 116/116
 ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #r543f56a and #fg234asd
 ref [2] resources.fandom/pages/Company-Colony__Population.txt | EN wiki revision 122466, all tables
 ref [3] resources.fandom/pages/Company-Colony__Buildings.txt | EN wiki revision 123091, Residences and Other Buildings

@@ -1,5 +1,5 @@
 title Colony immigration status
-status undone
+status done
 depends server.company.colony-population, server.company.colony-market
 identity 00871 server.company.colony-immigration
 fact Four kinds of immigrants exist: agricultural, industrial, technical and social. [1]
@@ -17,6 +17,8 @@ rule Sailing Era choice (D106): after 30 days without a report every bar loses 1
 rule Quest reports from artifact 00728 use the same entry when they exist.
 rule A bar is full at 50000 points.
 rule Sailing Era choice (D106): a recruital paper adds 250 points and a bond 1000 points to its bar. The item is used up only when points were added.
+rule Sailing Era choice (D106): Use native purchase categories 1 through 4 for the four supply groups and require traceable purchases outside the colony region. Queue excess intake. Prefer the colony-specific 30 idle days over the 15-day quest source, rounding each remaining bar down.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5375/5375 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/col.runsettings passed 116/116
 ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | US client window texts, rows 5531 to 5534 and 45101 to 45105
 ref [2] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #ImmigrationAttract and #k831828c, and resources.jp/wiki/Quest__ImmigrationAttract.txt
 ref [3] resources.fandom/pages/Company-Colony__Tips.txt | EN wiki revision 122575, coloured ore guide

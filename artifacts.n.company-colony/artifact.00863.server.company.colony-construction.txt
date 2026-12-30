@@ -1,5 +1,5 @@
 title Colony construction and investment
-status undone
+status done
 depends server.company.colony-layout
 identity 00863 server.company.colony-construction
 fact A construction cycle is 2.5 hours since 2016-08-02 and was 5 hours before. It starts from the founding time, rounded to ten minutes. [1]
@@ -18,6 +18,8 @@ rule Missed cycles after a server stop are settled in order, each once.
 rule A finished building opens its service and points once for the whole company.
 rule Sailing Era choice (D106): one Mass Construction Permit allows its captain one more open building and is used up only when that building starts.
 rule Justine advances funded buildings by two stages in the affected cycle.
+rule Sailing Era choice (D106): Anchor at the preceding ten-minute boundary to allow a shorter first cycle. Test cycles shorter than ten minutes start at founding. ColonySettings.CycleSeconds defaults to 9000.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5375/5375 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/col.runsettings passed 116/116
 ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #l0330e07, #fg234asd and #peaeafc1
 ref [2] resources.fandom/pages/Company-Colony__Buildings.txt | EN wiki revision 123091, introduction
 ref [3] resources.uwo-decompiled/c/00759ae0.c | lines 112 to 119

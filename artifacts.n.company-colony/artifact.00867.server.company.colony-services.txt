@@ -1,5 +1,5 @@
 title Colony bank, tavern, shipyard, archives and craft shop
-status undone
+status done
 depends server.company.colony-construction
 identity 00867 server.company.colony-services
 fact The bank offers deposits, withdrawals, the vault and item receipt, but no quarters or shared storage. The first talk after completion adds 5 vault slots for members and visitors who already have vault slots. [1]
@@ -13,8 +13,12 @@ rule Grant the 5 vault slots once per captain, whatever number of colonies they 
 rule Offer a ship or hull listed for the Company Colony only when the shipyard rank and its population requirement are reached.
 rule Apply the Rank 3 rebuild cost and success once.
 rule Offer a craft shop recipe only when its population requirement is reached.
+rule Sailing Era choice (D106): Use the recorded colony yard development and Ironsides 3000 gates as population, never investment. Rank 3 success is a relative 20 percent increase capped at 100 percent. Current grade work succeeds deterministically. Use Lisbon meals and 86 ducats per durability repair from the timber price. Under 2000 and blank recipes start at shop opening. One Warrior Feathers per successful craft like neighbouring garments.
+rule Sailing Era choice (D106): Unique equipment stats also verify Hunters Tunic, Leather Mantle, Sash Tunic, Ribbon and Feather, War Bonnet and Hair Band. The companion takes precedence for three suede in Leather Mantle.
 data Craft shop recipes = artifacts.n.company-colony/artifact.00867.server.company.colony-services.craft-shop-recipes.txt
 data Archives = A Seville | B Lisbon | C Venice | D Marseille | E Amsterdam | F London
+data Leather Mantle = product 46503 | Suede 1500314 x 3 | supplementary NUnit check ColonyCraftShop_should_use_three_suede_for_the_matched_leather_mantle
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5375/5375 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/col.runsettings passed 116/116
 ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #a00dfd42, #t154718d, #l5ee4bdd, #p6e81877 and #tbaa9086
 ref [2] resources.fandom/pages/Company-Colony__Tips.txt | EN wiki revision 122575, items 3 and 4
 test ColonyBank_should_add_5_vault_slots_once_when_a_captain_visits_two_colony_banks

@@ -1,5 +1,5 @@
 title Colony decorations
-status undone
+status done
 depends server.company.colony-layout
 identity 00869 server.company.colony-decoration
 fact Decorations stand beside the entrance of houses and shops, on one or two places. They only change the look. [1]
@@ -10,6 +10,7 @@ rule A decoration changes nothing but the look and disappears with its building.
 rule Sailing Era choice (D106): a member may replace a decoration by paying for the new one.
 rule Decorations may be chosen at the start of construction or added later. They move with the building.
 data Decorations = artifacts.n.company-colony/artifact.00869.server.company.colony-decoration.prices.txt
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5375/5375 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/col.runsettings passed 116/116
 ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, section #ac7309e0
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | US client window texts, rows 8907, 8925, 8950, 8952 and 8966
 test ColonyDecoration_should_be_added_when_a_place_is_free

@@ -1,5 +1,5 @@
 title Colony dedicated facilities
-status undone
+status done
 depends server.company.colony-services
 identity 00868 server.company.colony-dedicated-facilities
 fact Three of eight dedicated facilities can stand in one town, one of each, from 5001 people. [1]
@@ -16,11 +16,16 @@ rule Daily gifts, research and tickets are given once per captain and day over a
 rule Sailing Era choice (D106): the stronger effects need an average immigration status of 50 percent. Handling research adds 33 percent of the maximum.
 rule Sailing Era choice (D106): visitors get the same effects as members except for the smaller medicine gift.
 rule The printer gives one ordinary ticket a day and one special ticket with the stronger effect.
+rule Sailing Era choice (D106): Physician halves new tavern conditions like printer time. Round skill book days up. Credit reports at archives or the college use existing academic awards. No extra raw experience or reputation without a base reward.
+rule Sailing Era choice (D106): Arsenal prices use Company Colony vendor records 8815 through 9260, including translated names verified against cannon-audit. Use one coal or lumber for the two zero-quantity refining rows, one verified normal product. Missing lesson fees use nearby rank-one fees of 600000 for North American Languages and 2000 for Request Convoy.
+rule Sailing Era choice (D106): Use the audited vendor prices for the 31 parts. The 8 gun Exploder listing marked Recipe is the matching priced 8 gun offer between the same colony gun rows.
 data Ship parts = Seraphim, Exploder, Motor, Hyperie, Cannon, Caronade, Volcan and Shumine cannon with 8, 10 and 12 guns | Fore and Aft Falcon | Fore and Aft Seiker | Simple Live Oak Plating | Live Oak Plating | Light Live Oak Plating
 data Skills = Adventure guild: Survival, Search, North American Languages | Merchant guild: Jewellery Trading, Spice Trading, Escape | Maritime guild: Penetration, Mine Laying, Request Convoy
 data Production skills = Cooking, Storage, Casting, Sewing, Handicrafts, Alchemy, Linguistics, Shipbuilding
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5375/5375 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/col.runsettings passed 116/116
 ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #lcbb172e, #jb66a1a5 and #bc3859a9
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | US client items, 2100049 and 2100119
+test ColonyArsenal_should_charge_once_and_issue_the_matched_gun_when_repeated
 test ColonyFacility_should_be_refused_when_three_dedicated_facilities_stand
 test ColonyFacility_should_be_refused_when_the_same_kind_stands
 test ColonyFacility_should_be_refused_when_5000_people_live_there

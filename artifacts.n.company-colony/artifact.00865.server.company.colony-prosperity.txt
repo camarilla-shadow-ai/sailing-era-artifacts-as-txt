@@ -1,5 +1,5 @@
 title Colony town status
-status undone
+status done
 depends server.company.colony-population
 identity 00865 server.company.colony-prosperity
 fact Every 500,000 ducats of purchases in the town markets raise the status by one of six steps. Sales do not count. [1]
@@ -8,6 +8,7 @@ rule Status by purchases in the cycle: Quiet below 500,000, Low from 500,000, Br
 rule Read the status bonus at the end of the cycle before halving the pool.
 rule Purchases by visitors count like purchases by members. A cancelled purchase never counts.
 rule Show both booming steps with the one client name Booming.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5375/5375 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/col.runsettings passed 116/116
 ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, section #fg234asd
 ref [2] resources.fandom/pages/Company-Colony__Population.txt | EN wiki revision 122466, Status - Population Increase
 test ColonyProsperity_should_stay_quiet_when_499999_was_spent
