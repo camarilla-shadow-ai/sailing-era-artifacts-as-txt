@@ -2,13 +2,19 @@ title Skill succession and retained advancement
 status done
 depends none
 identity 00900 server.skills.retained-advancement
+fact Aide Elite Skill Guide grants one additional mastery once per aide. [1]
 rule A captain may register a non-native unrefined ordinary skill for one captain in the same port. Block use during registration. Cancel or accept at that port. Move the learned progress once, require a free skill slot and give the receiver the first bestowal slot once per 00702.
 rule Show active timed effects, aide academic course information and learned mastery selections. Allow changing union at its guild master. Never pay joining credit twice.
 rule Show the five blessings with eligibility. Ganador victory qualifies for Athena once a day, opening cannon protection per 00353. Keep quest qualifications closed with QuestRequired. Convert weapon or protective attributes with the matching elemental catalyst. Protect a Hidden Force upgrade only on a failed roll. Reject unearned stones.
-rule Sailing Era choice (D106) | Use a one-day registration and the skill learning price. Move rank and proficiency instead of copying. One learned mastery per aide. Preserve credit only for matching union currencies. Keep daily claims in UTC, use 60 minutes for Poseidon, Ares and Athena and 30 for Metis and Hephaestus. One accepted specimen counts for 50 points. Ares adds one penetration and loading speed per rank. One catalyst per attribute level up to five, reset to one on conversion. Spend a Gemstone of Wisdom per Hidden Force attempt, 80 percent success to rank five. Use a Crystal of Blessing to prevent a drop.
+rule Sailing Era choice (D106) | Use a one-day registration and the skill learning price. Move rank and proficiency instead of copying. One learned mastery per aide before expansion. Preserve credit only for matching union currencies. Keep daily claims in UTC, use 60 minutes for Poseidon, Ares and Athena and 30 for Metis and Hephaestus. One accepted specimen counts for 50 points. Ares adds one penetration and loading speed per rank. One catalyst per attribute level up to five, reset to one on conversion. Spend a Gemstone of Wisdom per Hidden Force attempt, 80 percent success to rank five. Use a Crystal of Blessing to prevent a drop.
 rule Use Protection.txt ranks 2 and 3 at uses 20 and 40. Poseidon on temple exit, Ares after ten labyrinth sectors, Athena for Ganador, Metis for 50 technology points, Hephaestus for successful transmutation. US M44010 disambiguates the duplicate translated deity in the JP forging row. Keep D43 Athena seconds. Use UTC day of the qualifying action.
+rule Sailing Era choice (D106): Consume one 1510900 for one owned idle aide and open the second mastery permanently. Either selection must be learned and distinct. Reject any further expansion.
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Advancement_|Name~GuildAssociation_|Name~SkillSlot|Name~Athena|Name~PotentialStone|Name~Elemental|Name~AideAcademic|Name~Canal|Name~Technology|Name~Transmutation|Name~SkillUse' passed 90/90
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Advancement_|Name~AideAcademic|Name~AideSkill' passed 12/12
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6985/6985
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 175/175
+ref [1] resources.uwo-client/english-tables/item.txt | 1510900, client messages 6063 and 6073-6077
 test Advancement_should_show_the_offer_only_when_addressed_to_the_reader
 test Advancement_should_protect_rank_one_when_an_upgrade_fails
 test Advancement_should_match_daily_blessings_when_the_server_has_qualifying_records
@@ -19,3 +25,6 @@ test Advancement_should_grant_athena_once_when_ganador_was_won_today
 test Advancement_should_convert_an_attribute_when_the_matching_catalyst_is_spent
 test Advancement_should_require_the_quest_when_no_potential_was_earned
 test Advancement_should_spend_protection_only_when_a_rank_would_drop
+test Advancement_should_spend_one_guide_when_expanding_an_aide_once
+test Advancement_should_keep_distinct_learned_masteries_when_a_second_slot_is_open
+test ExpansionJourney_should_keep_aide_and_ship_slots_when_reconnecting

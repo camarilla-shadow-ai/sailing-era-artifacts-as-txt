@@ -1,12 +1,36 @@
 title Challenge journal
-status undone
+status processing
 depends server.quest.discovery-report
 identity 00425 server.progression.challenge-journal
 fact The journal shows challenge missions, and completing missions opens higher missions on login. [1]
+fact The merchant challenge tallies commerce profit, industry contribution and production great successes automatically by character. Each track has three prize levels. [2]
 rule Recompute the captain's next eligible challenge tier on login using committed completions. Show earned awards with a single claim receipt and prevent replay across reconnects.
+rule Sailing Era choice (D106): For a scheduled merchant challenge count positive realized profit from settled market baskets and great successes from completed production batches. Use the activity time within the instance. Ignore quotes, estimates, the event's own results and submitted totals.
+rule Sailing Era choice (D106): Count each committed source receipt once per captain and instance even across login. Mark each crossed tier once and stop that counter at platinum. Publish journal marks alone. Keep industry, lottery tickets and other rewards inactive.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/CharangeMission.txt / page.title=CharangeMission, #i195f250
 data Resource artifacts.j.quests-challenge/artifact.00425.server.progression.challenge-journal.charangemission-source-notes.txt = Japanese wiki / CharangeMission
+data Profit in ducats = Silver 500000 | Gold 2000000 | Platinum 10000000
+data Great successes = Silver 100 | Gold 300 | Platinum 1200
+data Industry contribution in JP = Silver 50 | Gold 200 | Platinum 800 | Unbound
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~MerchantChallenge_|Name~SettleCargo_|Name~Pursuit' passed 51/51
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6985/6985
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 175/175
 ref [1] artifacts.j.quests-challenge/artifact.00425.server.progression.challenge-journal.charangemission-source-notes.txt | Japanese wiki / CharangeMission / page.title=CharangeMission, #i195f250
+ref [2] resources.jp/wiki/LiveEvent__CharangeMissionSpecialMer.txt | JP GVO wiki snapshot 2026-11-26, lines 23-39
 test ChallengeJournal_should_show_next_tier_when_previous_challenge_is_complete
 test ChallengeJournal_should_issue_single_award_when_claim_repeats
+test MerchantChallenge_should_leave_silver_open_when_profit_is_499999
+test MerchantChallenge_should_mark_silver_when_profit_is_500000
+test MerchantChallenge_should_wait_for_gold_when_profit_is_1999999
+test MerchantChallenge_should_mark_gold_when_profit_is_2000000
+test MerchantChallenge_should_wait_for_platinum_when_profit_is_9999999
+test MerchantChallenge_should_mark_all_tiers_once_when_one_sale_earns_10000000
+test MerchantChallenge_should_leave_silver_open_when_great_successes_total_99
+test MerchantChallenge_should_mark_silver_when_great_successes_total_100
+test MerchantChallenge_should_wait_for_gold_when_great_successes_total_299
+test MerchantChallenge_should_mark_gold_when_great_successes_total_300
+test MerchantChallenge_should_wait_for_platinum_when_great_successes_total_1199
+test MerchantChallenge_should_mark_platinum_when_great_successes_total_1200
+test MerchantChallenge_should_keep_the_total_when_a_batch_is_delivered_again
+open Did JP offset losses against profits and which industry contribution record counted?

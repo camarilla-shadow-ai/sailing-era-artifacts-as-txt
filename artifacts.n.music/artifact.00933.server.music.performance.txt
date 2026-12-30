@@ -1,5 +1,5 @@
 title Play a song in port
-status undone
+status done
 depends shared.catalog.songs, server.world.walk-in-town
 identity 00933 server.music.performance
 fact A New World player starts a performance, plays alone or with others, and a better performance gives a stronger buff and more experience. [1]
@@ -15,9 +15,13 @@ rule Everyone in the same scene is told when a performance starts and ends. A ca
 rule A repeated request returns the first result. Buff, experience and durability change once.
 rule Sailing Era choice (D106): reserve the one point of wear at start, since every exit costs it. Changing the instrument, scene or connection breaks off the part.
 rule Sailing Era choice (D115): extra hits lower the score. Divide the points by the number of notes or the number of hits, whichever is greater. More than four hits for each note are refused.
+rule Read the music buff settings once per server process.
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~Performance_should|Name~Instrument_should|Name~SongCatalog_should|Name~Handshake_should' passed 32/32
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
 data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Performance_should|Name~Music|Name~Ensemble' passed 72/72
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6985/6985
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 175/175
 ref [1] https://www.newworld.com/en-us/news/articles/ptr-summer-medleyfaire-event-game-update | official New World notes, musical performance, read 2026-12-30
 test Performance_should_return_the_chart_when_song_starts_in_port
 test Performance_should_refuse_when_captain_is_at_sea

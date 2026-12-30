@@ -45,6 +45,7 @@ fact An English-edition guide says defection discharges the captain from the Roy
 fact Chrono quests stay available even when adventure reputation falls to 0 through defection. [8]
 fact The Japanese paid Player Pirate Evasion service once prevented the reputation gain on major defection or Ottoman contract; reputation no longer rises on defection since 2013-12-03. [9]
 fact The English client item 1510005 Secret Defection Application allows defection without penalty; the Korean consumable 6006 allows asylum without conditions at a home port, not to the Ottoman Empire, and needs the port permit of the target home port's area. [16] [15]
+fact Both editions warn of fleet discharge, aide officer silence, license revocation and half merits at secret defection. [17]
 rule On talking to the court official of a playable nation other than the captain's own, show the Defect command only when every gate below passes for that nation; otherwise show no command.
 rule Refuse every defection to an NPC nation or to the captain's own nation.
 rule Classify the request at request time: major when the target nation's influence share is strictly higher than the current nation's, otherwise minor.
@@ -70,6 +71,7 @@ rule Sailing Era choice: the source item's paid route is not used; the writ is e
 rule Sailing Era choice (D106) | Use the established notoriety threshold 1000 for reward targets (00367, EN agrees). JP Caution and Trust override EN neutral and the older Affection estimate. Compare summed current port percentages, not the daily national power rank. Ties are minor. Investment reputation is separate from the three careers.
 rule Sailing Era choice (D106) | Writ (1510005) replaces ordinary European terms, including termination payment, only for a European target. Retain the reward-target exclusion. Acquisition returns QuestRequired under D25. Patriot Awards use 1500263 and the Suez grant uses 354667.
 rule Sailing Era choice (D106) | Keep company membership and aide service independent. Restore the existing free reacquisition right after a return. Keep story restart closed (QuestRequired, D25). Compare the full current terms to the confirmation including influence.
+rule Sailing Era choice (D106): For 1510005, the specific 22062 warning overrides generic no penalty for service and commerce. End contact and monthly rewards from existing royal commissions of the former nation, keeping records. Return active commerce licenses. Keep spent merit and floor half of unspent personal score and settled balance, preserving national contributions. Preview these effects and invalidate changed terms. Ordinary defection is unchanged. Exclude quest resets under D25.
 data Gates = minor: reputation 20,000, Caution or better | major: reputation 200,000 (estimate), Trust or better | Ottoman contract: level 90, reputation 200,000, rank 10, Suez permit, 10,000,000 D, Affection or better | termination: reputation 200,000, 200 Patriot Awards
 data Losses = minor: -5,000 per reputation type, former nation hostility +80 | major: -50,000 per type, former nation +100 | Ottoman contract: -50,000 per type, former nation = 100, other European nations = 80 | termination: -50,000 per type, Ottoman = 100 | writ: none
 data Kept = court rank, port permits, personal investment totals and purchase rights, quarters and contents (moved), dock storage expansions, ship color rights, completed story chapters (server.history.national-story)
@@ -80,6 +82,9 @@ data Prior test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal 
 data Prior test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Defection_|Name~RoyalAudience_|Name~DockStorage_|Name~PortInvestment_' passed 128/128
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Defection_' passed 46/46
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Defection_|Name~CommerceCampaign_|Name~NationalService_' passed 53/53
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6985/6985
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 175/175
 ref [1] resources.jp/wiki/Government.txt | JP wiki Government, snapshot 2026-11-26, sections #defection, #we2c5b00, #Ottoman and #Ottoman_repeal
 ref [2] resources.jp/wiki/Status.txt | JP wiki Status, snapshot 2026-11-26, Country and Infamy paragraphs, sections #c3d85db2, #vd63e876 and #m18ef1c8
 ref [3] resources.jp/wiki/Update__060607update.txt | JP wiki Update/060607update, snapshot 2026-11-26, section #nca20d98 and header
@@ -96,6 +101,7 @@ ref [13] resources.general/nojoy/citynpc.txt | nojoy / citynpc / id=18896 Barnev
 ref [14] resources.jp/wiki/Town.txt | JP wiki Town, snapshot 2026-11-26, section #permit
 ref [15] resources.general/nojoy/consumable.txt | nojoy / consumable / id=6006 Secret Escape Request Form
 ref [16] resources.uwo-client/english-tables/item.txt | official English client item table, row 1510005 Secret Defection Application
+ref [17] ../sailing-era-remake/resources.domain/client-gap-study.txt | Section C 10, message 22062
 test Defection_should_remove_spent_writ_from_inventory_when_confirmation_is_replayed
 test Defection_should_hide_defect_command_when_any_gate_fails
 test Defection_should_show_defect_command_when_all_gates_pass
@@ -142,6 +148,9 @@ test Defection_should_discharge_from_royal_fleet_when_defection_completes
 test Defection_should_waive_reputation_gate_and_losses_when_writ_is_used
 test Defection_should_consume_writ_when_writ_defection_completes
 test Defection_should_refuse_writ_when_target_is_ottoman_empire
+test Defection_should_silence_officers_and_halve_merit_once_when_the_writ_is_confirmed
+test Defection_should_keep_the_writ_when_commerce_changes_after_preview
+test Defection_should_preserve_officer_contact_and_merit_when_no_writ_is_used
 open What exact total reputation did major defection need? The JP page gives 200,000 as an estimate; the 2006 summary also named rank grade 6 and Affection.
 open Which relation did each edition require: JP Caution (minor) and Trust (major), EN guide Neutral and Trust, 2006 JP Affection for major?
 open Did the English edition gate on notoriety below 1000 instead of reward-target status, as the EN guide states?

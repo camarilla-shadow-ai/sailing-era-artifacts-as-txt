@@ -1,0 +1,37 @@
+title Sagres quiz tournament
+status done
+depends server.master.schedule, server.history.limited-event
+identity 00944 server.master.quiz
+fact A Sagres participant enters daily and chooses one subject. The History, Nature and Art professors each allow five attempts per day. [1]
+fact A Master challenge allows one daily attempt. All five answers must be correct in succession. A wrong answer ends the run. Some distinctions are first wins only. [2]
+rule Sailing Era choice (D106): Open only a reviewed Sagres quiz with original questions in a scheduled window. Verify the captain's visit. Save one subject per captain, instance and UTC day. Hold the correct answer on the server.
+rule Sailing Era choice (D106): Charge a professor attempt on question issue, up to five per professor. Start one Master run in the selected subject per day. Restore the current question on reconnect. Accept only the first answer to the outstanding question before closure or daily reset.
+rule Sailing Era choice (D106): End the Master run on the first wrong answer or fifth correct answer. Record one completion per subject in this instance. Give no items, money or experience.
+rule Sailing Era choice (D106): Use one scheduled Sagres host. Professors allow practice in all three subjects. Rotate five original questions per subject by UTC date. A Master win adds one mark on the first win per subject only.
+rule Verify five concurrent mark events over the hub, including a committed sale and a replayed qualifying hunt settlement. Keep separate totals.
+data Subjects = History | Nature | Art
+data Daily limits = Five questions per professor | One Master run | Five consecutive correct answers
+data History sources = Harrison H4 and the Battle of Trafalgar [3][4]
+data Nature sources = Trade winds, navigation and tides [5][6]
+data Art source = Turner's painting of the Temeraire [7]
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Quiz_should|Name~CampaignStamp_|Name~MerchantChallenge_|Name~HuntSettlement_|Name~FishDelivery_' passed 45/45
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6985/6985
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 175/175
+ref [1] resources.jp/wiki/LiveEvent__QuizRally.txt | JP GVO wiki snapshot 2026-11-26, lines 23-30
+ref [2] resources.jp/wiki/LiveEvent__QuizRally.txt | JP GVO wiki snapshot 2026-11-26, lines 32-42
+ref [3] https://www.rmg.co.uk/collections/objects/rmgc-object-79142 | Royal Museums Greenwich H4, maker, use and completion, read 2026-12-30
+ref [4] https://www.nationalgallery.org.uk/paintings/learn-about-art/paintings-in-depth/heroine-of-trafalgar-the-fighting-temeraire | Trafalgar and final voyage, read 2026-12-30
+ref [5] https://oceanservice.noaa.gov/facts/tradewinds.html | Trade winds, doldrums and sailing routes, read 2026-12-30
+ref [6] https://oceanservice.noaa.gov/facts/tides.html | Gravity and tides, read 2026-12-30
+ref [7] https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire | Turner, NG524, medium and visual description, read 2026-12-30
+test Quiz_should_keep_the_first_subject_when_a_second_selection_is_submitted
+test Quiz_should_issue_the_fifth_question_when_four_professor_attempts_are_used
+test Quiz_should_refuse_a_sixth_question_when_five_professor_attempts_are_used
+test Quiz_should_end_the_run_when_a_master_answer_is_wrong
+test Quiz_should_wait_when_four_consecutive_master_answers_are_correct
+test Quiz_should_complete_once_when_the_fifth_correct_answer_is_replayed
+test Quiz_should_restore_the_question_when_the_captain_reconnects
+test Quiz_should_refuse_a_new_run_when_one_master_run_was_used_today
+test Quiz_should_refuse_a_late_answer_when_the_daily_window_has_ended
+test MarkJourney_should_keep_separate_totals_when_five_manual_events_overlap
+open Did the daily subject limit apply to the professors as well as the Master?

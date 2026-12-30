@@ -5,6 +5,8 @@ identity 00128 server.combat.loot-settlement
 fact The Japanese guide distinguishes capture loot in dangerous waters from mock battles with no plunder. [1]
 fact Nojoy 13227 distinguishes six direct plunder candidates from three appreciation entries, with Leatherwork in both. [2]
 fact The JP guide excludes plunder in mock battles and Epic Sea Feud. [3]
+fact In the spring 2026 hunt the target fleets wait for an attack. Some drops depend on victory and cannot be plundered. [4]
+fact Each fleet member gets an acquisition check at victorious battle end. These opponents do not count towards naval quest eliminations. [5]
 rule Resolve capture using the encounter's loot profile. For a plunder-enabled encounter transfer only eligible owned stacks up to free hold space. Exclude protected storage. Mock battle settles zero plunder. Record one settlement per encounter.
 rule Sailing Era choice (proposed 2026-12-22, owner review): For demo 13227 create a finite virtual cargo pool of one unit each of Nojoy 6997, 6890, 6963, 9208, 2699 and 2688 for the flagship, keyed separately from player items.
 rule Sailing Era choice (proposed 2026-12-22, owner review): On victorious capture select one remaining eligible mapped stack uniformly in ascending native ID order with the saved seed, taking one only if its destination has capacity.
@@ -12,6 +14,9 @@ rule Sailing Era choice (proposed 2026-12-22, owner review): Debit that pool for
 rule Sailing Era choice (proposed 2026-12-22, owner review): On defeat, sinking, withdrawal, tribute or timeout issue no new capture loot and retain only already committed receipts.
 rule Sailing Era choice (proposed 2026-12-22, owner review): For demo payout use the US bindings below, storing both edition keys on the receipt and routing trade goods to the hold and equipment or plating to inventory.
 rule Sailing Era choice (proposed 2026-12-22, owner review): Enable direct capture loot for the ordinary 13227 flagship only, with no independent escort pool or appreciation draw.
+rule Sailing Era choice (D106): For a reviewed hunt site in an open instance record one participation mark per eligible victorious captain and encounter at final settlement. Require confirmed battle participation and the instance's own target. Ignore fleet membership changes after settlement.
+rule Sailing Era choice (D106): Keep hunt marks outside capture loot, seizure and quest progress. Issue no items, experience or ducats for the mark. Leave the ordinary flagship pool unchanged.
+rule Sailing Era choice (D106): Require the configured route and sea at final world battle victory. Exclude sunk, captured, retreated and opposing participants.
 data Evidence 1 = resources.jp/wiki/Boarding.txt / page.title=Boarding, #t5798ea6
 data NPC reward lookup = artifacts.b.npc-fleets/artifact.00493.shared.catalog.npc-fleets.resource-index.txt | Fleet-specific plunder, deck battle and other acquisition methods. Active melee Seize Cargo is specified in artifacts.b.npc-fleets/artifact.00494.server.encounter.seize-cargo.txt.
 data Title touching this = Cranio Espada | artifacts.c.titles/artifact.00810.shared.catalog.titles.cranio-espada.txt
@@ -22,9 +27,15 @@ data Demo US binding from named 00303 record = 9208 Simple Oak Plating additiona
 data Demo US bindings from named 00778 and 00774 records = 2699 Leatherwork trade_good 1600657 | 2688 Arquebuses trade_good 1600851 provisional
 data Conflict = 00493 Juan de Garay 13227 lists 2688 as Arquebuses while 00774 korean-unmatched line 5 has no confident English equivalent.
 data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & ./command.e.tests.endtoend.run.sh --no-terminal passed 2336/2336
+data Mark key = Event instance | Encounter | Participating captain
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~HuntSettlement_|Name~LootSettlement_|Name~CaptureLoot_' passed 21/21
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6985/6985
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 175/175
 ref [1] artifacts.l.combat/artifact.00125.server.combat.boarding-result.boarding-source-notes.txt | Japanese wiki / Boarding / page.title=Boarding, #t5798ea6
 ref [2] resources.general/nojoy/marinenpc.txt | resources.general/source.01.02-dhodatabase.4ab472e97467.sqlite3 | table marinenpc | id=13227, nojoy / marinenpc / id=13227, line 907, Korean 13227, type 1 acquisition methods lines 904-912
 ref [3] resources.jp/wiki/Boarding.txt | JP GVO wiki (snapshot 2026-11-26) Boarding, line 21, lines 20-26, plunder and protected modes
+ref [4] resources.jp/wiki/LiveEvent__RareHunting2026Spring.txt | JP GVO wiki snapshot 2026-11-26, lines 20-26
+ref [5] resources.jp/wiki/LiveEvent__RareHunting2026Spring.txt | JP GVO wiki snapshot 2026-11-26, lines 25-28
 test LootSettlement_should_transfer_eligible_goods_when_capture_allows_plunder
 test LootSettlement_should_leave_hold_unchanged_when_battle_is_mock
 test LootSettlement_should_return_original_receipt_when_settlement_repeats
@@ -39,5 +50,13 @@ test CaptureLoot_should_credit_us_inventory_and_keep_nojoy_key_when_6890_is_draw
 test CaptureLoot_should_credit_us_trade_good_1600851_when_demo_draws_2688
 test CaptureLoot_should_use_inventory_without_cargo_space_when_plating_fits
 test CaptureLoot_should_award_no_flagship_stack_when_only_escort_is_captured
+test HuntSettlement_should_mark_each_participant_once_when_an_event_target_is_defeated
+test HuntSettlement_should_skip_a_late_joiner_when_the_fleet_changes_after_victory
+test HuntSettlement_should_give_no_mark_when_only_plunder_succeeds
+test HuntSettlement_should_give_no_mark_when_a_mock_battle_ends
+test HuntSettlement_should_keep_one_mark_when_final_settlement_is_retried
+test HuntSettlement_should_ignore_the_target_when_the_hunt_has_closed
+test HuntSettlement_should_ignore_a_different_route_when_the_hunt_is_open
 open Which 13227 weights, per-member quantities, cash, experience, fame and non-capture rewards were awarded?
 open Which US Breastplate variant matches 6997 and does 2688 really identify Arquebuses?
+open Which original outcomes qualify a participant who withdrew before the fleet won?

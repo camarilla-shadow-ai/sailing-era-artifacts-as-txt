@@ -3,13 +3,22 @@ status done
 depends server.quest.discovery-report
 identity 00257 server.research.ancient-technology
 fact The Japanese guide describes bringing back Atlantean objects to research ancient technology. [1]
+fact The researcher requests 100 units of the desired trade good to begin. Medicine is among the exchange categories and the ancient ship hull recipe uses 100 Myrrh. [2]
 rule Accept a specified artifact at the researcher only when its expedition source and topic match. Consume the specimen on submission and increment the project once. Expose its configured benefit at the research threshold.
 rule Sailing Era choice (D106): Use the Old Bracelet from Labyrinthos 505167 for the ancient navigation project. The town official acting as researcher at the home capital accepts one personal, committed expedition item award. Grant the Solar Barge research unlock once. This is a personal prerequisite, separate from the national title and any quest.
+rule Sailing Era choice (D106): Configure ancient navigation with Myrrh in the trade catalog. Take 100 units across free active ship lots at the home researcher, preserving reservations and proportional remaining cost. Open one zero-progress project without granting research credit. Require the exchange before any specimen for configured topics. Preserve projects already started.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/AncientTechnology.txt / page.title=AncientTechnology, #tbcbaaee
 data Resource artifacts.p.research/artifact.00257.server.research.ancient-technology.ancienttechnology-source-notes.txt = Japanese wiki / AncientTechnology
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~AncientTechnology_|Name~ExpeditionRecovery_|Name~LabyrinthLayout_' passed 20/20
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~AncientTechnology_|Name~ExpeditionRecovery_|Name~LabyrinthLayout_|Name~SolarBarge_' passed 28/28
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6985/6985
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 175/175
 ref [1] artifacts.p.research/artifact.00257.server.research.ancient-technology.ancienttechnology-source-notes.txt | Japanese wiki / AncientTechnology / page.title=AncientTechnology, #tbcbaaee
+ref [2] resources.jp/wiki/AncientTechnology.txt | Lines 34-37, 143 and Making Ancient Ship Hull
 test AncientTechnology_should_advance_topic_when_matching_specimen_is_submitted
 test AncientTechnology_should_reject_specimen_when_origin_is_unverified
 test AncientTechnology_should_preserve_specimen_when_the_researcher_is_in_another_port
+test AncientTechnology_should_refuse_the_exchange_when_goods_are_wrong_or_short
+test AncientTechnology_should_take_one_hundred_free_units_once_when_opening_the_project
+test AncientTechnology_should_preserve_the_specimen_when_the_required_exchange_is_missing

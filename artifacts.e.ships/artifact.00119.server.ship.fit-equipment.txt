@@ -6,6 +6,8 @@ fact Hull 14168 supports one side cannon fitting and zero bow cannon fittings. [
 fact The Korean ship table gives one figurehead slot and one crest slot on 685 of 689 hulls; the 4 without are operation-use hulls 1154930, 1155123, 1155134 and 1155148. [5]
 fact Bow Falcon has two guns and Stern Falcon has four, with separate position codes. [6]
 fact Corvus has boarding effect 2 while Sterncastle has boarding support 5. [7]
+fact Sailor equipment fits three per hull, gives signed hull modifiers and wears to zero while remaining fitted. Repair tools 1503503 through 1503505 restore 5, 10 and 20. [8] [9]
+fact Client messages 50981 and 50990-50995 give the Japanese cost boundary and the simultaneous retreat restriction. [10]
 rule At a fitting service move an owned part into a compatible hull slot, applying its listed modifiers once. Return a replaced part to inventory. Reject incompatible bow, side or stern placement and require enough free storage for the swap.
 rule Use the six per-hull equipment-slot counts, modified by earned grade bonuses. Refit only an owned eligible item into the matching slot, with space to return the prior fitting. Keep structural construction inputs separate from removable fittings.
 rule Extra armour plates go into the hull's Extra armour slots (ship register Fitting slots). Each fitted plate adds its armour. Sum the fitted plates' sailing speed values as S (zero or negative). Fore-and-aft sail and square sail each change by ceil(B x S / 200), where B is that sail's main plus sub base value times the paneling sail multiplier, truncated, before FS gains, grade bonuses and studding sails. One point of sailing speed is therefore half a percent of base sail. Values per plate are in the extra armour companion. Decided 2026-12-01.
@@ -20,12 +22,21 @@ rule Fit and Unfit use that hull and the captain's own part. Replaying an accept
 rule A new Fit request without a recognizable slot or with an unknown direction returns WrongSlot. Changing the position on an accepted request returns RequestConflict.
 rule Sailing Era choice (owner 2026-12-27): Fit and Unfit require the connected captain to be docked.
 rule Sailing Era choice (2026-12-27, pending owner review): At sea refuse changes with NotAtDock and keep all fittings. Replays of accepted commands return their original receipts even after departure.
+rule Sailing Era choice (D106): Japanese same-category sum at least four wins over English total above four. Suppress all sailor performance and triggers then, exclude broken gear from sums. Use existing voyage wear and repair one owned piece with one tool up to its maximum.
+rule Sailing Era choice (D106): Requerimiento on either side reduces the single retreating side's next boarding strength by three tenths in round one, two in round two and one thereafter. Yanping requires active Attack Prevention Net and fewer crew from round three, adds five retreat points and heals up to five wounded on sole retreat. Neither fires on mutual withdrawal. [11]
 data Evidence 1 = resources.general/nojoy/ship.txt / ship.id=14168, ship_parts
 data Evidence 2 = resources.jp/wiki/ShipItem__Armor.txt / Extra Armouring overview: each -1 sailing speed lowers sail performance before FS upgrade or rebuild by 0.5%
 data Evidence 3 = https://maker.dolshipmaker.vip/ / planner calculation calcEquipSummary: sail cut = ceil(trunc(base sail x paneling sail multiplier) x summed speed / 200); captured 2026-12-01
 data See extra armour = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.extra-armour-values.txt
 data See sprits and spankers = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.sprit-and-spanker-values.txt
 data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2061/2061
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~SailorEquipment_|Name~FitEquipment_|Name~SeaWear_|Name~Melee|Name~ShipSheet_' passed 85/85
+data Additional NUnit coverage = SailorEquipment_should_apply_signed_stats_only_below_four_in_each_category
+data Additional NUnit coverage = SailorEquipment_should_refuse_refitting_at_sea
+data Additional NUnit coverage = SailorEquipment_should_weaken_the_next_melee_only_after_a_single_retreat
+data Additional NUnit coverage = SailorEquipment_should_withhold_recovery_without_the_required_ship_skill
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6985/6985
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 175/175
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[1].txt | Ships (Nojoy / ship) / ship.id=14168, ship_parts
 ref [2] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Playable ship profiles / all ship_id, riding levels, size, performance, equipment slots and handling
 ref [3] resources.jp/wiki/ShipItem__Armor.txt | Japanese wiki / ShipItem/Armor / Extra Armouring overview, sailing speed
@@ -33,6 +44,10 @@ ref [4] https://maker.dolshipmaker.vip/ | DOL ShipMaker planner page / calcEquip
 ref [5] resources.general/nojoy/ship.txt | Korean Nojoy ship, all 689 records, ship_parts.figurehead and ship_parts.crest
 ref [6] resources.uwo-client/english-tables/cannon.txt | UWO English client table cannon (text/4), line 629, US Bow Falcon 730100, Stern Falcon 740100 line 666, Carronade 707600 line 368
 ref [7] resources.jp/wiki/ShipItem__Special.txt | JP GVO wiki (snapshot 2026-11-26) ShipItem/Special, line 32, lines 20-47, Ram, Corvus and boarding support
+ref [8] resources.jp/wiki/ShipItem__Sailor.txt | Overview lines 10-16
+ref [9] resources.uwo-client/english-tables/item.txt | 1503503-1503505
+ref [10] ../sailing-era-remake/resources.domain/client-gap-study.txt | Section C 01, 50981 and 50990-50995
+ref [11] resources.jp/wiki/ShipItem__Sailor__table.txt | Lines 75-76
 test FitEquipment_should_apply_side_part_when_slot_accepts_it
 test FitEquipment_should_refuse_bow_cannon_when_hull_has_no_bow_slot
 test FitEquipment_should_return_old_part_when_replacement_fits
@@ -61,5 +76,6 @@ test FittingWire_should_refuse_request_conflict_when_replay_names_an_unknown_slo
 test FittingWire_should_keep_parts_on_their_own_ships_when_switching_at_dock
 test FittingWire_should_preserve_fittings_when_fit_and_unfit_are_requested_at_sea
 test FittingWire_should_return_receipts_when_port_changes_replay_at_sea
+test SailorEquipment_should_wear_to_zero_and_repair_once_when_fitted_in_port
 open Did bow and stern count against the same gun deck and did opposite sides share reload in the US edition?
 open Which docks offer the fitting service, and what does a refit cost?

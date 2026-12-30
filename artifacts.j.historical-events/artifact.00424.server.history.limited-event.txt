@@ -3,13 +3,37 @@ status done
 depends server.encounter.regional-fleet, server.reward.numbered-lot
 identity 00424 server.history.limited-event
 fact The 2025 smuggler event used hourly fleet appearances and notebooks obtained as spoils for reward exchanges. [1]
+fact Porto enrolment opens the fish festival. The merchant accepts selected fish for coins. A separate gourmet gives dishes only once per day. [2]
+fact The merchant table lists five successive requirements and coin amounts of one, two, four, eight and sixteen. Several fish rows have uncertain quantities. [3]
 rule Define event instances with their own window, eligibility and coupon ledger. During the authored window publish one eligible fleet per hourly slot and accept the notebook at its named exchanger. Retire spawns at closure. Expired historical promotions require an expressly scheduled project event.
 rule Sailing Era choice: Use the server interaction at the named exchanger. Charge the configured notebook stack and grant only a fully supported catalog reward through ordinary inventory and wallet rules. Record one credit for the exchange in the same command.
+rule Sailing Era choice (D106): Run a score only delivery at a reviewed Porto merchant in an expressly scheduled instance. Check enrolment, live visit and window for every delivery. Use one ordinal per instance, captain and UTC day across the listed fish.
+rule Sailing Era choice (D106): Debit the exact required quantity from available cargo with its proportional acquisition cost. Save the next ordinal and nonspendable score in the same transaction. Reject stale ordinals. Replay a receipt without another debit. End after five deliveries or at closure.
+rule Sailing Era choice (D106): Exclude the gourmet, exchange shop, uncertain rows and all other grants. Keep the notebook exchange separate.
+rule Sailing Era choice (D106): Accept a Master catalog window with an explicit event kind and host NPC. At Porto use the configured merchant interaction to enroll and check the same active local actor in reach on delivery.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/LiveEvent__SmugglersHiddenNotebook.txt / page.title=LiveEvent/SmugglersHiddenNotebook, #h968b205
 data Resource artifacts.j.historical-events/artifact.00424.server.history.limited-event.liveevent-smugglershiddennotebook-source-notes.txt = Japanese wiki / LiveEvent/SmugglersHiddenNotebook
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3655/3655 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 85/85
+data Resource artifacts.j.historical-events/artifact.00424.server.history.limited-event.fish-delivery.txt = Porto fish deliveries in order | 7 records
+data Stage scores = 1 | 2 | 4 | 8 | 16 | Maximum daily score 31
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~FishDelivery_|Name~Master_should|Name~LimitedEvent_' passed 22/22
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6985/6985
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 175/175
 ref [1] artifacts.j.historical-events/artifact.00424.server.history.limited-event.liveevent-smugglershiddennotebook-source-notes.txt | Japanese wiki / LiveEvent/SmugglersHiddenNotebook / page.title=LiveEvent/SmugglersHiddenNotebook, #h968b205
+ref [2] resources.jp/wiki/LiveEvent__FestivaldePescador2024.txt | JP GVO wiki snapshot 2026-11-26, lines 26-32
+ref [3] resources.jp/wiki/LiveEvent__FestivaldePescador2024.txt | JP GVO wiki snapshot 2026-11-26, lines 61-75
 test LimitedEvent_should_spend_notebook_once_when_exchanger_matches
 test LimitedEvent_should_spawn_once_when_clock_revisits_same_hour
 test LimitedEvent_should_reject_exchange_when_event_window_is_closed
+test FishDelivery_should_preserve_the_lot_when_twenty_four_sardines_are_offered_first
+test FishDelivery_should_score_one_when_twenty_five_sardines_are_delivered_first
+test FishDelivery_should_require_forty_flounder_when_switching_species_on_the_second_delivery
+test FishDelivery_should_score_sixteen_when_the_fifth_delivery_commits
+test FishDelivery_should_refuse_a_sixth_delivery_when_the_day_is_unchanged
+test FishDelivery_should_restart_at_one_when_the_next_utc_day_opens
+test FishDelivery_should_return_the_first_receipt_when_a_delivery_is_retried
+test FishDelivery_should_preserve_cargo_when_the_instance_has_closed
+test FishDelivery_should_open_only_the_scheduled_window_when_the_master_selects_a_merchant
+test FishDelivery_should_refuse_when_the_merchant_is_no_longer_present
+open Did the original daily ordinal follow the captain, the fish or the city?

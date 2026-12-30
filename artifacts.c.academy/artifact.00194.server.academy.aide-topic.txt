@@ -3,11 +3,46 @@ status done
 depends server.crew.hire-aide
 identity 00194 server.academy.aide-topic
 fact The first aide academy topic begins in Sagres. Later topics and reports are available from scholars elsewhere. [1]
+fact Enrollment at Sagres needs a trait at one hundred on either travelling aide. The Navigator subject separately requires a Navigator trait of at least one hundred. [7]
+fact Six courses list paired studies and specializations. Navigator has nine. Alternative activities contribute different page counts towards one total. Research points and the cost of setting a skill are separate columns. [2][3]
+fact Weapons Trading and Mineral Trading each list fifty pages per casting achievement towards one thousand, but the table prints two hundred repetitions. [2]
+fact A specialization needs the corresponding aide stat at one hundred to be set. Its extra rank requires the captain's matching skill and does not add to an active equivalent support skill. [4]
+fact The update discards an active topic on reassignment, dismissal or removal from the party. [5]
+fact An earlier worksheet gives the same page and point figures for the first six studies but calls the third subject Geology. [6]
 rule Bind topic progress to its enrolled aide. Require Sagres for initial enrollment, then accept eligible reports at other scholars. Completing a topic adds the listed academic skill to that aide only.
 rule Sailing Era choice (D106): Aide Field Techniques uses the two Field Techniques 1 theses (2956900 and 2956906), including their activity pages, thresholds and skill rewards. They grant no captain credits.
 rule Sailing Era choice (D106): Check first enrollment per aide and use confirmed Archives scholar posts outside Sagres.
+rule Sailing Era choice (D106): Keep the existing Field Techniques pair. For the additional Navigator course require a travelling aide with a qualifying trait at enrollment and the enrolled navigator at one hundred in that trait for the subject. Stage the six sets by course, study and rewarded skill. Hold unknown costs, conflicting casting counts and uncertain subject thresholds. Do not publish one until its topic, activity, skill and report gates have reviewed bindings.
+rule Sailing Era choice (D106): Count a verified activity once for the enrolled aide up to the required pages. Invalidate unfinished study on removal from the party. Leave earned skills intact. Award no credits, reputation or experience from these research tables.
+rule Sailing Era choice (D106): Count prior reports on the enrolled aide. Navigator needs 100, the five other courses need more than 100 pending confirmation at equality. Keep duty changes aboard. Offer only rows with a known cost, consistent counts, a skill and at least one verified activity.
+rule Sailing Era choice (D106): Count every twentieth voyage day under way as long-range sailing for a matching aide study. Count melee once per settled world battle in which the student captain engaged. Keep only verified activities on the topic.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 48
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~AideTopic_' passed 2/2
+data Resource artifacts.c.academy/artifact.00194.server.academy.aide-topic.subject-studies.txt = Aide topic and specialization pairs by course | 64 records
+data Prior reports = A dash records no listed condition | Activity increments are pages | Cost refers to setting the specialization
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~AideTopic_|Name~UniversityThesis_|Name~AcademicSubjects_' passed 21/21
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6985/6985
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 175/175
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 48
+ref [2] resources.jp/wiki/Adjutant__CrewSchool__table.txt | JP GVO wiki snapshot 2026-11-26, lines 6-86
+ref [3] resources.jp/wiki/Adjutant__CrewSchool__table2.txt | JP GVO wiki snapshot 2026-11-26, lines 6-86
+ref [4] resources.jp/wiki/Adjutant__CrewSchool.txt | JP GVO wiki snapshot 2026-11-26, lines 43-48
+ref [5] resources.jp/wiki/Update__230620update.txt | JP GVO wiki snapshot 2026-11-26, lines 38
+ref [6] resources.googledrive/railway-and-events-beomi/sheet.28.26-aide-academy-ch4-4.txt | lines 32-47
+ref [7] resources.jp/wiki/Adjutant__CrewSchool.txt | JP GVO wiki snapshot 2026-11-26, lines 12-15, 23-30
 test AideTopic_should_refuse_first_topic_when_outside_sagres
 test AideTopic_should_credit_enrolled_aide_when_report_is_made_elsewhere
+test AideTopic_should_refuse_the_navigator_subject_when_the_navigator_trait_is_ninety_nine
+test AideTopic_should_allow_the_navigator_subject_when_the_enrolled_aide_has_one_hundred
+test AideTopic_should_hide_sail_handling_when_one_prior_report_is_recorded
+test AideTopic_should_meet_the_sail_handling_gate_when_two_prior_reports_are_recorded
+test AideTopic_should_refuse_a_surveying_report_when_pages_total_four_hundred_ninety_nine
+test AideTopic_should_allow_a_surveying_report_when_mixed_activities_total_five_hundred_pages
+test AideTopic_should_keep_the_award_on_one_aide_when_a_report_is_replayed
+test AideTopic_should_discard_unfinished_pages_when_the_enrolled_aide_leaves
+test AideTopic_should_hold_search_when_its_setting_cost_is_unknown
+test AideTopic_should_hold_weapons_trading_when_the_casting_counts_disagree
+test AideTopic_should_keep_other_courses_closed_at_equality_and_open_above_when_the_trait_is_reviewed
+test AideTopic_should_count_long_range_instead_of_normal_sailing_when_day_twenty_is_completed
+open Does the guide mean above one hundred or at least one hundred for the other courses?
+open Are report counts shared between aides and does a mere change of duty on board count as reassignment?

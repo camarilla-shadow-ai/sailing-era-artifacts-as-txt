@@ -4,6 +4,8 @@ depends server.shipyard.improve-hull, server.shipyard.grade-bonus
 identity 00338 server.shipyard.install-skill
 fact Hull 14168 lists ship skill 14099 with material references 8635 and 8641. [1]
 fact The JP skill page says original selection at shipbuilding rank 15 or higher also needs city investment of an unknown amount, and that some original-selection skills are not offered because of the city's investment level. [3]
+fact Japanese item 1503077 names the Ship Feature Expansion Request. The English row is a placeholder. Messages 40528 and 40529 require grade three and confirm replacement. [9]
+fact All optional slots must be filled. The request can instantly add a skill eligible for dedicated installation, retained through optional reset. [10]
 rule At the yard select an available optional or dedicated skill. Verify hull-compatible mode, free slot, materials and any ship-skill prerequisites. Consume inputs once and attach the skill to the hull instance. Reject incompatible recipes before consuming parts.
 rule Match native optional skill recipes to actual FS parts and the hull compatibility list. Allow two ordinary optional slots before grade slot expansion. Keep inherited and dedicated skills separately identified. Grant a dedicated skill in its single replaceable slot at a home-capital master, with the recipe rank, earnable permits, material quantities and eligible ship class. One permit costs 200 national contribution awards at the clerk. Charge the original base price and building duration. A dedicated fit at the FS star cap remains possible and grants no part stat roll or durability restoration.
 rule Select the exact recipe by hull, skill and source row occurrence. Preserve all 3189 planner and 3805 Korean hull-to-skill combinations, including alternative inputs and absent slots. Read required sail, gunport and armament IDs from the chosen row. Resolve caps, installation and activation independently. Filter excluded hulls and withheld unadapted parts before offering any combination. Do not reject an enabled adapted part because its historical source was NC or Papaya.
@@ -15,6 +17,8 @@ rule Use the FS improvement price, access, star and part rolls for optional inst
 rule Pay once per accepted request, including simultaneous retries. A failed save, missing input, incompatible ship, withheld skill or missing yard access leaves the ship and possessions unchanged. Use the captain's accumulated sea days for dedicated orders and collect the fitting at the home-capital master once ready.
 rule Show pending dedicated orders and remaining sea days to their owner at the yard. While a paid fitting is pending, refuse a second installation and keep the hull out of dismantling and donor consumption.
 rule Preserve the rowing restriction on installed Rowing Assistance 2002 so that 00033 permits inheritance only on a rowing target.
+rule Sailing Era choice (D106): Use JP 1503077 at the existing yard with all regular optional slots occupied at grade three or higher. Quote compatible dedicated candidates with one item, no other costs, rank or waiting time. Keep the extra slot distinct, use explicit slot one for replacement, reject stale quotes. Do not add an acquisition route.
+rule Sailing Era choice (D106): Free optional initialization preserves the expansion in extra slot one [10]. An unassigned optional skill without this slot is cleared.
 data Evidence 1 = resources.general/nojoy/ship.txt / ship.id=14168, ship_skills
 data Evidence 2 = resources.general/source.03.03-resskills.103c18d07e37.txt / 74 keyed entries, 00002007 Aide's Cabin, string ID retained
 data Evidence 3 = resources.jp/wiki/Ship__FreeStyle__ShipSkill.txt / page.title=Ship/FreeStyle/ShipSkill, #option
@@ -36,6 +40,9 @@ data Crafting ingredient and product routes = artifacts.i.craft/artifact.00313.s
 data Specification readiness = draft
 data Publication scope = planned
 data Test result = 2026-12-27 ./command.a.all.tests.run.sh --no-terminal passed 1302/1302
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~InstallSkill_|Name~DedicatedFitting_' passed 29/29
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6985/6985
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 175/175
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.ship.nojoy[1].txt | Ships (Nojoy / ship) / ship.id=14168, ship_skills
 ref [2] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.ship-planner.txt | Ship skills (Ship planner / resskills) / 74 keyed entries, 00002007 Aide's Cabin, string ID retained
 ref [3] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.ship-skills.japanese-wiki.txt | Japanese wiki / Ship/FreeStyle/ShipSkill / page.title=Ship/FreeStyle/ShipSkill, #option
@@ -44,6 +51,8 @@ ref [5] artifacts.e.shipbuilding/artifact.00338.server.shipyard.install-skill.tx
 ref [6] artifacts.e.shipbuilding/artifact.00338.server.shipyard.install-skill.txt | Optional skill installations by ship / all ship_id and skill_id combinations with component quantities
 ref [7] artifacts.e.ship-skills/artifact.00447.server.ship.activate-skill.txt | Ship skill effects / all skill_id, requirements, installation, vigor and effect
 ref [8] artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.txt | Shipyard suppliers and component effects / all component keys, price, availability and gate units
+ref [9] ../sailing-era-remake/resources.domain/client-gap-study.txt | C 13, messages 40528 and 40529. Japanese client dt000001 item 1503077
+ref [10] resources.jp/wiki/Ship__Custom__ShipSkill.txt | Expansion Skills lines 75-84
 test InstallSkill_should_install_14099_when_required_parts_and_slot_are_present
 test InstallSkill_should_refuse_install_when_optional_slots_are_full
 test InstallSkill_should_allow_dedicated_slot_when_all_fs_stars_are_used
@@ -68,4 +77,8 @@ test InstallSkill_should_show_remaining_days_and_protect_the_hull_when_a_fitting
 test InstallSkill_should_keep_native_armament_positions_when_equivalent_recipes_reverse_the_parts
 test InstallSkill_should_withhold_a_dedicated_recipe_when_a_linked_item_is_no_longer_available
 test InstallSkill_should_keep_the_rowing_restriction_when_offering_an_installed_skill_for_inheritance
+test InstallSkill_should_refuse_the_extra_slot_when_grade_or_filled_slots_are_missing
+test InstallSkill_should_consume_one_request_when_adding_a_grade_three_extra_skill
+test InstallSkill_should_replace_only_the_extra_skill_when_confirmation_is_current
+test InstallSkill_should_keep_only_the_numbered_extra_slot_when_resetting_optional_skills
 open Which city investment unlocks original selection at shipbuilding rank 15 or higher, and which skills does a city's investment level hide?

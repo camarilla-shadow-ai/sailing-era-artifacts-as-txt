@@ -3,15 +3,32 @@ status done
 depends server.session.authority, server.storage.command-receipt
 identity 00402 server.reward.login-stamp
 fact The login stamp is shared among an account's characters and can be collected by one character per day. [1]
+fact The campaign stamp sheet allowed one daily claim. Completion required fifteen successive login days inside the campaign. A completed sheet still expired at closure. [2][3]
 rule Return the active day and award to eligible sessions. Claim atomically against account and reward day and grant to the winning character.
 rule Sailing Era choice (D106) | Use the documented Queen Christina column in order, fifteen accepted account claims then repeat. Keep progress through absence. The daily day is UTC midnight to midnight. Require a current selected captain, account and binding and the displayed award and date. Reject a date at or before the last accepted date across sessions. Grant the named items only, with no cash substitute or purchase.
+rule Sailing Era choice (D106): Keep the ordinary account board and its progress through absences. For an explicitly scheduled campaign use a separate account and instance calendar with one mark per UTC login date across characters.
+rule Sailing Era choice (D106): Require the current session. Ignore duplicate or earlier dates and restart the streak at one after a missed day. Stop at fifteen. Permit one completion acknowledgement before closing and no late claim. Retain the receipt, retire the counter and start a later instance empty.
+rule Sailing Era choice (D106): Issue marks only. No cash or trial restriction, extra daily items, experience or other awards.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Item__LoginStamp.txt / page.title=Item/LoginStamp, #t16c68bb
 data Resource artifacts.d.rewards/artifact.00402.server.reward.login-stamp.item-loginstamp-source-notes.txt = Japanese wiki / Item/LoginStamp
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~LoginStamp_|Name~NumberedLot_|Name~CommandReceipt_|Name~Session_|Name~SessionAuthority_|Name~Inventory_|Name~PortInvestment_' passed 107/107
+data Campaign completion = 15 consecutive dates | Key account and event instance
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~CampaignStamp_|Name~LoginStamp_' passed 11/11
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6985/6985
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 175/175
 ref [1] artifacts.d.rewards/artifact.00402.server.reward.login-stamp.item-loginstamp-source-notes.txt | Japanese wiki / Item/LoginStamp / page.title=Item/LoginStamp, #t16c68bb
+ref [2] resources.jp/wiki/Update__19Cetus.txt | JP GVO wiki snapshot 2026-11-26, lines 272-277
+ref [3] resources.jp/wiki/Update__200616update.txt | JP GVO wiki snapshot 2026-11-26, lines 110-119
 test LoginStamp_should_grant_once_when_two_characters_claim_same_stamp
 test LoginStamp_should_allow_claim_when_next_reward_day_begins
 test LoginStamp_should_keep_the_limit_when_a_new_session_replays_or_the_clock_moves_back
 test LoginStamp_should_leave_the_stamp_available_when_inventory_is_full
 test LoginStamp_should_return_to_the_first_award_when_fifteen_claims_finish
+test CampaignStamp_should_keep_one_day_when_two_characters_use_the_same_account
+test CampaignStamp_should_restart_the_streak_when_one_daily_login_is_missed
+test CampaignStamp_should_keep_completion_closed_when_fourteen_dates_are_consecutive
+test CampaignStamp_should_allow_one_acknowledgement_when_fifteen_dates_are_consecutive
+test CampaignStamp_should_decline_a_late_claim_when_the_window_has_ended
+test CampaignStamp_should_preserve_ordinary_progress_when_a_campaign_expires
+open Was the historical special sheet shared by the account or tracked separately per character?

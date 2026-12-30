@@ -4,14 +4,29 @@ depends server.world.facility-entry
 identity 00830 server.travel.carriage
 fact The voyage guide names Naples to Rome, Pisa to Florence and London to Oxford. [1]
 fact The English menu has separate commands Ride Carriage, Ride the special carriage and To Small Port Town. [2]
+fact The September 2023 update adds the Venice to Florence carriage and describes travel on to Pisa. [3]
 rule Use the captain's current town to choose the route. Keep the ship moored at the coast and return to the same coastal port. Reject other towns and travel while at sea or inside a facility.
 rule Sailing Era choice (D106): ordinary paired carriages are free and immediate both ways, like entering a facility, with no allowance reset.
+rule Sailing Era choice (D106): Add Venice as an approach to Florence only. Store the coastal origin on entry. Keep it through logout and return to that coast only. Refuse an ambiguous return. Never move the ship between coasts.
+rule Sailing Era choice (D106): Apply the same admission checks, visit cleanup and race interruption as on the Pisa carriage. Clear the saved origin only on successful return or an independent relocation.
 data Routes = London to Oxford | Naples to Rome | Pisa to Florence
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Carriage_' passed 4/4
+data Additional pair = Venice to Florence | Return Venice | Free | Immediate
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Carriage_|Name~ShipRace_|Name~FacilityEntry_' passed 25/25
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6985/6985
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 175/175
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | voyage guide rows 21, 23 and 37, lines 66, 72 and 114
 ref [2] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | command rows 136, 332 and 417
+ref [3] resources.jp/wiki/Update__230919update.txt | JP GVO wiki snapshot 2026-11-26, lines 67-68
 test Carriage_should_return_to_the_same_port_when_visiting_oxford
 test Carriage_should_reach_rome_when_riding_from_naples
 test Carriage_should_reach_florence_when_riding_from_pisa
 test Carriage_should_refuse_when_no_local_route_exists
+test Carriage_should_return_to_venice_when_a_venetian_visit_survives_logout
+test Carriage_should_return_to_pisa_when_the_florence_visit_started_in_pisa
+test Carriage_should_refuse_transfer_when_the_saved_coast_is_missing
+test Carriage_should_keep_the_saved_coast_when_return_admission_fails
+test Carriage_should_interrupt_the_race_when_the_venice_carriage_is_taken
+test VeniceJourney_should_return_to_venice_when_reconnecting_in_florence
 open Which fare and duration applied historically, and what was the destination of the separate small port command?
+open How did JP handle the moored ship and the captain's return after onward travel to Pisa?

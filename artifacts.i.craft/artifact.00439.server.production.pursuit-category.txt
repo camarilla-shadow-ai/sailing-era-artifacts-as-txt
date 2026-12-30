@@ -3,7 +3,13 @@ status done
 depends server.production.execute-recipe, shared.catalog.era-eligibility
 identity 00439 server.production.pursuit-category
 fact Opening the Book of Wisdom after satisfying a category's conditions grants its category and title. Equipping the title enables proficiency gains. [1]
+fact JP requires the category title and a production matching the category's current skill and rank conditions. A category can advance at most one rank per day. [4]
+fact One worksheet reports five crafts per promotion and uses a higher recipe rank. It also confirms a daily limit. [5]
+fact The JP category guide also permits the most advanced available pursuit production with the right title. [6]
 rule Evaluate only reviewed category definitions when the book is opened. Grant each category once, track its proficiency separately and expose recipes at its current rank. Keep categories with deferred prerequisites unavailable until explicitly enabled.
+rule Sailing Era choice (D106): Use only a committed matching production by the title holder. Check the title and category at production time. Derive credit from the reviewed recipe and consume the receipt once. Ignore submitted point totals.
+rule Sailing Era choice (D106): Promote at the reviewed threshold once per captain, category and UTC date. Preserve further earned proficiency. Recheck promotion only on a later eligible production. Leave categories without a reviewed threshold or credit table closed to promotion.
+rule Sailing Era choice (D106): Keep the reviewed Recipe Desk threshold of 100 and one point per successful craft at the current pursuit rank. The JP guide and 00878 agree on matching ranks. Use the recipe binding for skill eligibility.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Skill__Product__Trace.txt / page.title=Skill/Product/Trace, #w49815f1
 data Evidence 2 = pursuit_production.jsonl / English block 4, record 3
@@ -17,8 +23,25 @@ data Title touching this = Sound Inventor | artifacts.c.titles/artifact.00810.sh
 data Title touching this = Aether Seeker | artifacts.c.titles/artifact.00810.shared.catalog.titles.aether-seeker.txt
 data Title touching this = International Chef | artifacts.c.titles/artifact.00810.shared.catalog.titles.international-chef.txt
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3157/3157 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-work/eight.runsettings passed 66/66
+data Promotion key = Captain | Category | UTC date of production
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Pursuit|Name~Production_' passed 39/39
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6985/6985
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 175/175
 ref [1] artifacts.i.craft/artifact.00439.server.production.pursuit-category.skill-product-trace-source-notes.txt | Japanese wiki / Skill/Product/Trace / page.title=Skill/Product/Trace, #w49815f1
 ref [2] artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt | Pursuit production (US client / pursuit_production) / English block 4, record 3
 ref [3] artifacts.i.craft/artifact.00439.server.production.pursuit-category.skill-product-trace-source-notes.txt | Japanese wiki / Skill/Product/Trace / page.title=Skill/Product/Trace, #d8a67230
+ref [4] resources.jp/wiki/Update__20Rhodes-Ephesos.txt | JP GVO wiki snapshot 2026-11-26, lines 66-70
+ref [5] resources.googledrive/railway-and-events-beomi/sheet.17.15-pursuitdetonics-part-1.txt | lines 14-17
+ref [6] resources.jp/wiki/Skill__Product__Trace.txt | JP GVO wiki snapshot 2026-11-26, lines 20-25
 test PursuitCategory_should_grant_category_once_when_book_is_opened_twice
 test PursuitCategory_should_withhold_proficiency_when_category_title_is_unequipped
+test PursuitCategory_should_skip_credit_when_the_required_title_is_not_selected
+test PursuitCategory_should_skip_credit_when_the_recipe_matches_a_different_rank
+test PursuitCategory_should_keep_rank_when_one_point_short
+test PursuitCategory_should_promote_once_when_the_threshold_is_reached
+test PursuitCategory_should_hold_the_next_rank_when_a_second_threshold_is_met_that_day
+test PursuitCategory_should_allow_another_promotion_when_a_new_eligible_receipt_arrives_next_day
+test PursuitCategory_should_ignore_duplicate_credit_when_a_batch_is_replayed
+test PursuitCategory_should_reject_submitted_points_when_the_category_is_bound_to_a_title
+test PursuitCategory_should_skip_credit_when_a_craft_fails
+open Which categories use five crafts and does an equal recipe rank qualify?
