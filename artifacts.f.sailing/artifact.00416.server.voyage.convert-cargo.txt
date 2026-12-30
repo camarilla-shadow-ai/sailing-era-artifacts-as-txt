@@ -1,5 +1,5 @@
 title Convert cargo
-status undone
+status done
 depends server.port.provision-hold, server.progression.learn-skill
 identity 00416 server.voyage.convert-cargo
 fact The Supply skill guide tabulates converting food and drink cargo to ship provisions at sea. [1]
@@ -7,11 +7,15 @@ fact The Foodstuffs table states Provisions rank two. Its entries include one fo
 rule For a listed good quote provision type and output for the captain's own rank. Check available cargo and free supply capacity and convert the confirmed units in one transaction. Reject cargo without a conversion entry.
 rule Remove only the converted share of the cargo lot's acquisition cost, as for a sale.
 rule Sailing Era choice (D106): Supplement only absent rank two entries for ordinary cargo at sea. Preserve existing yields and the catch record for personally caught fish. Leave other ranks unchanged.
+rule Sailing Era choice (D106): The existing exact-rank supply entries take precedence over the food list for Oysters (3) and Pork (4).
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Skill__Supply.txt / page.title=Skill/Supply, #s7a39344
 data Resource artifacts.f.sailing/artifact.00416.server.voyage.convert-cargo.skill-supply-source-notes.txt = Japanese wiki / Skill/Supply
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 2644/2644 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea29/eight.runsettings passed 61/61
 data Resource artifacts.f.sailing/artifact.00416.server.voyage.convert-cargo.rank-two-food.txt = Foodstuffs at Provisions rank two | 15 records
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~ConvertCargo_should|Name~Fishing_should' passed 100/100
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] artifacts.f.sailing/artifact.00416.server.voyage.convert-cargo.skill-supply-source-notes.txt | Japanese wiki / Skill/Supply / page.title=Skill/Supply, #s7a39344
 ref [2] resources.jp/wiki/TradeItem__ByKind1.txt | JP GVO wiki snapshot 2026-11-26, lines 13-80
 test ConvertCargo_should_increase_food_when_eligible_cargo_is_converted

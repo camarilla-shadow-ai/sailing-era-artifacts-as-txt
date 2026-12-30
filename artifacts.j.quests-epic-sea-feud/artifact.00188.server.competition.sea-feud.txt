@@ -1,5 +1,5 @@
 title Epic Sea Feud
-status undone
+status done
 depends server.combat.naval-volley, server.progression.port-permit, server.trade.port-investment
 identity 00188 server.competition.sea-feud
 term Epic Sea Feud = a scheduled national war around one target city; attacking and defending nations with their allies fight in the battle sea areas
@@ -35,12 +35,16 @@ rule Sailing Era choice (D106): A challenge in the current area and window pairs
 rule Sailing Era choice (D106) 2026-12-30: Reserve Wednesday 16 UTC every 21 days starting 2026-12-30 for Spain and Portugal in Lisbon and Gibraltar waters. Ballot order Ceuta, Faro, Malaga. Use one Spare Sail per delivery. Use 50 percent per side when creating initial holdings for these targets. Preserve prior holdings.
 rule Sailing Era choice (D106): For a voting feud in the investment world refuse a new investment quote or deposit at any of its candidate ports from opening until the voting deadline. Apply the same check to a captain using a quote obtained before the ballot. Leave funds, influence, personal totals and stock unchanged on refusal.
 rule Sailing Era choice (D106): Read the current ballot at the investment office. Stop applying its restriction on cancellation or at the deadline even if tallying is late. Keep any independent block in force. Preserve receipts for deposits committed before opening.
+rule Sailing Era choice (D106): Apply the same ballot restriction to leader orders and NPC investments at the office. Existing development contributions settle normally.
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 40
 data Worked example = Attackers A 10% and B 20% lose to defenders C 40% and D 30% at 55%: A loses min(13.33, 10) = 10, B loses 6.67, total 16.67; C gains 11.11 to 51.11%, D gains 5.55 to 35.55%; investment block 5 days.
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~SeaFeud_|Name~Master|Name~PortInvestment_|Name~WorldClock_' passed 87/87
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~SeaFeud_|Name~PirateFaction_|Name~InvestmentBattle_|Name~PortInvestment_|Name~Master_|Name~MasterSchedule_|Name~WorldClock_|FullyQualifiedName~BattleServiceTests|Name~NpcSeed_|Name~PirateFeud|Name~PassengerLiner_|FullyQualifiedName~MarketOrderTests|Name~BcMatch_' passed 536/536
 data Ballot interval = Opening included | Voting deadline excluded
 data Affected ports = Candidate list of the voting instance | No vote or registration required
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~SeaFeud_should|Name~PortInvestment_should|Name~NpcTrade_should' passed 101/101
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 40
 ref [2] resources.fandom/pages/Epic-Sea-Feud.txt | EN wiki Epic Sea Feud, page.id 37134, revision 122094
 ref [3] resources.jp/wiki/GrandNavalBattle.txt | JP wiki GrandNavalBattle, snapshot 2026-11-26, sections Overview, Epic Sea Feud Info, Discussion, Change in Influence, Investment Prohibition Period, Awards, Fortress Battle, Fortress Construction

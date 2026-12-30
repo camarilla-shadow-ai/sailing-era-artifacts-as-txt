@@ -1,5 +1,5 @@
 title Music buffs
-status undone
+status done
 depends server.music.performance, server.inventory.captain-inventory
 identity 00934 server.music.buff
 fact New World music buffs last 30 to 90 minutes. Six kinds exist, for example gathering yield +3 to 10 percent, gathering luck +2 to 5 percent and shared group experience +4 to 15 percent. [1]
@@ -12,6 +12,7 @@ rule Sailing Era choice (D115): a captain has one music buff. A new performance 
 rule The buff adds to other bonuses of the same purpose. Existing limits of that purpose stay.
 rule Every kind is read through one music buff service, so a new kind needs one row and one place that asks for it. A kind can be switched off in settings. An unknown or switched off kind has no effect and breaks nothing.
 rule Sailing Era choice (D115): the kinds and values below are a first draft for testing. The owner decides later.
+rule Sailing Era choice (D106): rare gathering entries have the smallest local weight below the largest. Increase that weight by the buff percentage. Keep the normal yield cap and available space. Round final integer gains and fatigue down, and vigor costs up.
 data Columns = kind | low | high | where it works
 data Kind = CareerExperience | 2 | 8 | percent more career experience from every source except music
 data Kind = GatheringYield | 3 | 10 | percent chance of one more unit from a successful gathering
@@ -21,6 +22,9 @@ data Kind = VigorSaving | 3 | 8 | percent less vigor for skills and crafts, at l
 data Kind = SailingSpeed | 1 | 3 | percent more ship speed
 data Kind = CrewRest | 5 | 15 | percent less daily fatigue of the sailors
 data Kind = SirenWard | 20 | 60 | percent chance that a siren encounter does not start
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~MusicBuff_should|Name~Musician_should|Name~Performance_should|Name~ShipDay_should|Name~ProductionVigor_should|Name~CareerExperience_should|Name~Gathering_should|Name~BattleSkill_should|Name~Fishing_should' passed 161/161
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] https://www.newworld.com/en-us/news/articles/ptr-summer-medleyfaire-event-game-update | official New World notes, musical performance, read 2026-12-30
 ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.guitar-performance.txt | client skill 600, text
 test MusicBuff_should_last_20_minutes_when_score_is_40
@@ -41,4 +45,5 @@ test MusicBuff_should_raise_ship_speed_when_kind_is_sailing_speed
 test MusicBuff_should_lower_crew_fatigue_when_a_sea_day_passes
 test MusicBuff_should_prevent_the_encounter_when_siren_ward_roll_succeeds
 test MusicBuff_should_have_no_effect_when_kind_is_switched_off
+test MusicJourney_should_keep_a_learned_song_and_timed_buff_when_sailing_reconnecting_and_restarting
 open Which kinds and values does the owner want in the released game?

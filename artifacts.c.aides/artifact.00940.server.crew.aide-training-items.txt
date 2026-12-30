@@ -1,5 +1,5 @@
 title Items that train aides
-status undone
+status done
 depends server.crew.aide-experience
 identity 00940 server.crew.aide-training-items
 fact Aide voyage items give one career of an aide experience: Record 30,000, Logbook 90,000, Secrets 180,000. [1][2][3]
@@ -14,6 +14,9 @@ rule Sailing Era choice (D106): an aide who is away on a dispatch, an expedition
 rule These items get no new shop or reward here. They come from the sources the item catalog already has.
 data Voyage items = 1500754 to 1500756 Record | 1500759 to 1500761 Logbook | 1500762 to 1500764 Secrets | order adventure, trade, battle
 data Trust item = 1510566 Proof of Trust
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~AideTraining_should|Name~AideExperience_should|Name~AideTrait_should' passed 22/22
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.aide-voyage-record-trade.txt | item 1500755, description
 ref [2] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.aide-voyage-logbook-battle.txt | item 1500761, description
 ref [3] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.aide-voyage-secrets-trade.txt | item 1500763, description

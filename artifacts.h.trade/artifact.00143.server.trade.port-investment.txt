@@ -1,5 +1,5 @@
 title Personal investment and city development
-status undone
+status done
 depends server.trade.settle-cargo
 identity 00143 server.trade.port-investment
 term Development gate = city development points at which a market good is listed for every captain
@@ -86,6 +86,9 @@ data Renegotiation Demand = Item 1500241 | Every 2000000 ducats
 data Aide Voyage Record = Adventure 1500754 | Trade 1500755 | Battle 1500756 | Others | Every 50000000 ducats
 data Caracas = Port 126 | Ticket (NO.11) | Item 2100018 | Consumption | Every 500000 ducats | port-rewards.tsv line 144 | numbered-lots.tsv line 36
 data Held = Hawaii port 192 | Boston port 216 | port-rewards.tsv lines 135 and 181
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~PortInvestment_should' passed 72/72
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] artifacts.b.world/artifact.00018.shared.world.port-position.town-lisbon-source-notes.txt | Japanese wiki / Town/Lisbon / page.title=Town/Lisbon, #q3693fda
 ref [2] https://www.gamecity.ne.jp/dol/sup_app/faqview?aid=611&c=a | Official FAQ 267, effects of town investment
 ref [3] artifacts.h.trade/artifact.00143.server.trade.port-investment.special-shipbuilding-source-notes.txt | English wiki / Special Shipbuilding / page.title=Special Shipbuilding, revision 120468
@@ -180,7 +183,7 @@ test PortInvestment_should_withhold_the_ticket_when_caracas_total_is_499999
 test PortInvestment_should_grant_ticket_eleven_when_caracas_total_reaches_500000
 test PortInvestment_should_issue_another_ticket_when_caracas_crosses_the_second_multiple
 test PortInvestment_should_reverse_the_deposit_when_a_bound_reward_will_not_fit
-open Which item is the investment ticket NO.1 to NO.16, and the Aide Voyage Record? 65 of 181 rewards match no item file by name; until then the ticket tests use a fixture item.
+open Boston and Hawaii are the two remaining held rows after the numbered ticket and aide record joins. Which item code is confirmed for the Hawaii investment reward?
 open Which Formal Wear and Disguise Level did each port require?
 open How much Sociability proficiency does one investment give?
 open Which reward amount applies at the ports without one in the port companions?

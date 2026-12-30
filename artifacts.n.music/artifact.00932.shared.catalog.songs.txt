@@ -1,5 +1,5 @@
 title Songs
-status undone
+status done
 depends shared.catalog.instruments
 identity 00932 shared.catalog.songs
 fact New World started with 31 songs. Songs are unlocked with collected pages, and higher music skill opens more buffs. [1]
@@ -21,6 +21,9 @@ data Song = galliard | Galliard | 10 | 150 | 100,000 | Amsterdam | CareerExperie
 data Song = saltarello | Saltarello | 12 | 150 | 120,000 | Genoa | GatheringYield
 data Song = zarabanda | Zarabanda | 15 | 180 | 150,000 | Santo Domingo | SailingSpeed
 data Song = ode-to-the-sea | Ode to the Sea | 18 | 180 | 180,000 | Istanbul | RareFind
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~Instrument_should|Name~SongCatalog_should|Name~ItemShop_should' passed 22/22
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] https://www.newworld.com/en-us/news/articles/ptr-summer-medleyfaire-event-game-update | official New World notes, musical performance, read 2026-12-30
 test SongCatalog_should_give_the_same_chart_when_two_captains_start_the_same_song
 test SongCatalog_should_make_a_steady_chart_when_song_has_no_written_chart

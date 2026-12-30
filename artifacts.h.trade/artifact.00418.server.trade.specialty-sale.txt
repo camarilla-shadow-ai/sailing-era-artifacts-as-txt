@@ -1,5 +1,5 @@
 title Specialty sale
-status undone
+status done
 depends server.trade.settle-cargo, server.progression.learn-skill
 identity 00418 server.trade.specialty-sale
 fact A profitable sale of at least fifty each of two or more qualifying specialty goods grants bonus experience and fame. [1]
@@ -35,6 +35,9 @@ data Specification readiness = draft
 data Publication scope = planned
 data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 1979/1979 | ./command.e.tests.endtoend.run.sh --no-terminal passed 57/57
 data Resource artifacts.h.trade/artifact.00418.server.trade.specialty-sale.specialty-homes.txt = Ordinary market specialty homes outside East Asia | 9 records
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~SpecialtySale_should|Name~RareGoods_should' passed 30/30
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.tradeitem-source-notes.txt | Japanese wiki / TradeItem / page.title=TradeItem, #qaf7dbc1
 ref [2] artifacts.h.trade/artifact.00418.server.trade.specialty-sale.txt | Local Specialties Trade Goods (source.09.01 worksheet / Local Specialties Trade Goods) / Local Specialties Trade Goods, A1:H1, commodity and regional prices
 ref [3] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, sections #SPMap and #qaf7dbc1 (culture spheres, distance table)

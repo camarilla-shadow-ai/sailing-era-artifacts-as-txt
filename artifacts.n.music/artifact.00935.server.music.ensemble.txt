@@ -1,5 +1,5 @@
 title Play together
-status undone
+status done
 depends server.music.buff
 identity 00935 server.music.ensemble
 fact New World lets up to five players perform together. [1]
@@ -10,6 +10,10 @@ rule Sailing Era choice (D115): every further member who scores at least 40 adds
 rule Everyone gets a buff from the own score. A bad player lowers only the own buff and gives no group bonus.
 rule When a member leaves, the others go on. The bonus counts only those who finish. With one member left it is a solo performance.
 rule Results are settled when all are in, or 30 seconds after the song ends. A repeated result changes nothing.
+rule Sailing Era choice (D106): a leader or accepted member belongs to one group only. An invitation ends when its leader starts, leaves or cancels. Calculate the bonus from successful players only.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~Ensemble_should|Name~MusicBuff_should|Name~Musician_should|Name~Performance_should|Name~Handshake_should' passed 63/63
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] https://www.newworld.com/en-us/news/articles/ptr-summer-medleyfaire-event-game-update | official New World notes, musical performance, read 2026-12-30
 test Ensemble_should_start_for_all_when_leader_starts
 test Ensemble_should_add_5_percent_when_second_family_finishes
@@ -22,3 +26,5 @@ test Ensemble_should_refuse_the_sixth_member_when_five_are_in
 test Ensemble_should_refuse_a_member_when_captain_is_in_another_scene
 test Ensemble_should_settle_once_when_results_repeat
 test Ensemble_should_settle_after_30_seconds_when_one_result_is_missing
+test Ensemble_should_refuse_when_captain_already_joined_another_group
+test Ensemble_should_settle_submitted_scores_when_the_server_tick_is_late

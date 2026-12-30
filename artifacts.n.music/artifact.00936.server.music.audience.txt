@@ -1,5 +1,5 @@
 title Listeners and tips
-status undone
+status done
 depends server.music.buff
 identity 00936 server.music.audience
 fact In New World those who watch a performance get a buff and can toss a coin to the performers. [1]
@@ -7,6 +7,9 @@ rule Sailing Era choice (D115): a captain who stays in the scene for at least ha
 rule Sailing Era choice (D115): a listener buff never replaces an active music buff. Performers get no listener buff from their own song.
 rule A listener can tip a performer in the same scene during the song and for 60 seconds after it. The ducats move from the listener to the performer. Nothing is created.
 rule Sailing Era choice (D115): a tip is 100 to 100,000 ducats, one tip for each listener, performer and performance.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~Audience_should|Name~Ensemble_should|Name~MusicBuff_should|Name~Musician_should|Name~Performance_should|Name~Instrument_should|Name~SongCatalog_should' passed 88/88
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] https://www.newworld.com/en-us/news/articles/ptr-summer-medleyfaire-event-game-update | official New World notes, musical performance, read 2026-12-30
 test Audience_should_get_half_the_strength_for_20_minutes_when_song_ends_well
 test Audience_should_get_nothing_when_listener_heard_less_than_half
@@ -17,3 +20,4 @@ test Audience_should_refuse_tip_when_wallet_is_short
 test Audience_should_refuse_tip_when_amount_is_99
 test Audience_should_refuse_tip_when_61_seconds_have_passed
 test Audience_should_tip_once_when_request_repeats
+test MusicJourney_should_settle_three_parts_and_one_listener_tip_when_playing_together

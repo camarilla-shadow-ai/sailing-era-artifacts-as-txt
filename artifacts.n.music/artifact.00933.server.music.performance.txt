@@ -13,6 +13,11 @@ rule A result sent before the song could end is refused. A result later than 30 
 rule Leaving the port or logging out breaks the performance off: no score, no buff and no experience. A captain has one performance at a time.
 rule Everyone in the same scene is told when a performance starts and ends. A captain who arrives later is told what is playing and since when. A scene holds five performances at once.
 rule A repeated request returns the first result. Buff, experience and durability change once.
+rule Sailing Era choice (D106): reserve the one point of wear at start, since every exit costs it. Changing the instrument, scene or connection breaks off the part.
+rule Sailing Era choice (D115): extra hits lower the score. Divide the points by the number of notes or the number of hits, whichever is greater. More than four hits for each note are refused.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~Performance_should|Name~Instrument_should|Name~SongCatalog_should|Name~Handshake_should' passed 32/32
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] https://www.newworld.com/en-us/news/articles/ptr-summer-medleyfaire-event-game-update | official New World notes, musical performance, read 2026-12-30
 test Performance_should_return_the_chart_when_song_starts_in_port
 test Performance_should_refuse_when_captain_is_at_sea
@@ -30,3 +35,9 @@ test Performance_should_give_nothing_when_captain_leaves_the_port
 test Performance_should_tell_the_scene_when_song_starts
 test Performance_should_return_first_result_when_finish_is_repeated
 test Performance_should_refuse_when_scene_already_has_five
+test Performance_should_stay_interrupted_when_a_moved_instrument_is_returned
+test Performance_should_break_off_when_instrument_changes
+test Performance_should_break_off_when_connection_changes
+test Performance_should_lower_the_score_when_keys_are_hit_far_more_often_than_notes
+test Performance_should_keep_the_score_when_hits_equal_the_notes
+test Performance_should_refuse_result_when_hits_exceed_four_per_note

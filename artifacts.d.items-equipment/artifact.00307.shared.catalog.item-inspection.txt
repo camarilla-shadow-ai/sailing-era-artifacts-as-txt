@@ -1,5 +1,5 @@
 title Personal equipment and item inspection
-status undone
+status done
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00307 shared.catalog.item-inspection
 fact The US English client item table contains 5933 records. [1]
@@ -38,6 +38,7 @@ rule Sailing Era choice (2026-12-04, project owner): Sophia Points stay; they ar
 rule Sailing Era choice: premium equipment follows the same adaptation as premium ships. Counterpart caps and an earnable route are required. A historical cash flag does not by itself reject a reviewed reward.
 rule Sailing Era choice (D106): For a reviewed worn bonus bind the equipment code and the skill code together. Keep each requirement separate. Require the usual slot, durability and learned skill checks of server.progression.skill-rank-cap.
 rule Sailing Era choice (D106): Leave the item out of this addition on an identity conflict or an unreviewed premium counterpart. Grant no new source of equipment.
+rule Sailing Era choice (D106): For this supplement hold lottery-only or unreviewed grab-bag variants 409802 and 409902, conflicting skill listings 400108 and 401401 and disputed icon identities 520800 and 530100. See resources.domain/worn-skill-exclusions.txt in the game repository.
 data Catalog Consumables = artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.txt | Named records now belong to this separate catalog
 data Catalog Inventory items = artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.txt | Named records now belong to this separate catalog
 data Catalog Ship equipment = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.txt | Named records now belong to this separate catalog
@@ -133,6 +134,9 @@ data Publication scope = planned
 data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 2049/2049 | ./command.e.tests.endtoend.run.sh --no-terminal passed 57/57
 data Resource artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.worn-boosts.txt = Worn skill bonuses confirmed by two listings | 151 records
 data Worn bonus example = US equipment 519500 | Art 28 | Ranks 2
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~WornSkill_should|Name~ItemInspection_should|Name~SkillRank_should|Name~ItemCatalog_should' passed 22/22
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt | Items (US client / item) / English block 4, item, all rows, native key at array offset 0, 5933 records, native IDs 1200001 to 2400118
 ref [2] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt | Equipment (US client / equipment) / English block 4, equipment, all rows, native key at array offset 0, 8835 records, native IDs 0 to 599010
 ref [3] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt | Item major category (US client / item_major_category) / English block 4, item_major_category, all rows, native key at array offset 0, 5 records, native IDs 0 to 4

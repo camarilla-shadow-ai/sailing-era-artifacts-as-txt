@@ -1,5 +1,5 @@
 title Musician rank and learning songs
-status undone
+status done
 depends server.music.performance, server.port.tavern-service
 identity 00937 server.music.learning
 fact New World performances give music experience, and more buffs open as the music skill grows. [1]
@@ -9,6 +9,9 @@ rule Sailing Era choice (D115): rank r needs 300 x r experience to reach the nex
 rule Music gives no career experience, fame or ducats.
 rule Songs are learned at the tavern of the learning port for the price of the song. The rank must be reached first. A learned song stays forever and is paid once.
 rule The music window shows rank, experience, learned songs, songs to learn with port and price, the active buff and its end.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~Musician_should|Name~Performance_should|Name~Tavern_should' passed 29/29
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] https://www.newworld.com/en-us/news/articles/ptr-summer-medleyfaire-event-game-update | official New World notes, musical performance, read 2026-12-30
 test Musician_should_know_harbour_round_when_captain_is_new
 test Musician_should_gain_90_experience_when_90_second_song_scores_100

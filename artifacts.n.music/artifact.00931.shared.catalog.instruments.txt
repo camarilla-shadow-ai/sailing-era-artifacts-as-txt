@@ -1,5 +1,5 @@
 title Musical instruments
-status undone
+status done
 depends shared.catalog.item-inspection
 identity 00931 shared.catalog.instruments
 fact New World has five instruments: guitar, mandolin, upright bass, drums and flute. [1]
@@ -20,6 +20,9 @@ data Trumpet = 419900 Trumpet of the Sun | 419901 Trumpet of the Moon
 data Mandolin = SE-MANDOLIN Mandolin | 10,000 ducats | durability 50 | Item Shop Naples | Sailing Era choice (D115)
 data Bass = SE-BASS-VIOL Bass Viol | 14,000 ducats | durability 50 | Item Shop Venice | Sailing Era choice (D115)
 data Drum = SE-DRUM Drum | 6,000 ducats | durability 50 | Item Shop Istanbul | Sailing Era choice (D115)
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~Instrument_should|Name~SongCatalog_should|Name~ItemShop_should' passed 22/22
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] https://www.newworld.com/en-us/news/articles/ptr-summer-medleyfaire-event-game-update | official New World notes, musical performance, read 2026-12-30
 ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.guitar-performance.txt | Play the guitar to relieve sailors; the flute, tambourine, violin, bagpipes and harp companions have the same text
 ref [3] artifacts.c.skills/artifact.00694.shared.catalog.skills.first-trumpet-quintet.txt | trumpet performance

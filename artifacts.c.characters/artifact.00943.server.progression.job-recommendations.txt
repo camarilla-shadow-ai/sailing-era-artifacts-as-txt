@@ -1,5 +1,5 @@
 title Job, ship and aide suggestions
-status undone
+status done
 depends server.progression.change-job, server.trade.captain-preferences
 identity 00943 server.progression.job-recommendations
 fact The client suggests jobs by career and skill, shows what is still missing and where the job is given. It also filters ships by region, build town, skill and hull, and aides by skill and hiring port. [1]
@@ -7,6 +7,9 @@ rule Reading suggestions changes nothing. It gives no job, item, quest or experi
 rule List every job with its career, favoured skills, change cost and every requirement with met or not met. Jobs that are possible now come first, then those with the fewest missing requirements, then by name.
 rule Filter jobs by career and by favoured skill. A job that can only come from a quest is marked as closed until quests exist.
 rule Filter ships also by build town, region of the build town and hull. Filter aides also by hiring port. Without a filter the present lists stay as they are.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~JobSuggestion_should|Name~ShipSuggestion_should|Name~AideSuggestion_should|Name~ChangeJob_should|Name~Preferences_should' passed 32/32
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin | client messages 45301 to 45323, both editions
 test JobSuggestion_should_put_possible_jobs_first_when_reading
 test JobSuggestion_should_name_the_missing_requirement_when_job_is_blocked

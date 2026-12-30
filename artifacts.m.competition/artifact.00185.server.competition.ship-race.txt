@@ -1,5 +1,5 @@
 title Ship race
-status undone
+status done
 depends server.port.arrival
 identity 00185 server.competition.ship-race
 fact A port official registers a race between the host and destination city ranked by elapsed time. [1]
@@ -13,6 +13,9 @@ rule Sailing Era choice (D106): Keep special entry cutoffs, ship restrictions an
 data Evidence 1 = voyage_guide.jsonl / English block 4, record 44
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~ShipRace_|Name~PassengerLiner_|Name~Master_|Name~MasterSchedule_|FullyQualifiedName~PortVoyageTests' passed 65/65
 data Resource artifacts.m.competition/artifact.00185.server.competition.ship-race.race-legs.txt = Observed race legs with matching port codes | 152 records
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~ShipRace_should|Name~MasterSchedule_should|Name~Master_should' passed 27/27
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-guide.english-client.txt | Voyage guide (US client / voyage_guide) / English block 4, record 44
 ref [2] ../sailing-era-artifacts-as-txt.archieves/resources.quests/japanese-pages/dc9bcf0207e343bf.txt | Port/Race line 8, Overview and Procedure
 ref [3] resources.jp/wiki/Port__Race__Past.txt | JP GVO wiki snapshot 2026-11-26, lines 8-15, 16-584

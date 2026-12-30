@@ -1,11 +1,14 @@
 title Item that fills ship handling
-status undone
+status done
 depends server.ship.handling-proficiency
 identity 00941 server.ship.handling-item
 fact Skidbladnir's Steer maximizes the handling proficiency of a ship. [1] The client lets the player choose one ship. [2]
 rule Using one carried Skidbladnir's Steer sets the handling of one own ship to its own maximum. Speed and capacity follow at once.
 rule Refuse a ship that is already full, belongs to someone else or is lent to an aide fleet. A refusal keeps the item.
 rule Sailing Era choice (D106): the item works only in port.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~HandlingItem_should|Name~Handling_should|Name~AideTraining_should' passed 16/16
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 6885/6885
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 172/172
 ref [1] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.skidbladnir-s-steer.txt | description
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin | client messages 6125, both editions
 test HandlingItem_should_fill_the_chosen_ship_when_steer_is_used
