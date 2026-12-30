@@ -1,0 +1,27 @@
+title Company officers and house services
+status done
+depends server.company.company-house, server.trade.port-tariff
+identity 00882 server.company.house-services
+fact Administration offers a fixed book away from home and a monthly gift changed to Voyager Amulet. [1]
+fact The secretary discounts ordinary food and drink by 20 percent, excludes courses and crew rounds and provides bank and vault access from the port. [1]
+fact Rank 7 unlocks secretary recipes with Islamic and Calicut variations. A 7 percent headline conflicts with 8 percent reports on two worlds. [1]
+rule Members docked at any company office use 1800409 and may collect one 2100044 per captain per UTC month even after rejoining. Require free inventory and replay receipts.
+rule Enter the retained house directly from its base port. Expose deposit, withdrawal and safe deposit through local bank commands. Offer only individual drinks and food at four fifths, rounded down per serving.
+rule Recheck membership, base, award and rank 7 for 1800286. Add 1800287 in Tunis, Alexandria or Istanbul and 1800288 in Calicut. Report missing company, house, rank and region separately. Apply normal production costs and skills.
+rule Sailing Era choice (D106): Use all 13 US Ivyro company rows. Keep both tool records with one White Ore and US 1500044. Use English 1 to 2 casting output with 2 on great success over Korean 1, remove duplicate outcomes. Keep the recorded three permits for the cloak.
+rule Sailing Era choice (D106): Prefer the two 8 point reports and 00417 to the 7 percent heading. Apply the house duty reduction at the base down to zero. Halve fullness and drunkenness risk at the house.
+rule Sailing Era choice (D106): Award starts certification at 1. At each retained assessment meeting the revised contribution and membership thresholds, earn one star. Spend the current rank in stars for the next rank through 7.
+data Ranks 1 through 6 points/members = 20/8, 50/9, 80/10, 110/11, 140/12, 170/13
+data 00342 comparison = Exhibition counts five distinct accounts without product, trial or internet cafe distinctions. Dropping below five stops new exhibitions. Sellers already receive payment directly at purchase. The source allows collecting earlier proceeds later.
+data 00342 slots and prices = No three-slot or 999-unit ceiling. List whole clean trade lots with partial purchases. No consumable or equipment listings. No source unit ceilings of 200000 for trade goods, 1000000 for consumables or 100000000 for gear.
+data 00342 payment = Keep 5 percent of confirmed purchases at settlement. The source charges 5 percent of the total asking value at listing and charges again after withdrawing to change price. No upfront or relisting charge in Sailing Era.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~CompanyService_|Name~CompanyHouse_|Name~ShopConsignment_|Name~DeliveryCompetition_|Name~PortTariff_|Name~TavernMeal_|Name~ExecuteRecipe_' passed 65/65 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings --filter Name~CompanyService passed 1/1
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --settings /tmp/sailing4.runsettings passed 5547/5547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 123/123
+ref [1] resources.jp/wiki/Company.txt | lines 15-24, 90-103 and 155-215
+test CompanyService_should_craft_every_company_recipe_when_member_visits_the_right_officer
+test CompanyService_should_explain_denial_when_membership_rank_or_region_is_missing
+test CompanyService_should_discount_members_meals_and_duty_when_entering_the_house
+test CompanyService_should_grant_one_amulet_when_replaying_or_rejoining_in_the_month
+test CompanyService_should_reach_rank_seven_when_six_stars_complete_rank_six
+test CompanyService_should_settle_house_recipe_once_when_member_retries_over_hub
+open What were the exact secretary fullness and drunkenness odds?

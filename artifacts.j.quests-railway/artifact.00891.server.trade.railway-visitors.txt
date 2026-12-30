@@ -1,0 +1,35 @@
+title Railway town visitors
+status undone
+depends server.quest.railway-events, server.trade.railway-benefits
+identity 00891 server.trade.railway-visitors
+fact A Traveling Merchant or a Millionaire sells one Mysterious Bonanza Box for 1 million, one consumable and one piece of clothing. The goods depend on the town. [1][2]
+fact A Millionaire buys Item Shop goods for 1.5 times the displayed price. [2]
+fact A Railway Executive in Omaha or Sacramento allows one more investment after the first one of the day. [2]
+fact The Cheerful Miner in Boston gives one Large Gold Nugget. [2]
+fact Travelers of the Grand Festival teach one recipe in each railway town. [2]
+rule A visitor serves only in the town and on the day of the calendar. Refuse a request after midnight.
+rule Give the nugget once for each captain and visit. The Executive allows one more payment for each captain and visit.
+rule Open one box for one listed prize, with free inventory space, once for each request.
+rule Sailing Era choice (D106): the Millionaire pays 1.5 times our normal resale price, never more than the cheapest shop price of the item. So no item can be bought and sold in a circle.
+rule Sailing Era choice (D106): each captain may buy three of each ware in one visit. Prizes of a box have equal chances.
+rule Hide a ware or a prize until its name matches one real record. List the hidden names in the task result.
+data Merchant San Francisco = Bonanza Box 1580000 at 1000000 | Hanseatic League Seal 1500048 at 5000 | Police Officer Uniform Cap at 100000
+data Millionaire Omaha = Bonanza Box 1580011 at 1000000 | Steel Cannonballs 1500006 at 5000 | Work Cap at 140000
+data Merchant Omaha = Bonanza Box 1580007 at 1000000 | Loud Bomb 1500076 at 500 | Western Gloves at 100000
+data Millionaire Boston = Bonanza Box 1580010 at 1000000 | Request Investment Book 1500227 at 1000 | Western Boots at 100000
+data Merchant Boston = Bonanza Box 1580001 at 1000000 | Mysterious Spices 1500046 at 10000 | Mexican Boots at 100000
+data Millionaire Sacramento = Bonanza Box 1580012 at 1000000 | La Pucelle's Banner 1500102 at 3000 | Miner's Protective Clothing at 240000
+data Merchant Sacramento = Bonanza Box 1580008 at 1000000 | Miser's Chains 1500106 at 3000 | Police Uniform at 240000
+data Millionaire San Francisco = Bonanza Box 1580009 at 1000000 | Analeptic 1500482 at 10000 | Work Vest at 240000
+data Box contents = the Mysterious Discovery table of source 2, with the box records of 00693
+ref [1] resources.jp/wiki/TranscontinentalRailroad__table.txt | JP GVO wiki (snapshot 2026-11-26) TranscontinentalRailroad/table, schedule with wares and prices
+ref [2] resources.jp/wiki/TranscontinentalRailroad.txt | JP GVO wiki (snapshot 2026-11-26) TranscontinentalRailroad, #npc, #Secret and #traveller
+test RailwayVisitor_should_sell_the_box_of_the_town_when_the_calendar_day_matches
+test RailwayVisitor_should_refuse_when_the_visit_day_is_over
+test RailwayVisitor_should_give_one_nugget_when_the_captain_asks_twice
+test RailwayVisitor_should_allow_one_more_investment_when_the_executive_is_in_town
+test RailwayVisitor_should_never_pay_more_than_the_shop_price_when_the_millionaire_buys
+test RailwayVisitor_should_keep_the_box_when_the_inventory_is_full
+test RailwayVisitor_should_give_one_prize_when_the_open_request_repeats
+open Which colour variant of the uniform, cap and miner clothes did each visitor sell?
+open Which prize chances did the boxes have?

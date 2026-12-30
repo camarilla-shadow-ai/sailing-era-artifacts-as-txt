@@ -1,0 +1,15 @@
+title Captain pursuit and tow
+status done
+depends server.combat.fleet-interaction, server.voyage.ship-day
+identity 00894 server.voyage.captain-tow
+fact Menu 61 Pursue, 69 Tow Request and 170 Tow and Logout are separate commands. [1]
+rule Sailing Era choice (D106): Keep pursuit from 5030. A nearby captain requests a tow from another player in greeting range. The named tug accepts or declines. One pair per captain. Tow at the ordinary wreck towing rate of 50 percent, moving both hulls only through clear water. Release on manual steering by the passenger, battle, docking, disconnection or release by either party. Tow and Logout permits the passenger to keep the line for the existing 60-second logout grace. Save position at dormancy. Pay no reward.
+rule NPCs use the same active ship-day clock, event rates, expiry and loss limits, and must still reach port without client input.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~CaptainTow_|Name~FleetInteraction_|Name~NpcCaptain_|Name~NpcRoute_|Name~FollowCaptain_|Name~RaiseAndTow_|Name~SeaWorld_' passed 63/63
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --settings /tmp/sailing4.runsettings passed 5547/5547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 123/123
+ref [1] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | commands 61, 69 and 170
+test CaptainTow_should_require_the_named_tug_when_a_nearby_captain_requests_help
+test CaptainTow_should_move_both_ships_when_tug_sails_and_release_on_manual_control
+test CaptainTow_should_end_pursuit_and_tow_when_either_side_disconnects
+test CaptainTow_should_hold_the_line_through_grace_when_passenger_chooses_tow_and_logout
+test NpcCaptain_should_finish_the_route_when_all_sea_events_are_enabled

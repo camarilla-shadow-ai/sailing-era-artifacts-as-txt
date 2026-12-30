@@ -1,0 +1,14 @@
+title Crew theft and spoilage
+status done
+depends server.voyage.sea-weather, shared.catalog.voyage-conditions
+identity 00893 server.voyage.crew-theft
+fact Very low loyalty or expensive goods expose trade cargo to theft. [1]
+rule Sailing Era choice (D106): At loyalty 10 or below or unit cost at least 10000 ducats, roll the nearby spoilage rate of 2 percent daily for theft. Warn for a day, allow Guard and otherwise take at most one unreserved unit of the most expensive eligible lot, keeping its last unit. Never use the food roll for cargo.
+rule Keep D53 and D84 in 00046. One daily food roll at 2 percent or 4 in hot rain removes 5 percent of remaining provisions, rounded down.
+rule Local sea incidents require the current ship position. Weather-only observations still settle spoilage and waves.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~CrewTheft_|Name~ShipDay_|Name~VoyageDay_|Name~SeaDanger_|Name~VoyageCondition_|Name~VoyageFlooding_|Name~SeaWeather_|Name~CargoLoss_|Name~HoldInfestation_|Name~Flooding_|Name~HighWave_' passed 59/59
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --settings /tmp/sailing4.runsettings passed 5547/5547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 123/123
+ref [1] resources.jp/wiki/Unusual.txt | Trade goods theft
+test CrewTheft_should_take_only_one_unreserved_unit_when_loyalty_is_low
+test CrewTheft_should_spare_cheap_goods_when_loyalty_is_high
+test CrewTheft_should_leave_cargo_alone_when_food_spoils

@@ -1,0 +1,40 @@
+title Railway benefits in North America
+status undone
+depends server.trade.railway-investment, server.quest.railway-events
+identity 00890 server.trade.railway-benefits
+fact Seven companies give twelve effects. Each company has one main effect and two secondary effects. [1][2]
+fact Fare, freight and Nanban goods are three of the twelve. The other nine work on activities in North America. [1][2]
+fact Usable routes grow in this order: Tacoma, San Francisco, Boston, southeast coast, east coast, Colorado Plateau, west coast. Some legs use a carriage, and San Francisco has no one-way ticket. [1]
+fact The shipbuilding discount is paid back in cash after the order. The experience and fame bonus is a fixed amount for each gain of 1 or more. [1]
+fact Every 250 million ducats invested in all railways give one Temporary Railway Sponsor Certificate at the bank. [1]
+fact The certificate raises the investment effects for 30 minutes. The Railway Investment Request allows one more investment on the same day. [3]
+fact The Railway King title raises the benefit level when large investments are made. [4]
+rule Apply each unlocked effect where its activity happens, only inside North America, at the best level the captain reached.
+rule Give the bank reward once for each full 250 million, counted over all companies, as one bank delivery with one receipt.
+rule A certificate adds levels for 30 minutes. A request item allows one more payment on the same home day and is used up with it.
+rule Sailing Era choice (D106): the certificate, the Railway King title and the Grand Festival add one level each to effects already unlocked. No effect passes its last documented level.
+rule Sailing Era choice (D106): the gold appraisal bonus is 5 percent for each level, because its rate is not recorded and fare and Nanban use the same step.
+rule No benefit may make buying and selling the same thing profitable in one town.
+data Gold appraisal = effect 1 | 5 percent per level (D106)
+data Usable routes = effect 5 | Tacoma, San Francisco, Boston, southeast coast, east coast, Colorado Plateau, west coast
+data Great success = effect 6 | 1 percent per level
+data Tow permits = effect 7 | 1 more per level
+data Trade goods = effect 8 | 1 percent per level, added after the amount is known
+data Experience and fame = effect 9 | 10 more per level
+data Shipbuilding = effect 10 | 3 percent per level paid back
+data Research report = effect 11 | 10 percent per level
+data Technique = effect 12 | 10 percent per level, experience and forte points from land battles
+ref [1] resources.jp/wiki/TranscontinentalRailroad.txt | JP GVO wiki (snapshot 2026-11-26) TranscontinentalRailroad, #CompanyandInvestment and #detail
+ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/railway_investment.jsonl | English client, twelve effects
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | English client, items 1500997 and 1500998
+ref [4] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/title.jsonl | English client, title 72
+test RailwayBenefit_should_open_tacoma_when_the_route_effect_reaches_level_one
+test RailwayBenefit_should_sell_one_more_tow_permit_when_the_effect_is_unlocked
+test RailwayBenefit_should_pay_back_shipbuilding_when_the_order_is_in_north_america
+test RailwayBenefit_should_do_nothing_when_the_captain_is_in_europe
+test RailwayBenefit_should_give_one_certificate_when_all_investments_pass_250_million
+test RailwayBenefit_should_end_the_raised_level_when_30_minutes_have_passed
+test RailwayBenefit_should_allow_one_more_payment_when_a_request_item_is_used
+test RailwayBenefit_should_never_pass_the_last_level_when_all_bonuses_are_active
+open How much did the gold appraisal value grow for each level?
+open How many levels did the certificate, the title and the Grand Festival really add?

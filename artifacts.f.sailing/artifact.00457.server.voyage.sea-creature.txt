@@ -1,11 +1,15 @@
 title Sea creature
-status undone
+status done
 depends server.gathering.fishing, server.ship.repair-damage
 identity 00457 server.voyage.sea-creature
 fact Sharks interrupt fishing and threaten small-ship crews. The kraken can damage maximum durability and fittings. Sirens can draw crew overboard. [1]
 rule For an eligible area apply the selected creature's effects only to its documented target. The matched deterrent ends that incident. Keep monster incidents distinct from a naval fleet and a Sea of Wonders beast battle.
+rule Sailing Era choice (D106): Roll two percent daily under sail in ocean waters for sharks, Mediterranean and Aegean waters for sirens, and the listed Agulhas, Persian, Celebes and Indian waters for Kraken. Warn for a day before a single loss. Keep at least required crew on every ship. Cap loss at one sailor or one point each of hull, maximum and one eligible fitting, never break the last point. Use 1500081, 1500041, 1500079 respectively or Violin 39 for sirens. Combat disperses sharks.
 data Evidence 1 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #m9b571e5
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~SeaCreature_|Name~ShipDay_|Name~VoyageDay_|Name~SeaDanger_|Name~VoyageCondition_|Name~VoyageFlooding_|Name~Fishing_|Name~FishingCast_|Name~DolphinEscort_|Name~WaveImpact_' passed 123/123
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --settings /tmp/sailing4.runsettings passed 5547/5547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 123/123
 ref [1] artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5
 test SeaCreature_should_block_fishing_when_sharks_are_present
 test SeaCreature_should_spare_medium_ship_crew_when_sharks_follow
 test SeaCreature_should_stop_siren_losses_when_matching_deterrent_is_used
+test SeaCreature_should_spare_last_points_when_kraken_hits

@@ -1,0 +1,12 @@
+title Dismiss surplus sailors
+status done
+depends server.ship.active-hull
+identity 00895 server.ship.dismiss-sailor
+fact Command 117 is at a town tavern with a sailor or merchant, except Sagres and never the departure point. [1]
+rule Sailing Era choice (D106): Dismiss a positive number of surplus sailors from the active owned ship at the town tavern through tavern-sailor or tavern-merchant. Require the town scene and a local menu, exclude Sagres. Leave at least the refitted minimum crew. Follow D17 free transfer pricing with no refund. Keep remaining training and loyalty unchanged. Replay the same request once.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~DismissSailor_|Name~ShipDay_|Name~VoyageDay_|Name~SeaDanger_|Name~VoyageCondition_|Name~VoyageFlooding_|Name~RecruitCrew_|Name~TransferCrew_|Name~TavernMeal_' passed 47/47
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --settings /tmp/sailing4.runsettings passed 5547/5547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 123/123
+ref [1] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | command 117
+test DismissSailor_should_keep_minimum_and_crew_stats_when_request_replays
+test DismissSailor_should_refuse_when_quantity_exceeds_surplus
+test DismissSailor_should_refuse_when_outside_eligible_tavern

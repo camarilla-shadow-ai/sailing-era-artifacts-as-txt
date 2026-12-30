@@ -1,0 +1,27 @@
+title Fleets and distress at sea
+status done
+depends server.crew.rescue-at-sea, server.crew.rescue-benefit, server.combat.mock-battle
+identity 00883 server.combat.fleet-interaction
+fact The player protection floors are 50 total and 30 highest. Pursuit can be cancelled. Ordinary battles support a call for help. [1]
+fact Repair requires no material, shifted cargo needs Recognition or Collection, hauling ends in the same sea and pirate victims must survive victory. [2][1]
+fact A single route map covers one trip home. Three reinforcement benefits exclude special battles and player aggressors. [3]
+rule Pursue a nearby captain without a fleet invitation, cancel on command, manual steering, separation, battle, docking or logout. Captain tow consent and release belong to task 1496.
+rule Keep player attacks disabled by default (D109). Ordinary challenge and ambush require enabled attacks, live opponents, same sea, ordinary range, level protection, security and no block. Joined events use their own admission.
+rule Sailing Era choice (D106): Use greeting range for pursuit and reconnaissance. Lookout 1200 reports levels and crew, 1201 rolls D47 ambush odds and wait. A prepared defender with Caution halves surprise chance. Consume cooldown even on detection. Surprise opens battle.
+rule Admirals may invite a nearby player onto their side in ordinary combat. Use fleet limits and practice placement. A player cannot reinforce against players with the switch off. Recheck invitation on joining.
+rule Sailing Era choice (D106): Divide the successful crossing roll into five equal bands, supplies straddling the ends. At anchor Repair 120 or find shifted cargo with 16 or 17 before delivery. Grant one letter. Haul to a local port for two, cancel on sea change, battle or disconnection. Defend against the existing pirate patrol for one. Require a surviving protected ship and victory. Apply existing cleared encounter and aide eligibility once.
+rule Sailing Era choice (D106): Use the giver nation's capital for a 3-letter map, spend it on the first accepted automatic departure there. Ordinary support gives one escort for 2 letters, two for 4 or a shipboard aide escort for 2. One call per captain per battle.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~FleetInteraction_|Name~RescueAtSea_|Name~RescueBenefit_|Name~FollowCourse_|Name~MockBattle_|Name~BattleService_|Name~DelegatedNavigation_|Name~SeaFeud_' passed 66/66
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --settings /tmp/sailing4.runsettings passed 5547/5547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 123/123
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | 3257, 15501-15502, 15801-15804, 49800-49804
+ref [2] resources.jp/wiki/RescueNPC.txt | lines 18-22 and pirate table
+ref [3] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/thank_you_letter.jsonl | 1, 4, 5, 7
+test FleetInteraction_should_pursue_and_cancel_when_captains_are_near
+test FleetInteraction_should_protect_players_and_require_a_lookout_when_scouting_or_ambushing
+test FleetInteraction_should_join_only_the_invited_side_when_an_admiral_requests_help
+test FleetInteraction_should_require_the_skill_and_delivery_when_repairing_or_recovering_cargo
+test FleetInteraction_should_cancel_haul_when_leaving_the_rescue_sea
+test FleetInteraction_should_pay_only_for_a_survivor_when_defending_against_pirates
+test FleetInteraction_should_reinforce_once_when_spending_letters_in_an_ordinary_battle
+test FleetInteraction_should_waive_one_trip_when_redeeming_the_givers_map
+open What was the price of aide reinforcements and the distribution of distress types?

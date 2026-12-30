@@ -1,10 +1,13 @@
 title Navigation disorder
-status undone
+status done
 depends server.ship.performance-profile, server.voyage.sailing-leg
 identity 00455 server.voyage.navigation-disorder
 fact Algae impairs movement while a magnetic disturbance disrupts the compass. The guide gives different remedies. [1]
 rule Track fouling and compass disruption separately. Apply fouling to speed and turning. Mark compass bearings unreliable for the affected client while preserving the server's chart position and real heading. Clear only the condition matched by a valid remedy.
+rule Sailing Era choice (D106): Use separate daily 2 percent checks under sail in the documented algae waters and open ocean respectively. Use the frozen sail multiplier of one half on speed and turning. Expire after one day, or clear algae with Eradication 19. Report unreliable compass separately from true heading.
 data Evidence 1 = resources.jp/wiki/Unusual.txt / page.title=Unusual, #m9b571e5
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~NavigationDisorder_|Name~ShipDay_|Name~VoyageDay_|Name~SeaDanger_|Name~VoyageCondition_|Name~VoyageFlooding_|Name~PerformanceProfile_|Name~SailingLeg_|Name~DolphinEscort_' passed 50/50
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --settings /tmp/sailing4.runsettings passed 5547/5547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 123/123
 ref [1] artifacts.l.combat/artifact.00458.server.combat.temporary-impairment.unusual-source-notes.txt | Japanese wiki / Unusual / page.title=Unusual, #m9b571e5
 test NavigationDisorder_should_preserve_true_heading_when_compass_is_disrupted
 test NavigationDisorder_should_restore_speed_when_algae_is_cleared

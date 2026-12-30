@@ -1,0 +1,22 @@
+title Fortresses, piracy and national services
+status done
+depends server.competition.sea-feud, server.competition.pirate-feud-equipment, shared.catalog.notoriety-titles
+identity 00892 server.competition.feud-operations
+fact A town grants daily stock for use at sea. Prepare or cancel sabotage together, fire on forts, stop when interrupted. [1]
+fact Bounty hunters replace one personal Wanted pirate and see recent activity by waters and time. An enrolled captain can move to the island once in preparation or combat. Neither that journey nor emergency return accepts trade cargo. Bribes lower hostility and raise notoriety. [1]
+fact US packs grant 100 food and water together, 100 munitions or 100 timber. [2]
+rule Sailing Era choice (D106): Give each friendly fortress 100 emergency packs per window. One per enrolled captain per UTC day at a standing fort. Unpack at sea only with space for the whole grant.
+rule Sailing Era choice (D106): Use formed fleets within greeting range of the enemy port in contested waters. A prepared member spends one listed supply on execution for 3000 damage. Fire costs one ammunition for 1000 damage per volley, limited to one per 10 seconds per captain. Keep 30000 durability, stop on cancellation, departure or fall. No rebuilding in the same event.
+rule Sailing Era choice (D106): Ship to the designated pirate island once per event, return once to the capital, dock to dock. Use all ships for the trade cargo check. Load gear at a local dock and use it near the island, following 00837. Two escorts precede three leader hits. Apply tool bonus and leader score once. Require a formed enrolled fleet and the same volley limit.
+rule Sailing Era choice (D106): At the island pay the lowest national dock fee of 1000 for one correspondence step toward normal with one extra notoriety. Use the pirate daily action limit. Require 1000 Honor to track one other captain with 1000 Notoriety, showing the last ten recorded hostile actions with waters and time.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~FeudOperations_|Name~SeaFeud_|Name~PirateFeudEquipment_|Name~PirateFaction_|Name~TownWalk_|Name~NationalHostility_|Name~ActivateShip_' passed 107/107
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --settings /tmp/sailing4.runsettings passed 5547/5547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 123/123
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin/0a897ba3a767e4bf4bbf/text/4.jsonl | M8601-8617, M42301-42316, M49118-49176
+ref [2] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.item.english-client[1].txt | 1500509-1500511
+test FeudOperations_should_issue_one_pack_when_claiming_twice_at_a_friendly_fort
+test FeudOperations_should_stop_fire_and_spend_preparation_when_a_fort_falls
+test FeudOperations_should_credit_once_when_escorts_and_leader_fall
+test FeudOperations_should_exclude_cargo_and_limit_trips_when_moving_to_island_or_capital
+test FeudOperations_should_charge_once_when_bribing_a_nation
+test FeudOperations_should_replace_personal_target_when_tracking_piracy
+open How large were the stock, damage and bribe amounts?

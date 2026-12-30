@@ -23,6 +23,9 @@ fact EN: the Special Thanksgiving Festival runs 4 days from 8 PM server time in 
 fact JP and EN: Lakeshore Railways (main) and North River Railways (sub 1) give the benefit Increase Tradable Nanban Goods, 5% to 50% more goods in Nanban trade. [3] [4]
 fact JP: the Wild West adventure chapter lets a player reach the North American west coast directly by railway from Omaha while the Grand Festival is on. [5]
 fact No local source records a Boston quest that unlocks buying East Asian goods; the EA goods link is the San Francisco Southern Goods Arrival day and the two Nanban railway benefits. [1] [2] [3]
+fact JP and EN: one cycle has 24 days and both servers use the same order. [6][7]
+fact JP: the cycle starts again only after the Grand Festival took place. [6]
+fact EN: a cancelled four-day event takes one day, so the cycle becomes shorter. [7]
 rule Run a fixed railway calendar per world: NPC days, one Southern Goods Arrival day, and one four-day railway event per cycle, rotating Gold Vein Discovery, Railways Festival and Grand Festival.
 rule Refuse railway investment from 00:00 on the first day of a railway event until the event ends; the event effect starts at 20:00 on the first day.
 rule On a Southern Goods Arrival day add exactly one Nanban good, drawn from the East Asia port-specific list minus the excluded four, to the San Francisco market for that day only; publish it in the sea-area information page.
@@ -31,16 +34,22 @@ rule During an Epic Sea Feud period cancel Emergency Capital Increase Assistance
 rule Emergency Capital Increase Assistance replaces the NPC of that day and allows one extra investment counted only inside its window.
 rule Sailing Era choice: Gold Vein Discovery gives each captain one gold-vein digging attempt at a railway city; the historical effect is unknown.
 rule Sailing Era choice: the user's "Boston railway quest to buy EA goods" is served by the San Francisco Southern Goods Arrival day and the Nanban railway benefits; no Boston quest is added until a source shows one.
+rule Run the 24-day order of the data line Cycle. The end of the Grand Festival starts the next cycle.
+rule A cancelled Gold Vein Discovery or Railways Festival takes one blank day. A Grand Festival that would start in a sea feud starts the day after the feud ends.
+rule Sailing Era choice (D106): the Sailing Era Master runs this calendar as one more program. It is a world event, not a quest, so it does not wait for D25.
 data Event calendar = Railway event (4 days) | Southern Goods Arrival (1 day) | Emergency Capital Increase Assistance (at most 1 per cycle) | NPC days
 data Railway cities = Boston | Omaha | Sacramento | San Francisco
 data Excluded Nanban goods = Soft Rush | Orange Daylily | Korean Cactus | Luo Han Guo
 data Grand Festival recipes = Boston Native NA Headpiece Sewing Book | Omaha Native NA Shoe Making Book | Sacramento NA Traveler's Tool Making Book | San Francisco NA Work Clothes Sewing Book
 data Nanban benefit = Increase Tradable Nanban Goods: 5% per level, 10 levels, Lakeshore main and North River sub 1
+data Cycle = 1-4 Grand Festival | 5 Merchant San Francisco | 6 blank | 7 Millionaire Omaha or capital increase | 8 Merchant Omaha | 9-12 Gold Vein Discovery | 13 Executive Omaha | 14 Millionaire Boston | 15 Southern Goods Arrival | 16 Merchant Boston and Executive Sacramento or capital increase | 17-20 Railways Festival | 21 Millionaire Sacramento | 22 blank | 23 Merchant Sacramento and Miner Boston | 24 Millionaire San Francisco
 ref [1] resources.jp/wiki/TranscontinentalRailroad.txt | JP wiki TranscontinentalRailroad, snapshot 2026-11-26, sections #npc, #Secret, #event, #event1day, #event4days, #traveller
 ref [2] resources.fandom/pages/Railway-Events.txt | EN wiki Railway Events revision 120374, 2024 calendar and schedule notes
 ref [3] resources.fandom/pages/American-Transcontinental-Railway.txt | EN wiki revision 113502, company table rows North River Railway, Lakeshore Railway
 ref [4] resources.jp/wiki/TranscontinentalRailroad.txt | JP wiki TranscontinentalRailroad, #detail rows Increase Tradable Nanban Goods
 ref [5] resources.jp/gvdb/quests.txt | GVDB quests line 23396, Wild West west-coast access progression note
+ref [6] resources.jp/wiki/TranscontinentalRailroad__table.txt | JP GVO wiki (snapshot 2026-11-26) TranscontinentalRailroad/table, schedule
+ref [7] resources.trade/uworailway.vercel.app.txt | English server player schedule, read 2026-12-30
 test RailwayInvestment_should_be_refused_when_time_is_00_00_on_first_event_day
 test RailwayInvestment_should_be_accepted_when_time_is_23_59_on_day_before_event
 test RailwayEvent_should_start_effect_when_time_is_20_00_on_first_day
@@ -55,7 +64,9 @@ test EmergencyCapitalIncrease_should_not_occur_when_sea_feud_period_is_active
 test RailwayNpc_should_still_appear_when_sea_feud_period_is_active
 test RailwaysFestival_should_not_occur_when_emergency_capital_increase_was_day_before
 test GrandFestival_should_spawn_one_traveler_per_railway_city_when_started
+test RailwayCalendar_should_repeat_after_24_days_when_nothing_is_cancelled
+test RailwayCalendar_should_use_one_day_when_a_four_day_event_is_cancelled
+test RailwayCalendar_should_continue_the_same_day_when_the_server_restarts
 open What did Gold Vein Discovery actually do in UWO? Both sources leave its effect blank.
 open Which quests, if any, required a railway day or Boston; the user remembers a Boston quest that opened East Asian goods.
-open How long is one railway cycle, and in which order do the four-day events rotate? The EN calendar shows only one month.
 open Was the Southern Goods Arrival price fixed or market-driven, and how many units were stocked?

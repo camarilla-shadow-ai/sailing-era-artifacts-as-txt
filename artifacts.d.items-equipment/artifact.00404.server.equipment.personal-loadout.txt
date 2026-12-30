@@ -3,12 +3,14 @@ status done
 depends shared.catalog.personal-effects, server.progression.learn-skill
 identity 00404 server.equipment.personal-loadout
 fact Wearable expendables can change the character's appearance and have a finite durability. [1]
+fact Personal gear wears at sea every 30 cumulative days except when it has a use effect. Broken gear disappears. [2]
 rule Validate ownership, required skill and slot before replacing equipped gear. Keep its durability on the instance and recompute its active bonuses. Remove the effect and publish the new appearance when the item breaks.
 rule Sailing Era choice (owner 2026-12-25): An item goes only into its own slot. Equipping returns the old item to the inventory. Removing needs a free place, swapping does not.
 rule Sailing Era choice (owner 2026-12-25): Check court rank, disguise and skill rank where the item records them. Use shown rank for the skill gate. A gate whose captain value is not stored yet refuses the item and names that gate.
 rule Sailing Era choice (owner 2026-12-25): Add attack, defence, formality, disguise and skill bonuses of the worn items. An item at zero durability gives nothing.
 rule ReadCharacter returns the connected captain's private sheet with levels, vigor, inventory use, worn slots, bonuses, skill places, ranks and timed effects.
 rule Equip and Unequip act on that captain's inventory instance. Retrying an accepted request with the same ID and input returns its stored result.
+rule Sailing Era choice (D106): At each bank interest boundary apply one point of wear to carried and worn personal equipment without a use effect. Remove broken instances. Protect stored gear, mannequins and ship parts.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Item__Expendables.txt / page.title=Item/Expendables, #w16e97cf
 data Resource artifacts.d.items-equipment/artifact.00404.server.equipment.personal-loadout.item-expendables-source-notes.txt = Japanese wiki / Item/Expendables
@@ -28,7 +30,12 @@ data Title touching this = Gladiator | artifacts.c.titles/artifact.00810.shared.
 data Title touching this = Professor of Voyages | artifacts.c.titles/artifact.00810.shared.catalog.titles.professor-of-voyages.txt
 data Title touching this = Legendary Tycoon | artifacts.c.titles/artifact.00810.shared.catalog.titles.legendary-tycoon.txt
 data Test result = 2026-12-27 ./command.e.tests.unit.run.sh --no-terminal passed 691/691
+data Additional regression test = SeaWear_should_wear_carried_and_equipped_gear_at_thirty_cumulative_days
+data Additional regression test = SeaWear_should_spare_stored_gear_and_gear_with_a_use_effect
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-build --filter 'Name~SeaWear_|Name~ShipDay_|Name~VoyageDay_|Name~SeaDanger_|Name~VoyageCondition_|Name~VoyageFlooding_|Name~PersonalLoadout_|Name~InterestPayment_' passed 48/48
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --settings /tmp/sailing4.runsettings passed 5547/5547 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing8.runsettings passed 123/123
 ref [1] artifacts.d.items-equipment/artifact.00404.server.equipment.personal-loadout.item-expendables-source-notes.txt | Japanese wiki / Item/Expendables / page.title=Item/Expendables, #w16e97cf
+ref [2] resources.jp/wiki/Status.txt | lines 257-262
 test PersonalLoadout_should_remove_bonus_when_equipped_item_breaks
 test PersonalLoadout_should_preserve_old_slot_when_new_item_is_ineligible
 test PersonalLoadout_should_swap_items_when_slot_is_taken
@@ -43,3 +50,4 @@ test CharacterSheet_should_show_real_and_boosted_ranks_when_gear_is_worn
 test CharacterSheet_should_show_13_skill_places_when_captain_is_new
 test CharacterWire_should_return_private_sheet_when_captain_reads_character
 test EquipmentWire_should_change_loadout_once_when_equip_and_unequip_are_retried
+test SeaWear_should_remove_broken_gear_once_when_ship_day_is_saved_twice
