@@ -1,5 +1,5 @@
 title Memorial Album: Notes of Recorded Knowledge
-status undone
+status done
 depends shared.catalog.memorial-albums, server.collection.album-acquisition
 identity 00562 shared.memorial.notes-of-recorded-knowledge
 term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
@@ -9,6 +9,7 @@ fact Korean Nojoy memorialalbum ID 24792 preserves a separate membership list an
 rule Under the selected Japanese-source content profile, complete this album only after all 10 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
 rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
 rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+rule Sailing Era choice (D106): use the selected Japanese checklist, a unique typed variant and the listed award families. Use ordinary verified awards where unnamed. Show unavailable sources, tied identities and missing reporters without offering a claim. Quest routes stay closed under D25.
 data Album key = us-client:43
 data English client ID = 43
 data Description = A record of notes written about languages,
@@ -38,6 +39,7 @@ data End = Required acquisition slots
 data Korean comparison = memorialalbum 24792 | Required entries 10 | Reward NPC 18902 | Reward item 10684
 data Korean item IDs = 5796, 6268, 5795, 5794, 5826, 5799, 5798, 5797, 5803, 5832
 data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~MemorialAlbum|Name~AlbumAcquisition|Name~AlbumClaim|Name~MemorialCatalog' passed 271/271
 ref [1] resources.jp/wiki/MemorialAlbum__Item1.txt | page.title=MemorialAlbum/Item1, wikitext line 27; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 43; Japanese name cross-check in block 0 at the same key
 ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=24792; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24792

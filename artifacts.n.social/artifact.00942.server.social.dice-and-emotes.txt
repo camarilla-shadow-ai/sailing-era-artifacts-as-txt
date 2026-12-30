@@ -1,0 +1,22 @@
+title Dice and emotes
+status undone
+depends server.social.channel-message
+identity 00942 server.social.dice-and-emotes
+fact A player can roll a die with 2 to 100 sides, 6 when no number is given. Others read the name, the result and the number of sides. [1]
+fact The client has 27 emotes. [2]
+rule The server rolls the die. The client sends only the number of sides and the channel. A roll goes to the same people as a message in that channel.
+rule Dice have no stake and no reward. Poker is not part of this artifact.
+rule An emote is shown to the captains in the same scene and to those who have not blocked the captain. It changes no effect, item or value.
+rule Sailing Era choice (D106): rolls and emotes share the limit of 5 messages in 10 seconds with chat. Nothing is stored.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin | client messages 16001 and 16002, both editions
+ref [2] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.action-emotion.txt | action emotion records
+test Dice_should_use_six_sides_when_no_number_is_given
+test Dice_should_accept_2_and_100_when_sides_are_chosen
+test Dice_should_refuse_1_and_101_when_sides_are_chosen
+test Dice_should_tell_the_channel_name_result_and_sides_when_rolled
+test Dice_should_stay_hidden_when_recipient_blocks_the_captain
+test Dice_should_share_the_message_limit_when_rolled_often
+test Emote_should_reach_captains_in_the_same_scene_when_used
+test Emote_should_not_reach_captains_in_another_scene_when_used
+test Emote_should_refuse_when_emote_is_unknown
+test Emote_should_keep_the_active_effect_when_used

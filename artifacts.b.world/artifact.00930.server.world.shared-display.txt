@@ -1,0 +1,25 @@
+title Fireworks and phonographs for everyone nearby
+status undone
+depends server.inventory.captain-inventory
+identity 00930 server.world.shared-display
+fact The clients have eight firework skills, 428 to 435, and the skill Play Music, 847. [1]
+fact A phonograph changes the background music. Its Stop button only stops the music and does not consume the phonograph. [2]
+rule A captain can launch a carried firework item. It costs one item. Every captain in the same scene is told who launched which firework.
+rule A captain can play a carried phonograph item. Playing costs one item. Stopping the music costs nothing. [2]
+rule Sailing Era choice (D106): the music is for everyone in the same scene. The newest phonograph replaces the music that plays there. It ends when the player who started it stops it, leaves the scene or logs out.
+rule A captain who enters the scene is told the current music. Fireworks that are over are not shown again.
+rule Sailing Era choice (D106): both work in port, on land and at sea, but not during a battle, a duel or a boarding. One launch every 3 seconds for each captain.
+rule A phonograph gives no music buff. While a captain performs live in the scene, phonograph music pauses. Live music and its buffs belong to artifacts.n.music.
+rule No career experience, ducats or statistics come from fireworks or music. Items that extend skill effects keep their own rules in shared.catalog.consumables.
+data Items = the 00698 firework and phonograph companions with a reviewed identity | fireworks tickets keep the rules of server.reward.numbered-lot
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/skill.jsonl | client skill table, 2026-11-26
+ref [2] resources.jp/wiki/Skill__Product__Trace.txt | JP GVO wiki, lines 59-64, 2026-11-26
+test SharedDisplay_should_consume_one_firework_when_it_is_launched
+test SharedDisplay_should_notify_captains_in_the_same_scene_when_a_firework_is_launched
+test SharedDisplay_should_not_notify_captains_when_they_are_in_another_scene
+test SharedDisplay_should_return_the_first_result_when_the_request_repeats
+test SharedDisplay_should_reject_when_the_item_is_not_a_firework_or_phonograph
+test SharedDisplay_should_start_music_when_a_phonograph_is_played
+test SharedDisplay_should_keep_the_phonograph_when_music_is_only_stopped
+test SharedDisplay_should_replace_the_music_when_another_phonograph_is_played_in_the_scene
+test SharedDisplay_should_tell_the_current_music_when_a_captain_enters_the_scene

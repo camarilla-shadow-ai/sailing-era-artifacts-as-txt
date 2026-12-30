@@ -1,5 +1,5 @@
 title Personal equipment and item inspection
-status done
+status undone
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00307 shared.catalog.item-inspection
 fact The US English client item table contains 5933 records. [1]
@@ -18,6 +18,8 @@ fact The Japanese wiki Sophia product Order of Fighting Spirit differs by one ka
 fact 3103 EN wiki item uploads show the same picture as the linked client icon; 54 differ and 177 are not 48x48 inventory icons. [14]
 fact The klankamakazee personal-equipment rows record a court-rank number, a disguise number, a skill requirement and skill bonuses on the same item. [22][24][25][26][27][28]
 fact The Japanese title list places Lower 6th Knight at rank level 7. [23]
+fact The English amulet entry lists Art with a bonus of two. The accessory table records the same amount for equipment 519500. [29][30]
+fact The JP accessory list also gives this amulet two ranks of Art. [31]
 rule Inspect a selected owned item and report its class, active use effect, equipped effect and requirements independently. An item description never authorizes an undocumented effect.
 rule Personal equipment with a recorded klankamakazee court rank is refused while the captain's court-rank level is below that number and is allowed when the level equals it.
 rule Personal equipment with a recorded klankamakazee disguise above 0 is refused while the captain's disguise is below that number. A recorded disguise of 0 adds no disguise gate.
@@ -34,6 +36,8 @@ rule Client icons are reference pictures for original Sailing Era art. They are 
 rule Sailing Era choice (2026-12-04, as for premium ships in shared.catalog.ship-register): a premium item (cash shop, lottery payout, UWC, Astro, NC or event-shop variant) keeps its look, name and art, but each stat, skill bonus and effect is at most that of one named earnable counterpart of the same slot and type, at common level. It comes only from quest chains and other in-game rewards, never from real money or a random draw.
 rule Sailing Era choice (2026-12-04, project owner): Sophia Points stay; they are a counter kept in the Book of Wisdom, not an inventory item, and pay for Sophia Awakening (panelings, ship parts, equipment). The two Special Improved Materials Panelings stay with the Nocturnal Wooden and Metal Paneling client pictures their planner record names. All three are redrawn.
 rule Sailing Era choice: premium equipment follows the same adaptation as premium ships. Counterpart caps and an earnable route are required. A historical cash flag does not by itself reject a reviewed reward.
+rule Sailing Era choice (D106): For a reviewed worn bonus bind the equipment code and the skill code together. Keep each requirement separate. Require the usual slot, durability and learned skill checks of server.progression.skill-rank-cap.
+rule Sailing Era choice (D106): Leave the item out of this addition on an identity conflict or an unreviewed premium counterpart. Grant no new source of equipment.
 data Catalog Consumables = artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.txt | Named records now belong to this separate catalog
 data Catalog Inventory items = artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.txt | Named records now belong to this separate catalog
 data Catalog Ship equipment = artifacts.d.items-ship-equipment/artifact.00303.shared.catalog.fitting-list.txt | Named records now belong to this separate catalog
@@ -127,6 +131,8 @@ data Crafting ingredient and product routes = artifacts.i.craft/artifact.00313.s
 data Specification readiness = draft
 data Publication scope = planned
 data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 2049/2049 | ./command.e.tests.endtoend.run.sh --no-terminal passed 57/57
+data Resource artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.worn-boosts.txt = Worn skill bonuses confirmed by two listings | 151 records
+data Worn bonus example = US equipment 519500 | Art 28 | Ranks 2
 ref [1] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt | Items (US client / item) / English block 4, item, all rows, native key at array offset 0, 5933 records, native IDs 1200001 to 2400118
 ref [2] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt | Equipment (US client / equipment) / English block 4, equipment, all rows, native key at array offset 0, 8835 records, native IDs 0 to 599010
 ref [3] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.txt | Item major category (US client / item_major_category) / English block 4, item_major_category, all rows, native key at array offset 0, 5 records, native IDs 0 to 4
@@ -155,6 +161,9 @@ ref [25] resources.klankamakazee/items.foot-equipment.txt | klankamakazee uwo_it
 ref [26] resources.klankamakazee/items.hand-equipment.txt | klankamakazee uwo_items, court rank required, disguise, requirements and skill bonuses, captured 2026-12-04
 ref [27] resources.klankamakazee/items.accessory.txt | klankamakazee uwo_items, court rank required, disguise, requirements and skill bonuses, captured 2026-12-04
 ref [28] resources.klankamakazee/items.weapon-item.txt | klankamakazee uwo_items, court rank required, disguise, requirements and skill bonuses, captured 2026-12-04
+ref [29] resources.fandom/pages/Amulet-of-a-Greek-God.txt | lines 6-11
+ref [30] resources.klankamakazee/items.accessory.txt | lines 590-604
+ref [31] resources.jp/wiki/EquipmentItem__Accessory2.txt | JP GVO wiki snapshot 2026-11-26, lines 202
 test ItemInspection_should_keep_empty_slot_when_equipment_id_is_zero
 test ItemCatalog_should_offer_item_when_icon_reference_and_english_name_exist
 test ItemCatalog_should_withhold_item_when_no_icon_reference
@@ -177,9 +186,15 @@ test ItemInspection_should_allow_gold_plated_armour_when_search_rank_is_14
 test ItemCatalog_should_read_stats_gate_and_boost_when_armour_is_gold_plated
 test ItemCatalog_should_read_sails_turn_and_wear_when_studding_sail_is_read
 test ItemCatalog_should_keep_every_row_when_unchanged_catalog_is_seeded_again
+test ItemInspection_should_show_art_plus_two_when_greek_amulet_is_inspected
+test WornSkill_should_add_two_art_ranks_when_learned_and_amulet_has_one_durability
+test WornSkill_should_leave_art_unchanged_when_amulet_has_zero_durability
+test WornSkill_should_leave_art_at_zero_when_the_skill_is_unlearned
+test WornSkill_should_apply_one_bonus_when_two_listings_match_one_item
 open 32 Korean files were joined by hand (spelling variants, and same-name variants chosen by stats or gender). Two are Sailing Era choices between variants with identical stats: crafted Bata de Cola (red 8800 or black 8801) and crafted Pangkak (131100 or 131103). Which variant does the crafted item give?
 open Order of Fighting Spirit is joined to Order of the Warrior 536924 by a one-kanji spelling difference; a Japanese server screenshot of the product would confirm it.
 open 623 Japanese-only and 220 Korean-only client records are not in the artifacts. Add one only when a source places it in a quest, recipe or shop?
 open 54 EN wiki pictures disagree with the linked icon (data Icon check lines ending in review): wiki upload error, other-table same-name item, or wrong link?
 open The album slots Shipwreck Route Map (Northern and Southern Britain; rank 1) are joined to map 1900207 and 1900209 Pirates Notes by place and rank and by the Korean album; the Japanese wiki name says shipwreck map. Is the Japanese wiki name an error?
 open No list of premium items exists yet: which item files are cash, lottery-payout, UWC or Astro items, and which earnable counterpart caps each?
+open Which of the listed variants still need an earnable counterpart review before activation?

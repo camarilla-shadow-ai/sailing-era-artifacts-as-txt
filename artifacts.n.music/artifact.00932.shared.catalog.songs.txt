@@ -1,0 +1,28 @@
+title Songs
+status undone
+depends shared.catalog.instruments
+identity 00932 shared.catalog.songs
+fact New World started with 31 songs. Songs are unlocked with collected pages, and higher music skill opens more buffs. [1]
+rule Every song is one row: code, title, required musician rank, length in seconds, learning price, learning port, families that can play it and one buff kind. All of it can change without new code.
+rule The note chart of a song and family is the same for everybody. A song without a written chart gets one from its code: one note every 1.5 seconds, from the third second to three seconds before the end.
+rule Sailing Era choice (D115): the twelve rows below are a first draft for testing. The owner decides later which songs and buffs the game has.
+rule Sailing Era choice (D115): every family can play every draft song.
+rule Titles are traditional tunes. Recordings must be our own or cleared for redistribution. Never take music from New World or Uncharted Waters Online.
+data Columns = code | title | musician rank | seconds | price in ducats | learning port | buff kind
+data Song = harbour-round | Harbour Round | 1 | 60 | 0 | known from the start | CrewRest
+data Song = la-folia | La Folia | 1 | 90 | 10,000 | Lisbon | CareerExperience
+data Song = greensleeves | Greensleeves | 2 | 90 | 20,000 | London | VigorSaving
+data Song = tarantella | Tarantella | 3 | 90 | 30,000 | Naples | GatheringYield
+data Song = pavane | Pavane | 4 | 120 | 40,000 | Marseille | CraftProficiency
+data Song = moresca | Moresca | 5 | 120 | 50,000 | Seville | SailingSpeed
+data Song = siren-lament | Siren Lament | 6 | 120 | 60,000 | Athens | SirenWard
+data Song = passamezzo | Passamezzo | 8 | 120 | 80,000 | Venice | RareFind
+data Song = galliard | Galliard | 10 | 150 | 100,000 | Amsterdam | CareerExperience
+data Song = saltarello | Saltarello | 12 | 150 | 120,000 | Genoa | GatheringYield
+data Song = zarabanda | Zarabanda | 15 | 180 | 150,000 | Santo Domingo | SailingSpeed
+data Song = ode-to-the-sea | Ode to the Sea | 18 | 180 | 180,000 | Istanbul | RareFind
+ref [1] https://www.newworld.com/en-us/news/articles/ptr-summer-medleyfaire-event-game-update | official New World notes, musical performance, read 2026-12-30
+test SongCatalog_should_give_the_same_chart_when_two_captains_start_the_same_song
+test SongCatalog_should_make_a_steady_chart_when_song_has_no_written_chart
+test SongCatalog_should_use_the_new_buff_when_a_song_row_changes
+open Which songs and buffs does the owner want in the released game?

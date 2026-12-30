@@ -1,5 +1,5 @@
 title Private farm acceptance journey
-status undone
+status processing
 depends server.estate.private-farm, server.production.farm-technician, server.estate.farm-tools, server.estate.farm-development, server.estate.farm-daily-output, server.estate.farm-output-change, server.estate.farm-warehouse, server.estate.farm-bank-access, server.estate.farm-boost-items, client.art.private-farm-scene, client.ui.private-farm-board
 identity 00715 shared.testing.private-farm
 rule Verify the farm using a running headless C# server, SDL3 client and PostgreSQL storage with an injectable farm-day clock. Record test build, fixture island, clock steps, receipts and results before changing status to done.
@@ -11,7 +11,9 @@ rule Run the output-change journey after 10 productions: change within the linea
 rule Run the technician journey: reach mine technology 50 and one completed Mine producing Iron Ore, carry 50 Iron Ore from outside, and make 50 Iron at the Casting Expert on the farm. Confirm refusal at a bank and when the Mine is cleared.
 rule Run the relocation journey: relocate to Savai'i Island, confirm the loss summary, and confirm facilities, all four land technology levels, tools, warehouse and credits are gone while no second first-claim grant occurs.
 rule Verify replay, reconnect after commit and concurrent login and bank access on the same day; no farm day may be credited twice and no fee charged twice.
-data Specification status = Planned acceptance cases; not executed game tests.
+rule Sailing Era choice (D106): Use the world calendar with UTC fallback (00196), the current 00708 yield at 50 to 100 percent with 30 productions, daily technology loss 10 without tools, and 00706 wear of one per producing day. Retain these provisional values for this run. Stage the landing, bank counters, 30 levels per career and a funded purse. Shift stored farm dates by elapsed days while retaining the server clock. Stage one Mine at technology 50 with Iron Ore and 50 units carried separately.
+data Server evidence = Debug net10.0, SignalR and PostgreSQL. Saint Lucia, Lisbon, Saint Lucia steps 18, 32, 50. One 34500 debit on restart and replay. Four days offline then six more, four outputs and durability 26 on return, change after ten. London charged 150000 each for tool, change and clear. Bell preserved technology 72, no tool left 62. Savaii wiped credits. SDL3 and rate confirmation remain.
+data Backend result = 2026-12-30 9/9 wire and 136/136 older unit cases passed. Client evidence remains in task 3500.
 test PrivateFarmJourney_should_claim_saint_lucia_and_grant_first_claim_rewards_when_captain_lands
 test PrivateFarmJourney_should_refuse_unalaska_when_permit_is_missing
 test PrivateFarmJourney_should_complete_facility_on_day_3_when_site_bank_site_develop

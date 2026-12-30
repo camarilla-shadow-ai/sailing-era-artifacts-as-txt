@@ -1,5 +1,5 @@
 title Memorial Album qualifying acquisition
-status undone
+status done
 depends server.storage.unit-of-work, server.storage.command-receipt, shared.catalog.memorial-albums
 identity 00518 server.collection.album-acquisition
 term First acquisition = the first qualifying acquisition credited to a particular captain and slot, not the first inventory possession of that item
@@ -9,6 +9,8 @@ fact Acquiring a relevant item adds its theme to Journal > Memorial Album and au
 fact The English guide includes food, trade goods, crafting, adventures and dungeons, accepts NPC purchases and excludes player purchases and discarded player items. [2]
 fact Official July 2010 patch notes expose the reward overview after at least one collection item has been acquired and show the reporting NPC and town. [3]
 fact Official login-stamp documentation includes rewards that register in Memorial Albums; registering a login and receiving its reward are separate actions. [4]
+rule Sailing Era choice (D106) Match exact reviewed production outputs by primary skill and station, including home pet feed. Match delivered ornaments by commission recipe and generated wreck rewards by wreck record. A player-supplied object never substitutes for these awards.
+rule Include known sites and prerequisites with the eligible award actions sent to the journal. Use playable gathering locations, farm lineages, recipe sources and shop ports.
 rule Evaluate a server acquisition receipt after the producer has validated and successfully awarded the item. Match the exact item and variant against the reviewed album membership index and its route policy; credit every matching eligible album slot once.
 rule Credit belongs to the receiving captain named by the authoritative producer. A fleet member, helper, account sibling or item sender receives no copied credit merely because another captain received an item.
 rule Register the first qualifying receipt even if the captain previously owned the same item through an excluded source. Excluded possession never marks the slot as acquired and never prevents a later valid acquisition.
@@ -27,10 +29,15 @@ data Quantity condition = Positive successfully awarded quantity; zero, negative
 data States = Unseen; collecting; complete-unclaimed; claimed. One qualifying first entry creates collecting, or complete-unclaimed for a one-entry album. Claiming is handled by album-claim.
 data Resource artifacts.k.memorial-albums/artifact.00517.shared.catalog.memorial-albums.action-types.txt = Source families, exclusions and existing producer owners
 data Finish condition = The same seven Fishing Beginner entries earned through valid game receipts complete the album once; player transfers of those fish produce no progress; rollback and reconnect preserve correct history.
+data Additional seeded coverage = AlbumAcquisition_should_match_workshop_and_home_products_by_skill_and_station
+data Additional seeded coverage = AlbumAcquisition_should_identify_known_fishing_farm_and_shop_locations_in_the_journal
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~Album|Name~MemorialCatalog|Name~OrnamentCommission|Name~ExploreHold' passed 946/946
 ref [1] resources.jp/wiki/MemorialAlbum.txt | page.title=MemorialAlbum, summary anchor t389a182
 ref [2] resources.fandom/pages/Memorial-Album.txt | page.title=Memorial Album, opening paragraph; captured 2026-11-26
 ref [3] https://www.gamecity.ne.jp/dol/hangame/info/news/news_1707.html | 2010-07-13 Windows 4.018 patch, Memorial Album detail display changes
 ref [4] https://www.gamecity.ne.jp/dol/age_of_revolution/chapter2_1.htm | Login stamps, reward receipt and reward types; Age of Revolution Chapter 2
+test AlbumAcquisition_should_credit_the_ornament_when_the_commission_is_delivered
+test AlbumAcquisition_should_credit_a_generated_wreck_reward_when_the_chest_is_opened
 test AlbumAcquisition_should_create_theme_when_first_qualifying_item_is_awarded
 test AlbumAcquisition_should_credit_when_npc_stock_purchase_commits
 test AlbumAcquisition_should_credit_when_quest_reward_commits

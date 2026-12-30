@@ -1,5 +1,5 @@
 title Quarters bindings
-status undone
+status done
 depends shared.research.actor-binding, client.art.quarters-interiors, client.art.quarters-furnishings, client.art.household-characters
 identity 00476 shared.research.quarters-bindings
 fact The US client has a dedicated home scene, home renderer and furniture data table. The constructors identify these components. [8] [9] [10]
@@ -31,6 +31,8 @@ data Part artifacts.p.research/artifact.00476.shared.research.quarters-bindings.
 data Resource artifacts.p.research/artifact.00476.shared.research.quarters-bindings.areas-3088-objects.txt = Areas 3088 objects (Research index / areas/3088/objects)
 data Resource artifacts.p.research/artifact.00476.shared.research.quarters-bindings.areas-3089-objects.txt = Areas 3089 objects (Research index / areas/3089/objects)
 data Resource artifacts.p.research/artifact.00476.shared.research.quarters-bindings.browse-humanoid-models.txt = Browse humanoid models (Research index / browse/humanoid-models)
+data Audit = 2026-12-30 python3 resources.tools/quarters.audit.py. The index stores both geometries, 73 textures, 30 object bounds and 60 transforms, 36 manual images, 206 appearance references, 191 exact matches (57 SB, 122 SC, 12 SD), 531 of 531 English IDs at SB group 23. The missing renderer evidence is tracked in 4750 to 4770. No rig assigned by portrait.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter Name~QuartersBindings passed 4/4
 ref [1] artifacts.o.art/artifact.00474.client.art.household-characters.txt | Quarters visual sources (Research index / quarters-visual-sources) / all source rows, file or URL with evidence and SHA-256
 ref [2] map.txt | Source 57 / File:Liberato.png, no published upload
 ref [3] artifacts.p.research/artifact.00476.shared.research.quarters-bindings.txt | Model meshes (Research index / models/meshes) / native_from_extraction_root and source-local mesh preview keys

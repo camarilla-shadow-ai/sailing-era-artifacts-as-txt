@@ -1,9 +1,11 @@
 title Quarters visit
-status undone
+status done
 depends shared.testing.voyage-market, client.ui.quarters-actions
 identity 00477 shared.testing.quarters-visit
 rule Run an owner and guest SDL3 client on a dedicated host with an additional fixture captain. Purchase or load rank-two quarters, install the basic lab bench, station Hans and commit a new position and facing. Enable visits and admit a friend through the doorkeeper. Assert both clients see the same actor and bench, and the guest cannot edit.
 rule Open bench production as owner, make one alchemy pot from two clay at Alchemy rank three, and replay the receipt. Exit and reenter to verify one output and the saved layout. Repeat admission with a fleetmate and a company peer, then remove the relationship and prove reentry is denied. From the resident aide confirm a qualifying royal commission and verify the skill book and roster after reconnect.
+rule Sailing Era choice (D106): Use Lisbon and the English plan with five visitor slots. The fixture uses the royal thresholds of 50 in all three levels and 100 trust and traits, skill 20, and ordinary success only for the single pot. Live production chances stay unchanged.
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings --filter Name~QuartersVisit passed 4/4
 test QuartersVisit_should_share_aide_and_furniture_when_friend_enters_over_network
 test QuartersVisit_should_make_one_output_when_bench_confirmation_is_retried
 test QuartersVisit_should_revoke_new_entry_when_guest_relationship_ends

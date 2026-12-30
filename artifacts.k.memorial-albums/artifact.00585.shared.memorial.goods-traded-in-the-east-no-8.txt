@@ -1,5 +1,5 @@
 title Memorial Album: Goods traded in the East (NO.8)
-status undone
+status done
 depends shared.catalog.memorial-albums, server.collection.album-acquisition
 identity 00585 shared.memorial.goods-traded-in-the-east-no-8
 term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
@@ -9,6 +9,7 @@ fact Korean Nojoy memorialalbum ID 24765 preserves a separate membership list an
 rule Under the selected Japanese-source content profile, complete this album only after all 10 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
 rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
 rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+rule Sailing Era choice (D106): use the selected Japanese checklist, a unique typed variant and the listed award families. Use ordinary verified awards where unnamed. Show unavailable sources, tied identities and missing reporters without offering a claim. Quest routes stay closed under D25.
 data Album key = us-client:66
 data English client ID = 66
 data Description = A record of Trade Goods dealt in the East.
@@ -38,6 +39,7 @@ data End = Required acquisition slots
 data Korean comparison = memorialalbum 24765 | Required entries 10 | Reward NPC 18922 | Reward item 8006
 data Korean item IDs = 3101, 3110, 3093, 3111, 3106, 3105, 3104, 3108, 3107, 3109
 data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~MemorialAlbum|Name~AlbumAcquisition|Name~AlbumClaim|Name~MemorialCatalog' passed 391/391
 ref [1] resources.jp/wiki/MemorialAlbum__TradeItem1.txt | page.title=MemorialAlbum/TradeItem1, wikitext line 44; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 66; Japanese name cross-check in block 0 at the same key
 ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=24765; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 24765

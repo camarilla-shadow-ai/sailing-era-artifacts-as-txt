@@ -1,7 +1,9 @@
 title History effect
-status undone
+status done
 depends shared.testing.network-end-to-end, server.history.event-program, server.trade.port-tariff, server.history.ceuta-participation, server.history.world-effects
 identity 00452 shared.testing.history-effect
 rule Start two sessions on one dedicated host with a short Ceuta fixture calendar. Earn Portuguese battle merit through the encounter command, then expire the participation window. Request a foreign buyer's quote in a Portuguese town through the other session. Reconnect that buyer and verify the reduced tariff until day 21 ends. At expiry requote at the ordinary rate with one stored historical result.
+rule Sailing Era choice (D106): Use the seeded Ceuta branch from 00326 and 00167, a five-point tariff cut in Portuguese cities on days 8 through 21. Use a live fleet encounter with a fixed sinking outcome. Advance the isolated result by fourteen days to check expiry.
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings --filter Name~HistoryEffect passed 2/2
 test HistoryEffect_should_show_lower_tariff_to_second_session_when_portugal_wins
 test HistoryEffect_should_restore_ordinary_quote_when_effect_window_expires

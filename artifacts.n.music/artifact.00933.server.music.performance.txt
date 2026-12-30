@@ -1,0 +1,32 @@
+title Play a song in port
+status undone
+depends shared.catalog.songs, server.world.walk-in-town
+identity 00933 server.music.performance
+fact A New World player starts a performance, plays alone or with others, and a better performance gives a stronger buff and more experience. [1]
+rule Decision D115 (owner 2026-12-30): music is played only inside a port. Starting it at sea, on land, in a battle, a duel or a land fight is refused.
+rule Start needs a learned song, the musician rank of the song and a playable instrument of a fitting family. The server returns the performance, its start time and the note chart.
+rule At the end the client sends the time of every hit. The server compares them with the chart and decides the score. The client never sends a score.
+rule Sailing Era choice (D115): a note within 60 ms counts 100, within 110 ms 80, within 170 ms 50, otherwise 0. One hit counts for one note. The score is the average of all notes, rounded down.
+rule Sailing Era choice (D115): below 40 is Failed and gives no buff, 40 to 59 is Good, 60 to 84 is Great and 85 or more is Perfect.
+rule Sailing Era choice (D115): relaxed play needs no hits and always scores 40. It serves players who do not want the rhythm game, and captains who are played by the AI.
+rule A result sent before the song could end is refused. A result later than 30 seconds after the end counts as broken off.
+rule Leaving the port or logging out breaks the performance off: no score, no buff and no experience. A captain has one performance at a time.
+rule Everyone in the same scene is told when a performance starts and ends. A captain who arrives later is told what is playing and since when. A scene holds five performances at once.
+rule A repeated request returns the first result. Buff, experience and durability change once.
+ref [1] https://www.newworld.com/en-us/news/articles/ptr-summer-medleyfaire-event-game-update | official New World notes, musical performance, read 2026-12-30
+test Performance_should_return_the_chart_when_song_starts_in_port
+test Performance_should_refuse_when_captain_is_at_sea
+test Performance_should_refuse_when_song_is_not_learned
+test Performance_should_refuse_when_musician_rank_is_too_low
+test Performance_should_score_100_when_every_note_is_within_60_ms
+test Performance_should_score_80_when_every_note_is_110_ms_late
+test Performance_should_score_zero_when_every_note_is_171_ms_late
+test Performance_should_count_one_note_when_one_hit_is_sent_twice
+test Performance_should_fail_when_score_is_39
+test Performance_should_pass_when_score_is_40
+test Performance_should_score_40_when_relaxed_play_is_chosen
+test Performance_should_refuse_result_when_song_could_not_have_ended
+test Performance_should_give_nothing_when_captain_leaves_the_port
+test Performance_should_tell_the_scene_when_song_starts
+test Performance_should_return_first_result_when_finish_is_repeated
+test Performance_should_refuse_when_scene_already_has_five

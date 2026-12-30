@@ -1,5 +1,5 @@
 title Comparing historical editions
-status undone
+status done
 depends shared.catalog.source-identity
 identity 00435 shared.catalog.snapshot-comparison
 fact The upstream Korean ship table contains 692 rows. The Nojoy snapshot contains 689. [1] [2]
@@ -178,6 +178,26 @@ data Part artifacts.p.research/artifact.00435.shared.catalog.snapshot-comparison
 data Directory artifacts.p.research/artifact.00435.shared.catalog.snapshot-comparison.treasure-maps.dho-database.txt = Treasure maps (dhoSQL / treasuremap)
 data Part artifacts.p.research/artifact.00435.shared.catalog.snapshot-comparison.treasure-maps.dho-database[1].txt = Treasure maps (dhoSQL / treasuremap)  |  736 records  |  14588 Unfinished map through 15327 Map of the pink bird
 data Part artifacts.p.research/artifact.00435.shared.catalog.snapshot-comparison.treasure-maps.dho-database[2].txt = Treasure maps (dhoSQL / treasuremap)  |  392 records  |  15328 Map of the yellow flowers through 2656450 Astronomer's observations of the planet
+data Comparison audit = 2026-12-30 python3 resources.tools/snapshots.compare.py | dhoSQL rows, Nojoy rows, missing, added, changed including schema changes. Row locators identify both sides. Ship IDs 2969207, 3819497 and 3819565 occur upstream only. The relation shipSkill is absent from Nojoy, whose shipskill is a definition table. The technic table maps to technique by matching IDs and names. No administrative rows published.
+data Comparison allData | 28409 | 32287 | 0 | 3878 | 28409
+data Comparison city | 230 | 230 | 0 | 0 | 230
+data Comparison consumable | 2365 | 2365 | 0 | 0 | 0
+data Comparison d0 | 643 | 643 | 0 | 0 | 0
+data Comparison dhoSQL | 0 | 0 | 0 | 0 | 0
+data Comparison discovery | 3773 | 3773 | 0 | 0 | 0
+data Comparison dungeon | 35 | 35 | 0 | 0 | 35
+data Comparison field | 555 | 556 | 0 | 1 | 555
+data Comparison landnpc | 558 | 554 | 6 | 2 | 552
+data Comparison npcsale | 13562 | 13562 | 0 | 0 | 13562
+data Comparison quest | 4999 | 5000 | 0 | 1 | 4965
+data Comparison recipe | 3006 | 3006 | 0 | 0 | 194
+data Comparison recipebook | 532 | 532 | 0 | 0 | 532
+data Comparison ship | 692 | 689 | 3 | 0 | 689
+data Comparison shipSkill | 3793 | 0 | 3793 | 0 | 0
+data Comparison shipwreck | 285 | 285 | 0 | 0 | 285
+data Comparison technic | 188 | 188 | 0 | 0 | 188
+data Comparison treasuremap | 1128 | 1128 | 0 | 0 | 1119
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter Name~SnapshotComparison passed 3/3
 ref [1] artifacts.p.research/artifact.00435.shared.catalog.snapshot-comparison.txt | Ships (dhoSQL / ship) / ship, all rows, count 692
 ref [2] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Ships (Nojoy / ship) / ship, all rows, count 689
 ref [3] artifacts.p.research/artifact.00435.shared.catalog.snapshot-comparison.txt | Source 02 03 dhosqlreadme 6801cc92d148 md (Source notes / resources.general/source.02.03-dhosqlreadme.6801cc92d148.txt) / upstream dhoSQL project README

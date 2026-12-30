@@ -1,0 +1,24 @@
+title Play together
+status undone
+depends server.music.buff
+identity 00935 server.music.ensemble
+fact New World lets up to five players perform together. [1]
+rule Decision D115 (owner 2026-12-30): playing in a group gives a greater buff, but not a lot more.
+rule Two to five captains in the same port scene form a group. The leader chooses the song and invites, the others accept with their own instrument, and the leader starts it for all at the same time.
+rule Every member needs the rank and an instrument. A member who has not learned the song may still play it in the group and does not learn it that way.
+rule Sailing Era choice (D115): every further member who scores at least 40 adds 5 percent of the strength when the family is new in the group, and 2 percent when it is already there. The most is 20 percent. A value of 10 becomes at most 12. The time stays between 20 and 60 minutes.
+rule Everyone gets a buff from the own score. A bad player lowers only the own buff and gives no group bonus.
+rule When a member leaves, the others go on. The bonus counts only those who finish. With one member left it is a solo performance.
+rule Results are settled when all are in, or 30 seconds after the song ends. A repeated result changes nothing.
+ref [1] https://www.newworld.com/en-us/news/articles/ptr-summer-medleyfaire-event-game-update | official New World notes, musical performance, read 2026-12-30
+test Ensemble_should_start_for_all_when_leader_starts
+test Ensemble_should_add_5_percent_when_second_family_finishes
+test Ensemble_should_add_2_percent_when_second_member_has_the_same_family
+test Ensemble_should_add_20_percent_when_five_families_finish
+test Ensemble_should_give_no_bonus_when_the_other_member_fails
+test Ensemble_should_use_the_own_score_when_members_play_differently
+test Ensemble_should_go_on_when_one_member_leaves
+test Ensemble_should_refuse_the_sixth_member_when_five_are_in
+test Ensemble_should_refuse_a_member_when_captain_is_in_another_scene
+test Ensemble_should_settle_once_when_results_repeat
+test Ensemble_should_settle_after_30_seconds_when_one_result_is_missing

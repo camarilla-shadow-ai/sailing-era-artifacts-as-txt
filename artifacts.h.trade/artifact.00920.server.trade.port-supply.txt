@@ -1,5 +1,5 @@
 title NPC captains keep port development going
-status undone
+status done
 depends server.trade.port-investment
 identity 00920 server.trade.port-supply
 fact A player calculator shows that the ducats needed for one development point grow with the development of the port: 5 x development + 10,000. [1]
@@ -12,7 +12,9 @@ rule Sailing Era choice (D106): the late share is late captains divided by all c
 rule A port without serving captains, and every port while NPC captains are switched off, keeps 1,000 ducats for each point.
 rule The hourly settlement uses the late share of that hour. The limit of 100,000,000 ducats, the carry and the cap of 100,000 points stay. A price increase never destroys pooled ducats.
 rule Keep the 24 hours, the factor 2 and the 2,000 points in settings. Give the port window the late share, the current price of a point and the names of the late captains.
+rule Sailing Era choice (D106): use the last two distinct dockings for the usual interval. Save running seconds every minute of fleet simulation. A restart resumes the saved clock.
 data Example = development 2,000, all captains late: 2,000 ducats for each point | half of them late: 1,500 | none late: 1,000
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~PortSupply|Name~PortInvestment|Name~NpcTraffic' passed 73/73
 ref [1] resources.trade/uworailway.vercel.app.txt | English server player calculator, read 2026-12-30
 test PortSupply_should_cost_1000_per_point_when_every_captain_arrives_on_time
 test PortSupply_should_cost_2000_per_point_when_all_captains_are_late_at_2000_development

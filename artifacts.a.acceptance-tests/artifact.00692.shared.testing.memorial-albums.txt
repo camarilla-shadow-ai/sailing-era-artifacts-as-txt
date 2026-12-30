@@ -1,5 +1,5 @@
 title Memorial Album acquisition and reward journey
-status undone
+status processing
 depends server.collection.album-acquisition, server.collection.album-claim, client.collection.album-journal, shared.memorial.fishing-beginner
 identity 00692 shared.testing.memorial-albums
 rule Verify the journey on an authoritative headless C# server with the SDL3 client, PostgreSQL storage and two independently authenticated captains. Run the same persistence checks on dedicated and player-hosted sessions.
@@ -11,11 +11,12 @@ rule Exercise source-specific producers with reviewed fixtures: quest award, NPC
 rule Reject player trade, bazaar, company consignment, player mail or gifts, player plunder, discarded-item pickup, ordinary bank withdrawals and unknown container routes. Verify a later qualifying acquisition still registers the same slot.
 rule Verify distinct map destinations, cannon gun counts, pet colors and Sophia-transformed equipment. An identical display name or base item cannot satisfy an unresolved or different variant.
 rule Interrupt award and claim transactions at failure boundaries, replay their receipts and race duplicate requests. Assert item inventories, progress and prizes agree after recovery; no lost award, ghost credit or duplicate prize is acceptable.
+rule Sailing Era choice (D106): Use captain trade for the transfer in both directions. Give the anglers the same Santa Catalina hull as 00509 to hold all seven normal lots and 100 vigor for eight casts. The JP-2026-11-26 checklist binds Blue Mackerel, Herring, Sardine, Saury, Horse Mackerel, Rockfish and Spear Squid to US trade goods 1601005, 1601012, 1601013, 1601016, 1601020, 1601023 and 1601047 respectively. Use reviewed town pools at Bremen for Herring and Saury, Cagliari for Rockfish and Lisbon for the rest. Fishing 4 covers the highest minimum. Select a normal catch through the published weights. Mercator at Amsterdam takes a rank 3 introduction and delivers 520001. Quest routes remain closed under D25.
 data Source fixture = artifacts.k.memorial-albums/artifact.00520.shared.memorial.fishing-beginner.txt
 data Catalog verification = 172 distinct themes, English client keys 1-171, 169 Korean comparison rows and 1261 selected Japanese checklist slots; duplicate Japanese listing of Dragons of Phantom Seas creates no second theme
 data Required observations = Before/after inventories, captain progress, producer and claim receipt IDs, transaction outcome, client-visible state after reconnect and actual reward variant
 data Playtest questions = Can the player tell why a bought fish did not count, find a valid missing-item route, distinguish similar variants, locate the reporting NPC and understand a failed claim without reading internal IDs?
-data Execution status = Planned NUnit and running-host cases only. No runtime implementation, test execution or observed playtest is claimed.
+data Backend result = 2026-12-30 925/925 unit cases and 6/6 dedicated wire cases passed. Client evidence remains in task 4520.
 test MemorialJourney_should_complete_and_claim_once_when_seven_distinct_fish_are_caught
 test MemorialJourney_should_credit_later_catch_when_same_fish_was_previously_player_bought
 test MemorialJourney_should_preserve_one_of_seven_when_fish_is_sold_and_caught_again

@@ -1,0 +1,11 @@
+title Music window and rhythm game
+status undone
+depends server.music.performance, server.music.buff, server.music.ensemble, server.music.audience, server.music.learning
+identity 00938 client.music.performance-view
+rule Show the falling notes of the chart, take the hits from keyboard, mouse or gamepad and send only their times. Offer relaxed play next to the rhythm game.
+rule While a performance is heard, fade the background music of the port and restore it afterwards at the same position. Battle music keeps its priority.
+rule Show the active music buff with its kind, strength and time left, in port and at sea.
+test MusicView_should_send_hit_times_when_song_ends
+test MusicView_should_fade_port_music_when_a_performance_is_heard
+test MusicView_should_restore_port_music_when_the_performance_ends
+test MusicView_should_show_the_buff_when_captain_is_at_sea

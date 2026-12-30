@@ -1,5 +1,5 @@
 title Memorial Album: Furniture with Flowers
-status undone
+status done
 depends shared.catalog.memorial-albums, server.collection.album-acquisition
 identity 00663 shared.memorial.furniture-with-flowers
 term Entry = one distinct required acquisition slot in this album; duplicates and source variants are not interchangeable
@@ -9,6 +9,7 @@ fact Korean Nojoy memorialalbum ID 3835297 preserves a separate membership list 
 rule Under the selected Japanese-source content profile, complete this album only after all 10 distinct, reviewed slot identities have qualifying acquisition records; present it to the listed NPC for the listed reward through server.collection.album-claim.
 rule A catalog item link is a lookup, not proof of exact variant identity. Keep unresolved slots unavailable for completion until their typed item and acquisition mappings are reviewed; retain their historical records.
 rule Keep reward equipment requirements separate from claim eligibility. A fame, job or skill condition printed on the prize does not by itself prevent claiming it.
+rule Sailing Era choice (D106): use the selected Japanese checklist, a unique typed variant and the listed award families. Use ordinary verified awards where unnamed. Show unavailable sources, tied identities and missing reporters without offering a claim. Quest routes stay closed under D25.
 data Album key = us-client:144
 data English client ID = 144
 data Description = A record of furniture decorated with carved flowers.
@@ -39,6 +40,7 @@ data Korean comparison = memorialalbum 3835297 | Required entries 10 | Reward NP
 data Korean item IDs = 8576, 8577, 8579, 8580, 8586, 8587, 8582, 8583, 8572, 8573
 data Korean ID scope = Native Nojoy IDs are retained as a separate source list. Its order is not a slot crosswalk to the Japanese checklist. Raw source notes remain preserved in the cited historical companion.
 data Edition or identity difference = Japanese source repeats each of five furniture names twice without variant IDs. Korean source distinguishes ten IDs: tool boxes 8576/8577, racks 8579/8580, storage chests 8586/8587, bookshelves 8582/8583, chests 8572/8573. Pair-to-Japanese-slot ordering is not established; one item cannot fill both slots.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~MemorialAlbum|Name~AlbumAcquisition|Name~AlbumClaim|Name~MemorialCatalog' passed 792/792
 ref [1] resources.jp/wiki/MemorialAlbum__Item3.txt | page.title=MemorialAlbum/Item3, wikitext line 7; Japanese snapshot 2026-11-26
 ref [2] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/memorial_album.jsonl | native row key 144; Japanese name cross-check in block 0 at the same key
 ref [3] resources.general/nojoy/memorialalbum.txt | memorialalbum.id=3835297; preserved historical export artifacts.k.adventure/artifact.00321.shared.catalog.discovery-collections.memorial-albums.nojoy.txt, Record 3835297

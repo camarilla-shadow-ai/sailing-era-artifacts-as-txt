@@ -1,5 +1,5 @@
 title Battle Campaign complete player journey acceptance
-status undone
+status done
 depends client.bc.operation-board, server.bc.campaign-results, shared.testing.voyage-market
 identity 00509 shared.testing.battle-campaign
 rule On a dedicated C# host connect four captains, two per side, with large hulls, combat level 20, 100 sailors, hull maximum 800, hull HP 700, part durability 40 and character equipment durability 25. Open the fixture campaign and transport all four from recorded origin ports. Assert five-second arrival, side isolation, cargo preservation and no ordinary fleet admission.
@@ -9,7 +9,9 @@ rule Reconnect one captain within 60 seconds and verify the same life or respawn
 rule Use a separate result fixture for three neutral PC kills, one neutral PC death and 600 connected seconds. Assert earned 12, conceded 4, net 8 and rate 8.00. Extend connected time to 1200 with no new events and assert net remains 8 and rate becomes 4.00. Verify four matches/1800 seconds and five matches/1799 seconds remain provisional, while five matches/1800 seconds qualify.
 rule Run the same transport-to-sortie journey on Shallows, Lone Island, Archipelago and Island Chain. Verify all twenty spawn slots clear obstacles and a navigable route exists between bases, chart boundaries hold, island shots are blocked and shallow speed applies only in declared regions.
 rule Close the campaign during a live match. Reject new starts, allow the match to finish, finalize campaign once, keep claims and return travel available, and preserve lifetime wins in the next campaign. Confirm every port's influence remains unchanged under the initial ruleset.
-data Execution status = planned NUnit service tests and multi-client end-to-end scenarios only; no runtime implementation or passing game-test result exists in this documentation change
+rule Sailing Era choice (D106): Use Santa Catalina (332), a documented large hull with 800 durability, and one wheat per ship to trace cargo. Start four captains and one rejected level-19 applicant in Lisbon. Advance the test clock through twelve neutral defeats at 20-second intervals, then resume with a one-hull opponent in firing range to settle at 52. Check the 19 and 20 second boundary separately on all five charts.
+data Unit result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter "Name~BcJourney|Name~BcMap|Name~BcCampaign|Name~BcRecords|Name~BcMatch|Name~BattleCampaign|Name~BcLobby|Name~BcTransport|Name~BcReward" passed 96/96
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings --filter Name~BcJourney passed 4/4
 test BcJourney_should_complete_transport_private_lobby_match_claim_and_return_when_four_clients_participate
 test BcJourney_should_preserve_equipment_and_restore_hull_when_defeat_and_effect_activation_occur
 test BcJourney_should_keep_one_result_and_reward_when_events_and_claims_are_replayed

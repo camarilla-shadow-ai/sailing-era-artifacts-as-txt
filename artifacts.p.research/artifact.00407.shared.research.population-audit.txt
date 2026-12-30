@@ -1,5 +1,5 @@
 title Population audit
-status undone
+status done
 depends shared.research.scene-population, shared.research.actor-binding
 identity 00407 shared.research.population-audit
 fact Distinct Lisbon and Seville Merchants' Guild scenes share area 3019. [1]
@@ -15,6 +15,8 @@ data Part artifacts.p.research/artifact.00407.shared.research.population-audit.c
 data Part artifacts.p.research/artifact.00407.shared.research.population-audit.character-placement.asset-records[5].txt = Character placement (Research index / world/npc-evidence)  |  961 records  |  dhosql-ko through gvo-jp
 data Part artifacts.p.research/artifact.00407.shared.research.population-audit.character-placement.asset-records[6].txt = Character placement (Research index / world/npc-evidence)  |  927 records  |  gvo-jp through gvo-jp
 data Part artifacts.p.research/artifact.00407.shared.research.population-audit.character-placement.asset-records[7].txt = Character placement (Research index / world/npc-evidence)  |  813 records  |  gvo-jp through gvo-jp
+data Coverage = 2026-12-30 dotnet run --file resources.tools/PopulationAudit.cs. Incomplete. 6747 indexed records plus 18 development scenes, 6765 scene-condition gaps, no independently confirmed empty scenes, 6505 unresolved observations, two workshop bindings without verified interaction traces (John Kay and Luigi Medici). Detailed output includes scene key, condition, source context and missing evidence.
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter Name~PopulationAudit passed 3/3
 ref [1] artifacts.b.npcs/artifact.00017.shared.research.world-npc-catalog.txt | Scenery and interiors (Research index / environment/scene-areas) / records 201457920 and 201392384
 ref [2] artifacts.b.npcs/artifact.00017.shared.research.world-npc-catalog.txt | Scenery and interiors (Research index / environment/scene-areas) / full scene index by record_id and scene_key
 ref [3] artifacts.p.research/artifact.00407.shared.research.population-audit.txt | Character placement (Research index / world/npc-evidence) / full merged source observations, including conditional encounters

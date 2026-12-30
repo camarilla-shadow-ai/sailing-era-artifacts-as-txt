@@ -1,5 +1,5 @@
 title Personal investment and city development
-status done
+status undone
 depends server.trade.settle-cargo
 identity 00143 server.trade.port-investment
 term Development gate = city development points at which a market good is listed for every captain
@@ -23,6 +23,13 @@ fact Fame from one investment is the number of shares plus the ducats divided by
 fact Several captains can reach a personal investment cap of 100G ducats in one port. [7]
 fact Some ports give a ticket or aide item for every 300,000 to 50,000,000 ducats invested instead of one recipe book. [7]
 fact An investment also trains Sociability. [6]
+fact The May 2015 patch lists seventeen port rewards. Antwerp, Calais, Bordeaux and Gijon repeat Aide Training every five million ducats. Ceuta and Madeira repeat Renegotiation Demand every two million. [12]
+fact The investment guide places Edinburgh in the same two million group. It gives a fifty million interval for the aide records. [13]
+fact Dover, Nantes and Faro each list fifty million for a different kind of Aide Voyage Record. [12]
+fact The English client distinguishes Adventure, Trade and Battle records. Each lists thirty thousand aide experience in its own career. The later Xi'an exchange lists the same three records separately from lower value notes. [14][15]
+fact The Caracas town notes specify Ticket No.11 for every five hundred thousand invested. The city record agrees on number and amount. [16][17]
+fact The English client assigns different item codes to numbered tickets five, eleven and fourteen. [14]
+fact Boston has conflicting amounts for No.5. The investment guide gives five hundred thousand repeatedly and the city record gives two million. Hawaii has a No.14 at five hundred thousand in the city record but no corresponding reward in the guide. [18][19][20]
 rule Sailing Era choice (owner 2026-12-27): A captain invests a whole number of shares, one or more.
 rule Sailing Era choice (2026-12-27, pending owner review): The command carries the share count and the total the captain saw. The server computes the price and refuses a different total.
 rule Sailing Era choice (owner 2026-12-27): Every share in one deposit has the same price.
@@ -53,6 +60,8 @@ rule At Kaffa and Trebizond grant Patriot Award 1500263 every 200,000 ducats. Al
 rule Sailing Era choice (owner 2026-12-29, D91): Credit an NPC or aide fleet contribution once by its event ID, recording source kind, source ID, port state and supplied ducats. Settle previous hours before adding to the same world and port pool as captain deposits.
 rule Sailing Era choice: Development contributions give no captain personal shares, rank, fame, training, reward or unlock and add no national influence. Use the same carry, hourly limit and development cap.
 rule Sailing Era choice (D106) | D100 keeps the automatic NpcPortTurn investment at the profitable sale port, under the existing profit share and affordability limits. In addition a captain docked at an eligible port may lead a local hired NPC or an available shipboard aide commanding a ship to develop it. The employer funds one base share (3000) per order. Record the source and receipt in the shared pool only. No free automatic grants.
+rule Sailing Era choice (D106): Supply the missing intervals and codes in this supplement. Use the documented repeating Caracas entry. Leave the Boston and Hawaii rows unchanged. Apply the existing repeating reward calculation to newly crossed multiples of personal investment. Neither loading the table nor reconnecting pays for earlier deposits.
+rule Sailing Era choice (D106): Grant a bound record as the matching inventory item only. Do not award experience on deposit. Leave later item use to server.crew.aide-training-items. Never substitute another discipline or a lower value note. Preserve the existing absent item and full bag rules. Leave ticket opening to server.reward.numbered-lot.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Town__Lisbon.txt / page.title=Town/Lisbon, #q3693fda
 data Evidence 3 = resources.fandom/pages/Special-Shipbuilding.txt / page.title=Special Shipbuilding, revision 120468
@@ -71,6 +80,12 @@ data Title touching this = Sound Inventor | artifacts.c.titles/artifact.00810.sh
 data Prior test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3411/3411 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea92/suite.runsettings passed 77/77
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~PortInvestment_|Name~NpcTrade_' passed 57/57
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
+data Resource artifacts.h.trade/artifact.00143.server.trade.port-investment.reward-intervals.txt = Investment reward intervals at seventeen ports | 17 records
+data Aide Training = Item 1500648 | Every 5000000 ducats
+data Renegotiation Demand = Item 1500241 | Every 2000000 ducats
+data Aide Voyage Record = Adventure 1500754 | Trade 1500755 | Battle 1500756 | Others | Every 50000000 ducats
+data Caracas = Port 126 | Ticket (NO.11) | Item 2100018 | Consumption | Every 500000 ducats | port-rewards.tsv line 144 | numbered-lots.tsv line 36
+data Held = Hawaii port 192 | Boston port 216 | port-rewards.tsv lines 135 and 181
 ref [1] artifacts.b.world/artifact.00018.shared.world.port-position.town-lisbon-source-notes.txt | Japanese wiki / Town/Lisbon / page.title=Town/Lisbon, #q3693fda
 ref [2] https://www.gamecity.ne.jp/dol/sup_app/faqview?aid=611&c=a | Official FAQ 267, effects of town investment
 ref [3] artifacts.h.trade/artifact.00143.server.trade.port-investment.special-shipbuilding-source-notes.txt | English wiki / Special Shipbuilding / page.title=Special Shipbuilding, revision 120468
@@ -82,6 +97,15 @@ ref [8] resources.klankamakazee/market.prices-by-port.txt | klankamakazee uwo_pr
 ref [9] resources.googledrive/ports-and-services-hosehead/sheet.02.full.txt | Hosehead's UWO Port Guide, tab 2 Full, Market Keeper rows 11 to 353, TS cells with I- and D- gates; tab 3 Notes row 15 explains them
 ref [10] resources.walkerpedia/sheet.69.non-euro-ports.txt | WalkerPedia tab 69 Non-Euro Ports, rows 2 to 92, columns C Development, D TOP5 millions invested, E control formula
 ref [11] artifacts.h.trade/artifact.00305.shared.catalog.market-stock.london.txt | block US prices (English edition), row US buy Iron; same block in the genoa and kaffa companions (Velvet, Milk, Iron Ore)
+ref [12] resources.jp/wiki/Update__150512.txt | JP GVO wiki snapshot 2026-11-26, lines 17-35
+ref [13] resources.jp/wiki/Investment.txt | JP GVO wiki snapshot 2026-11-26, lines 85, 91, 102, 108-109, 115-117, 128-129, 136-138, 146-147, 171-172, 237
+ref [14] resources.uwo-extracted/groups/tables/0000/local/dt000001.bin/7448451a6052d60b77a6/text/4/item.jsonl | lines 264, 671, 769-771, 5106, 5112, 5120
+ref [15] resources.jp/wiki/Update__260915update.txt | JP GVO wiki snapshot 2026-11-26, lines 47-55
+ref [16] resources.jp/wiki/Town__Caracas.txt | JP GVO wiki snapshot 2026-11-26, lines 18
+ref [17] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.caracas.txt | lines 16-17
+ref [18] resources.jp/wiki/Investment.txt | JP GVO wiki snapshot 2026-11-26, lines 241, 302
+ref [19] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.boston.txt | lines 16-17
+ref [20] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.hawaii.txt | lines 16-17
 test PortInvestment_should_use_the_captain_id_when_the_leader_selects_a_hired_captain
 test PortInvestment_should_fund_one_base_share_when_leading_an_aide_fleet
 test PortInvestment_should_credit_the_hired_npc_when_directed_in_the_same_port
@@ -141,6 +165,21 @@ test PortInvestment_should_restore_capital_investment_when_docked_captain_replay
 test PortInvestment_should_exchange_200_awards_for_one_permit_when_investment_and_exchange_repeat
 test PortInvestment_should_pool_sourced_ducats_once_when_npc_and_aide_join_a_deposit
 test PortInvestment_should_credit_one_contribution_when_workers_race
+test PortInvestment_should_withhold_demand_when_edinburgh_total_is_1999999
+test PortInvestment_should_grant_one_demand_when_edinburgh_total_reaches_2000000
+test PortInvestment_should_withhold_training_when_antwerp_total_is_4999999
+test PortInvestment_should_grant_one_training_when_antwerp_total_reaches_5000000
+test PortInvestment_should_grant_two_demands_when_one_ceuta_deposit_crosses_two_multiples
+test PortInvestment_should_grant_no_back_pay_when_a_preexisting_total_is_loaded
+test PortInvestment_should_omit_the_record_when_dover_reaches_50000000_without_an_active_item
+test PortInvestment_should_withhold_the_record_when_dover_total_is_49999999
+test PortInvestment_should_grant_one_battle_record_when_dover_total_reaches_50000000
+test PortInvestment_should_grant_adventure_without_experience_when_nantes_reaches_the_interval
+test PortInvestment_should_grant_trade_without_a_memo_when_faro_reaches_the_interval
+test PortInvestment_should_withhold_the_ticket_when_caracas_total_is_499999
+test PortInvestment_should_grant_ticket_eleven_when_caracas_total_reaches_500000
+test PortInvestment_should_issue_another_ticket_when_caracas_crosses_the_second_multiple
+test PortInvestment_should_reverse_the_deposit_when_a_bound_reward_will_not_fit
 open Which item is the investment ticket NO.1 to NO.16, and the Aide Voyage Record? 65 of 181 rewards match no item file by name; until then the ticket tests use a fixture item.
 open Which Formal Wear and Disguise Level did each port require?
 open How much Sociability proficiency does one investment give?
@@ -149,3 +188,4 @@ open What is the Hosehead I- ladder (60K to 720K): fixed steps in the game's inv
 open Which development gate is right where Hosehead and klankamakazee disagree (12 of 20 pairs, for example Kaffa Iron Ore 18000 or 60000)?
 open What do the WalkerPedia 69 item prefixes mean (6-diamond, c-lumber, cc-lumber, 1c-silver, 1v-silver*)?
 open Does a captain keep a personal unlock when city development falls, and can development fall in the US edition?
+open Which Boston threshold governs the English edition and does Hawaii repeat the reward?

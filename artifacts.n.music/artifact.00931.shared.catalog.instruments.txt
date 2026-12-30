@@ -1,0 +1,32 @@
+title Musical instruments
+status undone
+depends shared.catalog.item-inspection
+identity 00931 shared.catalog.instruments
+fact New World has five instruments: guitar, mandolin, upright bass, drums and flute. [1]
+fact Uncharted Waters Online has held instruments with a performance effect: guitar, flute, tambourine, violin, bagpipes, harp and trumpet. [2][3]
+fact The client says Bard's Lute can be played without losing durability. [4]
+rule Sailing Era choice (D115): an instrument belongs to one of ten families: Guitar, Mandolin, Bass, Drum, Flute, Tambourine, Violin, Bagpipes, Harp and Trumpet. New World gives the first five, the original game gives the rest.
+rule Sailing Era choice (D115): add three held items for the families the original lacks: Mandolin, Bass Viol and Drum. The bass viol stands for the upright bass, which is younger than our era.
+rule Sailing Era choice (D115): the maximum durability gives the quality: below 75 is quality 1, 75 to 99 is quality 2, 100 or more is quality 3. Quality changes only the music experience: +0, +5 and +10 percent.
+rule Sailing Era choice (D115): one finished or broken off performance costs 1 durability. Bard's Lute and Dancer's Tambourine lose none. An instrument with 0 durability cannot be played.
+rule A captain may play a carried or an equipped instrument. Other equipment is not an instrument.
+data Guitar = 401400 Lute | 401404 6-String Guitar | 435900 Bard's Lute
+data Flute = 401500 Recorder | 401502 Love Flute | 401504 Ivory Recorder | 401505 Saint Anthony's Recorder
+data Tambourine = 401600 Tambourine | 401601 Goat Skin Tambourine | 401604 Ebony Tambourine | 436000 Dancer's Tambourine
+data Violin = 401700 Violin | 401701 Maple Violin | 401704 Ebony Violin
+data Bagpipes = 414300 Bagpipes
+data Harp = 417900 Goddess Harp | 418200 Babylonian Harp | 433400 and 433401 Harp of the Saint King
+data Trumpet = 419900 Trumpet of the Sun | 419901 Trumpet of the Moon
+data Mandolin = SE-MANDOLIN Mandolin | 10,000 ducats | durability 50 | Item Shop Naples | Sailing Era choice (D115)
+data Bass = SE-BASS-VIOL Bass Viol | 14,000 ducats | durability 50 | Item Shop Venice | Sailing Era choice (D115)
+data Drum = SE-DRUM Drum | 6,000 ducats | durability 50 | Item Shop Istanbul | Sailing Era choice (D115)
+ref [1] https://www.newworld.com/en-us/news/articles/ptr-summer-medleyfaire-event-game-update | official New World notes, musical performance, read 2026-12-30
+ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.guitar-performance.txt | Play the guitar to relieve sailors; the flute, tambourine, violin, bagpipes and harp companions have the same text
+ref [3] artifacts.c.skills/artifact.00694.shared.catalog.skills.first-trumpet-quintet.txt | trumpet performance
+ref [4] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.bard-s-lute.txt | client equipment 435900, description
+test Instrument_should_belong_to_guitar_when_item_is_lute
+test Instrument_should_list_mandolin_bass_and_drum_when_shops_open
+test Instrument_should_lose_one_durability_when_performance_ends
+test Instrument_should_keep_durability_when_bards_lute_is_played
+test Instrument_should_refuse_when_durability_is_zero
+test Instrument_should_refuse_when_item_is_not_an_instrument

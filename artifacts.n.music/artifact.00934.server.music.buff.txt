@@ -1,0 +1,44 @@
+title Music buffs
+status undone
+depends server.music.performance, server.inventory.captain-inventory
+identity 00934 server.music.buff
+fact New World music buffs last 30 to 90 minutes. Six kinds exist, for example gathering yield +3 to 10 percent, gathering luck +2 to 5 percent and shared group experience +4 to 15 percent. [1]
+fact In Uncharted Waters Online a performance relieves the sailors and repels sirens. [2]
+rule Decision D115 (owner 2026-12-30): a played song gives its captain a buff for 20 minutes to 1 hour. It follows the captain out of the port and works at sea, on land and in other ports.
+rule Sailing Era choice (D115): the time grows from 20 minutes at score 40 to 60 minutes at score 100: 20 + 40 x (score - 40) / 60, rounded down to whole minutes.
+rule Sailing Era choice (D115): the strength grows from the low to the high value of the kind in the same way. A group then adds its bonus. Keep one decimal, rounded down.
+rule The time runs on like other item effects, also after logging out. A reconnect or a server restart keeps the buff and its end time.
+rule Sailing Era choice (D115): a captain has one music buff. A new performance with another kind replaces it. The same kind replaces it only when the new strength is equal or greater, otherwise the old buff stays as it was.
+rule The buff adds to other bonuses of the same purpose. Existing limits of that purpose stay.
+rule Every kind is read through one music buff service, so a new kind needs one row and one place that asks for it. A kind can be switched off in settings. An unknown or switched off kind has no effect and breaks nothing.
+rule Sailing Era choice (D115): the kinds and values below are a first draft for testing. The owner decides later.
+data Columns = kind | low | high | where it works
+data Kind = CareerExperience | 2 | 8 | percent more career experience from every source except music
+data Kind = GatheringYield | 3 | 10 | percent chance of one more unit from a successful gathering
+data Kind = RareFind | 2 | 5 | percent more of the chance of a rare gathering result
+data Kind = CraftProficiency | 5 | 15 | percent more crafting proficiency
+data Kind = VigorSaving | 3 | 8 | percent less vigor for skills and crafts, at least 1 vigor stays
+data Kind = SailingSpeed | 1 | 3 | percent more ship speed
+data Kind = CrewRest | 5 | 15 | percent less daily fatigue of the sailors
+data Kind = SirenWard | 20 | 60 | percent chance that a siren encounter does not start
+ref [1] https://www.newworld.com/en-us/news/articles/ptr-summer-medleyfaire-event-game-update | official New World notes, musical performance, read 2026-12-30
+ref [2] artifacts.c.skills/artifact.00694.shared.catalog.skills.guitar-performance.txt | client skill 600, text
+test MusicBuff_should_last_20_minutes_when_score_is_40
+test MusicBuff_should_last_60_minutes_when_score_is_100
+test MusicBuff_should_use_the_low_value_when_score_is_40
+test MusicBuff_should_use_the_high_value_when_score_is_100
+test MusicBuff_should_still_work_when_captain_leaves_the_port_and_sails
+test MusicBuff_should_stop_when_its_time_is_over
+test MusicBuff_should_keep_its_end_time_when_captain_reconnects
+test MusicBuff_should_replace_the_old_one_when_kind_is_different
+test MusicBuff_should_keep_the_stronger_one_when_same_kind_is_played_worse
+test MusicBuff_should_raise_career_experience_when_kind_is_career_experience
+test MusicBuff_should_add_one_unit_when_gathering_yield_roll_succeeds
+test MusicBuff_should_raise_rare_chance_when_kind_is_rare_find
+test MusicBuff_should_raise_proficiency_when_captain_crafts
+test MusicBuff_should_save_vigor_but_leave_one_when_action_is_cheap
+test MusicBuff_should_raise_ship_speed_when_kind_is_sailing_speed
+test MusicBuff_should_lower_crew_fatigue_when_a_sea_day_passes
+test MusicBuff_should_prevent_the_encounter_when_siren_ward_roll_succeeds
+test MusicBuff_should_have_no_effect_when_kind_is_switched_off
+open Which kinds and values does the owner want in the released game?

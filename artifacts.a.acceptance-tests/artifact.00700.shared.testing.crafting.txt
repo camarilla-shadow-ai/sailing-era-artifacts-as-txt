@@ -1,5 +1,5 @@
 title Crafting source to item acceptance journey
-status undone
+status processing
 depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source, client.production.workbench, server.collection.album-acquisition
 identity 00700 shared.testing.crafting
 rule Verify source navigation and settlement using a running headless C# server, SDL3 client and PostgreSQL storage. Record test build, fixture recipe versions, outcome policy, observed receipts and results before changing status to done.
@@ -10,9 +10,17 @@ rule Separately run a fixed dungeon-device journey using a reviewed adaptation o
 rule Run the ornament journey from a qualifying discovery card through a paid commission to receiving the exact ornament, then open its Louvre exhibition route. Keep discovery history, card consumption, item possession and exhibition state independently observable.
 rule Verify one multi-skill FS recipe, one ordinary equipment recipe, one consumable recipe and one alchemy operation using reviewed exact variants. Block fixtures with unmapped outcomes or unknown consumed-resource fields; preserve their catalog evidence for research.
 rule Verify source availability changes between preview and confirmation, ingredient contention, full cargo or inventory, insufficient currency, invalid batch, rollback, reconnect after commit, request replay and duplicate outbox delivery. No failed validation may change inventory, costs, skill progress or collection credit.
+rule Sailing Era choice (D106): Use Simple recipes 1800017, Wheat 1600011 and Flour 1600043, forcing each yield 1 through 3 separately. For the Buenos Aires shipwright use the NPCprod 3 fixture in 00700 with 30 Lumber, 5 vigor, no fee and one 2200072 from the mapped output. Keep the distinct 45-unit portable recipe unchanged. Lima middle floor 5 award 34520 gives Andean Dress Sewing Book Vol.1 (1800290, 00698, Sewing 6) for shearing four alpacas. Bind collection 508310 to a reachable hidden room with device 508312 for one 1500853 to one 1500852. Use Abu Simbel 3248 and 2312200, the Factory Loom hat 151803, stew 1505237, Marine Sweeper and the mapped oak Sophia target 2601009. Unresolved outcomes and conflicting editions stay unpublished.
 data Test fixture outcome policy = Inject deterministic outcomes to check settlement. No historical success probability is inferred from a yield range.
-data Specification status = Planned acceptance cases; not executed game tests.
+data Server evidence = Debug net10.0, PostgreSQL and SignalR. Three distinct awards, Wheat 2 then 1 then 0, Flour 1 then 3 then 6. Stored receipt and replay equal after restart. A fresh request with no Wheat refused Ingredients. SDL3 check pending.
+data Catalog recipe version = cooking.milling-process 3296663880ea19a3275dbb2f84b969aab303d88406ad5a61ec47ae2d31f5647d
+data Catalog recipe version = handicrafts.making-processed-lumber c940eeee4f8d4de4bc6b0bd9935adee730fecf038d4bced8ce8146dd73c76b96
+data Catalog recipe version = sewing.shearing-an-alpaca c70d38cf2ffd508ba670a394b4312d2bd15f00d830648a9ab4fb465e0a6f0351
+data Catalog recipe version = casting.make-an-ancient-votive-statue-nojoy-508312 1ec76f776982b739900862fa38d7701ab8e13b08692672c2ad87adb05257801b
+data Catalog recipe version = sewing.making-a-factory-worker-hat 5ad9a79880a4de8b58fc7d3f3b4e281a0ce8aeb44c80f0f502059367b0fe625a
+data Catalog recipe version = cooking.beef-and-pork-stew 59c2595bf49589dfa71b9e6c5038980480cbf558cdb4d36df11c9ca392b8584e
 data Text catalog validation = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
+data Backend result = 2026-12-30 12/12 unit and 2/2 wire cases passed, 342/342 including older unit cases. Client evidence remains in task 0568.
 test CraftingJourney_should_produce_trade_goods_when_portable_book_requirements_pass
 test CraftingJourney_should_require_local_shipwright_when_processed_lumber_source_is_fixed
 test CraftingJourney_should_preserve_dungeon_book_identity_when_award_unlocks_recipe_access

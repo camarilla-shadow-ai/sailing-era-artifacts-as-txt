@@ -1,0 +1,17 @@
+title Job, ship and aide suggestions
+status undone
+depends server.progression.change-job, server.trade.captain-preferences
+identity 00943 server.progression.job-recommendations
+fact The client suggests jobs by career and skill, shows what is still missing and where the job is given. It also filters ships by region, build town, skill and hull, and aides by skill and hiring port. [1]
+rule Reading suggestions changes nothing. It gives no job, item, quest or experience.
+rule List every job with its career, favoured skills, change cost and every requirement with met or not met. Jobs that are possible now come first, then those with the fewest missing requirements, then by name.
+rule Filter jobs by career and by favoured skill. A job that can only come from a quest is marked as closed until quests exist.
+rule Filter ships also by build town, region of the build town and hull. Filter aides also by hiring port. Without a filter the present lists stay as they are.
+ref [1] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin | client messages 45301 to 45323, both editions
+test JobSuggestion_should_put_possible_jobs_first_when_reading
+test JobSuggestion_should_name_the_missing_requirement_when_job_is_blocked
+test JobSuggestion_should_filter_by_career_and_skill_when_asked
+test JobSuggestion_should_mark_quest_jobs_closed_when_reading
+test JobSuggestion_should_change_nothing_when_read_twice
+test ShipSuggestion_should_filter_by_build_town_region_and_hull_when_asked
+test AideSuggestion_should_filter_by_hiring_port_when_asked

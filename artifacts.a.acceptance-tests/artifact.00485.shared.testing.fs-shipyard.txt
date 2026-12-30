@@ -1,15 +1,18 @@
 title Shipyard coverage
-status undone
+status done
 depends client.shipyard.order-book, server.ship.activate-skill, server.shipyard.initialize-improvements
 identity 00485 shared.testing.fs-shipyard
 rule On a dedicated host choose an eligible Explorer Barca order in Lisbon. Verify the FS parts, commission, two sea days and collection by two requests with one receipt. Use verified gameplay parts to acquire a supported ship skill. Verify the signed improvement result, handling allowance and ship-specific activation condition. Reject a premium ship or input before payment.
 rule At the shipwright use eligible donors of the same battle size, with enough ducats and room to return fittings. Drive the normal controls from G0 through G8. Assert advancement on all eight valid requests at zero grade experience, one selected bonus each at G1, G3 and G6, preservation of prior skills, and one fee and donor per grade. Reconnect and replay the last confirmation, attempt G9 and invoke FS initialization. Verify the grade and its bonuses survive. A docked eligible ship can be deliberately dismantled only through its separate confirmation.
 rule For every ship and port run the static catalog verifier. Check every waterfront has the three ungated starter roles, every playable hull has a complete and attainable build, every required component has an earned route, and every disabled or inland record has an explicit disposition. Verify a locked Caravel becomes available exactly at both Lisbon thresholds, and that every listed offer is discoverable by ship as well as by port.
+rule Sailing Era choice (D106): Use Shipbuilding 8 with the grade fixture wallet of 200000 and nine empty Explorer Barca donors. Pick durability, vertical and horizontal sail bonuses at grades 1, 3 and 6. The company colony shows its catalog regardless of current population. Construction still requires the local shipyard and population.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = fs-ship-inventory.tsv / US Explorer Barca and premium counterexamples
 data Evidence 2 = resources.jp/wiki/Ship__Rebuild.txt / page.title=Ship/Rebuild, #GradeBonus
 data Evidence 3 = script.verify-fs-catalog.py / verify_catalog and source-coverage checks
 data Resource artifacts.a.acceptance-tests/artifact.00485.shared.testing.fs-shipyard.ship-rebuild-source-notes.txt = Japanese wiki / Ship/Rebuild
+data Unit result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter "Name~FsShipyard|Name~FsYard|Name~PlaceOrder|Name~ColonyShipyard|Name~Grade|Name~ActivateShipSkill|Name~ImproveHull" passed 133/133
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings --filter Name~FsShipyard passed 3/3
 ref [1] artifacts.e.ships/artifact.00302.shared.catalog.ship-register.txt | Fs ship inventory (Research / fs-ship-inventory) / US Explorer Barca and premium counterexamples
 ref [2] artifacts.a.acceptance-tests/artifact.00485.shared.testing.fs-shipyard.ship-rebuild-source-notes.txt | Japanese wiki / Ship/Rebuild / page.title=Ship/Rebuild, #GradeBonus
 ref [3] resources.skill/artifacts/script.verify-fs-catalog.py | verify_catalog, ship and city lookups from the published text
@@ -19,3 +22,4 @@ test FsShipyard_should_preserve_grade_eight_when_client_reconnects_and_resets_fs
 test FsShipyard_should_detect_stranded_ship_when_its_last_order_is_removed
 test FsShipyard_should_detect_empty_port_when_its_orders_are_removed
 test FsShipyard_should_reject_order_when_its_only_component_is_unobtainable
+test FsShipyard_should_find_every_colony_build_when_searching_by_ship

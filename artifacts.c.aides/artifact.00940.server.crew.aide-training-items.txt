@@ -1,0 +1,32 @@
+title Items that train aides
+status undone
+depends server.crew.aide-experience
+identity 00940 server.crew.aide-training-items
+fact Aide voyage items give one career of an aide experience: Record 30,000, Logbook 90,000, Secrets 180,000. [1][2][3]
+fact Proof of Trust raises the trust of an aide at once. The amount is not in the text. [4]
+fact The client asks for career level 10 or more before a voyage item is used, and stops trait growth at 100. The trait item needs every career at level 20 or more. [5]
+fact Stone Holy Grail adds 1 to the trait points of an aide. [6]
+rule Use one carried item on one own aide. The item is spent only when the aide gains something.
+rule A voyage item needs level 10 in its own career. Its experience follows the promotion limits of 00829: at most three promotions for one item, the released level cap stays, the rest is dropped.
+rule Stone Holy Grail needs level 20 in all three careers. The player chooses the trait that gains 1 point. A trait at 100 is refused.
+rule Sailing Era choice (D106): Proof of Trust gives 10 trust, at most up to 100. An aide with 100 trust is refused.
+rule Sailing Era choice (D106): an aide who is away on a dispatch, an expedition or a stall can not be trained until the return.
+rule These items get no new shop or reward here. They come from the sources the item catalog already has.
+data Voyage items = 1500754 to 1500756 Record | 1500759 to 1500761 Logbook | 1500762 to 1500764 Secrets | order adventure, trade, battle
+data Trust item = 1510566 Proof of Trust
+ref [1] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.aide-voyage-record-trade.txt | item 1500755, description
+ref [2] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.aide-voyage-logbook-battle.txt | item 1500761, description
+ref [3] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.aide-voyage-secrets-trade.txt | item 1500763, description
+ref [4] artifacts.d.items-inventory/artifact.00698.shared.catalog.inventory-items.proof-of-trust.txt | item 1510566, description
+ref [5] resources.uwo-extracted/groups/tables/0000/local/dt000002.bin | client messages 6016, 6081, 6084 to 6087 and 16232, both editions
+ref [6] artifacts.d.items-consumables/artifact.00693.shared.catalog.consumables.stone-holy-grail.txt | effect and description
+test AideTraining_should_add_30000_trade_experience_when_trade_record_is_used
+test AideTraining_should_refuse_when_that_career_is_level_9
+test AideTraining_should_limit_promotions_to_three_when_secrets_are_used
+test AideTraining_should_add_10_trust_when_proof_of_trust_is_used
+test AideTraining_should_stop_at_100_when_trust_is_95
+test AideTraining_should_keep_the_item_when_trust_is_already_100
+test AideTraining_should_add_one_trait_point_when_holy_grail_is_used
+test AideTraining_should_refuse_holy_grail_when_one_career_is_level_19
+test AideTraining_should_refuse_when_aide_is_away
+test AideTraining_should_spend_one_item_when_request_repeats
