@@ -39,6 +39,7 @@ rule A cancelled Gold Vein Discovery or Railways Festival takes one blank day. A
 rule Sailing Era choice (D106): the Sailing Era Master runs this calendar as one more program. It is a world event, not a quest, so it does not wait for D25.
 rule Sailing Era choice (D106): Begin with the first Grand Festival at world activation in UTC. Use day 7 in even cycles and day 16 in every third odd cycle for emergency assistance. Leave other cycles uninterrupted. A previous emergency cancels only Railways Festival, the confirmed case.
 rule Sailing Era choice (D106): Use the 55000 crossing price as the free train fare during Railways Festival. Offer 10 Southern Goods at 55000 base each under normal market limits and rates.
+rule Sailing Era choice (D106): On restart, read the last scheduled entry and add at most 31 entries per Master pass, enough for a month of one-day events. Resume without duplicates. Hold investments when the enabled calendar is behind UTC.
 data Event calendar = Railway event (4 days) | Southern Goods Arrival (1 day) | Emergency Capital Increase Assistance (at most 1 per cycle) | NPC days
 data Railway cities = Boston | Omaha | Sacramento | San Francisco
 data Excluded Nanban goods = Soft Rush | Orange Daylily | Korean Cactus | Luo Han Guo
@@ -47,6 +48,8 @@ data Nanban benefit = Increase Tradable Nanban Goods: 5% per level, 10 levels, L
 data Cycle = 1-4 Grand Festival | 5 Merchant San Francisco | 6 blank | 7 Millionaire Omaha or capital increase | 8 Merchant Omaha | 9-12 Gold Vein Discovery | 13 Executive Omaha | 14 Millionaire Boston | 15 Southern Goods Arrival | 16 Merchant Boston and Executive Sacramento or capital increase | 17-20 Railways Festival | 21 Millionaire Sacramento | 22 blank | 23 Merchant Sacramento and Miner Boston | 24 Millionaire San Francisco
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'FullyQualifiedName~RailPassageTests|Name~Railway|Name~SouthernGoods|Name~GrandFestival|Name~Master_|Name~GoldRush_|Name~MarketStock_|Name~Nanban' passed 167/167
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
+data Additional regression = RailwayCalendar_should_resume_a_year_gap_in_batches_of_31_without_duplicate_days
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 7000/7000 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 178/178
 ref [1] resources.jp/wiki/TranscontinentalRailroad.txt | JP wiki TranscontinentalRailroad, snapshot 2026-11-26, sections #npc, #Secret, #event, #event1day, #event4days, #traveller
 ref [2] resources.fandom/pages/Railway-Events.txt | EN wiki Railway Events revision 120374, 2024 calendar and schedule notes
 ref [3] resources.fandom/pages/American-Transcontinental-Railway.txt | EN wiki revision 113502, company table rows North River Railway, Lakeshore Railway
@@ -71,6 +74,8 @@ test GrandFestival_should_spawn_one_traveler_per_railway_city_when_started
 test RailwayCalendar_should_repeat_after_24_days_when_nothing_is_cancelled
 test RailwayCalendar_should_use_one_day_when_a_four_day_event_is_cancelled
 test RailwayCalendar_should_continue_the_same_day_when_the_server_restarts
+test RailwayCalendar_should_resume_the_grand_festival_when_a_feud_outlasts_one_pass
+test RailwayInvestment_should_wait_when_the_enabled_calendar_is_behind_utc
 open What did Gold Vein Discovery actually do in UWO? Both sources leave its effect blank.
 open Which quests, if any, required a railway day or Boston; the user remembers a Boston quest that opened East Asian goods.
 open Was the Southern Goods Arrival price fixed or market-driven, and how many units were stocked?

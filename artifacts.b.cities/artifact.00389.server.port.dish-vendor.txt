@@ -7,10 +7,14 @@ fact A US player guide says a tavern clerk pays a better price for a dish the cl
 rule Display the local food seller's eligible dishes and quantities. Quote buyback in whole ducats rounded down, then remove sold portions and credit the quoted amount atomically.
 rule Sailing Era choice (D36, 2026-12-28): Every local dish listing has unlimited stock. Ignore any recorded portion count and restock schedule. Refuse buyback of dishes outside that seller’s list.
 rule Cap the displayed and paid unit buyback at the lowest eligible price for the same dish across all ports and item shops.
+rule Seed the companion's priced local dishes at the D6 item shopkeeper where the port, post and consumable are identified. Use the same listing price for buying and the D36 unlimited offer. The dish counter pays the capped two thirds price.
+rule Sailing Era choice (D106): Fill missing dish prices from dishes of equal vigor. Green Curry 4000 like Vegetable Curry, Shumai 2500 like Zenzai, Mooncake 6600 like Yaksik, Fried Sesame Balls 3373 like Pig's Blood Cake, Almond Jelly 3600 like Yukgaejang and Baozi 1573 like Pork Thick. The detailed priced table and port summary together identify the towns.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/DishesSales.txt / page.title=DishesSales, #p0b3b025
 data Resource artifacts.b.cities/artifact.00389.server.port.dish-vendor.dishessales-source-notes.txt = Japanese wiki / DishesSales
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal and ./command.e.tests.endtoend.run.sh --no-terminal passed 2444/2444
+data Additional regression = DishVendor_should_trade_local_dishes_when_a_new_captain_visits_Lisbon
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 7000/7000 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 178/178
 ref [1] artifacts.b.cities/artifact.00389.server.port.dish-vendor.dishessales-source-notes.txt | Japanese wiki / DishesSales / page.title=DishesSales, #p0b3b025
 ref [2] resources.googledrive/docs/cooking-for-profit.txt | CPC money making guide, Cooking, lines 73 and 721
 test DishVendor_should_credit_twenty_when_portion_sells_at_thirty
@@ -18,3 +22,4 @@ test DishVendor_should_hide_dish_when_local_vendor_does_not_stock_it
 test DishVendor_should_offer_unlimited_portions_when_listed_stock_is_zero
 test DishVendor_should_refuse_without_paying_or_spending_when_dish_is_unlisted
 test DishVendor_should_cap_quote_and_payment_when_another_seller_is_cheaper
+test DishVendor_should_keep_one_local_offer_when_lisbon_is_seeded_twice

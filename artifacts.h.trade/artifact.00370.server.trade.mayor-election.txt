@@ -6,12 +6,15 @@ fact The Japanese investment guide distinguishes honorary mayor status from ordi
 rule At the city's scheduled assessment compare eligible investment records and determine a single mayor under its announced tie rule. Enable the city's listed benefits for the recorded term. A port cannot inherit another city's mayor.
 rule Sailing Era choice (D106) | Use the first of each real month at 22:00 UTC for allied ports. Japanese text specifies the hour, not day 22. Terms last to the next assessment. Count positive cumulative investment including NPCs. No consecutive terms. A new first place wins, with ties below the 100 billion ceiling settled by captain ID ascending. At the ceiling draw equally among non-incumbents there. If first is incumbent use the reported weights 65,20,10,5 for ranks 2 to 5, normalized over available ranks. Leave the office vacant if no successor qualifies.
 rule Sailing Era choice (D106) | The configured bank privilege lowers the local mayor’s quoted personal vault fee 10 percent, twice the first railway fare discount. The quote expires with the term. No grant in another world or port. Run through the existing port settlement and assess before changing investment totals.
+rule Sailing Era choice (D106): Assess at most 12 monthly elections per city per pass. Resume with the next due month and wait before accepting deposits if a full year cannot clear the backlog.
 data Evidence 1 = resources.jp/wiki/Investment.txt / page.title=Investment, #HonoraryMayor
 data Title touching this = Great Honorary Mayor | artifacts.c.titles/artifact.00810.shared.catalog.titles.great-honorary-mayor.txt
 data Title touching this = Honorary Mayor | artifacts.c.titles/artifact.00810.shared.catalog.titles.honorary-mayor.txt
 data Title touching this = Legendary Honorary Mayor | artifacts.c.titles/artifact.00810.shared.catalog.titles.legendary-honorary-mayor.txt
 data Title touching this = San Francisco Mayor | artifacts.c.titles/artifact.00810.shared.catalog.titles.san-francisco-mayor.txt
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~MayorElection_|Name~PortInvestment_|Name~PortDevelopment_|Name~PersonalVault_|Name~TitleStatus_|Name~TitleAward_|Name~InvestmentBattle_|Name~BankTransfer_' passed 88/88
+data Additional regression = MayorElection_should_resume_after_twelve_assessments_without_repeating_a_term
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 7000/7000 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 178/178
 ref [1] artifacts.h.trade/artifact.00143.server.trade.port-investment.investment-source-notes.txt | Japanese wiki / Investment / page.title=Investment, #HonoraryMayor
 test MayorElection_should_enable_local_benefit_when_term_is_awarded
 test MayorElection_should_expire_benefit_when_another_mayor_takes_office
@@ -19,3 +22,5 @@ test MayorElection_should_draw_between_capped_investors_when_they_share_first_pl
 test MayorElection_should_use_the_successor_weights_when_the_incumbent_leads
 test MayorElection_should_settle_only_once_when_the_first_day_reaches_2200
 test MayorElection_should_debit_the_discounted_vault_fee_when_the_local_mayor_deposits
+test MayorElection_should_preserve_vacant_months_when_one_investor_misses_two_years
+test MayorElection_should_wait_before_investing_when_thirteen_months_are_due

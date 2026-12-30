@@ -9,6 +9,7 @@ rule Refuse non-tradable goods before escrow. Omit restricted stock from offers 
 rule Decision D112 (owner 2026-12-30): each member has 3 slots. One slot holds up to 999 units of one trade good, consumable or piece of equipment. Highest unit price: trade goods 200,000, consumables 1,000,000, equipment 100,000,000 ducats.
 rule Commission stays 5 percent when goods are sold, and the seller is paid at once. Listings made before D112 stay until they are sold or withdrawn, and count as used slots.
 rule Consumables and equipment keep their durability, grade and other state while listed. Bound, worn, fitted or non-tradable items are refused.
+rule Sailing Era choice (D106): On each partial purchase quote and charge the difference between rounded down commissions on the total sold from this lot before and after the purchase. Splitting a purchase across buyers keeps the same total fee.
 data Additional regression = ShopConsignment_should_return_only_unsold_goods_on_cancellation
 data Evidence 1 = resources.jp/wiki/Company.txt / page.title=Company, #qfa0dd9a
 data Title touching this = Superior Company Membership | artifacts.c.titles/artifact.00810.shared.catalog.titles.superior-company-membership.txt
@@ -18,6 +19,7 @@ data Test result = 2026-12-29 ./command.e.tests.endtoend.run.sh --no-terminal --
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3871/3871 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea-eight.runsettings passed 97/97
 data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings --filter Name~ShopConsignment passed 1/1
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --filter 'Name~ShopConsignment|Name~CompanyHouse|Name~AideBazaar|Name~CompanyManagement' passed 20/20
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 7000/7000 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 178/178
 ref [1] artifacts.n.companies/artifact.00176.server.company.delivery-competition.company-source-notes.txt | Japanese wiki / Company / page.title=Company, #qfa0dd9a
 test ShopConsignment_should_pay_seller_when_goods_are_purchased
 test ShopConsignment_should_settle_once_when_two_buyers_request_last_unit
@@ -30,3 +32,4 @@ test ShopConsignment_should_refuse_when_a_trade_good_costs_more_than_200000
 test ShopConsignment_should_sell_a_consumable_when_the_price_is_1000000
 test ShopConsignment_should_keep_equipment_state_when_a_sword_is_sold
 test ShopConsignment_should_refuse_when_equipment_is_worn
+test ShopConsignment_should_charge_the_whole_lot_fee_when_buyers_split_the_sale

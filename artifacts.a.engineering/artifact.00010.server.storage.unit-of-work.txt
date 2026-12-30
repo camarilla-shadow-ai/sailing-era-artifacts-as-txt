@@ -6,6 +6,7 @@ rule At server startup, register one NpgsqlDataSource for PostgreSQL and a scope
 rule Use one scope per database operation. UnitOfWork creates its typed providers with one shared DbSession. DbSession passes the active transaction and cancellation token to Dapper.
 rule For an operation with multiple writes, the BLL service begins one transaction, commits on success and rolls back on failure or cancellation.
 rule Sailing Era choice pending owner review: Captain commands follow the Read Committed locking and retry rules in 00030. Other operations that require Serializable isolation keep their existing transactions and retry policy.
+rule Sailing Era choice (D106): In an isolated chart with 500 captains and all 571 NPC captains, a single live row lookup after 64 prior removals should visit at most 16 shared blocks. Measure the median of seven warm PostgreSQL executions. Preserve removed-row access for history.
 data Evidence 1 = Program.cs / AddSingleton data source and AddScoped IUnitOfWork
 data Evidence 2 = UnitOfWork.cs / constructor and typed provider properties
 data Evidence 3 = DbSession.cs / Command, BeginTransactionAsync, CommitTransactionAsync and RollbackTransactionAsync
@@ -13,6 +14,7 @@ data Evidence 4 = IndividualService.cs / transaction and rollback on failure
 data Specification readiness = draft
 data Publication scope = planned
 data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal passed 1834/1834 | ./command.e.tests.endtoend.run.sh --no-terminal passed 55/55
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 7000/7000 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 178/178
 ref [1] map.txt | Source 42 / AddSingleton data source and AddScoped IUnitOfWork
 ref [2] map.txt | Source 43 / constructor and typed provider properties
 ref [3] map.txt | Source 44 / Command, BeginTransactionAsync, CommitTransactionAsync and RollbackTransactionAsync
@@ -21,3 +23,4 @@ test UnitOfWork_should_share_data_source_and_isolate_sessions_when_two_scopes_op
 test UnitOfWork_should_commit_all_writes_when_two_providers_succeed
 test UnitOfWork_should_roll_back_first_write_when_second_provider_fails
 test UnitOfWork_should_roll_back_pending_writes_when_operation_is_cancelled
+test UnitOfWork_should_bound_live_row_reads_when_500_captains_keep_removed_history

@@ -19,7 +19,10 @@ rule A finished building opens its service and points once for the whole company
 rule Sailing Era choice (D106): one Mass Construction Permit allows its captain one more open building and is used up only when that building starts.
 rule Justine advances funded buildings by two stages in the affected cycle.
 rule Sailing Era choice (D106): Anchor at the preceding ten-minute boundary to allow a shorter first cycle. Test cycles shorter than ten minutes start at founding. ColonySettings.CycleSeconds defaults to 9000.
+rule Sailing Era choice (D106): Settle at most 298 missed cycles per colony per pass (31 days at 150 minutes rounded up). Resume at the next unpaid cycle and refuse layout changes as temporarily busy while a longer backlog requires the ticker.
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5375/5375 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/col.runsettings passed 116/116
+data Additional regression = ColonyConstruction_should_resume_after_298_cycles_without_repeating_a_cycle
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 7000/7000 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-8.runsettings passed 178/178
 ref [1] resources.jp/wiki/Company__Outpost.txt | JP wiki Company/Outpost, snapshot 2026-11-26, sections #l0330e07, #fg234asd and #peaeafc1
 ref [2] resources.fandom/pages/Company-Colony__Buildings.txt | EN wiki revision 123091, introduction
 ref [3] resources.uwo-decompiled/c/00759ae0.c | lines 112 to 119
@@ -36,3 +39,5 @@ test ColonyConstruction_should_refuse_an_outsider_when_a_bundle_is_offered
 test ColonyConstruction_should_multiply_only_the_first_cost_when_materials_are_bought
 test ColonyConstruction_should_allow_one_more_site_when_a_permit_is_used
 test ColonyConstruction_should_use_two_funded_stages_once_when_justine_was_met
+test ColonyConstruction_should_limit_each_pass_when_two_batches_are_due
+test ColonyConstruction_should_wait_for_the_ticker_when_more_than_298_cycles_are_due
