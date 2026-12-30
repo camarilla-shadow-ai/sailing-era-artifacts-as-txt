@@ -1,0 +1,7 @@
+title Protect shared catalog definitions
+status done
+depends none
+identity 00952 server.engineering.shared-definitions
+rule Give readers immutable item, port, trade good and skill definitions including nested collections. Keep live colony reads.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7046/7046
+test Catalog_should_preserve_definitions_when_source_rows_and_nested_lists_change

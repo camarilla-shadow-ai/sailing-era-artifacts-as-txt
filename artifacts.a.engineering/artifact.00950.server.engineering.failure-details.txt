@@ -1,0 +1,8 @@
+title Diagnose failures without disclosing player data
+status done
+depends none
+identity 00950 server.engineering.failure-details
+rule Report stack frames, SQL state and constraint name for failed operations. Omit exception messages and request text.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7045/7045
+test CommandLog_should_report_stack_frames_when_mail_fails
+test LoopLog_should_report_state_and_constraint_when_database_error_is_wrapped

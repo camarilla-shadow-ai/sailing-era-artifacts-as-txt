@@ -1,0 +1,12 @@
+title Batch typed list filters with each query
+status done
+depends none
+identity 00951 server.engineering.list-filters
+rule Build typed list filters and the select explicitly in one round trip. Each query owns its filters. Execute every explicit statement.
+rule Provider filters must leave explicitly created rows untouched on the same connection.
+data Existing E2E coverage = ListFilters_should_match_duplicate_ids_and_quoted_codes_in_one_database_round_trip
+data E2E test = ListFilters_should_clear_the_temporary_table_when_explicitly_requested
+data E2E test = ListFilters_should_preserve_explicit_rows_when_a_provider_uses_its_own_lists
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 7051/7051
+test ListFilters_should_clear_the_temporary_table_when_explicitly_requested
+test ListFilters_should_preserve_explicit_rows_when_a_provider_uses_its_own_lists
