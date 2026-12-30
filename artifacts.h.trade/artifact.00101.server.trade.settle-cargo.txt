@@ -9,12 +9,15 @@ rule Sailing Era choice (Claude, 2026-12-28, pending owner review): take the old
 rule On a committed purchase credit the matching learned trading skill once under 00332. Selling gives no purchase proficiency and leaves consumption unchanged.
 rule Use D22 profit experience for a profitable sale. Truncate (profit + trade level + 1) / (trade level + 1) / 100, multiply by 2 from 10000 profit or 4 from 100000, then apply the career rule once. Specialty bonuses belong to 00418.
 rule Only the quote identifier and exact quantity select a settlement. Ignore client prices and ownership claims.
+rule Sailing Era choice (D106): A settlement must not wait for an unrelated trading category’s rate row. Protect all rates in the categories of the order and continue to check port-wide market conditions and every line together.
 rule Sailing Era choice (2026-12-29, D94) The two wheat bought for 78 in Seville sell for 94 in Lisbon after duty. Keep the historical NUnit name.
 data Evidence 1 = resources.general/nojoy/tradegoods.txt / tradegoods.id=2824, classification,category
 data Evidence 2 = resources.general/nojoy/tradegoods.txt / tradegoods.id=2613, classification,category
 data Specification readiness = draft
 data Publication scope = planned
 data Test result = 2026-12-29 ./command.e.tests.unit.run.sh --no-terminal passed 3603/3603 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sailing-era-3.runsettings passed 82/82
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 7000/7000
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-crowd/8.runsettings passed 182/182
 ref [1] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / tradegoods.id=2824, classification,category
 ref [2] artifacts.d.trade-goods/artifact.00743.shared.trade-goods.catalog.trade-goods.nojoy.txt | Trade goods (Nojoy / tradegoods) / tradegoods.id=2613, classification,category
 test SettleCargo_should_debit_78_and_load_two_when_buying_two_wheat_at_39
@@ -40,3 +43,4 @@ test SettleCargo_should_halve_profit_experience_when_job_is_outside_trade
 test SettleCargo_should_apply_profit_multipliers_when_thresholds_are_crossed
 test SettleCargo_should_credit_106_in_lisbon_when_two_seville_wheat_cost_78_over_the_hub
 test SettleCargo_should_use_connected_captain_and_server_price_when_client_supplies_other_values
+test SettleCargo_should_complete_when_another_trading_category_has_a_locked_rate

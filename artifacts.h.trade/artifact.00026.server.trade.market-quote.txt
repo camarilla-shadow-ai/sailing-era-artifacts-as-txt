@@ -27,6 +27,7 @@ rule Sailing Era choice (Claude, 2026-12-28, pending owner review): keep authore
 rule Use the connected captain's dock and owned active hull. For positive quantities show the greatest affordable quantity within the hold and remaining allowance, or the units aboard for a sale. Repeat the same quote request with its original expiry.
 rule A prohibited sale displays zero and the local reason without a quote ID. Nearby rates carry no settlement authority.
 rule For local buyback at quote and settlement, read only purchases of the matching cargo lots still aboard. Keep the existing paid-unit limit for the lots selected.
+rule Sailing Era choice (D106): A single-good quote must not wait for an unrelated good’s market rate row in the same port. Retain authoritative price and version checks on settlement.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = resources.jp/wiki/Town__Seville.txt / page.title=Town/Seville, #q01e3da0 Wheat
 data Resource artifacts.h.trade/artifact.00026.server.trade.market-quote.town-seville-source-notes.txt = Japanese wiki / Town/Seville
@@ -34,6 +35,9 @@ data Title touching this = Cranio Espada | artifacts.c.titles/artifact.00810.sha
 data Specification readiness = draft
 data Publication scope = planned
 data Test result = 2026-12-28 ./command.e.tests.unit.run.sh --no-terminal & timeout 30m ./command.e.tests.endtoend.run.sh --no-terminal passed 1971/1971
+data Additional buy regression = MarketQuote_should_answer_while_another_goods_rate_is_locked_in_the_same_port
+data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 7000/7000
+data Test result = 2026-12-30 ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/se-crowd/8.runsettings passed 182/182
 ref [1] artifacts.h.trade/artifact.00026.server.trade.market-quote.town-seville-source-notes.txt | Japanese wiki / Town/Seville / page.title=Town/Seville, #q01e3da0 Wheat
 ref [2] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #exchange (Market: rates, quantity, purchase price)
 ref [3] resources.jp/wiki/TradeItem.txt | JP wiki TradeItem, snapshot 2026-11-26, section #c6160c69 (Neighboring Town Market Rates)
@@ -66,6 +70,7 @@ test MarketQuote_should_withhold_locked_buys_when_development_is_too_low
 test MarketQuote_should_refuse_when_side_or_quantity_is_invalid
 test MarketQuote_should_show_rate_and_tariff_when_accounts_is_learned
 test MarketQuote_should_read_only_matching_purchases_when_older_lots_have_been_sold
+test MarketQuote_should_answer_a_sale_when_another_rate_is_locked_in_the_same_port
 open In which order did UWO apply rate, duty, haggle and quantity discount, and how did it round? Opened resources.jp/wiki/TradeItem.txt. That file does not state that order or the rounding rule.
 open Was the UWO quantity discount capped, and did it apply to sales? Opened resources.jp/wiki/TradeItem.txt. That file does not state a cap or a sale-side discount.
 open What is the sell base of a good at a port that does not sell it? Opened artifacts.h.trade/artifact.00305.shared.catalog.market-stock.txt. That file does not state such a sell base.
