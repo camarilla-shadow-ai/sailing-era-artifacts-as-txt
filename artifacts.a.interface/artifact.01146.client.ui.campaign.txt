@@ -19,6 +19,11 @@ rule Sailing Era choice (D106) Without required identity, terms or authority kee
 rule Sailing Era choice (D106) 4070 Show campaign nations, AvailableSides and InfluenceSettlement. Board, Disembark and Return use stored transport state. Distinguish unscheduled from unknown. Keep running missions inspectable. Prompt for a private key only when needed. Never redisplay it.
 rule Sailing Era choice (D106) 4070 Plan selects one of the returned maps, size, interval, comment, cap and effects. Use Create, Join, Leave, Change, Recruit, Ready and Start on the selected mission. Clear stale readiness after Revision changes. Explain missing side or unready member before leader launch.
 rule Sailing Era choice (D106) 4070 In play show West/East score, ship East/North and Hull, ReloadAtUtc and RespawnAtUtc. Route Move, Fire, Withdraw and Sortie through CampaignFight. Restore stage from reads. Show provisional and ranked records, personal and national totals separately. Claim an actual entitlement once.
+rule D119 Before confirming an order for a listed mission read its revision again. Preserve the request and parameters for receipt recovery. Do not infer a match clock from LockedAtUtc.
+rule Keep the private entry key within the selected mission and discard it on leaving the tab.
+rule Recheck the selected terms against a fresh read or the latest private battle update at confirmation. Do not send an order for a changed offer. Retry only the original accepted submission after a lost answer.
+rule Show the published payout before joining and the ranking formulas in Records. Load the known match by mission ID when it leaves the active assignment. A push during loading requires a fresh read.
+rule Sailing Era choice (D106) 4070 C opens the battle campaign. Limit the shared sheet to 952x576 to fit the current window bounds.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 4070 Sketch = 952x590 | Port > [side · ticket · arrival · return] → HQ [Missions · Plan · Current · Records · Rewards] / [map · leader · levels · lock | west/east roster · ready] / [Join · Start]
@@ -70,4 +75,12 @@ ref [17] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0
 ref [18] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0087/Page0087C.cs | Papaya Function0087C680 rectangle before setup 30206
 test CampaignDesk_should_disable_join_when_the_mission_is_running
 test CampaignDesk_should_clear_ready_indicators_when_revision_changes
+test CampaignDesk_should_keep_the_original_command_when_a_reply_is_lost
+test CampaignDesk_should_require_new_review_when_mission_revision_changes
+test CampaignDesk_should_send_the_selected_options_when_publishing
+test CampaignDesk_should_clear_a_join_key_when_creating_a_public_mission
+test CampaignDesk_should_stop_when_the_ticket_target_or_payment_changes
+test CampaignDesk_should_explain_payout_and_provisional_gates_when_inspecting_the_board
+test CampaignDesk_should_restore_the_finished_match_when_assignment_disappears
+test CampaignDesk_should_install_the_latest_board_when_a_push_overlaps_a_read
 open 4070 Which native readiness buttons disappear after launch and where is the respawn clock shown? Use the D106 layout and bindings where unverified.

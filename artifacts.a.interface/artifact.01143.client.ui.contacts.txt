@@ -15,6 +15,9 @@ rule Sailing Era choice (D106) Without required identity, terms or authority kee
 rule Sailing Era choice (D106) 1020 Pick nearest visible hull, name or sailing roster entry. Keep FleetId and MemberIds distinct. One click opens a clamped panel by the projected waterline. Hold buttons still while choosing. Space reopens outside battle. Escape closes. No engagement on selection.
 rule Sailing Era choice (D106) 1020 Show Nation, Hulls, From, To, Position and known restrictions. Send Engage once with FleetId and optional MemberId. Clear on refusal, FleetLeft or FleetDocked. Search and route results are reference rows only. Route player contact actions through 0562.
 rule Sailing Era choice (D106) 1020 The compact panel names the fleet above the actions. A player contact offers the fleet interaction drawer. Never use player scouting or towing against a guide row.
+rule Only the latest accepted leader and captain fixes determine whether Engage is in range.
+rule Preserve the picked member ID when opening the fleet panel. Reject engagement after the fleet has left.
+rule Sailing Era choice (D106) 1020 Use the shared 820x514 sheet for fleets and the directory until the compact action panel is drawn.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 1020 Sketch = 244x164 | Sea > [name strip] / [Engage first · up to four actions per row] / [details · close at lower right] [directory]
@@ -56,4 +59,7 @@ ref [8] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.t
 ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007C/Page007CE.cs | JP Function007CEEA0 rectangle before setup 30026
 ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007C/Page007C6.cs | Papaya Function007C6D10 rectangle before setup 30026
 test ContactPanel_should_keep_directory_rows_read_only_when_a_route_matches
+test ContactPanel_should_recheck_members_and_range_when_engaging
+test FleetPanel_should_use_the_confirmed_leader_fix_when_range_changes
+test FleetPanel_should_track_the_chosen_member_when_the_ship_is_clicked
 open 1020 Which original command numbers correspond to the swords and other fleet popup cells? Use the D106 layout and bindings where unverified.

@@ -22,6 +22,9 @@ rule Sailing Era choice (D106) While awaiting a result disable repeat submission
 rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
 rule Sailing Era choice (D106) 0563 Use ReadEventOffice for the occurrence and side. Keep all orders tied to this occurrence. Stock selects 1500509–11, Unpack the stack. Prepare, Sabotage, Fire by port or Cancel use fortress state. Hide invalid destinations after interruption.
 rule Sailing Era choice (D106) 0563 Island and Return show transport state and cargo restriction. Bribe selects nation. Load selects Supplies, Tools, Wall or Bomb. Use or Assault selects clan. Wanted chooses a captain and shows activity separately to avoid confusing a sighting with live tracking.
+rule D119 Use ListEventOffices to resolve the occurrence. Recheck the current office and siege before an order. Never carry targets into a different occurrence.
+rule Recheck the selected terms against a fresh read or the latest private battle update at confirmation. Do not send an order for a changed offer. Retry only the original accepted submission after a lost answer.
+rule Sailing Era choice (D106) 0563 F opens feud operations. SiegeView gives no complete list of nations eligible for a bribe. Only the returned fort sides supply nation IDs.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 0563 Sketch = 836x514 | Event office > [Forts · Island · Wanted] [occurrence · phase] / [destination · leader · stock · used | fleet · activity · fee] / [Prepare · Commit · Cancel]
@@ -65,4 +68,6 @@ ref [26] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0
 ref [27] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008F/Page008FF.cs | Papaya Function008FFE20 rectangle before setup 30328
 test FeudPanel_should_discard_preparation_when_occurrence_changes
 test FeudPanel_should_keep_wanted_activity_separate_when_a_fort_is_selected
+test FeudPanel_should_preserve_the_selected_port_when_retrying_a_lost_order
+test FeudPanel_should_stop_when_the_fort_preparation_changes
 open 0563 Which fortress and wanted controls are hidden by phase in each build? Use the D106 layout and bindings where unverified.
