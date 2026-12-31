@@ -1,0 +1,11 @@
+title Private battle controls
+status done
+depends none
+identity 01154 server.views.combat
+rule Explain captain skill changes and attack locks using the same rules that decide actions. Do not expose private skills to other captains.
+rule Expose installed skill readiness, refusal and recast, and running aide cancellation codes only to the owner.
+rule Project battle starts, movements and results separately for each captain. Only the owner sees vigor, ballistics and skill controls.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7236/7236 | timeout 2400 ./command.e.tests.endtoend.run.sh --no-terminal --no-build passed 197/197
+test BattleControls_should_hide_other_skill_state_when_sending_battle_updates
+test BattleControls_should_explain_skill_and_attack_locks_when_escaping
+test BattleControls_should_show_recast_when_installed_skill_was_used

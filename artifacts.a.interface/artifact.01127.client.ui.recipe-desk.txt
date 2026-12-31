@@ -36,7 +36,7 @@ data 0558 Row = ArtisanBalance · Skill, Name, Available, Pending
 data 0558 Row = PersonalEntry · Recipe, Name, Version, Source
 data 0558 Row = CraftView · Outcome, Consumed, Produced, TrainingIds
 data 0558 Row = MaterialView · Definition, Needed, Inventory, Hold, Home, Farm
-data 0558 Gap = PursuitView lacks a per-category promotion date or remaining flag. No automatic claim that promotion is available today.
+data 0558 Server fields = PursuitView.LastPromotionUtc is the last recorded promotion for that category. Null means no recorded promotion.
 data 0558 Player robot = Register > move > back out of removal > reopen order > quote a batch with home stock > collect contributions > inspect Pursuit after crafting.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | JP Function004559A0 opener 7010
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | Papaya Function00455DF0 opener 7010

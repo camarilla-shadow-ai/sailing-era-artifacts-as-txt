@@ -11,7 +11,7 @@ rule Sailing Era choice (D106) While awaiting a result disable repeat submission
 rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
 rule Sailing Era choice (D106) 0520 Join ShipView.Skills.NativeId with the ship catalogue. Keep installed actions independent of learned skills. Only active skills have a press. Send native SkillId with BattleId. Treat RunningShipSkillView.RemainingSeconds as the active clock. Read effects again after cancellation.
 rule Sailing Era choice (D106) 0520 Tribute opens an inventory picker and an explicit loss warning. Keep battle open on paid failure. Use TributeAccepted and Refusal separately. Show the last response by the action instead of dismissing the tray.
-rule Sailing Era choice (D106) 0520 Add an Aides drawer next to Installed. Display Captain.UsedSkillSlots and AideSkills with their returned timers. Select a known lieutenant and offered defence code 1400 through 1407. Send BattleSkillCommand with the contract, BattleId and Code. Disable with Enabled false for that effect. A GUID alone cannot supply a missing code.
+rule Sailing Era choice (D106) 0520 Add an Aides drawer next to Installed. Display Captain.UsedSkillSlots and AideSkills with their returned timers. Select a known lieutenant and offered defence code 1400 through 1407. Send BattleSkillCommand with the contract, BattleId and Code. Disable with Enabled false for that effect. Use RunningAideSkillView.Code for cancellation.
 rule Sailing Era choice (D106) 0520 Only the defending captain can offer tribute. Refresh inventory even on paid failure. On rejoin replace timers from the restored BattleStarted for that battle and never repeat a payment.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
@@ -19,19 +19,20 @@ data 0520 Sketch = 344x252 | Battle > [Learned / Installed] / [skill · slot · 
 data 0520 Sailing Era routes by native menu ID = 25 is Parts navigation only. The installed battle tray calls ActivateShipSkill. Tribute uses OfferPirateTribute.
 data 0520 Installed start / cancel = ActivateShipSkill(ActivateShipSkillCommand{RequestId, BattleId, SkillId, Cancel}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
 data 0520 Offer pirate tribute = OfferPirateTribute(TributeCommand{RequestId, BattleId, InventoryItemId}) | PossessionResult
-data 0520 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, Skills, Installed
+data 0520 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, Skills, Installed, ExtensionFeeDucats, NextWage
 data 0520 Ship skills (0510) = ReadShipSkills() | ShipSkillView[] · Id, NativeId, Name, IsActive, InstallModes, NavigationRank, ManagementRank, ArmsRank, RanksUnconfirmed, VigorCost, DurationSeconds, RecastSeconds, PlayEffect, IsOffered, DedicatedFitting
-data 0520 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0520 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects, Definitions
 data 0520 Push = BattleStarted | BattleView · BattleId, FleetId, SeaCode, Centre, RadiusMetres, Ships, IsMock
 data 0520 Push = BattleMoved | BattleMovement · BattleId, Step, ServerTime, Ships, Shots, Melees
 data 0520 Push = BattleEnded | BattleResult · BattleId, Outcome, Step, Ships
-data 0520 Row = BattleCaptainView · Level, Vigor, MaximumVigor, Skills, UsedSkillSlots, AideSkills, ShipSkills, Melee, MeleeOrder
+data 0520 Row = BattleCaptainView · Level, Vigor, MaximumVigor, Skills, UsedSkillSlots, AideSkills, ShipSkills, Melee, MeleeOrder, Installed, Support, AttackRefusal, Fire
 data 0520 Row = RunningShipSkillView · NativeId, RemainingSeconds
 data 0520 Row = InstalledSkillView · NativeId, Source, SlotNumber, OriginalDonorSkillId
 data 0520 Grid start / active cancel (live) = SetBattleSkill(BattleSkillCommand{BattleId, Code, Enabled, AideContractId}) | BattleMoved • Captain.Skills
 data 0520 Aides (0330) = ReadAides() | AideView[] · Id, Name, Slot, Assignment, AdventureLevel, TradeLevel, BattleLevel, Trust, Post, AdventureExperience, TradeExperience, BattleExperience, BonusDays, Traits
-data 0520 Row = RunningAideSkillView · AideContractId, SkillId, RemainingSeconds
-data 0520 Gap = RunningShipSkillView lacks per-skill permission, denial reason and remaining recast. RunningAideSkillView lacks a direct Code for cancellation. Require a verified skill mapping.
+data 0520 Row = RunningAideSkillView · AideContractId, SkillId, RemainingSeconds, Code
+data 0520 Row = InstalledBattleSkillView · NativeId, RemainingSeconds, RecastSeconds, Refusal, CanActivate, CanCancel
+data 0520 Server fields = Use BattleCaptainView.Installed for NativeId, RemainingSeconds, RecastSeconds, Refusal, CanActivate and CanCancel. RunningAideSkillView.Code cancels by contract. Private controls belong to the caller.
 data 0520 Player robot = Select installed skill > start > wait for movement > inspect remaining time > cancel > offer a tribute fixture with paid failure > inspect stack and continued battle.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00C0/Page00C0E.cs | JP Function00C0E0B0 rail
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00C0/Page00C01.cs | Papaya Function00C01640 rail

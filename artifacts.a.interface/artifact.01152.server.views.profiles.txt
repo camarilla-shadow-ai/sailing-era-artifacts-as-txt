@@ -1,0 +1,9 @@
+title Starting profiles and captain details
+status done
+depends none
+identity 01152 server.views.profiles
+rule List reviewed playable nation and profession pairs with port and starter before creation. Batch catalog reads.
+rule Return private progression and equipment names on the owner's character sheet only.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7236/7236 | timeout 2400 ./command.e.tests.endtoend.run.sh --no-terminal --no-build passed 197/197
+test StartProfiles_should_list_only_playable_pairs_when_profiles_are_unreviewed
+test Character_should_show_rank_and_permits_when_reading_own_sheet

@@ -25,7 +25,7 @@ rule Sailing Era choice (D106) 0330 Bind to current session captain, including d
 rule Sailing Era choice (D106) 0330 Aides lists Assignment, Post, Trust, BonusDays and progress, unknown traits as ?. Open vessel with daily fee. Confirm release penalty, idle dismissal or training item and trait. Correspondence picks an eligible contact. Techniques shows Weapon, GaugeCost and known Targets before saving basis and additions.
 rule Sailing Era choice (D106) 0330 Finds lists DiscoveryId, CardInventoryItemId and Reported with recipient. Open local observations by RouteId. Land only on returned sites, select Search, Collection or Procurement and show NextAtUtc. At sea separate salvage, collection and water actions from fishing.
 rule Sailing Era choice (D106) 0330 Fishing uses Period, Depth and Nearby reach and stock. Show bait, automatic, played, moving net and fixed pot. Show EarliestUtc, Difficulty and local input feedback while keeping the ticket private. Leave any missing timing pattern unavailable. Submit only request, ticket and hits. Keep the rest of the screen usable while pending. Stop or restore via ReadFishing. Link LotId to Cargo.
-rule Sailing Era choice (D106) 0330 Keep the aide post editor under 0350 and show a fresh court rank only when the local court service supplies it.
+rule Sailing Era choice (D106) 0330 Keep the aide post editor under 0350 and read CourtRank from the private CharacterView.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 0330 Sketch = 890x552 | Character > Captain C/F1 [portrait | nation · profession · title · levels · vigor · money] / [Skills X/F2 · Aides · Techniques · Finds · Fishing] / [selection | effect · cost · reason] [Use]
@@ -37,7 +37,7 @@ data 0330 Aides / Appoint aide captain = AppointAideCaptain(requestId, contract,
 data 0330 Aides / Dismiss aide = DismissAide(requestId, contract) | SocialResult
 data 0330 Aides / Send correspondence = SendCorrespondence(requestId, aideId, targetNpcId) | LetterResult · Refusal, Succeeded, SecondsLeft
 data 0330 Captain / Equip title = EquipTitle(EquipTitleCommand{RequestId, TitleId}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
-data 0330 Captain / Captain / refresh = ReadCharacter() | CharacterView · CaptainId, Name, AdventureLevel, TradeLevel, BattleLevel, Vigor, MaximumVigor, UsedInventoryPlaces, InventoryCapacity, SkillPlaces, Skills, Effects, Stats, Slots, Epithet, SkillCatalogLinks, CaptainSkillIds, NationalRelations, NameColor, SailedKilometres, SailingStage, SailingStageName, SelectedTitleId, EarnedTitles, LevelSkillPlaces, AideSkillPlaces, SkillGrants, NotePlaces, UsedSkillPlaces, AdventureExperience, TradeExperience, BattleExperience, Ducats, Nation, Profession, HomePort, DockedPort
+data 0330 Captain / Captain / refresh = ReadCharacter() | CharacterView · CaptainId, Name, AdventureLevel, TradeLevel, BattleLevel, Vigor, MaximumVigor, UsedInventoryPlaces, InventoryCapacity, SkillPlaces, Skills, Effects, Stats, Slots, Epithet, SkillCatalogLinks, CaptainSkillIds, NationalRelations, NameColor, SailedKilometres, SailingStage, SailingStageName, SelectedTitleId, EarnedTitles, LevelSkillPlaces, AideSkillPlaces, SkillGrants, NotePlaces, UsedSkillPlaces, AdventureExperience, TradeExperience, BattleExperience, Ducats, Nation, Profession, HomePort, DockedPort, CourtRank, BountyDucats, Honor, Permits, EpithetExpiresAtUtc
 data 0330 Captain / Potential stones = ReadPotentialStones() | PotentialStoneView[] · StoneId, Name, Selected
 data 0330 Captain / Select potential = SelectPotential(SelectPotentialCommand{RequestId, StoneId}) | PossessionResult
 data 0330 Skills / Use learned skill = UseSkill(UseSkillCommand{RequestId, SkillCode}) | PossessionResult
@@ -55,23 +55,24 @@ data 0330 Fishing / Fishing = ReadFishing(actionId) | FishingResult
 data 0330 Fishing / Stop fishing = StopFishing(requestId, actionId) | FishingResult
 data 0330 Shore / Landings = ReadLandings() | LandingView[] · Id, Name
 data 0330 Shore / Recover flotsam = RecoverFlotsam(requestId) | HarvestAnswer · Refusal, Name, Units, Message, NextAtUtc
-data 0330 Shore / Land = Land(requestId, fieldId) | PortResult · Refusal
+data 0330 Shore / Land = Land(requestId, fieldId) | PortResult · Refusal, DistanceChartUnits, RadiusChartUnits
 data 0330 Shore / Gather on land = GatherOnLand(requestId, method) | HarvestAnswer
 data 0330 Shore / Return to ship = ReturnToShip(requestId) | PortResult
 data 0330 Collection / Sea collection = ReadSeaCollection() | string[]
 data 0330 Collection / Collect at sea = CollectAtSea(requestId) | HarvestAnswer
 data 0330 Collection / Procure water at sea = ProcureWaterAtSea(requestId) | HarvestAnswer
-data 0330 Carried supplies / Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
-data 0330 Carried supplies / Active ship / refresh (0380) = ReadShip() | ShipView · CargoLots, FreeCargoSpace
+data 0330 Carried supplies / Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects, Definitions
+data 0330 Carried supplies / Active ship / refresh (0380) = ReadShip() | ShipView · CargoLots, FreeCargoSpace, ExtensionFeeDucats, NextWage
 data 0330 Push = SessionChanged | SessionSnapshot · SessionId, RecipientPlayerId, Players, Order
 data 0330 Push = BattleStarted | BattleView · BattleId, FleetId, SeaCode, Centre, RadiusMetres, Ships, IsMock
 data 0330 Row = SessionMember · PlayerId, Name, CaptainId, ActiveShipId, Outfit
-data 0330 Row = SkillView · Code, Name, Career, RealRank, ShownRank, IsFavoured, NotePlace, ProficiencyBonusPercent, StoredRealRank, RankCap, JobCap, Proficiency, RequiredProficiency, IsExpert, ExpertBonusRanks, IsRefined, RefinementBonusRanks, RefinementEffectActive, Contributions
+data 0330 Row = SkillView · Code, Name, Career, RealRank, ShownRank, IsFavoured, NotePlace, ProficiencyBonusPercent, StoredRealRank, RankCap, JobCap, Proficiency, RequiredProficiency, IsExpert, ExpertBonusRanks, IsRefined, RefinementBonusRanks, RefinementEffectActive, Contributions, HasUseAction, UseRefusal
 data 0330 Row = TraitView · Post, Points, Grade
 data 0330 Row = FishingSpotView · Id, EastChartUnits, SouthChartUnits, Reach, WithinReach, Remaining
 data 0330 Change aide post (0350) = ChangeAidePost(requestId, contract, post) | SocialResult
 data 0330 Court (0540) = ReadCourt() | CourtView? · Palace, Official, Refusal, Services, CurrentRank, Monarch, Audience, RequiredValue
-data 0330 Gap = CharacterView lacks permits, court rank, bounty and Honor. FishingResult lacks target pattern and attempts remaining. HarvestAnswer has no separate pet award. Keep these unknown pending a read.
+data 0330 Row = PermitView · Id, Code, Name
+data 0330 Server fields = CharacterView returns Permits, CourtRank, BountyDucats and Honor. SkillView.HasUseAction marks UseSkill routes with UseRefusal. Trust fishing and harvest receipts only.
 data 0330 Player robot = Press C > change title > X > use skill > inspect cost or refusal > inspect unknown aide trait > start fishing > reconnect while pending > finish > compare one lot > land > gather > return.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/0089/Page00896.cs | JP Function00896CB0 title 6002
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0088/Page0088F.cs | Papaya Function0088F6F0 title 6002

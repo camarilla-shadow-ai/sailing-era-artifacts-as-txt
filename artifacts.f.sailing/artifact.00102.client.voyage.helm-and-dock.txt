@@ -23,20 +23,21 @@ data Drawing = Logical pixels at default scale. Read left to right, then down. B
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 0420 Sketch = 560x184 | Sea [course · sail · Lower · moored indicator] [selected port · Approach] / Dock [Town · Outfit · Market · Depart] / [latest fix · refusal]
 data 0420 Sailing Era routes by native menu ID = 67 selects the approach and Dock | 70 opens dock actions after success. Handle berth storage separately in 0380.
-data 0420 Approach = Dock(DockCommand{RequestId, PortCode}) | PortResult · Refusal
+data 0420 Approach = Dock(DockCommand{RequestId, PortCode}) | PortResult · Refusal, DistanceChartUnits, RadiusChartUnits
 data 0420 Depart = Depart(DepartCommand{RequestId}) | PortResult
 data 0420 Turn / raise / lower (live) = Steer(HelmCommand{Turn, Sails, Sequence}) | SeaMoved or BattleMoved • Motion
 data 0420 Approach fee (0370) = ReadDockBribe(portCode) | long?
 data 0420 Enter town (0370) = EnterTown(EnterTownCommand{RequestId}) | PortResult
 data 0420 Outfit (0390) = ReadDock() | DockView · Supplies, Recruits
 data 0420 Buy / Sell / Rates (0410) = ReadMarket(portCode) | MarketView · Refusal, Port, AsOfUtc, Goods, RareHint, ProsperityHint
-data 0420 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, Name, CurrentDurability, Crew, WaterUnits, FoodUnits, FreeCargoSpace
+data 0420 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, Name, CurrentDurability, Crew, WaterUnits, FoodUnits, FreeCargoSpace, ExtensionFeeDucats, NextWage
 data 0420 Push = SeaEntered | SeaSnapshot · Revision, ServerTime, SeaCode, SeaName, Weather, You, Fleets, Players, Order
 data 0420 Push = SeaMoved | SeaMovement · SeaCode, Revision, ServerTime, Weather, Fleets, Players, Order
 data 0420 Row = ShipMove · Id, Position, SailSetting, Speed, CompassReliable, Wrecked, Escorts, IceStatus, Motion
 data 0420 Row = WeatherView · WindFromRadians, WindStrength, MaximumSpeedUpPercent, Security, Sky
 data 0420 Row = MotionView · HelmSequence, HelmSteps, Moored
-data 0420 Gap = Approach distance and eligibility are absent from PortResult. D15 supplies chart guidance. Steer has no instant anchor command. Display Motion.Moored when available.
+data 0420 Approach = ReadPortApproach(portCode) | PortResult · DistanceChartUnits, RadiusChartUnits, Refusal
+data 0420 Server fields = ReadPortApproach(portCode) and Dock return PortResult.DistanceChartUnits, RadiusChartUnits and Refusal. Only Dock can admit. Motion.Moored confirms anchoring.
 data 0420 Player robot = Steer > change sail > lower to zero > compare the moored indicator with Motion > try a distant port > inspect refusal while turning > approach a valid port > dock > outfit > depart > inspect first sea fix.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006F/Page006F0.cs | JP Function006F08F0 title 5812
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006E/Page006EC.cs | Papaya Function006ECBB0 title 5812

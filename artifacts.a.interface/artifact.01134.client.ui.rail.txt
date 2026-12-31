@@ -21,8 +21,8 @@ data Drawing = Logical pixels at default scale. Read left to right, then down. B
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 0565 Sketch = 804x490 | Station > [Timetable · Day · Investment · Visitor] / [company · event · Southern good · ends | offer · price · remaining] / [Coach · Benefit · Trade]
 data 0565 Native trigger = No verified direct command number. Use the entry and events shown here.
-data 0565 Day / cancellation = ReadRailwayDay() | RailDay? · Id, Event, Day, Cancelled, Active, EffectsStart, Ends, InvestmentCloses, SouthernGood, Visits
-data 0565 Use railway benefit = UseRailwayBenefit(requestId, action) | PortResult · Refusal
+data 0565 Day / cancellation = ReadRailwayDay() | RailDay? · Id, Event, Day, Cancelled, Active, EffectsStart, Ends, InvestmentCloses, SouthernGood, Visits, PermitPriceDucats, CertificateStepDucats, SponsorMinutes
+data 0565 Use railway benefit = UseRailwayBenefit(requestId, action) | PortResult · Refusal, DistanceChartUnits, RadiusChartUnits
 data 0565 Invest with railway request = InvestWithRailwayRequest(requestId, company, amount) | PortResult
 data 0565 Rail coaches = ReadRailCoaches() | RailCoach[] · Destination, Name
 data 0565 Ride rail coach = RideRailCoach(requestId, destination) | PortResult
@@ -35,7 +35,7 @@ data 0565 Invest in railway (0350) = InvestInRailway(requestId, company, amount)
 data 0565 Railway companies (0350) = ReadRailwayCompanies() | RailwayCompanyView[] · CompanyId, Name, Effects
 data 0565 Recipe list (0568) = ReadRecipes(RecipeQuery{Code, Source, Skill, Search, Research, Offset, StationSessionId, ProductCode}) | RecipeView[] · Code, Name, RecipeId, Version, CostDucats, Skills, Ingredients, Products, Sources, Reasons, Conflicts, Gates, Editions, IsDesigned, Design, DesignTemplate, VigorPerCraft, Chances
 data 0565 Row = RailVisitor · Town, Role, Recipe
-data 0565 Gap = RailOffer contains no action list or carried ID. RailDay does not quote every benefit price or remaining entitlement. No synthetic stock after cancellation.
+data 0565 Server fields = RailDay supplies PermitPriceDucats, CertificateStepDucats and SponsorMinutes. Use InventoryView.Definitions for stack identity. Recheck benefits and visitor actions at settlement. No synthetic stock after cancellation.
 data 0565 Player robot = Open active day > compare railway rankings > inspect remaining visitor purchases > expire the day before Buy > refresh > select a coach.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | JP Function0046ACB0 opener 45201
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046B.cs | Papaya Function0046B160 opener 45201

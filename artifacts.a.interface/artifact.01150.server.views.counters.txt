@@ -1,0 +1,16 @@
+title Inventory, shop and bank reads
+status done
+depends none
+identity 01150 server.views.counters
+rule Return definition identity, category, documented pack contents, usable instrument family and a stable art key for inventory rows.
+rule Quote each matching carried stack at its settlement price including the gathering discount. Batch provenance reads. Exclude stored, equipped, protected and foreign stacks from sale.
+rule Read only the current captain's vault slots, held cheques, issue terms with stage discount, policy and outstanding claims. Batch item lookups.
+rule Sailing Era choice (D106) Use the item code as IconKey for original client art. Never send an image.
+rule Expired stacks cannot contribute to carried quantity or sale choices.
+rule Keep ordinary consumable stack rows compatible. Supply the definition, category and art key by stack ID on every inventory read.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7236/7236 | timeout 2400 ./command.e.tests.endtoend.run.sh --no-terminal --no-build passed 197/197
+test Inventory_should_resolve_definition_by_stack_when_consumables_have_no_pack
+test ItemShop_should_exclude_expired_stock_when_showing_sale_choices
+test Inventory_should_identify_the_definition_and_contents_when_a_pack_is_carried
+test ItemShop_should_quote_each_owned_stack_with_flat_reads_when_equipment_is_gathered
+test Bank_should_show_only_held_assets_with_flat_reads_when_vault_is_full

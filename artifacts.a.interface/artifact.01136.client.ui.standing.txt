@@ -15,7 +15,7 @@ fact The 6206 path prepares resource 30187 with a 788 by 396 rectangle in both c
 rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
 rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
 rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
-rule Sailing Era choice (D106) 0567 Compose only returned Words, show Selected and reload Epithet on private and public cards. Clear stale labels on refresh. Review Kind, Reason and Changes before Defect. Use exactly Version, including officer 1510005 losses. Leave story gates closed.
+rule Sailing Era choice (D106) 0567 Compose only returned Words, show Selected and reload Epithet on private and public cards. Check CharacterView.EpithetExpiresAtUtc and clear stale labels on refresh. Review Kind, Reason and Changes before Defect. Use exactly Version, including officer 1510005 losses. Leave story gates closed.
 rule Sailing Era choice (D106) 0567 Show unique models, price and AtGuild. Use Next beside Kilometres and Achieved. Keep sections and duration distinct in world rankings. Development opens a hired NPC or commanding aide and confirmed local share terms. One review lists all losses.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
@@ -30,13 +30,13 @@ data 0567 Merit exchange = ReadVoyagerMerit() | VoyagerDesk · Points, Price, Or
 data 0567 Redeem voyager merit = RedeemVoyagerMerit(requestId, item, price) | SocialResult
 data 0567 Captain milestones = ReadCaptainMilestones() | CaptainMilestones · Kilometres, Achieved, Next
 data 0567 Labyrinth rankings = ReadLabyrinthRankings() | LabyrinthPlace[] · Leader, Sections, Seconds
-data 0567 Captain / refresh (0330) = ReadCharacter() | CharacterView · Name, NameColor, Epithet, NationalRelations, SailedKilometres
-data 0567 Share terms (0470) = ReadInvestment() | InvestmentView? · Port, SharePriceDucats, AffordableShares, InvestedDucats, Rank, DevelopmentPoints, NextReward, RemainingDucats, InfluenceBonusPercent, LateShare, DucatsPerPoint, LateCaptains
+data 0567 Captain / refresh (0330) = ReadCharacter() | CharacterView · Name, NameColor, Epithet, NationalRelations, SailedKilometres, CourtRank, BountyDucats, Honor, Permits, EpithetExpiresAtUtc
+data 0567 Share terms (0470) = ReadInvestment() | InvestmentView? · Port, SharePriceDucats, AffordableShares, InvestedDucats, Rank, DevelopmentPoints, NextReward, RemainingDucats, InfluenceBonusPercent, LateShare, DucatsPerPoint, LateCaptains, TotalDucats, LeadershipDucats, LeaderIds, Refusal
 data 0567 Inspect captain (0555) = InspectCaptain(target) | PublicProfile? · Captain, Nation, Title, Company, Equipment, Ships, Aides, Albums, Epithet
 data 0567 Row = EarnedWord · Id, Name, Position
 data 0567 Row = NationChanges · Former, Target, FormerInfluence, TargetInfluence, AdventureLoss, TradeLoss, BattleLoss, Hostilities, Discharge, MoveTo, Ducats, Items, ReclaimDock, DockDucats, Medal, Medals, StoryRefusal, OfficersSilenced, LicensesReturned, MeritLost
 data 0567 Row = MilestoneRank · Number, Name, Kilometres, Benefits
-data 0567 Gap = CharacterView has no epithet expiry. InvestmentView lacks a separate leadership base-price quote and leader eligibility. No reliable local countdown or eligibility inference.
+data 0567 Server fields = CharacterView.EpithetExpiresAtUtc gives the earliest timed word expiry. ReadInvestment supplies LeadershipDucats and LeaderIds for commanding aides and locally hired captains.
 data 0567 Player robot = Choose words > inspect from another captain > refresh after expiry > preview nation change > revise terms before confirming > inspect refusal > compare next milestone and world standing.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/0089/Page00896.cs | JP Function00896CB0 title 6002
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0088/Page0088F.cs | Papaya Function0088F6F0 title 6002

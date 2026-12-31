@@ -1,0 +1,11 @@
+title Skill and target availability
+status done
+depends none
+identity 01156 server.views.actions
+rule Explain UseSkill on the private sheet for learned skills. Reuse repair, remedy and caution checks without spending.
+rule Explain melee orders, support skills and per-target firing gates without drawing dice. Use only live battle state.
+rule Distinguish skills with a UseSkill command from skills routed through their own screens. Only the former have UseRefusal.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7236/7236 | timeout 2400 ./command.e.tests.endtoend.run.sh --no-terminal --no-build passed 197/197
+test Skills_should_distinguish_caution_from_search_when_binding_use_actions
+test Skills_should_explain_use_without_spending_when_docked
+test BattleActions_should_explain_melee_support_and_fire_when_out_of_melee

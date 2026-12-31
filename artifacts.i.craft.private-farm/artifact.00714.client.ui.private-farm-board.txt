@@ -23,14 +23,14 @@ rule Show the three tool slots with tool name, value, remaining durability and, 
 rule Enable each command only when the access matrix of artifact 00711 allows it at the captain's location. A disabled command shows its reason: farm only, capital bank only, daily develop used, land full, 14 facilities, fewer than 10 productions, or short purse.
 rule Before a paid command show the fee and any Colony Use refund. Refresh the board only from the server receipt.
 rule Warehouse lists each product with units of 999, type slots used of 15, set cost and the per-unit bank fee at capital banks.
-rule On the farm, each technician shows its recipe list with locked recipes greyed and the unmet gate named: missing output table, technology needed or completed facilities needed.
+rule Sailing Era choice (D106) 3500 On the farm, each technician shows only eligible recipes. The board greys known locked recipes and names missing outputs, technology or completed facilities from FarmGateView.
 rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
 rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
 rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
 rule Sailing Era choice (D106) 3500 Keep selected plot beside tool slots to compare wear without changing windows. Show only Actions for the current Bank, Capital, BankSession and owner. Confirm relocation before replacing land. Develop, clear, maintain and output changes use the selected plot. Choose alternatives only from the returned row.
 rule Sailing Era choice (D106) 3500 Warehouse shows Stock.Name, Units, SetCost and Fee. Keep resupply separate. Teacher opens recipe list, requirements and 0568 production. Distinguish missing recipes from disabled access. FarmIdleWarning shows elapsed time. Reopen after each accepted change.
 rule Sailing Era choice (D106) 3500 Separate the available technician list under 00413 from a disabled board explanation under 00714. A locked recipe needs a server row naming the recipe, actual and required technology and missing output or facilities. Never add an omitted recipe to the teacher.
-rule Sailing Era choice (D106) 3500 Show a reason for missing information separately from a service refusal. Missing technology preview, tool value, daily-use flag, redevelopment credits, pending boost, per-plot productions since change or relocation and bank terms must stay unknown until returned.
+rule Sailing Era choice (D106) 3500 Show a reason for missing information separately from a service refusal. Show Terms by Action with FeeDucats, RefundDucats and Refusal, NextGain by land, ChangeRefusal by plot and StartRefusal by farm type.
 data Commands = 206 Possess / Relocate | 207 Private Farm | 208 Warehouse
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
@@ -38,7 +38,7 @@ data 3500 Sketch = 904x560 | Supervisor or bank > [island · own/relocate · day
 data 3500 Sailing Era routes by native menu ID = 206 PossessFarm | 207 ReadFarm | 208 Stock then ReceiveFarmGoods
 data 3500 Rest at farm = RestAtFarm(requestId) | FarmResult · Refusal, Island, Fee
 data 3500 Possess farm = PossessFarm(requestId, islandId, discardFacilitiesTechnologyToolsBoostsAndStock) | FarmResult
-data 3500 Supervisor / bank = ReadFarm() | FarmView? · Island, Name, OwnedIsland, Bank, Capital, SailingDays, ToolSlots, Maintenance, AutoStart, AutoEnd, ReturnVoyage, TowAndLogout, Lands, Types, Products, Plots, Tools, Stock, BankSession, Actions
+data 3500 Supervisor / bank = ReadFarm() | FarmView? · Island, Name, OwnedIsland, Bank, Capital, SailingDays, ToolSlots, Maintenance, AutoStart, AutoEnd, ReturnVoyage, TowAndLogout, Lands, Types, Products, Plots, Tools, Stock, BankSession, Actions, Recipes, Terms, DailyUsed, DevelopmentCredits, HasPendingHarvestBoost, ProductionsBeforeOutputChange, MaximumProductions, EastChartUnits, SouthChartUnits, Placements
 data 3500 Teachers = ReadFarmTechnicians() | FarmTeacherView[] · Source, Name, Recipes
 data 3500 Use farm item = UseFarmItem(requestId, inventoryItem) | FarmResult
 data 3500 Receive farm goods = ReceiveFarmGoods(requestId, resource, quantity) | FarmResult
@@ -51,12 +51,14 @@ data 3500 Resupply at farm = ResupplyAtFarm(requestId, supply, quantity) | FarmR
 data 3500 Recipe list (0568) = ReadRecipes(RecipeQuery{Code, Source, Skill, Search, Research, Offset, StationSessionId, ProductCode}) | RecipeView[] · Code, Name, RecipeId, Version, CostDucats, Skills, Ingredients, Products, Sources, Reasons, Conflicts, Gates, Editions, IsDesigned, Design, DesignTemplate, VigorPerCraft, Chances
 data 3500 Produce (0568) = ExecuteRecipe(ExecuteRecipeCommand{RequestId, RecipeId, Version, RecipeSourceId, BatchSize, BookInventoryItemId, StationSessionId, FromMyRecipe, ExperimentCellId, GuaranteedGreatSuccessInventoryItemId, TargetInventoryItemId}) | ProductionResult · Refusal, ReceiptId, CostDucats, Vigor, Crafts
 data 3500 Push = FarmIdleWarning | elapsedMinutes
-data 3500 Row = FarmPlotView · Id, Number, Type, Development, Complete, Product, Count, Alternatives
-data 3500 Row = FarmTypeView · Id, Land, Name
-data 3500 Row = FarmToolView · Slot, Item, Durability
+data 3500 Row = FarmPlotView · Id, Number, Type, Development, Complete, Product, Count, Alternatives, ProductionsSinceChange, ChangeRefusal
+data 3500 Row = FarmTypeView · Id, Land, Name, StartRefusal
+data 3500 Row = FarmToolView · Slot, Item, Durability, Name, Land, Value
 data 3500 Row = FarmStockView · Resource, Units, Name, SetCost, Fee
 data 3500 Row = FarmRecipeView · Recipe, Product, Name, Kind, Minimum, Maximum
-data 3500 Gap = FarmToolView lacks value and next gain. Missing relocation cost, refund, daily-use flag, credits, pending boost, count since change and individual reasons. The technician list omits locked recipes.
+data 3500 Row = FarmGateView · Source, RecipeId, Name, Land, Technology, RequiredTechnology, Completed, RequiredFacilities, RequiredOutputs, MissingOutputs, Reasons
+data 3500 Row = FarmTermsView · Action, FeeDucats, RefundDucats, Refusal
+data 3500 Server fields = ReadFarm supplies Recipes with Reasons and actual and required gates, DailyUsed, DevelopmentCredits, HasPendingHarvestBoost, Terms, Lands.NextGain, Tools.Value and Plots.ProductionsSinceChange. ReadFarmTechnicians stays eligible only.
 data 3500 Player robot = Compare claim sites > choose one > develop > load tool > inspect durability > try unavailable output > reopen at bank > collect stock > verify fee and refreshed units.
 output assets/ui/private-farm-board.png
 ref [1] artifacts.i.craft.private-farm/artifact.00196.server.estate.private-farm.source-observations.txt | US English client text / Client command 206 to 208, private_farm_land, private_farm_facility
@@ -93,4 +95,3 @@ test PrivateFarmBoard_should_refresh_from_receipt_when_command_commits
 test FarmBoardPanel_should_clear_the_bank_action_when_returning_to_the_island
 open The US client board layout and its window classes are not located in the decompiled client. The board layout is a Sailing Era design.
 open 3500 Which native board pages show unmet technology separately from a teacher’s available list? Use the D106 layout and bindings where unverified.
-open 3500 Should the board explain known unmet recipes while 00413 hides them at the teacher? The D106 split requires server gate rows. Keep both existing tests.

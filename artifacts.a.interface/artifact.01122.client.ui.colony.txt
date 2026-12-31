@@ -62,7 +62,7 @@ data 0553 Row = ColonyBuilding · Id, Status, Number, Name, Rank, Column, Row, S
 data 0553 Row = ColonyRequirement · Name, Reasons
 data 0553 Row = ColonyClaims · Tools, Supply, Facilities
 data 0553 Use item (live) = UseItem(UseItemCommand{RequestId, InventoryItemId}) | ItemUseResult · Refusal, Vigor, Ready
-data 0553 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0553 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects, Definitions
 data 0553 Gap = FoundColony takes confirmation only and resolves the site from position. MoveColonyPlots has no expected Revision. Reread on conflict. No site may be chosen remotely by sending a map ID.
 data 0553 Player robot = With two captains found > place beside the street > reject overlap > preview swap > commit > fund > inspect next cycle > register and visit > close access > verify guest cannot change plots.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00462.cs | JP Function00462890 opener 8901

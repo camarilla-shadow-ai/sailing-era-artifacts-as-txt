@@ -1,0 +1,9 @@
+title Farm board requirements
+status done
+depends none
+identity 01153 server.views.farm
+rule Sailing Era choice (D106) The board explains reviewed technician recipes with actual and required values and unmet gates. Only eligible recipes appear at the technician.
+rule Return tool values, next technology, usage, credits, boost, counts, fees, refunds and action restrictions on the captain's board.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7236/7236 | timeout 2400 ./command.e.tests.endtoend.run.sh --no-terminal --no-build passed 197/197
+test FarmBoard_should_explain_technology_without_offering_cannonballs_when_mine_is_249
+test FarmBoard_should_show_tool_gain_and_daily_limit_when_development_is_used
