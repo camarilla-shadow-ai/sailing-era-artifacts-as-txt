@@ -1,0 +1,21 @@
+title Membership, trade and event refusals
+status done
+depends none
+identity 00989 server.engineering.membership-reasons
+rule M1. Separate guild access, currency and credit, dispatch return time, shop location, trade and gift restrictions.
+rule Report company admission, office, membership and fleet requirements without exposing another captain’s state.
+rule Report investment, ballot, award time, merit, participation and completed reports separately from invalid selections.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7345/7345
+test GuildAssociation_should_report_credit_shortage_when_member_is_at_the_right_shop
+test GuildAssociation_should_report_existing_membership_when_joining_again
+test Dispatch_should_report_wait_when_assigned_captain_requests_early_return
+test CaptainTrade_should_report_pending_offer_when_sender_tries_a_second_trade
+test CaptainGift_should_report_invalid_message_when_text_is_blank
+test CaptainGift_should_report_expiry_when_mail_is_thirty_days_old
+test CaptainBazaar_should_report_price_when_over_the_category_limit
+test Company_should_report_missing_office_when_leader_tries_to_dissolve_at_sea
+test ImperialElection_should_explain_unpaid_support_when_quantity_balance_or_time_blocks_it
+test ClockStance_should_report_closed_vote_when_cycle_is_stale
+test TradeIntervention_should_report_prior_credit_when_sale_is_submitted_again
+test EscortIntervention_should_report_prior_credit_when_battle_is_submitted_again
+test FishingTournament_should_report_phase_when_prize_is_requested_before_settlement
