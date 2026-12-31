@@ -1,5 +1,5 @@
 title Exchange, investment, delivery, fortune, railway and encounter terms
-status processing
+status done
 depends none
 identity 01158 server.views.terms
 rule Read the exact whole-share draft with the current price, influence and affordability before investment. Reject overflow. Return the leadership charge and only the caller's own local sources.
@@ -8,9 +8,10 @@ rule Read the fixed fortune fee, required raises and personal count with existin
 rule Show the remaining eastern exchange allowance for the current server date and whether a qualifying departure is required. Read only the current captain and market.
 rule Show whether the current yard accepts delivery requests independently from order progress and available slots.
 rule Publish the fixed permit price, certificate investment step and sponsorship duration with the railway day. Individual claims still require settlement.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7236/7236 | timeout 2400 ./command.e.tests.endtoend.run.sh --no-terminal --no-build passed 197/197
 test RailDay_should_show_permit_and_certificate_terms_when_reading_the_current_day
 test Yard_should_report_local_collection_when_the_yard_changes_services
 test EasternExchange_should_show_departure_and_remaining_trips_when_the_last_trip_settles
-test WreckMaps_should_quote_the_fee_and_only_own_raises_before_the_reading
+test WreckMaps_should_quote_the_fee_and_only_own_raises_when_the_reading_is_pending
 test InvestmentDraft_should_quote_the_total_and_only_owned_leaders_when_the_port_is_open
 test FleetSightings_should_preserve_engagement_limits_when_entering_view
