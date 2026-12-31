@@ -11,6 +11,8 @@ rule Sailing Era choice (D106) 1000 Click or Tab to cycle live opponents. Draw h
 rule Sailing Era choice (D106) 1000 Use side, bow then stern occupied slots on F1–F7. Gauge below 100 is loading, 100 ready red, Charged pulses red. Space requests a volley with no slot. Send selected TargetId and battle. No target, spectator or own melee disables fire. Ballistics uses B and CanChange without requiring a target.
 rule Sailing Era choice (D106) 1000 Use a 38 by 6 pixel gauge frame and stretch the 2 by 4 fill as in 00365. Expose readiness from Gauge and Charged. Read HalfArcDegrees on BatteryView and target and mount refusals on Captain.Fire. Keep hit odds hidden.
 rule Sailing Era choice (D106) 1000 When another mode captures F1–F7, dim the gun hotkey labels. Restore the labels on close. Never send two commands for one release.
+rule Require an unblocked, occupied mount to send an all-guns volley. Show the supplied restriction when every mount is blocked.
+rule Preserve the 01196 Space command for a ship assigned to the current sea player with a charged battery and no captain panel in the initial snapshot. Keep the selected enemy and empty slot in that command. When private fire terms are present, send the battle and request IDs and honor every lock. Never fall back after losing those terms.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 1000 Sketch = 350x168 | Lower right [side · bow · stern] / [outward gun · F key · gauge · min/max metres] / [target · bearing · distance | Ballistics B · Fire]
@@ -45,4 +47,6 @@ ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part1
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00BF/Page00BF5.cs | JP Function00BF5220 fill
 ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00BE/Page00BE8.cs | Papaya Function00BE8860 fill
 test GunPanel_should_send_only_the_selected_slot_when_a_mount_key_is_used
+test GunPanel_should_honour_target_and_mount_locks_when_terms_change
+test GunPanel_should_hold_a_volley_when_every_mount_is_blocked
 open 1000 Which native keys select individual mounts, and how does the original show near-range exclusions? Use the D106 layout and bindings where unverified.

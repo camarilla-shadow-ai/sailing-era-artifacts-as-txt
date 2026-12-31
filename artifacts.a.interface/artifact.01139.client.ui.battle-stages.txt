@@ -18,6 +18,12 @@ rule Sailing Era choice (D106) 0980 Melee replaces guns with own left and foe ri
 rule Sailing Era choice (D106) 0980 Land [enemy · health | allies · gauge · NextAtUtc] [Strike · Technique · Item · Revive · Leave]. Select a field enemy or coliseum mission explicitly. Respect RevivalDueUtc. Rejoin through ReadLandBattle. Outside combat Wrecked opens ReadPendingWreck then RecoverWreck with the receipt.
 rule Sailing Era choice (D106) 0980 Boarding follows server phase. There is no separate Board or naval Withdraw method. Send only legal melee codes and use helm movement for an exit. Open the item picker for UseBattleItem. Do not replay old battle commands after reconnection.
 rule Sailing Era choice (D106) 0980 For a restored battle replace subscriptions by BattleId. A spectator sighting brings up the ring and public names only. Show a read-only indicator until the server supplies own controls.
+rule D119 ReadCombatTechniques supplies learned moves and gauge costs. ReadLandBattle supplies the next action and revival deadline. Refresh after an action or when checking a due revival.
+rule A change to boarding restrictions while an item confirmation is open invalidates that order.
+rule Use BattleItemUsed. Show its refusal, restore stores from the inventory read and keep the item picker open.
+rule Recheck the selected terms against a fresh read or the latest private battle update at confirmation. Do not send an order for a changed offer. Retry only the original accepted submission after a lost answer.
+rule A matching press and release on the chest opens the battle item picker without spending anything.
+rule Sailing Era choice (D106) 0980 T opens the 740x500 battle orders sheet and L opens the 850x515 land battle sheet. The chest opens Items in battle orders.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 0980 Sketch = full viewport | Battle [clock · ring · wind] / [sea · contacts | skills · card] / [log | guns or own vs enemy · round · retreat | radar] → [result]
@@ -73,4 +79,12 @@ ref [10] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.
 ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007D/Page007D8.cs | JP Function007D8FF0 rectangle before setup 30278
 ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007D/Page007D0.cs | Papaya Function007D0CB0 rectangle before setup 30278
 test BattleStages_should_ignore_repeated_results_when_rejoining_a_land_fight
+test LandBattle_should_recheck_and_repeat_the_same_command_when_the_answer_is_lost
+test LandBattle_should_wait_for_server_health_when_revival_is_due
+test BattleStages_should_follow_the_accepted_step_when_boarding_changes
+test LandBattle_should_open_the_receipt_once_when_a_wreck_is_reported
+test BattleItems_should_abort_use_when_boarding_starts_during_confirmation
+test BattleItems_should_refresh_stores_and_explain_a_refused_push_when_an_answer_arrives
+test LandBattle_should_stop_when_the_enemy_or_fight_or_wreck_changes
+test BattleItems_should_open_the_picker_when_the_chest_is_released
 open 0980 Which original fields carry the deck vote state, and how are public spectator gauges clipped? Use the D106 layout and bindings where unverified.

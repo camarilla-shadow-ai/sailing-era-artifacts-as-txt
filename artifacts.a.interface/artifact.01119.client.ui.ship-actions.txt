@@ -13,6 +13,10 @@ rule Sailing Era choice (D106) 0520 Join ShipView.Skills.NativeId with the ship 
 rule Sailing Era choice (D106) 0520 Tribute opens an inventory picker and an explicit loss warning. Keep battle open on paid failure. Use TributeAccepted and Refusal separately. Show the last response by the action instead of dismissing the tray.
 rule Sailing Era choice (D106) 0520 Add an Aides drawer next to Installed. Display Captain.UsedSkillSlots and AideSkills with their returned timers. Select a known lieutenant and offered defence code 1400 through 1407. Send BattleSkillCommand with the contract, BattleId and Code. Disable with Enabled false for that effect. Use RunningAideSkillView.Code for cancellation.
 rule Sailing Era choice (D106) 0520 Only the defending captain can offer tribute. Refresh inventory even on paid failure. On rejoin replace timers from the restored BattleStarted for that battle and never repeat a payment.
+rule D119 A lost reply may recover only the original request ID. Never issue a second payment for the same confirmation. A changed offer before confirmation requires a new review.
+rule Recheck the selected terms against a fresh read or the latest private battle update at confirmation. Do not send an order for a changed offer. Retry only the original accepted submission after a lost answer.
+rule Use PlayEffect from the catalogue row with the installed native skill ID.
+rule Sailing Era choice (D106) 0520 K opens ship actions. Show lieutenant defence only for a returned offer and an eligible lieutenant. AideView omits learned defence codes.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 0520 Sketch = 344x252 | Battle > [Learned / Installed] / [skill · slot · cost · running seconds | effect] / [Activate · Cancel · Tribute]
@@ -43,4 +47,8 @@ ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part0
 ref [7] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 25
 test ShipActionTray_should_keep_combat_visible_when_paid_tribute_fails
 test ShipActionTray_should_wait_for_running_state_when_activation_is_pending
+test ShipActionTray_should_recheck_terms_and_recover_the_same_order_when_the_reply_is_lost
+test ShipActionTray_should_send_the_running_code_when_a_lieutenant_is_stopped
+test ShipActionTray_should_stop_when_the_confirmed_slot_or_tribute_disappears
+test ShipActionTray_should_show_the_catalogue_effect_when_an_installed_skill_is_selected
 open 0520 Which native hit areas distinguish installed effects, lieutenant defences and tribute? Use the D106 layout and bindings where unverified.

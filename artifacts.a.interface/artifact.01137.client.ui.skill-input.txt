@@ -14,6 +14,7 @@ rule Sailing Era choice (D106) Without required identity, terms or authority kee
 rule Sailing Era choice (D106) 0960 Open and close from book or key. Pointer down shifts the pressed face two pixels. Release over the same cell sends once. Outside release cancels. Gamepad direction focuses one face and confirm shares its command. A labelled fallback keeps the same affordances.
 rule Sailing Era choice (D106) 0960 Use Captain.Skills Code, Rank, Cost, CanChange and RemainingSeconds. Ignore repeated activation in the learned grid. Numbered active slot sends Enabled false. Keep unrelated skills stable during delay. Defender Escape is a skill and distinct from panel dismissal. Respect attack suppression.
 rule Sailing Era choice (D106) 0960 Use a 32 logical pixel pitch for six columns and five rows. Keep the three active buttons reachable with the tray folded. Show an explanation at the disabled face.
+rule Use the current private boarding list for ChooseMelee. All input devices share pending learned skill codes until the next accepted step.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 0960 Sketch = 224x246 | Upper right [book F11 / Ctrl+Q] / [six by five learned, 32 step] / [1 · 2 · 3 running and seconds] [reason]
@@ -54,4 +55,7 @@ ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part1
 ref [9] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 16
 ref [10] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | named fast skills
 test SkillInput_should_keep_the_pending_code_when_another_tile_is_focused
+test SkillInput_should_stop_only_the_numbered_effect_when_a_skill_is_running
+test BattleSkills_should_dispatch_melee_when_the_gamepad_selects_a_boarding_order
+test BattleSkills_should_wait_for_the_next_step_when_the_same_command_is_held
 open 0960 Which native gamepad inputs, if any, navigate between the learned grid and numbered active cells? Use the D106 layout and bindings where unverified.
