@@ -1,0 +1,47 @@
+title Aim and gun status
+status processing
+depends client.session.join, client.combat.encounter-view
+identity 01141 client.ui.gunnery
+fact Both gun panels use orientation records 0x20106 through 0x20108. [1] [2]
+fact Both gun meters draw fill 0x2010D. [3] [4]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 1000 Click or Tab to cycle live opponents. Draw heading-relative fans and excluded near zone on water from current battery limits and shared rules. Keep labels clear of names. Show armour, readiness and charge in words as well as colour.
+rule Sailing Era choice (D106) 1000 Use side, bow then stern occupied slots on F1–F7. Gauge below 100 is loading, 100 ready red, Charged pulses red. Space requests a volley with no slot. Send selected TargetId and battle. No target, spectator or own melee disables fire. Ballistics uses B and CanChange without requiring a target.
+rule Sailing Era choice (D106) 1000 Use a 38 by 6 pixel gauge frame and stretch the 2 by 4 fill as in 00365. Expose readiness from Gauge and Charged. No per-slot seconds to ready, legal targets list or per-shot preview on BatteryView.
+rule Sailing Era choice (D106) 1000 When another mode captures F1–F7, dim the gun hotkey labels. Restore the labels on close. Never send two commands for one release.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 1000 Sketch = 350x168 | Lower right [side · bow · stern] / [outward gun · F key · gauge · min/max metres] / [target · bearing · distance | Ballistics B · Fire]
+data 1000 Native trigger = No verified direct command number. Use the entry and events shown here.
+data 1000 B toggle (live) = SetBallistics(BallisticsCommand{BattleId, Enabled}) | BattleMoved • Ballistics
+data 1000 Mount or volley (live) = Fire(FireCommand{TargetId, Slot, RequestId, BattleId}) | BattleMoved • Shots
+data 1000 Push = BattleStarted | BattleView · BattleId, FleetId, SeaCode, Centre, RadiusMetres, Ships, IsMock
+data 1000 Push = BattleMoved | BattleMovement · BattleId, Step, ServerTime, Ships, Shots, Melees
+data 1000 Row = BatteryView · Slot, Direction, Mount, Name, Gauge, Charged, MinimumMetres, RangeMetres
+data 1000 Row = BattleShipMove · Id, Position, Speed, SailSetting, Durability, Crew, Munitions, State, Batteries, Captain, Motion, Melee, TornRigging, DamagedRudder, Armour, Ballistics
+data 1000 Row = BallisticsView · Rank, Vigor, Cost, RemainingSeconds, CanChange
+data 1000 Gap = BatteryView lacks arc angles and per-target hit chance. Use only shared geometry for aiming assistance. No server result can be inferred from a fan.
+data 1000 Player robot = Tab > inspect near limit > cross firing band > observe 99 then 100 > fire one slot > wait for charge > Space > toggle B > inspect new range.
+data 1000 Existing test = BattleHud_should_show_near_dead_zone_when_accuracy_is_inactive
+data 1000 Existing test = BattleHud_should_display_ready_when_gauge_reaches_100
+data 1000 Existing test = BattleHud_should_label_charged_when_server_reports_flashing
+data 1000 Existing test = BattleHud_should_place_each_gauge_by_its_mount_when_batteries_load
+data 1000 Existing test = BattleHud_should_turn_gold_fill_red_when_gauge_reaches_100
+data 1000 Existing test = BattleHud_should_keep_the_flash_red_when_a_gun_is_charged
+data 1000 Existing test = BattleHud_should_pulse_only_charged_guns_when_time_advances
+data 1000 Existing test = BattleHud_should_point_a_cannon_outward_when_a_mount_is_displayed
+data 1000 Existing test = BattleHud_should_show_armour_and_range_limits_when_the_captain_enters_battle
+data 1000 Existing test = BattleHud_should_follow_the_guns_when_the_ship_turns_and_reloads
+data 1000 Existing test = BattleHud_should_show_firing_distance_when_an_enemy_volley_lands
+data 1000 Existing test = BattleHud_should_distinguish_side_bow_and_oblique_stern_when_aiming
+data 1000 Existing test = BattleHud_should_distinguish_full_and_distant_bands_when_target_crosses_the_fan
+data 1000 Existing test = BattleHud_should_keep_gun_ranges_and_ship_names_separate_when_the_fleet_is_on_the_right
+data 1000 Existing test = BattleHud_should_keep_labels_clear_of_the_gun_deck_when_all_mounts_are_fitted
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00BF/Page00BF4.cs | JP Function00BF4500 guns
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00BE/Page00BE7.cs | Papaya Function00BE7B50 guns
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00BF/Page00BF5.cs | JP Function00BF5220 fill
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00BE/Page00BE8.cs | Papaya Function00BE8860 fill
+test GunPanel_should_send_only_the_selected_slot_when_a_mount_key_is_used
+open 1000 Which native keys select individual mounts, and how does the original show near-range exclusions? Use the D106 layout and bindings where unverified.

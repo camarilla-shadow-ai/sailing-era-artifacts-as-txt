@@ -1,8 +1,64 @@
 title Helm and dock
-status undone
+status processing
 depends client.session.join, server.port.arrival
 identity 00102 client.voyage.helm-and-dock
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 5812 then 225 to the title helper. [1] [2]
+fact Both versions look up message 22020. [3] [4]
+fact Both versions pass 5801 then 10 to the window opener. [5] [6]
+fact Both clients have a CDepartureWindow departure path. [7] [8] [9]
+fact Departure has a separate request helper in each build. [10] [11] [12]
+fact The command table lists 67 To Port, 70 Dock. [13]
+fact Both openers pass 5812 followed by 225. [14] [15]
+fact The 5812 path prepares resource 30385 with a 702 by 334 rectangle in both clients. [16] [17]
+fact Both departure handlers contain the alternative prompts 22020 and 22019 before child 10065. [18] [19]
 rule In the SDL3 sea view, accept a heading, sail change, anchor and nearby port selection. Display the last acknowledged position and dock state. After a rejected approach show the server reason and keep helm input available.
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0420 Pin Approach near the selected chart label to keep steering visible. Send turn and sails with Sequence using the existing helm path. Wait for the acknowledged sail state. Keep Weather.Sky and storm restrictions visible. Never decide arrival from distance alone.
+rule Sailing Era choice (D106) 0420 Dock with the selected port code. Only a successful PortResult opens dock actions. Depart waits for SeaEntered and replaces the old contact list. A refused approach keeps the helm and port selection.
+rule Sailing Era choice (D106) 0420 Steer has Keep, Raise and Lower only. A or Left turns to port and D or Right to starboard. W or Up raises and S or Down lowers the sails. Use Lower until SailSetting reaches zero. Show an anchor only on Motion.Moored. Furled sails alone do not prove mooring. D15 sets a 20 chart unit approach around the departure point and river exceptions. A marker is guidance. The server decides Dock.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0420 Sketch = 560x184 | Sea [course · sail · Lower · moored indicator] [selected port · Approach] / Dock [Town · Outfit · Market · Depart] / [latest fix · refusal]
+data 0420 Sailing Era routes by native menu ID = 67 selects the approach and Dock | 70 opens dock actions after success. Handle berth storage separately in 0380.
+data 0420 Approach = Dock(DockCommand{RequestId, PortCode}) | PortResult · Refusal
+data 0420 Depart = Depart(DepartCommand{RequestId}) | PortResult
+data 0420 Turn / raise / lower (live) = Steer(HelmCommand{Turn, Sails, Sequence}) | SeaMoved or BattleMoved • Motion
+data 0420 Approach fee (0370) = ReadDockBribe(portCode) | long?
+data 0420 Enter town (0370) = EnterTown(EnterTownCommand{RequestId}) | PortResult
+data 0420 Outfit (0390) = ReadDock() | DockView · Supplies, Recruits
+data 0420 Buy / Sell / Rates (0410) = ReadMarket(portCode) | MarketView · Refusal, Port, AsOfUtc, Goods, RareHint, ProsperityHint
+data 0420 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, Name, CurrentDurability, Crew, WaterUnits, FoodUnits, FreeCargoSpace
+data 0420 Push = SeaEntered | SeaSnapshot · Revision, ServerTime, SeaCode, SeaName, Weather, You, Fleets, Players, Order
+data 0420 Push = SeaMoved | SeaMovement · SeaCode, Revision, ServerTime, Weather, Fleets, Players, Order
+data 0420 Row = ShipMove · Id, Position, SailSetting, Speed, CompassReliable, Wrecked, Escorts, IceStatus, Motion
+data 0420 Row = WeatherView · WindFromRadians, WindStrength, MaximumSpeedUpPercent, Security, Sky
+data 0420 Row = MotionView · HelmSequence, HelmSteps, Moored
+data 0420 Gap = Approach distance and eligibility are absent from PortResult. D15 supplies chart guidance. Steer has no instant anchor command. Display Motion.Moored when available.
+data 0420 Player robot = Steer > change sail > lower to zero > compare the moored indicator with Motion > try a distant port > inspect refusal while turning > approach a valid port > dock > outfit > depart > inspect first sea fix.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006F/Page006F0.cs | JP Function006F08F0 title 5812
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006E/Page006EC.cs | Papaya Function006ECBB0 title 5812
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006F/Page006F0.cs | JP Function006F0A50 message 22020
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006E/Page006EC.cs | Papaya Function006ECD10 message 22020
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function004512D0 opener 5801
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | Papaya Function00451680 opener 5801
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006F/Page006F0.cs | JP Function006F0A50 Both
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006E/Page006EC.cs | Papaya Function006ECD10 Both
+ref [9] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 289
+ref [10] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part17/00B4/Page00B46.cs | JP Function00B467F0 Departure
+ref [11] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part17/00B3/Page00B3A.cs | Papaya Function00B3A7D0 Departure
+ref [12] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 289
+ref [13] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 67,70
+ref [14] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046C.cs | JP Function0046C110 opener 5812
+ref [15] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046C.cs | Papaya Function0046C5C0 opener 5812
+ref [16] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0049/Page0049F.cs | JP Function0049F900 rectangle before setup 30385
+ref [17] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0049/Page0049F.cs | Papaya Function0049F350 rectangle before setup 30385
+ref [18] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006F/Page006F0.cs | JP Function006F0A50 paired control path
+ref [19] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006E/Page006EC.cs | Papaya Function006ECD10 paired control path
 test HelmAndDock_should_send_course_when_helm_changes
 test HelmAndDock_should_show_dock_actions_when_arrival_is_acknowledged
 test HelmAndDock_should_keep_helm_available_when_approach_is_refused
+test HelmPanel_should_keep_dock_visible_when_departure_is_refused
+open 0420 Which original helm input signals anchoring and how is a refused approach shown? Use the D106 layout and bindings where unverified.

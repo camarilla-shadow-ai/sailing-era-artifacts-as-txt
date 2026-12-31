@@ -1,0 +1,52 @@
+title Battle camera and movement
+status processing
+depends client.session.join, server.encounter.fleet-passage, client.combat.encounter-view
+identity 01140 client.ui.battle-camera
+fact Both display helpers read the range setting at +0x264. This is adjacent camera evidence only. [1] [2]
+fact Both combat panel dispatchers distinguish modes zero and one. [3] [4]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0990 Use wheel zoom, pitch and orbit without sending a helm command. Respect the existing 150 m eye limit. Keep the same hull as camera focus across the naval transition. Preserve the waterline through zoom to avoid losing the firing origin.
+rule Sailing Era choice (D106) 0990 Reconcile Motion.HelmSequence and HelmSteps to Steer.Sequence. Apply 00365 timing and shared motion rules to the whole roster, keeping shortest heading and the local camera together. Ease only presentation. Server positions win. Restore sailing on exit.
+rule Sailing Era choice (D106) 0990 Keep the existing 50 ms step and two-step visual delay where 00365 calls for it. Preserve shared prediction and bounded correction. Radar alone frames the entire ring.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0990 Sketch = full viewport | Viewport [followed hull at centre] / [water · ring · opponents] / [heading · sail · acknowledgement]
+data 0990 Native trigger = No verified direct command number. Use the entry and events shown here.
+data 0990 Turn / raise / lower (live) = Steer(HelmCommand{Turn, Sails, Sequence}) | SeaMoved or BattleMoved • Motion
+data 0990 Push = BattleMoved | BattleMovement · BattleId, Step, ServerTime, Ships, Shots, Melees
+data 0990 Push = BattleEnded | BattleResult · BattleId, Outcome, Step, Ships
+data 0990 Push = SeaMoved | SeaMovement · SeaCode, Revision, ServerTime, Weather, Fleets, Players, Order
+data 0990 Row = BattleShipMove · Id, Position, Speed, SailSetting, Durability, Crew, Munitions, State, Batteries, Captain, Motion, Melee, TornRigging, DamagedRudder, Armour, Ballistics
+data 0990 Row = MotionView · VelocityEast, VelocitySouth, YawRate, HelmSequence, HelmSteps, Moored
+data 0990 Gap = No server camera method needed. Motion is optional. Without it use the last accepted fix and prevent unbounded extrapolation.
+data 0990 Player robot = Turn at high speed > delay a movement > zoom fully out > inspect perimeter and muzzle alignment > accept correction > finish > inspect restored sea follow.
+data 0990 Existing test = SeaSession_should_stop_drifting_when_the_server_reports_a_stop
+data 0990 Existing test = SeaSession_should_keep_the_camera_steady_when_the_hull_recoils_against_an_escort
+data 0990 Existing test = SeaSession_should_ease_the_ship_and_camera_together_when_the_server_corrects_the_course
+data 0990 Existing test = SeaSession_should_hold_the_server_heading_when_a_turn_ends_between_ticks
+data 0990 Existing test = SeaSession_should_keep_the_server_speed_and_sails_when_sail_handling_ends_between_ticks
+data 0990 Existing test = FleetModels_should_select_the_registered_hull_and_rig_when_preview_art_is_available
+data 0990 Existing test = FleetModels_should_fall_back_to_the_procedural_model_when_the_hull_has_no_preview_model
+data 0990 Existing test = BattleHud_should_pull_camera_back_when_battle_begins
+data 0990 Existing test = BattleHud_should_correct_own_ship_from_battle_step_when_step_arrives
+data 0990 Existing test = BattleHud_should_start_at_widest_zoom_and_preserve_adjustments_when_battle_runs
+data 0990 Existing test = BattleHud_should_keep_the_far_ring_edge_in_view_when_entering_from_a_steep_sailing_angle
+data 0990 Existing test = BattleHud_should_interpolate_fast_ships_between_steps_when_battle_updates_arrive_together
+data 0990 Existing test = BattleHud_should_keep_fast_enemy_motion_smooth_during_a_player_turn_when_two_steps_arrive_late
+data 0990 Existing test = BattleHud_should_limit_visible_motion_to_one_extra_step_when_enemy_updates_stall
+data 0990 Existing test = BattleHud_should_use_the_latest_hull_angle_when_predicting_battle_collisions
+data 0990 Existing test = BattleHud_should_ease_the_visible_hull_when_a_small_battle_correction_arrives
+data 0990 Existing test = BattleHud_should_keep_camera_turning_steadily_when_fast_ship_fixes_alternate_between_late_and_on_time
+data 0990 Existing test = BattleHud_should_blend_sails_and_wake_when_a_battle_ship_gathers_speed
+data 0990 Existing test = BattleHud_should_restore_the_selected_distance_when_battle_ends_after_a_wide_sailing_view
+data 0990 Existing test = BattleHud_should_stop_at_close_follow_when_scrolling_out_repeatedly_in_combat
+data 0990 Existing test = FollowCamera_should_limit_the_eye_to_150_metres_from_the_ship_when_zooming_in_any_mode
+data 0990 Existing test = BattleHud_should_keep_shot_origins_with_the_visible_ship_when_a_fast_course_is_corrected
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part03/0055/Page00551.cs | JP Function00551BB0 camera
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part03/0054/Page0054B.cs | Papaya Function0054B380 camera
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00BF/Page00BF3.cs | JP Function00BF3B00 panel
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00BE/Page00BE7.cs | Papaya Function00BE7150 panel
+test BattleCamera_should_keep_the_selected_hull_centred_when_a_late_turn_arrives
+open 0990 Which original camera bounds and easing apply while switching from the sea to a combat ring? Use the D106 layout and bindings where unverified.

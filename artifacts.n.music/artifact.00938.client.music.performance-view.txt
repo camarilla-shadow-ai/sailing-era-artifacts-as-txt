@@ -1,11 +1,50 @@
 title Music window and rhythm game
-status undone
+status processing
 depends server.music.performance, server.music.buff, server.music.ensemble, server.music.audience, server.music.learning
 identity 00938 client.music.performance-view
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 34000 then 382 to the title helper. [1] [2]
+fact CPhonographItemWindow has matching send routines. [3] [4] [5]
+fact The 34000 path prepares resource 30406 with a 672 by 416 rectangle in JP and 732 by 416 in Papaya. [6] [7]
 rule Show the falling notes of the chart, take the hits from keyboard, mouse or gamepad and send only their times. Offer relaxed play next to the rhythm game.
 rule While a performance is heard, fade the background music of the port and restore it afterwards at the same position. Battle music keeps its priority.
 rule Show the active music buff with its kind, strength and time left, in port and at sea.
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0569 Use one song drawer for learning, instrument choice and invitations. Validate port, Learn status and family against fresh offers. Start only in port. Place hits against Performance.Start and Chart. Finish with the performance ID and hit times only.
+rule Sailing Era choice (D106) 0569 Handle SongInvited, PerformanceChanged and DisplayChanged separately. Keep leave and tip scoped to the leader or performer. Pause a displayed phonograph for live play. Restore prior playback on end. Show Strength and Until at sea.
+rule Sailing Era choice (D106) 0569 One labelled strike area accepts Space, pointer release or gamepad confirm while playing. Give it focus only during the returned performance.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0569 Sketch = 792x506 | Port > Music [rank · experience | buff · until] / [song · rank · port · price · family | instrument · relaxed · group] / [falling chart → strike line] [score · grade]
+data 0569 Native trigger = No verified direct command number. Use the entry and events shown here.
+data 0569 Music / buff = ReadMusic() | MusicView · Rank, Experience, Songs, Buff, Strength, Until
+data 0569 Learn song = LearnSong(request, song) | string?
+data 0569 Start song = StartSong(request, song, instrument, relaxed) | MusicResult · Refusal, Performance
+data 0569 Finish song = FinishSong(request, performance, hits) | MusicResult
+data 0569 Invite musician = InviteMusician(request, guest, song) | string?
+data 0569 Accept song = AcceptSong(request, leader, instrument, relaxed) | string?
+data 0569 Leave ensemble = LeaveEnsemble(request) | string?
+data 0569 Tip musician = TipMusician(request, performance, musician, ducats) | string?
+data 0569 Share display = ShareDisplay(request, inventory) | string?
+data 0569 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0569 Push = SongInvited | leader · song
+data 0569 Push = PerformanceChanged | PerformanceView · Id, Captain, Scene, Song, Family, Start, Seconds, Chart, Score, Grade
+data 0569 Push = DisplayChanged | DisplayView · Captain, Scene, Code, Kind, Paused
+data 0569 Row = SongView · Code, Title, Rank, Seconds, Port, Price, Kind, Families, Learned
+data 0569 Gap = The rhythm chart and ensemble are original D115 behavior. SongView gives Families but InventoryStackView does not identify instrument family. No invite list for reconnect.
+data 0569 Player robot = Learn > invite second captain > accept with instrument > play relaxed > finish > inspect score and buff > depart > verify buff persists while Start is unavailable.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page00468.cs | JP Function00468D20 title 34000
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page00469.cs | Papaya Function004692C0 title 34000
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part17/00B5/Page00B58.cs | JP Function00B58DF0 CPhonographItemWindow
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part17/00B4/Page00B4C.cs | Papaya Function00B4CD50 CPhonographItemWindow
+ref [5] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 421
+ref [6] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part02/004E/Page004E0.cs | JP Function004E0ED0 rectangle before setup 30406
+ref [7] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part02/004D/Page004D9.cs | Papaya Function004D9B80 rectangle before setup 30406
 test MusicView_should_send_hit_times_when_song_ends
 test MusicView_should_fade_port_music_when_a_performance_is_heard
 test MusicView_should_restore_port_music_when_the_performance_ends
 test MusicView_should_show_the_buff_when_captain_is_at_sea
+test PerformancePanel_should_keep_the_buff_visible_when_a_captain_leaves_port
+open 0569 Which controls belong to the original phonograph alone? Ensemble timing follows Sailing Era D115. Use the D106 layout and bindings where unverified.

@@ -1,0 +1,90 @@
+title Company colony board and map
+status processing
+depends client.session.join, server.company.colony-information
+identity 01122 client.ui.colony
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 8901 then 212 to the window opener. [1] [2]
+fact Both versions look up message 8919. [3] [4]
+fact Both versions pass 8902 then 115 to the window opener. [5] [6]
+fact Both colony constructors use 1, 16, 42, 42, 0, 17002, 96, 0, 0. [7] [8]
+fact Both map variants retain 16, 42 and 42 with mode 2 and 17000. [9] [10]
+fact Both versions pass 8907 then 209 to the title helper. [11] [12]
+fact Both versions look up message 8916. [13] [14]
+fact The command table lists 252 Develop, 253 Enter Town, 254 Visit, 255 Colony Management, 445 Company Colony Information. [15]
+fact The 8901 path prepares resource 30259 with a 292 by 134 rectangle in both clients. [16] [17]
+fact The 8902 path prepares resource 30260 with a 312 by 262 rectangle in both clients. [18] [19]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0553 Keep street 21–22 and frontage 41–42 clear. Highlight invalid footprints without committing. Preview the final group for up to three moves or swaps and show the returned fees. One send for the whole group. Construction offers separate Price and WithMaterials, permit, decorations and explicit warning acceptance.
+rule Sailing Era choice (D106) 0553 Show Cycle, NextCycle, Population, Capacity, Gauges, Plots, Waiting, Missing and Affordable. Confirm founding at the selected site and require two distinct abandonment confirmations. Keep Materials, Goods and NextGoods separate. Claims and active services drive daily counters, Justine, arsenal, wares, donations, recruits and workshops.
+rule Sailing Era choice (D106) 0553 Group registrations by place but keep colony identity. Distinguish a member's controls from a visitor's. Reload on ColonyChanged. Close controls if Details disappears or access is revoked. Use the existing trade, travel, crew and recipe pages at verified local counters.
+rule Sailing Era choice (D106) 0553 The full grid uses a 16 pixel pitch at native zoom with a one pixel separator. Pan to both build strips in a clipped view. Cells 1–20 and 23–42 in rows 1–40 are the buildable bands. Respect the returned footprint restrictions inside them.
+rule Sailing Era choice (D106) 0553 A ticket opens through UseItem on the selected stack. Stay on the board until the server confirms travel. A local visit uses the selected colony instance even where place names coincide.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0553 Sketch = 960x610 | Company > Colony [site · company · public · cycle] / [42 by 42 pan/zoom map | plan · materials · fee · limits · reasons] / [Build · Move · Rotate · Decorate · Fund · Remove]
+data 0553 Sailing Era routes by native menu ID = 252 plans and BuildColony | 253 entry by local context | 254 VisitColony | 255 ReadColony management | 445 ReadColony information only
+data 0553 Board / Colony / refresh = ReadColony(identity) | ColonyWindow? · Company, Region, Details
+data 0553 Board / Registered colonies = ReadRegisteredColonies() | ColonyEntry[] · Id, Company, Place, Region, Member, Open
+data 0553 Board / Colony sites = ReadColonySites() | ColonyLocation[] · Code, Name, Region, East, South
+data 0553 Board / Found colony = FoundColony(requestId, confirm) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0553 Board / Abandon colony = AbandonColony(requestId, confirm, destroy) | SocialResult
+data 0553 Board / Register colony = RegisterColony(requestId, member) | SocialResult
+data 0553 Board / Unregister colony = UnregisterColony(requestId, identity) | SocialResult
+data 0553 Board / Open colony = OpenColony(requestId, open) | SocialResult
+data 0553 Board / Visit colony = VisitColony(requestId, identity) | SocialResult
+data 0553 Plots / Colony decorations = ReadColonyDecorations() | ColonyAccessory[] · Number, Price, Population
+data 0553 Plots / Colony plans = ReadColonyPlans() | ColonyPlan[] · Number, Name, Rank, Size, Places, Materials, First, Total, PerCycle, Population, Limit, Capacity, Agriculture, Industry, Technology, Culture
+data 0553 Plots / Remove colony plot = RemoveColonyPlot(requestId, plot) | SocialResult
+data 0553 Plots / Move colony plots = MoveColonyPlots(requestId, moves) | SocialResult
+data 0553 Plots / Build colony = BuildColony(requestId, number, column, row, facing, buy, permit, acceptWarning, decorations) | SocialResult
+data 0553 Plots / Fund colony = FundColony(requestId, plot, bundles) | SocialResult
+data 0553 Plots / Deposit colony materials = DepositColonyMaterials(requestId, stack, units) | SocialResult
+data 0553 Plots / Decorate colony = DecorateColony(requestId, plot, number, replace) | SocialResult
+data 0553 Services / Colony services = ReadColonyServices() | ColonyCounters? · Menu, Archives, Recipes, Active
+data 0553 Services / Greet justine = GreetJustine(requestId) | SocialResult
+data 0553 Services / Visit colony bank = VisitColonyBank(requestId) | SocialResult
+data 0553 Services / Repair colony ship = RepairColonyShip(requestId) | SocialResult
+data 0553 Services / Use colony facility = UseColonyFacility(requestId, number) | SocialResult
+data 0553 Services / Colony arsenal = ReadColonyArsenal() | Dictionary<string, int>
+data 0553 Services / Buy colony part = BuyColonyPart(requestId, code) | SocialResult
+data 0553 Services / Supply colony = SupplyColony(requestId, lot) | SocialResult
+data 0553 Services / Recruit colonists = RecruitColonists(requestId, stack) | SocialResult
+data 0553 Services / Colony wares = ReadColonyWares() | GuestWare[] · Guest, Code, Price, Quantity
+data 0553 Services / Buy colony ware = BuyColonyWare(requestId, code) | SocialResult
+data 0553 Services / Recipe list (0568) = ReadRecipes(RecipeQuery{Code, Source, Skill, Search, Research, Offset, StationSessionId, ProductCode}) | RecipeView[] · Code, Name, RecipeId, Version, CostDucats, Skills, Ingredients, Products, Sources, Reasons, Conflicts, Gates, Editions, IsDesigned, Design, DesignTemplate, VigorPerCraft, Chances
+data 0553 Push = ColonyChanged | ColonyChange · Town, Cycle, Status, Finished, Guests
+data 0553 Row = ColonyData · PortCode, Place, Member, Open, Revision, Cycle, NextCycle, Population, Capacity, NextCapacity, Slots, Status, Purchases, Levels, Gauges, Plots, Choices, Goods, NextGoods, Guests, Services, Materials, Claims, Justine, MetJustine
+data 0553 Row = ColonyChoice · Plan, Price, WithMaterials, Reasons
+data 0553 Row = ColonyGauge · Kind, Points, Pending, Residents
+data 0553 Row = ColonyBuilding · Id, Status, Number, Name, Rank, Column, Row, Size, Facing, Builder, Used, Waiting, Missing, Cycles, Affordable, MoveFee, RemoveFee, Decorations
+data 0553 Row = ColonyRequirement · Name, Reasons
+data 0553 Row = ColonyClaims · Tools, Supply, Facilities
+data 0553 Use item (live) = UseItem(UseItemCommand{RequestId, InventoryItemId}) | ItemUseResult · Refusal, Vigor, Ready
+data 0553 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0553 Gap = FoundColony takes confirmation only and resolves the site from position. MoveColonyPlots has no expected Revision. Reread on conflict. No site may be chosen remotely by sending a map ID.
+data 0553 Player robot = With two captains found > place beside the street > reject overlap > preview swap > commit > fund > inspect next cycle > register and visit > close access > verify guest cannot change plots.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00462.cs | JP Function00462890 opener 8901
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00462.cs | Papaya Function00462D10 opener 8901
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/0076/Page00767.cs | JP Function00767750 message 8919
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/0076/Page00763.cs | Papaya Function007633D0 message 8919
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00462.cs | JP Function00462A90 opener 8902
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00462.cs | Papaya Function00462F10 opener 8902
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/0075/Page0075D.cs | JP Function0075D950 colony
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0075/Page00759.cs | Papaya Function00759400 colony
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0075/Page00758.cs | JP Function00758E20 gridmap
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0075/Page00754.cs | Papaya Function007547D0 gridmap
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0075/Page0075A.cs | JP Function0075AD00 title 8907
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0075/Page00756.cs | Papaya Function00756700 title 8907
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/0089/Page0089E.cs | JP Function0089EFE0 message 8916
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0089/Page00897.cs | Papaya Function00897910 message 8916
+ref [15] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 252,253,254,255,445
+ref [16] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/0076/Page00767.cs | JP Function00767630 rectangle before setup 30259
+ref [17] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/0076/Page00763.cs | Papaya Function007632B0 rectangle before setup 30259
+ref [18] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007D/Page007DA.cs | JP Function007DA280 rectangle before setup 30260
+ref [19] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007D/Page007D1.cs | Papaya Function007D1F40 rectangle before setup 30260
+test ColonyPanel_should_block_the_street_when_previewing_a_plot
+test ColonyPanel_should_close_editing_when_access_is_revoked
+test ColonyPanel_should_send_one_group_when_two_plots_swap
+open 0553 Which native brush operations permit multi-plot edits and what does each rejected placement highlight? Use the D106 layout and bindings where unverified.

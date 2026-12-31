@@ -1,0 +1,218 @@
+title Menus, company, journeys and event counters
+status processing
+depends client.session.join, client.ui.game-menus
+identity 01112 client.ui.menu-routes
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 6401 then 82 to the title helper. [1] [2]
+fact Both versions pass 5904 then 12 to the title helper. [3] [4]
+fact Both versions pass 7301 then 17 to the window opener. [5] [6]
+fact Both versions pass 7501 then 93 to the window opener. [7] [8]
+fact Both versions pass 9301 then 250 to the window opener. [9] [10]
+fact Both versions pass 9100 then 242 to the window opener. [11] [12]
+fact Both versions pass 45201 then 341 to the window opener. [13] [14]
+fact Both versions pass 38303 then 406 to the window opener. [15] [16]
+fact Both versions pass 6387 then 273 to the window opener. [17] [18]
+fact The command table lists 1 Fleet, 2 Character, 3 Ship/Fleet, 4 Journal, 5 Community, 6 System. [19]
+fact The land menu groups Character, Ship/Fleet, Journal and Community. The fast panels use F10 and F11. [20]
+fact M42201–43 cover the current era, a transition and associated events. [21]
+fact The 6401 path prepares resource 30211 with a computed base plus 36 by 282 rectangle in both clients. [22] [23]
+fact The 5904 path prepares resource 30244 with a 484 by 375 rectangle in both clients. [24] [25]
+fact The 7301 path prepares resource 30084 with a 664 by 398 rectangle in JP and 664 by 396 in Papaya. [26] [27]
+fact The 7501 path prepares resource 30065 with a 604 by computed rectangle in both clients. [28] [29]
+fact The 9301 path prepares resource 30305 with a 780 by 392 rectangle in both clients. [30] [31]
+fact The 9100 path prepares resource 30282 with a 680 by 382 rectangle in JP and 744 by 382 in Papaya. [32] [33]
+fact The 45201 path prepares resource 30363 with a 616 by 390 rectangle in both clients. [34] [35]
+fact The 38303 path prepares resource 30427 with a 604 by 416 rectangle in JP and 644 by 416 in Papaya. [36] [37]
+fact The 6387 path prepares resource 30293 with a 417 by 257 rectangle in JP and 481 by 257 in Papaya. [38] [39]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0350 Use matching press and release. Second click, outside or Escape closes without action. F1–F8 route to the documented pages unless another mode owns the key. F10 slots, F11 skills, F12 items. Context help uses ReadActivityGuide by locale and key. Keep offline preview labelled and isolated. Hide unpublished help and quest routes.
+rule Sailing Era choice (D106) 0350 Journal > Events [host · type · until · score | progress · reward]. Keep profit, crafts and marks distinct. Restore Pending quiz by question ID with one option group. Fish delivery selects an owned lot and stage. Office detail shows time, candidates, allies, side lock, clans and results. Open 0563 for live operations. Show scheduled escort and land commissions only where D117 permits gameplay without quest content.
+rule Sailing Era choice (D106) 0350 Journal > History [branch · target · time | vote · standing · result]. Use battle and settlement IDs for corresponding reports. Separate historical trade, cultural contributions, commerce license, Royal Fleet, clock ballot and elector funding. Show tie rule and closing time before confirmation. Keep historical item groups read-only.
+rule Sailing Era choice (D106) 0350 Journal > Contests [host · starts · ends · phase | rank · exchange · claim]. Separate fishing, debate and race eligibility. For debate show own cards only, lock submitted slots per round. Offer emergency return only on ReturnAvailable. Album entry opens 4290. Practice uses mock opt-in and refreshes same-ID battle rosters.
+rule Sailing Era choice (D106) 0350 Port > Travel [destination · carrier · price · gate | ticket · due · leave]. Show only scheduled liners, local trains, railway effects and canals. Separate base registration, course quote and offline booking with logout warning. Retain manual disembarkation. Open 0565 for event benefits.
+rule Sailing Era choice (D106) 0350 Community > Company [role · applications · notices | house · store · deliveries · dispatch]. Show missing authority, withdrawals, quotas and dated results. Confirm founding, moving, leaving or dissolving separately. Consignment review shows lot, category, condition, price and fee. Quote again after a stock change. Link stalls to 0556.
+rule Sailing Era choice (D106) 0350 Character > Aides [name · original · fee · post | hire · outfit · teach · dispatch]. Explain permanent discard and replacement, log consumption, daily report and return. Pets shows species, care and trigger restrictions. Open 4780 for raising. Fleet > Relief shows contact, distance, anchor, bundle and letters before redemption.
+rule Sailing Era choice (D106) 0350 F1 to F8 open C captain, X skills, I equipment, O inventory, V ship, B parts, N cargo and M charts. Outside text input use E for history and S for search while on land. Under way S lowers sails. Use the Community button for search at sea. Use Ctrl+Z for slots and Ctrl+Q for skills. Reserve the quest binding under D117. Route buttons to task panels and return focus to their opener.
+rule Sailing Era choice (D106) 0350 Use SetChatStatus in 0320 to opt into practice. Only an IsMock sighting can offer mock reinforcement. On another BattleStarted for that ID replace the roster without replaying entry effects.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0350 Sketch = 864x540 | Top right [Fleet · Character · Ship/Fleet · Journal · Community · System] / [one menu | page · place · active period] / [rows | details · requirement · action] [Back]
+data 0350 Sailing Era routes by native menu ID = 1 Fleet 0562 | 2 Captain 0330 | 3 Ship 0380 | 4 Journal 0360 and 0530 | 5 Community 0555, 0556 and 0562 | 6 local settings and session actions
+data 0350 Help / Context help = ReadActivityGuide(context, locale, nativeId) | ActivityHelp? · Label, Text, MenuCommandId
+data 0350 Help / Open service / retry lookup (0554) = ReadCommandWindow(requestId) | CommandWindow · Port, Scene, Receipt, Actions, Pending
+data 0350 Events / Play quiz = PlayQuiz(request, instance, action, subject, question, answer) | QuizResult · Refusal, Question, Correct
+data 0350 Events / Event marks = ReadEventMarks() | MarkView[] · Id, Kind, Host, Until, Score, Enrolled, Today, LastDay, Acknowledged, Profit, GreatSuccesses, Subject, Pending, MasterEnded, Attempts
+data 0350 Events / Enroll fish delivery = EnrollFishDelivery(request, instance) | string?
+data 0350 Events / Deliver event fish = DeliverEventFish(request, instance, lot, stage) | SocialResult? · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0350 Events / Item awards = ReadItemAwards(nativeGroupId) | BoxAwardView[] · Snapshot, RowId, NativeGroupId, Name, Description, Region, ContainerType, From, Through, HistoricalSale, PriceAmount, Currency, SetName, Items, Extras, Count, Weight
+data 0350 Events / List event offices = ListEventOffices() | OfficeNotice[] · Event, Phase, Target, Candidates, Clans, Waters, Windows, Cutoff, Side, Score, Invested, Registered, BenefitsEnd, Competition, Closes, WinningClan, ClanNames, Claimed
+data 0350 Events / Engage feud = EngageFeud(occurrence, target) | EngageResult
+data 0350 Events / Event office = ReadEventOffice(occurrence) | OfficeNotice?
+data 0350 Events / Event office order = EventOfficeOrder(requestId, occurrence, action, selection) | OfficeAnswer · Refusal, Result, SecondsLeft
+data 0350 Practice / Start mock battle = StartMockBattle(opponent) | EngageResult · Outcome, Battle
+data 0350 Practice / Reinforce mock battle = ReinforceMockBattle(battleId, onInitiatingSide) | EngageResult
+data 0350 Album / Album = ReadAlbumJournal() | AlbumJournalView[] · AlbumId, Name, Version, Status, Prize, Destination, ReporterId, PortId, Earnable, UnavailableReasons, Slots
+data 0350 Album / Prize = PreviewAlbumPrizes(reporter) | AlbumPrizeView[] · Album, Name, Version, Description, Item, Quantity
+data 0350 Album / Claim = ClaimAlbumPrize(requestId, album, reporter, version) | SocialResult
+data 0350 Commissions / Escort commission = ReadEscortCommission() | EscortCommissionView? · Profile, Accepted, Reported
+data 0350 Commissions / Accept escort commission = AcceptEscortCommission(requestId, profile) | SocialResult
+data 0350 Commissions / Report escort victory = ReportEscortVictory(requestId, profile, battle) | SocialResult
+data 0350 Commissions / Land commission = ReadLandCommission() | LandCommissionView? · Profile, Accepted, Merit
+data 0350 Commissions / Accept land commission = AcceptLandCommission(requestId, profile) | SocialResult
+data 0350 History / Historical trade = ReadHistoricalTrade() | HistoricalTradeView[] · Profile, Culture, Category, Accepted, Reported
+data 0350 History / Accept historical trade = AcceptHistoricalTrade(requestId, profile) | SocialResult
+data 0350 History / Report historical trade = ReportHistoricalTrade(requestId, profile, settlement) | SocialResult
+data 0350 History / Cultural investments = ReadCulturalInvestments() | CulturalInvestmentView[] · Event, Culture, CityIds, Opens, Closes, Enrolled, SelectedCity, Ducats, Tier
+data 0350 History / Join cultural investment = JoinCulturalInvestment(requestId, window) | SocialResult
+data 0350 History / Imperial ballot = ReadImperialBallot() | ImperialBallotView? · Id, TiePolicy, UnitPrice, Closes, Candidates, Electors, Winner, TermEnds, Office
+data 0350 History / Fund candidate = FundCandidate(requestId, election, candidate, elector, pieces) | SocialResult
+data 0350 History / Historical result = ReadHistoricalResult(occurrence) | HistoricalResultView? · Event, Recorded, Branch, Winner, Draw, Merit, Effects
+data 0350 History / Clock ballot = ReadClockBallot() | ClockAnswerView? · CycleId, ClosesAtUtc, Stance
+data 0350 History / Answer clock ballot = AnswerClockBallot(requestId, cycleId, stance) | PortResult · Refusal
+data 0350 Licences / Commerce licenses = ReadCommerceLicenses() | CommerceLicenseView[] · License, Event, Nation, Merit, NationalMerit, Available, Active
+data 0350 Licences / Issue commerce license = IssueCommerceLicense(requestId) | SocialResult
+data 0350 Licences / Exchange commerce merit = ExchangeCommerceMerit(requestId, license) | SocialResult
+data 0350 Royal Fleet / Royal fleet = ReadRoyalFleet() | RoyalFleetView? · Id, NationId, Division
+data 0350 Royal Fleet / Royal fleet order = RoyalFleetOrder(requestId, action, division) | SocialResult
+data 0350 Fishing contest / Fishing tournament = ReadFishingTournament(tournament) | TournamentView? · Tournament, Host, Phase, OpensUtc, ClosesUtc, ExchangeClosesUtc, Standings, Points, PrizeDucats, Claimed, Refusal, FishingStartsUtc, ChumUntilUtc, ExchangeCosts, RequiredValue
+data 0350 Fishing contest / Join fishing tournament = JoinFishingTournament(requestId, tournament) | TournamentView?
+data 0350 Fishing contest / Use tournament chum = UseTournamentChum(requestId, tournament) | TournamentView?
+data 0350 Fishing contest / Exchange fishing points = ExchangeFishingPoints(requestId, tournament, itemCode) | TournamentView?
+data 0350 Fishing contest / Claim fishing prize = ClaimFishingPrize(requestId, tournament) | TournamentView?
+data 0350 Academy and debate / Academy standing = ReadAcademyStanding(tournament) | TournamentView?
+data 0350 Academy and debate / Join academy tournament = JoinAcademyTournament(requestId, tournament) | TournamentView?
+data 0350 Academy and debate / Claim academy prize = ClaimAcademyPrize(requestId, tournament) | TournamentView?
+data 0350 Academy and debate / Debate = ReadDebate() | DebateView? · Match, First, Second, Tournament, Ready, ExpiresAtUtc, OwnCards, Committed, Rounds, Finished, Winner
+data 0350 Academy and debate / Submit deck = SubmitDeck(requestId, partner, discoveries, tournament) | DebateResponse · Refusal, Board
+data 0350 Academy and debate / Play debate = PlayDebate(requestId, match, partner, round, slots) | DebateResponse
+data 0350 Race / Use race return = UseRaceReturn(requestId, race) | SocialResult
+data 0350 Race / Race = ReadRace(race) | ShipRaceView? · Race, Origin, Destination, OpensUtc, ClosesUtc, Phase, Registered, StartedUtc, Results, Refusal, ReturnAvailable
+data 0350 Race / Register race = RegisterRace(requestId, race) | ShipRaceView?
+data 0350 Rail / Rail investments = ReadRailInvestments() | RailInvestmentView[] · Company, Name, Total, Payments, Schedule
+data 0350 Rail / Invest in railway = InvestInRailway(requestId, company, amount) | PortResult
+data 0350 Rail / Trains = ReadTrains() | RailwayTicket[] · Company, Origin, Destination, Name, Fare, Capacity, TimedRestriction
+data 0350 Rail / Take train = TakeTrain(requestId, destination, fare) | PortResult
+data 0350 Rail / Railway companies = ReadRailwayCompanies() | RailwayCompanyView[] · CompanyId, Name, Effects
+data 0350 Passage / Register base = RegisterBase(requestId, portId) | PortResult
+data 0350 Passage / Offline passage = ReadOfflinePassage(destination) | OfflineTicket? · Destination, Permit, Fare, Minutes, ArrivalUtc, UsesBase
+data 0350 Passage / Logout and book passage = LogoutAndBookPassage(requestId, OfflineTicket{Destination, Permit, Fare, Minutes, ArrivalUtc, UsesBase}) | PortResult
+data 0350 Course / Quote navigation = QuoteNavigation(destinationPortId) | NavigationView? · DestinationPortId, Permits, Due, BeginnerWaiver
+data 0350 Course / Depart on course = DepartOnCourse(requestId, destinationPortId, permits) | PortResult
+data 0350 Course / Cancel navigation = CancelNavigation(requestId) | PortResult
+data 0350 Canals / Canals = ReadCanals() | CanalBoard · Refusal, Offers, Crossing, ArrivedPort
+data 0350 Canals / Board canal = BoardCanal(requestId, routeId, fareDucats) | CanalBoard
+data 0350 Canals / Leave canal = LeaveCanal(requestId) | CanalBoard
+data 0350 Liners / Liners = ReadLiners() | LinerBoard · Refusal, Offers, Ticket, Aboard, ArrivedPort
+data 0350 Liners / Board liner = BoardLiner(requestId, liner, departureUtc) | LinerBoard
+data 0350 Liners / Leave liner = LeaveLiner(requestId) | LinerBoard
+data 0350 Pets / Pet abilities = ReadPetAbilities() | SupportView[] · Name, Trigger, Result, Conditions, Source, Eligible, ExcludesSeaMelee, AllowsDungeons, ScalesWithIntimacy, ChancePercent, CooldownSeconds
+data 0350 Pets / Pet catalog = ReadPetCatalog() | PetSpeciesView[] · Species, Name, Client, Korean, Rank, Certificate, DeedItem, Color, Meals, Abilities
+data 0350 Pets / Pet requirements = ReadPetRequirements(nativeId) | PetCareView? · Name, RequiredRank, Feed
+data 0350 Farm / Farm products = ReadFarmProducts(nativeId) | FarmProductView[] · Island, Facility, Name
+data 0350 Company / Company house = ReadCompanyHouse(requestId) | CompanyHouseView · Shop, House
+data 0350 Company / Deliver company goods = DeliverCompanyGoods(requestId, cargoLotId) | SocialResult
+data 0350 Company / Company standings = ReadCompanyStandings(requestId) | CompanyStanding[] · CompanyId, Points, Place, SubmissionsRemaining
+data 0350 Company / Found company = FoundCompany(requestId, name) | SocialResult
+data 0350 Company / Move company = MoveCompany(requestId) | SocialResult
+data 0350 Company / Leave company = LeaveCompany(requestId) | SocialResult
+data 0350 Company / Dissolve company = DissolveCompany(requestId) | SocialResult
+data 0350 Company / Apply to company = ApplyToCompany(requestId, name) | SocialResult
+data 0350 Company / Approve application = ApproveApplication(requestId, applicationId) | SocialResult
+data 0350 Company / Company = ReadCompany() | CompanyStatus · Company, Role, Applications, AdmissionNotices
+data 0350 Dispatch / Register dispatch = RegisterDispatch(requestId) | SocialResult
+data 0350 Dispatch / Dispatch aide = DispatchAide(requestId, mission, aide) | SocialResult
+data 0350 Dispatch / Aide production = ReadAideProduction(mission) | AideRecipeView[] · Book, Code, Name, Skills
+data 0350 Dispatch / Collect aide = CollectAide(requestId, mission) | SocialResult
+data 0350 Dispatch / Dispatch = ReadDispatch(mission) | DispatchView? · Region, Days, RegionalPoints, RecipesAvailable, RegionName
+data 0350 Consignment / Consign cargo = ConsignCargo(requestId, cargo, price) | SocialResult
+data 0350 Consignment / Consignments = ReadConsignments() | ConsignmentOffer[] · Lot, Good, Units, Price, Category, Durability, Charges, Attack, Defense, AttributeLevel
+data 0350 Consignment / Quote consignment = QuoteConsignment(lot, units) | ConsignmentQuote? · Lot, Version, Units, Price, Fee
+data 0350 Consignment / Buy consignment = BuyConsignment(requestId, ConsignmentQuote{Lot, Version, Units, Price, Fee}) | SocialResult
+data 0350 Consignment / Cancel consignment = CancelConsignment(requestId, lot) | SocialResult
+data 0350 Bazaar / Open bazaar = OpenBazaar(requestId, aide, cargo, price) | SocialResult
+data 0350 Bazaar / Close bazaar = CloseBazaar(requestId, stall) | SocialResult
+data 0350 Company store / Company store = ReadCompanyStore() | CompanyStoreView[] · Id, Deposit, Withdraw, Slots, Contents
+data 0350 Company store / Move company stack = MoveCompanyStack(requestId, storeId, stackId, cargo, withdraw) | SocialResult
+data 0350 Relief / Rescue = ReadRescue() | RescueView? · Person, Name, East, South, Range, Anchor, Choices
+data 0350 Relief / Rescue benefits = ReadRescueBenefits(passage) | RescueBalance · Letters, Offers
+data 0350 Relief / Redeem letters = RedeemLetters(requestId, passage, benefit) | SocialResult
+data 0350 Relief / Anchor for rescue = AnchorForRescue(requestId, person) | SocialResult
+data 0350 Relief / Relieve ship = RelieveShip(requestId, encounter, remedy) | ReliefResult · Refusal, Letters, Distress
+data 0350 Aides / Hire list = ReadAideOffers() | AideOffer[] · PersonId, Name, FeeDucats
+data 0350 Aides / Hire aide = HireAide(requestId, person) | SocialResult
+data 0350 Aides / Aide options = ReadAideOptions(contract) | AideOptionsView? · OriginalName, Outfit, TaughtSkill, EffectiveSkills, Choices, Posts
+data 0350 Aides / Change aide post = ChangeAidePost(requestId, contract, post) | SocialResult
+data 0350 Aides / Equip aide = EquipAide(requestId, contract, item) | SocialResult
+data 0350 Aides / Discard aide gear = DiscardAideGear(requestId, contract, slot) | SocialResult
+data 0350 Aides / Rename aide = RenameAide(requestId, contract, name) | SocialResult
+data 0350 Aides / Teach aide = TeachAide(requestId, contract, log, skill) | SocialResult
+data 0350 Refresh / History (0566) = ReadWorldJournal() | EraJournal · Century, Period, Transition, Events, Outcomes
+data 0350 Refresh / Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0350 Push = NoticeReceived | captain · channel · PlayerNotice · Code, Name, Value, Sides, East, South, Hour, Minute
+data 0350 Push = WorldEventChanged | WorldEventView · Id, Code, Region, Phase, OpensAtUtc, ClosesAtUtc, PeriodId, CancellationReason
+data 0350 Row = QuizPrompt · Id, Subject, Master, Number, Prompt, Options
+data 0350 Row = OfficeWindow · Preparation, Starts, Ends
+data 0350 Row = LinerOffer · Liner, From, To, DepartureUtc, ArrivalUtc, Fare, Name, CompanyPoints, ManualLanding
+data 0350 Row = CanalOffer · Route, From, To, ArrivalUtc, FareDucats
+data 0350 Row = ElectorView · Id, Name, Candidate
+data 0350 Set chat status (0320) = SetChatStatus(away, mockBattle, world) | No return payload. Refresh status when supplied.
+data 0350 Push = BattleSighted | BattleSighting · BattleId, FleetId, Centre, RadiusMetres, Fleet, Players, IsMock
+data 0350 Push = BattleStarted | BattleView · BattleId, FleetId, SeaCode, Centre, RadiusMetres, Ships, IsMock
+data 0350 Gap = No universal menu tree or generic action invocation. CompanyStatus lacks founding cost and forfeiture preview. Do not expose unreleased labels or create quest fixtures as live offers.
+data 0350 Player robot = Open by pointer > Escape > reopen via keyboard > verify same focus > restore a pending quiz > board and leave a liner > attempt a locked store withdrawal > inspect refusal > return to same row.
+data 0350 Existing test = GameMenus_should_open_the_skill_screen_when_x_or_f2_is_used
+data 0350 Existing test = GameMenus_should_list_six_guild_master_choices_when_the_official_guild_page_is_cited
+data 0350 Existing test = GameMenus_should_leave_a_window_class_unknown_when_no_opened_source_describes_it
+data 0350 Existing test = GameMenus_should_keep_five_requests_on_the_quest_mediator_when_the_guild_page_is_read
+data 0350 Existing test = GameMenus_should_open_skills_from_the_character_menu_when_the_land_screen_list_is_cited
+data 0350 Existing test = GameMenus_should_leave_a_window_class_reach_unknown_when_no_opened_source_names_its_parent
+data 0350 Existing test = GameMenus_should_open_rare_trade_goods_from_the_market_keeper_when_the_wiki_page_is_cited
+data 0350 Existing test = GameMenus_should_open_company_shared_storage_from_the_company_office_when_the_company_page_is_cited
+data 0350 Existing test = GameMenus_should_open_the_sea_chart_when_m_is_used
+data 0350 Existing test = GameMenus_should_offer_employ_sailor_at_the_tavern_and_the_departure_point_when_the_bar_page_is_cited
+data 0350 Existing test = GameMenus_should_open_map_investigations_from_the_journal_when_the_world_atlas_page_is_cited
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045E.cs | JP Function0045E430 title 6401
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045E.cs | Papaya Function0045E880 title 6401
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00456.cs | JP Function00456BB0 title 5904
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | Papaya Function00457080 title 5904
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | JP Function00457C00 opener 7301
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | Papaya Function004580D0 opener 7301
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00453.cs | JP Function00453BE0 opener 7501
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00453.cs | Papaya Function00453F90 opener 7501
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00466.cs | JP Function00466400 opener 9301
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00466.cs | Papaya Function004669A0 opener 9301
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00464.cs | JP Function00464800 opener 9100
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00464.cs | Papaya Function00464DB0 opener 9100
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | JP Function0046ACB0 opener 45201
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046B.cs | Papaya Function0046B160 opener 45201
+ref [15] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046E.cs | JP Function0046E5D0 opener 38303
+ref [16] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046E.cs | Papaya Function0046EA30 opener 38303
+ref [17] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00465.cs | JP Function004650E0 opener 6387
+ref [18] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00465.cs | Papaya Function00465680 opener 6387
+ref [19] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 1,2,3,4,5,6
+ref [20] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | commands 2 to 5 and named fast skills
+ref [21] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 1899
+ref [22] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008B/Page008BE.cs | JP Function008BE8D0 rectangle before setup 30211
+ref [23] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008B/Page008B7.cs | Papaya Function008B73C0 rectangle before setup 30211
+ref [24] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/0076/Page0076F.cs | JP Function0076FC60 rectangle before setup 30244
+ref [25] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/0076/Page0076B.cs | Papaya Function0076B830 rectangle before setup 30244
+ref [26] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006D/Page006D4.cs | JP Function006D4450 rectangle before setup 30084
+ref [27] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006D/Page006D0.cs | Papaya Function006D0480 rectangle before setup 30084
+ref [28] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0081/Page0081D.cs | JP Function0081D550 rectangle before setup 30065
+ref [29] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/0081/Page00813.cs | Papaya Function00813380 rectangle before setup 30065
+ref [30] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008A/Page008AC.cs | JP Function008ACA90 rectangle before setup 30305
+ref [31] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008A/Page008A5.cs | Papaya Function008A5430 rectangle before setup 30305
+ref [32] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0083/Page0083D.cs | JP Function0083DFF0 rectangle before setup 30282
+ref [33] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0083/Page00834.cs | Papaya Function008346D0 rectangle before setup 30282
+ref [34] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part02/004E/Page004EE.cs | JP Function004EE7E0 rectangle before setup 30363
+ref [35] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part02/004E/Page004E7.cs | Papaya Function004E7710 rectangle before setup 30363
+ref [36] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/004C/Page004C5.cs | JP Function004C5C20 rectangle before setup 30427
+ref [37] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/004B/Page004BE.cs | Papaya Function004BEB40 rectangle before setup 30427
+ref [38] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0087/Page00878.cs | JP Function00878EC0 rectangle before setup 30293
+ref [39] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0087/Page00870.cs | Papaya Function008706D0 rectangle before setup 30293
+test MenuRoutes_should_restore_the_selected_page_when_a_counter_closes
+test MenuRoutes_should_restore_the_pending_question_when_rejoining
+test MenuRoutes_should_require_logout_review_when_booking_offline
+open 0350 Which contextual buttons share the six menu roots in each mode? The native command list does not prove placement or permissions. Use the D106 layout and bindings where unverified.

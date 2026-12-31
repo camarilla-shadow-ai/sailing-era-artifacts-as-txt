@@ -1,0 +1,53 @@
+title Skill tray and ship cards
+status processing
+depends client.session.join, client.combat.encounter-view
+identity 01138 client.ui.battle-cards
+fact Both skill grids move the pressed face two pixels on each axis. [1] [2]
+fact Both clients handle numbered active icons separately from the learned grid. [3] [4]
+fact Both sea rails use book resources 0x20012 and 0x20015, arrow 0x20018 and placement arguments 4 and 32 through 160 by 32. [5] [6]
+fact The command table lists 16 Skills. [7]
+fact The selected combat ship has four pointers at its name and a blue hull and crew card. [8]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0970 Fit the learned grid under menus without moving guns. Fold toward the edge. Reverse the book, keep active slots visible and pulse them together. Dim only the running learned icon. Preserve normal text tiles and show rank, cost and remaining seconds on focus.
+rule Sailing Era choice (D106) 0970 Select by BattleShipView.Id. Show name, side, IsAdmiral, Move.Durability and Crew against their maximums. Keep own vigor and ammunition separate. Clamp card and tooltip away from radar at short heights. No target means no target card.
+rule Sailing Era choice (D106) 0970 Anchor the book below the top menu. On short screens put the target card beside the tray and keep the guns and radar clear. Hovering a tile reveals details without triggering a command.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0970 Sketch = 248x336 | Top right [menu] / [book | six columns · five rows] / [three active faces + seconds] / [target name · hull · crew] [radar]
+data 0970 Sailing Era routes by native menu ID = 16 toggles navigation to the skill sheet. The card uses battle pushes and shares the 0960 hit areas.
+data 0970 Push = BattleStarted | BattleView · BattleId, FleetId, SeaCode, Centre, RadiusMetres, Ships, IsMock
+data 0970 Push = BattleMoved | BattleMovement · BattleId, Step, ServerTime, Ships, Shots, Melees
+data 0970 Push = BattleEnded | BattleResult · BattleId, Outcome, Step, Ships
+data 0970 Row = BattleShipView · Id, CaptainId, Name, Hull, OnInitiatingSide, IsAdmiral, MaximumDurability, MaximumCrew, Move
+data 0970 Row = BattleShipMove · Id, Position, Speed, SailSetting, Durability, Crew, Munitions, State, Batteries, Captain, Motion, Melee, TornRigging, DamagedRudder, Armour, Ballistics
+data 0970 Row = BattleCaptainView · Level, Vigor, MaximumVigor, Skills, UsedSkillSlots, AideSkills, ShipSkills, Melee, MeleeOrder
+data 0970 Row = BattleSkillView · Code, Name, Rank, Cost, RemainingSeconds, CanChange
+data 0970 Gap = No separate worn-versus-original hull maximum or public enemy vigor entitlement. Do not infer hidden captain data from a missing Captain.
+data 0970 Player robot = Open a full tray > focus last tile > select target > collapse > verify active timers and gun positions > remove target > inspect fallback and short viewport.
+data 0970 Existing test = BattleHud_should_slide_and_reverse_the_book_button_when_the_skill_panel_toggles
+data 0970 Existing test = BattleHud_should_fit_the_animated_buttons_and_preserve_gun_coordinates_when_packing_the_panel
+data 0970 Existing test = BattleHud_should_animate_the_rail_when_the_panel_is_folded
+data 0970 Existing test = BattleHud_should_draw_the_extracted_skill_grid_when_the_menu_resources_are_loaded
+data 0970 Existing test = BattleHud_should_keep_active_icons_clickable_when_the_side_menu_is_folded
+data 0970 Existing test = BattleHud_should_show_rank_cost_and_blocked_reason_when_a_dim_skill_is_pointed_at
+data 0970 Existing test = BattleHud_should_use_the_skill_ids_from_the_extracted_index_when_building_the_menu_texture
+data 0970 Existing test = BattleHud_should_keep_skill_details_clear_of_the_opening_banner_when_hovering_the_first_row
+data 0970 Existing test = BattleHud_should_offer_ballistics_and_show_remaining_time_when_the_captain_has_learned_it
+data 0970 Existing test = BattleHud_should_frame_the_selected_name_with_four_inward_pointers_when_preview_art_is_loaded
+data 0970 Existing test = BattleHud_should_use_the_full_blue_title_strip_when_an_escort_has_a_long_name
+data 0970 Existing test = BattleHud_should_keep_the_blue_target_card_above_the_radar_when_an_enemy_is_selected
+data 0970 Existing test = BattleHud_should_draw_blue_command_and_target_panels_when_preview_art_is_loaded
+data 0970 Existing test = BattleHud_should_show_live_hull_crew_and_vigor_when_own_ship_takes_damage
+data 0970 Existing test = BattleHud_should_switch_the_target_card_when_an_escort_is_selected
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00C0/Page00C0E.cs | JP Function00C0E9A0 grid
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00C0/Page00C01.cs | Papaya Function00C01F30 grid
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00C1/Page00C1F.cs | JP Function00C1FCE0 active
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00C1/Page00C12.cs | Papaya Function00C12FE0 active
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00C0/Page00C0E.cs | JP Function00C0E0B0 rail
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00C0/Page00C01.cs | Papaya Function00C01640 rail
+ref [7] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 16
+ref [8] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | named battle
+test BattleCards_should_clear_target_details_when_the_selected_member_leaves
+open 0970 Which original compact layout moves the target card when the learned tray covers its normal position? Use the D106 layout and bindings where unverified.

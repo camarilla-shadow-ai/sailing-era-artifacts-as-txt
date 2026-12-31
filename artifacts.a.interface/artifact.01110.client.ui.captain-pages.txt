@@ -1,0 +1,109 @@
+title Captain, skills, aides and field actions
+status processing
+depends client.session.join, client.ui.game-menus
+identity 01110 client.ui.captain-pages
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 6002 then 14 to the title helper. [1] [2]
+fact Both versions pass 6004 then 16 to the title helper. [3] [4]
+fact Both versions pass 6010 then 84 to the title helper. [5] [6]
+fact Both versions pass 35001 then 269 to the title helper. [7] [8]
+fact Both versions pass 6204 then 19 to the title helper. [9] [10]
+fact Both clients have a CAstSkillSlotWindow path. [11] [12] [13]
+fact Aide trust uses different pre-conversion words, JP 0x103 and Papaya 0x104. [14] [15] [16]
+fact The command table lists 15 Character Information, 16 Skills, 19 Aide Information, 20 Change Aide Duties, 22 Aide Ship Info. [17]
+fact Character information uses C or F1 and skills X or F2. [18]
+fact The 6004 path prepares resource 30176 with a 776 by 406 rectangle in JP and 798 by 406 in Papaya. [19] [20]
+fact The 6010 path prepares resource 30173 with a 648 by 394 rectangle in JP and computed by 412 in Papaya. [21] [22]
+fact The 35001 path prepares resource 30416 with a 744 by 386 rectangle in both clients. [23] [24]
+fact The 6204 route passes resource 30198 with extent arguments 568 by 396 in JP and 592 by 416 in Papaya. [25] [26]
+fact Both openers pass 6002 followed by 14. [27] [28]
+fact The 6002 path prepares resource 30161 with a 724 by 420 rectangle in both clients. [29] [30]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0330 Bind to current session captain, including docked login per D3. Use EarnedTitles and SelectedTitleId, clear with null. Show NameColor, Epithet, NationalRelations and SailingStage beside SailedKilometres. Distinguish RealRank, ShownRank, RankCap, Proficiency and Contributions. Keep potential selection separate.
+rule Sailing Era choice (D106) 0330 Aides lists Assignment, Post, Trust, BonusDays and progress, unknown traits as ?. Open vessel with daily fee. Confirm release penalty, idle dismissal or training item and trait. Correspondence picks an eligible contact. Techniques shows Weapon, GaugeCost and known Targets before saving basis and additions.
+rule Sailing Era choice (D106) 0330 Finds lists DiscoveryId, CardInventoryItemId and Reported with recipient. Open local observations by RouteId. Land only on returned sites, select Search, Collection or Procurement and show NextAtUtc. At sea separate salvage, collection and water actions from fishing.
+rule Sailing Era choice (D106) 0330 Fishing uses Period, Depth and Nearby reach and stock. Show bait, automatic, played, moving net and fixed pot. Show EarliestUtc, Difficulty and local input feedback while keeping the ticket private. Leave any missing timing pattern unavailable. Submit only request, ticket and hits. Keep the rest of the screen usable while pending. Stop or restore via ReadFishing. Link LotId to Cargo.
+rule Sailing Era choice (D106) 0330 Keep the aide post editor under 0350 and show a fresh court rank only when the local court service supplies it.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0330 Sketch = 890x552 | Character > Captain C/F1 [portrait | nation · profession · title · levels · vigor · money] / [Skills X/F2 · Aides · Techniques · Finds · Fishing] / [selection | effect · cost · reason] [Use]
+data 0330 Sailing Era routes by native menu ID = 15 ReadCharacter | 16 Skills > UseSkill | 19 ReadAides | 20 ChangeAidePost in 0350 | 22 ReadAideVessel
+data 0330 Aides / Train aide = TrainAide(request, inventory, aide, post) | string?
+data 0330 Aides / Aides = ReadAides() | AideView[] · Id, Name, Slot, Assignment, AdventureLevel, TradeLevel, BattleLevel, Trust, Post, AdventureExperience, TradeExperience, BattleExperience, BonusDays, Traits
+data 0330 Aides / Aide vessel = ReadAideVessel() | AideVesselView? · ContractId, ShipId, DailyFeeDucats
+data 0330 Aides / Appoint aide captain = AppointAideCaptain(requestId, contract, ship) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0330 Aides / Dismiss aide = DismissAide(requestId, contract) | SocialResult
+data 0330 Aides / Send correspondence = SendCorrespondence(requestId, aideId, targetNpcId) | LetterResult · Refusal, Succeeded, SecondsLeft
+data 0330 Captain / Equip title = EquipTitle(EquipTitleCommand{RequestId, TitleId}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
+data 0330 Captain / Captain / refresh = ReadCharacter() | CharacterView · CaptainId, Name, AdventureLevel, TradeLevel, BattleLevel, Vigor, MaximumVigor, UsedInventoryPlaces, InventoryCapacity, SkillPlaces, Skills, Effects, Stats, Slots, Epithet, SkillCatalogLinks, CaptainSkillIds, NationalRelations, NameColor, SailedKilometres, SailingStage, SailingStageName, SelectedTitleId, EarnedTitles, LevelSkillPlaces, AideSkillPlaces, SkillGrants, NotePlaces, UsedSkillPlaces, AdventureExperience, TradeExperience, BattleExperience, Ducats, Nation, Profession, HomePort, DockedPort
+data 0330 Captain / Potential stones = ReadPotentialStones() | PotentialStoneView[] · StoneId, Name, Selected
+data 0330 Captain / Select potential = SelectPotential(SelectPotentialCommand{RequestId, StoneId}) | PossessionResult
+data 0330 Skills / Use learned skill = UseSkill(UseSkillCommand{RequestId, SkillCode}) | PossessionResult
+data 0330 Techniques / Current technique = ReadCustomMove() | CustomMoveView? · Id, Basis, Additions, Name
+data 0330 Techniques / Save custom move = SaveCustomMove(requestId, basis, additions, name) | string?
+data 0330 Techniques / Combat techniques = ReadCombatTechniques() | CombatTechniqueView[] · Id, Name, Weapon, GaugeCost, Targets
+data 0330 Finds / Discoveries = ReadDiscoveries() | DiscoveryView[] · DiscoveryId, Name, FirstExperience, CardExperience, CardInventoryItemId, Reported, Recipient, ReportReputation
+data 0330 Finds / Observations = ReadObservations() | ObservationView[] · RouteId, Name, Method
+data 0330 Finds / Observe sky = ObserveSky(requestId, routeId, substituteInventoryItemId) | ObservationResult · Refusal, Vigor
+data 0330 Fishing / Fishing spot = ReadFishingSpot() | FishingSpotResult · Refusal, SeaAreaId, Remaining, Period, Depth, Nearby
+data 0330 Fishing / Begin sea fishing = BeginSeaFishing(SeaFishingCommand{RequestId, Method, BaitId}) | FishingResult · Refusal, ActionId, Automatic, StoppedFor, Name, LotId, StoredUnits, LineBroke, Released, MapPieceId, Vigor, Pending, CompletesAtUtc, Token, Difficulty, EarliestUtc, Method
+data 0330 Fishing / Report fishing = ReportFishing(requestId, ticket, hits) | FishingResult
+data 0330 Fishing / Start fishing = StartFishing(FishingCommand{RequestId, BaitId}) | FishingResult
+data 0330 Fishing / Fishing = ReadFishing(actionId) | FishingResult
+data 0330 Fishing / Stop fishing = StopFishing(requestId, actionId) | FishingResult
+data 0330 Shore / Landings = ReadLandings() | LandingView[] · Id, Name
+data 0330 Shore / Recover flotsam = RecoverFlotsam(requestId) | HarvestAnswer · Refusal, Name, Units, Message, NextAtUtc
+data 0330 Shore / Land = Land(requestId, fieldId) | PortResult · Refusal
+data 0330 Shore / Gather on land = GatherOnLand(requestId, method) | HarvestAnswer
+data 0330 Shore / Return to ship = ReturnToShip(requestId) | PortResult
+data 0330 Collection / Sea collection = ReadSeaCollection() | string[]
+data 0330 Collection / Collect at sea = CollectAtSea(requestId) | HarvestAnswer
+data 0330 Collection / Procure water at sea = ProcureWaterAtSea(requestId) | HarvestAnswer
+data 0330 Carried supplies / Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0330 Carried supplies / Active ship / refresh (0380) = ReadShip() | ShipView · CargoLots, FreeCargoSpace
+data 0330 Push = SessionChanged | SessionSnapshot · SessionId, RecipientPlayerId, Players, Order
+data 0330 Push = BattleStarted | BattleView · BattleId, FleetId, SeaCode, Centre, RadiusMetres, Ships, IsMock
+data 0330 Row = SessionMember · PlayerId, Name, CaptainId, ActiveShipId, Outfit
+data 0330 Row = SkillView · Code, Name, Career, RealRank, ShownRank, IsFavoured, NotePlace, ProficiencyBonusPercent, StoredRealRank, RankCap, JobCap, Proficiency, RequiredProficiency, IsExpert, ExpertBonusRanks, IsRefined, RefinementBonusRanks, RefinementEffectActive, Contributions
+data 0330 Row = TraitView · Post, Points, Grade
+data 0330 Row = FishingSpotView · Id, EastChartUnits, SouthChartUnits, Reach, WithinReach, Remaining
+data 0330 Change aide post (0350) = ChangeAidePost(requestId, contract, post) | SocialResult
+data 0330 Court (0540) = ReadCourt() | CourtView? · Palace, Official, Refusal, Services, CurrentRank, Monarch, Audience, RequiredValue
+data 0330 Gap = CharacterView lacks permits, court rank, bounty and Honor. FishingResult lacks target pattern and attempts remaining. HarvestAnswer has no separate pet award. Keep these unknown pending a read.
+data 0330 Player robot = Press C > change title > X > use skill > inspect cost or refusal > inspect unknown aide trait > start fishing > reconnect while pending > finish > compare one lot > land > gather > return.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/0089/Page00896.cs | JP Function00896CB0 title 6002
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0088/Page0088F.cs | Papaya Function0088F6F0 title 6002
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045D200 title 6004
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Papaya Function0045D650 title 6004
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045D100 title 6010
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Papaya Function0045D550 title 6010
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page00467.cs | JP Function00467200 title 35001
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00467.cs | Papaya Function004677A0 title 35001
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045D6C0 title 6204
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Papaya Function0045DB10 title 6204
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0049/Page00497.cs | JP Function00497230 Both
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0049/Page00496.cs | Papaya Function00496C40 Both
+ref [13] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 145
+ref [14] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part17/00B4/Page00B4B.cs | JP Function00B4B840 Aide
+ref [15] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part17/00B3/Page00B3F.cs | Papaya Function00B3F7D0 Aide
+ref [16] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 454
+ref [17] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 15,16,19,20,22
+ref [18] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | command 15 and 16
+ref [19] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0092/Page00926.cs | JP Function00926E80 rectangle before setup 30176
+ref [20] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part12/0091/Page0091F.cs | Papaya Function0091FF10 rectangle before setup 30176
+ref [21] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0088/Page0088E.cs | JP Function0088E3D0 rectangle before setup 30173
+ref [22] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0088/Page00886.cs | Papaya Function008862A0 rectangle before setup 30173
+ref [23] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0049/Page00496.cs | JP Function00496FB0 rectangle before setup 30416
+ref [24] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0049/Page00496.cs | Papaya Function004969C0 rectangle before setup 30416
+ref [25] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008E/Page008E4.cs | JP Function008E47A0 setup 30198
+ref [26] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008D/Page008DD.cs | Papaya Function008DD8E0 setup 30198
+ref [27] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045C.cs | JP Function0045CD90 opener 6002
+ref [28] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Papaya Function0045D1E0 opener 6002
+ref [29] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0089/Page00894.cs | JP Function00894C20 rectangle before setup 30161
+ref [30] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0088/Page0088D.cs | Papaya Function0088D660 rectangle before setup 30161
+test CaptainPages_should_hide_unknown_traits_when_an_aide_is_selected
+test CaptainPages_should_resume_one_cast_when_fishing_is_pending
+test CaptainPages_should_keep_the_title_when_selection_fails
+open 0330 Which original page links captain rank to the aide and fishing drawers, and which field actions have direct hotkeys? Use the D106 layout and bindings where unverified.

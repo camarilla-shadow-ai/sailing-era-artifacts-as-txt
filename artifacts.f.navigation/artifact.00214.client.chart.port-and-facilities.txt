@@ -1,11 +1,149 @@
 title Port and facilities
-status undone
+status processing
 depends client.session.join, shared.world.port-position
 identity 00214 client.chart.port-and-facilities
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
 fact Seville's market marker is (73,73) in town-map coordinates. [1]
+fact Both versions pass 6205 then 18 to the title helper. [2] [3]
+fact Both versions pass 7203 then 55 to the window opener. [4] [5]
+fact Both versions pass 7204 then 56 to the window opener. [6] [7]
+fact Both versions pass 36000 then 396 to the window opener. [8] [9]
+fact Both versions pass 38300 then 405 to the window opener. [10] [11]
+fact Both versions pass 42001 then 281 to the title helper. [12] [13]
+fact Both research trade guards compare against 100. [14] [15] [16]
+fact Both clients have a CSelectCaravanGiveWindow selection step. [17] [18] [19]
+fact The JP expedition send path writes 24 bytes including two more words than the 16-byte Papaya path. [20] [21] [22]
+fact The command table lists 138 Enter Town, 221 Town Map, 113 Order, 114 Treat Sailors, 116 Employ Sailor, 117 Dismiss Sailor, 201 Search Shipwreck. [23]
+fact A course is distinct from ordering a meal and a drink together. The tavern also treats sailors. [24]
+fact Dismissal messages 7204, 7211 and 7215–16 include crew safety checks. [25]
+fact The 6205 path prepares resource 30159 with a 712 by 374 rectangle in both clients. [26] [27]
+fact The 7203 path prepares resource 30022 with a 600 by computed rectangle in both clients. [28] [29]
+fact The 7204 path prepares resource 30023 with a computed base plus 208 by 226 rectangle in both clients. [30] [31]
+fact The 36000 path prepares resource 30419 with a 766 by 378 rectangle in both clients. [32] [33]
+fact The 38300 path prepares resource 30426 with a 516 by 263 rectangle in both clients. [34] [35]
 rule Plot port names on the sea chart in chart coordinates. In a town switch to its minimap coordinate frame and list the selected marker's available services. Clip panning and invert the viewport transform when hit-testing after zoom. Keep unresolved markers unselectable.
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0370 Use a persistent right drawer for the following counters so back returns to the same marker. Invert pan and zoom, clip map hits, switch world coordinates to town MinimapX/Y, then scene East/North. No target for unresolved markers. Show ReadDockBribe before Dock. Keep the dock on DisguiseTooLow.
+rule Sailing Era choice (D106) 0370 EnterFacility uses the door Choice separately from the facility Target. Walk via East, North and run. Apply TownMoved and DuelChanged. Show duel permissions, partner, invitation and response. Follow visible leader until a manual turn. Carriage and paired gates show destination and return, including Florence.
+rule Sailing Era choice (D106) 0370 Tavern [dish · serving · cost · vigor | meal · course · crew · host]. Show CanOrderCourse, FullUntilUtc and DrunkUntilUtc. Keep personal meals, five-serving courses and treating sailors separate. Confirm dismissal within active surplus, except Sagres. Host opens drink, gift, tale and stay. Reveal only the returned national value.
+rule Sailing Era choice (D106) 0370 Travel [coach · caravan · expedition | leader · camels · rank · route · departure]. Show Yuntaishan, Xi’an and Turkey North Coast as offered. Confirm hire, upgrade or feed/reset from current counters. Review lost camels and rewards before donation. Keep contributions, Kimberley finds and tarot separate.
+rule Sailing Era choice (D106) 0370 Research [navigation · specimen · sky · land · sea · barge]. Show the ancient navigation good and units before submission. Present active survey objectives, permit and published contact path, Rhodes and lighthouse wait, Ibn report, weekly barge and return. Report only a selected discovery at the right NPC.
+rule Sailing Era choice (D106) 0370 Wrecks [variant · fragments/required · sea · raised % | fortune · tow · board · chests]. Keep NativeId and MapId. Pin only assembled coordinates. Show three seas and bonus on a reading. Allow release. On Ghost open land combat first. Only search after victory. Return to the same wreck on defeat.
+rule Sailing Era choice (D106) 0370 Caravan expedition, wreck, tavern and survey each keep their own selected ID. Change of marker closes price and target reviews. Only the current site can enable travel.
 data Evidence 1 = markers.tsv / city_id=1 marker_id=10, map_x and map_y, block_offset=12
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0370 Sketch = 944x576 | Charts > [Sea / Town] [search · centre · zoom] / [map · selected marker | facilities · occupants · gates] / [Approach · Enter town · Enter door · Talk]
+data 0370 Sailing Era routes by native menu ID = 138 EnterTown | 221 local map | 113 ReadTavernMenu then OrderTavernMeal | 114 TreatSailors | 116 RecruitCrew via 0390 | 117 DismissSailor | 201 FindShipwrecks
+data 0370 Town / Walk in town = WalkInTown(requestId, east, north, run) | TownPosition · Refusal, CaptainId, Scene, East, North
+data 0370 Town / Town duel = TownDuel(requestId, action, partner, invitation) | DuelView · Refusal, Invitation, Challenger, Guest, ExpiresAt, ChallengerHealth, GuestHealth, Winner, Outcome
+data 0370 Town / Enter town = EnterTown(EnterTownCommand{RequestId}) | PortResult
+data 0370 Town / Selected door = EnterFacility(EnterFacilityCommand{RequestId, EntranceId}) | FacilityResult · Refusal, PortId, SceneId, FacilityId, ReturnEntranceId, East, North, MenuCommandIds
+data 0370 Town / Town roster (0540) = ReadTownRoster() | TownResidentView[] · NpcId, Code, Name, Type, Appearance, City, Place, MinimapX, MinimapY, Refusal, Services, DialogueSet
+data 0370 Town / Approach (0420) = Dock(DockCommand{RequestId, PortCode}) | PortResult
+data 0370 Town / Leave facility (2750) = LeaveFacility(LeaveFacilityCommand{RequestId}) | FacilityResult
+data 0370 Town / Talk to npc (0540) = TalkToNpc(requestId, target, command, useBodyLanguage) | TalkView · Refusal, Line, Services, Set, Speaker, Captain, City, Title, Detail
+data 0370 Travel / Walk overland = WalkOverland(requestId, entrance) | string?
+data 0370 Travel / Ride carriage = RideCarriage(requestId) | PortResult
+data 0370 Travel / Follow fleet leader = FollowFleetLeader(requestId) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0370 Travel / Approach fee = ReadDockBribe(portCode) | long?
+data 0370 Tavern / Tavern condition = ReadTavernCondition() | TavernCondition? · FullUntilUtc, DrunkUntilUtc, CanOrderCourse, PriceFactor
+data 0370 Tavern / Order course = OrderCourse(requestId, TavernCourse{Drink, Appetizer, First, Second, Dessert, Quote}) | TavernMealResult · Refusal, PaidDucats, VigorRestored, Vigor, SecondsLeft, RequiredValue, MissingDucats
+data 0370 Tavern / Treat sailors = TreatSailors(requestId, drink, quote) | TavernCrewResult · Refusal, PaidDucats, Fatigue, Loyalty
+data 0370 Tavern / Corsair advice = ReadCorsairAdvice() | string?
+data 0370 Tavern / Ask corsair advice = AskCorsairAdvice(requestId, kind) | PortResult · Refusal
+data 0370 Tavern / Visit tavern host = VisitTavernHost(requestId, action, target, drink, quote) | HostView · Refusal, Name, Rapport, Vigor, Gift
+data 0370 Tavern / Tavern standing = ReadTavernStanding() | TavernStandingView? · Nation, Hostility
+data 0370 Tavern / Tavern menu = ReadTavernMenu() | TavernServingView[] · Code, Name, ServingType, PriceDucats, VigorRestored, QualifiesForPairBonus
+data 0370 Tavern / Dismiss sailor = DismissSailor(requestId, patron, quantity) | PortResult
+data 0370 Tavern / Order tavern meal = OrderTavernMeal(TavernMealCommand{RequestId, FoodCode, DrinkCode, QuotedPriceDucats}) | TavernMealResult
+data 0370 Caravan / Use caravan item = UseCaravanItem(requestId, stack) | CaravanAnswer · Refusal, Receipt
+data 0370 Caravan / Caravan expedition = ReadCaravanExpedition() | CaravanJournal? · Id, AideId, Policy, ReturnsUtc, Reports
+data 0370 Caravan / Dispatch caravan expedition = DispatchCaravanExpedition(requestId, aideId, policy) | CaravanAnswer
+data 0370 Caravan / End caravan expedition = EndCaravanExpedition(requestId, expedition, cancel) | CaravanAnswer
+data 0370 Caravan / Depart caravan = DepartCaravan(requestId, route) | CaravanAnswer
+data 0370 Caravan / Upgrade caravan = UpgradeCaravan(requestId, material, units, timber, emergency) | CaravanAnswer
+data 0370 Caravan / Caravan = ReadCaravan() | CaravanView? · Formation, Hire, Leaders, Current, Leader, Camels, Rank, Contribution, Intimacy, Gauge, Abilities, AttemptsToday, Routes, NextDeparture, EmergencyUses
+data 0370 Caravan / Ride xian coach = RideXianCoach(requestId, inland) | CaravanAnswer
+data 0370 Caravan / Form caravan = FormCaravan(requestId) | CaravanAnswer
+data 0370 Caravan / Hire caravan leader = HireCaravanLeader(requestId, leader) | CaravanAnswer
+data 0370 Tarot / Tarot = ReadTarot() | TarotView · Reader, Fee, Card, RemainingSeconds, Active, Available
+data 0370 Tarot / Draw tarot = DrawTarot(requestId, reader, face) | PortResult
+data 0370 Contributions / Land contributions = ReadLandContributions() | LandTradeDesk? · Points, Rank, PerCamel, Prizes
+data 0370 Contributions / Donate camels = DonateCamels(requestId, count) | CaravanAnswer
+data 0370 Contributions / Exchange land contributions = ExchangeLandContributions(requestId, code, count) | CaravanAnswer
+data 0370 Gems / Gem appraisals = ReadGemAppraisals() | GemOffer[] · Find, Appraiser, Name, Size, Weight, Ducats, Item
+data 0370 Gems / Dig kimberley = DigKimberley(requestId) | GemAnswer · Refusal, Find, PaidFee
+data 0370 Gems / Appraise gem = AppraiseGem(requestId, find, appraiser) | GemAnswer
+data 0370 Research / Research trade = ReadResearchTrade(topic) | ResearchTrade? · Good, Units
+data 0370 Research / Begin ancient research = BeginAncientResearch(requestId, topic) | string?
+data 0370 Research / Submit specimen = SubmitSpecimen(requestId, topic, inventoryItem) | string?
+data 0370 Research / Use solar barge = UseSolarBarge(requestId, action) | SolarView · Refusal, Parts, Used, Origin, Cycle
+data 0370 Research / Land survey = LandSurvey(requestId, action) | string?
+data 0370 Research / Sky survey = SkySurvey(requestId, action) | string?
+data 0370 Research / Visit rhodes contact = VisitRhodesContact(requestId) | string?
+data 0370 Research / Visit lighthouse contact = VisitLighthouseContact(requestId, contact) | string?
+data 0370 Research / Report to ibn = ReportToIbn(requestId, route) | string?
+data 0370 Research / Wonder wait = ReadWonderWait(route) | int?
+data 0370 Research / Begin sea survey = BeginSeaSurvey(requestId) | SeaSurveyView · Refusal, Sea, RunId, Progress, Maximum, Completed, Entries
+data 0370 Research / Sea survey = ReadSeaSurvey() | SeaSurveyView
+data 0370 Research / Observe sea survey = ObserveSeaSurvey(requestId) | SeaSurveyView
+data 0370 Research / Report discovery = ReportDiscovery(requestId, discoveryId) | DiscoveryResult · Refusal, Reputation
+data 0370 Wrecks / Find shipwrecks = FindShipwrecks(name) | ShipwreckView[] · NativeId, Name, Difficulty, SeaArea, Destination, East, South, Skill, Loot
+data 0370 Wrecks / Wreck maps = ReadWreckMaps() | WreckMapView[] · MapId, NativeId, Fragments, Required, Sea, East, South, RaisedPercent, WreckId, Status, Fortune
+data 0370 Wrecks / Ask wreck fortune = AskWreckFortune(requestId, mapId) | WreckFortuneView · Refusal, Fee, Seas, Bonus, RequiredValue, MissingDucats
+data 0370 Wrecks / Raise wreck = RaiseWreck(RaiseWreckCommand{RequestId, MapId, ToolId}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
+data 0370 Wrecks / Drop tow = DropTow(DropTowCommand{RequestId}) | PossessionResult
+data 0370 Wrecks / Board wreck = BoardWreck(BoardWreckCommand{RequestId, WreckId}) | WreckHoldView · Refusal, ChestCount, Ducats, Kind, DefinitionId, Quantity, Ghost
+data 0370 Wrecks / Strike ghost = StrikeGhost(requestId, wreckId) | LandBattleView · Refusal, BattleId, Outcome, Health, EnemyHealth, Gauge, NextAtUtc, Ducats, Drop, Allies, RevivalDueUtc
+data 0370 Wrecks / Open wreck chest = OpenWreckChest(OpenWreckChestCommand{RequestId, WreckId, ChestIndex}) | WreckHoldView
+data 0370 Wrecks / Restore land fight (0980) = ReadLandBattle() | LandBattleView
+data 0370 Push = TownMoved | TownPosition
+data 0370 Push = DuelChanged | DuelView
+data 0370 Row = WreckLootView · Category, NativeId, Name, RecordedLabels
+data 0370 Discoveries (0330) = ReadDiscoveries() | DiscoveryView[] · DiscoveryId, Name, FirstExperience, CardExperience, CardInventoryItemId, Reported, Recipient, ReportReputation
+data 0370 Gap = ReadTownRoster supplies NPC markers. CommandWindow has no door coordinates or complete map. WreckFortuneView comes from the action or saved reading, no standalone pre-purchase fortune quote.
+data 0370 Player robot = Zoom Seville > hit Market > return > refuse town entry > retry > enter a door > verify service list > inspect tavern expiry > order > inspect vigor > open partial wreck > assemble > board > try a guarded chest.
 ref [1] artifacts.b.npcs/artifact.00017.shared.research.world-npc-catalog.txt | Markers (Research / markers) / city_id=1 marker_id=10, map_x and map_y, block_offset=12
+ref [2] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045C.cs | JP Function0045CA30 title 6205
+ref [3] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045C.cs | Papaya Function0045CE80 title 6205
+ref [4] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function004529B0 opener 7203
+ref [5] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452D60 opener 7203
+ref [6] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function00452A50 opener 7204
+ref [7] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452E00 opener 7204
+ref [8] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046D.cs | JP Function0046DBE0 opener 36000
+ref [9] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046E.cs | Papaya Function0046E090 opener 36000
+ref [10] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046E.cs | JP Function0046E470 opener 38300
+ref [11] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046E.cs | Papaya Function0046E920 opener 38300
+ref [12] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008E/Page008E7.cs | JP Function008E7940 title 42001
+ref [13] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008E/Page008E0.cs | Papaya Function008E0A60 title 42001
+ref [14] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007E/Page007E5.cs | JP Function007E5630 Both
+ref [15] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007D/Page007DD.cs | Papaya Function007DD280 Both
+ref [16] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 280
+ref [17] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/004B/Page004BC.cs | JP Function004BC070 Both
+ref [18] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/004B/Page004B6.cs | Papaya Function004B61F0 Both
+ref [19] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 163
+ref [20] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part17/00B5/Page00B5F.cs | JP Function00B5F900 The
+ref [21] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part17/00B5/Page00B53.cs | Papaya Function00B537D0 The
+ref [22] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 172
+ref [23] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 138,221,113,114,116,117,201
+ref [24] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | named tavern
+ref [25] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 1592
+ref [26] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0091/Page00913.cs | JP Function00913D60 rectangle before setup 30159
+ref [27] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part12/0090/Page0090D.cs | Papaya Function0090D020 rectangle before setup 30159
+ref [28] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007B/Page007B6.cs | JP Function007B6310 rectangle before setup 30022
+ref [29] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007A/Page007AD.cs | Papaya Function007ADAE0 rectangle before setup 30022
+ref [30] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007B/Page007BB.cs | JP Function007BB5F0 rectangle before setup 30023
+ref [31] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007B/Page007B2.cs | Papaya Function007B2DC0 rectangle before setup 30023
+ref [32] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/004B/Page004BA.cs | JP Function004BA1F0 rectangle before setup 30419
+ref [33] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/004B/Page004B4.cs | Papaya Function004B4370 rectangle before setup 30419
+ref [34] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/004C/Page004C4.cs | JP Function004C42E0 rectangle before setup 30426
+ref [35] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/004B/Page004BD.cs | Papaya Function004BD930 rectangle before setup 30426
 test PortAndFacilities_should_select_seville_market_when_zoomed_marker_is_clicked
 test PortAndFacilities_should_show_chart_port_when_switching_back_to_sea
 test PortAndFacilities_should_ignore_hit_when_marker_has_no_destination
+test TownDrawer_should_keep_the_dock_when_disguise_is_refused
+test TownDrawer_should_block_chests_when_a_ghost_is_present
+open 0370 Which facility markers originally open a room directly and which open a service list first? Use the D106 layout and bindings where unverified.

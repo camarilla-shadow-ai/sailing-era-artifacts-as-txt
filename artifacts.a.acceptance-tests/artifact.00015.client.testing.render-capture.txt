@@ -1,11 +1,22 @@
 title Render capture
-status undone
+status processing
 depends client.session.join, client.art.starter-ship, client.art.sea-surface
 identity 00015 client.testing.render-capture
+fact Both display helpers read the range setting at +0x264. This is adjacent camera evidence only. [1] [2]
 rule command.test.visual.sh starts the actual client from the terminal with a fixed viewport, seed, camera and scripted input.
 rule For the first fixture, render a hull on water. Capture the scene before and after a scripted camera turn at fixed simulation ticks.
 rule Save both rendered frames as PNG files and print their paths. Use the normal client renderer. Exit with failure if rendering or capture fails.
 rule Run the fixture headlessly with a graphics context or on a display. Inspect both frames for a visible hull, waterline and changed view before marking the fixture done.
+rule Sailing Era choice (D106) 0550 Run the existing renderer with fixed viewport, seed and ticks. Preserve hull and water between frames to isolate camera movement. Camera script, PNG output paths and failure exit are local test controls. No game connection or reference art.
+rule Sailing Era choice (D106) 0550 This is a Sailing Era inspection fixture. A display range setting in the originals gives no capture command.
+data 0550 Sketch = full viewport | Offline fixture [hull · horizon · waterline] / [first tick image] → [camera turn] → [second tick image]
+data 0550 Native trigger = No verified direct command number. Use the entry and events shown here.
+data 0550 Local = Fixture and capture only. No hub call.
+data 0550 Gap = Local render verification only. No matching original two-frame test harness established.
+data 0550 Player robot = Run scripted capture > open both images > inspect hull, horizon and waterline > compare viewpoint > force a failed frame > verify failure exit and no false pass.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part03/0055/Page00551.cs | JP Function00551BB0 camera
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part03/0054/Page0054B.cs | Papaya Function0054B380 camera
 test RenderCapture_should_save_both_frames_when_script_reaches_capture_ticks
 test RenderCapture_should_change_view_when_script_turns_camera
 test RenderCapture_should_exit_with_failure_when_renderer_cannot_produce_a_frame
+open 0550 No matching UWO two-frame test runner is established. Which native display range settings affect the reference camera? Use the D106 layout and bindings where unverified.

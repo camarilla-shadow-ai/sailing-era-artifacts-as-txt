@@ -1,0 +1,43 @@
+title Private farm island
+status processing
+depends client.session.join, client.art.private-farm-scene
+identity 01144 client.ui.island
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 8001 then 149 to the window opener. [1] [2]
+fact Both versions pass 8002 then 150 to the title helper. [3] [4]
+fact Both versions pass 8004 then 158 to the title helper. [5] [6]
+fact The command table lists 206 Possess / Relocate, 207 Private Farm, 208 Warehouse. [7]
+fact The 8001 path prepares resource 30207 with a 460 by 318 rectangle in both clients. [8] [9]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 3490 Reuse original Sailing Era farm and port scenes. Distinguish the five islands by returned identity and reviewed climate. Plot 18 sites using Number, Type, Development and Complete. Show built and unfinished states for eight facility types. Hide other owners' facilities.
+rule Sailing Era choice (D106) 3490 Make the board accessible directly at the supervisor. Each technician leads to the matching returned source, warehouse to Stock. Never assign generic town occupants to a farm. Clear overlays on leaving.
+rule Sailing Era choice (D106) 3490 Distinguish the eighteen locations from the fourteen simultaneous facilities under 00714.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 3490 Sketch = full viewport | Chart [island] → [landing · supervisor · five technicians · warehouse · exit] / [Farm · Mine · Fishery · Ranch | selected plot]
+data 3490 Sailing Era routes by native menu ID = 206, 207 and 208 route to ownership, supervisor or warehouse in 3500. Local movement has no farm-specific method.
+data 3490 Supervisor / bank (3500) = ReadFarm() | FarmView? · Island, Name, OwnedIsland, Bank, Capital, SailingDays, ToolSlots, Maintenance, AutoStart, AutoEnd, ReturnVoyage, TowAndLogout, Lands, Types, Products, Plots, Tools, Stock, BankSession, Actions
+data 3490 Teachers (3500) = ReadFarmTechnicians() | FarmTeacherView[] · Source, Name, Recipes
+data 3490 Row = FarmPlotView · Id, Number, Type, Development, Complete, Product, Count, Alternatives
+data 3490 Row = FarmTypeView · Id, Land, Name
+data 3490 Gap = FarmView lacks world coordinates, plot world transforms and actor positions. Placement needs original scene bindings from 00713. No farm-specific movement method.
+data 3490 Player robot = Select farm marker > enter > inspect supervisor, five teachers and warehouse > compare empty, developing and finished plots > leave > visit another island > verify no stale plots.
+data 3490 Existing test = PrivateFarmScene_should_show_same_layout_when_any_of_five_islands_loads
+data 3490 Existing test = PrivateFarmScene_should_show_unfinished_model_when_facility_is_under_development
+data 3490 Existing test = PrivateFarmScene_should_show_completed_model_when_server_marks_facility_complete
+data 3490 Existing test = PrivateFarmScene_should_keep_exit_and_supervisor_reachable_when_14_facilities_exist
+data 3490 Existing test = PrivateFarmScene_should_place_marker_at_saint_lucia_chart_position_when_world_map_loads
+data 3490 Existing test = PrivateFarmScene_should_show_subarctic_tint_when_unalaska_loads
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045F.cs | JP Function0045FFA0 opener 8001
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00460.cs | Papaya Function00460350 opener 8001
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/0077/Page00778.cs | JP Function00778C70 title 8002
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/0077/Page00774.cs | Papaya Function007747D0 title 8002
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/0077/Page0077C.cs | JP Function0077CFF0 title 8004
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/0077/Page00778.cs | Papaya Function00778B50 title 8004
+ref [7] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 206,207,208
+ref [8] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0091/Page00910.cs | JP Function009103B0 rectangle before setup 30207
+ref [9] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part12/0090/Page00909.cs | Papaya Function00909670 rectangle before setup 30207
+test FarmScenePanel_should_hide_the_prior_plots_when_island_changes
+open 3490 Which native scene transforms place each island’s supervisor and warehouse independently of the claim dialog? Use the D106 layout and bindings where unverified.

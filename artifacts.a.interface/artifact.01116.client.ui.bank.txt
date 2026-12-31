@@ -1,0 +1,76 @@
+title Bank, insurance, cheques and vault
+status processing
+depends client.session.join, server.bank.transfer-funds, server.bank.insurance-claim
+identity 01116 client.ui.bank
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 7101 then 52 to the window opener. [1] [2]
+fact Both versions pass 7102 then 53 to the window opener. [3] [4]
+fact Both versions pass 7103 then 54 to the window opener. [5] [6]
+fact Both versions pass 7104 then 92 to the window opener. [7] [8]
+fact Both versions pass 7106 then 136 to the window opener. [9] [10]
+fact The command table lists 109 Deposit, 110 Withdraw, 111 Insurance, 112 Vault. [11]
+fact Message 7106 limits the received-item display to fifty. [12]
+fact The 7101 path prepares resource 30020 with a computed base plus 204 by 230 rectangle in both clients. [13] [14]
+fact The 7102 path prepares resource 30021 with a computed base plus 204 by 230 rectangle in both clients. [15] [16]
+fact The 7103 path prepares resource 30034 with a computed base plus 376 by 374 rectangle in both clients. [17] [18]
+fact The 7104 path prepares resource 30064 with a 696 by 410 rectangle in both clients. [19] [20]
+fact The 7106 path prepares resource 30197 with a 664 by 398 rectangle in both clients. [21] [22]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0450 Use one reversible direction control to see both balances. Allow positive whole ducats within returned funds, then refresh ReadBank. No local balance writes. Keep refusals next to the amount.
+rule Sailing Era choice (D106) 0450 Insurance lists Grade, DailyPremiumDucats and ClaimLimitDucats. Distinguish Policy from offers. Claim a known WreckReceiptId separately, showing GradeAtWreck, CoveredLosses and PaidDucats. Keep serial, FaceValueDucats and IssueFeeDucats on issue. Redeem a specified serial.
+rule Sailing Era choice (D106) 0450 Vault opens carried items and verified stored rows. ReadVaultFee on selection. Disable null fee, echo even zero on deposit. Keep a returned InventoryFull row in place. Open numbered AccountShared via 0430 and parcels via 0556.
+rule Sailing Era choice (D106) 0450 No arbitrary serial or receipt search. Disable Return, Redeem or Claim without a verifiable item, serial or receipt. A completed deposit does not constitute a complete list.
+rule Sailing Era choice (D106) 0450 Show two columns of carried and verified stored stacks. At the bank open 0430 for a numbered shared box. Keep box renewal, transfers and vault fees independent.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0450 Sketch = 760x484 | Bank [cash | deposit] / [Transfer · Insurance · Cheques · Vault · Shared] / [from → to · amount | review] / [Confirm] [receipt]
+data 0450 Sailing Era routes by native menu ID = 109 Deposit | 110 Withdraw | 111 ReadInsurance | 112 ReadVaultFee after selection | shared storage via 0430
+data 0450 Balances = ReadBank() | BankView? · Ducats, BankDepositDucats
+data 0450 Deposit = Deposit(BankCommand{RequestId, AmountDucats}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
+data 0450 Withdraw = Withdraw(BankCommand{RequestId, AmountDucats}) | PossessionResult
+data 0450 Insurance = ReadInsurance() | InsuranceOffer[] · Grade, DailyPremiumDucats, ClaimLimitDucats
+data 0450 Buy insurance = BuyInsurance(BuyInsuranceCommand{RequestId, Grade}) | InsurancePurchase · Refusal, Policy, ChargedDucats
+data 0450 Claim insurance = ClaimInsurance(ClaimInsuranceCommand{RequestId, WreckReceiptId}) | InsuranceClaimView · Refusal, WreckReceiptId, GradeAtWreck, ClaimLimitDucats, LostBaseValueDucats, PaidDucats, CoveredLosses
+data 0450 Issue cheque = IssueCheque(IssueChequeCommand{RequestId}) | ChequeView · Refusal, SerialNumber, FaceValueDucats, IssueFeeDucats
+data 0450 Redeem cheque = RedeemCheque(RedeemChequeCommand{RequestId, SerialNumber}) | ChequeView
+data 0450 Select stored service and item = ReadVaultFee(inventoryItemId) | long?
+data 0450 Deposit in vault = DepositInVault(DepositInVaultCommand{RequestId, InventoryItemId, QuotedFeeDucats}) | PossessionResult
+data 0450 Return from vault = ReturnFromVault(VaultCommand{RequestId, InventoryItemId}) | PossessionResult
+data 0450 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0450 Wreck recovery (0980) = ReadPendingWreck() | Guid?
+data 0450 Open box (0430) = ReadPersonalBox(kind, number) | PersonalBoxView? · Capacity, Until, Ducats, Items, Ship, ShipType
+data 0450 Parcels (0556) = ReadParcels(offset) | ParcelView[] · Mail, Sender, Item, Quantity, Until
+data 0450 Row = InsuredLossView · CargoLossId, Kind, DefinitionId, VariantId, Quantity, BaseValueDucats
+data 0450 Row = InventoryStackView · Id, Code, Name, Kind, Description, Quantity, Durability, MaximumDurability, RemainingCharges, ExpiresAtUtc, IsLocked, RecordedEffects, EquipmentIconId, Equipment, HasUseEffect, CanUseInMelee
+data 0450 Renew personal box (0430) = RenewPersonalBox(requestId, kind, number) | PossessionResult
+data 0450 Store / withdraw (0430) = MovePersonalBox(requestId, PersonalBoxOrder{Kind, Number, Withdraw, Stack, Ducats, Ship}) | PossessionResult
+data 0450 Gap = No vault contents or slot query, current policy read, unclaimed wreck list, owned cheque list or issue quote. A pending recovery ID alone does not prove an insurance entitlement.
+data 0450 Player robot = Deposit > reopen > withdraw > request a missing vault fee > confirm disabled > select a valid item > deposit > simulate full bag on return > inspect same stored item > review insurance and issue receipt.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function004520F0 opener 7101
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function004524A0 opener 7101
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function00452190 opener 7102
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452540 opener 7102
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function00452230 opener 7103
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function004525E0 opener 7103
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00453.cs | JP Function004534F0 opener 7104
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00453.cs | Papaya Function004538A0 opener 7104
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | JP Function00455520 opener 7106
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | Papaya Function00455970 opener 7106
+ref [11] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 109,110,111,112
+ref [12] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 3146
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007A/Page007A8.cs | JP Function007A8A10 rectangle before setup 30020
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007A/Page007A0.cs | Papaya Function007A0380 rectangle before setup 30020
+ref [15] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0081/Page00811.cs | JP Function00811C90 rectangle before setup 30021
+ref [16] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/0080/Page00809.cs | Papaya Function00809550 rectangle before setup 30021
+ref [17] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007C/Page007C4.cs | JP Function007C4470 rectangle before setup 30034
+ref [18] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007B/Page007BC.cs | Papaya Function007BC250 rectangle before setup 30034
+ref [19] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/0078/Page0078A.cs | JP Function0078A680 rectangle before setup 30064
+ref [20] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/0078/Page00786.cs | Papaya Function007863A0 rectangle before setup 30064
+ref [21] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0072/Page0072C.cs | JP Function0072C560 rectangle before setup 30197
+ref [22] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0072/Page00728.cs | Papaya Function007281F0 rectangle before setup 30197
+test BankPanel_should_reload_both_balances_when_deposit_succeeds
+test BankPanel_should_disable_storage_when_fee_is_absent
+test BankPanel_should_keep_the_vault_row_when_return_is_refused
+open 0450 Which fields determine the dynamic transfer widths, and where do the original vault and insurance windows open their inventory pickers? Use the D106 layout and bindings where unverified.

@@ -1,11 +1,99 @@
 title Market panel
-status undone
+status processing
 depends client.session.join, client.art.wheat-icon, server.trade.settle-cargo
 identity 00361 client.trade.market-panel
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
 fact The English command table includes Buy and assigns a separate record to the neighboring Sell action. [1]
+fact Both versions pass 6702 then 34 to the window opener. [2] [3]
+fact Both versions contain the setup sequence 30007, 16, 0. [4] [5]
+fact Both versions pass 6703 then 35 to the window opener. [6] [7]
+fact Both versions contain the setup sequence 30008, 16, 0. [8] [9]
+fact Both versions pass 6704 then 71 to the window opener. [10] [11]
+fact Both versions look up message 50800. [12] [13]
+fact Both versions pass 8427 then 402 to the window opener. [14] [15]
+fact Both CSelectTradeGoodsBuyWindow routines reference message 49136. [16] [17] [18]
+fact The command table lists 77 Buy, 78 Sell, 79 Market Rates. [19]
+fact Messages 50800–02 concern purchase order setup. [20]
+fact Message 8427 mentions a five-per-day Eastern Premium Goods limit. Its precise exchange variant remains uncertain. [21]
+fact The 6702 path prepares resource 30007 with a 724 by 384 rectangle in both clients. [22] [23]
+fact The 6703 path prepares resource 30008 with a 723 by 384 rectangle in both clients. [24] [25]
+fact The 6704 path prepares resource 30062 with a 644 by 374 rectangle in both clients. [26] [27]
+fact The 8427 path prepares resource 30424 with a 664 by 338 rectangle in both clients. [28] [29]
+fact The buy prompt pairs 49136 with child 10066 in both clients. A zero creation result bypasses the subsequent show path. [30] [31]
 rule Select buy or sell and an available good. Display the current quote, maximum, quantity, total and labeled icon. Disable confirmation for an expired quote or a count outside the quoted bound. Display a completed trade only on receipt.
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0410 Keep buy and sell on one list to preserve comparisons. Join Goods.Code to CargoLots.Code and sum owned Quantity for sales. Show BuyClosedReason or SellClosedReason, RareHint, RareLevel, ProsperityHint and ProsperitySellRatePercent. Keep optional rates blank. A cultural refusal shows zero and LocalReason with Confirm off.
+rule Sailing Era choice (D106) 0410 Quote on a settled count edit. Drop responses for prior side, count or port. Use MaximumUnits and ExpiresAtUtc. NearbyPrices opens a read-only drawer. Show RemainingAttempts, replace the quote after bargaining or demand use and reread allowances on lender change or order use.
+rule Sailing Era choice (D106) 0410 Settle only the displayed QuoteId and count plus other sale lines. On stale or RevisedQuote refresh the other lines and require a new press. One receipt shows TotalDucats, ProfitDucats, TradeExperienceAwarded and TradeFameAwarded.
+rule Sailing Era choice (D106) 0410 Nanban opens Gifts, Stocks, Cargo and Returns. Keep Xi'an distinct, disclose five visits per UTC day and intervening town outside Yuntaishan. Exchange the same Offered, Receive, Bonus, Repeat and Reference. Company points, shipping and collection stay separate.
+rule Sailing Era choice (D106) 0410 Stock uses RemainingUnits. Personal and city requirements have different units. Use DemandInventoryItemId from ReadInventory when bargaining. The Order picker spends a selected stack. Max uses the current quote only.
+rule Sailing Era choice (D106) 0410 Use the exact Side values Buy and Sell. AdditionalSales contains one SaleQuoteLine per further reviewed sale, with its own QuoteId and Quantity. Never include the leading line twice.
 data Evidence 1 = command.jsonl / English block 4, record 77
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0410 Sketch = 860x540 | Merchant > [Buy / Sell / Nanban / Company] [port · purse · free hold] / [icon · good · stock/owned · rate · unit | count −/+ Max · duty · total · expires] / [Compare · Negotiate · Order · Confirm] [receipt]
+data 0410 Sailing Era routes by native menu ID = 77 and 78 select Quote.Side before Settle | 79 ReadMarket with NearbyPrices from Quote
+data 0410 Company nanban = ReadCompanyNanban() | CompanyTradeView? · Town, Points, Assessment, Liner, Reward, Goods, Tools
+data 0410 Offer company gift = OfferCompanyGift(requestId, good, units) | PortResult · Refusal
+data 0410 Ship company goods = ShipCompanyGoods(requestId, good, units) | PortResult
+data 0410 Collect company trade = CollectCompanyTrade(requestId) | PortResult
+data 0410 Quote nanban = QuoteNanban(NanbanOrder{Offered, Receive, Bonus, Repeat}) | NanbanEstimate? · Reference, Units, Contribution, Cost
+data 0410 Exchange nanban = ExchangeNanban(requestId, NanbanOrder{Offered, Receive, Bonus, Repeat}, reference) | NanbanAnswer · Refusal, Receipt
+data 0410 Nanban = ReadNanban() | NanbanTown? · Town, Status, NextStatus, NextChange, Open, Contribution, Required, Stocks, Gifts, Returns, Cargo
+data 0410 Offer nanban gift = OfferNanbanGift(requestId, good, units) | NanbanAnswer
+data 0410 Order = SpendPurchaseOrder(requestId, inventoryItemId) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0410 Buy / Sell / Rates = ReadMarket(portCode) | MarketView · Refusal, Port, AsOfUtc, Goods, RareHint, ProsperityHint
+data 0410 Count or terms change = Quote(QuoteCommand{RequestId, PortCode, GoodCode, Side, Quantity}) | MarketQuoteView · Refusal, QuoteId, QuoteVersion, UnitPriceDucats, TotalDucats, MaximumUnits, ExpiresAtUtc, MarketRatePercent, DutyPercent, LocalReason, NearbyPrices, RemainingAttempts, HaggleSucceeded, AdjustmentPercent, RetainedRaises, RareLevel, RareRotationId
+data 0410 Bargain = Negotiate(HaggleCommand{RequestId, QuoteId, DemandInventoryItemId}) | MarketQuoteView
+data 0410 Confirm basket = Settle(SettleCommand{RequestId, QuoteId, Quantity, AdditionalSales}) | SettlementView · Refusal, SettlementId, TotalDucats, ProfitDucats, TradeExperienceAwarded, TradeFameAwarded, QualifyingSpecialtyKinds, RetainedRaises, AccountsProficiencyPoints, RevisedQuote
+data 0410 Active ship / refresh (0380) = ReadShip() | ShipView · CargoLots, FreeCargoSpace
+data 0410 Captain / refresh (0330) = ReadCharacter() | CharacterView · Ducats, DockedPort
+data 0410 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0410 Push = PortDeveloped | PortDevelopmentView · Port, DevelopmentPoints
+data 0410 Row = MarketListingView · Code, Name, Category, BuyBaseDucats, SellBaseDucats, RemainingUnits, BuyClosedReason, SellClosedReason, RequiredDevelopmentPoints, PersonalInvestmentGateDucats, IsLocalSpecialty, LocalBuybackDucats, Status, MarketRatePercent, RareLevel, ProsperitySellRatePercent
+data 0410 Row = CargoLotView · LotId, Code, Name, Quantity, AcquisitionCostDucats
+data 0410 Row = NearbyPriceView · PortCode, PortName, MarketRatePercent
+data 0410 Row = NanbanOffer · Good, Name, Available, Points, Required
+data 0410 Row = NanbanCargo · Good, Name, Units
+data 0410 Row = SaleQuoteLine · QuoteId, Quantity
+data 0410 Gap = NanbanTown has no Xi'an remaining trips or last qualifying stop. MarketView lacks lender range change notification and purchase order award detail. Refresh on return and use server refusals.
+data 0410 Player robot = Seville > buy two wheat on the 39 fixture > inspect 78 and duty > expire > refresh > confirm once > reopen hold > try selling one more than owned > sell two valid lines > inspect one receipt.
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.txt | Command (US client / command) / English block 4, record 77
+ref [2] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451580 opener 6702
+ref [3] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | Papaya Function00451930 opener 6702
+ref [4] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0080/Page00805.cs | JP Function008054C0 setup 30007
+ref [5] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007F/Page007FC.cs | Papaya Function007FCB80 setup 30007
+ref [6] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451620 opener 6703
+ref [7] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | Papaya Function004519D0 opener 6703
+ref [8] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0080/Page0080B.cs | JP Function0080B090 setup 30008
+ref [9] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/0080/Page00802.cs | Papaya Function008027C0 setup 30008
+ref [10] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451760 opener 6704
+ref [11] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | Papaya Function00451B10 opener 6704
+ref [12] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0080/Page00805.cs | JP Function00805B60 message 50800
+ref [13] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007F/Page007FD.cs | Papaya Function007FD220 message 50800
+ref [14] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046E.cs | JP Function0046E160 opener 8427
+ref [15] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046E.cs | Papaya Function0046E610 opener 8427
+ref [16] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0080/Page00808.cs | JP Function008088B0 Both
+ref [17] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007F/Page007FF.cs | Papaya Function007FFF70 Both
+ref [18] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 307
+ref [19] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 77,78,79
+ref [20] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 2938
+ref [21] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 3155
+ref [22] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0080/Page00805.cs | JP Function008054C0 rectangle before setup 30007
+ref [23] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007F/Page007FC.cs | Papaya Function007FCB80 rectangle before setup 30007
+ref [24] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0080/Page0080B.cs | JP Function0080B090 rectangle before setup 30008
+ref [25] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/0080/Page00802.cs | Papaya Function008027C0 rectangle before setup 30008
+ref [26] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0073/Page0073E.cs | JP Function0073E560 rectangle before setup 30062
+ref [27] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0073/Page0073A.cs | Papaya Function0073A080 rectangle before setup 30062
+ref [28] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/004A/Page004A3.cs | JP Function004A3560 rectangle before setup 30424
+ref [29] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/004A/Page004A2.cs | Papaya Function004A2FF0 rectangle before setup 30424
+ref [30] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0080/Page00808.cs | JP Function008088B0 paired control path
+ref [31] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007F/Page007FF.cs | Papaya Function007FFF70 paired control path
 test MarketPanel_should_show_78_when_two_wheat_are_quoted_at_39
 test MarketPanel_should_disable_sale_when_quantity_exceeds_owned_units
 test MarketPanel_should_refresh_quote_when_server_reports_stale_version
+test MarketPanel_should_require_another_press_when_a_sale_is_repriced
+test MarketPanel_should_ignore_the_old_total_when_quantity_changes
+open 0410 Does the original buy child 10066 gate one line or the entire order? No native basket shortcut is established. Use the D106 layout and bindings where unverified.

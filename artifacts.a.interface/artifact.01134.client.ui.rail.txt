@@ -1,0 +1,59 @@
+title Station, investment and visitors
+status processing
+depends client.session.join, server.windows.dispatch
+identity 01134 client.ui.rail
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 45201 then 341 to the window opener. [1] [2]
+fact Both versions pass 45202 then 342 to the window opener. [3] [4]
+fact Both versions pass 45218 then 343 to the window opener. [5] [6]
+fact Both versions pass 45204 then 343 to the title helper. [7] [8]
+fact Messages 45204 and 45218 cover investment ranking and additional funding. [9]
+fact The 45201 path prepares resource 30363 with a 616 by 390 rectangle in both clients. [10] [11]
+fact The 45202 path prepares resource 30364 with a 516 by 374 rectangle in JP and computed by 374 in Papaya. [12] [13]
+fact The 45218 path prepares resource 30365 with a 280 by 374 rectangle in both clients. [14] [15]
+fact The 45204 path prepares resource 30365 with a 280 by 374 rectangle in both clients. [16] [17]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0565 Place cancellation and InvestmentCloses beside payments. Show Claim at the bank, Permits at port and Sponsor for certificate, with extra payment separate. Link trains, companies and ordinary investment to 0350. Coach uses Destination.
+rule Sailing Era choice (D106) 0565 Bind visitor to RailDay.Id. Buy selects the definition, Sell or Open the carried stack, Nugget the miner asset. Show only returned offers. Open local festival recipes via 0568. Hide timed offers on day change until refreshed.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0565 Sketch = 804x490 | Station > [Timetable · Day · Investment · Visitor] / [company · event · Southern good · ends | offer · price · remaining] / [Coach · Benefit · Trade]
+data 0565 Native trigger = No verified direct command number. Use the entry and events shown here.
+data 0565 Day / cancellation = ReadRailwayDay() | RailDay? · Id, Event, Day, Cancelled, Active, EffectsStart, Ends, InvestmentCloses, SouthernGood, Visits
+data 0565 Use railway benefit = UseRailwayBenefit(requestId, action) | PortResult · Refusal
+data 0565 Invest with railway request = InvestWithRailwayRequest(requestId, company, amount) | PortResult
+data 0565 Rail coaches = ReadRailCoaches() | RailCoach[] · Destination, Name
+data 0565 Ride rail coach = RideRailCoach(requestId, destination) | PortResult
+data 0565 Rail visitor = ReadRailVisitor() | RailOffer[] · Id, Name, Price, Remaining
+data 0565 Visit rail trader = VisitRailTrader(requestId, day, action, item) | RailSale · Refusal, Item, Paid
+data 0565 Trains (0350) = ReadTrains() | RailwayTicket[] · Company, Origin, Destination, Name, Fare, Capacity, TimedRestriction
+data 0565 Take train (0350) = TakeTrain(requestId, destination, fare) | PortResult
+data 0565 Rail investments (0350) = ReadRailInvestments() | RailInvestmentView[] · Company, Name, Total, Payments, Schedule
+data 0565 Invest in railway (0350) = InvestInRailway(requestId, company, amount) | PortResult
+data 0565 Railway companies (0350) = ReadRailwayCompanies() | RailwayCompanyView[] · CompanyId, Name, Effects
+data 0565 Recipe list (0568) = ReadRecipes(RecipeQuery{Code, Source, Skill, Search, Research, Offset, StationSessionId, ProductCode}) | RecipeView[] · Code, Name, RecipeId, Version, CostDucats, Skills, Ingredients, Products, Sources, Reasons, Conflicts, Gates, Editions, IsDesigned, Design, DesignTemplate, VigorPerCraft, Chances
+data 0565 Row = RailVisitor · Town, Role, Recipe
+data 0565 Gap = RailOffer contains no action list or carried ID. RailDay does not quote every benefit price or remaining entitlement. No synthetic stock after cancellation.
+data 0565 Player robot = Open active day > compare railway rankings > inspect remaining visitor purchases > expire the day before Buy > refresh > select a coach.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | JP Function0046ACB0 opener 45201
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046B.cs | Papaya Function0046B160 opener 45201
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | JP Function0046ADF0 opener 45202
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046B.cs | Papaya Function0046B2A0 opener 45202
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | JP Function0046AF10 opener 45218
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046B.cs | Papaya Function0046B3C0 opener 45218
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part02/004D/Page004DD.cs | JP Function004DDC50 title 45204
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part02/004D/Page004D6.cs | Papaya Function004D68D0 title 45204
+ref [9] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 1990
+ref [10] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part02/004E/Page004EE.cs | JP Function004EE7E0 rectangle before setup 30363
+ref [11] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part02/004E/Page004E7.cs | Papaya Function004E7710 rectangle before setup 30363
+ref [12] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part02/004D/Page004DD.cs | JP Function004DD2A0 rectangle before setup 30364
+ref [13] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part02/004D/Page004D5.cs | Papaya Function004D5ED0 rectangle before setup 30364
+ref [14] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part02/004D/Page004DC.cs | JP Function004DCF60 rectangle before setup 30365
+ref [15] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part02/004D/Page004D5.cs | Papaya Function004D5B90 rectangle before setup 30365
+ref [16] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part02/004D/Page004DC.cs | JP Function004DCF60 rectangle before setup 30365
+ref [17] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part02/004D/Page004D5.cs | Papaya Function004D5B90 rectangle before setup 30365
+test RailPanel_should_invalidate_the_visitor_when_the_day_changes
+test RailPanel_should_show_no_investment_when_the_event_is_cancelled
+open 0565 How do the original benefits and visitor controls change at the funding cutoff? Use the D106 layout and bindings where unverified.

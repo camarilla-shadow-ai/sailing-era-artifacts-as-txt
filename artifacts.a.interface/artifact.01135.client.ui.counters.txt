@@ -1,0 +1,148 @@
+title Special counters and suggestions
+status processing
+depends client.session.join, server.windows.dispatch
+identity 01135 client.ui.counters
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 9001 then 231 to the window opener. [1] [2]
+fact Both versions pass 9801 then 263 to the window opener. [3] [4]
+fact Both versions pass 9301 then 250 to the window opener. [5] [6]
+fact Both versions pass 8806 then 220 to the window opener. [7] [8]
+fact Both versions pass 35001 then 269 to the title helper. [9] [10]
+fact Both versions pass 34529 then 389 to the window opener. [11] [12]
+fact Both versions pass 45315 then 340 to the window opener. [13] [14]
+fact Both versions pass 52001 then 380 to the window opener. [15] [16]
+fact The command table lists 133 Leave Town, 134 Leave Town, 135 Leave Town, 137 Proceed, 348 Proceed. [17]
+fact Museum prompts separate gallery selection, placement, switching, fees and trends. [18]
+fact Message 35002 raises the aide mastery limit by one up to two. [19]
+fact The 9001 path prepares resource 30278 with a 452 by 374 rectangle in JP and 524 by 374 in Papaya. [20] [21]
+fact The 9801 path prepares resource 30299 with a 630 by 400 rectangle in both clients. [22] [23]
+fact The 9301 path prepares resource 30305 with a 780 by 392 rectangle in both clients. [24] [25]
+fact The 8806 path prepares resource 30271 with a 380 by 378 rectangle in both clients. [26] [27]
+fact The 35001 path prepares resource 30416 with a 744 by 386 rectangle in both clients. [28] [29]
+fact The 34529 path prepares resource 30412 with a 680 by 382 rectangle in JP and 744 by 382 in Papaya. [30] [31]
+fact The 45315 path prepares resource 30369 with a 692 by 416 rectangle in both clients. [32] [33]
+fact The 52001 path prepares resource 30402 with a 614 by computed rectangle in both clients. [34] [35]
+fact Both aide mastery selection routines use the expansion prompt 35002. [36] [37]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0566 Open only the relevant counter at a supplier. Keep reasons beside disabled rows. Commerce shows licenses, balances, both standings and emergency company. Donate 1–5 millions or Return zero. Investor rankings are separate. Arena shows Entrance 1, Independent, Fleet, Joint with aide or Special, a 60-second proposal and Discard. Transport opens Rome or Ganador and checks MayReturn. Withdraw pending debate only.
+rule Sailing Era choice (D106) 0566 Journal [period · transition · event · outcome | candidate · elector · office]. Offer historical return, daily permit, Discuss, Recommend and Expertise using the selected record. Keep vote funding under 0350. No quest entry.
+rule Sailing Era choice (D106) 0566 Museum [room · slot · item · fee | loan · trend · contribution]. Room zero uses 901–960, rooms 1–30 use 1–30. Confirm both costs. Recall through 4780. In quarters remove with null, compare Basic and Lean mannequin models, preview lost effects before swapping.
+rule Sailing Era choice (D106) 0566 Advancement [aide · mastery slots · active effect | cost · catalyst · protection]. Select learned topics, confirm permanent expansion with 1510900 and slot two separately. Show daily blessing and union credit loss. Bestow Register, Cancel or Accept only with same-port counterpart.
+rule Sailing Era choice (D106) 0566 Travel [route · cost · stage · time]. 133 Depart, 134 LeaveFacility, 135 Return by UseSpecialTransport, 137 and 348 WalkOverland. Show cleared ruins and circuit standings. Practice offers Start, Next and Cancel on practice objects only. Sagres shows Enroll, Attend, subject and roster, replay, no active special lecture.
+rule Sailing Era choice (D106) 0566 Rewards [earned · balance · expiry | claim]. Route daily, gifts, campaign, coins and guild credits to the relevant counter. Preferences edit dumping and 0–10 orders per category. Filter suggestions by purpose, town, region, hull, hiring port, skill or career and show missing job requirements.
+rule Sailing Era choice (D106) 0566 Rewards opens a fifteen-day campaign sheet and a separate daily sheet. Show the returned stamp and acknowledge completion before closing. Keep the gift and campaign prize recipients distinct.
+rule Sailing Era choice (D106) 0566 ReadEventMarks supplies the ongoing campaign instance. Keep day and acknowledgement distinct. Open ReadAideTopics for the mastery picker and distinguish ordinary merit exchange from the emergency donation counter.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0566 Sketch = 898x554 | Local service > [selected counter · place] / [offer · cost · availability | requirements · effects · deadline] / [Review · Confirm · Back]
+data 0566 Sailing Era routes by native menu ID = 133 Depart | 134 LeaveFacility | 135 Return via UseSpecialTransport | 137 and 348 WalkOverland. Keep the active supplier and its returned destination.
+data 0566 Commerce / Commerce standings = ReadCommerceStandings() | CommerceStandings · Campaign, Opens, Closes, Region, Nations, Towns
+data 0566 Commerce / Commerce order = CommerceOrder(requestId, action, millions) | SocialResult
+data 0566 Commerce / Investor rankings = ReadInvestorRankings() | RailwayStandings · Campaign, Beneficiary, Ends, Lifetime, Emergency
+data 0566 Commerce / Commerce licenses (0350) = ReadCommerceLicenses() | CommerceLicenseView[] · License, Event, Nation, Merit, NationalMerit, Available, Active
+data 0566 Arena / Competition lobby = ReadCompetitionLobby() | CompetitionLobbyView · Entrance, Crowd, Proposed, Mode, Aide, Shared, RomanCoins, Rome, Ganador, MayReturn
+data 0566 Arena / Prepare coliseum = PrepareColiseum(requestId, mission, mode, aide) | SocialResult
+data 0566 Arena / Trade competition coins = TradeCompetitionCoins(requestId, counter, code) | SocialResult
+data 0566 Arena / Coliseum (0980) = ReadColiseum() | ArenaOffer[] · Id, Name, Difficulty, Objectives, Ducats
+data 0566 Arena / Enter coliseum (0980) = EnterColiseum(requestId, missionId) | LandBattleView · Refusal, BattleId, Outcome, Health, EnemyHealth, Gauge, NextAtUtc, Ducats, Drop, Allies, RevivalDueUtc
+data 0566 Ganador / Board ganador transport = BoardGanadorTransport(requestId, returning) | SocialResult
+data 0566 Ganador / Ganador board (3990) = ReadGanadorBoard() | GanadorBoardView · Offers, Coins, Exchange
+data 0566 Debate / Withdraw debate = WithdrawDebate(requestId, match) | SocialResult
+data 0566 History / History = ReadWorldJournal() | EraJournal · Century, Period, Transition, Events, Outcomes
+data 0566 History / Return to history = ReturnToHistory(requestId, occurrence) | SocialResult
+data 0566 History / Imperial records = ReadImperialRecords(election) | AdviceView · PermitAvailable, Records, Office, Expertise, Combinations
+data 0566 History / Advise elector = AdviseElector(requestId, election, action, selection, elector) | SocialResult
+data 0566 History / Imperial ballot (0350) = ReadImperialBallot() | ImperialBallotView? · Id, TiePolicy, UnitPrice, Closes, Candidates, Electors, Winner, TermEnds, Office
+data 0566 History / Fund candidate (0350) = FundCandidate(requestId, election, candidate, elector, pieces) | SocialResult
+data 0566 Display / Museum galleries = ReadMuseumGalleries(room) | MuseumGalleries? · Rooms, Current, Stored, Preferential, Trends
+data 0566 Display / Display at museum = DisplayAtMuseum(requestId, inventoryOrLoan, slot, bid, preferential) | SocialResult
+data 0566 Display / Display in quarters = DisplayInQuarters(requestId, home, inventory, slot) | SocialResult
+data 0566 Display / Replace mannequin = ReplaceMannequin(requestId, home, slot, model) | SocialResult
+data 0566 Display / Preview exhibit swap = PreviewExhibitSwap(home, piece, inventory) | ExhibitionEffect[]? · Effect, Name, Points, Rank, Active, ChangePercent, ChancePercent, ExtraQuantity, VigorChange
+data 0566 Display / Swap exhibit = SwapExhibit(requestId, home, piece, inventory) | SocialResult
+data 0566 Display / Museum (4780) = ReadMuseum() | MuseumView? · Slots, Exhibits
+data 0566 Display / Recall ornament (4780) = RecallOrnament(requestId, exhibit) | SocialResult
+data 0566 Advancement / Expand aide mastery = ExpandAideMastery(requestId, aide) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0566 Advancement / Set second aide mastery = SetSecondAideMastery(requestId, aide, skill) | SocialResult
+data 0566 Advancement / Advancement = ReadAdvancement() | AdvancementView · Aides, Effects, Blessings, HiddenRank, Equipment
+data 0566 Advancement / Bestowal = ReadBestowal(donor) | Guid?
+data 0566 Advancement / Bestow skill = BestowSkill(requestId, action, partner, skill) | SocialResult
+data 0566 Advancement / Set aide mastery = SetAideMastery(requestId, aide, skill) | SocialResult
+data 0566 Advancement / Claim blessing = ClaimBlessing(requestId, name) | SocialResult
+data 0566 Advancement / Convert attribute = ConvertAttribute(requestId, gear, element) | SocialResult
+data 0566 Advancement / Improve hidden force = ImproveHiddenForce(requestId, stone, protect) | SocialResult
+data 0566 Advancement / Change union = ChangeUnion(requestId, association) | SocialResult
+data 0566 Travel / Special transport = ReadSpecialTransport() | SpecialPassage · Options, Course, Stage, Started, Times
+data 0566 Travel / Use special transport = UseSpecialTransport(requestId, destination) | SocialResult
+data 0566 Travel / Depart (0420) = Depart(DepartCommand{RequestId}) | PortResult · Refusal
+data 0566 Travel / Leave facility (2750) = LeaveFacility(LeaveFacilityCommand{RequestId}) | FacilityResult · Refusal, PortId, SceneId, FacilityId, ReturnEntranceId, East, North, MenuCommandIds
+data 0566 Travel / Walk overland (0370) = WalkOverland(requestId, entrance) | string?
+data 0566 Practice / Trial missions = ReadTrialMissions() | PracticeView · Lessons, Current, Next, PracticeObject, AtSchool, Subject, Lectures, Roster
+data 0566 Practice / Practice lesson = PracticeLesson(requestId, action, subject) | SocialResult
+data 0566 Rewards / Earned offers = ReadEarnedOffers(purpose, skill) | EarnedOffers · Daily, Gifts, Rewards, Currency, Credit, RomanCoins, GanadorCoins, Dump, Orders, Ships, Aides
+data 0566 Rewards / Exchange guild credits (0460) = ExchangeGuildCredits(requestId, listing, currency, price) | SocialResult
+data 0566 Rewards / Campaign stamp (0320) = CampaignStamp(request, instance, day, acknowledge) | string?
+data 0566 Rewards / Daily rewards (0320) = ReadLoginStamp() | LoginStampView? · StampId, Day, ItemId, Name, Quantity
+data 0566 Rewards / Claim login stamp (0320) = ClaimLoginStamp(requestId, stampId, day) | DailyRewardResult · Refusal, InventoryItemId, ItemId, Quantity
+data 0566 Rewards / Collect gift (0320) = CollectGift(requestId, mail) | SocialResult
+data 0566 Rewards / Claim campaign reward (4070) = ClaimCampaignReward(requestId, mission) | CampaignPayment · Refusal, Receipt
+data 0566 Preferences / Set trade preferences = SetTradePreferences(requestId, dump, orders) | SocialResult
+data 0566 Suggestions / Suggestions = ReadSuggestions(SuggestionQuery{Purpose, Skill, Career, FavouredSkill, BuildTown, Region, Hull, HiringPort}) | Suggestions · Jobs, Ships, Aides
+data 0566 Local actions / Open service / retry lookup (0554) = ReadCommandWindow(requestId) | CommandWindow · Port, Scene, Receipt, Actions, Pending
+data 0566 Row = JobSuggestion · Id, Name, Career, FavouredSkills, CostDucats, Endorsement, Requirements, Closed, GuildPorts
+data 0566 Row = JobCondition · Name, Required, Met
+data 0566 Row = ShipSuggestion · Id, Name, Score, Ports, Hull
+data 0566 Row = AideSuggestion · Id, Name, Ports, Skills, Endorsement
+data 0566 Row = GalleryExhibit · Id, Slot, Discovery, Culture, Owned, Expires, Fee, Removal
+data 0566 Row = InvestorTotal · Company, Captain, Ducats
+data 0566 Row = AideMastery · Contract, Selected, Learned, SecondOpen, SecondSelected
+data 0566 Aide topics (0460) = ReadAideTopics() | ThesisView[] · Id, Code, Name, Building, Pages, SkillId, Credits, Actions
+data 0566 Ride carriage (0370) = RideCarriage(requestId) | PortResult
+data 0566 Exchange commerce merit (0350) = ExchangeCommerceMerit(requestId, license) | SocialResult
+data 0566 Ride xian coach (0370) = RideXianCoach(requestId, inland) | CaravanAnswer · Refusal, Receipt
+data 0566 Event marks (0350) = ReadEventMarks() | MarkView[] · Id, Kind, Host, Until, Score, Enrolled, Today, LastDay, Acknowledged, Profit, GreatSuccesses, Subject, Pending, MasterEnded, Attempts
+data 0566 Gap = No universal offer argument schema. ReadBestowal supplies an ID only. ReadTrialMissions has no active special lecture. Keep unsupported combinations unavailable.
+data 0566 Player robot = Open offers at two suppliers > verify no cross-routing > cancel a gallery swap > inspect retained effects > check a closed historical period > edit preferences > reopen > inspect locked job.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00464.cs | JP Function00464180 opener 9001
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00464.cs | Papaya Function00464730 opener 9001
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00465.cs | JP Function00465600 opener 9801
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00465.cs | Papaya Function00465BA0 opener 9801
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00466.cs | JP Function00466400 opener 9301
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00466.cs | Papaya Function004669A0 opener 9301
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00463.cs | JP Function00463660 opener 8806
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00463.cs | Papaya Function00463AE0 opener 8806
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page00467.cs | JP Function00467200 title 35001
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00467.cs | Papaya Function004677A0 title 35001
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00464.cs | JP Function00464AB0 opener 34529
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00465.cs | Papaya Function00465060 opener 34529
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | JP Function0046AFB0 opener 45315
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046B.cs | Papaya Function0046B460 opener 45315
+ref [15] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046C.cs | JP Function0046CCB0 opener 52001
+ref [16] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046D.cs | Papaya Function0046D160 opener 52001
+ref [17] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 133,134,135,137,348
+ref [18] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 1808
+ref [19] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 3160
+ref [20] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007D/Page007D8.cs | JP Function007D8FF0 rectangle before setup 30278
+ref [21] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007D/Page007D0.cs | Papaya Function007D0CB0 rectangle before setup 30278
+ref [22] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008B/Page008BA.cs | JP Function008BAE00 rectangle before setup 30299
+ref [23] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008B/Page008B3.cs | Papaya Function008B3970 rectangle before setup 30299
+ref [24] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008A/Page008AC.cs | JP Function008ACA90 rectangle before setup 30305
+ref [25] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008A/Page008A5.cs | Papaya Function008A5430 rectangle before setup 30305
+ref [26] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0074/Page00742.cs | JP Function00742B30 rectangle before setup 30271
+ref [27] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0073/Page0073E.cs | Papaya Function0073E650 rectangle before setup 30271
+ref [28] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0049/Page00496.cs | JP Function00496FB0 rectangle before setup 30416
+ref [29] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0049/Page00496.cs | Papaya Function004969C0 rectangle before setup 30416
+ref [30] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0049/Page0049C.cs | JP Function0049CDC0 rectangle before setup 30412
+ref [31] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0049/Page0049C.cs | Papaya Function0049C800 rectangle before setup 30412
+ref [32] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part02/004F/Page004F2.cs | JP Function004F2450 rectangle before setup 30369
+ref [33] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part02/004E/Page004EB.cs | Papaya Function004EB3D0 rectangle before setup 30369
+ref [34] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/004A/Page004A1.cs | JP Function004A1F20 rectangle before setup 30402
+ref [35] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/004A/Page004A1.cs | Papaya Function004A19B0 rectangle before setup 30402
+ref [36] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0049/Page00497.cs | JP Function00497230 paired control path
+ref [37] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0049/Page00496.cs | Papaya Function00496C40 paired control path
+test CounterPages_should_retain_the_exhibit_when_swap_is_cancelled
+test CounterPages_should_drop_the_proposal_when_arena_time_expires
+test CounterPages_should_keep_missed_requirements_when_filtering_jobs
+open 0566 Which counter controls share a native entry point and which require a separate supplier window? Use the D106 layout and bindings where unverified.

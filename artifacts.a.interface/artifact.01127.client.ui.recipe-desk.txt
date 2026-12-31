@@ -1,0 +1,61 @@
+title Personal book and specialist production
+status processing
+depends client.session.join, server.production.recipe-desk
+identity 01127 client.ui.recipe-desk
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 7010 then 163 to the window opener. [1] [2]
+fact Both versions pass 7015 then 164 to the window opener. [3] [4]
+fact Both versions pass 45000 then 329 to the window opener. [5] [6]
+fact Both versions pass 51200 then 381 to the window opener. [7] [8]
+fact The command table lists 265 Advanced Production. [9]
+fact The pursuit resources link categories with Sophia and production. [10]
+fact The 7010 path prepares resource 30133 with a 468 by 394 rectangle in both clients. [11] [12]
+fact The 7015 path prepares resource 30134 with a 280 by 186 rectangle in JP and computed by 186 in Papaya. [13] [14]
+fact The 45000 path prepares resource 30352 with a 484 by 348 rectangle in JP and 508 by 348 in Papaya. [15] [16]
+fact The 51200 path prepares resource 30404 with a 600 by 400 rectangle in both clients. [17] [18]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0558 Keep the pending recipe order visible until the server returns it. Confirm a removal or replacement by position. Keep item and source separate. For a batch show Needed against Inventory, Hold, Home and Farm to explain a shortfall without four storage visits.
+rule Sailing Era choice (D106) 0558 Show Secretary, SharesLeft, Available and Pending by skill. Aide production uses the selected mission and code. Pursuit shows Sophia, title, Rank and Expertise by category. Refresh after success and disclose the one daily promotion limit.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0558 Sketch = 790x502 | Artisan [My recipes · Florence · Aide · Pursuit] / [position · recipe · source · version | slots · awards · balances] / [Edit · Share · Collect · Produce]
+data 0558 Sailing Era routes by native menu ID = 265 opens the relevant artisan or production source. ReadArtisan selects the personal book. OpenPursuit requires a supported category.
+data 0558 Artisan = ReadArtisan() | ArtisanView? · Slots, NextAwards, Secretary, SharesLeft, Balances, Recipes
+data 0558 Edit personal recipes = EditPersonalRecipes(requestId, action, item, recipes, position, confirmed) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0558 Share florentine info = ShareFlorentineInfo(requestId, cargo, skill) | SocialResult
+data 0558 Collect contributions = CollectContributions(requestId) | SocialResult
+data 0558 Produce with aide = ProduceWithAide(requestId, mission, code) | ProductionResult · Refusal, ReceiptId, CostDucats, Vigor, Crafts
+data 0558 Batch or source change = QuoteProduction(ExecuteRecipeCommand{RequestId, RecipeId, Version, RecipeSourceId, BatchSize, BookInventoryItemId, StationSessionId, FromMyRecipe, ExperimentCellId, GuaranteedGreatSuccessInventoryItemId, TargetInventoryItemId}) | BatchView? · Maximum, Vigor, Price, Sophia, Contribution, Materials, Refusal
+data 0558 Open pursuit = OpenPursuit(requestId) | PursuitWindow · Sophia, Pages, Refusal
+data 0558 Recipe list (0568) = ReadRecipes(RecipeQuery{Code, Source, Skill, Search, Research, Offset, StationSessionId, ProductCode}) | RecipeView[] · Code, Name, RecipeId, Version, CostDucats, Skills, Ingredients, Products, Sources, Reasons, Conflicts, Gates, Editions, IsDesigned, Design, DesignTemplate, VigorPerCraft, Chances
+data 0558 Produce (0568) = ExecuteRecipe(ExecuteRecipeCommand{RequestId, RecipeId, Version, RecipeSourceId, BatchSize, BookInventoryItemId, StationSessionId, FromMyRecipe, ExperimentCellId, GuaranteedGreatSuccessInventoryItemId, TargetInventoryItemId}) | ProductionResult
+data 0558 Dispatch (0350) = ReadDispatch(mission) | DispatchView? · Region, Days, RegionalPoints, RecipesAvailable, RegionName
+data 0558 Row = ArtisanBalance · Skill, Name, Available, Pending
+data 0558 Row = PersonalEntry · Recipe, Name, Version, Source
+data 0558 Row = CraftView · Outcome, Consumed, Produced, TrainingIds
+data 0558 Row = MaterialView · Definition, Needed, Inventory, Hold, Home, Farm
+data 0558 Gap = PursuitView lacks a per-category promotion date or remaining flag. No automatic claim that promotion is available today.
+data 0558 Player robot = Register > move > back out of removal > reopen order > quote a batch with home stock > collect contributions > inspect Pursuit after crafting.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | JP Function004559A0 opener 7010
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | Papaya Function00455DF0 opener 7010
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | JP Function00455A50 opener 7015
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | Papaya Function00455EA0 opener 7015
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | JP Function0046A140 opener 45000
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | Papaya Function0046A5F0 opener 45000
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046D.cs | JP Function0046D060 opener 51200
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046D.cs | Papaya Function0046D510 opener 51200
+ref [9] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 265
+ref [10] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 1872
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0074/Page0074C.cs | JP Function0074C400 rectangle before setup 30133
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0074/Page00747.cs | Papaya Function00747C50 rectangle before setup 30133
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0074/Page0074D.cs | JP Function0074D340 rectangle before setup 30134
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0074/Page00748.cs | Papaya Function00748B90 rectangle before setup 30134
+ref [15] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0073/Page0073A.cs | JP Function0073A7D0 rectangle before setup 30352
+ref [16] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0073/Page00736.cs | Papaya Function007362E0 rectangle before setup 30352
+ref [17] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part02/004E/Page004E7.cs | JP Function004E76E0 rectangle before setup 30404
+ref [18] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part02/004E/Page004E0.cs | Papaya Function004E0390 rectangle before setup 30404
+test RecipeDesk_should_restore_positions_when_edit_is_refused
+test RecipeDesk_should_list_store_sources_when_material_is_short
+open 0558 Which original personal recipe gestures reorder a slot and which remove it? Use the D106 layout and bindings where unverified.

@@ -1,0 +1,61 @@
+title Fame, defection and milestones
+status processing
+depends client.session.join, server.windows.dispatch
+identity 01136 client.ui.standing
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 6002 then 14 to the title helper. [1] [2]
+fact Both versions pass 45316 then 340 to the title helper. [3] [4]
+fact Both versions pass 7004 then 64 to the window opener. [5] [6]
+fact Both versions pass 6206 then 33 to the title helper. [7] [8]
+fact Both versions include CCheckUseItemWindow. The JP label of 1510005 is provisional. [9] [10] [11]
+fact The command table lists 15 Character Information, 104 Defect, 245 Nation Status. [12]
+fact The 45316 path prepares resource 30370 with a 548 by 338 rectangle in both clients. [13] [14]
+fact The 7004 path prepares resource 30029 with a 604 by 398 rectangle in JP and 684 by 398 in Papaya. [15] [16]
+fact The 6206 path prepares resource 30187 with a 788 by 396 rectangle in both clients. [17] [18]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0567 Compose only returned Words, show Selected and reload Epithet on private and public cards. Clear stale labels on refresh. Review Kind, Reason and Changes before Defect. Use exactly Version, including officer 1510005 losses. Leave story gates closed.
+rule Sailing Era choice (D106) 0567 Show unique models, price and AtGuild. Use Next beside Kilometres and Achieved. Keep sections and duration distinct in world rankings. Development opens a hired NPC or commanding aide and confirmed local share terms. One review lists all losses.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0567 Sketch = 792x492 | Character > [Name · Nation · Merit · Milestones · Labyrinth] / [earned words · nation · points · progress | proposed change · losses] / [Apply · Redeem · Lead]
+data 0567 Sailing Era routes by native menu ID = 15 private sheet | 104 ReadDefection then Defect | 245 national status from ReadCharacter. No independent world diplomacy board.
+data 0567 Lead development = LeadDevelopment(requestId, source) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0567 Epithets = ReadEpithets() | NicknameList · Selected, Words
+data 0567 Choose epithet = ChooseEpithet(requestId, first, second) | SocialResult
+data 0567 Defection = ReadDefection(nation, writ) | NationOffer · Reason, Kind, Version, Changes
+data 0567 Defect = Defect(requestId, nation, writ, version) | SocialResult
+data 0567 Merit exchange = ReadVoyagerMerit() | VoyagerDesk · Points, Price, Ornaments, AtGuild
+data 0567 Redeem voyager merit = RedeemVoyagerMerit(requestId, item, price) | SocialResult
+data 0567 Captain milestones = ReadCaptainMilestones() | CaptainMilestones · Kilometres, Achieved, Next
+data 0567 Labyrinth rankings = ReadLabyrinthRankings() | LabyrinthPlace[] · Leader, Sections, Seconds
+data 0567 Captain / refresh (0330) = ReadCharacter() | CharacterView · Name, NameColor, Epithet, NationalRelations, SailedKilometres
+data 0567 Share terms (0470) = ReadInvestment() | InvestmentView? · Port, SharePriceDucats, AffordableShares, InvestedDucats, Rank, DevelopmentPoints, NextReward, RemainingDucats, InfluenceBonusPercent, LateShare, DucatsPerPoint, LateCaptains
+data 0567 Inspect captain (0555) = InspectCaptain(target) | PublicProfile? · Captain, Nation, Title, Company, Equipment, Ships, Aides, Albums, Epithet
+data 0567 Row = EarnedWord · Id, Name, Position
+data 0567 Row = NationChanges · Former, Target, FormerInfluence, TargetInfluence, AdventureLoss, TradeLoss, BattleLoss, Hostilities, Discharge, MoveTo, Ducats, Items, ReclaimDock, DockDucats, Medal, Medals, StoryRefusal, OfficersSilenced, LicensesReturned, MeritLost
+data 0567 Row = MilestoneRank · Number, Name, Kilometres, Benefits
+data 0567 Gap = CharacterView has no epithet expiry. InvestmentView lacks a separate leadership base-price quote and leader eligibility. No reliable local countdown or eligibility inference.
+data 0567 Player robot = Choose words > inspect from another captain > refresh after expiry > preview nation change > revise terms before confirming > inspect refusal > compare next milestone and world standing.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/0089/Page00896.cs | JP Function00896CB0 title 6002
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0088/Page0088F.cs | Papaya Function0088F6F0 title 6002
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/004A/Page004A9.cs | JP Function004A9B60 title 45316
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/004A/Page004A9.cs | Papaya Function004A9530 title 45316
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function004525F0 opener 7004
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function004529A0 opener 7004
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045DF80 title 6206
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045E.cs | Papaya Function0045E3D0 title 6206
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006C/Page006C5.cs | JP Function006C5630 Both
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006C/Page006C1.cs | Papaya Function006C1400 Both
+ref [11] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 199
+ref [12] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 15,104,245
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/004A/Page004A9.cs | JP Function004A9B60 rectangle before setup 30370
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/004A/Page004A9.cs | Papaya Function004A9530 rectangle before setup 30370
+ref [15] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007C/Page007C6.cs | JP Function007C6850 rectangle before setup 30029
+ref [16] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007B/Page007BE.cs | Papaya Function007BE630 rectangle before setup 30029
+ref [17] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008A/Page008A3.cs | JP Function008A3490 rectangle before setup 30187
+ref [18] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/0089/Page0089B.cs | Papaya Function0089BE30 rectangle before setup 30187
+test StandingPanel_should_replace_the_review_when_defection_version_changes
+test StandingPanel_should_clear_the_label_when_epithet_expires
+open 0567 Which original defection and epithet reviews disclose losses or expiry before acceptance? Use the D106 layout and bindings where unverified.

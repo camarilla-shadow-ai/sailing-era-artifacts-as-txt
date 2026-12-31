@@ -1,0 +1,92 @@
+title Guild, teachers and academy
+status processing
+depends client.session.join, server.progression.change-job, server.progression.learn-skill
+identity 01117 client.ui.lessons
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 6602 then 32 to the title helper. [1] [2]
+fact Both versions pass 6603 then 5 to the window opener. [3] [4]
+fact Both versions pass 6604 then 31 to the window opener. [5] [6]
+fact Both versions pass 7401 then 65 to the window opener. [7] [8]
+fact Both versions pass 9100 then 242 to the window opener. [9] [10]
+fact Both versions pass 44601 then 327 to the window opener. [11] [12]
+fact The command table lists 73 Acquire Skill, 74 Forget Skill, 75 Change Job, 106 Join Academy. [13]
+fact The guild master offers learning, forgetting, refinement, job change and merit exchange. [14]
+fact The 6602 path prepares resource 30009 with a 632 by 374 rectangle in JP and 632 by 394 in Papaya. [15] [16]
+fact The 6603 path prepares resource 30013 with a 540 by 272 rectangle in JP and 565 by 272 in Papaya. [17] [18]
+fact The 6604 path prepares resource 30013 with a 548 by 338 rectangle in both clients. [19] [20]
+fact The 7401 path prepares resource 30014 with a 436 by 282 rectangle in JP and 436 by 304 in Papaya. [21] [22]
+fact The 9100 path prepares resource 30282 with a 680 by 382 rectangle in JP and 744 by 382 in Papaya. [23] [24]
+fact The 44601 path prepares resource 30357 with a 706 by 370 rectangle in both clients. [25] [26]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0460 Use one comparison drawer for JobOfferView card, levels and FeeDucats and for SkillLearningOfferView prerequisites, current value and Refusal. Keep teachers by TeacherNpcId. Confirm permanent forgetting by learned ID. Refine at the correct guild using CaptainSkillIds. Show VisitSkillGrant and SkillGrants separately.
+rule Sailing Era choice (D106) 0460 Notes list occupied and unlocked places, Note and Return. Books distinguish recording, manuals, restoration and FinishesAtUtc. Academy opens association, layout, subject, aide topics and progress pages. Show Balance, Limit, EssayCredits and pending pages. Warn before abandon. Credit shop confirms currency and price.
+rule Sailing Era choice (D106) 0460 Preserve the four guild choices in order, then link Feud info to 0563 and Merit to 0567. Keep Academy as a separate local service.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0460 Sketch = 868x552 | Guild or teacher [Jobs · Lessons · Forget · Refine · Books · Notes · Academy · Exchange] / [name · rank · teacher · fee | current / required · card · places] / [Review · Confirm]
+data 0460 Sailing Era routes by native menu ID = 73 ReadSkillOffers then LearnSkill | 74 ForgetSkill | 75 ReadGuild then ChangeJob | 106 EnrollAcademy
+data 0460 Guild / Jobs = ReadGuild(guildCode) | GuildView? · Career, Offers
+data 0460 Guild / Change job = ChangeJob(ChangeJobCommand{RequestId, GuildCode, ProfessionCode, CardInventoryItemId}) | PossessionResult
+data 0460 Lessons / Forget skill = ForgetSkill(requestId, master, learned) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
+data 0460 Lessons / Visit teacher = VisitSkillGrant(requestId, code) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0460 Lessons / Teacher lessons = ReadSkillOffers() | SkillLessonView[] · TeacherName, Code, Name, Offer
+data 0460 Lessons / Learn skill = LearnSkill(LearnSkillCommand{RequestId, TeacherNpcId, SkillId}) | PossessionResult
+data 0460 Lessons / Refine skill = RefineSkill(RefineSkillCommand{RequestId, GuildCode, CaptainSkillId}) | PossessionResult
+data 0460 Books and notes / Books = ReadSkillBooks(scholarNpcId) | SkillBookView[] · CaptainSkillId, Name, Rank, StoredProficiency, FinishesAtUtc, Location
+data 0460 Books and notes / Book action = ChangeSkillBook(SkillBookCommand{RequestId, CaptainSkillId, ScholarNpcId, Action, ManualId}) | PossessionResult
+data 0460 Books and notes / Note / return = ChangeSkillNote(SkillNoteCommand{RequestId, CaptainSkillId, Action}) | PossessionResult
+data 0460 Academy / Associations = ReadAssociations() | GuildDeskView · Joined, Currency, Balance, Choices, Offers
+data 0460 Academy / Join association = JoinAssociation(requestId, association) | SocialResult
+data 0460 Academy / Exchange guild credits = ExchangeGuildCredits(requestId, listing, currency, price) | SocialResult
+data 0460 Academy / Research subjects = ReadResearchSubjects() | SubjectName[] · Code, Name, Body
+data 0460 Academy / Enroll academy = EnrollAcademy(requestId, association) | PortResult · Refusal
+data 0460 Academy / Academic tab = ReadAcademicTab(association) | AcademicTabView · Hint, Balance, Limit, Lifetime, Slots, Submissions, Building, EssayCredits, NextThreshold, Skills
+data 0460 Academy / Apply academic layout = ApplyAcademicLayout(requestId, association, skills) | AcademicLayoutResult · Refusal, Cost
+data 0460 Academy / Use navigation essay = UseNavigationEssay(requestId, inventoryId) | ResearchResult · Refusal, ProgressId, CreditsAdded, CreditsLost, RequiredValue
+data 0460 Academy / Research subject = ReadResearchSubject(code) | SubjectView? · Name, Description, Discipline, Building, Submissions, ProfessionId, Skills, RequiresEvent, EventId, Prerequisites, Topics
+data 0460 Academy / Research = ReadResearch() | ResearchView? · Id, TopicId, AideId, Pages
+data 0460 Academy / Start research = StartResearch(requestId, topicId, aideId) | ResearchResult
+data 0460 Academy / Report research = ReportResearch(requestId, progressId) | ResearchResult
+data 0460 Academy / Abandon research = AbandonResearch(requestId, progressId) | ResearchResult
+data 0460 Academy / Aide topics = ReadAideTopics() | ThesisView[] · Id, Code, Name, Building, Pages, SkillId, Credits, Actions
+data 0460 Linked pages / Captain / refresh (0330) = ReadCharacter() | CharacterView · AdventureLevel, TradeLevel, BattleLevel, Profession, Ducats, SkillPlaces, UsedSkillPlaces, Skills, CaptainSkillIds, SkillGrants, NotePlaces
+data 0460 Linked pages / Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0460 Linked pages / Feud operations (0563) = ReadFeudOperations(occurrence) | SiegeView? · Destination, Transported, Returned, Forts, Leaders, Gear, Used, Bribe
+data 0460 Linked pages / Merit exchange (0567) = ReadVoyagerMerit() | VoyagerDesk · Points, Price, Ornaments, AtGuild
+data 0460 Row = SkillLearningOfferView · TeacherNpcId, SkillId, FeeDucats, Refusal, PrerequisiteSkillId, RequiredCareer, RequiredValue, CurrentValue
+data 0460 Row = JobOfferView · ProfessionCode, Name, CardInventoryItemId, FeeDucats, AdventureLevel, TradeLevel, BattleLevel, TotalLevel
+data 0460 Row = AcademicEntryView · Id, Code, Name, Effect, Cost, Set, Active, Affordable
+data 0460 Row = GuildOfferView · Listing, Item, Currency, Price, Remaining
+data 0460 Gap = No all-teachers-by-skill route. SkillLessonView contains local offers only. No job-change quote token, so keep the displayed card and refresh after a refusal.
+data 0460 Player robot = Select an unmet lesson > inspect current/required > learn an offered skill > refresh X > note then return > back out of Forget > inspect a job card and an aide topic.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451800 title 6602
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | Papaya Function00451BB0 title 6602
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451AC0 opener 6603
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | Papaya Function00451E70 opener 6603
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451A20 opener 6604
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | Papaya Function00451DD0 opener 6604
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451DD0 opener 7401
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452180 opener 7401
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00464.cs | JP Function00464800 opener 9100
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00464.cs | Papaya Function00464DB0 opener 9100
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | JP Function0046A780 opener 44601
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | Papaya Function0046AC30 opener 44601
+ref [13] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 73,74,75,106
+ref [14] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | named guild master choices
+ref [15] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007C/Page007CD.cs | JP Function007CDA30 rectangle before setup 30009
+ref [16] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007C/Page007C5.cs | Papaya Function007C58A0 rectangle before setup 30009
+ref [17] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007F/Page007F7.cs | JP Function007F7140 rectangle before setup 30013
+ref [18] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007E/Page007EE.cs | Papaya Function007EE790 rectangle before setup 30013
+ref [19] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007F/Page007F7.cs | JP Function007F7DC0 rectangle before setup 30013
+ref [20] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007E/Page007EF.cs | Papaya Function007EF410 rectangle before setup 30013
+ref [21] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007E/Page007E0.cs | JP Function007E0460 rectangle before setup 30014
+ref [22] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007D/Page007D8.cs | Papaya Function007D8110 rectangle before setup 30014
+ref [23] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0083/Page0083D.cs | JP Function0083DFF0 rectangle before setup 30282
+ref [24] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0083/Page00834.cs | Papaya Function008346D0 rectangle before setup 30282
+ref [25] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007D/Page007DE.cs | JP Function007DE2A0 rectangle before setup 30357
+ref [26] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007D/Page007D5.cs | Papaya Function007D5F60 rectangle before setup 30357
+test LessonsPanel_should_keep_the_teacher_when_skill_names_match
+test LessonsPanel_should_require_confirmation_when_forgetting_a_learned_skill
+open 0460 Which native lesson and job rows stay visible when an unmet card or skill blocks enrollment? Use the D106 layout and bindings where unverified.

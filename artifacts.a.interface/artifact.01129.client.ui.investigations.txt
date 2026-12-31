@@ -1,0 +1,57 @@
+title Archives, atlas and surveys
+status processing
+depends client.session.join, server.adventure.investigation-desk
+identity 01129 client.ui.investigations
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 7401 then 65 to the window opener. [1] [2]
+fact Both versions pass 34100 then 385 to the window opener. [3] [4]
+fact Both versions pass 42001 then 281 to the title helper. [5] [6]
+fact Both versions pass 42002 then 282 to the title helper. [7] [8]
+fact The command table lists 346 Map/Star Atlas Investigations. [9]
+fact The archive scholar offers browsing and the result may be a map, training or no find. [10]
+fact The 7401 path prepares resource 30014 with a 436 by 282 rectangle in JP and 436 by 304 in Papaya. [11] [12]
+fact The 34100 path prepares resource 30408 with a computed by computed rectangle in both clients. [13] [14]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0560 Keep draw history beside map requirements so an unsuccessful draw stays visible. Show OnHand, ConsecutiveMinimum, Remaining and Refusal before browsing. Stop queues no further reads that spend. Relieve headache separately. Bind map and inventory instance to the selected route.
+rule Sailing Era choice (D106) 0560 Atlas groups Areas, Charts, Targets, Prizes and Reports. Show SkyTime, deadlines and missing requirements at the affected entry. Link ObserveSky and discovery reporting. Claim from the returned prize row only.
+rule Sailing Era choice (D106) 0560 Reopen sky observations by RouteId and bind the selected ObserveSky to that route. No map or deadline inferred from a previous selection.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0560 Sketch = 848x526 | Scholar > [Books · Maps · Land · Sea · Stars] / [subject · knowledge · cost · remaining | draws · route · prior discovery] / [Browse · Stop · Use map · Claim]
+data 0560 Sailing Era routes by native menu ID = 346 ReadInvestigations | scholar ReadArchive | selected map UseArchiveMap | discovery report via 0370
+data 0560 Investigations = ReadInvestigations() | InvestigationView · Areas, Charts, Prizes, SkyTime, Targets, Reports, Labyrinth, Cards, Passages
+data 0560 Archive = ReadArchive() | ArchiveView · Refusal, Cost, OnHand, ConsecutiveMinimum, Remaining, Subjects, Maps
+data 0560 Browse archive = BrowseArchive(requestId, discipline, count) | BrowseResult · Refusal, Charged, Draws
+data 0560 Use archive map = UseArchiveMap(requestId, inventoryItem) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0560 Claim constellation = ClaimConstellation(requestId, reward) | SocialResult
+data 0560 Relieve headache = RelieveHeadache(requestId, inventoryItem) | SocialResult
+data 0560 Observe sky (0330) = ObserveSky(requestId, routeId, substituteInventoryItemId) | ObservationResult · Refusal, Vigor
+data 0560 Report discovery (0370) = ReportDiscovery(requestId, discoveryId) | DiscoveryResult · Refusal, Reputation
+data 0560 Sea survey (0370) = ReadSeaSurvey() | SeaSurveyView · Refusal, Sea, RunId, Progress, Maximum, Completed, Entries
+data 0560 Row = InvestigationArea · Place, Name, Kind, Active, Progress, Maximum, Complete, Reported, Observations, Objectives, Refusal
+data 0560 Row = AtlasChart · Id, Name, Stars, Discoveries, Complete
+data 0560 Row = AtlasTarget · Route, Discovery, Name, Sea, From, Until, Recognition, Astronomy, Observed, ReportBy, Reporters, Reported, Refusal
+data 0560 Row = ArchiveSubject · Skill, Name, Rank, Refusal
+data 0560 Row = ArchiveMapView · Route, Name, InventoryItem, Field, PriorDiscovery, Discipline, Rank, Survey, SurveyRank, ChanceBasisPoints, Vigor, Refusal
+data 0560 Observations (0330) = ReadObservations() | ObservationView[] · RouteId, Name, Method
+data 0560 Gap = No interrupt method for an already submitted BrowseArchive. Cancellation can only stop subsequent requests.
+data 0560 Player robot = Browse an eligible subject > inspect training or map > stop > select a map missing a prerequisite > inspect reason > open a completed chart > claim once.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451DD0 opener 7401
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452180 opener 7401
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046D.cs | JP Function0046D680 opener 34100
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046D.cs | Papaya Function0046DB30 opener 34100
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008E/Page008E7.cs | JP Function008E7940 title 42001
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008E/Page008E0.cs | Papaya Function008E0A60 title 42001
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008E/Page008E7.cs | JP Function008E7A50 title 42002
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008E/Page008E0.cs | Papaya Function008E0B70 title 42002
+ref [9] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 346
+ref [10] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | named archive
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007E/Page007E0.cs | JP Function007E0460 rectangle before setup 30014
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007D/Page007D8.cs | Papaya Function007D8110 rectangle before setup 30014
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008E/Page008EC.cs | JP Function008EC580 rectangle before setup 30408
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008E/Page008E5.cs | Papaya Function008E5690 rectangle before setup 30408
+test ArchivePanel_should_leave_prior_draws_visible_when_the_next_browse_is_refused
+test AtlasPanel_should_refresh_prizes_when_a_claim_settles
+open 0560 Which original archive control interrupts repeated browsing, and when does the draw history reset? Use the D106 layout and bindings where unverified.

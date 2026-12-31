@@ -1,20 +1,187 @@
 title Order book
-status undone
+status processing
 depends client.session.join, server.shipyard.take-delivery, server.shipyard.raise-grade
 identity 00364 client.shipyard.order-book
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
 fact The English command table lists Build Ship. [1]
+fact Both versions pass 49200 then 355 to the window opener. [5] [6]
+fact Both versions pass 6811 then 36 to the window opener. [7] [8]
+fact Both versions pass 6819 then 111 to the window opener. [9] [10]
+fact Both versions pass 6107 then 204 to the title helper. [11] [12]
+fact The command table lists 80 Build Ship, 81 Special Shipbuilding, 82 Build Original Ship, 418 Custom Shipbuilding. [13]
+fact Both versions pass 6819 then 111 to the window opener. [14] [15]
+fact Both versions pass 49200 then 355 to the window opener. [16] [17]
+fact Both versions pass 6107 then 204 to the title helper. [18] [19]
+fact The command table lists 94 Refit, 418 Custom Shipbuilding. [20]
+fact Both versions pass 40501 then 276 to the window opener. [21] [22]
+fact Both versions pass 40503 then 276 to the title helper. [23] [24]
+fact Both versions pass 40514 then 277 to the window opener. [25] [26]
+fact Both versions pass 40517 then 278 to the title helper. [27] [28]
+fact CSelectRebuildShipWindow has paired paths. Papaya compares against six then tests +0xAE9E. [29] [30] [31]
+fact A separate CShipRebuildConfirmWindow handles confirmation. Papaya also compares against four. [32] [33] [34]
+fact The command table lists 418 Custom Shipbuilding. [35]
+fact Both versions pass 40528 then 371 to the title helper. [36] [37]
+fact Both versions pass 40529 then 371 to the title helper. [38] [39]
+fact Both versions pass 49200 then 355 to the window opener. [40] [41]
+fact Both clients have writers associated with extra ship skill selection. [42] [43] [44]
+fact The command table lists 82 Build Original Ship, 418 Custom Shipbuilding. [45]
+fact The 49200 path prepares resource 30379 with a 734 by 416 rectangle in JP and 774 by 416 in Papaya. [46] [47]
+fact The 6811 path prepares resource 30049 with a 706 by 416 rectangle in both clients. [48] [49]
+fact The 6819 path prepares resource 30073 with a 734 by 416 rectangle in both clients. [50] [51]
+fact The 6107 path prepares resource 30242 with a computed by 342 rectangle in both clients. [52] [53]
+fact Both 40503 paths set a 374 high rectangle. A nonzero field selects width 612 instead of 318 in JP and 772 instead of 398 in Papaya. [54] [55]
+fact Both selection handlers use titles 40501 and 40502, argument 276 and control 14000. [56] [57]
+fact Both paths reached from 40529 prepare a 332 by 376 rectangle with resource 30393. [58] [59]
 rule Show available hull and material choices, rank, cost and required sea days at the ordering yard. Confirm once and retain the returned order ID. On ready status offer collection at an eligible yard. A rejected order shows the missing requirement.
 rule Present FS-only hulls, gameplay parts and the quoted capacity, material, star and skill result. At the shipwright preview both ships, returned fittings, the exact fee, resulting grade and milestone choice. Show guaranteed advancement. A duplicate confirmation displays the saved receipt.
 rule Show the captain's personal investment and the shared city development in separate fields, each with its current value, required value and unit. Refresh the yard listing after a published development change, including when another captain funded it.
 rule The port list includes locked local designs and their precise unmet thresholds. The ship directory can be searched by name and links to all ports and structural hull choices, even for a ship unavailable at the current port. Display the local supplier price for each necessary part and keep the commission separate.
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0480 Filter by name, expand a known ShipTypeId to its ports, distinguish city development from personal investment. Show UnavailableReason and UnmetRequirements beside locked designs to avoid trial orders. Keep craft shop and yard prices separate. Show Ranges, multipliers and inference markers.
+rule Sailing Era choice (D106) 0480 Refresh ReadYard and ReadInvestment on PortDeveloped. Invalidate an obsolete QuoteId. Confirm displayed selection, mode, volume and ExpectedDucats. Keep ShipOrderId after refusal of delivery. Enable collection only for an undelivered ready order.
+rule Sailing Era choice (D106) 0490 Keep current and projected columns together. Refit uses RefitFeeDucats and caps from the active ship. Preserve unknown versus zero. QuoteImprovement after changing parts or volume. Show MinimumVolume, MaximumVolume, RequiredShipbuildingRank, MeanGains and Penalties as projections only.
+rule Sailing Era choice (D106) 0490 Confirm the same selection and fee, display actual gains after ImproveHull. Extend only with an explicit fee. Initialize opens a separate loss review from QuoteInitialization. Never conflate it with grade reset.
+rule Sailing Era choice (D106) 0500 Prevent self-donation. Keep the lost hull visible beside the resulting grade to reduce accidental destruction. Requote every donor, bonus or skill edit. Show FeeDucats, Options, RequiredUnloadUnits, RequiresRefit and ReturnedInventoryItemIds. Confirm the latest selection and QuoteId once.
+rule Sailing Era choice (D106) 0500 Blueprints uses a carried stack and quantity, no donor. Dismantle has its own quote, lost hull and blueprint returns. Grade reset goes to 0559. Permit exchange routes to 0510.
+rule Sailing Era choice (D106) 0510 Join fitting occurrence to the skill ID and keep mode and edition in the selection. Show only offered fits. Show unconfirmed ranks as unknown. Include the plating, cabin and hull restrictions returned for ice fittings. Keep extra replacement and its lost skill beside slot one.
+rule Sailing Era choice (D106) 0510 Exchange separately. Requote on slot change. Show UnmetRequirements before installation. Confirm the exact Selection and QuoteId. Collect by returned order ID in SkillOrders. Refresh ship and combat tray.
 data Evidence 1 = command.jsonl / English block 4, record 80
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0480 Sketch = 920x566 | Yard [Designs · Parts · Orders · Improve · Grade · Skills] / [search · hull · port · rank · days · fee | material · sails · guns · panel · volume] / [shortfalls · Order · Collect]
+data 0480 Sailing Era routes by native menu ID = 80, 81, 82 and 418 open supported ReadYard modes only. PlaceOrder uses the reviewed selection. Direct installed skill work opens 0510.
+data 0480 Designs / refresh = ReadYard() | YardView? · Port, Version, Builds, Parts, Orders, SkillOrders, OwnedShipIds
+data 0480 Find yard builds = FindYardBuilds(shipTypeId) | YardBuildView[] · Port, ShipTypeId, Code, Name, HullItemId, SailItemId, GunportItemId, PanelItemId, Ducats, SeaDays, ShipbuildingRank, PersonalInvestmentDucats, CityDevelopmentPoints, YardRank, BuilderNationId, AdventureLevel, TradeLevel, BattleLevel, UnavailableReason, QuoteId, IsMarginal, BaseVolume, UnmetRequirements
+data 0480 Buy yard part = BuyYardPart(BuyYardPartCommand{RequestId, ItemId, ExpectedDucats, CraftShop}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
+data 0480 Place order = PlaceOrder(PlaceOrderCommand{RequestId, ShipTypeId, QuoteId, HullItemId, SailItemId, GunportItemId, PanelItemId, ExpectedDucats, Mode, FirstArmamentItemId, SecondArmamentItemId, Volume}) | ShipOrderResult · Refusal, ShipOrderId, DeliveredShipId, RemainingDays, MissingDucats
+data 0480 Take delivery = TakeDelivery(TakeDeliveryCommand{RequestId, OrderId}) | ShipOrderResult
+data 0480 Share terms (0470) = ReadInvestment() | InvestmentView? · Port, SharePriceDucats, AffordableShares, InvestedDucats, Rank, DevelopmentPoints, NextReward, RemainingDucats, InfluenceBonusPercent, LateShare, DucatsPerPoint, LateCaptains
+data 0480 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, BuildPorts, DefaultHull, DefaultMaterial, MaximumFsStars, MaximumExtensions
+data 0480 Push = PortDeveloped | PortDevelopmentView · Port, DevelopmentPoints
+data 0480 Row = YardPartView · ItemId, Name, Type, UnitPriceDucats, Acquisition, ReplacementRank, PricePercent, Ranges, DurabilityMultiplier, SailMultiplier, FittedSkills, IsInferred, IsPlannerGapFill, CraftShopPriceDucats, CanTrade, Slot, BoostSource
+data 0480 Row = ShipOrderView · ShipOrderId, DeliveredShipId, ShipTypeId, Material, Volume, Ducats, SeaDays, RemainingDays, TermsEvidence
+data 0480 Quote grade (0500) = QuoteGrade(GradeSelectionView{ShipId, DonorShipId, BonusCode, SkillId}) | GradeQuoteView
+data 0480 Gap = FindYardBuilds requires a known ship type ID. No global text lookup in that method or explicit eligible collection ports on ShipOrderView.
+data 0480 Player robot = Search a hull > compare another port > pick materials > change development from another client > inspect refreshed gates > order > attempt early delivery > collect at readiness.
+data 0490 Sketch = 880x532 | Yard > Improve [hull · star · extensions] / [cabin · guns · hold | ranges · source · penalty] / [Refit · Improve · Extend · Initialize] [loss review]
+data 0490 Sailing Era routes by native menu ID = 94 RefitCapacity | 418 Improve opens QuoteImprovement
+data 0490 Refit capacity = RefitCapacity(RefitCapacityCommand{RequestId, ShipId, Cabin, Guns, Hold, ExpectedDucats}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
+data 0490 Quote improvement = QuoteImprovement(ImprovementSelectionView{ShipId, QuoteId, SailItemId, GunportItemId, FirstArmamentItemId, SecondArmamentItemId, Volume}) | ImprovementQuoteView · Refusal, FeeDucats, Star, RequiredShipbuildingRank, SelectedVolume, MinimumVolume, MaximumVolume, Penalties, MeanGains, MatchingSkills
+data 0490 Improve hull = ImproveHull(ImproveHullCommand{RequestId, Selection, ExpectedDucats}) | ImprovementResultView · Refusal, Star, Sail, Gunport, FirstArmament, SecondArmament
+data 0490 Extend improvements = ExtendImprovements(ExtendImprovementsCommand{RequestId, ShipId, ExpectedDucats}) | PossessionResult
+data 0490 Quote initialization = QuoteInitialization(shipId) | GradeQuoteView · Refusal, QuoteId, ShipId, ShipName, LostShipId, LostHullName, LostGrade, LostSize, FeeDucats, RequiredRank, ReturnedInventoryItemIds, Blueprints, Options, Before, Result, Differences, RequiredUnloadUnits, RequiresRefit
+data 0490 Initialize improvements = InitializeImprovements(ConfirmShipWorkCommand{RequestId, ShipId, QuoteId}) | PossessionResult
+data 0490 Designs / refresh (0480) = ReadYard() | YardView? · Port, Version, Builds, Parts, Orders, SkillOrders, OwnedShipIds
+data 0490 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, RefitCabin, RefitGuns, RefitHold, RefitFeeDucats, Stars, Extensions, MaximumExtensions, MaximumFsStars, CabinCap, GunsCap, HoldCap, CapacityPenalties, PerformanceCaps
+data 0490 Row = ShipModifiersView · Performance, Cabin, Guns, Hold
+data 0490 Gap = ExtendImprovements needs ExpectedDucats but neither ShipView nor YardView quotes the extension fee. Inactive hull refit details are missing.
+data 0490 Player robot = Change hold > inspect capacity > change sail > verify preview replaced > decline initialization > confirm improvement > compare receipt and ship.
+data 0500 Sketch = 904x554 | Yard > Grade [recipient | donor] / [name · size · grade · skill | before → result · gains · returns] / [Bonus · Rebuild · Blueprints · Dismantle]
+data 0500 Sailing Era routes by native menu ID = 418 Grade opens QuoteGrade. Keep blueprint, teardown and donor reviews independent.
+data 0500 Quote grade = QuoteGrade(GradeSelectionView{ShipId, DonorShipId, BonusCode, SkillId}) | GradeQuoteView · Refusal, QuoteId, ShipId, ShipName, LostShipId, LostHullName, LostGrade, LostSize, FeeDucats, RequiredRank, ReturnedInventoryItemIds, Blueprints, Options, Before, Result, Differences, RequiredUnloadUnits, RequiresRefit
+data 0500 Raise grade = RaiseGrade(RaiseGradeCommand{RequestId, Selection, QuoteId}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
+data 0500 Apply blueprints = ApplyBlueprints(ApplyBlueprintsCommand{RequestId, ShipId, InventoryItemId, Quantity}) | PossessionResult
+data 0500 Quote dismantling = QuoteDismantling(shipId) | GradeQuoteView
+data 0500 Dismantle grade = DismantleGrade(ConfirmShipWorkCommand{RequestId, ShipId, QuoteId}) | PossessionResult
+data 0500 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, Grade, GradeType, GradeProfile, GradeExperience, GradeExperienceCap, GradeChoices, Skills
+data 0500 Designs / refresh (0480) = ReadYard() | YardView? · Port, Version, Builds, Parts, Orders, SkillOrders, OwnedShipIds
+data 0500 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0500 Row = GradeOptionView · Code, Name, SkillId, Gains, AccelerationIndexIncrease, AddedCannonMount, OptionalSlotLimit, ConversionEffect
+data 0500 Row = BlueprintView · Code, Name, Quantity
+data 0500 Row = GradeValuesView · Grade, GradeType, GradeExperience, Stars, HandlingCapPoints, MaximumDurability, CurrentDurability, Performance, Caps, MaximumCabin, MaximumGuns, Cabin, Guns, Hold, TotalVolume, Installed, Effective, OptionalSkillSlots, AccelerationIndexIncrease, Skills
+data 0500 Exchange ship permit (0510) = ExchangeShipPermit(ExchangeShipPermitCommand{RequestId}) | PossessionResult
+data 0500 Gap = OwnedShipIds lacks donor names and sizes before QuoteGrade. ApplyBlueprints has no preview of experience gained.
+data 0500 Player robot = Pick two hulls > choose a bonus > change donor > verify old confirmation disabled > rebuild > reopen > preview dismantle > cancel > compare ownership.
+data 0510 Sketch = 856x522 | Yard > Skills [hull · slot · mode] / [skill · edition · source | parts · permits · rank · fee · days · loss] / [Exchange permit · Order · Collect]
+data 0510 Sailing Era routes by native menu ID = 82 and 418 open available ReadShipFittings alongside ReadShipSkills. Never infer a mode from a native number.
+data 0510 Exchange ship permit = ExchangeShipPermit(ExchangeShipPermitCommand{RequestId}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
+data 0510 Ship fittings = ReadShipFittings(shipId) | ShipFittingView[] · ShipId, Mode, Edition, SkillId, Occurrence, NativeId, Name
+data 0510 Ship skills = ReadShipSkills() | ShipSkillView[] · Id, NativeId, Name, IsActive, InstallModes, NavigationRank, ManagementRank, ArmsRank, RanksUnconfirmed, VigorCost, DurationSeconds, RecastSeconds, PlayEffect, IsOffered, DedicatedFitting
+data 0510 Quote ship skill = QuoteShipSkill(ShipSkillSelectionView{ShipId, Mode, Edition, SkillId, Occurrence, SlotNumber}) | ShipSkillQuoteView · Refusal, QuoteId, Selection, ShipName, YardName, Skill, SlotNumber, OptionalSlots, LostSkill, Parts, RequiredPermits, FeeDucats, RequiredSeaDays, RequiredShipbuildingRank, PersonalShipbuildingRank, IsMarginal, ResultingStars, MeanGains, SailItemId, GunportItemId, FirstArmamentItemId, SecondArmamentItemId, RequiredInvestment, RequiredDevelopment, RequiredYardRank, UnmetRequirements
+data 0510 Install ship skill = InstallShipSkill(InstallShipSkillCommand{RequestId, Selection, QuoteId}) | ShipOrderResult · Refusal, ShipOrderId, DeliveredShipId, RemainingDays, MissingDucats
+data 0510 Collect ship skill = CollectShipSkill(TakeDeliveryCommand{RequestId, OrderId}) | ShipOrderResult
+data 0510 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, Skills, OptionalSkillSlots, Places
+data 0510 Designs / refresh (0480) = ReadYard() | YardView? · Port, Version, Builds, Parts, Orders, SkillOrders, OwnedShipIds
+data 0510 Row = ShipSkillSelectionView · ShipId, Mode, Edition, SkillId, Occurrence, SlotNumber
+data 0510 Row = DedicatedFittingView · MinimumShipbuildingRank, RankUnconfirmed, RequiredPermits, Parts, AllowedSizes, AllowedPropulsions, Restrictions
+data 0510 Row = ShipSkillOrderView · OrderId, ShipId, NativeId, YardId, RequiredSeaDays, RemainingDays
+data 0510 Gap = ExchangeShipPermit has no quote argument or independent exchange terms read. ShipSkillView alone cannot specify an individual hull's usable slots.
+data 0510 Player robot = Select an unavailable skill > inspect reason > choose Extra > inspect lost skill > change slot > requote > order > wait for ready > collect > reopen Parts.
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.txt | Command (US client / command) / English block 4, record 80
 ref [2] artifacts.e.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt | City directory / all city IDs, site, order_count and ship_count
 ref [3] artifacts.e.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt | Shipyard orders A-D, E-K, L-R and S-Z / all port_id, ship_id and structural_hull keys with order terms and provenance
 ref [4] artifacts.d.items-fs-parts/artifact.00304.shared.catalog.fs-parts.txt | Shipyard suppliers and component effects / all component keys, price, availability and gate units
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046B.cs | JP Function0046B910 opener 49200
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046B.cs | Papaya Function0046BDC0 opener 49200
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00453.cs | JP Function00453660 opener 6811
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00453.cs | Papaya Function00453A10 opener 6811
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00453.cs | JP Function00453700 opener 6819
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00453.cs | Papaya Function00453AB0 opener 6819
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0048/Page0048B.cs | JP Function0048BEB0 title 6107
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0048/Page0048B.cs | Papaya Function0048B5C0 title 6107
+ref [13] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 80,81,82,418
+ref [14] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00453.cs | JP Function00453700 opener 6819
+ref [15] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00453.cs | Papaya Function00453AB0 opener 6819
+ref [16] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046B.cs | JP Function0046B910 opener 49200
+ref [17] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046B.cs | Papaya Function0046BDC0 opener 49200
+ref [18] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0048/Page0048B.cs | JP Function0048BEB0 title 6107
+ref [19] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0048/Page0048B.cs | Papaya Function0048B5C0 title 6107
+ref [20] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 94,418
+ref [21] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page00467.cs | JP Function00467500 opener 40501
+ref [22] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page00467.cs | Papaya Function00467AA0 opener 40501
+ref [23] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page00467.cs | JP Function00467610 title 40503
+ref [24] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page00467.cs | Papaya Function00467BB0 title 40503
+ref [25] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page00467.cs | JP Function004676C0 opener 40514
+ref [26] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page00467.cs | Papaya Function00467C60 opener 40514
+ref [27] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page00467.cs | JP Function00467880 title 40517
+ref [28] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page00467.cs | Papaya Function00467E20 title 40517
+ref [29] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0081/Page0081F.cs | JP Function0081FA50 CSelectRebuildShipWindow
+ref [30] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/0081/Page00815.cs | Papaya Function00815CB0 CSelectRebuildShipWindow
+ref [31] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 136
+ref [32] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0081/Page0081E.cs | JP Function0081EF10 A
+ref [33] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/0081/Page00814.cs | Papaya Function00814F30 A
+ref [34] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 136
+ref [35] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 418
+ref [36] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page00467.cs | JP Function00467C20 title 40528
+ref [37] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page00468.cs | Papaya Function004681C0 title 40528
+ref [38] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part02/004F/Page004F0.cs | JP Function004F0830 title 40529
+ref [39] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part02/004E/Page004E9.cs | Papaya Function004E97B0 title 40529
+ref [40] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046B.cs | JP Function0046B910 opener 49200
+ref [41] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046B.cs | Papaya Function0046BDC0 opener 49200
+ref [42] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part17/00B5/Page00B58.cs | JP Function00B58300 Both
+ref [43] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part17/00B4/Page00B4C.cs | Papaya Function00B4C260 Both
+ref [44] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 226
+ref [45] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 82,418
+ref [46] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/004C/Page004CE.cs | JP Function004CE2E0 rectangle before setup 30379
+ref [47] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/004C/Page004C7.cs | Papaya Function004C7090 rectangle before setup 30379
+ref [48] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0075/Page00757.cs | JP Function00757450 rectangle before setup 30049
+ref [49] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0075/Page00752.cs | Papaya Function00752E00 rectangle before setup 30049
+ref [50] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0082/Page00826.cs | JP Function00826C40 rectangle before setup 30073
+ref [51] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/0081/Page0081D.cs | Papaya Function0081D280 rectangle before setup 30073
+ref [52] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0081/Page00815.cs | JP Function008155D0 rectangle before setup 30242
+ref [53] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/0080/Page0080B.cs | Papaya Function0080B600 rectangle before setup 30242
+ref [54] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0081/Page0081E.cs | JP Function0081E820 paired control path
+ref [55] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/0081/Page00814.cs | Papaya Function00814650 paired control path
+ref [56] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0081/Page0081F.cs | JP Function0081FA50 paired control path
+ref [57] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/0081/Page00815.cs | Papaya Function00815CB0 paired control path
+ref [58] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part02/004E/Page004EF.cs | JP Function004EFA00 paired control path
+ref [59] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part02/004E/Page004E8.cs | Papaya Function004E8980 paired control path
 test OrderBook_should_show_two_days_when_starter_order_is_quoted
 test OrderBook_should_enable_collection_when_order_is_ready
 test OrderBook_should_preserve_material_selection_when_quote_is_rejected
 test OrderBook_should_show_guaranteed_grade_and_donor_when_rebuild_preview_opens
 test OrderBook_should_update_city_points_and_keep_personal_ducats_when_another_captain_invests
 test OrderBook_should_list_every_build_port_when_ship_name_is_selected
+test OrderBook_should_invalidate_selection_when_the_yard_version_changes
+test ImprovementPage_should_drop_mean_gains_when_parts_change
+test ImprovementPage_should_leave_the_hull_untouched_when_initialization_is_cancelled
+test GradePanel_should_invalidate_confirmation_when_donor_changes
+test GradePanel_should_send_no_rebuild_when_applying_blueprints
+test FittingPage_should_show_the_lost_skill_when_extra_replaces_slot_one
+test FittingPage_should_refresh_installed_skills_when_collection_succeeds
+open 0480 Which order editor fields account for the additional width in Papaya and where does collection display the ready port? Use the D106 layout and bindings where unverified.
+open 0490 Which native review combines the refit limits with the improvement losses? Use the D106 layout and bindings where unverified.
+open 0500 What condition selects the short grade confirmation, and how does the original mark a donor as consumed? Use the D106 layout and bindings where unverified.
+open 0510 Which original controls select optional versus dedicated fittings and where is replacement confirmed? Use the D106 layout and bindings where unverified.

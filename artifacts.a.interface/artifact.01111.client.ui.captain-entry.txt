@@ -1,0 +1,38 @@
+title Create a captain or resume a voyage
+status processing
+depends client.session.join, server.session.create-captain
+identity 01111 client.ui.captain-entry
+fact Both versions pass 5006 then 26 to the title helper. [1] [2]
+fact The title helper receives 5008 with 28 at the JP site and 26 at the Papaya site. [3] [4]
+fact The command table lists 15 Character Information. [5]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0340 Wait for Login or Resume success and a current SessionChanged with Players.PlayerId matching RecipientPlayerId. Only a present self row with null CaptainId opens creation. A missing snapshot, missing self or failed read shows retry. Never call EnterSea to probe. Preserve the explicit demo path.
+rule Sailing Era choice (D106) 0340 Show the six basic nations and three learner professions of 00434 as choices subject to validation. Keep name and codes on refusal. After success match returned CaptainId to the roster. Returning captains skip the form. Use ReadCharacter.DockedPort to choose port or resume at sea. A change of account discards the draft and all private panels.
+rule Sailing Era choice (D106) 0340 Login and Resume belong to the session host. Wait for a matching current snapshot even when it arrives before the success callback. Keep demo separate. No automatic creation from an empty or failed read. The title sites are leads only. They do not establish the original creation page or the roster protocol.
+rule Sailing Era choice (D106) 0340 NationCode and home from the start seed in order are 1 Spain / Seville, 2 Portugal / Lisbon, 3 Venice / Venice, 4 France / Marseille, 5 The Netherlands / Amsterdam and 6 England / London. ProfessionCode is 1 Adventure Learner, 2 Trade Learner or 3 Military Learner. Use the codes as strings. Never display a session token.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0340 Sketch = 610x392 | Session > [name] / [nation · home | starting profession] / [Create] [reason · Retry]
+data 0340 Sailing Era routes by native menu ID = 15 opens the existing captain sheet. Creation has its own CreateCaptain route.
+data 0340 Create captain = CreateCaptain(CreateCaptainCommand{RequestId, Name, NationCode, ProfessionCode}) | CreateCaptainResult · Refusal, CaptainId
+data 0340 Captain / refresh (0330) = ReadCharacter() | CharacterView · CaptainId, Name, Nation, HomePort, Profession, DockedPort
+data 0340 Resume at sea (live) = EnterSea(EnterSeaCommand{Start, CaptainId}) | SeaSnapshot · Revision, ServerTime, SeaCode, SeaName, Weather, You, Fleets, Players, Order
+data 0340 Push = SessionChanged | SessionSnapshot · SessionId, RecipientPlayerId, Players, Order
+data 0340 Push = LoggedOutElsewhere | Close private pages
+data 0340 Row = SessionMember · PlayerId, Name, CaptainId, ActiveShipId, Outfit
+data 0340 Row = LoginResult · Outcome, ResumeToken, AccessToken, AccessExpiresAtUtc
+data 0340 Session result from 0320 = Login via the existing host | LoginResult · Outcome
+data 0340 Session result from 0320 = Resume via the existing host | LoginResult · Outcome
+data 0340 Gap = No starting-profile directory on IGameHub. Use the reviewed 00434 codes for input only. LoginResult alone cannot select the branch. SessionHandler.EnterAsync and PublishSessionAsync supply the roster.
+data 0340 Player robot = Delay roster > reconnect existing captain > verify no Create > sign in to empty profile > submit blank name > fix > create Spanish learner > inspect Seville > reconnect > inspect same captain.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part14/009E/Page009E6.cs | JP Function009E6310 title 5006
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part13/009C/Page009C8.cs | Papaya Function009C8C10 title 5006
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part14/009F/Page009F5.cs | JP Function009F5410 title 5008
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part14/009E/Page009EA.cs | Papaya Function009EAFE0 title 5008
+ref [5] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 15
+test CaptainEntry_should_wait_when_self_is_missing
+test CaptainEntry_should_open_creation_when_self_has_no_captain
+test CaptainEntry_should_resume_the_port_when_the_roster_has_a_captain
+open 0340 Which pre-game title actually opens new-character selection? The two title sites do not prove the creation workflow. Use the D106 layout and bindings where unverified.
