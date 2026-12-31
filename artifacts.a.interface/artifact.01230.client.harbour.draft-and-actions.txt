@@ -1,0 +1,41 @@
+title Harbour drafts and command recovery
+status done
+depends client.port.outfit-panel, client.voyage.helm-and-dock, client.play.screen-parts
+identity 01230 client.harbour.draft-and-actions
+rule QuoteDock prices each edited line and the complete fill draft. Show total, shortage and capacity from the reply. Use returned offers and refuse changed terms before submission.
+rule After each accepted line refresh before the next. Resume the unanswered line with its original request ID. Do not charge again after a changed offer.
+rule Every Harbour command uses the hub signature and exact request fields. Confirm current terms only, explain refusals and replay the identical command after a lost reply.
+rule Recheck conversion output, yard version, replacement, incident and speaker on confirmation. Invalidate pending quotes when an update arrives. Do not send expired duel invitations or spend without a price.
+rule Sailing Era choice (D106) 0540 | Allow a captain to check a typed language code for speech or reading. Clear it when the speaker changes. Never assume a resident speaks that language.
+rule After the opening exchange select only an Old Bracelet at the home port. Remember opened chests for the boarded wreck. Require a current fee before mining or spending on a caravan upgrade. Bind buyback to the offered stack and seller. After a lost answer replay admission even when the port has already changed.
+rule If a push invalidates an outstanding dock quote, ask again for the edited count and the complete fill draft. Use the latest server reply. Return from the room through the confirmed exit, clear the speaker and show the returned position.
+rule Requote the selected optional fitting when changing slots. Use blueprint codes and the given remedy code to identify carried items. Stop sea-only reads in port. Check the door before entry. Keep the three middle servings of a course to food.
+data Additional NUnit case = Harbour_should_recheck_the_yard_version_before_placing_an_order
+data Additional NUnit case = Harbour_should_buy_only_the_reviewed_replacement
+data Additional NUnit case = Harbour_should_replay_the_admission_after_a_lost_dock_reply
+data Additional NUnit case = Harbour_should_recheck_the_incident_before_sending_a_remedy
+data Additional NUnit case = Harbour_should_keep_the_specimen_step_after_the_opening_trade
+data Additional NUnit case = Harbour_should_disable_only_the_settled_chest_on_the_boarded_wreck
+data Additional NUnit case = Harbour_should_keep_the_room_return_marker_after_an_accepted_exit
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7857/7857
+test Harbour_should_show_server_totals_when_the_whole_draft_is_quoted
+test Harbour_should_disable_payment_when_the_quote_has_a_shortfall
+test Harbour_should_stop_before_payment_when_quoted_terms_change
+test Harbour_should_resume_the_unanswered_line_when_a_reply_is_lost
+test HarbourCommands_should_match_the_hub_when_sending_each_call
+test HarbourCommands_should_use_the_original_terms_when_confirmed_refused_or_retried
+test Harbour_should_drop_conversion_when_the_output_changes_without_a_push
+test Harbour_should_reject_a_duel_when_the_invitation_expires_during_confirmation
+test Harbour_should_stop_the_service_when_the_speaker_leaves_before_confirmation
+test Harbour_should_withhold_paid_travel_actions_when_no_fee_is_returned
+test Harbour_should_stop_a_buyback_when_the_seller_changes_the_stack_price
+test Harbour_should_replay_dock_when_the_restored_character_is_already_ashore
+test Harbour_should_replay_departure_when_the_restored_character_is_at_sea
+test Harbour_should_refresh_the_edited_draft_when_a_push_overtakes_the_quote
+test Harbour_should_require_a_new_language_code_when_the_speaker_changes
+test Harbour_should_requote_the_same_skill_when_the_optional_slot_changes
+test Harbour_should_cancel_door_entry_when_the_entrance_is_replaced
+test Harbour_should_block_use_of_a_missing_remedy_when_the_ship_has_no_matching_item
+test Harbour_should_allow_only_food_for_the_middle_servings_when_making_a_course
+test Harbour_should_suppress_sea_reads_when_the_ship_returns_to_port
+test Harbour_should_select_blueprints_by_code_when_names_are_translated
