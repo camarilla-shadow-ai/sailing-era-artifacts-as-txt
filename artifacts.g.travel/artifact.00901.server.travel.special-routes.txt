@@ -5,6 +5,7 @@ identity 00901 server.travel.special-routes
 rule Offer local routes only. Validate destination permit and admission. Charge once. Keep mooring, return port and gate server-side. Retain RideXianCoach and ordinary RideCarriage.
 rule From a major city except Istanbul, visit the Small Port Town ferry or use a ticket (1500457) to revisit a cleared land ruin. Return only from the correct entrance. Quest event services require QuestRequired (D25).
 rule Rank completed sailing circuits by best elapsed time per captain in this world. Transport cancels an active run. No cash or narrative reward.
+rule Sailing Era choice: The circumnavigation board reads only this world's completed circuit times, ordered by best time then captain.
 rule Sailing Era choice (D106) | Identical icons in 00820 map Leave Town 133 to Depart, 134 to LeaveFacility, 135 to local transport return, Proceed 137 and 348 to WalkOverland in both directions. Calais via discovered Paris 2 Tow Permits and 50000 per leg, Marseille to Paris free, Great Plains and San Francisco 8 permits with up to 10 goods, Alexandria and Cairo by camel 50000. Free Small Port ferry, one ticket per ruin. Sail from Seville through Buenos Aires, Lima, Manila, Cape Town and back in order.
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~SpecialTravel_|Name~Circumnavigation_|Name~ShipRace|Name~Carriage|Name~Overland|Name~Dungeon' passed 40/40
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal passed 5739/5739 | ./command.e.tests.endtoend.run.sh --no-terminal --settings /tmp/sea30/parallel.runsettings passed 123/123
@@ -14,4 +15,5 @@ test SpecialTravel_should_require_the_fare_when_riding_a_camel
 test SpecialTravel_should_restore_the_origin_when_leaving_small_port
 test SpecialTravel_should_spend_a_ticket_when_revisiting_a_cleared_ruin
 test Circumnavigation_should_rank_only_complete_circuits_when_sailing
+test SpecialTravel_should_rank_circuit_times_when_the_provider_reads
 test Circumnavigation_should_cancel_when_taking_other_transport
