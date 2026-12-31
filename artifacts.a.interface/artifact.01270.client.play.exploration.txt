@@ -1,0 +1,59 @@
+title Exploration commands and recovery
+status done
+depends client.play.state-machines
+identity 01270 client.play.exploration
+rule Match the Exploration package calls to the real hub, including parameter order and JSON fields.
+rule Review current server terms before sending. Refresh settled rows, explain refusals and repeat interrupted orders with the same request identity. Never repeat a ping automatically.
+rule Sailing Era choice (D106) E opens the Exploration directory. Keep unbound actions unavailable. Switch local pages without spending resources.
+rule Use the injected clock for cast readiness, music playback and movement between farm destinations. Do not infer a successful harvest, score or travel result.
+rule Before settlement recheck the captain, port and inventory. Invalidate removed items and changed title selection.
+rule An instrument no longer carried cannot start a new performance.
+rule When a pending cast reaches its completion time read the action again once. Use its returned catch.
+rule Keep the latest pushed checkpoint if an older room read or action answer arrives after the push.
+rule If the captain appears in the current roster during creation, resume without sending another creation.
+rule A lost FinishSong answer retries only the same performance and original millisecond offsets.
+rule Keep a source and eligible recipe ready for the production screen. Explain when that screen is unavailable.
+rule When the board opens from a technician keep the supplied source through its first asynchronous read.
+rule Guild opens the merit panel on Standing. Keep a missing feud panel unavailable.
+rule Send the selected train route to the existing travel screen. Keep missing travel and production screens unavailable.
+rule An event push refreshes the selected office without closing the journal.
+rule Use the Wonders expiry to disable travel and box actions. Keep the exit available.
+rule Only launch a ready party when the returned required jobs are covered.
+rule Use the shared trust requirement and require a crew for aide command.
+rule On the dispatch chart Escape clears the selected approach first.
+rule Give gem finds their own appraiser entry. Keep it unavailable without the other package.
+rule Sailing Era choice (D106) During a timed encounter send steering, firing, strikes and signal inputs directly while the current window is open. Keep explicit review for spending and leaving.
+rule A musician cannot tip another part of the same performance. Keep discovery and card identities distinct.
+rule Show a missing fishing pattern as unavailable. Do not send a guessed hit count.
+data Additional passing case = Exploration_should_match_the_selected_farm_teacher_after_a_delayed_read
+data Additional passing case = Exploration_should_clear_the_marker_before_closing_the_chart
+data Additional passing case = Exploration_should_show_the_gem_appraiser_separately_from_gold
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7920/7920
+test Exploration_should_match_the_hub_when_sending_typed_calls
+test Exploration_should_refresh_or_explain_when_an_order_settles
+test Exploration_should_repeat_the_same_request_when_the_reply_is_lost
+test Exploration_should_block_confirmation_when_terms_change
+test Exploration_should_preserve_the_draft_when_creation_is_refused
+test Exploration_should_keep_request_identity_when_creation_is_interrupted
+test Exploration_should_recheck_the_profile_when_creation_terms_change
+test Exploration_should_follow_the_clock_when_a_cast_is_pending
+test Exploration_should_follow_the_chart_when_playback_changes
+test Exploration_should_stop_walking_when_the_destination_changes
+test Exploration_should_recheck_the_title_when_the_confirmation_opens
+test Exploration_should_cancel_play_when_the_instrument_is_gone
+test Exploration_should_read_the_cast_once_when_completion_is_due
+test Exploration_should_keep_the_room_push_when_look_finishes_late
+test Exploration_should_resume_when_the_roster_confirms_creation
+test Exploration_should_keep_strikes_when_the_finish_reply_is_lost
+test Exploration_should_disable_the_technician_handoff_when_production_is_missing
+test Exploration_should_open_merit_from_the_guild_when_available
+test Exploration_should_preserve_rail_selection_when_handing_off_a_train
+test Exploration_should_refresh_the_selected_office_when_a_new_notice_arrives
+test Exploration_should_keep_chest_and_steering_closed_when_a_route_expires
+test Exploration_should_gate_party_roles_when_assignments_are_missing
+test Exploration_should_disable_command_when_an_aide_lacks_trust
+test Exploration_should_send_one_strike_when_the_opening_is_live
+test Exploration_should_show_beast_impact_when_wonders_are_active
+test Exploration_should_block_a_tip_when_both_musicians_share_a_performance
+test Exploration_should_display_card_identity_when_a_discovery_is_reported
+test Exploration_should_withhold_hits_when_the_timing_pattern_is_missing
