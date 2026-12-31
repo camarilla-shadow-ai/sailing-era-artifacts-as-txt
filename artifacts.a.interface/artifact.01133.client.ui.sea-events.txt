@@ -1,0 +1,37 @@
+title Voyage warnings and remedies
+status processing
+depends client.session.join, server.voyage.hold-infestation
+identity 01133 client.ui.sea-events
+fact Both versions look up message 15502. [1] [2]
+fact Both versions look up message 49914. [3] [4]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0564 Pin warnings above the log while steering. ReadSeaEvents drives condition, start and next tick. Send only the selected incident's Action, including Scrub, Exterminate, Guard or Eradication as supplied. Keep storm, spoilage, loss, shark remedies and dolphin states distinct. Remove cleared incidents on refresh.
+rule Sailing Era choice (D106) 0564 Use ShipMove.CompassReliable to suppress bearing only. Keep the position. Show VoyageImpactView damage, crew loss and stop separately. Show crew Day, Due and Paid with current wallet. Never project payment as a receipt.
+rule Sailing Era choice (D106) 0564 Use the incident ID for responses. The tow rescue message is adjacent evidence only and does not establish the original hazard layout.
+rule Sailing Era choice (D106) 0564 RespondToSeaEvent takes the returned action string for sharks 1500081, sirens 1500041 or kraken 1500079. Show violin priority for sirens. A null Action has no remedy control. No duplicate item use. A fishing refusal never consumes a second bait automatically.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0564 Sketch = 556x250 | Under way [hazard · status · next tick | remedy] / [crew day · paid/due · wallet] / [incident history · heading · damage]
+data 0564 Native trigger = No verified direct command number. Use the entry and events shown here.
+data 0564 Crew day = ReadCrewWages() | CrewWageView? · Day, Due, Paid
+data 0564 Impact history = ReadVoyageImpacts() | VoyageImpactView[] · Id, Tick, Hazard, Damage, CrewLost, Stopped, Heading
+data 0564 Active incidents = ReadSeaEvents() | SeaEventView[] · Id, Condition, Action, StartTick, NextTick
+data 0564 Respond to sea event = RespondToSeaEvent(requestId, incident, action) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0564 Captain / refresh (0330) = ReadCharacter() | CharacterView · Ducats, DockedPort
+data 0564 Active ship / refresh (0380) = ReadShip() | ShipView · Crew, CrewFatigue, CrewLoyalty, Fire, Disorder, Illness, TornRigging, DamagedRudder
+data 0564 Use item (live) = UseItem(UseItemCommand{RequestId, InventoryItemId}) | ItemUseResult · Refusal, Vigor, Ready
+data 0564 Push = SeaMoved | SeaMovement · SeaCode, Revision, ServerTime, Weather, Fleets, Players, Order
+data 0564 Push = NoticeReceived | captain · channel · PlayerNotice · Code, Name, Value, Sides, East, South, Hour, Minute
+data 0564 Row = ShipMove · Id, Position, SailSetting, Speed, CompassReliable, Wrecked, Escorts, IceStatus, Motion
+data 0564 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0564 Gap = Missing paid construction days, next wage quote, hazard radius, reef coordinates, exact expiry and remedy stack IDs. Submit the returned incident action.
+data 0564 Player robot = Enter hazard > inspect next tick > observe unreliable compass with map intact > apply returned remedy > verify removal > inspect crew shortfall and separate impact.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part04/0062/Page00623.cs | JP Function00623170 message 15502
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part04/0061/Page0061D.cs | Papaya Function0061D910 message 15502
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part04/0062/Page00623.cs | JP Function00623170 message 49914
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part04/0061/Page0061D.cs | Papaya Function0061D910 message 49914
+test VoyageAlerts_should_keep_the_map_when_the_compass_is_unreliable
+test VoyageAlerts_should_remove_the_action_when_incident_clears
+open 0564 Which original hazard window renders a remedy and where are its expiry and observation radius displayed? The paired messages are adjacent evidence. Use the D106 layout and bindings where unverified.

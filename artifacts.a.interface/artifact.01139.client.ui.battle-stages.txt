@@ -1,0 +1,76 @@
+title Encounter stages, radar and land battle
+status processing
+depends client.session.join, client.combat.encounter-view
+identity 01139 client.ui.battle-stages
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both combat panel dispatchers distinguish modes zero and one. [1] [2]
+fact Both boarding panels use columns at 44 and 138 and offsets 10, 82 and 102. [3] [4]
+fact Both versions look up message 1291. [5] [6]
+fact Both versions pass 9001 then 231 to the window opener. [7] [8]
+fact The command table lists 53 Battle, 163 Battle, 164 Reinforcements. [9]
+fact Boarding shows sailors, morale, order, deck, attack wait, attack, defence and retreat. [10]
+fact The 9001 path prepares resource 30278 with a 452 by 374 rectangle in JP and 524 by 374 in Papaya. [11] [12]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0980 Frame Centre and RadiusMetres north-up. Suppress helm help, clear pending engagement if contact leaves. BattleStarted installs roster, BattleMoved updates a matching BattleId, BattleEnded closes once. Spectators inspect only. Duplicate messages never replay rewards.
+rule Sailing Era choice (D106) 0980 Melee replaces guns with own left and foe right, crew, attack, guard, ActsFirst, Round and RemainingMilliseconds. Show captain skills and Retreat under own ship. ChooseMelee sends code. Deck needs both votes this round. Restore naval controls on release.
+rule Sailing Era choice (D106) 0980 Land [enemy · health | allies · gauge · NextAtUtc] [Strike · Technique · Item · Revive · Leave]. Select a field enemy or coliseum mission explicitly. Respect RevivalDueUtc. Rejoin through ReadLandBattle. Outside combat Wrecked opens ReadPendingWreck then RecoverWreck with the receipt.
+rule Sailing Era choice (D106) 0980 Boarding follows server phase. There is no separate Board or naval Withdraw method. Send only legal melee codes and use helm movement for an exit. Open the item picker for UseBattleItem. Do not replay old battle commands after reconnection.
+rule Sailing Era choice (D106) 0980 For a restored battle replace subscriptions by BattleId. A spectator sighting brings up the ring and public names only. Show a read-only indicator until the server supplies own controls.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0980 Sketch = full viewport | Battle [clock · ring · wind] / [sea · contacts | skills · card] / [log | guns or own vs enemy · round · retreat | radar] → [result]
+data 0980 Sailing Era routes by native menu ID = 53 and 163 are battle entries, selected contact goes through 1020. 164 opens 0562 reinforcement. Combat transitions follow the server.
+data 0980 Coliseum = ReadColiseum() | ArenaOffer[] · Id, Name, Difficulty, Objectives, Ducats
+data 0980 Enter coliseum = EnterColiseum(requestId, missionId) | LandBattleView · Refusal, BattleId, Outcome, Health, EnemyHealth, Gauge, NextAtUtc, Ducats, Drop, Allies, RevivalDueUtc
+data 0980 Field enemies = ReadFieldEnemies() | FieldEnemy[] · Id, Name, Level, Health
+data 0980 Restore land fight = ReadLandBattle() | LandBattleView
+data 0980 Begin land battle = BeginLandBattle(requestId, enemyId) | LandBattleView
+data 0980 Strike on land = StrikeOnLand(requestId) | LandBattleView
+data 0980 Use land technique = UseLandTechnique(requestId, techniqueId) | LandBattleView
+data 0980 Use land item = UseLandItem(requestId, inventoryItemId) | LandBattleView
+data 0980 Revive on land = ReviveOnLand(requestId, target, inventoryItemId) | LandBattleView
+data 0980 Leave land battle = LeaveLandBattle(requestId) | LandBattleView
+data 0980 Wreck recovery = ReadPendingWreck() | Guid?
+data 0980 Recover wreck = RecoverWreck(RecoveryCommand{RequestId, WreckReceiptId}) | RecoveryResult · Refusal, PortId, Durability
+data 0980 Action / retreat / deck vote (live) = ChooseMelee(MeleeCommand{BattleId, Code}) | BattleMoved • Melees
+data 0980 Use battle item (live) = UseBattleItem(BattleItemCommand{BattleId, RequestId, Code}) | BattleItemUsed • result
+data 0980 Push = BattleStarted | BattleView · BattleId, FleetId, SeaCode, Centre, RadiusMetres, Ships, IsMock
+data 0980 Push = BattleMoved | BattleMovement · BattleId, Step, ServerTime, Ships, Shots, Melees
+data 0980 Push = BattleItemUsed | BattleItemResult · Code, Outcome
+data 0980 Push = BattleEnded | BattleResult · BattleId, Outcome, Step, Ships
+data 0980 Push = BattleSighted | BattleSighting · BattleId, FleetId, Centre, RadiusMetres, Fleet, Players, IsMock
+data 0980 Push = BattleCleared | BattleClearance · BattleId, Outcome
+data 0980 Row = BattleShipView · Id, CaptainId, Name, Hull, OnInitiatingSide, IsAdmiral, MaximumDurability, MaximumCrew, Move
+data 0980 Row = BattleShipMove · Id, Position, Speed, SailSetting, Durability, Crew, Munitions, State, Batteries, Captain, Motion, Melee, TornRigging, DamagedRudder, Armour, Ballistics
+data 0980 Row = MeleeView · OpponentId, Round, RemainingMilliseconds, ActsFirst, Attack, Guard
+data 0980 Row = MeleeExchangeView · FirstId, SecondId, FirstOrder, SecondOrder, FirstLosses, SecondLosses, Ending, FirstRank, SecondRank
+data 0980 Row = LandAllyView · Id, Health, MaximumHealth
+data 0980 Gap = No explicit naval battle snapshot query, deck vote ledger, detailed elemental hit history or technique-learning fields on LandBattleView. Use actual updates only.
+data 0980 Player robot = Enter as spectator > try firing > switch to player fixture > board > vote deck > fight on land > reconnect > inspect cooldown > repeat final message > verify one result > inspect wreck recovery.
+data 0980 Existing test = BattleHud_should_discard_pending_when_fleet_docks
+data 0980 Existing test = BattleHud_should_draw_clock_and_perimeter_when_server_accepts
+data 0980 Existing test = BattleHud_should_preserve_local_stores_when_server_refuses
+data 0980 Existing test = BattleHud_should_restore_remaining_recast_when_client_rejoins
+data 0980 Existing test = BattleHud_should_present_result_once_when_final_update_repeats
+data 0980 Existing test = BattleHud_should_disable_controls_when_spectating
+data 0980 Existing test = EncounterView_should_show_crew_actions_when_boarding_begins
+data 0980 Existing test = EncounterView_should_show_technique_gauge_when_land_fight_begins
+data 0980 Existing test = BattleHud_should_mark_ring_and_ships_on_radar_when_battle_moves
+data 0980 Existing test = BattleHud_should_frame_the_whole_ring_when_battle_begins
+data 0980 Existing test = BattleHud_should_show_the_server_ring_over_the_coast_and_match_the_radar_when_the_banner_ends
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00BF/Page00BF3.cs | JP Function00BF3B00 panel
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00BE/Page00BE7.cs | Papaya Function00BE7150 panel
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00BF/Page00BF4.cs | JP Function00BF4030 melee
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00BE/Page00BE7.cs | Papaya Function00BE7680 melee
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00BF/Page00BF2.cs | JP Function00BF24F0 message 1291
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00BE/Page00BE5.cs | Papaya Function00BE5B40 message 1291
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00464.cs | JP Function00464180 opener 9001
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00464.cs | Papaya Function00464730 opener 9001
+ref [9] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 53,163,164
+ref [10] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | named battle
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007D/Page007D8.cs | JP Function007D8FF0 rectangle before setup 30278
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007D/Page007D0.cs | Papaya Function007D0CB0 rectangle before setup 30278
+test BattleStages_should_ignore_repeated_results_when_rejoining_a_land_fight
+open 0980 Which original fields carry the deck vote state, and how are public spectator gauges clipped? Use the D106 layout and bindings where unverified.

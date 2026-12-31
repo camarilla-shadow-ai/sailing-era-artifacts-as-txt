@@ -1,13 +1,32 @@
 title Pose transition
-status undone
+status processing
 depends client.art.named-captain, server.actor.scene-interaction
 identity 00213 client.actor.pose-transition
 fact The US English emotion table maps Stand and Sit to separate action records. [1]
+fact Both clients have a notice dispatcher here. The exact player seat gesture is unresolved. [3] [4]
 rule Map accepted stand, sit and walk states onto original clips for the bound rig. Transition once on a state change. Keep an idle pose when a clip is missing. Returning from a seated state restores the standing root height.
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 2740 Use accepted EmoteShown captain and key for a mapped posture and TownMoved positions for walking. Bind the clip to the selected rig. Skip repeats, fall back to idle on missing clip, restore standing root before walking. The pose indicator stays beside the actor.
 data Evidence 1 = action_emotion.jsonl / English block 4, record 2
 data Evidence 2 = action_emotion.jsonl / English block 4, record 1
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 2740 Sketch = full viewport | Town [captain · name] / [Stand · Sit] [walk target] / [pose or refusal]
+data 2740 Native trigger = No verified direct command number. Use the entry and events shown here.
+data 2740 Emote (0320) = Emote(key) | bool
+data 2740 Walk in town (0370) = WalkInTown(requestId, east, north, run) | TownPosition · Refusal, CaptainId, Scene, East, North
+data 2740 Push = TownMoved | TownPosition
+data 2740 Push = EmoteShown | captain · key · name
+data 2740 Gap = No persistent pose field on TownPosition or guaranteed sit/stand key list. Do not publish a local animation as another captain's posture.
+data 2740 Player robot = Seat a posed fixture > repeat seated state > stand > walk > compare root height > remove clip > inspect stable idle.
 ref [1] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.txt | Action emotion (US client / action_emotion) / English block 4, record 2
 ref [2] artifacts.d.items-equipment/artifact.00323.shared.catalog.personal-effects.txt | Action emotion (US client / action_emotion) / English block 4, record 1
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part16/00AD/Page00AD5.cs | JP Function00AD53D0 emote
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part16/00AC/Page00ACA.cs | Papaya Function00ACA170 emote
 test PoseTransition_should_restore_standing_height_when_seated_actor_stands
 test PoseTransition_should_keep_current_clip_time_when_duplicate_state_arrives
 test PoseTransition_should_use_idle_when_animation_is_missing
+test PosePanel_should_keep_other_actors_idle_when_one_gesture_arrives
+open 2740 Which paired native dispatch cases are specific to player Stand and Sit? The generic notice handler does not identify them. Use the D106 layout and bindings where unverified.

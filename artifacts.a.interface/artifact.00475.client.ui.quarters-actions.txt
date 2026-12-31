@@ -1,10 +1,32 @@
 title Quarters actions
-status undone
+status processing
 depends server.estate.visit-quarters, server.estate.room-layout, server.estate.workstation-menu, server.crew.royal-fleet-service, server.crew.service-rewards, server.estate.household-storage, server.estate.exhibition-room, server.estate.mannequin-display, client.art.quarters-interiors, client.art.quarters-furnishings, client.art.household-characters
 identity 00475 client.ui.quarters-actions
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
 fact The US client constructs separate move-furniture and alchemy recipe-list windows. The placement window contains a mannequin motion control. [15] [16]
+fact Both versions pass 7701 then 117 to the window opener. [17] [18]
+fact Both versions pass 7704 then 125 to the window opener. [19] [20]
+fact Both versions pass 7714 then 183 to the title helper. [21] [22]
+fact Both versions pass 7711 then 162 to the window opener. [23] [24]
+fact Both versions pass 8806 then 220 to the window opener. [25] [26]
+fact Both clients have a separate furniture placement routine. [27] [28]
+fact The command table lists 179 To Quarters, 180 Visit, 181 Quarters Information, 182 Quarters Storage, 183 Set Aides, 187 Display Equipment, 220 Change Arrangement. [29]
+fact Messages 7704 and 7714 distinguish replacing the mannequin and changing its pose. [30]
+fact Gallery messages distinguish a paid large display of up to 100 real days from a free small display lasting a week. [31]
+fact The 7701 path prepares resource 30099 with a 420 by 404 rectangle in both clients. [32] [33]
+fact The 7704 path prepares resource 30104 with a 636 by 384 rectangle in both clients. [34] [35]
+fact The 7711 path prepares resource 30102 with a 680 by 338 rectangle in both clients. [36] [37]
+fact The 8806 path prepares resource 30271 with a 380 by 378 rectangle in both clients. [38] [39]
 rule At the guard show To Quarters and Visit. Offer visit permission in communication settings. Inside, select the steward for household and exit commands, a named aide for duties and commissioning, or a furnishing for its available workstation actions. Show item, rank, cooldown and ownership feedback from the server.
 rule Double-click a movable object, preview translation and facing, then confirm, cancel or reset. Draw the distinct production, experiment and transmutation controls for the selected station. Production opens the recipe list before consuming anything. Refresh scene, actors, buttons and enabled actions on an authoritative update. A guest sees the same placements and cannot issue owner commands.
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 4780 Show ownership before editing. Guard controls visits, expulsion and entry. Steward offers exit, replacement fee, menus and meals. Review redesign plan, points and LastPaymentDay at home or bank. Display MonthlyAward. Guests inspect only and return to guard on removal.
+rule Sailing Era choice (D106) 4780 Double-click furnishing to preview position and facing against EditableBoundary. Cancel reloads saved layout. Save the displayed Revision and apply newer RoomLayoutChanged only. Confirm removal and replacement. Keep wear, BaseSlots, UsableSlots and BankFeeDucats together. Block bank trade cargo.
+rule Sailing Era choice (D106) 4780 Select installed station by revision. Open recipes before spending, pass SessionId to 0568. Separate home orders, cancel and collection. Mannequins show model, outfit and pose. Exhibition and museum use separate slots, effects and recall. Link gallery swaps to 0566.
+rule Sailing Era choice (D106) 4780 Residents show assignment, standby exchange and service consequences. Compare Ordinary and Royal before confirmation. Keep book instruction separate. Pets show raised slots, feeds and play state. Use a persistent room drawer to avoid walking back to each service.
+rule Sailing Era choice (D106) 4780 Keep the guard, steward, wardrobe, display, station and storage drawers separate. A guest cannot drag furniture. Read back the saved layout before allowing another move.
 data Evidence 1 = command.jsonl / English block 4, record 179
 data Evidence 2 = command.jsonl / English block 4, record 180
 data Evidence 3 = command.jsonl / English block 4, record 183
@@ -15,6 +37,79 @@ data Evidence 7 = command.jsonl / English block 4, record 372
 data Evidence 14 = quarters-visual-sources.tsv / all manual illustration rows, file or URL with evidence and SHA-256
 data Evidence 15 = 0073cc20.c / FUN_0073cc20, construction of CMoveFurnitureWindow and its mannequin motion child
 data Evidence 16 = 00793c10.c / FUN_00793c10, CSelectAlchemyRecipeWindow, recipe array and list child
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 4780 Sketch = 902x554 | Guard [Own / Visit · permission · guests] → room [floor | steward · residents · pets · storage] / [furniture · facing · fee | workshop · orders] / [Move · Save · Cancel · Exit]
+data 4780 Sailing Era routes by native menu ID = 179 and 180 EnterQuarters with the selected owner | 181 ReadQuarters | 182 ReadHousehold | 183 StationAides | 187 DressMannequin | 220 ReadRoomLayout then PreviewRoomLayout
+data 4780 Guard / Guard / refresh = ReadQuartersVisit() | QuartersVisitView? · Guard, InsideHome, VisitsEnabled, Guests
+data 4780 Guard / Allow quarters visits = AllowQuartersVisits(requestId, enabled) | SocialResult
+data 4780 Guard / Enter quarters = EnterQuarters(requestId, owner) | SocialResult
+data 4780 Guard / Leave quarters = LeaveQuarters(requestId) | SocialResult
+data 4780 Guard / Expel quarters guest = ExpelQuartersGuest(requestId, guest) | SocialResult
+data 4780 Estate / Quarters = ReadQuarters() | QuartersView? · Id, CapitalPortId, Rank, Revision, Capacity, Furniture, MonthlyAward
+data 4780 Estate / Estate inventory = ReadEstateInventory() | EstateInventoryView · Choices, Effects
+data 4780 Estate / Buy quarters = BuyQuarters(requestId) | SocialResult
+data 4780 Estate / Redesign = ReadRedesign() | RedesignView? · CurrentPlan, SelectedPlan, Points, LastPaymentDay, Plans
+data 4780 Estate / Redesign quarters = RedesignQuarters(requestId, plan, bank, materials) | SocialResult
+data 4780 Steward / Steward = ReadSteward(home) | StewardView? · Assigned, ReplacementFeeDucats, Choices, Menu
+data 4780 Steward / Change steward = ChangeSteward(requestId, home, person) | SocialResult
+data 4780 Steward / Order home meal = OrderHomeMeal(requestId, home, food, drink) | TavernMealResult · Refusal, PaidDucats, VigorRestored, Vigor, SecondsLeft, RequiredValue, MissingDucats
+data 4780 Storage / Household = ReadHousehold(atBank, category) | HouseholdView? · BankFeeDucats, BaseSlots, UsableSlots, FurnitureDurability, Contents
+data 4780 Storage / Transfer household = TransferHousehold(HouseholdRequest{RequestId, AtBank, Category, Deposit, Withdrawal}) | SocialResult
+data 4780 Storage / Repair furniture = RepairFurniture(requestId, furniture, tool) | SocialResult
+data 4780 Residents / Standby aides = ReadStandbyAides() | StandbyView? · Revision, Slots, Residents
+data 4780 Residents / Station aides = StationAides(requestId, revision, residents, confirm) | SocialResult
+data 4780 Residents / Preview aide service = PreviewAideService(aide) | ServiceOfferView? · Aide, Ordinary, Royal, Skills, ReplacesBook, LeavesRoster
+data 4780 Residents / Commission royal aide = CommissionRoyalAide(requestId, aide, skill, confirm) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 4780 Residents / Aide instruction book = ReadAideInstructionBook() | Guid?
+data 4780 Residents / Teach from book = TeachFromBook(requestId, aide) | SocialResult
+data 4780 Residents / Service clerk = ReadServiceClerk() | NationalServiceView[] · Record, Aide, Nation, Royal, Day, Rank, Adventure, Trade, Battle
+data 4780 Residents / Commission aide = CommissionAide(requestId, aide, confirm) | SocialResult
+data 4780 Pets / Play with pet = PlayWithPet(requestId, raised, toy) | SocialResult
+data 4780 Pets / Pet roster = ReadPetRoster() | PetRosterView · Slots, Counters, Raised
+data 4780 Pets / Register pet = RegisterPet(requestId, deed) | SocialResult
+data 4780 Pets / Swap pet = SwapPet(requestId, counter, raised, deed) | SocialResult
+data 4780 Pets / Feed pet = FeedPet(requestId, raised, food) | SocialResult
+data 4780 Pets / Pet catalog (0350) = ReadPetCatalog() | PetSpeciesView[] · Species, Name, Client, Korean, Rank, Certificate, DeedItem, Color, Meals, Abilities
+data 4780 Wardrobe / Mannequins = ReadMannequins(home) | MannequinView[] · Number, Pose, Outfit, Model
+data 4780 Wardrobe / Dress mannequin = DressMannequin(requestId, home, number, inventory) | SocialResult
+data 4780 Wardrobe / Retrieve clothing = RetrieveClothing(requestId, home, number, slot) | SocialResult
+data 4780 Wardrobe / Pose mannequin = PoseMannequin(requestId, home, number, pose) | SocialResult
+data 4780 Wardrobe / Replace mannequin (0566) = ReplaceMannequin(requestId, home, slot, model) | SocialResult
+data 4780 Display / Exhibition = ReadExhibition(home) | ExhibitionView? · Room, Slots, MaximumEffects, Pieces, Effects
+data 4780 Display / Buy exhibition = BuyExhibition(requestId) | SocialResult
+data 4780 Display / Exhibit at home = ExhibitAtHome(requestId, home, inventory, slot) | SocialResult
+data 4780 Display / Retrieve exhibit = RetrieveExhibit(requestId, home, piece) | SocialResult
+data 4780 Display / Select exhibition effect = SelectExhibitionEffect(requestId, home, effect, enable) | SocialResult
+data 4780 Display / Museum = ReadMuseum() | MuseumView? · Slots, Exhibits
+data 4780 Display / Lend ornament = LendOrnament(requestId, inventory, slot) | SocialResult
+data 4780 Display / Recall ornament = RecallOrnament(requestId, exhibit) | SocialResult
+data 4780 Display / Display in quarters (0566) = DisplayInQuarters(requestId, home, inventory, slot) | SocialResult
+data 4780 Display / Preview exhibit swap (0566) = PreviewExhibitSwap(home, piece, inventory) | ExhibitionEffect[]? · Effect, Name, Points, Rank, Active, ChangePercent, ChancePercent, ExtraQuantity, VigorChange
+data 4780 Display / Swap exhibit (0566) = SwapExhibit(requestId, home, piece, inventory) | SocialResult
+data 4780 Station / Open workstation = OpenWorkstation(requestId, furnishingId, installationRevision) | WorkstationView? · SessionId, Transmutation, Recipes, Experiments
+data 4780 Station / Home production = ReadHomeProduction(aideId) | HomeProductionView? · Recipes, Orders, Products
+data 4780 Station / Order home production = OrderHomeProduction(requestId, aideId, recipeId, dailyQuantity) | SocialResult
+data 4780 Station / Cancel home production = CancelHomeProduction(requestId, orderId) | SocialResult
+data 4780 Station / Collect home production = CollectHomeProduction(requestId, stackId, quantity) | SocialResult
+data 4780 Station / Recipe list (0568) = ReadRecipes(RecipeQuery{Code, Source, Skill, Search, Research, Offset, StationSessionId, ProductCode}) | RecipeView[] · Code, Name, RecipeId, Version, CostDucats, Skills, Ingredients, Products, Sources, Reasons, Conflicts, Gates, Editions, IsDesigned, Design, DesignTemplate, VigorPerCraft, Chances
+data 4780 Station / Produce (0568) = ExecuteRecipe(ExecuteRecipeCommand{RequestId, RecipeId, Version, RecipeSourceId, BatchSize, BookInventoryItemId, StationSessionId, FromMyRecipe, ExperimentCellId, GuaranteedGreatSuccessInventoryItemId, TargetInventoryItemId}) | ProductionResult · Refusal, ReceiptId, CostDucats, Vigor, Crafts
+data 4780 Layout / Install furniture = InstallFurniture(requestId, item) | SocialResult
+data 4780 Layout / Remove furniture = RemoveFurniture(requestId, furniture) | SocialResult
+data 4780 Layout / Layout / reload = ReadRoomLayout(home) | LayoutView? · Home, Revision, Layout, EditableBoundary, Objects
+data 4780 Layout / Preview room layout = PreviewRoomLayout(home, RoomTransform{Target, East, North, FacingDegrees}) | LayoutView?
+data 4780 Layout / Save room layout = SaveRoomLayout(requestId, home, revision, RoomTransform{Target, East, North, FacingDegrees}) | SocialResult
+data 4780 Layout / Reset room layout = ResetRoomLayout(requestId, home) | SocialResult
+data 4780 Push = RoomLayoutChanged | LayoutView
+data 4780 Push = SessionChanged | SessionSnapshot · SessionId, RecipientPlayerId, Players, Order
+data 4780 Row = LayoutObject · Kind, Movable, Transform
+data 4780 Row = RaisedPetView · Pet, Species, Name, Color, Intimacy, Slot, SeaNotice
+data 4780 Row = MuseumLoan · Exhibit, Slot, Discovery, Culture, IsOwner
+data 4780 Row = HouseholdRow · Id, Definition, Slot, Quantity
+data 4780 Row = RedesignOption · PlanId, Name, Rank, Level, Fame, CourtRank, DailyFee, Goal, LossPercent, Guests, Aides, Mannequins, Ornaments, Slots, Materials, Multipliers
+data 4780 Row = MannequinPiece · Item, Slot
+data 4780 Gap = No generic visit-ended callback on IGameClient. Recheck ReadQuartersVisit on roster changes and reconnect. Only layout has RoomLayoutChanged.
+data 4780 Player robot = Enter as owner and guest > preview a turn > cancel > save another move > inspect guest update > open bench > check recipe list > expel guest > verify guard and lost edit controls.
 output assets/ui/quarters-actions.png
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.txt | Command (US client / command) / English block 4, record 179
 ref [2] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.txt | Command (US client / command) / English block 4, record 180
@@ -32,7 +127,32 @@ ref [13] https://www.gamecity.ne.jp/dol/start/manual/images/chap06/ico-apartment
 ref [14] artifacts.o.art/artifact.00474.client.art.household-characters.txt | Quarters visual sources (Research index / quarters-visual-sources) / all manual illustration rows, file or URL with evidence and SHA-256
 ref [15] map.txt | Source 29 / FUN_0073cc20, construction of CMoveFurnitureWindow and its mannequin motion child
 ref [16] map.txt | Source 30 / FUN_00793c10, CSelectAlchemyRecipeWindow, recipe array and list child
+ref [17] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | JP Function004585D0 opener 7701
+ref [18] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | Papaya Function00458AA0 opener 7701
+ref [19] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | JP Function004589A0 opener 7704
+ref [20] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | Papaya Function00458E70 opener 7704
+ref [21] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0074/Page00740.cs | JP Function00740F10 title 7714
+ref [22] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0073/Page0073C.cs | Papaya Function0073CA30 title 7714
+ref [23] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | JP Function004587B0 opener 7711
+ref [24] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | Papaya Function00458C80 opener 7711
+ref [25] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00463.cs | JP Function00463660 opener 8806
+ref [26] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00463.cs | Papaya Function00463AE0 opener 8806
+ref [27] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0074/Page00741.cs | JP Function00741100 furniture
+ref [28] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0073/Page0073C.cs | Papaya Function0073CC20 furniture
+ref [29] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 179,180,181,182,183,187,220
+ref [30] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 1746
+ref [31] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 2746–2747
+ref [32] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0071/Page00716.cs | JP Function00716150 rectangle before setup 30099
+ref [33] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0071/Page00712.cs | Papaya Function00712010 rectangle before setup 30099
+ref [34] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0071/Page00717.cs | JP Function00717C60 rectangle before setup 30104
+ref [35] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0071/Page00713.cs | Papaya Function00713B00 rectangle before setup 30104
+ref [36] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0071/Page00719.cs | JP Function00719A90 rectangle before setup 30102
+ref [37] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0071/Page00715.cs | Papaya Function00715830 rectangle before setup 30102
+ref [38] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0074/Page00742.cs | JP Function00742B30 rectangle before setup 30271
+ref [39] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0073/Page0073E.cs | Papaya Function0073E650 rectangle before setup 30271
 test QuartersActions_should_show_recipe_list_when_owner_selects_bench_production
 test QuartersActions_should_offer_royal_and_ordinary_service_when_selected_aide_qualifies
 test QuartersActions_should_restore_prior_transform_when_owner_cancels_preview
 test QuartersActions_should_show_guard_when_server_ends_guest_visit
+test QuartersDrawer_should_ignore_an_older_layout_when_a_save_is_visible
+open 4780 Which original placement gestures preview, commit or revert an object in a guest’s presence? Use the D106 layout and bindings where unverified.

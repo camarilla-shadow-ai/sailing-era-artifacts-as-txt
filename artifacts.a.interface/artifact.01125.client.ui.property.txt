@@ -1,0 +1,104 @@
+title Property, bazaar, mail and parcels
+status processing
+depends client.session.join, server.inventory.property
+identity 01125 client.ui.property
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 6387 then 273 to the window opener. [1] [2]
+fact Both versions pass 6388 then 273 to the title helper. [3] [4]
+fact Both versions pass 6390 then 273 to the title helper. [5] [6]
+fact Both versions pass 6311 then 61 to the title helper. [7] [8]
+fact Both versions pass 7106 then 136 to the window opener. [9] [10]
+fact Both versions pass 50400 then 372 to the window opener. [11] [12]
+fact Both clients separate CBazaarAgentCollectItemWindow from listing. [13] [14] [15]
+fact Aide listing has its own paired routines. [16] [17] [18]
+fact The command table lists 33 Bazaar, 39 Mail, 51 View Bazaar Goods, 175 Receive Item, 297 Aide Bazaar. [19]
+fact The aide must be on standby with trust at least 50. Collection separates bank proceeds from unsold goods at the original town. Resume retains the closing time. [20]
+fact The mail messages distinguish a 128-recipient ceiling, attachment expiry after 30 days and a 50-item collection display. [21]
+fact The 6387 path prepares resource 30293 with a 417 by 257 rectangle in JP and 481 by 257 in Papaya. [22] [23]
+fact The 6311 path prepares resource 30250 with a 648 by 394 rectangle in both clients. [24] [25]
+fact The 7106 path prepares resource 30197 with a 664 by 398 rectangle in both clients. [26] [27]
+fact The 50400 path prepares resource 30394 with a 700 by 416 rectangle in both clients. [28] [29]
+fact The CMailEditWindow attachment path has 15902, then message 6327 and child 10065 in both builds. [30] [31]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0556 Bazaar lists seller, stock, unit price, search fee and visibility. Keep direct sale separate from an aide's stall. Show Trust and Available. Below 50 show the threshold beside the unavailable aide. Open or close through 0350. ManageStall Pause, Resume and Collect use StallView.Id. Keep Money, Unsold, Paused and Until together.
+rule Sailing Era choice (D106) 0556 Trade drawer shows both offers, Revision, ExpiresAtUtc and both confirmations. Edits clear prior consent. Never auto-confirm a revision. Refresh custody on settlement or cancellation. Lock controls use 0430. Show Origin and lock before moving any stack.
+rule Sailing Era choice (D106) 0556 Mail [unread · sender · sent · attachment | message · Reply]. ReadInbox then OpenMail for selected Id. Use single or group delivery with explicit recipients. Keep draft on refusal. Gift and pack flow opens bank Parcels by offset with Mail, Sender, Item, Quantity and Until. Collect only against the selected gift.
+rule Sailing Era choice (D106) 0556 Shared cargo shows numbered store, port, expiry, Free and Lots. Choose deposit or withdrawal once. Keep Crest, Decoration and SailorEquipment private boxes separate via ReadPersonalBox. Restore the selected store after refresh.
+rule Sailing Era choice (D106) 0556 Mail and parcels keep independent selections. Changing a trade offer cancels the previous revision review. A change of seller clears all prices. Refresh listing and bag together after purchase.
+rule Sailing Era choice (D106) 0556 OpenMail is the read action for the selected message. Reply creates a fresh draft addressed to Sender. SendMail and SendGroupMail carry text. SendGift handles the attachment independently. Only ReadAtUtc confirms read status on the next header read.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0556 Sketch = 854x530 | Community > [Bazaar · Aide stall · Trade · Mail · Parcels · Shared] / [listing or sender · condition · units · price/expiry | contents] / [Review · Confirm · Collect]
+data 0556 Sailing Era routes by native menu ID = 33 OpenBazaar | 39 ReadInbox | 51 ReadCaptainBazaar | 175 ReadParcels then CollectGift | 297 ReadPropertyDesk then ManageStall
+data 0556 Property / Property = ReadPropertyDesk() | PropertyDesk · Aides, Stalls, Items
+data 0556 Property / Pause / Resume / Collect = ManageStall(requestId, stall, action) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0556 Property / Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0556 Property / Lock / Unlock (0430) = LockItem(requestId, stack, locked) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
+data 0556 Bazaar / Open bazaar (0350) = OpenBazaar(requestId, aide, cargo, price) | SocialResult
+data 0556 Bazaar / Close bazaar (0350) = CloseBazaar(requestId, stall) | SocialResult
+data 0556 Bazaar / Inspect stall (0320) = ReadCaptainBazaar(seller) | BazaarListing[] · Id, Seller, Stock, UnitDucats, Fee, Searchable
+data 0556 Bazaar / Exhibit goods (0320) = ExhibitGoods(requestId, stack, cargo, price, searchable) | SocialResult
+data 0556 Bazaar / Withdraw goods (0320) = WithdrawGoods(requestId, listing) | SocialResult
+data 0556 Bazaar / Buy bazaar goods (0320) = BuyBazaarGoods(requestId, seller, listing, search) | SocialResult
+data 0556 Trade / Trade offers (0320) = ReadTrades() | CaptainTradeView[] · Id, Revision, Sender, Recipient, ExpiresAtUtc, Offered, Requested, SenderConfirmed, RecipientConfirmed
+data 0556 Trade / Offer trade (0320) = OfferTrade(requestId, recipient, stack, cargo) | SocialResult
+data 0556 Trade / Revise trade (0320) = ReviseTrade(requestId, tradeId, revision, stack, cargo) | SocialResult
+data 0556 Trade / Confirm trade (0320) = ConfirmTrade(requestId, tradeId, revision) | SocialResult
+data 0556 Trade / Cancel trade (0320) = CancelTrade(requestId, tradeId) | SocialResult
+data 0556 Mail / Send group mail = SendGroupMail(requestId, recipients, text) | SocialResult
+data 0556 Mail / Send mail (0320) = SendMail(requestId, recipient, text) | SocialResult
+data 0556 Mail / Mail (0320) = ReadInbox() | MailHeader[] · Id, Sender, SentAtUtc, ReadAtUtc, Attachment
+data 0556 Mail / Select message (0320) = OpenMail(requestId, messageId) | string?
+data 0556 Parcels / Parcels = ReadParcels(offset) | ParcelView[] · Mail, Sender, Item, Quantity, Until
+data 0556 Parcels / Buy delivery pack (0320) = BuyDeliveryPack(requestId) | SocialResult
+data 0556 Parcels / Send gift (0320) = SendGift(requestId, recipient, text, stack) | SocialResult
+data 0556 Parcels / Collect gift (0320) = CollectGift(requestId, mail) | SocialResult
+data 0556 Storage / Shared cargo = ReadSharedCargo(number) | CargoStoreView? · Port, Until, Free, Lots
+data 0556 Storage / Move shared cargo = MoveSharedCargo(requestId, number, lot, withdraw) | SocialResult
+data 0556 Storage / Open box (0430) = ReadPersonalBox(kind, number) | PersonalBoxView? · Capacity, Until, Ducats, Items, Ship, ShipType
+data 0556 Purse / Captain / refresh (0330) = ReadCharacter() | CharacterView · Ducats, DockedPort
+data 0556 Push = NoticeReceived | captain · channel · PlayerNotice · Code, Name, Value, Sides, East, South, Hour, Minute
+data 0556 Row = StallView · Id, Aide, Port, Until, Paused, Money, Unsold, Price
+data 0556 Row = StallAide · Id, Name, Trust, Available
+data 0556 Row = PropertyItem · Stack, Locked, Origin
+data 0556 Row = TradeStackView · StackId, DefinitionId, Cargo, Quantity, Durability, Charges, ExpiresAtUtc, CostDucats, OriginId, Improvements
+data 0556 Gap = ReadInbox returns no subject or body preview. ParcelView lacks a display name. No background mail callback or seller activity feed. Requery on focus.
+data 0556 Player robot = Send to two captains > open unread header > inspect expiry > collect at bank > retry same request > revise a trade after one confirmation > inspect both consents > try Trust 49 then 50 > pause and resume.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00465.cs | JP Function004650E0 opener 6387
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00465.cs | Papaya Function00465680 opener 6387
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0087/Page00879.cs | JP Function00879AA0 title 6388
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0087/Page00871.cs | Papaya Function008712B0 title 6388
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0087/Page00879.cs | JP Function00879BF0 title 6390
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0087/Page00871.cs | Papaya Function00871400 title 6390
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008C/Page008CC.cs | JP Function008CCDF0 title 6311
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008C/Page008C5.cs | Papaya Function008C5D90 title 6311
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | JP Function00455520 opener 7106
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | Papaya Function00455970 opener 7106
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046C.cs | JP Function0046C3A0 opener 50400
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046C.cs | Papaya Function0046C850 opener 50400
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0087/Page0087B.cs | JP Function0087B130 Both
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0087/Page00872.cs | Papaya Function00872940 Both
+ref [15] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 181
+ref [16] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part05/0064/Page0064A.cs | JP Function0064AE20 Aide
+ref [17] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part05/0064/Page00645.cs | Papaya Function00645BE0 Aide
+ref [18] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 181
+ref [19] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 33,39,51,175,297
+ref [20] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 3055–3065
+ref [21] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 3142–3146
+ref [22] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0087/Page00878.cs | JP Function00878EC0 rectangle before setup 30293
+ref [23] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0087/Page00870.cs | Papaya Function008706D0 rectangle before setup 30293
+ref [24] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007D/Page007D0.cs | JP Function007D0ED0 rectangle before setup 30250
+ref [25] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007C/Page007C8.cs | Papaya Function007C8E00 rectangle before setup 30250
+ref [26] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0072/Page0072C.cs | JP Function0072C560 rectangle before setup 30197
+ref [27] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0072/Page00728.cs | Papaya Function007281F0 rectangle before setup 30197
+ref [28] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006C/Page006CE.cs | JP Function006CE510 rectangle before setup 30394
+ref [29] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006C/Page006CA.cs | Papaya Function006CA1D0 rectangle before setup 30394
+ref [30] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008C/Page008CC.cs | JP Function008CC620 paired control path
+ref [31] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008C/Page008C5.cs | Papaya Function008C55C0 paired control path
+test PropertyPanel_should_clear_consent_when_a_trade_is_revised
+test PropertyPanel_should_block_aide_stall_when_trust_is_49
+test PropertyPanel_should_offer_an_available_aide_when_trust_is_50
+test ParcelPanel_should_refresh_the_bank_when_collection_succeeds
+open 0556 How do the original attachment and aide collection dialogs handle a changed recipient or an expired listing? Use the D106 layout and bindings where unverified.

@@ -1,0 +1,73 @@
+title Battle campaign board
+status processing
+depends client.session.join, client.bc.operation-board
+identity 01146 client.ui.campaign
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 7901 then 143 to the window opener. [1] [2]
+fact Both versions pass 7902 then 144 to the title helper. [3] [4]
+fact Both versions pass 7903 then 145 to the window opener. [5] [6]
+fact Both versions pass 7904 then 146 to the window opener. [7] [8]
+fact Both versions pass 7905 then 145 to the title helper. [9] [10]
+fact The command table lists 200 Battle Campaign Transport, 202 Mission List, 203 Mission Information, 204 Battle Achievements. [11]
+fact Message 7913 requires two or more members on each side. [12]
+fact The 7901 path prepares resource 30117 with a 642 by 362 rectangle in both clients. [13] [14]
+fact The 7903 path prepares resource 30116 with a 624 by 418 rectangle in both clients. [15] [16]
+fact The 7904 path prepares resource 30206 with a 656 by 396 rectangle in both clients. [17] [18]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 4070 Show campaign nations, AvailableSides and InfluenceSettlement. Board, Disembark and Return use stored transport state. Distinguish unscheduled from unknown. Keep running missions inspectable. Prompt for a private key only when needed. Never redisplay it.
+rule Sailing Era choice (D106) 4070 Plan selects one of the returned maps, size, interval, comment, cap and effects. Use Create, Join, Leave, Change, Recruit, Ready and Start on the selected mission. Clear stale readiness after Revision changes. Explain missing side or unready member before leader launch.
+rule Sailing Era choice (D106) 4070 In play show West/East score, ship East/North and Hull, ReloadAtUtc and RespawnAtUtc. Route Move, Fire, Withdraw and Sortie through CampaignFight. Restore stage from reads. Show provisional and ranked records, personal and national totals separately. Claim an actual entitlement once.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 4070 Sketch = 952x590 | Port > [side · ticket · arrival · return] → HQ [Missions · Plan · Current · Records · Rewards] / [map · leader · levels · lock | west/east roster · ready] / [Join · Start]
+data 4070 Sailing Era routes by native menu ID = 200 CampaignTransport | 202 ReadCampaignMissions | 203 ReadCampaignMatch | 204 ReadCampaignRecords
+data 4070 Campaign rewards = ReadCampaignRewards() | CampaignEntitlement[] · Mission, Battle, Version, Ducats
+data 4070 Claim campaign reward = ClaimCampaignReward(requestId, mission) | CampaignPayment · Refusal, Receipt
+data 4070 Campaign records = ReadCampaignRecords(campaign) | CampaignRecords? · Campaign, Previous, Label, Version, LifetimeWins, WestWins, EastWins, Personal, Ranked, Results
+data 4070 Match action = CampaignFight(requestId, MatchOrder{Action, Mission, Target, East, North}) | MatchAnswer · Refusal, Match
+data 4070 Campaign match = ReadCampaignMatch(mission) | MatchView? · Mission, West, East, Winner, Ships
+data 4070 Missions = ReadCampaignMissions() | CampaignBoard · Maps, Missions, SupportedEffects, Consorts, Points, Payout
+data 4070 Mission action = CampaignLobby(requestId, MissionOrder{Action, Mission, Plan, Key}) | MissionAnswer · Refusal, Mission
+data 4070 Campaign = ReadCampaign() | CampaignView · Refusal, Campaign, ClosesAtUtc, WestNation, EastNation, AvailableSides, Ticket, Origin, Stage, Side, ArrivalUtc, InfluenceSettlement
+data 4070 Ticket action = CampaignTransport(requestId, action, side) | CampaignView
+data 4070 Competition lobby (0566) = ReadCompetitionLobby() | CompetitionLobbyView · Entrance, Crowd, Proposed, Mode, Aide, Shared, RomanCoins, Rome, Ganador, MayReturn
+data 4070 Row = MissionMap · Id, Name
+data 4070 Row = MissionMember · Captain, Side, Ready, Volunteer
+data 4070 Row = MissionListing · Id, Planner, Revision, Plan, Private, Members, Battle, LockedAtUtc
+data 4070 Row = MatchShip · Captain, East, North, Hull, Maximum, RespawnAtUtc, ReloadAtUtc, DisconnectedAtUtc, Outcome, Restoration
+data 4070 Gap = MissionMap only has Id and Name. Missing zone geometry, score events, full match countdown, region and next opening on CampaignView. MissionOrder has no expected revision. No placeholder map or inferred kill credit.
+data 4070 Player robot = Use four captains > board > create a private mission > try wrong key > join > ready > inspect map switch > start > inspect defeat and respawn > reconnect > claim > inspect records.
+data 4070 Existing test = BcBoard_should_show_five_layout_previews_when_planner_opens_battlefield_list
+data 4070 Existing test = BcBoard_should_show_missing_second_member_when_side_has_one_player
+data 4070 Existing test = BcBoard_should_show_password_prompt_and_preserve_selection_when_private_join_fails
+data 4070 Existing test = BcBoard_should_clear_ready_icons_when_server_revision_changes
+data 4070 Existing test = BcBoard_should_show_zone_points_and_countdown_when_match_state_advances
+data 4070 Existing test = BcBoard_should_show_respawn_timer_and_recruitment_when_defeated_captain_lacks_crew
+data 4070 Existing test = BcBoard_should_show_net_8_rate_4_and_provisional_when_example_has_1200_seconds
+data 4070 Existing test = BcBoard_should_show_current_previous_and_lifetime_separately_when_records_are_opened
+data 4070 Existing test = BcBoard_should_restore_correct_screen_when_client_reconnects_in_each_state
+data 4070 Existing test = BcBoard_should_allow_claim_and_return_when_campaign_is_closed
+data 4070 Existing test = BcBoard_should_never_return_secret_key_when_list_details_or_records_are_requested
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00459.cs | JP Function00459790 opener 7901
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00459.cs | Papaya Function00459C60 opener 7901
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006B/Page006B6.cs | JP Function006B6B90 title 7902
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006B/Page006B2.cs | Papaya Function006B2370 title 7902
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00459.cs | JP Function00459840 opener 7903
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00459.cs | Papaya Function00459D10 opener 7903
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00459.cs | JP Function004598F0 opener 7904
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00459.cs | Papaya Function00459DC0 opener 7904
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006B/Page006B5.cs | JP Function006B5560 title 7905
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006B/Page006B0.cs | Papaya Function006B0D40 title 7905
+ref [11] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 200,202,203,204
+ref [12] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 3043
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006B/Page006B9.cs | JP Function006B9F70 rectangle before setup 30117
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006B/Page006B5.cs | Papaya Function006B57B0 rectangle before setup 30117
+ref [15] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006B/Page006B0.cs | JP Function006B0160 rectangle before setup 30116
+ref [16] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006A/Page006AB.cs | Papaya Function006AB940 rectangle before setup 30116
+ref [17] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0088/Page00884.cs | JP Function00884E70 rectangle before setup 30206
+ref [18] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0087/Page0087C.cs | Papaya Function0087C680 rectangle before setup 30206
+test CampaignDesk_should_disable_join_when_the_mission_is_running
+test CampaignDesk_should_clear_ready_indicators_when_revision_changes
+open 4070 Which native readiness buttons disappear after launch and where is the respawn clock shown? Use the D106 layout and bindings where unverified.

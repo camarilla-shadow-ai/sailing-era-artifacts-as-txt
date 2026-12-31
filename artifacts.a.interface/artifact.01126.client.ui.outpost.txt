@@ -1,0 +1,53 @@
+title Outpost donations and national standings
+status processing
+depends client.session.join, server.world.outpost-services
+identity 01126 client.ui.outpost
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 7008 then 114 to the window opener. [1] [2]
+fact Both versions pass 6904 then 112 to the window opener. [3] [4]
+fact Both versions pass 6824 then 113 to the window opener. [5] [6]
+fact Both versions pass 7004 then 64 to the window opener. [7] [8]
+fact The command table lists 100 Invest, 101 Investment Status. [9]
+fact Development messages group 7008, 7018–19, 6904, 6911 and 6824. [10]
+fact The 7008 path prepares resource 30113 with a 648 by 378 rectangle in both clients. [11] [12]
+fact The 6904 path prepares resource 30112 with a 680 by 338 rectangle in both clients. [13] [14]
+fact The 6824 path prepares resource 30114 with a 704 by 420 rectangle in both clients. [15] [16]
+fact The 7004 path prepares resource 30029 with a 604 by 398 rectangle in JP and 684 by 398 in Papaya. [17] [18]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0557 Show all tracks side by side to distinguish the affected score. Use selected offer kind and matching asset ID. Warn about a presentation card in the deck and ship loss. Never mark confirmed on selection. Stop on Refusal, exhausted quota or an unmet condition.
+rule Sailing Era choice (D106) 0557 Keep investor standings separate from current captain shares and rerender both after an accepted donation.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0557 Sketch = 754x464 | Outpost > [Culture · Commerce · Military] [lots left · Monday] / [offer · asset · progress | ownership · loss warning] / [Present · Supply · Donate ship · Investors]
+data 0557 Sailing Era routes by native menu ID = 100 and 101 link to 0470. Use ReadOutpost and DonateOutpost for national efforts and ReadInvestorRankings for standings.
+data 0557 Donation tracks = ReadOutpost() | OutpostWindow? · Port, Type, Culture, Commerce, Military, LotsLeft, Monday, Refusal, Offers, Investors
+data 0557 Donate outpost = DonateOutpost(requestId, kind, assetId, confirmed) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0557 Investor rankings (0566) = ReadInvestorRankings() | RailwayStandings · Campaign, Beneficiary, Ends, Lifetime, Emergency
+data 0557 Share terms (0470) = ReadInvestment() | InvestmentView? · Port, SharePriceDucats, AffordableShares, InvestedDucats, Rank, DevelopmentPoints, NextReward, RemainingDucats, InfluenceBonusPercent, LateShare, DucatsPerPoint, LateCaptains
+data 0557 Row = OutpostChoice · Kind, Asset, Definition, Name, Track, Quantity, Growth, Experience, Awards, Refusal
+data 0557 Row = TownInvestor · Captain, Investment
+data 0557 Gap = No independent donation simulation method. Use returned offers and server warnings, no projected new ranking.
+data 0557 Player robot = Choose deck card > cancel > present a verified card > inspect quota > reopen > preview spare ship > keep it > inspect investors.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00454.cs | JP Function00454DF0 opener 7008
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | Papaya Function00455240 opener 7008
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00454.cs | JP Function00454D50 opener 6904
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | Papaya Function004551A0 opener 6904
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00454.cs | JP Function00454E90 opener 6824
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | Papaya Function004552E0 opener 6824
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function004525F0 opener 7004
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function004529A0 opener 7004
+ref [9] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 100,101
+ref [10] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 1683
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007E/Page007E1.cs | JP Function007E1E50 rectangle before setup 30113
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007D/Page007D9.cs | Papaya Function007D9AC0 rectangle before setup 30113
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007A/Page007A7.cs | JP Function007A7330 rectangle before setup 30112
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/0079/Page0079E.cs | Papaya Function0079ECA0 rectangle before setup 30112
+ref [15] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007B/Page007B2.cs | JP Function007B24C0 rectangle before setup 30114
+ref [16] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007A/Page007A9.cs | Papaya Function007A9E20 rectangle before setup 30114
+ref [17] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007C/Page007C6.cs | JP Function007C6850 rectangle before setup 30029
+ref [18] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007B/Page007BE.cs | Papaya Function007BE630 rectangle before setup 30029
+test OutpostPanel_should_preserve_the_ship_when_confirmation_is_cancelled
+test OutpostPanel_should_stop_supplies_when_lots_are_exhausted
+open 0557 Which original prompts name the points gained before a ship donation? Use the D106 layout and bindings where unverified.

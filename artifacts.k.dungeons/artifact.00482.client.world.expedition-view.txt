@@ -1,12 +1,25 @@
 title Expedition view
-status undone
+status processing
 depends client.testing.render-capture, client.combat.encounter-view, server.world.expedition-objectives, server.world.fort-deep-expedition, server.world.expedition-recovery
 identity 00482 client.world.expedition-view
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 6210 then 207 to the window opener. [9] [10]
+fact Both versions pass 42001 then 281 to the title helper. [11] [12]
+fact Both versions pass 9001 then 231 to the window opener. [13] [14]
+fact The command table lists 231 To Dungeon, 232 Ruin Expedition Ship. [15]
+fact The 6210 path prepares resource 30248 with a 748 by 362 rectangle in both clients. [16] [17]
+fact The 9001 path prepares resource 30278 with a 452 by 374 rectangle in JP and 524 by 374 in Papaya. [18] [19]
 rule Present the site name, original tier/floor, party roles, next checkpoint and current objective from the server. Show physical landmarks, readable puzzle controls and boss telegraphs from the selected place. Use both shape and color for every Fort flag and identify its station to keyboard players. Show the reversal before the input window starts.
 rule Use the Tamsui approach and fort ruins entrance as visual references for an original, walkable fort entrance. Build the deep signal court around the five player stations, readable from their assigned positions. The extracted ruins interior identifies an entrance reference; the authored floor-15 arena has its own layout.
 rule Load each named site from the roster with its source entrance geometry, texture index and original scene record. For water routes use the landing reference only for the shore approach. Render the two documented routes and discoveries through the naval client.
 rule At a fork show the optional request, landmark clue and previewed bonus. Keep the return path and main objective visible. Make a symbol ping targetable on each puzzle landmark. Copy bell strokes, rests and tide calls to visible glyphs. On clear show the two personal choices and earned bonus, then distinguish a pending inventory claim from a collected reward.
 rule At entry show Stable and Remix alongside difficulty. Preview the guaranteed item, its cash supplement, the all-cash choice and the optional quest bonus for the selected group. Show listings with occupied and open slots, text chat, invite and ready controls. For small parties show which devices are latched or which sightings are logged. In Remix reveal the selected clue in the room.
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 2940 Select Crete, Fort or Giza survey and a returned route. Propose or update lobby by Revision. Show role, readiness, open seats and contribution requirement. Replace preview on leader change. Gate launch on current state. Keep unverified entrances closed.
+rule Sailing Era choice (D106) 2940 In a dungeon use ExpeditionChanged and ResumeExpedition for room, floor, clue, signals, tide, reversal, response deadline and hint target. Keep return visible, echo bells visually and mark pings by shape. Use optional objective fixtures only per D117. No story generation.
+rule Sailing Era choice (D106) 2940 In Wonders show Warning, ImpactAtUtc, BeastHealth, position, heading and time. Only submit supported room actions. Show NeedsSpace, Supplement, Bonus and Paid before choosing item or cash. Keep rejected rewards pending.
 data Evidence 1 = scene-areas.tsv / record 408027136, Tamsui River West 6085, and 676462592, Fort ruins interior 3144
 data Evidence 2 = static.glb / Fort ruins entrance geometry, area 3144
 data Evidence 3 = static.glb / Tamsui River West approach geometry, area 6085
@@ -15,6 +28,29 @@ data Evidence 5 = expedition-roster.tsv / 16 retained places, site identities an
 data Evidence 6 = sea-of-wonders.tsv / records 1 and 2, named routes with discovery PNG
 data Evidence 7 = block-03931.png / Alexandria route discovery artwork in sea-of-wonders.tsv
 data Evidence 8 = block-03969.png / Rhodes route discovery artwork in sea-of-wonders.tsv
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 2940 Sketch = 938x562 | Entrance [site · tier · Stable / Remix · difficulty] / [roles · seats · ready | checkpoint · award preview] → [room · landmark · ping · timer · exit] → [personal reward]
+data 2940 Sailing Era routes by native menu ID = 231 EnterDungeon after admission | 232 opens expedition routes and eligibility. EnterWonders is a distinct accepted route.
+data 2940 Survey crete = SurveyCrete(requestId) | string?
+data 2940 Survey fort = SurveyFort(requestId) | string?
+data 2940 Survey giza = SurveyGiza(requestId) | string?
+data 2940 Award preview = ReadExpeditionAwards() | ExpeditionAwardView[] · Refusal, Expedition, Contributors, Item, Cash, Supplement, Bonus, NeedsSpace, Paid
+data 2940 Claim expedition award = ClaimExpeditionAward(requestId, expeditionId, takeItem) | ExpeditionAwardView
+data 2940 Expeditions = ReadExpeditions() | ExpeditionPartyView[] · Refusal, Lobby, Revision, Route, Site, Tier, Leader, Mode, Difficulty, OpenSeats, Seats, Jobs, Cash, Item, Supplement, OptionalBonus, RequiresContribution, StableOffered, Expedition
+data 2940 Propose expedition = ProposeExpedition(requestId, route, listed) | ExpeditionPartyView
+data 2940 Update expedition = UpdateExpedition(requestId, lobby, revision, action, value) | ExpeditionPartyView
+data 2940 Resume expedition = ResumeExpedition(lobby) | DungeonView · Refusal, ExpeditionId, Room, Floor, ExitAvailable, Closed, Clue, Hint, Signals, Active, Steps, Health, ResponseDeadline, OpeningEnds, Sector, Demonstration, OpeningStarts, Tide, Reversal, HintTarget
+data 2940 Ping expedition = PingExpedition(landmark) | bool
+data 2940 Enter dungeon = EnterDungeon(requestId, tier) | DungeonView
+data 2940 Explore dungeon = ExploreDungeon(requestId, action) | DungeonView
+data 2940 Enter wonders = EnterWonders(requestId, route) | WonderView · Refusal, Id, Room, Floor, ExpiresAtUtc, Closed, TimedOut, BeastHealth, Warning, ImpactAtUtc, EastMetres, NorthMetres, HeadingDegrees, SecondsLeft
+data 2940 Explore wonders = ExploreWonders(requestId, action) | WonderView
+data 2940 Restore land fight (0980) = ReadLandBattle() | LandBattleView · Refusal, BattleId, Outcome, Health, EnemyHealth, Gauge, NextAtUtc, Ducats, Drop, Allies, RevivalDueUtc
+data 2940 Push = ExpeditionChanged | DungeonView
+data 2940 Row = ExpeditionSeatView · Captain, Role, Ready
+data 2940 Gap = DungeonView has no full station occupancy, room coordinates or checkpoint ID. WonderView has no explicit lion relic slots or box inventory. No arbitrary puzzle geometry read.
+data 2940 Player robot = Propose > change mode with second player > try stale readiness > refresh > enter > ping a landmark > mute audio > follow signal > reconnect > inspect checkpoint > claim with full bag > retry after space.
 output assets/interiors/fort-san-domingo-signal-court.glb
 ref [1] artifacts.b.npcs/artifact.00017.shared.research.world-npc-catalog.txt | Scenery and interiors (Research index / environment/scene-areas) / record 408027136, Tamsui River West 6085, and 676462592, Fort ruins interior 3144
 ref [2] map.txt | Source 50 / Fort ruins entrance geometry, area 3144
@@ -24,6 +60,17 @@ ref [5] artifacts.k.dungeons/artifact.00310.shared.catalog.dungeon-directory.txt
 ref [6] artifacts.k.sea-of-wonders/artifact.00161.server.wonders.rhodes-route.txt | Environment sea of wonders (Research index / environment/sea-of-wonders) / records 1 and 2, named routes with discovery PNG
 ref [7] map.txt | Source 52 / Alexandria route discovery artwork in sea-of-wonders.tsv
 ref [8] map.txt | Source 53 / Rhodes route discovery artwork in sea-of-wonders.tsv
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00461.cs | JP Function00461CB0 opener 6210
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00461.cs | Papaya Function00461F60 opener 6210
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008E/Page008E7.cs | JP Function008E7940 title 42001
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008E/Page008E0.cs | Papaya Function008E0A60 title 42001
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00464.cs | JP Function00464180 opener 9001
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00464.cs | Papaya Function00464730 opener 9001
+ref [15] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 231,232
+ref [16] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008F/Page008F2.cs | JP Function008F2850 rectangle before setup 30248
+ref [17] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008E/Page008EB.cs | Papaya Function008EBB60 rectangle before setup 30248
+ref [18] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007D/Page007D8.cs | JP Function007D8FF0 rectangle before setup 30278
+ref [19] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007D/Page007D0.cs | Papaya Function007D0CB0 rectangle before setup 30278
 test ExpeditionView_should_show_reversed_shapes_when_commander_changes_phase
 test ExpeditionView_should_show_same_checkpoint_when_client_rejoins
 test ExpeditionView_should_keep_signal_readable_when_color_is_unavailable
@@ -32,3 +79,5 @@ test ExpeditionView_should_show_echo_glyphs_when_bell_audio_is_muted
 test ExpeditionView_should_keep_return_path_visible_when_optional_quest_is_active
 test ExpeditionView_should_show_personal_reward_choice_when_captain_clears_tier
 test ExpeditionView_should_refresh_both_reward_choices_when_leader_switches_to_remix
+test ExpeditionDesk_should_invalidate_readiness_when_the_lobby_revision_changes
+open 2940 Which original controls select survey destinations and dungeon tiers? The co-op lobby and recovery controls follow the Sailing Era contract. Use the D106 layout and bindings where unverified.

@@ -1,0 +1,78 @@
+title Carried items, protection and boxes
+status processing
+depends client.session.join, client.ui.game-menus
+identity 01114 client.ui.possessions
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 6001 then 6 to the title helper. [1] [2]
+fact Both versions pass 44402 then 330 to the title helper. [3] [4]
+fact Both versions pass 22001 then 177 to the title helper. [5] [6]
+fact Both versions pass 50400 then 372 to the window opener. [7] [8]
+fact The JP item lock writer appends two additional lists compared with Papaya. [9] [10] [11]
+fact Both builds include CHomeInStorageWindow. [12] [13] [14]
+fact The command table lists 18 Inventory. [15]
+fact The inventory opens with O or F4 and leads to the bag and binder. [16]
+fact Messages 44403 and 44406–07 warn of transfers or museum use cancelling protection. [17]
+fact The storage prompts distinguish crests, ship decoration and sailor gear. [18]
+fact The 22001 path prepares resource 30155 with a 312 by 394 rectangle in both clients. [19] [20]
+fact The 50400 path prepares resource 30394 with a 700 by 416 rectangle in both clients. [21] [22]
+fact A setup next to the 6001 inventory handler has a 640 by 396 rectangle in both clients. That association remains provisional. [23] [24]
+fact Both 44402 lock selectors refer to controls 12000 and 12001. JP has an extra 1 and an additional 12000 argument. [25] [26]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0430 Keep detail beside the grid to avoid reopening it after each change. Use stack Id, never cell number. Single click selects, outside release cancels, Enter on Use opens the existing action. Check Uses, Restrictions, HasUseEffect and CanUseInMelee. Separate effects, translation expiry and numbered lot receipt.
+rule Sailing Era choice (D106) 0430 Lock the entire stack. Require unlocked valid quantity for discard and a proper subset for split. Confirm discard by name and count. Clear stale selection after refresh. Show DiscoveryCards on a separate tab and trust UsedInventoryPlaces under D88.
+rule Sailing Era choice (D106) 0430 Open CaptainBag or Binder 1, numbered Strongbox, special box and AccountShared from their permitted counters. Show Capacity, Until, Items, Ducats and Ship. Select direction before Move. Renew separately. Nearby pickup uses Drop and UntilUtc.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0430 Sketch = 800x512 | Character > Inventory O/F4 [used/capacity · filter · Cards] / [10 columns of stacks | name · quantity · wear · charges · expiry · lock] / [Use · Split · Discard · Boxes · Nearby]
+data 0430 Sailing Era routes by native menu ID = 18 ReadInventory | bag and binder open ReadPersonalBox
+data 0430 Lock / Unlock = LockItem(requestId, stack, locked) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
+data 0430 Open box = ReadPersonalBox(kind, number) | PersonalBoxView? · Capacity, Until, Ducats, Items, Ship, ShipType
+data 0430 Renew personal box = RenewPersonalBox(requestId, kind, number) | PossessionResult
+data 0430 Store / withdraw = MovePersonalBox(requestId, PersonalBoxOrder{Kind, Number, Withdraw, Stack, Ducats, Ship}) | PossessionResult
+data 0430 Pick up discard = PickUpDiscard(requestId, drop) | PossessionResult
+data 0430 Discarded items = ReadDiscardedItems() | DroppedItemView[] · Drop, Item, Quantity, UntilUtc
+data 0430 Open numbered lot = OpenNumberedLot(requestId, inventoryItemId) | DailyRewardResult · Refusal, InventoryItemId, ItemId, Quantity
+data 0430 Split = Split(SplitCommand{RequestId, InventoryItemId, Quantity}) | PossessionResult
+data 0430 Discard = Discard(DiscardCommand{RequestId, InventoryItemId, Quantity}) | PossessionResult
+data 0430 Activate translation = ActivateTranslation(TranslationCommand{RequestId, InventoryItemId}) | LanguageResult · Refusal, Granted, VigorSpent, ExpiresAtTick
+data 0430 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0430 Captain / refresh (0330) = ReadCharacter() | CharacterView · UsedInventoryPlaces, InventoryCapacity, Effects
+data 0430 Use item (live) = UseItem(UseItemCommand{RequestId, InventoryItemId}) | ItemUseResult · Refusal, Vigor, Ready
+data 0430 Use battle item (live) = UseBattleItem(BattleItemCommand{BattleId, RequestId, Code}) | BattleItemUsed • result
+data 0430 Balances (0450) = ReadBank() | BankView? · Ducats, BankDepositDucats
+data 0430 Row = InventoryStackView · Id, Code, Name, Kind, Description, Quantity, Durability, MaximumDurability, RemainingCharges, ExpiresAtUtc, IsLocked, RecordedEffects, EquipmentIconId, Equipment, HasUseEffect, CanUseInMelee
+data 0430 Row = ItemUseView · UnitsConsumed, ChargesConsumed, Restrictions
+data 0430 Row = BoxStackView · Id, ItemId, Quantity, Durability, Slot
+data 0430 Gap = InventoryStackView.Code does not include an item definition GUID or complete pack contents. No visible eligibility list for every box kind and number.
+data 0430 Player robot = Open O > lock a stack > inspect blocked discard > unlock > split > reorder inventory before confirming > verify no replacement consumed > use translation > inspect expiry > pick up a drop.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0088/Page00887.cs | JP Function008879F0 title 6001
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0087/Page0087F.cs | Papaya Function0087FB70 title 6001
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0088/Page0088D.cs | JP Function0088DEA0 title 44402
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0088/Page00885.cs | Papaya Function00885C80 title 44402
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | JP Function00455070 title 22001
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | Papaya Function004554C0 title 22001
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046C.cs | JP Function0046C3A0 opener 50400
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046C.cs | Papaya Function0046C850 opener 50400
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part17/00B4/Page00B49.cs | JP Function00B49F40 The
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part17/00B3/Page00B3D.cs | Papaya Function00B3DF00 The
+ref [11] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 217
+ref [12] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0071/Page00715.cs | JP Function00715220 Both
+ref [13] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0071/Page00711.cs | Papaya Function00711110 Both
+ref [14] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 217
+ref [15] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 18
+ref [16] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | named inventory and additional books
+ref [17] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 2562
+ref [18] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 2075
+ref [19] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0073/Page00730.cs | JP Function007303E0 rectangle before setup 30155
+ref [20] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0072/Page0072B.cs | Papaya Function0072BF90 rectangle before setup 30155
+ref [21] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006C/Page006CE.cs | JP Function006CE510 rectangle before setup 30394
+ref [22] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006C/Page006CA.cs | Papaya Function006CA1D0 rectangle before setup 30394
+ref [23] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0088/Page00887.cs | JP Function00887EF0 paired control path
+ref [24] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0088/Page00880.cs | Papaya Function00880070 paired control path
+ref [25] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0088/Page0088D.cs | JP Function0088DEA0 paired control path
+ref [26] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0088/Page00885.cs | Papaya Function00885C80 paired control path
+test Possessions_should_clear_the_draft_when_the_stack_disappears
+test Possessions_should_block_discard_when_a_stack_is_locked
+open 0430 Which original grids share the item lock controls and how do the two extra JP lists affect them? Use the D106 layout and bindings where unverified.

@@ -1,10 +1,50 @@
 title Voyage journal
-status undone
+status processing
 depends client.session.join, server.history.world-clock
 identity 00221 client.ui.voyage-journal
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
 fact The first English voyage log entry provides a Details action for current events and campaigns. [1]
+fact Both versions pass 6202 then 20 to the title helper. [2] [3]
+fact Both versions pass 6204 then 19 to the title helper. [4] [5]
+fact Both versions pass 9301 then 250 to the window opener. [6] [7]
+fact The command table lists 4 Journal, 32 Event History. [8]
+fact Messages 42201–43 distinguish current and upcoming events and reward periods. [9]
+fact The 6202 path prepares resource 30181 with a computed base plus 452 by 338 rectangle in both clients. [10] [11]
+fact The 6204 route passes resource 30198 with extent arguments 568 by 396 in JP and 592 by 416 in Papaya. [12] [13]
+fact The 9301 path prepares resource 30305 with a 780 by 392 rectangle in both clients. [14] [15]
 rule Populate the voyage journal with active event, court rank and permit notices from the current snapshot. Opening a notice shows the matching event or issuing official. An expired event moves to history and loses its join action.
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0530 Merge WorldEventChanged by Id and Phase. Display period, opening, closing and cancellation once. Keep notices after expiry with Join disabled. Jump to a known event office or issuer in the same drawer to preserve chronological position.
+rule Sailing Era choice (D106) 0530 Use NoticeReceived for routed notices, including storm warnings where supplied. On reconnect request ReadWorldJournal and the relevant office. Never infer eligibility from time alone.
 data Evidence 1 = voyage_log.jsonl / English block 4, record 1
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0530 Sketch = 776x456 | Journal [Current / History] / [date · region · event · phase | period · closes · cancellation · official] / [Details · Join]
+data 0530 Sailing Era routes by native menu ID = 4 Journal | 32 event history with ReadWorldJournal. Opening a notice alone never enrolls.
+data 0530 History (0566) = ReadWorldJournal() | EraJournal · Century, Period, Transition, Events, Outcomes
+data 0530 Event office (0350) = ReadEventOffice(occurrence) | OfficeNotice? · Event, Phase, Target, Candidates, Clans, Waters, Windows, Cutoff, Side, Score, Invested, Registered, BenefitsEnd, Competition, Closes, WinningClan, ClanNames, Claimed
+data 0530 Push = WorldEventChanged | WorldEventView · Id, Code, Region, Phase, OpensAtUtc, ClosesAtUtc, PeriodId, CancellationReason
+data 0530 Push = NoticeReceived | captain · channel · PlayerNotice · Code, Name, Value, Sides, East, South, Hour, Minute
+data 0530 Gap = SeaSnapshot has no notice array. No general rank, permit or storm history query. PlayerNotice lacks an official ID and general issue time.
+data 0530 Player robot = Deliver duplicate phase > open its details > expire it > verify a single history row and disabled Join > reconnect > inspect a cancellation reason.
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.voyage-log.english-client.txt | Voyage log (US client / voyage_log) / English block 4, record 1
+ref [2] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045D4C0 title 6202
+ref [3] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Papaya Function0045D910 title 6202
+ref [4] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045D6C0 title 6204
+ref [5] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Papaya Function0045DB10 title 6204
+ref [6] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00466.cs | JP Function00466400 opener 9301
+ref [7] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00466.cs | Papaya Function004669A0 opener 9301
+ref [8] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 4,32
+ref [9] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 1923
+ref [10] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007A/Page007AE.cs | JP Function007AEB90 rectangle before setup 30181
+ref [11] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007A/Page007A6.cs | Papaya Function007A6530 rectangle before setup 30181
+ref [12] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008E/Page008E4.cs | JP Function008E47A0 setup 30198
+ref [13] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008D/Page008DD.cs | Papaya Function008DD8E0 setup 30198
+ref [14] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008A/Page008AC.cs | JP Function008ACA90 rectangle before setup 30305
+ref [15] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008A/Page008A5.cs | Papaya Function008A5430 rectangle before setup 30305
 test VoyageJournal_should_open_event_details_when_notice_is_selected
 test VoyageJournal_should_disable_join_when_event_has_expired
+test VoyageJournal_should_show_one_entry_when_a_phase_repeats
+open 0530 Which notices stay available after expiry in the original event log? Use the D106 layout and bindings where unverified.

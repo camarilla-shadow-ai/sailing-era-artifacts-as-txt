@@ -1,0 +1,117 @@
+title Fleet, chat, contacts and relief
+status processing
+depends client.session.join, server.combat.fleet-interaction
+identity 01131 client.ui.fleet
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 5904 then 12 to the title helper. [1] [2]
+fact Both versions pass 5902 then 11 to the title helper. [3] [4]
+fact Both versions pass 6308 then 67 to the title helper. [5] [6]
+fact Both versions look up message 15502. [7] [8]
+fact Both room paths look up 15216, 15221 and 15216 in sequence. [9] [10]
+fact Both dice parsers reference 15214 and 15223. [11] [12]
+fact CIgnoreNameWindow checks 68 and 224 before message 1312, then 16 before 1313. These are input checks. [13] [14] [15]
+fact The command table lists 1 Fleet, 35 Friend List, 38 Chat Room, 40 Set Status, 60 Follow, 61 Pursue, 63 Invite, 65 Tell, 69 Tow Request, 164 Reinforcements. [16]
+fact The ordinary attack warning 3257 uses total level 50 and highest level 30. [17]
+fact The 5904 path prepares resource 30244 with a 484 by 375 rectangle in both clients. [18] [19]
+fact The 5902 path prepares resource 30040 with a computed by computed base plus 378 rectangle in both clients. [20] [21]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0562 Nearby separates players, visiting NPCs and route encounters. Inspect before Attack or Ambush. Pursue with target or null to cancel. Tow uses Request, Accept, Release or Logout with a named partner and 60-second warning. Manual passenger steering releases. Refresh on contact loss.
+rule Sailing Era choice (D106) 0562 Roster separates invitations, ordered members, admiral controls and two-sided mentoring. Confirm handover, expel, leave or disband. Recruit displays destination, purpose, restrictions and applicants. Allow withdrawal and decision. Show quoted NPC wage before hire and release. Friends separates requests from confirmed entries.
+rule Sailing Era choice (D106) 0562 Chat [channel · recipient | scrollback] [entry · Send · Roll · Emote]. Enter submits focused draft only. Room owner invites or revokes. Guest accepts or declines. Away, mock and world switches stay separate. Display ChannelMessageReceived and EmoteShown, load tells and blocks, preserve scrollback on new lines.
+rule Sailing Era choice (D106) 0562 Battle invitations show battle and side before joining. Rescue ties the encounter to anchor, selected cargo or defence. Keep maps and letter exchange distinct from calling support in an ongoing battle. Inline refusals keep chat and helm usable.
+rule Sailing Era choice (D106) 0562 Use separate drawers for Fleet, Friends, Recruitment and Room. Tell seeds one recipient. Keep the draft on failure. Never treat a missing invitation or lost contact as consent.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0562 Sketch = 858x508 | Fleet > [Nearby · Roster · Recruiting · Friends · Chat · Rescue] / [captain · leader · membership | scout · invitation · consent] / [Follow · Tow · Challenge · Support]
+data 0562 Sailing Era routes by native menu ID = 1 ReadFleet | 35 ReadFriends | 38 ReadChatRoom | 40 SetChatStatus | 60 FollowFleetLeader | 61 PursueCaptain | 63 InviteToFleet | 65 Tell using SendChannelMessage | 69 TowCaptain | 164 InviteReinforcement or JoinBattleSide
+data 0562 Contact / Tow requests = ReadCaptainTow() | CaptainTowView? · Passenger, Tug, Accepted
+data 0562 Contact / Tow captain = TowCaptain(requestId, partner, action) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0562 Contact / Fleet interaction = ReadFleetInteraction() | FleetInteractionView · Pursuing, Hauling, RouteMapPortId, Invitations
+data 0562 Contact / Pursue captain = PursueCaptain(requestId, target) | SocialResult
+data 0562 Contact / Scout captain = ScoutCaptain(target) | ScoutingView? · Adventure, Trade, Battle, Crew, Durability
+data 0562 Contact / Attack captain = AttackCaptain(target, ambush) | EngageResult · Outcome, Battle
+data 0562 Contact / Follow fleet leader (0370) = FollowFleetLeader(requestId) | SocialResult
+data 0562 Battle / Invite reinforcement = InviteReinforcement(battleId, target) | bool
+data 0562 Battle / Join battle side = JoinBattleSide(battleId, initiating) | EngageResult
+data 0562 Relief / Find rescue cargo = FindRescueCargo(requestId, encounter) | SocialResult
+data 0562 Relief / Protect rescue = ProtectRescue(encounter) | EngageResult
+data 0562 Relief / Call rescue fleet = CallRescueFleet(requestId, battleId, benefit) | SocialResult
+data 0562 Relief / Rescue (0350) = ReadRescue() | RescueView? · Person, Name, East, South, Range, Anchor, Choices
+data 0562 Relief / Rescue benefits (0350) = ReadRescueBenefits(passage) | RescueBalance · Letters, Offers
+data 0562 Relief / Redeem letters (0350) = RedeemLetters(requestId, passage, benefit) | SocialResult
+data 0562 Relief / Anchor for rescue (0350) = AnchorForRescue(requestId, person) | SocialResult
+data 0562 Relief / Relieve ship (0350) = RelieveShip(requestId, encounter, remedy) | ReliefResult · Refusal, Letters, Distress
+data 0562 Roster / Set mentoring (0320) = SetMentoring(requestId, senior, junior, accept) | SocialResult
+data 0562 Roster / Roster (0320) = ReadFleet() | FleetRoster · Leader, Members, Invitations
+data 0562 Roster / Invite to fleet (0320) = InviteToFleet(requestId, captainId) | SocialResult
+data 0562 Roster / Accept fleet (0320) = AcceptFleet(requestId, invitationId) | SocialResult
+data 0562 Roster / Assign admiral (0320) = AssignAdmiral(requestId, member) | SocialResult
+data 0562 Roster / Expel fleet member (0320) = ExpelFleetMember(requestId, member) | SocialResult
+data 0562 Roster / Disband fleet (0320) = DisbandFleet(requestId) | SocialResult
+data 0562 Roster / Leave fleet (0320) = LeaveFleet(requestId) | SocialResult
+data 0562 Recruit / Recruitment (0320) = ReadRecruitment() | RecruitmentListing[] · Id, Leader, Destination, Purpose, Restrictions, Applicants, Applied
+data 0562 Recruit / Post recruitment (0320) = PostRecruitment(destination, purpose, restrictions) | Guid?
+data 0562 Recruit / Stop recruitment (0320) = StopRecruitment(post) | bool
+data 0562 Recruit / Apply to fleet (0320) = ApplyToFleet(post) | bool
+data 0562 Recruit / Cancel fleet entry (0320) = CancelFleetEntry(post) | bool
+data 0562 Recruit / Decide fleet entry (0320) = DecideFleetEntry(requestId, post, applicant, accept) | SocialResult
+data 0562 Visitors / Visiting captains (0320) = ReadVisitingCaptains() | VisitingCaptain[] · Id, Name
+data 0562 Visitors / Ask npc wage (0320) = AskNpcWage(captainId) | long?
+data 0562 Visitors / Hire npc captain (0320) = HireNpcCaptain(requestId, invitationId, wageDucats) | SocialResult
+data 0562 Visitors / Release npc captain (0320) = ReleaseNpcCaptain(requestId, captainId) | SocialResult
+data 0562 Friends / Friends (0320) = ReadFriends() | FriendRoster · Friends, Pending
+data 0562 Friends / Request friend (0320) = RequestFriend(requestId, recipient) | SocialResult
+data 0562 Friends / Cancel friend request (0320) = CancelFriendRequest(requestId, invitationId) | SocialResult
+data 0562 Friends / Decline friend (0320) = DeclineFriend(requestId, invitationId) | SocialResult
+data 0562 Friends / Accept friend (0320) = AcceptFriend(requestId, invitationId) | SocialResult
+data 0562 Friends / Remove friend (0320) = RemoveFriend(requestId, other) | SocialResult
+data 0562 Chat / Roll dice (0320) = RollDice(channel, sides) | bool
+data 0562 Chat / Emote (0320) = Emote(key) | bool
+data 0562 Chat / Captain blocks (0320) = ReadCaptainBlocks() | Guid[]
+data 0562 Chat / Private messages (0320) = ReadTells() | TellView[] · Sender, Recipient, Text, SentAtUtc
+data 0562 Chat / Send (0320) = SendChannelMessage(channel, recipient, text) | bool
+data 0562 Chat / Set captain block (0320) = SetCaptainBlock(requestId, target, blocked) | SocialResult
+data 0562 Rooms / Room (0320) = ReadChatRoom() | ChatRosterView · Owner, Members, Invitations, Statuses, World
+data 0562 Rooms / Set chat status (0320) = SetChatStatus(away, mockBattle, world) | No return payload. Refresh status when supplied.
+data 0562 Rooms / Create chat room (0320) = CreateChatRoom() | bool
+data 0562 Rooms / Leave chat room (0320) = LeaveChatRoom() | bool
+data 0562 Rooms / Invite to chat (0320) = InviteToChat(guest) | bool
+data 0562 Rooms / Revoke chat invite (0320) = RevokeChatInvite(guest) | bool
+data 0562 Rooms / Answer chat invite (0320) = AnswerChatInvite(host, accept) | bool
+data 0562 Push = ChannelMessageReceived | captain · channel · text
+data 0562 Push = EmoteShown | captain · key · name
+data 0562 Push = PlayerSighted | PlayerSightingView · PlayerId, Name, Position, PlayerView(PlayerId
+data 0562 Push = PlayerLeft | PlayerExit · PlayerId, Order
+data 0562 Push = NoticeReceived | captain · channel · PlayerNotice · Code, Name, Value, Sides, East, South, Hour, Minute
+data 0562 Row = FleetInvite · Id, Inviter, ExpiresAtUtc
+data 0562 Row = FleetInvitationView · BattleId, Initiating
+data 0562 Row = FriendInvite · Id, Sender, Recipient
+data 0562 Gap = FleetRoster has IDs without member ships, roles beyond leader or a general invitation-retract call. No full chat history or guaranteed transport grace countdown on CaptainTowView.
+data 0562 Player robot = With two captains invite > accept > send tell > block > inspect room > apply and withdraw > offer tow > accept > steer passenger > verify release > inspect side before joining.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00456.cs | JP Function00456BB0 title 5904
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | Papaya Function00457080 title 5904
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00456.cs | JP Function00456EB0 title 5902
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | Papaya Function00457380 title 5902
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0090/Page0090B.cs | JP Function0090BEA0 title 6308
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part12/0090/Page00905.cs | Papaya Function00905160 title 6308
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part04/0062/Page00623.cs | JP Function00623170 message 15502
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part04/0061/Page0061D.cs | Papaya Function0061D910 message 15502
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008A/Page008A1.cs | JP Function008A1310 chat
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/0089/Page00899.cs | Papaya Function00899CB0 chat
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part16/00AE/Page00AE8.cs | JP Function00AE8BD0 dice
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part16/00AD/Page00ADC.cs | Papaya Function00ADC9C0 dice
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0092/Page0092B.cs | JP Function0092BA10 CIgnoreNameWindow
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part12/0092/Page00924.cs | Papaya Function00924B60 CIgnoreNameWindow
+ref [15] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 325
+ref [16] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 1,35,38,40,60,61,63,65,69,164
+ref [17] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 3140
+ref [18] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/0076/Page0076F.cs | JP Function0076FC60 rectangle before setup 30244
+ref [19] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/0076/Page0076B.cs | Papaya Function0076B830 rectangle before setup 30244
+ref [20] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/0077/Page00770.cs | JP Function007709B0 rectangle before setup 30040
+ref [21] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/0076/Page0076C.cs | Papaya Function0076C580 rectangle before setup 30040
+test FleetDrawer_should_release_the_passenger_when_manual_steering_begins
+test ChatDrawer_should_keep_helm_idle_when_typing_a_message
+test ChatDrawer_should_preserve_scroll_when_a_line_arrives
+open 0562 Which shortcuts move between chat rooms, private tells and invitations while steering? Use the D106 layout and bindings where unverified.

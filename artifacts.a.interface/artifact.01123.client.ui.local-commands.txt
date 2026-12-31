@@ -1,0 +1,47 @@
+title Current commands and pending journeys
+status processing
+depends client.session.join, server.windows.commands
+identity 01123 client.ui.local-commands
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 7401 then 65 to the window opener. [1] [2]
+fact Both versions pass 7101 then 52 to the window opener. [3] [4]
+fact Both versions pass 22001 then 177 to the title helper. [5] [6]
+fact Both CSelectListMenuWindow routines test +0x62C. [7] [8] [9]
+fact The command table lists 166 Talk to, 109 Deposit. [10]
+fact The 7401 path prepares resource 30014 with a 436 by 282 rectangle in JP and 436 by 304 in Papaya. [11] [12]
+fact The 7101 path prepares resource 30020 with a computed base plus 204 by 230 rectangle in both clients. [13] [14]
+fact The 22001 path prepares resource 30155 with a 312 by 394 rectangle in both clients. [15] [16]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0554 Scope by Port, Scene and Target. Retain Choice separately for door or actor commands. Map Method through known actions only. Unknown, excluded and QuestRequired entries explain the block without invoking them. No quest content or wagering. Show Confirm before a spend and keep zero distinct from null.
+rule Sailing Era choice (D106) 0554 After a timeout look up the original request. Receipt identifies a match, never a price or outcome. Refresh the specific result and action list before enabling another press. Filter pending deadlines by their own Id.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0554 Sketch = 536x412 | Service drawer [port · speaker] / [action · price · remaining | requirement · reason] / [pending journey · deadline] [Review · Retry]
+data 0554 Sailing Era routes by native menu ID = 166 and 109 are examples of contextual navigation to TalkToNpc and Deposit. ReadCommandWindow supplies the actual rows for this place.
+data 0554 Open service / retry lookup = ReadCommandWindow(requestId) | CommandWindow · Port, Scene, Receipt, Actions, Pending
+data 0554 Context help (0350) = ReadActivityGuide(context, locale, nativeId) | ActivityHelp? · Label, Text, MenuCommandId
+data 0554 Row = WindowAction · Target, Name, Method, Refusal, Choice, Price, Remaining, Confirm, Requirement
+data 0554 Row = WindowDeadline · Id, Kind, Deadline
+data 0554 Gap = WindowAction lacks native command number and generic argument schema. Method may be a service label. Only an explicit known mapping can open the associated panel.
+data 0554 Player robot = Open a bank and a locked door > inspect reasons > select one insurance grade > cancel > retry after simulated timeout > inspect matching receipt > change scene and verify old actions disappear.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451DD0 opener 7401
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452180 opener 7401
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function004520F0 opener 7101
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function004524A0 opener 7101
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | JP Function00455070 title 22001
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | Papaya Function004554C0 title 22001
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007D/Page007D0.cs | JP Function007D04C0 Both
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007C/Page007C8.cs | Papaya Function007C8330 Both
+ref [9] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 244
+ref [10] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 166,109
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007E/Page007E0.cs | JP Function007E0460 rectangle before setup 30014
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007D/Page007D8.cs | Papaya Function007D8110 rectangle before setup 30014
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007A/Page007A8.cs | JP Function007A8A10 rectangle before setup 30020
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007A/Page007A0.cs | Papaya Function007A0380 rectangle before setup 30020
+ref [15] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0073/Page00730.cs | JP Function007303E0 rectangle before setup 30155
+ref [16] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0072/Page0072B.cs | Papaya Function0072BF90 rectangle before setup 30155
+test LocalCommands_should_disable_an_unmapped_service_when_its_label_is_known
+test LocalCommands_should_clear_choices_when_the_scene_changes
+open 0554 Which original menu flags distinguish hidden services from disabled ones? Use the D106 layout and bindings where unverified.

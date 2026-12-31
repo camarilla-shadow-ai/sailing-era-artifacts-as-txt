@@ -1,0 +1,64 @@
+title Repairs, paint, sale and fitting
+status processing
+depends client.session.join, server.shipyard.ordinary-services
+identity 01128 client.ui.shipwright
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 6805 then 39 to the window opener. [1] [2]
+fact Both versions pass 6816 then 2 to the window opener. [3] [4]
+fact Both versions pass 6817 then 40 to the window opener. [5] [6]
+fact Both versions pass 6818 then 42 to the window opener. [7] [8]
+fact Both versions pass 40503 then 276 to the title helper. [9] [10]
+fact The command table lists 83 Buy Ship, 84 Sell Ship, 91 Sell Ship Parts, 92 Paint Ship, 93 Repair. [11]
+fact Message 6805 buys a ship. Message 6816 selects the number of damaged points to restore. [12]
+fact The 6805 path prepares resource 30004 with a 691 by 416 rectangle in both clients. [13] [14]
+fact The 6816 path prepares resource 30050 with a 594 by 378 rectangle in both clients. [15] [16]
+fact The 6817 path prepares resource 30005 with a 685 by 400 rectangle in both clients. [17] [18]
+fact The 6818 path prepares resource 30012 with a 696 by 374 rectangle in both clients. [19] [20]
+fact The 40503 comparison opens at height 374 with short and wide forms. JP uses 318 and 612. Papaya uses 398 and 772. [21] [22]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0559 Keep sale and reset away from Repair to prevent a destructive default. Show Missing, PricePerPoint, Colours, PaintFee and Resale from ReadShipwright. Block StockRefusal, WorkRefusal and SaleRefusal on their relevant rows. Separate ship sale from part sale at the ship supplier.
+rule Sailing Era choice (D106) 0559 Show Replaced and Price from PreviewBuyAndEquip and bind the identical purchase and position. Compare Initialization and Reset, then use QuoteGradeReset only for grade loss. Refresh ship, inventory and cash.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0559 Sketch = 808x504 | Shipwright [Repair · Paint · Sell · Fit · Reset] / [ship · damage · points · colour | unit · total · replaced part · losses] / [Review · Confirm]
+data 0559 Sailing Era routes by native menu ID = 83 show StockRefusal and direct captains to orders | 84 sale, 92 paint and 93 repair use ConfirmShipwright | 91 SellShopItem via 0540
+data 0559 Ship services = ReadShipwright(shipId) | ShipwrightView? · Ship, Missing, PricePerPoint, Resale, SaleRefusal, Colours, PaintFee, Paint, Effect, Expires, StockRefusal, WorkRefusal, Gains, Caps, Initialization, Reset
+data 0559 Repair / paint / sell = ConfirmShipwright(requestId, ShipwrightOrder{Ship, Operation, Points, Colour, Paint, ExpectedDucats}) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0559 Preview buy and equip = PreviewBuyAndEquip(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}, FittingPositionView{Slot, Direction, MountNumber, DecorationPosition}) | FitPreview · Refusal, Replaced, Price
+data 0559 Buy and equip = BuyAndEquip(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}, FittingPositionView{Slot, Direction, MountNumber, DecorationPosition}) | ShopResult · Refusal, InventoryItemId, ChargedDucats, PaidDucats
+data 0559 Quote grade reset = QuoteGradeReset(shipId) | GradeQuoteView · Refusal, QuoteId, ShipId, ShipName, LostShipId, LostHullName, LostGrade, LostSize, FeeDucats, RequiredRank, ReturnedInventoryItemIds, Blueprints, Options, Before, Result, Differences, RequiredUnloadUnits, RequiresRefit
+data 0559 Reset grade = ResetGrade(ConfirmShipWorkCommand{RequestId, ShipId, QuoteId}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
+data 0559 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, Name, CurrentDurability, MaximumDurability, Material, Places, Grade, Stars, Extensions
+data 0559 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0559 Seller list (0540) = ReadItemShop(seller) | ShopOfferView[] · ListingId, ItemId, Name, UnitDucats, BuybackDucats, RemainingUnits
+data 0559 Sell one (0540) = SellShopItem(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}, inventoryItemId) | ShopResult
+data 0559 Row = ShipwrightOrder · Ship, Operation, Points, Colour, Paint, ExpectedDucats
+data 0559 Gap = StockRefusal is the only ready-stock signal. No ready hull purchase list, individual crest pattern preview or free colour picker.
+data 0559 Player robot = Select one damaged point > inspect fee > repair > preview part replacement > cancel > reopen > inspect grade loss > cancel > verify hull unchanged.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451190 opener 6805
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | Papaya Function00451540 opener 6805
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function00452B90 opener 6816
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452F40 opener 6816
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451230 opener 6817
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | Papaya Function004515E0 opener 6817
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451D30 opener 6818
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function004520E0 opener 6818
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page00467.cs | JP Function00467610 title 40503
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page00467.cs | Papaya Function00467BB0 title 40503
+ref [11] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 83,84,91,92,93
+ref [12] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 1671–1677
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007E/Page007EE.cs | JP Function007EE080 rectangle before setup 30004
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007E/Page007E5.cs | Papaya Function007E5B40 rectangle before setup 30004
+ref [15] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0082/Page00824.cs | JP Function008241F0 rectangle before setup 30050
+ref [16] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/0081/Page0081A.cs | Papaya Function0081A830 rectangle before setup 30050
+ref [17] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007F/Page007F3.cs | JP Function007F3690 rectangle before setup 30005
+ref [18] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007E/Page007EA.cs | Papaya Function007EAEA0 rectangle before setup 30005
+ref [19] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007F/Page007F2.cs | JP Function007F25F0 rectangle before setup 30012
+ref [20] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007E/Page007E9.cs | Papaya Function007E9E00 rectangle before setup 30012
+ref [21] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0081/Page0081E.cs | JP Function0081E820 paired control path
+ref [22] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/0081/Page00814.cs | Papaya Function00814650 paired control path
+test ShipwrightPanel_should_keep_reset_separate_when_reviewing_repairs
+test ShipwrightPanel_should_discard_replacement_when_mount_changes
+open 0559 How does each original shipwright distinguish a ready hull offer from a custom order and a grade reset? Use the D106 layout and bindings where unverified.

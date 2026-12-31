@@ -1,8 +1,14 @@
 title Wheat icon
-status undone
+status processing
 depends none
 identity 00014 client.art.wheat-icon
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions contain the setup sequence 30007, 16, 0. [4] [5]
+fact Both versions pass 6702 then 34 to the window opener. [6] [7]
+fact The command table lists 77 Buy. [8]
+fact The 6702 path prepares resource 30007 with a 724 by 384 rectangle in both clients. [9] [10]
 rule Draw a wheat head in muted gold on a transparent background. Keep it recognizable at 32 by 32 pixels in the trade list.
+rule Sailing Era choice (D106) 0400 Draw an original muted gold ear with separated grains and a visible stem on transparency. Place the icon inside the row hit area so the whole row selects the same Goods.Code. No icon-specific request.
 data Evidence 1 = wheat.png / US wheat preview, original 48x48 RGBA
 data Evidence 2 = sources.txt / sc000001.bin image 1600011, block 10 at 24566
 data Evidence 3 = Wheat.png / English wiki research comparison for wheat silhouette
@@ -22,8 +28,23 @@ data Line 12 = The English master tables independently name trade good 1600011 W
 data Line 13 = The archive layout follows the indexed image and MWC readers in the local DHO Vault snapshot.
 data Line 14 = Ship geometry preview: ship01-01-geometry.png. Source 0001/sh0000.bin, entry 0 at byte 4007, XKMD0210. The embedded name is SHIP01_01. The mesh has 2341 vertices and 1517 nondegenerate faces. Its in-game ship ID is unverified.
 data End = Sources txt (Source notes / sources.txt)
+data 0400 Sketch = 32x32 | Market row [wheat head 32x32] [good name] [units] [price]
+data 0400 Sailing Era routes by native menu ID = 77 opens the parent list. The icon only selects its row.
+data 0400 Buy / Sell / Rates (0410) = ReadMarket(portCode) | MarketView · Refusal, Port, AsOfUtc, Goods, RareHint, ProsperityHint
+data 0400 Row = MarketListingView · Code, Name, Category, BuyBaseDucats, SellBaseDucats, RemainingUnits, BuyClosedReason, SellClosedReason, RequiredDevelopmentPoints, PersonalInvestmentGateDucats, IsLocalSpecialty, LocalBuybackDucats, Status, MarketRatePercent, RareLevel, ProsperitySellRatePercent
+data 0400 Local = Icon artwork and focus. The existing market list supplies data.
+data 0400 Gap = Local artwork only. MarketListingView has Code and Name but no image. Use the reviewed wheat mapping and retain the text on texture failure.
+data 0400 Player robot = Open Buy > inspect the wheat silhouette at actual size beside another grain > click the head then the name > verify the same selection and no purchase.
 output assets/icons/goods/wheat.png
 ref [1] map.txt | Source 48 / US wheat preview, original 48x48 RGBA
 ref [2] artifacts.o.art/artifact.00014.client.art.wheat-icon.txt | Sources txt (Source notes / sources.txt) / sc000001.bin image 1600011, block 10 at 24566
 ref [3] map.txt | Source 49 / English wiki research comparison for wheat silhouette
+ref [4] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0080/Page00805.cs | JP Function008054C0 setup 30007
+ref [5] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007F/Page007FC.cs | Papaya Function007FCB80 setup 30007
+ref [6] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451580 opener 6702
+ref [7] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | Papaya Function00451930 opener 6702
+ref [8] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 77
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0080/Page00805.cs | JP Function008054C0 rectangle before setup 30007
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007F/Page007FC.cs | Papaya Function007FCB80 rectangle before setup 30007
 test WheatIcon_should_show_a_distinct_wheat_head_when_displayed_at_trade_list_size
+open 0400 Which original market cell padding and crop applied to the source icon? Use original Sailing Era artwork. Use the D106 layout and bindings where unverified.

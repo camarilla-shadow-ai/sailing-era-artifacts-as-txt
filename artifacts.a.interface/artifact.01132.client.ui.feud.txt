@@ -1,0 +1,68 @@
+title Feud operations and wanted list
+status processing
+depends client.session.join, server.competition.feud-operations
+identity 01132 client.ui.feud
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 8603 then 218 to the window opener. [1] [2]
+fact Both versions pass 8605 then 217 to the window opener. [3] [4]
+fact Both versions pass 8607 then 216 to the window opener. [5] [6]
+fact Both versions pass 42311 then 285 to the window opener. [7] [8]
+fact Both versions pass 49138 then 359 to the window opener. [9] [10]
+fact Both versions pass 49175 then 356 to the window opener. [11] [12]
+fact Both versions look up message 49136. [13] [14]
+fact Both clients have CCharaWantedPersonNotifyObj. [15] [16] [17]
+fact The command table lists 76 Epic Sea Feud Info, 247 Build Fortress, 248 Cancel Fortress Attack, 249 Sabotage, 251 Attack Fortress. [18]
+fact The fort prompts separate stock, readiness, interruption, sabotage and cancellation. [19]
+fact The 8603 path prepares resource 30256 with a 570 by 290 rectangle in both clients. [20] [21]
+fact The 8605 path prepares resource 30257 with a 680 by 338 rectangle in both clients. [22] [23]
+fact The 8607 path prepares resource 30258 with a 672 by 374 rectangle in both clients. [24] [25]
+fact The 42311 path prepares resource 30328 with a 632 by 412 rectangle in JP and 786 by 412 in Papaya. [26] [27]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0563 Use ReadEventOffice for the occurrence and side. Keep all orders tied to this occurrence. Stock selects 1500509–11, Unpack the stack. Prepare, Sabotage, Fire by port or Cancel use fortress state. Hide invalid destinations after interruption.
+rule Sailing Era choice (D106) 0563 Island and Return show transport state and cargo restriction. Bribe selects nation. Load selects Supplies, Tools, Wall or Bomb. Use or Assault selects clan. Wanted chooses a captain and shows activity separately to avoid confusing a sighting with live tracking.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0563 Sketch = 836x514 | Event office > [Forts · Island · Wanted] [occurrence · phase] / [destination · leader · stock · used | fleet · activity · fee] / [Prepare · Commit · Cancel]
+data 0563 Sailing Era routes by native menu ID = 76 ReadEventOffice then ReadFeudOperations | 247 Prepare | 248 Cancel | 249 Sabotage | 251 Fire. Use FeudOperation with the current occurrence.
+data 0563 Fort / island action = FeudOperation(requestId, occurrence, action, target, choice) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0563 Wanted = ReadWanted() | WantedView · Target, Activity
+data 0563 Feud operations = ReadFeudOperations(occurrence) | SiegeView? · Destination, Transported, Returned, Forts, Leaders, Gear, Used, Bribe
+data 0563 Event office (0350) = ReadEventOffice(occurrence) | OfficeNotice? · Event, Phase, Target, Candidates, Clans, Waters, Windows, Cutoff, Side, Score, Invested, Registered, BenefitsEnd, Competition, Closes, WinningClan, ClanNames, Claimed
+data 0563 Engage feud (0350) = EngageFeud(occurrence, target) | EngageResult · Outcome, Battle
+data 0563 Row = FortressView · Port, Side, Durability, Packs, Prepared, Attacking, Materials
+data 0563 Row = FlagshipView · Clan, Attacker, Hits, Shield, Retreat
+data 0563 Row = WantedActivity · Waters, AtUtc
+data 0563 Gap = SiegeView lacks an explicit per-action permission matrix. Wanted activity is historical and cannot support a live map marker.
+data 0563 Player robot = Select a fort > load stock > prepare with a partner > cancel > confirm no attack > inspect return with cargo > change wanted target > inspect waters and time.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00462.cs | JP Function00462230 opener 8603
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00462.cs | Papaya Function004626B0 opener 8603
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00462.cs | JP Function00462360 opener 8605
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00462.cs | Papaya Function004627E0 opener 8605
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00462.cs | JP Function004625F0 opener 8607
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00462.cs | Papaya Function00462A70 opener 8607
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page00468.cs | JP Function004685F0 opener 42311
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page00468.cs | Papaya Function00468B90 opener 42311
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046B.cs | JP Function0046BFD0 opener 49138
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046C.cs | Papaya Function0046C480 opener 49138
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046C.cs | JP Function0046C070 opener 49175
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046C.cs | Papaya Function0046C520 opener 49175
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0080/Page00808.cs | JP Function008088B0 message 49136
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007F/Page007FF.cs | Papaya Function007FFF70 message 49136
+ref [15] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part16/00AD/Page00ADC.cs | JP Function00ADC920 Both
+ref [16] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part16/00AD/Page00AD1.cs | Papaya Function00AD17A0 Both
+ref [17] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 298
+ref [18] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 76,247,248,249,251
+ref [19] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 1793–1799
+ref [20] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007B/Page007BD.cs | JP Function007BDDB0 rectangle before setup 30256
+ref [21] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007B/Page007B5.cs | Papaya Function007B5740 rectangle before setup 30256
+ref [22] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0080/Page00800.cs | JP Function00800840 rectangle before setup 30257
+ref [23] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007F/Page007F7.cs | Papaya Function007F7F80 rectangle before setup 30257
+ref [24] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007D/Page007D2.cs | JP Function007D2CC0 rectangle before setup 30258
+ref [25] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007C/Page007CA.cs | Papaya Function007CAC50 rectangle before setup 30258
+ref [26] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0090/Page00906.cs | JP Function00906B60 rectangle before setup 30328
+ref [27] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008F/Page008FF.cs | Papaya Function008FFE20 rectangle before setup 30328
+test FeudPanel_should_discard_preparation_when_occurrence_changes
+test FeudPanel_should_keep_wanted_activity_separate_when_a_fort_is_selected
+open 0563 Which fortress and wanted controls are hidden by phase in each build? Use the D106 layout and bindings where unverified.

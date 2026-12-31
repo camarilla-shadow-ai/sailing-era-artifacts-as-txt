@@ -1,11 +1,64 @@
 title Outfit panel
-status done
+status processing
 depends client.session.join, server.port.provision-hold, server.port.recruit-crew
 identity 00360 client.port.outfit-panel
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
 fact The English command list includes Recruit. [1]
+fact Both versions pass 5803 then 9 to the window opener. [2] [3]
+fact Both versions pass 7203 then 55 to the window opener. [4] [5]
+fact Both versions pass 7204 then 56 to the window opener. [6] [7]
+fact Both versions pass 5812 then 225 to the title helper. [8] [9]
+fact The command table lists 116 Employ Sailor, 117 Dismiss Sailor. [10]
+fact Dismissal has a separate safety preview in 7204, 7211 and 7215–16. [11]
+fact The 5803 path prepares resource 30019 with a 608 by 346 rectangle in both clients. [12] [13]
+fact The 7203 path prepares resource 30022 with a 600 by computed rectangle in both clients. [14] [15]
+fact The 7204 path prepares resource 30023 with a computed base plus 208 by 226 rectangle in both clients. [16] [17]
+fact Both openers pass 5812 followed by 225. [18] [19]
+fact The 5812 path prepares resource 30385 with a 702 by 334 rectangle in both clients. [20] [21]
 rule At dock show crew, berths, cargo spaces, money and separate price lines for sailors and supplies. Permit editing quantity and show projected occupancy before confirmation. On a refusal keep the draft and display its reason. Refresh totals from the receipt.
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0390 Show ReadDock lines beside ReadShip stores and ReadCharacter.Ducats to avoid changing pages. Project occupancy only as draft. Confirm one positive quantity at its returned UnitPriceDucats, with Supply or Grade. Reject empty or over-space edits. Treat Dismiss as tavern action.
+rule Sailing Era choice (D106) 0390 Keep count on refusal. PortResult has only Refusal, so load fresh offers, wallet, crew and hold after success before enabling another spend.
 data Evidence 1 = command.jsonl / English block 4, record 9
 data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7244/7244
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0390 Sketch = 720x456 | Dock > [Supplies / Recruit] [wallet · hold used/free · crew/min/max] / [supply or grade · unit · training · loyalty | aboard · count −/+ · projected load] / [Apply line] [reason]
+data 0390 Sailing Era routes by native menu ID = 116 RecruitCrew | 117 opens DismissSailor at the tavern | supplies use ProvisionHold
+data 0390 Outfit = ReadDock() | DockView · Supplies, Recruits
+data 0390 Apply supplies = ProvisionHold(ProvisionHoldCommand{RequestId, Supply, Quantity, QuotedUnitPriceDucats}) | PortResult · Refusal
+data 0390 Apply crew = RecruitCrew(RecruitCrewCommand{RequestId, Grade, Quantity, QuotedUnitPriceDucats}) | PortResult
+data 0390 Active ship / refresh (0380) = ReadShip() | ShipView · Crew, MinimumCrew, MaximumCrew, WaterUnits, FoodUnits, RepairTimberUnits, AmmunitionUnits, UsedCargoSpace, FreeCargoSpace
+data 0390 Captain / refresh (0330) = ReadCharacter() | CharacterView · Ducats, DockedPort
+data 0390 Dismiss sailor (0370) = DismissSailor(requestId, patron, quantity) | PortResult
+data 0390 Row = SupplyView · Supply, UnitPriceDucats
+data 0390 Row = RecruitView · Grade, UnitPriceDucats, Training, Loyalty
+data 0390 Gap = No combined supply and hire quote or atomic basket. RecruitView has no remaining local headcount. Never promise all lines succeeded.
+data 0390 Player robot = Open a nearly full ship > add water to fit > add one more > correct > apply > refuse a recruit > inspect retained grade and count > retry after refresh.
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.txt | Command (US client / command) / English block 4, record 9
+ref [2] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451F10 opener 5803
+ref [3] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function004522C0 opener 5803
+ref [4] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function004529B0 opener 7203
+ref [5] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452D60 opener 7203
+ref [6] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function00452A50 opener 7204
+ref [7] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452E00 opener 7204
+ref [8] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006F/Page006F0.cs | JP Function006F08F0 title 5812
+ref [9] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006E/Page006EC.cs | Papaya Function006ECBB0 title 5812
+ref [10] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 116,117
+ref [11] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 1592
+ref [12] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007F/Page007FE.cs | JP Function007FE610 rectangle before setup 30019
+ref [13] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007F/Page007F5.cs | Papaya Function007F5DA0 rectangle before setup 30019
+ref [14] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007B/Page007B6.cs | JP Function007B6310 rectangle before setup 30022
+ref [15] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007A/Page007AD.cs | Papaya Function007ADAE0 rectangle before setup 30022
+ref [16] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007B/Page007BB.cs | JP Function007BB5F0 rectangle before setup 30023
+ref [17] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007B/Page007B2.cs | Papaya Function007B2DC0 rectangle before setup 30023
+ref [18] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046C.cs | JP Function0046C110 opener 5812
+ref [19] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046C.cs | Papaya Function0046C5C0 opener 5812
+ref [20] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0049/Page0049F.cs | JP Function0049F900 rectangle before setup 30385
+ref [21] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0049/Page0049F.cs | Papaya Function0049F350 rectangle before setup 30385
 test OutfitPanel_should_show_projected_occupancy_when_quantity_changes
 test OutfitPanel_should_keep_draft_when_server_refuses_hire
+test OutfitPanel_should_wait_for_new_balances_when_one_line_settles
+open 0390 How does the recruit window calculate its row count and where does the original dock link to dismissal? Use the D106 layout and bindings where unverified.

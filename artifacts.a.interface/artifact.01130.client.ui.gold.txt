@@ -1,0 +1,40 @@
+title Gold fields and appraisal
+status processing
+depends client.session.join, server.specialist.gold-counter
+identity 01130 client.ui.gold
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 42911 then 305 to the window opener. [1] [2]
+fact Messages 42902–18 cover chance, fever, measured gold and large nugget ranking. [3]
+fact The 42911 path prepares resource 30337 with a 308 by 380 rectangle in both clients. [4] [5]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0561 Keep tool, point and timers together to prevent digging with an expired tool. Block ShopRefusal and DigRefusal independently. Use the selected Tools entry, ActiveUntil, RemainingToday and FeverEnds. Separate personal Finds from public Ranking and NextRotation.
+rule Sailing Era choice (D106) 0561 Confirm appraisal and any lost remainder before exchange. Refresh Exchange and RankingEnd after settlement. Send gem finds to the separate appraiser.
+rule Sailing Era choice (D106) 0561 Show Kimberley digs outside the gold list. At Luanda use a returned Find and Appraiser from ReadGemAppraisals before AppraiseGem. No shared assumed exchange value.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0561 Sketch = 782x482 | Gold field [pickaxe · time · uses] / [point · colour and word · cost | Chance · Fever] / [find · size · value | Appraise · Exchange · Ranking]
+data 0561 Native trigger = No verified direct command number. Use the entry and events shown here.
+data 0561 Gold rush = ReadGoldRush() | GoldRushView · Refusal, ShopRefusal, DigRefusal, PickaxePrice, Tools, ActiveUntil, Point, Color, Cost, Dreamer, Count, Threshold, RemainingToday, Chance, FeverEnds, Finds, Pattern, NextRotation, Exchange, RankingEnd, Ranking
+data 0561 Purchase pickaxe = PurchasePickaxe(requestId) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0561 Activate pickaxe = ActivatePickaxe(requestId, inventoryItemId) | SocialResult
+data 0561 Dig gold = DigGold(requestId, point) | MiningResult · Refusal, Find, Charged
+data 0561 Appraise gold = AppraiseGold(requestId, find) | SocialResult
+data 0561 Exchange gold = ExchangeGold(requestId, find, offer, confirmLoss) | SocialResult
+data 0561 Appraise gem (0370) = AppraiseGem(requestId, find, appraiser) | GemAnswer · Refusal, Find, PaidFee
+data 0561 Row = MiningFind · Id, Size, Grams, Large, Measured, Ducats, Refusal
+data 0561 Row = MiningPrize · Id, Name, Grams, Lost, Refusal
+data 0561 Row = MiningLeader · Captain, Grams, MeasuredAt
+data 0561 Dig kimberley (0370) = DigKimberley(requestId) | GemAnswer
+data 0561 Gem appraisals (0370) = ReadGemAppraisals() | GemOffer[] · Find, Appraiser, Name, Size, Weight, Ducats, Item
+data 0561 Gap = No independent appraisal preview method. Show only terms on the returned find and never predict the result.
+data 0561 Player robot = Purchase > activate > select point > dig > inspect find > cancel appraisal > confirm > inspect exchange remainder > expire tool > verify Dig blocked.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page00468.cs | JP Function00468790 opener 42911
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page00468.cs | Papaya Function00468D30 opener 42911
+ref [3] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 1940
+ref [4] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008C/Page008C1.cs | JP Function008C1020 rectangle before setup 30337
+ref [5] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008B/Page008B9.cs | Papaya Function008B9AE0 rectangle before setup 30337
+test GoldCounter_should_disable_dig_when_the_tool_expires
+test GoldCounter_should_preserve_a_find_when_appraisal_is_cancelled
+open 0561 Which reference legend maps point colours to the current digging state? Use the D106 layout and bindings where unverified.

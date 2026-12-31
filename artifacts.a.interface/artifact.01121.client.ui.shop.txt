@@ -1,0 +1,52 @@
+title Item and ship equipment counters
+status processing
+depends client.session.join, server.port.item-shop, server.shipyard.ordinary-services
+identity 01121 client.ui.shop
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 6901 then 44 to the window opener. [1] [2]
+fact Both versions pass 6903 then 45 to the window opener. [3] [4]
+fact Both versions pass 6817 then 40 to the window opener. [5] [6]
+fact Both versions pass 6103 then 23 to the title helper. [7] [8]
+fact The command table lists 85 Buy Studding Sail, 86 Buy Cannon, 87 Buy Extra Armouring, 88 Buy Special Equipment, 89 Buy Figurehead, 90 Buy Crest, 91 Sell Ship Parts, 95 Buy, 98 Sell. [9]
+fact The 6901 path prepares resource 30024 with a 668 by 378 rectangle in both clients. [10] [11]
+fact The 6903 path prepares resource 30025 with a 696 by 374 rectangle in both clients. [12] [13]
+fact The 6817 path prepares resource 30005 with a 685 by 400 rectangle in both clients. [14] [15]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0552 Keep seller and counter in the title to explain D6. Match ListingId and ItemId within one seller. A sale also needs a verified carried inventoryItemId. Show BuybackDucats as an estimate and echo UnitDucats in ShopCommand. Disable empty finite stock for buys and protected stock for sales. Do not infer stock from absence of a listing.
+rule Sailing Era choice (D106) 0552 Show one-item review and 0559 fitting preview side by side. Keep stale rows disabled until refreshed. Distinguish ChargedDucats and PaidDucats. Never route cannons through the item shopkeeper.
+rule Sailing Era choice (D106) 0552 Use the ID returned by our own accepted purchase for a matching stack only while it is still verifiable. Display the listing buyback as indicative. The sale may change it for condition. PaidDucats is final.
+rule Sailing Era choice (D106) 0552 Use Seller Ship for ship parts and ItemShopkeeper for personal goods. Keep the same Seller, ListingId, ItemId and UnitDucats through the review.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0552 Sketch = 780x486 | Shopkeeper or ship supplier [Buy / Sell] [purse] / [item · unit · stock · condition | selected stack · buyback · fit] / [Buy one · Sell one · Buy and fit]
+data 0552 Sailing Era routes by native menu ID = 85 sails, 86 cannons, 87 armour, 88 special, 89 figurehead and 90 crest open the ship seller. Without verified categories show a single ship list. 91 SellShopItem there. 95 BuyShopItem and 98 SellShopItem at the item counter.
+data 0552 Seller list (0540) = ReadItemShop(seller) | ShopOfferView[] · ListingId, ItemId, Name, UnitDucats, BuybackDucats, RemainingUnits
+data 0552 Buy one (0540) = BuyShopItem(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}) | ShopResult · Refusal, InventoryItemId, ChargedDucats, PaidDucats
+data 0552 Sell one (0540) = SellShopItem(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}, inventoryItemId) | ShopResult
+data 0552 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0552 Captain / refresh (0330) = ReadCharacter() | CharacterView · Ducats, DockedPort
+data 0552 Preview buy and equip (0559) = PreviewBuyAndEquip(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}, FittingPositionView{Slot, Direction, MountNumber, DecorationPosition}) | FitPreview · Refusal, Replaced, Price
+data 0552 Buy and equip (0559) = BuyAndEquip(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}, FittingPositionView{Slot, Direction, MountNumber, DecorationPosition}) | ShopResult
+data 0552 Row = InventoryStackView · Id, Code, Name, Kind, Description, Quantity, Durability, MaximumDurability, RemainingCharges, ExpiresAtUtc, IsLocked, RecordedEffects, EquipmentIconId, Equipment, HasUseEffect, CanUseInMelee
+data 0552 Gap = ShopOfferView lacks category, comparison stats and a carried stack ID. InventoryStackView lacks definition ID. No bulk quantity or final per-stack sale quote.
+data 0552 Player robot = Open ship counter > choose cannon > preview mount > cancel > buy > inspect receipt > attempt sale at wrong counter > sell at correct one.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451FB0 opener 6901
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452360 opener 6901
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function00452050 opener 6903
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452400 opener 6903
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451230 opener 6817
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | Papaya Function004515E0 opener 6817
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0091/Page00919.cs | JP Function00919130 title 6103
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part12/0091/Page00912.cs | Papaya Function009123F0 title 6103
+ref [9] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 85,86,87,88,89,90,91,95,98
+ref [10] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007B/Page007B8.cs | JP Function007B8580 rectangle before setup 30024
+ref [11] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007A/Page007AF.cs | Papaya Function007AFD50 rectangle before setup 30024
+ref [12] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007B/Page007BA.cs | JP Function007BA370 rectangle before setup 30025
+ref [13] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007B/Page007B1.cs | Papaya Function007B1B40 rectangle before setup 30025
+ref [14] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007F/Page007F3.cs | JP Function007F3690 rectangle before setup 30005
+ref [15] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007E/Page007EA.cs | Papaya Function007EAEA0 rectangle before setup 30005
+test ShopCounter_should_exclude_cannons_when_item_seller_is_selected
+test ShopCounter_should_keep_the_purse_when_the_offer_is_stale
+open 0552 Which native seller category filters and wear restrictions are visible before a buyback review? Use the D106 layout and bindings where unverified.

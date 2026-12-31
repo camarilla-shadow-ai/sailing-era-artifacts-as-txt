@@ -1,0 +1,104 @@
+title Company administration, profiles and house
+status processing
+depends client.session.join, server.company.management, server.company.house-services
+identity 01124 client.ui.company
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 7301 then 17 to the window opener. [1] [2]
+fact Both versions pass 7302 then 49 to the window opener. [3] [4]
+fact Both versions pass 7303 then 50 to the window opener. [5] [6]
+fact Both versions pass 7305 then 51 to the window opener. [7] [8]
+fact Both versions pass 7378 then 335 to the window opener. [9] [10]
+fact Both versions pass 7364 then 328 to the title helper. [11] [12]
+fact Both versions pass 7365 then 87 to the title helper. [13] [14]
+fact Both clients have CPartialMatchSearchWindow. [15] [16] [17]
+fact Both matching search paths stop at 100. [18] [19] [20]
+fact The command table lists 34 Search, 36 Company Member List, 124 View Companies, 125 Create Company, 128 Member List. [21]
+fact Messages 7381–82 and 7386–87 grant or revoke withdrawal for a selected person. [22]
+fact Company search shows up to 100 entries. Company goods show up to 30 sorted by unit price. [23]
+fact The 7301 path prepares resource 30084 with a 664 by 398 rectangle in JP and 664 by 396 in Papaya. [24] [25]
+fact The 7302 path prepares resource 30081 with a 624 by 310 rectangle in both clients. [26] [27]
+fact The 7303 path prepares resource 30085 with a 738 by 362 rectangle in both clients. [28] [29]
+fact The 7305 path prepares resource 30078 with a 388 by 310 rectangle in both clients. [30] [31]
+fact The 7378 path prepares resource 30361 with a 696 by 394 rectangle in JP and 696 by 400 in Papaya. [32] [33]
+fact The 7365 path prepares resource 30096 with a 644 by 376 rectangle in both clients. [34] [35]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0555 Filter companies by minimum rank and recruiting. Select by Id. Inspect a captain by exact ID using only public name, levels, nation, title, Epithet, visible gear, ships, aides, album count and company. Keep private balances off public cards.
+rule Sailing Era choice (D106) 0555 Keep selected member beside permissions and History to make the target unambiguous. Publish recruitment, Reject or Retract applications, Grant or Revoke withdrawal, Promote, Demote, Lead and Remove via ManageCompany. Confirm irreversible actions. Application and approval use 0350.
+rule Sailing Era choice (D106) 0555 House opens only returned Services, meals and gift. Goods lists unit price, category, wear and charges. Page at 30 by offset. Keep three listing slots and 999 units distinct from free capacity. Show the D112 commission at review. Use QuoteConsignment before purchase.
+rule Sailing Era choice (D106) 0555 House Services opens 0450 for bank and vault. Offer recipe sources 1800409 or 1800286 through 1800288 only when returned. Pass the exact station and recipe source through 0568. Show the D112 five percent sale fee and the server quote separately.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0555 Sketch = 872x538 | Community > Search S [Companies / Captains / Goods] / [name · rank · port · recruiting | profile] / [Members · Applicants · History · House] [Apply]
+data 0555 Sailing Era routes by native menu ID = 34 FindCaptains or FindCompanies | 36 and 128 ReadCompanyPanel | 124 FindCompanies | 125 FoundCompany via 0350
+data 0555 Search / Find companies = FindCompanies(name, minimumRank, recruiting) | CompanyEntry[] · Id, Name, Port, Rank, Capacity, Recruiting, MinimumLevel, Comment
+data 0555 Search / Find company goods = FindCompanyGoods(good, offset) | ConsignmentOffer[] · Lot, Good, Units, Price, Category, Durability, Charges, Attack, Defense, AttributeLevel
+data 0555 Search / Find captains = FindCaptains(name, nation, minimumLevel, port, bazaar) | CaptainEntry[] · Id, Name, Adventure, Trade, Battle
+data 0555 Search / Inspect captain = InspectCaptain(target) | PublicProfile? · Captain, Nation, Title, Company, Equipment, Ships, Aides, Albums, Epithet
+data 0555 Members / Administration = ReadCompanyPanel() | CompanyPanel? · Company, Members, Applicants, History
+data 0555 Members / Selected member action = ManageCompany(requestId, CompanyChange{Action, Target, Comment, MinimumLevel, Closed}) | SocialResult
+data 0555 Members / Company (0350) = ReadCompany() | CompanyStatus · Company, Role, Applications, AdmissionNotices
+data 0555 Members / Apply to company (0350) = ApplyToCompany(requestId, name) | SocialResult
+data 0555 Members / Approve application (0350) = ApproveApplication(requestId, applicationId) | SocialResult
+data 0555 House / Enter company house = EnterCompanyHouse(requestId) | HouseVisit · Refusal, Services
+data 0555 House / Claim company gift = ClaimCompanyGift(requestId) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
+data 0555 House / House menu = ReadHouseMenu() | TavernServingView[] · Code, Name, ServingType, PriceDucats, VigorRestored, QualifiesForPairBonus
+data 0555 House / Order house meal = OrderHouseMeal(TavernMealCommand{RequestId, FoodCode, DrinkCode, QuotedPriceDucats}) | TavernMealResult · Refusal, PaidDucats, VigorRestored, Vigor, SecondsLeft, RequiredValue, MissingDucats
+data 0555 House / Company house (0350) = ReadCompanyHouse(requestId) | CompanyHouseView · Shop, House
+data 0555 Store / Company store (0350) = ReadCompanyStore() | CompanyStoreView[] · Id, Deposit, Withdraw, Slots, Contents
+data 0555 Store / Move company stack (0350) = MoveCompanyStack(requestId, storeId, stackId, cargo, withdraw) | SocialResult
+data 0555 Consignment / Consign item = ConsignItem(requestId, item, price) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0555 Consignment / Quote consignment (0350) = QuoteConsignment(lot, units) | ConsignmentQuote? · Lot, Version, Units, Price, Fee
+data 0555 Consignment / Buy consignment (0350) = BuyConsignment(requestId, ConsignmentQuote{Lot, Version, Units, Price, Fee}) | SocialResult
+data 0555 Consignment / Cancel consignment (0350) = CancelConsignment(requestId, lot) | SocialResult
+data 0555 Push = NoticeReceived | captain · channel · PlayerNotice · Code, Name, Value, Sides, East, South, Hour, Minute
+data 0555 Row = MemberView · Captain, Role, Withdraw, Points
+data 0555 Row = ApplicantView · Id, Captain
+data 0555 Balances (0450) = ReadBank() | BankView? · Ducats, BankDepositDucats
+data 0555 Select stored service and item (0450) = ReadVaultFee(inventoryItemId) | long?
+data 0555 Deposit in vault (0450) = DepositInVault(DepositInVaultCommand{RequestId, InventoryItemId, QuotedFeeDucats}) | PossessionResult
+data 0555 Return from vault (0450) = ReturnFromVault(VaultCommand{RequestId, InventoryItemId}) | PossessionResult
+data 0555 Recipe list (0568) = ReadRecipes(RecipeQuery{Code, Source, Skill, Search, Research, Offset, StationSessionId, ProductCode}) | RecipeView[] · Code, Name, RecipeId, Version, CostDucats, Skills, Ingredients, Products, Sources, Reasons, Conflicts, Gates, Editions, IsDesigned, Design, DesignTemplate, VigorPerCraft, Chances
+data 0555 Produce (0568) = ExecuteRecipe(ExecuteRecipeCommand{RequestId, RecipeId, Version, RecipeSourceId, BatchSize, BookInventoryItemId, StationSessionId, FromMyRecipe, ExperimentCellId, GuaranteedGreatSuccessInventoryItemId, TargetInventoryItemId}) | ProductionResult · Refusal, ReceiptId, CostDucats, Vigor, Crafts
+data 0555 Found company (0350) = FoundCompany(requestId, name) | SocialResult
+data 0555 Gap = PublicProfile has no private state by design. CompanyPanel lacks explicit available management actions per member and ConsignmentOffer lacks seller slot usage or price bounds.
+data 0555 Player robot = Search > inspect another captain > confirm private fields absent > apply > approve as leader > grant then revoke withdrawal > inspect log > list a worn item > reopen house menu.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | JP Function00457C00 opener 7301
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | Papaya Function004580D0 opener 7301
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | JP Function00457B60 opener 7302
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | Papaya Function00458030 opener 7302
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | JP Function00457CA0 opener 7303
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | Papaya Function00458170 opener 7303
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | JP Function00457AC0 opener 7305
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | Papaya Function00457F90 opener 7305
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | JP Function0046AAA0 opener 7378
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | Papaya Function0046AF50 opener 7378
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006D/Page006DD.cs | JP Function006DDF00 title 7364
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006D/Page006D9.cs | Papaya Function006D9D00 title 7364
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00459.cs | JP Function004595C0 title 7365
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00459.cs | Papaya Function00459A90 title 7365
+ref [15] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006D/Page006DD.cs | JP Function006DDF00 Both
+ref [16] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006D/Page006D9.cs | Papaya Function006D9D00 Both
+ref [17] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 190
+ref [18] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006D/Page006DF.cs | JP Function006DF260 Both
+ref [19] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006D/Page006DA.cs | Papaya Function006DAE90 Both
+ref [20] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 190
+ref [21] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 34,36,124,125,128
+ref [22] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 3075
+ref [23] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 3148–3149
+ref [24] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006D/Page006D4.cs | JP Function006D4450 rectangle before setup 30084
+ref [25] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006D/Page006D0.cs | Papaya Function006D0480 rectangle before setup 30084
+ref [26] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006E/Page006ED.cs | JP Function006ED1B0 rectangle before setup 30081
+ref [27] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006E/Page006E9.cs | Papaya Function006E9420 rectangle before setup 30081
+ref [28] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006E/Page006E7.cs | JP Function006E7720 rectangle before setup 30085
+ref [29] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006E/Page006E3.cs | Papaya Function006E34F0 rectangle before setup 30085
+ref [30] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006D/Page006D7.cs | JP Function006D7E90 rectangle before setup 30078
+ref [31] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006D/Page006D3.cs | Papaya Function006D3EC0 rectangle before setup 30078
+ref [32] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/004C/Page004C9.cs | JP Function004C9B60 rectangle before setup 30361
+ref [33] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/004C/Page004C2.cs | Papaya Function004C28F0 rectangle before setup 30361
+ref [34] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00459.cs | JP Function004595C0 rectangle before setup 30096
+ref [35] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00459.cs | Papaya Function00459A90 rectangle before setup 30096
+test CompanyPanel_should_hide_private_balances_when_inspecting_a_captain
+test CompanyPanel_should_refresh_access_when_a_permission_is_revoked
+open 0555 Which native house role controls remain visible to visitors without withdrawal rights? Use the D106 layout and bindings where unverified.

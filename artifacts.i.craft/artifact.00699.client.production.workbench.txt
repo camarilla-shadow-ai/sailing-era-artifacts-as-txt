@@ -2,6 +2,15 @@ title Browse sources and confirm crafting
 status processing
 depends server.production.execute-recipe, shared.catalog.production-book, shared.catalog.recipe-source
 identity 00699 client.production.workbench
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 15301 then 77 to the window opener. [1] [2]
+fact Both versions pass 45000 then 329 to the window opener. [3] [4]
+fact Both versions pass 51200 then 381 to the window opener. [5] [6]
+fact Both recipe list routines include a 48 argument. [7] [8]
+fact The command table lists 265 Advanced Production. [9]
+fact The 15301 path prepares resource 30056 with a 536 by 374 rectangle in both clients. [10] [11]
+fact The 45000 path prepares resource 30352 with a 484 by 348 rectangle in JP and 508 by 348 in Papaya. [12] [13]
+fact The 51200 path prepares resource 30404 with a 600 by 400 rectangle in both clients. [14] [15]
 rule Let the captain browse crafts by skill, source, town or resulting item. Display portable books, fixed workshops, book acquisition routes and ingredient suppliers with distinct action labels. A source offering no executable recipe cannot display a Produce action.
 rule Opening a recipe shows its source and access conditions, every required skill and rank, typed ingredients with owned and required quantities, all costs, all possible results and their item links. The ingredient and output links open the owning item catalog and preserve the selected native variant.
 rule Show each recorded source variant independently. Display the edition in research views; runtime views expose only reviewed Sailing Era recipes and their player-facing requirements. Do not put source database IDs or research uncertainty messages into the normal crafting flow.
@@ -9,10 +18,61 @@ rule A town workshop lists the recipes accessible at the selected actor. A book 
 rule Display unmet requirements before confirmation and update the preview when the selected batch changes. Require an explicit confirmation containing recipe version, source and batch; retain the request ID until the server returns a receipt or a definitive rejection.
 rule After rejection show the specific unmet requirement and refresh the preview without deducting client inventory. After a confirmed receipt show the actual outcome and update inventory from authoritative state. On disconnect, query or resend the same request identity before presenting another confirmation.
 rule Sailing Era choice (D106) | Use the current captain and original request to read the settled production, including failed rolls. Quote the entire requested batch and retain the separate maximum. Match products by their exact catalog code.
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0568 Keep ingredient and acquisition drawers in place to preserve variant and batch. Open seller and source pages separately. RecipeId, Version and RecipeSourceId identify the choice. No production on a source-only entry. Use station session, book, target and experiment cell only where required.
+rule Sailing Era choice (D106) 0568 Refresh QuoteProduction on every edit. Show BatchView.Maximum, Vigor, Price, Sophia, Contribution and Materials. Gate on Reasons, Gates, stock and refusal. Confirm exact quoted inputs. On reconnect read the same production request before retrying. Keep failed rolls as receipts.
+rule Sailing Era choice (D106) 0568 Experiments choose material, apparatus and reagent without predicting yield. Repair at the station. Transmutation selects target, policy, book and techniques then displays the returned risks and materials. Confirm the identical preview. Keep apprenticeship and ornament commission confirmations separate.
 data Source navigation = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
 data Individual crafts = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Item routes = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Test result = 2026-12-30 ./command.e.tests.unit.run.sh --no-terminal --no-restore --filter 'Name~Workbench_|Name~RecipeBook_|Name~ProductionBook_|Name~ExecuteRecipe_|Name~RecipeDesk_|Name~RecipeSource_' passed 65/65
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0568 Sketch = 944x576 | Production [skill · town · source · output search] / [book · workshop · recipe | ranks · ingredient · have/need · outcomes] / [batch −/+ · Maximum · costs · Produce] [receipt]
+data 0568 Sailing Era routes by native menu ID = 265 selects a source before ReadRecipes and QuoteProduction. ExecuteRecipe consumes a reviewed batch.
+data 0568 Browse / Recipe list = ReadRecipes(RecipeQuery{Code, Source, Skill, Search, Research, Offset, StationSessionId, ProductCode}) | RecipeView[] · Code, Name, RecipeId, Version, CostDucats, Skills, Ingredients, Products, Sources, Reasons, Conflicts, Gates, Editions, IsDesigned, Design, DesignTemplate, VigorPerCraft, Chances
+data 0568 Browse / Recipe sources = ReadRecipeSources(RecipeSourceQuery{Code, Town, Recipe, Search, Offset}) | RecipeSourceView[] · Code, Name, Kind, Towns, Terms, NativeIds, Recipes, Commissions, Station, Exhibition, Awards, Sales
+data 0568 Browse / Buy recipe book = BuyRecipeBook(BuyRecipeBookCommand{RequestId, Source, VendorListingId, PriceDucats}) | ShopResult · Refusal, InventoryItemId, ChargedDucats, PaidDucats
+data 0568 Browse / Open workstation (4780) = OpenWorkstation(requestId, furnishingId, installationRevision) | WorkstationView? · SessionId, Transmutation, Recipes, Experiments
+data 0568 Browse / Select scene service (0540) = SelectSceneService(requestId, instanceId, commandId, workshopId) | ActorSelection · Refusal, StationSessionId, RequiredValue
+data 0568 Batch / Batch or source change (0558) = QuoteProduction(ExecuteRecipeCommand{RequestId, RecipeId, Version, RecipeSourceId, BatchSize, BookInventoryItemId, StationSessionId, FromMyRecipe, ExperimentCellId, GuaranteedGreatSuccessInventoryItemId, TargetInventoryItemId}) | BatchView? · Maximum, Vigor, Price, Sophia, Contribution, Materials, Refusal
+data 0568 Batch / Produce = ExecuteRecipe(ExecuteRecipeCommand{RequestId, RecipeId, Version, RecipeSourceId, BatchSize, BookInventoryItemId, StationSessionId, FromMyRecipe, ExperimentCellId, GuaranteedGreatSuccessInventoryItemId, TargetInventoryItemId}) | ProductionResult
+data 0568 Batch / Recover previous request = ReadProductionReceipt(requestId) | ProductionResult? · Refusal, ReceiptId, CostDucats, Vigor, Crafts
+data 0568 Ornaments / Ornament commissions = ReadOrnamentCommissions() | OrnamentView[] · Recipe, Source, Actor, Name, Price, Cards
+data 0568 Ornaments / Commission ornament = CommissionOrnament(requestId, station, recipe) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0568 Apprenticeship / Agree apprenticeship = AgreeApprenticeship(ApprenticeshipCommand{RequestId, Meister, Apprentice, SkillId}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
+data 0568 Apprenticeship / End apprenticeship = EndApprenticeship(ApprenticeshipCommand{RequestId, Meister, Apprentice, SkillId}) | PossessionResult
+data 0568 Experiments / Experiments = ReadExperiments(stationSessionId) | ExperimentOption[] · ExperimentCellId, RecipeId, Version, RecipeSourceId, AlchemyRank, Material, Apparatus, Reagent, VigorPerCraft
+data 0568 Experiments / Repair alchemy furniture = RepairAlchemyFurniture(RepairFurnitureCommand{RequestId, StationSessionId}) | ShopResult
+data 0568 Transmutation / Transmutations = ReadTransmutations(stationSessionId, inventoryItemId) | TransmutationOption[] · Code, Name, Skills, Sophia, VigorPerCraft
+data 0568 Transmutation / Preview transmutation = PreviewTransmutation(TransmutationChoice{StationSessionId, TargetId, PolicyCode, Techniques, BookId}) | TransmutationPreview? · SuccessPercent, FailurePercent, MaterialLossPercent, BonusPercent, Materials, Vigor, Sophia
+data 0568 Transmutation / Confirm transmutation = ConfirmTransmutation(requestId, TransmutationChoice{StationSessionId, TargetId, PolicyCode, Techniques, BookId}, TransmutationPreview{SuccessPercent, FailurePercent, MaterialLossPercent, BonusPercent, Materials, Vigor, Sophia}) | ProductionResult
+data 0568 Row = RecipeResource · Name, Code, Catalog, Quantity, Outcome
+data 0568 Row = RecipeRoute · Name, Code, Kind, RecipeSourceId, Reason, AllowsLand, AllowsSea
+data 0568 Row = RecipeChances · FailureBasisPoints, GreatSuccessBasisPoints, MinorSuccessBasisPoints
+data 0568 Row = CraftView · Outcome, Consumed, Produced, TrainingIds
+data 0568 Row = MaterialView · Definition, Needed, Inventory, Hold, Home, Farm
+data 0568 Row = BookListingView · VendorListingId, PortId, PriceDucats, InvestmentDucats, Development
+data 0568 Row = ExperimentInput · Kind, DefinitionId, Quantity
+data 0568 Gap = BatchView has no durable quote ID. Preserve source/version and exact inputs. No client prediction of the roll or completion on a missing receipt.
+data 0568 Player robot = Find a recipe by output > follow ingredient > return > exceed maximum > correct > quote > confirm > disconnect > recover same receipt > inspect actual crafts > open a transmutation preview and cancel.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00459.cs | JP Function00459CD0 opener 15301
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045A.cs | Papaya Function0045A1A0 opener 15301
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | JP Function0046A140 opener 45000
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | Papaya Function0046A5F0 opener 45000
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046D.cs | JP Function0046D060 opener 51200
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046D.cs | Papaya Function0046D510 opener 51200
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/0079/Page00797.cs | JP Function00797510 alchemy
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/0079/Page00793.cs | Papaya Function00793C10 alchemy
+ref [9] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 265
+ref [10] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007E/Page007EC.cs | JP Function007EC530 rectangle before setup 30056
+ref [11] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007E/Page007E4.cs | Papaya Function007E40B0 rectangle before setup 30056
+ref [12] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0073/Page0073A.cs | JP Function0073A7D0 rectangle before setup 30352
+ref [13] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0073/Page00736.cs | Papaya Function007362E0 rectangle before setup 30352
+ref [14] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part02/004E/Page004E7.cs | JP Function004E76E0 rectangle before setup 30404
+ref [15] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part02/004E/Page004E0.cs | Papaya Function004E0390 rectangle before setup 30404
 test Workbench_should_return_only_the_captains_actual_outcome_when_reconnecting
 test Workbench_should_total_costs_without_spending_when_previewing_two_crafts
 test Workbench_should_find_milling_when_looking_up_flour_by_code
@@ -23,4 +83,7 @@ test Workbench_should_disable_produce_when_station_access_is_missing
 test Workbench_should_refresh_costs_when_batch_changes
 test Workbench_should_preserve_request_id_when_reconnecting_after_confirmation
 test Workbench_should_show_actual_failure_yield_when_milling_receipt_grants_one_flour
+test WorkbenchPage_should_replace_the_batch_quote_when_source_changes
+test WorkbenchPage_should_restore_a_failed_roll_when_receipt_exists
 open Implement and inspect this flow in the SDL3 client against the authoritative server; text specifications are not evidence of a rendered or tested workbench.
+open 0568 Which native production drawers show a durable batch preview across a source change? Use the D106 layout and bindings where unverified.

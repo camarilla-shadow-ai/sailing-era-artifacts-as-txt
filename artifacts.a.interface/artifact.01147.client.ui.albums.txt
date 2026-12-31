@@ -1,0 +1,43 @@
+title Memorial album and reporting
+status processing
+depends client.session.join, client.collection.album-journal
+identity 01147 client.ui.albums
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 6208 then 140 to the title helper. [1] [2]
+fact Both versions pass 6204 then 19 to the title helper. [3] [4]
+fact The command table lists 236 Memorial Album, 237 Reward, 238 Memorial Album. [5]
+fact The 6208 path prepares resource 30209 with a 568 by 290 rectangle in JP and 688 by 290 in Papaya. [6] [7]
+fact The 6204 route passes resource 30198 with extent arguments 568 by 396 in JP and 592 by 416 in Papaya. [8] [9]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 4290 Show discovered AlbumId rows only. Preserve checkmarks after sale. Match exact VariantId. Keep shared items linked to all visible themes. Show Guidance, Sources, Location and UnavailableReasons beside each missing slot. Never convert an unverified clue into travel.
+rule Sailing Era choice (D106) 4290 At a validated ReporterId preview prize, description and quantity. Confirm the same album, reporter and Version. On full bag keep the ready state with reason. Requery journal after success. Keep claim and directions on one page.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 4290 Sketch = 846x526 | Journal > Memorial Album [search · missing · destination · ready] / [theme · status · recorded/total | number · variant · sources · location] / [Prize · Reporter · Claim]
+data 4290 Sailing Era routes by native menu ID = 236 and 238 ReadAlbumJournal | 237 PreviewAlbumPrizes then ClaimAlbumPrize. Reuse 0350.
+data 4290 Album (0350) = ReadAlbumJournal() | AlbumJournalView[] · AlbumId, Name, Version, Status, Prize, Destination, ReporterId, PortId, Earnable, UnavailableReasons, Slots
+data 4290 Prize (0350) = PreviewAlbumPrizes(reporter) | AlbumPrizeView[] · Album, Name, Version, Description, Item, Quantity
+data 4290 Claim (0350) = ClaimAlbumPrize(requestId, album, reporter, version) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 4290 Row = AlbumSlotView · Number, Name, DefinitionId, VariantId, Recorded, Sources, Guidance, Location, UnavailableReasons
+data 4290 Gap = No general per-acquisition rejection trace on AlbumSlotView. Unknown location stays text-only. Method bindings are owned by 0350.
+data 4290 Player robot = Acquire first qualifying fish > inspect theme progress > sell fish > reopen > inspect variant and reporter > preview prize > reject full bag > free space > claim once.
+data 4290 Existing test = AlbumJournal_should_show_one_of_seven_when_first_beginner_fish_registers
+data 4290 Existing test = AlbumJournal_should_keep_checkmark_when_recorded_item_leaves_inventory
+data 4290 Existing test = AlbumJournal_should_show_npc_town_and_prize_when_theme_is_revealed
+data 4290 Existing test = AlbumJournal_should_show_distinct_cannon_sizes_when_names_share_a_family
+data 4290 Existing test = AlbumJournal_should_explain_excluded_source_when_player_bought_item_is_inspected
+data 4290 Existing test = AlbumJournal_should_omit_navigation_target_when_source_location_is_unresolved
+data 4290 Existing test = AlbumJournal_should_remain_complete_unclaimed_when_reward_delivery_fails
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045D5C0 title 6208
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Papaya Function0045DA10 title 6208
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045D6C0 title 6204
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Papaya Function0045DB10 title 6204
+ref [5] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 236,237,238
+ref [6] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0092/Page0092F.cs | JP Function0092FAA0 rectangle before setup 30209
+ref [7] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part12/0092/Page00928.cs | Papaya Function00928BF0 rectangle before setup 30209
+ref [8] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008E/Page008E4.cs | JP Function008E47A0 setup 30198
+ref [9] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008D/Page008DD.cs | Papaya Function008DD8E0 setup 30198
+test AlbumDesk_should_keep_a_ready_theme_when_the_prize_will_not_fit
+open 4290 Which original slot gestures jump to a reporter and which only reveal a clue? Use the D106 layout and bindings where unverified.

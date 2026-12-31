@@ -1,12 +1,26 @@
 title Seas and landing sites
-status undone
+status processing
 depends shared.catalog.era-eligibility, shared.catalog.localized-record
 identity 00301 shared.catalog.sea-chart
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
 fact The US English client ocean table contains 130 records. [1]
+fact Both versions pass 6205 then 18 to the title helper. [9] [10]
+fact Both versions pass 6204 then 19 to the title helper. [11] [12]
+fact Both versions pass 42001 then 281 to the title helper. [13] [14]
+fact The command table lists 27 Charts, 221 Town Map. [15]
+fact Journal opens Charts on M or F8. [16]
+fact The 6205 path prepares resource 30159 with a 712 by 374 rectangle in both clients. [17] [18]
+fact The 6204 route passes resource 30198 with extent arguments 568 by 396 in JP and 592 by 416 in Papaya. [19] [20]
 rule Return an area and its survey goals from an explicit chart selection. Preserve the source coordinate frame and keep sea ratings separate from velocities.
 rule A field can list a sea without specifying a navigable approach. Mark that passage unresolved.
 rule Stage every row in the cited selections with its native key. Return only reviewed mappings for play.
 rule Sailing Era choice: one reviewed place ID is the runtime place. A landing file whose search, collect or procure cells are still item placeholders is source-only and cannot be that place. The Africa Southeast Coast placeholder file stays evidence. Similar names do not merge distinct places.
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0360 Keep weather security visible without revealing a hidden score. Pin coordinates in the chart frame. List uncertain approaches without travel. Filter dispatch contacts by DispatchId and show Company, From, To, Hulls and Position without a national flag. Only CanHail opens a single greeting.
+rule Sailing Era choice (D106) 0360 Weather and visibility follow SeaEntered and ordered changes. Route Follow through 0370 and a navigation quote through 0350. Centre on the last acknowledged fix. Manual steering ends following.
+rule Sailing Era choice (D106) 0360 Use sea movement for dynamic markers. Journal > Town map opens 0370. Wheel zooms at the cursor, drag pans, Centre restores own last fix. Escape clears a marker before closing.
 data Language = English client names are used where matched. Other historical wording includes automated translations and needs editorial review. Numeric values and record IDs follow the source edition.
 data Evidence 1 = ocean.jsonl / English block 4, ocean, all rows, native key at array offset 0, 130 records, native IDs 1 to 130
 data Evidence 2 = ocean_group.jsonl / English block 4, ocean_group, all rows, native key at array offset 0, 26 records, native IDs 1 to 26
@@ -142,6 +156,20 @@ data Part artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.sea.nojoy.txt
 data Resource index artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.resource-index.txt = 272 named files in alphabetical order
 data Specification readiness = draft
 data Publication scope = planned
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0360 Sketch = 948x582 | Journal > Charts M/F8 [world · area · surveys · contacts] / [pan and zoom map | name · security · goals · route] / [Follow · Hail · Centre]
+data 0360 Sailing Era routes by native menu ID = 27 local chart with dispatch reads | 221 local town map 0370
+data 0360 Dispatch contacts = ReadDispatchFleets() | DispatchFleetView[] · DispatchId, Company, From, To, Hulls, Position, CanHail
+data 0360 Hail dispatch = HailDispatch(requestId, dispatchId) | DispatchGreetingView · Refusal, Name, Nation, VigorRestored
+data 0360 Follow fleet leader (0370) = FollowFleetLeader(requestId) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 0360 Quote navigation (0350) = QuoteNavigation(destinationPortId) | NavigationView? · DestinationPortId, Permits, Due, BeginnerWaiver
+data 0360 Push = SeaEntered | SeaSnapshot · Revision, ServerTime, SeaCode, SeaName, Weather, You, Fleets, Players, Order
+data 0360 Push = SeaMoved | SeaMovement · SeaCode, Revision, ServerTime, Weather, Fleets, Players, Order
+data 0360 Row = ShipMove · Id, Position, SailSetting, Speed, CompassReliable, Wrecked, Escorts, IceStatus, Motion
+data 0360 Row = WeatherView · WindFromRadians, WindStrength, MaximumSpeedUpPercent, Security, Sky
+data 0360 Gap = No full chart geometry, port approach list or arbitrary region query on IGameHub. Use reviewed chart data and live positions separately. WeatherView.Security applies to the current sea.
+data 0360 Player robot = Open M > zoom into a reviewed port > inspect a sea-only place > verify travel disabled > select a dispatch leg > hail once > inspect restored vigor > refresh.
 ref [1] artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.ocean.english-client.txt | Ocean (US client / ocean) / English block 4, ocean, all rows, native key at array offset 0, 130 records, native IDs 1 to 130
 ref [2] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.txt | Ocean group (US client / ocean_group) / English block 4, ocean_group, all rows, native key at array offset 0, 26 records, native IDs 1 to 26
 ref [3] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.txt | Region (US client / region) / English block 4, region, all rows, native key at array offset 0, 32 records, native IDs 1 to 32
@@ -150,5 +178,19 @@ ref [5] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.sea-surve
 ref [6] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.txt | Land survey goal (US client / land_survey_goal) / English block 4, land_survey_goal, all rows, native key at array offset 0, 16 records, native IDs 1 to 16
 ref [7] artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.sea.nojoy.txt | Sea regions (Nojoy / sea) / Korean Nojoy, sea, all rows, key=id, 127 records, native IDs 3131 to 3100759
 ref [8] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.txt | Landing sites (Nojoy / field) / Korean Nojoy, field, all rows, key=id, 556 records, native IDs 11785 to 3621013
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045C.cs | JP Function0045CA30 title 6205
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045C.cs | Papaya Function0045CE80 title 6205
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045D6C0 title 6204
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Papaya Function0045DB10 title 6204
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008E/Page008E7.cs | JP Function008E7940 title 42001
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008E/Page008E0.cs | Papaya Function008E0A60 title 42001
+ref [15] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 27,221
+ref [16] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | command 27
+ref [17] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0091/Page00913.cs | JP Function00913D60 rectangle before setup 30159
+ref [18] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part12/0090/Page0090D.cs | Papaya Function0090D020 rectangle before setup 30159
+ref [19] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008E/Page008E4.cs | JP Function008E47A0 setup 30198
+ref [20] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008D/Page008DD.cs | Papaya Function008DD8E0 setup 30198
 test SeaChart_should_keep_approach_unknown_when_only_sea_membership_is_recorded
 test SeaChart_should_reject_runtime_place_when_landing_cells_are_placeholders
+test DispatchChart_should_disable_hail_when_the_fleet_is_out_of_range
+open 0360 Which native chart layer and key switch between live dispatch contacts and the town overlay? Use the D106 layout and bindings where unverified.

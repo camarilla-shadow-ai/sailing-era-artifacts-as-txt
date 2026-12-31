@@ -1,0 +1,77 @@
+title Ganador headquarters
+status processing
+depends client.session.join, client.ganador.operation-board
+identity 01145 client.ui.ganador
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 9801 then 263 to the window opener. [1] [2]
+fact Both versions pass 9802 then 264 to the window opener. [3] [4]
+fact Both versions pass 9803 then 265 to the title helper. [5] [6]
+fact Both versions pass 9804 then 262 to the title helper. [7] [8]
+fact Both versions look up message 10404. [9] [10]
+fact The command table lists 324 Ganador Transport, 325 Ganador Mission Info, 330 End Ganador Battle. [11]
+fact Messages 10404–07 distinguish Ganador coins and exchange confirmation. [12]
+fact The 9801 path prepares resource 30299 with a 630 by 400 rectangle in both clients. [13] [14]
+fact The 9802 path prepares resource 30301 with a 559 by 256 rectangle in JP and 575 by 256 in Papaya. [15] [16]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 3990 Use ReadGanadorBoard for available and locked offers. Keep exact offer, guest and event restrictions, ordered enemies, charge and payout. Show magic, urgent, separate departures and expedition-credit exclusions. Keep a selected offer highlighted across the briefing and workshop.
+rule Sailing Era choice (D106) 3990 Ganador Plan opens roster. Separate human seats from Escort, available Aides and Watches. BuyEscort, BringAll and Support update selections. Ready before Launch. Respect Depart and Wait. During battle Move, Fire, Capture and Magic require the current operation. Warn from server Cue, Impact and FrostOpening.
+rule Sailing Era choice (D106) 3990 Claim or Withdraw shows actual outcome. Open matching recipe with Owned and Required and refresh after GanadorUpgrade. Appraise selected sealed box with remaining points. Use 0566 for transport and coin trade.
+rule Sailing Era choice (D106) 3990 Leave the unselected map as text. Once the sortie provides GanadorChart draw Width, Height and Islands using East, North and Radius. Retain the server clocks for reload and impact.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 3990 Sketch = 950x580 | Ganador HQ [Battles · Companions · Workshop · Treasure] / [offer · lock · cost · reward | chart · opponents · objective] / [Solo · Form · Ready · Launch] → [result · salvage]
+data 3990 Sailing Era routes by native menu ID = 324 BoardGanadorTransport in 0566 | 325 ReadGanadorBoard | 330 claim or withdraw through Ganador as allowed
+data 3990 Sealed boxes = ReadTreasureDesk() | TreasureDeskView? · RemainingPoints, Boxes
+data 3990 Appraise treasure = AppraiseTreasure(requestId, inventoryItemId) | TreasureClaimView · Refusal, Box, InventoryItemId, Rarity, Name, Quantity, RemainingPoints
+data 3990 Operation action = Ganador(requestId, GanadorCommand{Action, Id, Target, Aides, East, North}) | GanadorView · Refusal, Sortie, Offer, Battle, Outcome, Roster, Ships, Briefing, Contract, Map, Warning, Burning, Turning, FrostOpening, SecondsLeft
+data 3990 Ganador upgrade = GanadorUpgrade(requestId, recipeId) | WorkshopResult · Receipt, Recipes
+data 3990 Ganador = ReadGanador() | GanadorView[]
+data 3990 Ganador support = ReadGanadorSupport() | GanadorSupportView? · Command, Price, Escort, Aides
+data 3990 Ganador workshop = ReadGanadorWorkshop() | WorkshopRecipe[] · Id, Source, Skill, Rank, Required, Inputs, Product
+data 3990 Ganador board = ReadGanadorBoard() | GanadorBoardView · Offers, Coins, Exchange
+data 3990 Board ganador transport (0566) = BoardGanadorTransport(requestId, returning) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 3990 Trade competition coins (0566) = TradeCompetitionCoins(requestId, counter, code) | SocialResult
+data 3990 Row = GanadorOfferView · Id, Name, Kind, Map, Difficulty, Locked, Event, Guest, Recommended, Solo, SeparateDepartures, Magic, Research, Restrictions, Opponents, Objectives, Charge, Items, Ducats, Coins, ExcludesExpeditionCredit, NativeId
+data 3990 Row = GanadorChart · Name, Width, Height, Islands
+data 3990 Row = GanadorShip · Id, Captain, Enemy, HullType, Hull, ReloadAt, Support, East, North, Facing
+data 3990 Row = GanadorSeat · Captain, Ready, Exited, Paid, Escort, AideShip, Watches, CurrentWatch, Departed
+data 3990 Row = GanadorSignal · Target, Cue, Impact, East, North, Width, Radius
+data 3990 Row = GanadorIsland · East, North, Radius
+data 3990 Gap = No Join verb on GanadorAction. Board offers have a map ID without chart geometry or per-enemy escort counts. Show confirmed sortie data only.
+data 3990 Player robot = Compare locked and open offers > form a fleet > pick a busy aide > choose available watches > refuse launch before ready > launch > inspect warning > return to same offer via workshop.
+data 3990 Existing test = GanadorBoard_should_show_escorts_cost_and_salvage_when_drake_is_selected
+data 3990 Existing test = GanadorBoard_should_show_one_sail_and_route_credit_exclusion_when_leviathan_is_selected
+data 3990 Existing test = GanadorBoard_should_show_three_leviathans_and_two_cetuses_when_battles_open
+data 3990 Existing test = GanadorBoard_should_keep_azure_variant_when_captain_launches_from_its_briefing
+data 3990 Existing test = GanadorBoard_should_show_missing_era_when_locked_offer_is_selected
+data 3990 Existing test = GanadorBoard_should_request_one_captain_launch_when_sail_solo_is_selected
+data 3990 Existing test = GanadorBoard_should_disable_fleet_launch_when_one_member_is_unready
+data 3990 Existing test = GanadorBoard_should_preserve_briefing_when_server_refuses_launch
+data 3990 Existing test = GanadorBoard_should_focus_sailmaker_when_workshop_opens_from_leviathan_result
+data 3990 Existing test = GanadorBoard_should_restore_selected_offer_when_returning_to_battles
+data 3990 Existing test = GanadorBoard_should_show_zero_salvage_when_fleet_withdraws
+data 3990 Existing test = GanadorBoard_should_show_modifiers_when_urgent_offer_is_selected
+data 3990 Existing test = GanadorBoard_should_show_ordered_enemies_when_boss_rush_is_selected
+data 3990 Existing test = GanadorBoard_should_offer_companions_when_solo_or_fleet_briefing_opens
+data 3990 Existing test = GanadorBoard_should_show_busy_duty_when_owned_aide_is_unavailable
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00465.cs | JP Function00465600 opener 9801
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00465.cs | Papaya Function00465BA0 opener 9801
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00465.cs | JP Function00465850 opener 9802
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00465.cs | Papaya Function00465DF0 opener 9802
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008B/Page008BB.cs | JP Function008BBB70 title 9803
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008B/Page008B4.cs | Papaya Function008B46E0 title 9803
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008B/Page008B7.cs | JP Function008B77E0 title 9804
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008B/Page008B0.cs | Papaya Function008B0350 title 9804
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008B/Page008BC.cs | JP Function008BC280 message 10404
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008B/Page008B4.cs | Papaya Function008B4DF0 message 10404
+ref [11] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 324,325,330
+ref [12] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 1931
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008B/Page008BA.cs | JP Function008BAE00 rectangle before setup 30299
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008B/Page008B3.cs | Papaya Function008B3970 rectangle before setup 30299
+ref [15] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008B/Page008B5.cs | JP Function008B5B80 rectangle before setup 30301
+ref [16] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008A/Page008AE.cs | Papaya Function008AE6F0 rectangle before setup 30301
+test OperationDesk_should_keep_the_offer_when_the_aide_is_busy
+test OperationDesk_should_preserve_selection_when_workshop_closes
+open 3990 Which original operation drawer shows watches and guest restrictions before boarding? Use the D106 layout and bindings where unverified.

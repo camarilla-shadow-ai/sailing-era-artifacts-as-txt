@@ -2,9 +2,72 @@ title Service menu
 status processing
 depends client.session.join, server.actor.scene-interaction
 identity 00362 client.actor.service-menu
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
 fact City NPC type 1 is Market in the English table. [1]
+fact Both versions pass 7801 then 44 to the window opener. [2] [3]
+fact Both versions pass 7802 then 45 to the window opener. [4] [5]
+fact Both versions pass 7401 then 65 to the window opener. [6] [7]
+fact Both versions pass 6901 then 44 to the window opener. [8] [9]
+fact The command table lists 166 Talk to, 95 Buy, 98 Sell, 96 Present Discovery. [10]
+fact The speaker determines which service list opens. [11]
+fact The 7801 path prepares resource 30074 with a 668 by 378 rectangle in both clients. [12] [13]
+fact The 7802 path prepares resource 30075 with a 696 by 374 rectangle in both clients. [14] [15]
+fact The 7401 path prepares resource 30014 with a 436 by 282 rectangle in JP and 436 by 304 in Papaya. [16] [17]
+fact The 6901 path prepares resource 30024 with a 668 by 378 rectangle in both clients. [18] [19]
 rule Selecting a nearby named actor requests its current services. Display the returned choices, send the selected action with actor instance ID and close the menu if the actor or scene changes. Honor keyboard and pointer selection through the same action path.
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0540 Select a roster NpcId or an active InstanceId. Preserve target through language resolution. Talk returns Line and Services. SelectSceneService uses a command or workshop for that exact instance. Pass StationSessionId to production. Close on exit or lost actor. Show reason on the disabled row to avoid a failed visit.
+rule Sailing Era choice (D106) 0540 Court offers summons, audience and attendance only from ReadCourt. Reload CurrentRank afterwards. Pedlar and dish buyback rows show available count and unit price. Keep the ship and item seller routes separate and let 0552 own the shop panel.
 data Evidence 1 = city_npc_type.jsonl / English block 4, record 1
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0540 Sketch = 512x410 | Town or room > [speaker · place] / [dialogue] / [service · requirement · price · status] / [Talk · Body language · Back]
+data 0540 Sailing Era routes by native menu ID = 166 TalkToNpc | 95 BuyShopItem | 98 SellShopItem | 96 ReportDiscovery through 0370
+data 0540 Speakers / Town roster = ReadTownRoster() | TownResidentView[] · NpcId, Code, Name, Type, Appearance, City, Place, MinimapX, MinimapY, Refusal, Services, DialogueSet
+data 0540 Speakers / Talk to npc = TalkToNpc(requestId, target, command, useBodyLanguage) | TalkView · Refusal, Line, Services, Set, Speaker, Captain, City, Title, Detail
+data 0540 Speakers / Scene actors = ReadSceneActors() | ActorView[] · InstanceId, NpcId, Name, East, North, Commands, Workshops
+data 0540 Speakers / Select scene service = SelectSceneService(requestId, instanceId, commandId, workshopId) | ActorSelection · Refusal, StationSessionId, RequiredValue
+data 0540 Speakers / Selected door (0370) = EnterFacility(EnterFacilityCommand{RequestId, EntranceId}) | FacilityResult · Refusal, PortId, SceneId, FacilityId, ReturnEntranceId, East, North, MenuCommandIds
+data 0540 Speakers / Open service / retry lookup (0554) = ReadCommandWindow(requestId) | CommandWindow · Port, Scene, Receipt, Actions, Pending
+data 0540 Language / Resolve language access = ResolveLanguageAccess(LanguageRequest{Languages, Mode}) | LanguageResult · Refusal, Granted, VigorSpent, ExpiresAtTick
+data 0540 Language / Use body language = UseBodyLanguage(BodyLanguageCommand{RequestId, LanguageCode}) | LanguageResult
+data 0540 Court / Court = ReadCourt() | CourtView? · Palace, Official, Refusal, Services, CurrentRank, Monarch, Audience, RequiredValue
+data 0540 Court / Collect summons = CollectSummons(requestId) | CourtResult · Refusal, Lines, Captain, Palace, Rank
+data 0540 Court / Visit palace = VisitPalace(requestId) | CourtResult
+data 0540 Court / Attend court = AttendCourt(requestId) | CourtResult
+data 0540 Pedlar / Pedlar = ReadPedlar() | PedlarOfferView[] · ListingId, InventoryItemId, Name, Available, ListedDucats, UnitDucats
+data 0540 Pedlar / Sell pedlar = SellPedlar(PedlarCommand{RequestId, ListingId, InventoryItemId, UnitDucats, Quantity}) | ShopResult · Refusal, InventoryItemId, ChargedDucats, PaidDucats
+data 0540 Shop / Seller list = ReadItemShop(seller) | ShopOfferView[] · ListingId, ItemId, Name, UnitDucats, BuybackDucats, RemainingUnits
+data 0540 Shop / Buy one = BuyShopItem(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}) | ShopResult
+data 0540 Shop / Sell one = SellShopItem(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}, inventoryItemId) | ShopResult
+data 0540 Dish counter / Dish stock = ReadDishStock(npcId) | DishOfferView[] · StockId, ItemId, Name, AvailablePortions, UnitPriceDucats, BuybackUnitDucats, Unlimited
+data 0540 Dish counter / Sell dish = SellDish(SellDishCommand{RequestId, NpcId, StockId, InventoryItemId, Quantity, QuotedUnitDucats}) | DishSaleResult · Refusal, PortionsSold, CreditedDucats
+data 0540 Row = ActorChoice · Id, Name
+data 0540 Report discovery (0370) = ReportDiscovery(requestId, discoveryId) | DiscoveryResult · Refusal, Reputation
+data 0540 Gap = No actor removal callback or complete permit list. Refresh actor and court reads on focus and before commitment. No verified notebook exchange endpoint by speaker.
+data 0540 Player robot = Select merchant by keyboard > inspect language gate > retry Talk > open market > move out of range > verify closure > return > open court > check rank after ceremony.
 ref [1] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.txt | City npc type (US client / city_npc_type) / English block 4, record 1
+ref [2] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00454.cs | JP Function00454F30 opener 7801
+ref [3] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | Papaya Function00455380 opener 7801
+ref [4] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00454.cs | JP Function00454FD0 opener 7802
+ref [5] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00455.cs | Papaya Function00455420 opener 7802
+ref [6] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451DD0 opener 7401
+ref [7] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452180 opener 7401
+ref [8] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451FB0 opener 6901
+ref [9] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452360 opener 6901
+ref [10] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 166,95,98,96
+ref [11] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | named speak to NPCs
+ref [12] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007C/Page007C1.cs | JP Function007C1360 rectangle before setup 30074
+ref [13] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007B/Page007B9.cs | Papaya Function007B9140 rectangle before setup 30074
+ref [14] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007C/Page007C2.cs | JP Function007C2D80 rectangle before setup 30075
+ref [15] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007B/Page007BA.cs | Papaya Function007BAB60 rectangle before setup 30075
+ref [16] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007E/Page007E0.cs | JP Function007E0460 rectangle before setup 30014
+ref [17] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007D/Page007D8.cs | Papaya Function007D8110 rectangle before setup 30014
+ref [18] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/007B/Page007B8.cs | JP Function007B8580 rectangle before setup 30024
+ref [19] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007A/Page007AF.cs | Papaya Function007AFD50 rectangle before setup 30024
 test ServiceMenu_should_open_market_when_verified_merchant_offers_trade
 test ServiceMenu_should_close_menu_when_actor_leaves_scene
+test SpeakerPanel_should_reject_an_old_choice_when_the_instance_changes
+open 0540 Which original services appear before language access is resolved, and which are hidden? Use the D106 layout and bindings where unverified.

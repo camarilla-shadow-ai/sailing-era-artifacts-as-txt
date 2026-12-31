@@ -1,14 +1,53 @@
 title Interior scene
-status undone
+status processing
 depends client.session.join, server.world.facility-entry, client.art.guild-room
 identity 00215 client.world.interior-scene
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
 fact The Lisbon and Seville merchants' guild scenes share geometry area 3019. [1]
+fact Both versions pass 7401 then 65 to the window opener. [4] [5]
+fact Both versions pass 6603 then 5 to the window opener. [6] [7]
+fact Both versions pass 7701 then 117 to the window opener. [8] [9]
+fact The command table lists 134 Leave Town, 138 Enter Town. [10]
+fact The 7401 path prepares resource 30014 with a 436 by 282 rectangle in JP and 436 by 304 in Papaya. [11] [12]
+fact The 6603 path prepares resource 30013 with a 540 by 272 rectangle in JP and 565 by 272 in Papaya. [13] [14]
+fact The 7701 path prepares resource 30099 with a 420 by 404 rectangle in both clients. [15] [16]
 rule Load an original room layout keyed by area, with entrances, caption and occupants keyed by scene. When switching between guilds sharing the room, reuse geometry and replace the occupants and exit targets. Render a closed entrance when its scene link is unknown.
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 2750 Cache room geometry by reviewed area. Bind actors and exits by SceneId and FacilityId anew. Show blocked door if destination unresolved. Open service drawer on instance. Exit uses LeaveFacility. Only restore the returned SceneId, East, North and ReturnEntranceId after success.
 data Evidence 1 = scene-areas.tsv / records 201457920 and 201392384
 data Evidence 2 = static.glb / static interior geometry preview
 data Evidence 3 = objects.tsv / record 0, source_offset 544, draw count 21
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 2750 Sketch = full viewport | Town marker > [room caption] / [entrance · floor · actors | service list] / [Exit · return marker]
+data 2750 Sailing Era routes by native menu ID = 138 enters town via 0370 | 134 LeaveFacility. Door selection uses EnterFacility from 0370.
+data 2750 Leave facility = LeaveFacility(LeaveFacilityCommand{RequestId}) | FacilityResult · Refusal, PortId, SceneId, FacilityId, ReturnEntranceId, East, North, MenuCommandIds
+data 2750 Selected door (0370) = EnterFacility(EnterFacilityCommand{RequestId, EntranceId}) | FacilityResult
+data 2750 Scene actors (0540) = ReadSceneActors() | ActorView[] · InstanceId, NpcId, Name, East, North, Commands, Workshops
+data 2750 Select scene service (0540) = SelectSceneService(requestId, instanceId, commandId, workshopId) | ActorSelection · Refusal, StationSessionId, RequiredValue
+data 2750 Push = TownMoved | TownPosition · Refusal, CaptainId, Scene, East, North
+data 2750 Row = ActorChoice · Id, Name
+data 2750 Gap = FacilityResult has entrance data but no geometry area ID or room model. Requires a reviewed scene-to-area mapping. No generic floor-plan read.
+data 2750 Player robot = Enter Lisbon guild > inspect occupants > exit > verify return marker > open Seville guild on same geometry > inspect new people and blocked door.
 ref [1] artifacts.b.npcs/artifact.00017.shared.research.world-npc-catalog.txt | Scenery and interiors (Research index / environment/scene-areas) / records 201457920 and 201392384
 ref [2] map.txt | Source 12 / static interior geometry preview
 ref [3] artifacts.o.art/artifact.00206.client.art.guild-room.txt | Areas 3019 objects (Research index / areas/3019/objects) / record 0, source_offset 544, draw count 21
+ref [4] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451DD0 opener 7401
+ref [5] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452180 opener 7401
+ref [6] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451AC0 opener 6603
+ref [7] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | Papaya Function00451E70 opener 6603
+ref [8] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | JP Function004585D0 opener 7701
+ref [9] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | Papaya Function00458AA0 opener 7701
+ref [10] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 134,138
+ref [11] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007E/Page007E0.cs | JP Function007E0460 rectangle before setup 30014
+ref [12] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007D/Page007D8.cs | Papaya Function007D8110 rectangle before setup 30014
+ref [13] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007F/Page007F7.cs | JP Function007F7140 rectangle before setup 30013
+ref [14] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007E/Page007EE.cs | Papaya Function007EE790 rectangle before setup 30013
+ref [15] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part07/0071/Page00716.cs | JP Function00716150 rectangle before setup 30099
+ref [16] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part07/0071/Page00712.cs | Papaya Function00712010 rectangle before setup 30099
 test InteriorScene_should_replace_local_services_when_two_guilds_share_room_geometry
 test InteriorScene_should_show_closed_entrance_when_scene_target_is_missing
+test InteriorPanel_should_keep_the_room_when_leave_is_refused
+open 2750 Which original entrance selects a physical room versus a service-only window? The cited service dialogs establish no floor geometry. Use the D106 layout and bindings where unverified.

@@ -1,0 +1,55 @@
+title Equipment and visible outfit
+status processing
+depends client.session.join, client.ui.game-menus
+identity 01115 client.ui.clothing
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 6004 then 16 to the title helper. [1] [2]
+fact Both versions pass 6010 then 84 to the title helper. [3] [4]
+fact Both versions pass 6001 then 6 to the title helper. [5] [6]
+fact Both CSelectEquipElementWindow paths compare against 100. [7] [8] [9]
+fact The command table lists 17 Equipment. [10]
+fact The equipment page uses I or F3. [11]
+fact The 6004 path prepares resource 30176 with a 776 by 406 rectangle in JP and 798 by 406 in Papaya. [12] [13]
+fact The 6010 path prepares resource 30173 with a 648 by 394 rectangle in JP and computed by 412 in Papaya. [14] [15]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0440 Show functional and cosmetic columns together so swapping appearance never implies a power change. Resolve Slots by FunctionalInventoryItemId and OverlayInventoryItemId against Stacks.Id. Display Equipment.Stats, SkillBoosts, court rank, disguise and skill limits apart from use effects.
+rule Sailing Era choice (D106) 0440 Disable an empty removal or incompatible slot. Preserve current appearance on failure. Reload ReadCharacter and ReadInventory after success. Show SessionMember.Outfit changes on remote actors. EquipmentIconId zero has no art. Rotation and offline preview are local.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0440 Sketch = 760x510 | Character > Equipment I/F3 [rotate portrait] / [slot · worn · appearance | candidates · stats · boosts · requirements] / [Wear · Remove · Overlay · Clear]
+data 0440 Sailing Era routes by native menu ID = 17 ReadCharacter and ReadInventory | Wear Equip | Remove Unequip | Overlay SetOverlay | Clear RemoveOverlay
+data 0440 Equip = Equip(EquipCommand{RequestId, InventoryItemId}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
+data 0440 Unequip = Unequip(UnequipCommand{RequestId, InventoryItemId}) | PossessionResult
+data 0440 Set overlay = SetOverlay(SetOverlayCommand{RequestId, InventoryItemId}) | PossessionResult
+data 0440 Remove overlay = RemoveOverlay(RemoveOverlayCommand{RequestId, InventoryItemId}) | PossessionResult
+data 0440 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0440 Captain / refresh (0330) = ReadCharacter() | CharacterView · Stats, Slots, Skills, SkillCatalogLinks
+data 0440 Push = SessionChanged | SessionSnapshot · SessionId, RecipientPlayerId, Players, Order
+data 0440 Row = LoadoutSlotView · Slot, FunctionalInventoryItemId, OverlayInventoryItemId, VisibleModelCode, Stats
+data 0440 Row = EquipmentInspectionView · Slot, Stats, SkillBoosts, RequiredCourtRank, RequiredDisguise, RequiredSkillId, MinimumSkillRank
+data 0440 Row = SkillBoostView · SkillId, Ranks
+data 0440 Row = OutfitPieceView · Slot, VisibleModelCode, Stats
+data 0440 Row = InventoryStackView · Id, Code, Name, Kind, Description, Quantity, Durability, MaximumDurability, RemainingCharges, ExpiresAtUtc, IsLocked, RecordedEffects, EquipmentIconId, Equipment, HasUseEffect, CanUseInMelee
+data 0440 Court visit (0540) = ReadCourt() | CourtView? · CurrentRank, Refusal
+data 0440 Gap = CharacterView has no court rank. ReadCourt can provide CurrentRank during a court visit. Slots alone lack an equipped item name.
+data 0440 Player robot = Press I > rotate > wear a weapon > overlay > compare unchanged functional attack > refuse another change > clear overlay > verify the second client sees the saved outfit.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045D200 title 6004
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Papaya Function0045D650 title 6004
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045D100 title 6010
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Papaya Function0045D550 title 6010
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0088/Page00887.cs | JP Function008879F0 title 6001
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0087/Page0087F.cs | Papaya Function0087FB70 title 6001
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part02/004D/Page004D6.cs | JP Function004D66F0 Both
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/004C/Page004CF.cs | Papaya Function004CF330 Both
+ref [9] ../sailing-era-remake/resources.domain/client-gap-study.txt | line 127
+ref [10] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 17
+ref [11] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | command 17
+ref [12] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0092/Page00926.cs | JP Function00926E80 rectangle before setup 30176
+ref [13] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part12/0091/Page0091F.cs | Papaya Function0091FF10 rectangle before setup 30176
+ref [14] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0088/Page0088E.cs | JP Function0088E3D0 rectangle before setup 30173
+ref [15] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0088/Page00886.cs | Papaya Function008862A0 rectangle before setup 30173
+test Clothing_should_keep_attack_when_only_the_overlay_changes
+test Clothing_should_keep_the_outfit_when_equip_is_refused
+open 0440 Which original appearance controls preserve an equipped slot when its overlay is cleared? Use the D106 layout and bindings where unverified.

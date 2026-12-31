@@ -1,0 +1,59 @@
+title Sea contacts and engagement
+status processing
+depends client.session.join, client.combat.encounter-view
+identity 01143 client.ui.contacts
+term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
+fact Both versions pass 5901 then 13 to the title helper. [1] [2]
+fact Both versions look up message 15502. [3] [4]
+fact Both combat panel dispatchers distinguish modes zero and one. [5] [6]
+fact The command table lists 1 Fleet, 60 Follow, 61 Pursue. [7]
+fact The sea popup has a name strip, rows of up to four icons, swords first and a separate lower right close button. [8]
+fact The 5901 path prepares resource 30026 with a 344 by 262 rectangle in both clients. [9] [10]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 1020 Pick nearest visible hull, name or sailing roster entry. Keep FleetId and MemberIds distinct. One click opens a clamped panel by the projected waterline. Hold buttons still while choosing. Space reopens outside battle. Escape closes. No engagement on selection.
+rule Sailing Era choice (D106) 1020 Show Nation, Hulls, From, To, Position and known restrictions. Send Engage once with FleetId and optional MemberId. Clear on refusal, FleetLeft or FleetDocked. Search and route results are reference rows only. Route player contact actions through 0562.
+rule Sailing Era choice (D106) 1020 The compact panel names the fleet above the actions. A player contact offers the fleet interaction drawer. Never use player scouting or towing against a guide row.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 1020 Sketch = 244x164 | Sea > [name strip] / [Engage first · up to four actions per row] / [details · close at lower right] [directory]
+data 1020 Sailing Era routes by native menu ID = 1 roster drawer | 60 FollowFleetLeader | 61 PursueCaptain through 0562. Engage is separate and has no verified original icon number.
+data 1020 Find fleets = FindFleets(FleetSearch{Query, NativeId, Variant, RewardId}) | FleetGuideView[] · Code, Name, Source, NativeId, Variant, CombatLevel, PenaltyLevel, AmbushLevel, Area, Position, Bounds, Placement, Appearance, Conditions, Formation, Count, Hulls, PlayerSize, Rewards, Drops, GeneralDrops, AdmiralDeck, OtherDeck, ObservedPlunder, GuideVariants
+data 1020 Find fleet routes = FindFleetRoutes(query) | FleetRouteReport[] · Name, NativeId, Edition, Source, Affiliation, Nation, NativeNationId, Waters, Movement, AssignedService, PortClues, RewardSources
+data 1020 Engage (live) = Engage(EngageCommand{FleetId, MemberId}) | EngageResult · Outcome, Battle
+data 1020 Fleet interaction (0562) = ReadFleetInteraction() | FleetInteractionView · Pursuing, Hauling, RouteMapPortId, Invitations
+data 1020 Push = SeaEntered | SeaSnapshot · Revision, ServerTime, SeaCode, SeaName, Weather, You, Fleets, Players, Order
+data 1020 Push = FleetSighted | FleetSightingView · FleetId, Code, Name, Nation, Hulls, MemberIds, From, To, Position, FleetView(FleetId
+data 1020 Push = FleetDocked | FleetArrival · FleetId, Port, Order
+data 1020 Push = FleetLeft | FleetExit · FleetId, Order
+data 1020 Push = BattleStarted | BattleView · BattleId, FleetId, SeaCode, Centre, RadiusMetres, Ships, IsMock
+data 1020 Row = FleetView · FleetId, Code, Name, Nation, Hulls, MemberIds, From, To, Position, Escorts
+data 1020 Row = FleetHullView · Ship, Size
+data 1020 Row = FleetPortView · PortId, Place, Kind, Tentative
+data 1020 Follow fleet leader (0370) = FollowFleetLeader(requestId) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 1020 Pursue captain (0562) = PursueCaptain(requestId, target) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
+data 1020 Gap = EngageCommand lacks the version requested in 00365. FleetView lacks individual engagement permissions and signed range limits. Do not send guide IDs as live targets.
+data 1020 Player robot = Open from hull at screen edge > move target > inspect stable buttons > close > reopen with Space > send once > dock the contact while pending > inspect cleared panel.
+data 1020 Existing test = BattleHud_should_highlight_hull_when_pointer_hovers_it
+data 1020 Existing test = BattleHud_should_use_two_rows_of_oval_buttons_when_opening_fleet_commands
+data 1020 Existing test = BattleHud_should_show_the_extracted_commands_when_the_fleet_menu_is_visible
+data 1020 Existing test = BattleHud_should_select_the_flagship_when_the_listed_fleet_name_is_clicked
+data 1020 Existing test = BattleHud_should_keep_the_menu_readable_when_it_covers_the_sailing_list
+data 1020 Existing test = BattleHud_should_follow_only_the_clicked_escort_when_the_fleet_moves
+data 1020 Existing test = BattleHud_should_keep_the_action_menu_on_screen_when_the_target_is_near_an_edge
+data 1020 Existing test = BattleHud_should_show_the_menu_without_tinting_ships_when_an_escort_is_clicked
+data 1020 Existing test = BattleHud_should_open_actions_when_the_listed_fleet_is_behind_the_camera
+data 1020 Existing test = BattleHud_should_open_the_panel_at_the_hull_when_space_is_pressed
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00456.cs | JP Function00456DB0 title 5901
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | Papaya Function00457280 title 5901
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part04/0062/Page00623.cs | JP Function00623170 message 15502
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part04/0061/Page0061D.cs | Papaya Function0061D910 message 15502
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00BF/Page00BF3.cs | JP Function00BF3B00 panel
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00BE/Page00BE7.cs | Papaya Function00BE7150 panel
+ref [7] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 1,60,61
+ref [8] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | named battle
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/007C/Page007CE.cs | JP Function007CEEA0 rectangle before setup 30026
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/007C/Page007C6.cs | Papaya Function007C6D10 rectangle before setup 30026
+test ContactPanel_should_keep_directory_rows_read_only_when_a_route_matches
+open 1020 Which original command numbers correspond to the swords and other fleet popup cells? Use the D106 layout and bindings where unverified.

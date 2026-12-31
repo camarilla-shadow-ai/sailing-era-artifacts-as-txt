@@ -1,0 +1,56 @@
+title Battle skill input
+status processing
+depends client.session.join, client.combat.encounter-view
+identity 01137 client.ui.skill-input
+fact Both sea rails use book resources 0x20012 and 0x20015, arrow 0x20018 and placement arguments 4 and 32 through 160 by 32. [1] [2]
+fact Both skill grids move the pressed face two pixels on each axis. [3] [4]
+fact Both release handlers compare the pressed button with the release target before dispatch. [5] [6]
+fact Both clients handle numbered active icons separately from the learned grid. [7] [8]
+fact The command table lists 16 Skills. [9]
+fact F11 or Ctrl+Q toggles skills. The sea book changes between records 18 and 21. [10]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 0960 Open and close from book or key. Pointer down shifts the pressed face two pixels. Release over the same cell sends once. Outside release cancels. Gamepad direction focuses one face and confirm shares its command. A labelled fallback keeps the same affordances.
+rule Sailing Era choice (D106) 0960 Use Captain.Skills Code, Rank, Cost, CanChange and RemainingSeconds. Ignore repeated activation in the learned grid. Numbered active slot sends Enabled false. Keep unrelated skills stable during delay. Defender Escape is a skill and distinct from panel dismissal. Respect attack suppression.
+rule Sailing Era choice (D106) 0960 Use a 32 logical pixel pitch for six columns and five rows. Keep the three active buttons reachable with the tray folded. Show an explanation at the disabled face.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 0960 Sketch = 224x246 | Upper right [book F11 / Ctrl+Q] / [six by five learned, 32 step] / [1 · 2 · 3 running and seconds] [reason]
+data 0960 Sailing Era routes by native menu ID = 16 navigates to skills. Use SetBattleSkill only for the current battle. F11 and Ctrl+Q have no network effect.
+data 0960 Grid start / active cancel (live) = SetBattleSkill(BattleSkillCommand{BattleId, Code, Enabled, AideContractId}) | BattleMoved • Captain.Skills
+data 0960 Push = BattleStarted | BattleView · BattleId, FleetId, SeaCode, Centre, RadiusMetres, Ships, IsMock
+data 0960 Push = BattleMoved | BattleMovement · BattleId, Step, ServerTime, Ships, Shots, Melees
+data 0960 Push = BattleEnded | BattleResult · BattleId, Outcome, Step, Ships
+data 0960 Row = BattleShipMove · Id, Position, Speed, SailSetting, Durability, Crew, Munitions, State, Batteries, Captain, Motion, Melee, TornRigging, DamagedRudder, Armour, Ballistics
+data 0960 Row = BattleCaptainView · Level, Vigor, MaximumVigor, Skills, UsedSkillSlots, AideSkills, ShipSkills, Melee, MeleeOrder
+data 0960 Row = BattleSkillView · Code, Name, Rank, Cost, RemainingSeconds, CanChange
+data 0960 Gap = BattleSkillView has CanChange but no reason or specific escape attack lock field. Show an unavailable state unless a matching server explanation exists.
+data 0960 Player robot = F11 > press edge and drag away > verify no send > activate > repeat in grid > cancel via numbered gamepad cell > try disabled Escape as attacker > inspect reason.
+data 0960 Existing test = BattleHud_should_leave_both_icons_unframed_when_a_clicked_skill_activates
+data 0960 Existing test = BattleHud_should_gray_only_the_grid_copy_when_accuracy_is_running
+data 0960 Existing test = BattleHud_should_gray_the_learned_icon_when_a_labelled_skill_is_running
+data 0960 Existing test = BattleHud_should_keep_the_plain_tile_colours_when_a_labelled_skill_activates
+data 0960 Existing test = BattleHud_should_ignore_the_learned_tile_when_the_labelled_skill_is_active
+data 0960 Existing test = BattleHud_should_cancel_only_from_the_numbered_slot_when_the_gamepad_selects_an_active_skill
+data 0960 Existing test = BattleHud_should_depress_only_the_held_icon_and_abort_when_released_elsewhere
+data 0960 Existing test = BattleHud_should_keep_other_skills_steady_when_the_server_delays_another_action
+data 0960 Existing test = BattleHud_should_keep_the_labelled_grid_steady_when_the_server_delays_another_action
+data 0960 Existing test = BattleHud_should_keep_the_skill_face_plain_when_the_mouse_points_at_it
+data 0960 Existing test = BattleHud_should_highlight_and_activate_one_skill_when_the_gamepad_navigates_the_panel
+data 0960 Existing test = BattleHud_should_toggle_the_skill_panel_when_f11_or_control_q_is_pressed
+data 0960 Existing test = BattleHud_should_press_the_icon_immediately_when_the_edge_of_a_skill_cell_is_clicked
+data 0960 Existing test = BattleHud_should_keep_the_denial_visible_when_a_disabled_skill_is_clicked
+data 0960 Existing test = VoyageMix_should_play_a_short_click_when_a_battle_skill_is_pressed
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00C0/Page00C0E.cs | JP Function00C0E0B0 rail
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00C0/Page00C01.cs | Papaya Function00C01640 rail
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00C0/Page00C0E.cs | JP Function00C0E9A0 grid
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00C0/Page00C01.cs | Papaya Function00C01F30 grid
+ref [5] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00C0/Page00C07.cs | JP Function00C075B0 release
+ref [6] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00BF/Page00BFA.cs | Papaya Function00BFAB20 release
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00C1/Page00C1F.cs | JP Function00C1FCE0 active
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00C1/Page00C12.cs | Papaya Function00C12FE0 active
+ref [9] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | data command 16
+ref [10] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | named fast skills
+test SkillInput_should_keep_the_pending_code_when_another_tile_is_focused
+open 0960 Which native gamepad inputs, if any, navigate between the learned grid and numbered active cells? Use the D106 layout and bindings where unverified.

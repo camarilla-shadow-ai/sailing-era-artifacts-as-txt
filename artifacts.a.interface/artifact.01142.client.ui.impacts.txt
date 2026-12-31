@@ -1,0 +1,44 @@
+title Salvo and impact display
+status processing
+depends client.session.join, client.combat.encounter-view
+identity 01142 client.ui.impacts
+fact Both shot notice handlers schedule with the sequence 80, 1, 28, 1. [1] [2]
+fact The matching effect selection adds 0x198 in JP and 0x192 in Papaya. [3] [4]
+rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
+rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
+rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
+rule Sailing Era choice (D106) 1010 Render from BattleMoved.Shots in received order per battle and step. Separate simultaneous mounts at the fitted deck, keep three visual rounds per broadside as one result, delay labels until impact and stack them clear of names. Never deduct hull locally.
+rule Sailing Era choice (D106) 1010 Use ShooterId, TargetId, Mount, Guns, DistanceMillimetres, RangeMetres, Hit, Critical, Damage, PartnerId and PartnerDamage. Group one log entry per shot. Keep a scrolled reading position. Ignore already rendered updates without collapsing equal shots in the same list.
+rule Sailing Era choice (D106) 1010 Time the muzzle flash and smoke before the trail. Hold each impact at its own interpolated water or hull point. Use short original log messages and let the reader scroll back.
+data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
+data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
+data 1010 Sketch = full viewport | Water [shooter deck → trails → splash or strike] / [target name · damage or miss] / [scrollable battle log]
+data 1010 Native trigger = No verified direct command number. Use the entry and events shown here.
+data 1010 Push = BattleMoved | BattleMovement · BattleId, Step, ServerTime, Ships, Shots, Melees
+data 1010 Row = BattleShotView · ShooterId, TargetId, Mount, Hit, Critical, Damage, Guns, DistanceMillimetres, RangeMetres, PartnerId, PartnerDamage
+data 1010 Gap = No independent projectile ID, timestamps or trajectory path. Deduplicate the update by battle and step, retain shot index and interpolate visuals only.
+data 1010 Player robot = Fire two batteries > trace both muzzles at two zooms > inspect a miss, critical hit and partner damage > replay the same step > count unchanged log rows.
+data 1010 Existing test = BattleHud_should_float_damage_above_target_when_hit_arrives
+data 1010 Existing test = BattleHud_should_float_miss_beside_target_when_shot_misses
+data 1010 Existing test = BattleHud_should_enlarge_shot_effects_when_camera_pulls_back
+data 1010 Existing test = BattleHud_should_trail_the_round_shot_when_in_flight
+data 1010 Existing test = BattleHud_should_spread_three_rounds_along_the_gun_deck_when_a_broadside_fires
+data 1010 Existing test = BattleHud_should_use_gravity_when_the_round_reaches_midflight
+data 1010 Existing test = BattleHud_should_start_at_the_bow_when_a_chaser_fires
+data 1010 Existing test = BattleHud_should_use_separate_ports_when_two_batteries_fire_together
+data 1010 Existing test = BattleHud_should_keep_the_miss_ripple_clear_of_the_target_centre_when_zoomed_out
+data 1010 Existing test = BattleHud_should_keep_the_warm_glint_visible_when_the_iron_is_in_flight
+data 1010 Existing test = BattleHud_should_disperse_powder_smoke_when_flash_ends
+data 1010 Existing test = BattleHud_should_scatter_a_larger_burst_when_hit_is_critical
+data 1010 Existing test = BattleHud_should_spread_spray_over_water_when_shot_misses
+data 1010 Existing test = BattleHud_should_keep_the_shot_feed_below_the_ship_when_shots_land
+data 1010 Existing test = BattleHud_should_stack_damage_above_impact_when_shots_land_together
+data 1010 Existing test = BattleHud_should_fade_out_damage_when_popup_expires
+data 1010 Existing test = BattleHud_should_keep_damage_above_the_target_name_when_zoomed_in
+data 1010 Existing test = BattleHud_should_keep_the_same_shot_path_when_the_battle_camera_zooms_out
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part17/00B6/Page00B60.cs | JP Function00B609D0 shot
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part17/00B5/Page00B54.cs | Papaya Function00B54720 shot
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0042/Page00427.cs | JP Function00427380 fire
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0042/Page00427.cs | Papaya Function004274B0 fire
+test SalvoView_should_preserve_two_equal_shots_when_one_step_is_replayed
+open 1010 Which original step ties an impact label to a particular mount in a simultaneous volley? Use the D106 layout and bindings where unverified.
