@@ -16,6 +16,7 @@ rule Sailing Era choice (D106) While awaiting a result disable repeat submission
 rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
 rule Sailing Era choice (D106) 0440 Show functional and cosmetic columns together so swapping appearance never implies a power change. Display Slots.FunctionalName and OverlayName beside their inventory IDs. Display Equipment.Stats, SkillBoosts, court rank, disguise and skill limits apart from use effects.
 rule Sailing Era choice (D106) 0440 Disable an empty removal or incompatible slot. Preserve current appearance on failure. Reload ReadCharacter and ReadInventory after success. Show SessionMember.Outfit changes on remote actors. EquipmentIconId zero has no art. Rotation and offline preview are local.
+rule Sailing Era choice (D106) 0440 Rotate the local outfit preview one quarter turn clockwise through front, right, back and left. Do not change stats or send a command.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 0440 Sketch = 760x510 | Character > Equipment I/F3 [rotate portrait] / [slot · worn · appearance | candidates · stats · boosts · requirements] / [Wear · Remove · Overlay · Clear]
@@ -35,6 +36,8 @@ data 0440 Row = InventoryStackView · Id, Code, Name, Kind, Description, Quantit
 data 0440 Court visit (0540) = ReadCourt() | CourtView? · CurrentRank, Refusal
 data 0440 Server fields = ReadCharacter returns CourtRank and Slots with FunctionalName and OverlayName. Inventory contains carried items only.
 data 0440 Player robot = Press I > rotate > wear a weapon > overlay > compare unchanged functional attack > refuse another change > clear overlay > verify the second client sees the saved outfit.
+data Commerce command and contract tests = 00361
+data Additional NUnit coverage = Clothing_should_rotate_the_local_preview_without_sending_an_order
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045D200 title 6004
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Papaya Function0045D650 title 6004
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045D100 title 6010
@@ -52,4 +55,5 @@ ref [14] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0
 ref [15] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0088/Page00886.cs | Papaya Function008862A0 rectangle before setup 30173
 test Clothing_should_keep_attack_when_only_the_overlay_changes
 test Clothing_should_keep_the_outfit_when_equip_is_refused
+test Clothing_should_show_the_original_facing_when_reopening_the_outfit_preview
 open 0440 Which original appearance controls preserve an equipped slot when its overlay is cleared? Use the D106 layout and bindings where unverified.

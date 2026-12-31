@@ -24,6 +24,7 @@ rule Sailing Era choice (D106) Without required identity, terms or authority kee
 rule Sailing Era choice (D106) 0568 Keep ingredient and acquisition drawers in place to preserve variant and batch. Open seller and source pages separately. RecipeId, Version and RecipeSourceId identify the choice. No production on a source-only entry. Use station session, book, target and experiment cell only where required.
 rule Sailing Era choice (D106) 0568 Refresh QuoteProduction on every edit. Show BatchView.Maximum, Vigor, Price, Sophia, Contribution and Materials. Gate on Reasons, Gates, stock and refusal. Confirm exact quoted inputs. On reconnect read the same production request before retrying. Keep failed rolls as receipts.
 rule Sailing Era choice (D106) 0568 Experiments choose material, apparatus and reagent without predicting yield. Repair at the station. Transmutation selects target, policy, book and techniques then displays the returned risks and materials. Confirm the identical preview. Keep apprenticeship and ornament commission confirmations separate.
+rule Sailing Era choice (D106) 0568 Enable the alchemy repair review only for a returned RepairAlchemyFurniture action targeting the selected station session with a price. Without this quote, explain the missing fee.
 data Source navigation = artifacts.i.craft/artifact.00438.shared.catalog.recipe-source.txt
 data Individual crafts = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
 data Item routes = artifacts.i.craft/artifact.00313.shared.catalog.production-book.txt
@@ -58,6 +59,7 @@ data 0568 Row = BookListingView · VendorListingId, PortId, PriceDucats, Investm
 data 0568 Row = ExperimentInput · Kind, DefinitionId, Quantity
 data 0568 Gap = BatchView has no durable quote ID. Preserve source/version and exact inputs. No client prediction of the roll or completion on a missing receipt.
 data 0568 Player robot = Find a recipe by output > follow ingredient > return > exceed maximum > correct > quote > confirm > disconnect > recover same receipt > inspect actual crafts > open a transmutation preview and cancel.
+data Commerce command and contract tests = 00361
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00459.cs | JP Function00459CD0 opener 15301
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045A.cs | Papaya Function0045A1A0 opener 15301
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | JP Function0046A140 opener 45000
@@ -85,5 +87,8 @@ test Workbench_should_preserve_request_id_when_reconnecting_after_confirmation
 test Workbench_should_show_actual_failure_yield_when_milling_receipt_grants_one_flour
 test WorkbenchPage_should_replace_the_batch_quote_when_source_changes
 test WorkbenchPage_should_restore_a_failed_roll_when_receipt_exists
+test Workbench_should_keep_the_station_when_the_catalogue_reply_arrives_late
+test Workbench_should_identify_the_carried_book_by_native_id_when_names_differ
+test Workbench_should_keep_the_station_and_price_together_when_reviewing_a_repair
 open Implement and inspect this flow in the SDL3 client against the authoritative server; text specifications are not evidence of a rendered or tested workbench.
 open 0568 Which native production drawers show a durable batch preview across a source change? Use the D106 layout and bindings where unverified.
