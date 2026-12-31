@@ -21,7 +21,9 @@ rule Sailing Era choice (D106) 0562 Nearby separates players, visiting NPCs and 
 rule Sailing Era choice (D106) 0562 Roster separates invitations, ordered members, admiral controls and two-sided mentoring. Confirm handover, expel, leave or disband. Recruit displays destination, purpose, restrictions and applicants. Allow withdrawal and decision. Show quoted NPC wage before hire and release. Friends separates requests from confirmed entries.
 rule Sailing Era choice (D106) 0562 Chat [channel · recipient | scrollback] [entry · Send · Roll · Emote]. Enter submits focused draft only. Room owner invites or revokes. Guest accepts or declines. Away, mock and world switches stay separate. Display ChannelMessageReceived and EmoteShown, load tells and blocks, preserve scrollback on new lines.
 rule Sailing Era choice (D106) 0562 Battle invitations show battle and side before joining. Rescue ties the encounter to anchor, selected cargo or defence. Keep maps and letter exchange distinct from calling support in an ongoing battle. Inline refusals keep chat and helm usable.
+rule Sailing Era choice (D106) 0562 In battle ReadRescueBenefits uses the current fight and ignores passage. Send an empty passage ID. Keep support offers off the letter exchange.
 rule Sailing Era choice (D106) 0562 Use separate drawers for Fleet, Friends, Recruitment and Room. Tell seeds one recipient. Keep the draft on failure. Never treat a missing invitation or lost contact as consent.
+rule Sailing Era choice (D106) Keep the latest 100 chat lines in session memory. Scrolling up holds the first visible line until it leaves that history.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 0562 Sketch = 858x508 | Fleet > [Nearby · Roster · Recruiting · Friends · Chat · Rescue] / [captain · leader · membership | scout · invitation · consent] / [Follow · Tow · Challenge · Support]
@@ -114,4 +116,11 @@ ref [21] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part
 test FleetDrawer_should_release_the_passenger_when_manual_steering_begins
 test ChatDrawer_should_keep_helm_idle_when_typing_a_message
 test ChatDrawer_should_preserve_scroll_when_a_line_arrives
+test FleetDrawer_should_follow_the_server_when_tow_consent_changes
+test FleetDrawer_should_follow_the_admiral_when_the_member_is_nearby
+test FleetDrawer_should_select_a_passing_fleet_when_redeeming_letters
+test FleetDrawer_should_offer_current_support_when_already_in_battle
+test ChatDrawer_should_preserve_other_switches_when_status_changes_during_review
+test FleetDrawer_should_drop_the_captain_when_contact_is_lost
+test ChatDrawer_should_send_only_the_focused_draft_when_enter_is_pressed
 open 0562 Which shortcuts move between chat rooms, private tells and invitations while steering? Use the D106 layout and bindings where unverified.
