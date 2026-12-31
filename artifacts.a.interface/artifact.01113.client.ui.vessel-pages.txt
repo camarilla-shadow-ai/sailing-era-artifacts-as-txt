@@ -1,5 +1,5 @@
 title Ships, fittings, crew and hold
-status processing
+status done
 depends client.session.join, client.ui.game-menus
 identity 01113 client.ui.vessel-pages
 term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
@@ -55,6 +55,7 @@ data 0380 Flooding (0564) = ReadSeaEvents() | SeaEventView[] · Condition, Actio
 data 0380 Row = YardShipView · ShipId, ShipTypeId, Name, Size, DockId, FleetSlot, Grade, Crew, OptionalSkillSlots, RefitCabin, RefitGuns, RefitHold, RefitFeeDucats, ExtensionFeeDucats
 data 0380 Server fields = ReadYard returns Ships, Docks and FreeFleetSlots. Match BerthView.ShipIds to YardShipView.ShipId for Name, Size and DockId. OwnedShipIds covers the fleet. Use ReadSeaEvents for flooding.
 data 0380 Player robot = Open V > B > fit in port > inspect fitted delta > select a second hull > transfer > open N at sea > try refitting > quote and convert a lot > reread stores.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 9383/9383
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045D000 title 6101
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Papaya Function0045D450 title 6101
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0091/Page00919.cs | JP Function00919130 title 6103

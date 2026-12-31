@@ -1,5 +1,5 @@
 title Battle ship skills and tribute
-status processing
+status done
 depends client.session.join, client.combat.encounter-view
 identity 01119 client.ui.ship-actions
 fact Both sea rails use book resources 0x20012 and 0x20015, arrow 0x20018 and placement arguments 4 and 32 through 160 by 32. [1] [2]
@@ -38,6 +38,7 @@ data 0520 Row = RunningAideSkillView · AideContractId, SkillId, RemainingSecond
 data 0520 Row = InstalledBattleSkillView · NativeId, RemainingSeconds, RecastSeconds, Refusal, CanActivate, CanCancel
 data 0520 Server fields = Use BattleCaptainView.Installed for NativeId, RemainingSeconds, RecastSeconds, Refusal, CanActivate and CanCancel. RunningAideSkillView.Code cancels by contract. Private controls belong to the caller.
 data 0520 Player robot = Select installed skill > start > wait for movement > inspect remaining time > cancel > offer a tribute fixture with paid failure > inspect stack and continued battle.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 9383/9383
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00C0/Page00C0E.cs | JP Function00C0E0B0 rail
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part19/00C0/Page00C01.cs | Papaya Function00C01640 rail
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part19/00C1/Page00C1F.cs | JP Function00C1FCE0 active

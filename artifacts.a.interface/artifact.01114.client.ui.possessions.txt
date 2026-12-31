@@ -1,5 +1,5 @@
 title Carried items, protection and boxes
-status processing
+status done
 depends client.session.join, client.ui.game-menus
 identity 01114 client.ui.possessions
 term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
@@ -50,6 +50,7 @@ data 0430 Row = PackContentView · ItemId, Name, Quantity
 data 0430 Server fields = InventoryView.Definitions[stack.Id] gives ItemId, Category and IconKey for every stack. InventoryStackView.Contents holds documented pack rows only. Open each numbered box for its own access.
 data 0430 Player robot = Open O > lock a stack > inspect blocked discard > unlock > split > reorder inventory before confirming > verify no replacement consumed > use translation > inspect expiry > pick up a drop.
 data Commerce command and contract tests = 00361
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 9383/9383
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0088/Page00887.cs | JP Function008879F0 title 6001
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0087/Page0087F.cs | Papaya Function0087FB70 title 6001
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0088/Page0088D.cs | JP Function0088DEA0 title 44402

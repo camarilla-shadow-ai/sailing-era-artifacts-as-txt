@@ -1,5 +1,5 @@
 title Item and ship equipment counters
-status processing
+status done
 depends client.session.join, server.port.item-shop, server.shipyard.ordinary-services
 identity 01121 client.ui.shop
 term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
@@ -33,6 +33,7 @@ data 0552 Row = InventoryStackView · Id, Code, Name, Kind, Description, Quantit
 data 0552 Row = SaleStackView · InventoryItemId, Quantity, BuybackDucats
 data 0552 Server fields = ShopOfferView has Category, IconKey, Equipment, CarriedQuantity and Stacks. Select a Stacks.InventoryItemId with its Quantity and BuybackDucats. Settle one unit and refresh.
 data 0552 Player robot = Open ship counter > choose cannon > preview mount > cancel > buy > inspect receipt > attempt sale at wrong counter > sell at correct one.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 9383/9383
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451FB0 opener 6901
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452360 opener 6901
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function00452050 opener 6903

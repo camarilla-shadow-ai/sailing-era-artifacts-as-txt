@@ -1,5 +1,5 @@
 title Repairs, paint, sale and fitting
-status processing
+status done
 depends client.session.join, server.shipyard.ordinary-services
 identity 01128 client.ui.shipwright
 term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
@@ -37,6 +37,7 @@ data 0559 Sell one (0540) = SellShopItem(ShopCommand{RequestId, Seller, ListingI
 data 0559 Row = ShipwrightOrder · Ship, Operation, Points, Colour, Paint, ExpectedDucats
 data 0559 Gap = StockRefusal is the only ready-stock signal. No ready hull purchase list, individual crest pattern preview or free colour picker.
 data 0559 Player robot = Select one damaged point > inspect fee > repair > preview part replacement > cancel > reopen > inspect grade loss > cancel > verify hull unchanged.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 9383/9383
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451190 opener 6805
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | Papaya Function00451540 opener 6805
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function00452B90 opener 6816
