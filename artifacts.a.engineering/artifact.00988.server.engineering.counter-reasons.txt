@@ -1,0 +1,20 @@
+title Counter, cargo and colony refusal reasons
+status done
+depends none
+identity 00988 server.engineering.counter-reasons
+rule M1. Name the failed public requirement before charging for a counter action or changing stock.
+rule Distinguish a cleared leak, invalid book slot, wrong supply, course serving, unavailable discipline and missing cargo.
+rule Separate port, scene, patron and closed tavern on dismissal. Separate tarot time and daily limits from reader location.
+rule Distinguish gift amounts, docking, order stock, colony confirmation, daily tools, arsenal access and registration location.
+rule Keep inaccessible rows and invalid catalog joins private.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7345/7345
+test DismissSailor_should_identify_the_obstacle_when_the_tavern_cannot_help
+test PersonalBook_should_report_wrong_slot_when_destination_is_outside_the_book
+test Flooding_should_report_nothing_to_change_when_the_leak_is_already_clear
+test OutpostSupply_should_report_wrong_item_when_the_port_accepts_the_lot
+test CourseMeal_should_identify_wrong_serving_when_all_choices_are_on_the_menu
+test CompanyNanban_should_report_quantity_when_an_eligible_gift_is_short_or_overdrawn
+test ColonyFounding_should_request_confirmation_when_destruction_is_not_confirmed
+test ColonyArsenal_should_report_locked_facility_when_town_has_no_arsenal
+test ColonyGuest_should_report_claim_when_free_tools_were_given_today
+test TarotDraw_should_report_daily_limit_when_reading_was_today

@@ -1,0 +1,9 @@
+title Name game codes and move item lists into rules data
+status done
+depends none
+identity 00992 server.engineering.rule-catalog
+rule M2. Preserve every gameplay result, price, order and quantity. Use exact seed catalog identities for item, skill, port, hull and condition codes.
+rule Keep one-rule constants beside the rule. Share cross-area names by catalog. Store lists of items with common properties in embedded rules data. Check names against seed rows.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7345/7345
+test RuleItems_should_match_catalog_names_when_loading_the_reward_and_equipment_tables
+test RuleCodes_should_match_the_seed_when_resolving_named_constants

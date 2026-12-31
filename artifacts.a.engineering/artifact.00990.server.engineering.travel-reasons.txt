@@ -1,0 +1,23 @@
+title Travel, battle and personal action refusals
+status done
+depends none
+identity 00990 server.engineering.travel-reasons
+rule M1. Separate location, timing, rank and stock for travel, field fights and expeditions.
+rule Report invalid survey and research requirements, undamaged equipment, unavailable contacts and unsuitable remedies.
+rule Separate song, instrument, display, tipping, household, teaching, fleet and advancement requirements.
+rule Keep invalid tokens, other players’ state, untrusted inputs and impossible catalog combinations private.
+rule Distinguish missing adventure fame from missing skill ranks on Crete.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7345/7345
+test CaravanLeg_should_report_cooldown_when_the_previous_leg_is_recent
+test CaravanGrowth_should_report_limit_when_no_higher_rank_exists
+test LandStrikes_should_report_live_fight_when_starting_a_second_battle
+test LandStrikes_should_report_cooldown_when_striking_before_the_next_turn
+test LandItem_should_preserve_dose_when_opponent_is_out_of_reach
+test AncientTechnology_should_report_wrong_port_when_away_from_home
+test SailorEquipment_should_report_no_damage_when_repairing_intact_gear
+test Musician_should_report_known_song_when_learning_the_starter_again
+test Audience_should_report_closed_window_when_more_than_a_minute_has_passed
+test Audience_should_report_duplicate_when_tipping_the_same_performer_again
+test SharedDisplay_should_report_cooldown_when_relaunching_immediately
+test Practice_should_request_docking_when_starting_a_lesson_at_sea
+test LabyrinthSurvey_should_require_fame_when_all_five_skills_are_ready
