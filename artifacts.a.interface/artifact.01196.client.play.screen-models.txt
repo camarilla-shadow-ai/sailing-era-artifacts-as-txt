@@ -1,0 +1,34 @@
+title Window-free screen models and game link
+status done
+depends client.play.screen-host, client.play.screen-parts, client.play.sea-window
+identity 01196 client.play.screen-models
+rule Each voyage screen has a named model with rows, text, commands and disabled reasons. The shared view paints the sheet and forwards input.
+rule Use IGameLink with Protocol requests and replies. Preserve request identity on retry and refresh from the server after changes. Do not replace disabled or missing services with local offers.
+rule Only a live request may update a model. Closing, timeout and reconnect invalidate pending answers. Confirmation sends once. Reconnect refreshes the server place.
+rule Document a complete two-part example in resources.howto/add.a.screen.txt.
+rule Input dispatch, focus, dragging, tooltips and confirmation belong to the model. A removed service blocks confirmation. A stale preview read cannot overwrite the current inventory.
+rule Preview and voyage combat input uses the server roster and battery slots. Closing an order prevents replay on a later reconnect. A missing dock service disables departure.
+rule Chart labels give the target priority, hide overlapping and off-chart ports and use the current scale. The window only draws the supplied geometry.
+rule Show the welcome model as loading until the first snapshot and disconnected on failure. Closing the full chart closes its window while the voyage keeps its course and helm.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7536/7536
+test ScreenModels_should_present_server_rows_and_actions_when_opened
+test BankModel_should_send_once_and_refresh_real_balances_when_confirmed
+test BankModel_should_explain_without_sending_when_action_is_unavailable
+test BankModel_should_show_server_reason_when_transfer_is_refused
+test ScreenModels_should_ignore_late_answers_when_closed_or_reconnected
+test ScreenModels_should_release_pending_work_when_clock_reaches_deadline
+test MarketModel_should_block_confirmation_when_quote_expires
+test VoyageModel_should_follow_server_place_when_leaving_and_docking
+test ScreenInput_should_focus_activate_and_cancel_when_keys_and_clicks_arrive
+test FleetModel_should_show_server_distance_and_refusal_when_engaging
+test BankModel_should_keep_request_id_when_disconnected_during_transfer
+test BankModel_should_recheck_service_when_offer_disappears_during_confirmation
+test InventoryModel_should_ignore_replaced_reads_when_preview_reopens
+test HarbourModel_should_preserve_price_and_identity_when_loading_supplies
+test TavernModel_should_stop_at_refused_street_step_when_dismissing_crew
+test CombatModel_should_fire_at_the_selected_enemy_when_space_is_pressed
+test ChartModel_should_block_departure_when_dock_service_is_missing
+test BankModel_should_forget_closed_order_when_reconnecting_later
+test ChartModel_should_keep_the_target_when_port_labels_overlap
+test WelcomeModel_should_show_loading_and_disconnected_when_the_server_is_unreachable
+test ChartModel_should_close_the_overlay_when_the_world_stays_open

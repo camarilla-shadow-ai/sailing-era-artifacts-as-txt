@@ -1,0 +1,7 @@
+title Screen commands and real hub
+status done
+depends client.play.screen-models
+identity 01199 client.play.command-contract
+rule For every game command the logic sends, verify the real public GameHub method name, ordered parameter names and types, return type and serialized command field names and types. Include multi-argument and no-result methods.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7536/7536
+test GameLink_should_match_real_hub_signatures_and_fields_when_sending_every_command

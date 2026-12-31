@@ -1,0 +1,16 @@
+title Animation clips and cues
+status done
+depends client.play.state-machines
+identity 01198 client.play.animation-states
+rule Ship, crew, melee fighters, town captain, camera and weather use the shared state machine. Supply clip, blend time, speed and step, shot or splash cues to the view.
+rule Sailing Era choice (D106) Start at idle, idle, guard, stand, follow and clear respectively. Reconnect resets these poses. Blend for 120 ms at speed 1. A hit, firing, strike or emote returns to rest after 400 ms. Sinking lasts until reconnect. Cues occur on entry.
+rule Drive ship and crew from reported movement, battle damage and shots. Drive fighters from melee exchanges and camera from view controls. Play each received cue only once.
+rule Use accepted town movement and EmoteShown for the active captain. The action_emotion keys 1 and 2 select Stand and Sit (00323). Other gestures use Emote. Ignore refusals, repeated positions and gestures for other captains. Keep guard when the local fighter guards without losses.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7536/7536
+test AnimationMachines_should_follow_only_listed_edges_when_any_event_arrives
+test AnimationMachines_should_emit_clip_and_cues_when_pose_changes
+test AnimationMachines_should_return_to_rest_when_transient_clip_expires
+test ClientAnimation_should_use_server_motion_and_weather_when_the_scene_changes
+test ClientAnimation_should_play_shots_and_melee_once_when_the_server_repeats_a_step
+test TownModel_should_animate_only_the_captain_when_town_actions_arrive
+test ClientAnimation_should_play_the_local_fighter_order_when_opponents_exchange_blows

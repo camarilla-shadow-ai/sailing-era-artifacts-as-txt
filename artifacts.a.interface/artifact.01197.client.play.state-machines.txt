@@ -1,0 +1,17 @@
+title Client state transitions and deadlines
+status done
+depends client.play.screen-models
+identity 01197 client.play.state-machines
+rule Use one enum state and event table implementation with ordered leave and enter actions, ignored and reported illegal events and TimeProvider deadlines.
+rule Drive screen, connection, voyage and battle phases from actions and server observations. Reject late and duplicate replies. Test each pair including reconnect from every state.
+rule An automatic resume requests the current sea snapshot and retries interrupted submissions by their original identity. Ignore a late connection after the join deadline.
+rule Sailing Era choice (D106) Join times out after 12 seconds and screen reads, writes, departure and docking after 20 seconds. Disconnect on unanswered commands and refresh before resuming play. A reconnect clears combat until a new snapshot. Approach is within 20 chart units.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7536/7536
+test ClientMachines_should_follow_only_listed_edges_when_any_event_arrives
+test ClientMachines_should_leave_before_enter_and_report_when_an_event_is_illegal
+test ClientMachines_should_expire_once_when_deadline_is_reached
+test ClientMachines_should_ignore_stale_and_repeated_answers_when_requests_overlap
+test BattleContacts_should_ignore_late_and_duplicate_updates_when_steps_repeat
+test VoyageModel_should_request_a_fresh_snapshot_when_the_transport_resumes_at_sea
+test VoyageModel_should_restore_an_interrupted_order_when_the_transport_resumes
+test VoyageModel_should_ignore_late_join_when_the_deadline_has_expired

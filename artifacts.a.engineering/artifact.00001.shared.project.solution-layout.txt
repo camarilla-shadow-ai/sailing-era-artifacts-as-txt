@@ -2,12 +2,14 @@ title Solution layout
 status done
 depends none
 identity 00001 shared.project.solution-layout
-rule Create ten sibling C# project folders at the root of the sailing-era-remake repository. Each folder matches its .csproj name.
-rule Sailing Era choice: one repository, three solutions, decided 2026-12-21. SailingEra.Server.slnx lists Domain, Domain.Interfaces, Protocol, BLL, DAL, Server, Migrations.PostgreSQL and Tests.Unit. SailingEra.Client.slnx lists Domain, Domain.Interfaces, Protocol, BLL, Client and Tests.Unit (owner 2026-12-22: the client uses the BLL rules). SailingEra.EndToEnd.slnx lists only Tests.EndToEnd.
+rule Create eleven sibling C# project folders at the root of the sailing-era-remake repository. Each folder matches its .csproj name.
+rule Sailing Era choice: one repository, three solutions, decided 2026-12-21. SailingEra.Server.slnx lists Domain, Domain.Interfaces, Protocol, BLL, DAL, Server, Migrations.PostgreSQL and Tests.Unit. SailingEra.Client.slnx lists Domain, Domain.Interfaces, Protocol, BLL, Client.Logic, Client and Tests.Unit (owner 2026-12-22: the client uses the BLL rules). SailingEra.EndToEnd.slnx lists only Tests.EndToEnd.
 rule SailingEra.Domain holds data only: entities, values and enums, no logic (owner 2026-12-22). SailingEra.Protocol holds wire contracts. Both are standalone libraries.
-rule Sailing Era choice (owner 2026-12-22): Logic lives in SailingEra.BLL. Gameplay rules shared by server and client live in the SailingEra.BLL.Rules namespace (folder Rules); the server result wins.
+rule Sailing Era choice (owner 2026-12-22): Gameplay logic lives in SailingEra.BLL. Gameplay rules shared by server and client live in the SailingEra.BLL.Rules namespace (folder Rules); the server result wins.
 rule SailingEra.Domain.Interfaces references Domain. SailingEra.BLL and SailingEra.DAL each reference Domain and Domain.Interfaces.
-rule SailingEra.Server composes BLL and DAL and uses Domain, Domain.Interfaces and Protocol. SailingEra.Client references Domain, Protocol and BLL, and uses only the BLL rules for prediction.
+rule SailingEra.Server composes BLL and DAL and uses Domain, Domain.Interfaces and Protocol. SailingEra.Client references Domain, Protocol, BLL and Client.Logic.
+rule D119 SailingEra.Client.Logic references Domain, Protocol and BLL. Both client projects use only BLL.Rules from BLL.
+rule D119 Client keeps SDL, devices, drawing, sound output, assets and sockets. Client.Logic holds window-free models, prediction, contacts, camera, chart geometry, battle state and sound choices. No GPU, SDL, picture or sound files or worker threads. Read clocks through TimeProvider.
 rule SailingEra.Migrations.PostgreSQL is a separate executable for versioned SQL migrations and may reference Domain, Domain.Interfaces, BLL and DAL. Server and Client are the game hosts.
 rule SailingEra.Tests.Unit tests rules and services in process. SailingEra.Tests.EndToEnd references no project and reaches running hosts over the wire only. Production projects never reference test projects.
 rule Sailing Era choice: specification readiness is draft, blocked or ready. Publication scope is source-only, planned, enabled or withheld. Neither field changes status. Status stays undone until the named tests pass.
@@ -19,9 +21,11 @@ data Evidence 4 = GoldenRing.DAL.csproj / domain references, Dapper and Npgsql
 data Evidence 5 = GoldenRing.Migrations.PostgreSQL.csproj / migration executable and SQL files
 data Specification readiness = draft
 data Publication scope = planned
-data Test result = 2026-12-21 verified by ./command.a.all.build.sh (both solutions build with the listed projects and references); no unit tests by owner decision: unit tests prove logic only
+data Layout check = Build all three solutions with their listed projects and references.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7536/7536
 ref [1] map.txt | Source 1 / sibling projects, domain library and named hosts
 ref [2] map.txt | Source 2 / separate protocol project
 ref [3] map.txt | Source 3 / game rules and services exercised in process
 ref [4] map.txt | Source 4 / domain references, Dapper and Npgsql
 ref [5] map.txt | Source 5 / migration executable and SQL files
+test ClientLogic_should_predict_a_course_when_no_window_or_socket_exists
