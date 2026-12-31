@@ -1,0 +1,36 @@
+title Joined window navigation and suppliers
+status done
+depends client.play.screen-models
+identity 01310 client.play.connections
+rule Every registered window opens from a visible menu, facility, person or window. Preserve the owning selection and apply its server gates.
+rule Sailing Era choice (D106) Use the Fleet menu for Campaign, C for Captain, I for Clothing, B for Parts and E for Exploration. Keep History in Journal.
+rule Use one typed send per command and one subscription per update. Absent suppliers keep their actions disabled.
+rule Supply commerce counters from the other packages, including shops, arena, travel, stamps and exchanges. Only use the current server selection.
+rule Follow local services to the owning window. Carry a spare ship to account storage, open parcels at the bank and reach the Luanda appraiser from finds.
+rule Reuse the confirmed battle victory and profitable sale for reports. Show the selected receipt before sending. The server decides eligibility. Pass the mission and named recipe from dispatch into production.
+rule Property items opens protection on the selected stack and opens the selected private box on its own server address.
+rule During a battle route the selected inventory stack through Tactics. Keep its item first and use the current battle gates. Never send an ordinary use command from that battle action.
+rule From the captain open the selected aide contract. From the station allow the regular railway desks even outside events. Open reporting from the archive and reread development when returning from shares to the yard.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 9383/9383
+test JoinedClient_should_keep_the_stack_when_opening_protection_from_property
+test JoinedClient_should_open_the_selected_private_box_when_following_property
+test JoinedClient_should_report_the_confirmed_victory_when_visiting_the_escort_counter
+test JoinedClient_should_send_the_profitable_sale_when_reporting_trade
+test JoinedClient_should_review_the_named_recipe_when_producing_with_a_dispatched_aide
+test JoinedClient_should_open_each_registered_window_when_following_menu_links
+test JoinedClient_should_open_the_owning_window_when_using_a_shortcut
+test JoinedClient_should_read_the_seller_when_opening_a_local_shop
+test JoinedClient_should_send_the_server_stamp_when_claiming_daily
+test JoinedClient_should_refresh_both_journals_when_a_world_event_arrives
+test JoinedClient_should_read_the_other_counters_when_opening_advancement
+test JoinedClient_should_keep_the_farm_recipe_when_opening_production
+test JoinedClient_should_open_the_counter_when_choosing_a_service
+test JoinedClient_should_offer_the_selected_spare_ship_when_opening_boxes
+test JoinedClient_should_open_parcels_when_visiting_the_bank
+test JoinedClient_should_read_gems_when_visiting_the_appraiser_in_luanda
+test JoinedClient_should_select_the_stack_in_tactics_when_opening_a_battle_item
+test JoinedClient_should_keep_the_battle_item_disabled_when_tactics_are_absent
+test JoinedClient_should_send_the_selected_contract_when_opening_aide_options
+test JoinedClient_should_open_the_regular_railway_desk_when_the_station_has_no_event
+test JoinedClient_should_open_discovery_reporting_when_leaving_the_archive
+test JoinedClient_should_refresh_development_when_returning_to_the_yard_from_shares

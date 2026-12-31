@@ -1,5 +1,5 @@
 title Create a captain or resume a voyage
-status processing
+status done
 depends client.session.join, server.session.create-captain
 identity 01111 client.ui.captain-entry
 fact Both versions pass 5006 then 26 to the title helper. [1] [2]
@@ -28,6 +28,7 @@ data 0340 Session result from 0320 = Resume via the existing host | LoginResult 
 data 0340 Choices = ReadStartProfiles() | StartProfileView[] · ProfileId, NationCode, Nation, ProfessionCode, Profession, HomePort, Ship, InitialDucats
 data 0340 Server fields = ReadStartProfiles() after authentication returns playable NationCode and ProfessionCode pairs, names, HomePort, Ship and InitialDucats. SessionChanged selects creation or resume.
 data 0340 Player robot = Delay roster > reconnect existing captain > verify no Create > sign in to empty profile > submit blank name > fix > create Spanish learner > inspect Seville > reconnect > inspect same captain.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 9383/9383
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part14/009E/Page009E6.cs | JP Function009E6310 title 5006
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part13/009C/Page009C8.cs | Papaya Function009C8C10 title 5006
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part14/009F/Page009F5.cs | JP Function009F5410 title 5008

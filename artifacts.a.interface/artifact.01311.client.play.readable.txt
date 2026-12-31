@@ -1,0 +1,48 @@
+title Player names and readable reasons
+status done
+depends client.play.connections
+identity 01311 client.play.readable
+rule Use server names for captain, place, cargo, equipment, skill, nation and plan references. Keep wire keys out of player labels, hints, reasons, questions and rows.
+rule Sailing Era choice (D106) Use a descriptive unknown label where a server name is missing. Keep quantities, dates and prices numeric.
+rule Use the published names for cargo, ship skills, supplies and sea areas. Keep user messages unchanged.
+rule Keep the game title during creation and prompt for a captain name.
+rule Address a known captain by name. Require an unambiguous match from the server before using an identity.
+rule Resolve help, farm and award lookups by name. Only show results returned by the server. Never display hidden guide text from the local index.
+rule Show only current named lots in the cargo picker. Return the captain and railway company names with the investor totals. Use the captain name for outpost investments.
+rule Return the names of stored and discarded items, household goods and the local colony recipes and wares. Keep recipe versions and source keys out of player text.
+rule Confirm a production batch by the recipe, source, quantity and quote. Only the command carries the recipe version.
+rule Use the aide name and learned topic in mastery selection and confirmation. Distinguish a missing guide or catalyst from a numbered quantity even if its name is unavailable.
+rule Give an available service a short prompt. Only display a refusal for a blocked service. Describe a vault item selection in words. Show completion of a chart or sea survey as progress in words.
+rule Only show sea survey progress for a returned run. Show the refusal at the quay or the sea name without a progress fraction before a run begins.
+data Additional regression = JoinedClient_should_keep_unnamed_cargo_out_of_the_goods_directory
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 9383/9383
+test JoinedClient_should_explain_the_refusal_without_progress_when_the_survey_is_ashore
+test JoinedClient_should_show_the_sea_without_progress_when_a_survey_has_not_started
+test JoinedClient_should_prompt_for_an_item_when_the_vault_accepts_a_selection
+test JoinedClient_should_give_no_refusal_when_a_counter_is_available
+test JoinedClient_should_show_completion_in_words_when_reading_the_star_charts
+test JoinedClient_should_show_progress_in_words_when_reading_a_sea_survey
+test JoinedClient_should_name_the_topic_when_confirming_a_mastery_slot
+test JoinedClient_should_hide_missing_material_codes_when_the_catalogue_has_no_name
+test JoinedClient_should_keep_the_version_on_the_order_when_confirming_production
+test JoinedClient_should_resolve_the_actual_items_when_a_store_contains_goods_and_gear
+test JoinedClient_should_show_the_local_names_when_a_colony_offers_goods_and_recipes
+test JoinedClient_should_hide_the_content_version_when_listing_personal_recipes
+test JoinedClient_should_read_the_island_when_searching_for_farm_products
+test JoinedClient_should_hide_the_unpublished_guide_when_searching_by_title
+test JoinedClient_should_fetch_the_award_group_when_searching_by_name
+test JoinedClient_should_prompt_for_a_name_when_creating_a_captain
+test JoinedClient_should_offer_an_invite_when_looking_up_a_known_captain_by_name
+test JoinedClient_should_hide_an_invite_when_captain_names_are_ambiguous
+test JoinedClient_should_show_readable_text_when_opening_each_window_with_seed_data
+test JoinedClient_should_show_known_names_and_keep_amounts_when_displaying_server_records
+test JoinedClient_should_show_ship_skill_and_supply_names_when_the_seed_lists_them
+test JoinedClient_should_keep_chat_content_when_showing_the_sender
+test JoinedClient_should_keep_the_price_when_it_matches_an_item_code
+test JoinedClient_should_show_the_product_name_without_its_code_when_inspecting_a_recipe
+test JoinedClient_should_describe_the_patron_when_changing_tavern_contacts
+test JoinedClient_should_name_the_lieutenants_defence_when_stopping_a_skill
+test JoinedClient_should_name_the_company_and_captain_when_reading_investors
+test JoinedClient_should_clear_the_previous_good_when_the_current_hold_has_no_named_lot
+test JoinedClient_should_separate_the_company_captain_and_total_when_opening_investors
+test JoinedClient_should_present_the_donation_and_investor_when_opening_an_outpost

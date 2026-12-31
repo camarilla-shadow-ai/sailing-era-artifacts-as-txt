@@ -1,5 +1,5 @@
 title Guild, teachers and academy
-status processing
+status done
 depends client.session.join, server.progression.change-job, server.progression.learn-skill
 identity 01117 client.ui.lessons
 term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
@@ -61,6 +61,7 @@ data 0460 Row = AcademicEntryView · Id, Code, Name, Effect, Cost, Set, Active, 
 data 0460 Row = GuildOfferView · Listing, Item, Currency, Price, Remaining
 data 0460 Gap = No all-teachers-by-skill route. SkillLessonView contains local offers only. No job-change quote token, so keep the displayed card and refresh after a refusal.
 data 0460 Player robot = Select an unmet lesson > inspect current/required > learn an offered skill > refresh X > note then return > back out of Forget > inspect a job card and an aide topic.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 9383/9383
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451800 title 6602
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | Papaya Function00451BB0 title 6602
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451AC0 opener 6603

@@ -1,0 +1,11 @@
+title Joined package recovery
+status done
+depends client.play.connections
+identity 01314 client.play.recovery
+rule In each package open a window, choose an action, confirm, lose the answer and retry on a new session. Reuse the request identity, refresh from the server and close.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 9383/9383
+test JoinedClient_should_recover_the_purchase_when_commerce_loses_the_answer
+test JoinedClient_should_recover_the_order_when_harbour_loses_the_answer
+test JoinedClient_should_recover_the_ticket_when_community_loses_the_answer
+test JoinedClient_should_recover_the_order_when_exploration_loses_the_answer
+test JoinedClient_should_recover_the_order_when_combat_loses_the_answer

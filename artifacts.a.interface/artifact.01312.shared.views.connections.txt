@@ -1,0 +1,93 @@
+title Server terms for joined windows
+status done
+depends server.views.terms
+identity 01312 shared.views.connections
+rule Return known terms with the existing reads and allow actions only on the server terms. Do not infer missing game rules.
+rule Return the actual proposal deadline when reading the competition lobby. Reopening must not restart the timer.
+rule Sailing Era choice (D106) Stamp the existing 60 second review at preparation on the server. Expired proposals leave the lobby, no longer bind a fleet and cannot enroll. A new proposal can replace one.
+rule Show the fleet in join order with captain and active ship names. Omit other ships.
+rule Attach nation and port names to the commerce board totals.
+rule Include active friends’ names in ReadFriends. Choose either side and a server-listed artisan discipline before reviewing an apprenticeship.
+rule Return the trade good identity with every hold lot. Separate company permit gifts from personal gifts. At the home office show only cargo accepted for the company route and apply the existing shipment limits and cooldown.
+rule Keep native menu numbers separate from destination keys. A town menu command cannot identify an overland gate. List only connected, currently usable crossings at a landing.
+rule Return the public port and nation names on the command window. Resolve the selected name before requesting navigation terms. Only a quote can enable departure.
+rule Show only the quiz subjects in the server catalogue, together with the current Master streak. Use the two nations on the active feud for choosing sides.
+rule Return skill names with the advancement desk so donor and recipient can inspect the skill before confirming.
+rule ReadPropertyDesk returns the configured delivery pack price while the captain can buy today. Show that price before buying. Refresh after purchase.
+rule ReadColony quotes the local yard repair and the quantity for each eligible import. Omit unavailable offers and recheck at settlement.
+rule Return each owned hull’s rigging, rudder, spare berths and improvement caps. Check the selected hull before repair or crew transfer.
+rule ReadRailwayDay reports outstanding certificates, available permit quantity and sponsor eligibility. Invalidate the review if an offer is spent.
+rule On entering a company house supply only book sources allowed for the selected company, port and rank. Open the returned source. Resolve the visiting railway teacher's named book through the festival book catalogue.
+rule Return the installed bench repair fee with its workstation session. Let the owner confirm that fee from quarters, even with no listed experiments. Refuse a changed quote before charging.
+rule Include learned lieutenant defences with private battle controls. Identify the active contract. Use current combat gates, omit running effects from activation, and allow cancellation by contract.
+rule Preserve the two repair request fields. Keep the active fee on the server for the issued request and station. A settled request recovers its receipt after reconnect without a second charge.
+rule ReadCommandWindow quotes caravan improvement at the broker and banks using the same growth gates as settlement. At a bank show the existing caravan without recruiting or travel. Quote Kimberley without drawing a stone. Check access and daily availability. The two services open the matching Travel tab and recheck the fee on confirmation.
+rule Quote the initial quarters plan and exhibition room at the capital bank. Apply the existing purchase requirements, rank and funds checks. Do not charge for a read or offer an owned room again. ReadEstateInventory supplies carried ornaments identified by the same rules as placement. Only offer these unlocked items for display.
+rule Return only carried ornaments with museum eligibility and a culture in the museum and gallery reads. Do not offer ordinary room decorations as loans. Preserve the option to move an existing loan.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 9383/9383
+test JoinedClient_should_list_the_castle_until_loaned_when_reading_museum_choices
+test JoinedClient_should_exclude_home_only_displays_when_reading_museum_choices
+test JoinedClient_should_filter_both_museum_desks_when_the_server_selects_an_ornament
+test JoinedClient_should_return_the_plan_price_without_charging_when_eligible_at_the_bank
+test JoinedClient_should_refuse_the_purchase_when_the_captain_lacks_the_required_level
+test JoinedClient_should_quote_the_room_once_when_the_home_meets_the_exhibition_rank
+test JoinedClient_should_identify_only_carried_ornaments_when_offering_display_choices
+test JoinedClient_should_confirm_the_returned_price_when_buying_quarters
+test JoinedClient_should_keep_quarters_unavailable_when_the_bank_has_no_offer
+test JoinedClient_should_confirm_the_exhibition_price_when_the_bank_lists_a_room
+test JoinedClient_should_offer_only_the_listed_ornament_when_decorating_the_exhibition
+test JoinedClient_should_quote_the_upgrade_when_the_broker_can_improve_the_caravan
+test JoinedClient_should_include_the_existing_caravan_when_visiting_a_bank
+test JoinedClient_should_return_the_level_refusal_when_the_caravan_cannot_grow
+test JoinedClient_should_return_the_dig_fee_without_excavating_when_access_is_granted
+test JoinedClient_should_block_the_dig_when_today_has_already_been_used
+test JoinedClient_should_open_upgrade_terms_when_selecting_the_caravan_service
+test JoinedClient_should_open_gem_terms_when_selecting_the_dig_service
+test JoinedClient_should_use_the_server_request_when_confirming_the_bench_price
+test JoinedClient_should_bind_the_price_to_one_request_when_issuing_a_bench_quote
+test JoinedClient_should_recover_the_paid_repair_when_the_connection_loses_the_quote
+test JoinedClient_should_return_only_learned_defences_when_the_lieutenant_is_on_duty
+test JoinedClient_should_block_a_defence_when_all_sustained_slots_are_occupied
+test JoinedClient_should_send_the_offered_contract_when_starting_a_defence
+test JoinedClient_should_discard_the_old_contract_when_the_lieutenant_changes
+test JoinedClient_should_offer_only_local_company_books_when_the_house_is_accessible
+test JoinedClient_should_pass_the_returned_source_when_selecting_a_house_book
+test JoinedClient_should_pass_the_book_source_when_selecting_a_festival_visitor
+test JoinedClient_should_quote_the_missing_durability_when_opening_an_installed_bench
+test JoinedClient_should_preserve_the_wallet_when_the_bench_quote_changes
+test JoinedClient_should_confirm_the_station_fee_when_repairing_from_quarters
+test JoinedClient_should_read_the_catalogue_when_visiting_the_quiz
+test JoinedClient_should_show_the_streak_and_only_listed_subjects_when_practising
+test JoinedClient_should_send_the_selected_nation_when_joining_the_feud
+test JoinedClient_should_include_skill_names_when_reading_advancement
+test JoinedClient_should_name_the_skill_when_accepting_a_bestowal
+test JoinedClient_should_supply_port_and_nation_names_when_reading_destinations
+test JoinedClient_should_quote_the_named_destination_when_setting_a_course
+test CompetitionLobby_should_return_the_original_deadline_when_reading_a_proposal
+test JoinedClient_should_stop_offering_entry_when_the_server_deadline_passes
+test CompetitionLobby_should_allow_another_proposal_when_the_previous_one_expires
+test CompetitionLobby_should_refuse_enrollment_when_the_proposal_expires
+test JoinedClient_should_return_active_ship_names_when_reading_the_roster
+test JoinedClient_should_show_the_captain_and_ship_when_opening_the_roster
+test JoinedClient_should_review_the_proposed_mission_when_entering_the_arena
+test JoinedClient_should_name_the_nation_and_port_when_reporting_donations
+test JoinedClient_should_return_names_when_reading_friends
+test JoinedClient_should_use_the_friend_and_discipline_when_reviewing_an_apprenticeship
+test JoinedClient_should_keep_the_good_identity_when_reading_the_hold
+test JoinedClient_should_offer_the_company_gift_when_a_leader_has_no_route
+test JoinedClient_should_return_eligible_cargo_and_cooldown_when_visiting_the_home_office
+test JoinedClient_should_send_the_company_requirement_when_giving_a_permit_gift
+test JoinedClient_should_apply_the_shipment_bounds_when_visiting_the_home_office
+test JoinedClient_should_return_the_native_command_without_an_entrance_when_docked
+test JoinedClient_should_show_the_connected_entrance_when_walking_overland
+test JoinedClient_should_send_the_selected_entrance_when_opening_passages
+test JoinedClient_should_quote_the_configured_price_when_the_daily_pack_is_available
+test JoinedClient_should_only_offer_eligible_imports_when_supplying_a_colony
+test JoinedClient_should_review_the_pack_price_and_refresh_when_buying_postage
+test JoinedClient_should_review_the_colony_repair_when_the_yard_quotes_a_price
+test JoinedClient_should_confirm_the_quoted_lot_when_supplying_a_colony
+test JoinedClient_should_report_damage_and_space_for_each_owned_hull_when_reading_the_yard
+test JoinedClient_should_check_the_other_hull_when_sending_crew_and_repairing_at_the_dock
+test JoinedClient_should_show_its_own_caps_when_selecting_a_spare_hull
+test JoinedClient_should_offer_the_remaining_benefits_when_reading_the_station
+test JoinedClient_should_hide_spent_benefits_when_reviewing_the_railway_day

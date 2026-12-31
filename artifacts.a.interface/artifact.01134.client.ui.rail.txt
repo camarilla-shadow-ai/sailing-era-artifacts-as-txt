@@ -1,5 +1,5 @@
 title Station, investment and visitors
-status processing
+status done
 depends client.session.join, server.windows.dispatch
 identity 01134 client.ui.rail
 term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
@@ -37,6 +37,7 @@ data 0565 Recipe list (0568) = ReadRecipes(RecipeQuery{Code, Source, Skill, Sear
 data 0565 Row = RailVisitor · Town, Role, Recipe
 data 0565 Server fields = RailDay supplies PermitPriceDucats, CertificateStepDucats and SponsorMinutes. Use InventoryView.Definitions for stack identity. Recheck benefits and visitor actions at settlement. No synthetic stock after cancellation.
 data 0565 Player robot = Open active day > compare railway rankings > inspect remaining visitor purchases > expire the day before Buy > refresh > select a coach.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 9383/9383
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | JP Function0046ACB0 opener 45201
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page0046B.cs | Papaya Function0046B160 opener 45201
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page0046A.cs | JP Function0046ADF0 opener 45202

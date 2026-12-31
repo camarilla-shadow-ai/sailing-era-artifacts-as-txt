@@ -1,5 +1,5 @@
 title Gold fields and appraisal
-status processing
+status done
 depends client.session.join, server.specialist.gold-counter
 identity 01130 client.ui.gold
 term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
@@ -30,6 +30,7 @@ data 0561 Dig kimberley (0370) = DigKimberley(requestId) | GemAnswer
 data 0561 Gem appraisals (0370) = ReadGemAppraisals() | GemOffer[] · Find, Appraiser, Name, Size, Weight, Ducats, Item
 data 0561 Gap = No independent appraisal preview method. Show only terms on the returned find and never predict the result.
 data 0561 Player robot = Purchase > activate > select point > dig > inspect find > cancel appraisal > confirm > inspect exchange remainder > expire tool > verify Dig blocked.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 9383/9383
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page00468.cs | JP Function00468790 opener 42911
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page00468.cs | Papaya Function00468D30 opener 42911
 ref [3] ../sailing-era-remake/resources.domain/client-window-study.txt | lines 1940

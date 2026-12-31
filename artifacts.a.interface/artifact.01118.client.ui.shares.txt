@@ -1,5 +1,5 @@
 title Port investment and mayor
-status processing
+status done
 depends client.session.join, server.trade.port-investment
 identity 01118 client.ui.shares
 term setup rectangle = Width by height in client units before positioning and scaling. Computed means a runtime operand. A resource can lead to multiple children.
@@ -29,6 +29,7 @@ data 0470 Review = ReadInvestmentDraft(shares) | InvestmentView? · TotalDucats,
 data 0470 Server fields = ReadInvestmentDraft(shares) returns InvestmentView.TotalDucats, Refusal and InfluenceBonusPercent. Refresh stale terms. Only published rankings are visible.
 data 0470 Player robot = Choose one share > change terms from another captain > confirm old amount > inspect rejection > review updated total > send > inspect rank and points separately.
 data Commerce command and contract tests = 00361
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 9383/9383
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function004525F0 opener 7004
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function004529A0 opener 7004
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function004522D0 opener 7001
