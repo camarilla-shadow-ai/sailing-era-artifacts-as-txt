@@ -1,0 +1,17 @@
+title Live sea and encounters
+status done
+depends client.play.first-voyage
+identity 01193 client.play.sea-window
+rule Show the existing 3D world, contacts, camera, weather, clock, audio and battle scene on the local connection. Return to the server place on battle end. Keep steering with mouse and keys.
+rule Display a corner chart, toggle the full chart on M and explain the chart fallback when a GPU driver cannot start.
+rule Warn when the plotted course intersects chart land.
+rule Sailing Era choice (D106) On open water a click sets a bearing relative to the camera. Right drag orbits, wheel zooms. Limit the drawn course to the first land sample.
+rule Sailing Era choice (D106) Use the returned ship type for player hull and rigging. Overcast, precipitation and storm skies soften the sunlight by 25, 45 and 65 percent and increase haze. Leave clear daylight unchanged.
+rule While fighting use the last acknowledged battle position for helm changes and the chart. Resume ordinary movement when the fight ends.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7453/7453
+test SeaWindow_should_hide_large_chart_when_map_key_is_pressed_again
+test SeaWindow_should_warn_when_bearing_crosses_land
+test SeaWindow_should_use_camera_heading_when_clicking_ahead
+test SeaWindow_should_show_the_active_hull_when_ship_type_changes
+test SeaWindow_should_dim_sunlight_when_server_reports_storm
+test SeaWindow_should_take_heading_from_battle_when_fighting

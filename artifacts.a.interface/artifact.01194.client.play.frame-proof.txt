@@ -1,0 +1,13 @@
+title Client frame times and robot proof
+status done
+depends client.play.first-voyage
+identity 01194 client.play.frame-proof
+rule Cache text and icons. Target 60 frames per second at 1920 by 1080 on a normal graphics card. Measure frame times and costs in the robot.
+rule Run the trading round and a fresh software Vulkan round. Sail, orbit, open two windows, meet a live fleet, fight and dock. Inspect each window at 1920 by 1080 and keep pictures.
+rule Sailing Era choice (D106) Use the existing Lisbon fleet fixture only on the private robot stack. Report median and nearest rank 95th percentile, separating town, sea and battle.
+rule Track elapsed input, layout and paint time for each newly opened window separately from frame pacing and presentation.
+rule Keep startup frames in the distribution. Identify the slowest frame and distinguish scene preparation from submission and presentation.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7453/7453
+test FrameReport_should_include_slow_frames_when_reporting_percentiles
+test FrameReport_should_show_client_cost_when_a_window_opens
+test FrameReport_should_identify_slow_scene_setup_when_the_first_frame_stalls

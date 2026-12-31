@@ -1,0 +1,16 @@
+title Independent voyage windows
+status done
+depends client.play.first-voyage
+identity 01191 client.play.screen-host
+rule Each package registers windows in its own file. Each window retains its own controls, draft, position and selection. Clicking raises it, dragging its title moves it and Escape closes only the front window.
+rule Pending requests block repeated actions on that window only. Apply replies and pushes on the frame thread and refresh open windows from one shared captain, port, place, purse, ship and notices model.
+rule Keep the painted town or sea in view behind the windows. Remove receipt identifiers from the header. Document adding and playing a screen for five builders.
+rule Sailing Era choice (D106) Keep the title within the logical play area between the header and notices. Reopening an existing window raises it. Confirmation is modal.
+rule Refresh again after the current read when a newer push arrives while it waits.
+rule Package registration can bind a window shortcut without edits to the host. The top window keeps text input and confirmation keys.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7453/7453
+test ScreenHost_should_keep_one_window_per_page_when_raising_a_background_window
+test ScreenHost_should_keep_other_windows_interactive_when_one_request_waits
+test ScreenHost_should_keep_the_title_reachable_when_dragged_offscreen
+test ScreenHost_should_apply_the_last_push_when_updates_overlap
+test ScreenHost_should_resolve_a_package_shortcut_when_opening_a_window

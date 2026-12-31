@@ -1,0 +1,18 @@
+title Window controls and harbour fill up
+status done
+depends client.play.first-voyage
+identity 01192 client.play.screen-parts
+rule Offer sortable headed columns with right aligned numbers, category icons, a counted grid with double click, search, tabs, progress bars, portrait, stat comparisons, date, countdown, notices and item tooltips.
+rule Show seconds remaining on an offer and disable it at expiry. Keep category art original.
+rule Sailing Era choice (D106) Fill up uses available berths at the cheapest offered grade and balances water and food across free cargo space, with odd space going to water. Preview one total using returned unit prices. Stop on refusal or changed terms, refreshing after each accepted line.
+rule Invalidate a selection if the server removes its offer. Never send a new price or a different line without another confirmation.
+rule Keep the selected offer by identity when a refresh reorders the rows. Clear a removed offer and its draft.
+rule Show returned training and loyalty with the grade. Invalidate a pending hire if these terms change.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7453/7453
+test ScreenParts_should_sort_numbers_by_value_when_heading_is_pressed_twice
+test ScreenParts_should_stop_at_zero_when_offer_expires
+test FillUp_should_balance_stores_and_quote_berths_when_hold_has_room
+test FillUp_should_stop_before_next_line_when_server_refuses
+test FillUp_should_require_another_confirmation_when_the_next_price_changes
+test ScreenParts_should_keep_the_selected_offer_when_a_refresh_reorders_rows
+test FillUp_should_stop_before_hiring_when_crew_terms_change
