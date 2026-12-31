@@ -1,0 +1,13 @@
+title Validate server settings before listening
+status done
+depends server.host.dedicated
+identity 01104 server.operations.settings
+rule Require a PostgreSQL host, database, user and external password. Reject malformed connection options.
+rule Check server identifiers, peer address and credential pairs, typed host options, timers and configured gameplay sections before opening a session. Omitted optional settings retain their defaults.
+rule Refuse invalid settings with the setting name and no value or inner exception containing a secret.
+rule Compose requires an external password. Generate temporary test credentials for each run. Keep demo secrets outside the repository and out of launcher output.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7199/7199 | timeout 2400 ./command.e.tests.endtoend.run.sh --no-terminal --no-build passed 197/197 | timeout 2400 ./command.e.crowd.run.sh --no-terminal --no-build (six modes) passed 6/6
+test ServerSettings_should_refuse_startup_when_a_required_database_value_is_missing
+test ServerSettings_should_name_the_setting_when_configuration_is_invalid
+test ServerSettings_should_reject_bad_settings_before_listening_when_running_the_host
+test DemoLauncher_should_omit_credentials_when_previewing_a_launch
