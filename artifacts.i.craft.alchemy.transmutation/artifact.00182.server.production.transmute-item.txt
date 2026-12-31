@@ -47,6 +47,7 @@ rule Sailing Era choice: a generic policy (repair, strengthen, convert, piercing
 rule Sailing Era choice: transmutation is available once the captain has Alchemy 5 and Transmutation Alchemy Equipment or Complex Alchemy Equipment in the quarters; the special episode quest stays as the story route that hands over the first equipment recipe.
 rule Sailing Era choice (tune by simulation): a bonus adds one more step to an improve or convert policy; for a repair policy it restores durability to the maximum and raises the maximum by 1; for Develop Potential, Transformation and Sophia Awakening it returns half of the non-base materials, rounded down.
 rule Sailing Era choice: a bonus on a durability policy also grants Poseidon's Blessing: equipped items and installed ship parts recover 1 durability per in-game day for 7 days.
+rule Sailing Era choice: the daily blessing advance isolates each captain; when one captain's blessing fails, the other captains still advance their blessing that day.
 rule Before the captain confirms, the transmutation screen always shows the success rate, the failure rate (100% minus success), the material loss rate and the bonus occurrence rate, with every bonus already applied. The roll uses exactly the shown rates.
 rule Sailing Era choice, the friendlier reading: transmutation policies keep the Japanese material sets; the US sets that consume Special Purchase Bonds and 10-million checks stay as Conflict lines. Ranks follow the English edition (Recover Durability at Alchemy 5 and Handicrafts 5).
 rule For Improve Attack Power and Improve Defence Power, Inventory means the weapon or item slot and Decoration means the accessory slot. Require a positive base value in the stat being improved, as recorded in the policy texts for client 36 to 47.
@@ -147,6 +148,7 @@ test TransmuteItem_should_return_half_of_non_base_materials_when_bonus_occurs_on
 test TransmuteItem_should_refuse_when_alchemy_is_4_and_equipment_is_installed
 test TransmuteItem_should_grant_poseidons_blessing_when_bonus_occurs_on_recover_durability
 test TransmuteItem_should_restore_equipped_items_and_fittings_for_seven_days_when_blessed
+test Blessings_should_reach_later_captains_when_one_captain_fails
 test TransmuteItem_should_make_seekers_memo_when_damaged_notebook_policy_runs_at_alchemy_10
 test TransmuteItem_should_refuse_damaged_notebook_policy_when_sophia_is_9999
 test TransmuteItem_should_make_seekers_memo_when_perception_of_explorer_row_with_blank_product_succeeds
