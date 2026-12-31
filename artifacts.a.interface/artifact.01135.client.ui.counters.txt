@@ -34,6 +34,7 @@ rule Sailing Era choice (D106) 0566 Travel [route · cost · stage · time]. 133
 rule Sailing Era choice (D106) 0566 Rewards [earned · balance · expiry | claim]. Route daily, gifts, campaign, coins and guild credits to the relevant counter. Preferences edit dumping and 0–10 orders per category. Filter suggestions by purpose, town, region, hull, hiring port, skill or career and show missing job requirements.
 rule Sailing Era choice (D106) 0566 Rewards opens a fifteen-day campaign sheet and a separate daily sheet. Show the returned stamp and acknowledge completion before closing. Keep the gift and campaign prize recipients distinct.
 rule Sailing Era choice (D106) 0566 ReadEventMarks supplies the ongoing campaign instance. Keep day and acknowledgement distinct. Open ReadAideTopics for the mastery picker and distinguish ordinary merit exchange from the emergency donation counter.
+rule Sailing Era choice (D106) 0566 Count the proposal’s 60 seconds from first observation because the reply omits the expiry. Refreshing the same mission, mode and aide keeps its deadline. Check the time again on confirmation.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 0566 Sketch = 898x554 | Local service > [selected counter · place] / [offer · cost · availability | requirements · effects · deadline] / [Review · Confirm · Back]
@@ -105,6 +106,8 @@ data 0566 Ride xian coach (0370) = RideXianCoach(requestId, inland) | CaravanAns
 data 0566 Event marks (0350) = ReadEventMarks() | MarkView[] · Id, Kind, Host, Until, Score, Enrolled, Today, LastDay, Acknowledged, Profit, GreatSuccesses, Subject, Pending, MasterEnded, Attempts
 data 0566 Gap = No universal offer argument schema. ReadBestowal supplies an ID only. ReadTrialMissions has no active special lecture. Keep unsupported combinations unavailable.
 data 0566 Player robot = Open offers at two suppliers > verify no cross-routing > cancel a gallery swap > inspect retained effects > check a closed historical period > edit preferences > reopen > inspect locked job.
+data Commerce command and contract tests = 00361
+data Additional NUnit coverage = CounterPages_should_refresh_the_stamp_before_acknowledging_a_completed_sheet
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00464.cs | JP Function00464180 opener 9001
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00464.cs | Papaya Function00464730 opener 9001
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00465.cs | JP Function00465600 opener 9801
@@ -145,4 +148,13 @@ ref [37] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part
 test CounterPages_should_retain_the_exhibit_when_swap_is_cancelled
 test CounterPages_should_drop_the_proposal_when_arena_time_expires
 test CounterPages_should_keep_missed_requirements_when_filtering_jobs
+test CounterPages_should_send_the_selected_room_and_position_when_moving_a_loan
+test CounterPages_should_use_the_occurrence_and_block_return_when_cargo_is_aboard
+test CounterPages_should_send_return_when_a_special_return_is_offered
+test CounterPages_should_keep_the_original_deadline_when_the_same_proposal_refreshes
+test CounterPages_should_send_only_the_returned_practice_step_when_a_lesson_is_active
+test CounterPages_should_explain_the_disabled_second_slot_when_mastery_is_locked
+test CounterPages_should_block_a_repeat_donation_when_the_offer_changes
+test CounterPages_should_disable_a_daily_claim_when_the_session_supplier_is_missing
+test CounterPages_should_show_the_recorded_day_when_the_last_stamp_has_been_acknowledged
 open 0566 Which counter controls share a native entry point and which require a separate supplier window? Use the D106 layout and bindings where unverified.

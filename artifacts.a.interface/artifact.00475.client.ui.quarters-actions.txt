@@ -27,6 +27,7 @@ rule Sailing Era choice (D106) 4780 Double-click furnishing to preview position 
 rule Sailing Era choice (D106) 4780 Select installed station by revision. Open recipes before spending, pass SessionId to 0568. Separate home orders, cancel and collection. Mannequins show model, outfit and pose. Exhibition and museum use separate slots, effects and recall. Link gallery swaps to 0566.
 rule Sailing Era choice (D106) 4780 Residents show assignment, standby exchange and service consequences. Compare Ordinary and Royal before confirmation. Keep book instruction separate. Pets show raised slots, feeds and play state. Use a persistent room drawer to avoid walking back to each service.
 rule Sailing Era choice (D106) 4780 Keep the guard, steward, wardrobe, display, station and storage drawers separate. A guest cannot drag furniture. Read back the saved layout before allowing another move.
+rule Sailing Era choice (D106) 4780 Use the selected amount for each horizontal or vertical adjustment in room units and for each clockwise rotation in degrees. The server preview controls the final position.
 data Evidence 1 = command.jsonl / English block 4, record 179
 data Evidence 2 = command.jsonl / English block 4, record 180
 data Evidence 3 = command.jsonl / English block 4, record 183
@@ -110,6 +111,7 @@ data 4780 Row = RedesignOption · PlanId, Name, Rank, Level, Fame, CourtRank, Da
 data 4780 Row = MannequinPiece · Item, Slot
 data 4780 Gap = No generic visit-ended callback on IGameClient. Recheck ReadQuartersVisit on roster changes and reconnect. Only layout has RoomLayoutChanged.
 data 4780 Player robot = Enter as owner and guest > preview a turn > cancel > save another move > inspect guest update > open bench > check recipe list > expel guest > verify guard and lost edit controls.
+data Commerce command and contract tests = 00361
 output assets/ui/quarters-actions.png
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.txt | Command (US client / command) / English block 4, record 179
 ref [2] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.txt | Command (US client / command) / English block 4, record 180
@@ -155,4 +157,8 @@ test QuartersActions_should_offer_royal_and_ordinary_service_when_selected_aide_
 test QuartersActions_should_restore_prior_transform_when_owner_cancels_preview
 test QuartersActions_should_show_guard_when_server_ends_guest_visit
 test QuartersDrawer_should_ignore_an_older_layout_when_a_save_is_visible
+test QuartersDrawer_should_apply_only_newer_saves_when_dragging_or_reviewing
+test QuartersDrawer_should_return_to_the_guard_when_a_guest_loses_access_during_review
+test QuartersDrawer_should_drop_a_workstation_when_its_installation_revision_changes
+test QuartersDrawer_should_include_the_cooldown_when_a_server_action_is_refused
 open 4780 Which original placement gestures preview, commit or revert an object in a guest’s presence? Use the D106 layout and bindings where unverified.
