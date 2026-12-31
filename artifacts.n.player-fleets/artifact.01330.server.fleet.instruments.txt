@@ -1,0 +1,63 @@
+title Private roster and voyage instruments
+status processing
+depends server.fleet.membership, server.voyage.ship-day, server.voyage.navigation-disorder
+identity 01330 server.fleet.instruments
+fact Both editions pass fleet management title 5904 and selector 12. The setup rectangle is 484 by 375 for resource 30244. [1] [2] [3]
+fact Both editions pass ship information title 6101 then 37 and chart title 6204 then 19. [4] [5] [6] [7]
+fact Ship information 6101 uses resource 30165 at 698 by 366 in both clients. Chart 6205 uses 30159 at 712 by 374. Chart 6204 uses 30198 at 568 by 396 in JP and 592 by 416 in Papaya. [16] [17] [18] [19] [20] [21]
+fact Fleet setup 30244 is the same size in JP and Papaya. [22] [23]
+fact The navigation guide gives sail controls, turning and following the admiral. The sea guide places provisioning and crew hire at the dock. [24] [25]
+fact Surveying 5 reveals coordinates and surrounding terrain. Duration increases with rank. Recognition 16 finds regions, ruins and floating objects. [8] [9]
+fact Quadrant 401300, Sextant 401304, Intro. to Surveying 523900 and South Pacific Transverse Route Map 527009 list Surveying as an effect. [10] [11] [12] [13]
+fact The party guide places following on the lower right map. The port notes distinguish food and water and fatigue on shortage. [14] [15]
+fact The Japanese Surveying guide distinguishes the compass's nearby terrain from a wider north-up view with coordinates that survives magnetic trouble. Rank extends duration. [26]
+fact The beginner guide places water and food at upper right. Hovering shows how many days the stores will last. New sailors can raise sails and double click to steer. [27]
+rule Sailing Era choice (D106): The basic compass shows the immediate coastline without a position fix, 11 by 11 samples over five chart units each way. The wider survey stays north up during magnetic trouble.
+rule Return the current server follow permission with the roster, using the same range and sailing checks as the follow order.
+rule Sailing Era choice (D106): Push a private panel on the existing 20 tick save cycle (5 seconds). Sample 21 by 21 terrain points over the granted radius. A captain needs no skill to set sail with W and S, turn with A and D and open the chart with M. Hide own coordinates throughout the interface without a survey source.
+rule ReadFleet batches the requesting fleet only in join order with names, admiral, levels, nation, active ship name and type, hull, crew, vigor, port or sea, online, following and remaining days. Keep pending invitations personal.
+rule Sailing Era choice (D106): Show positions only within follow range in the same sea. Use the hull catalog name for unchristened ships as in the yard.
+rule Batch port and nation names with the roster. For a member offline at sea show the saved sea area and omit exact coordinates.
+rule ReadVoyagePanel and private updates share the current ship day, stores, gross next wages, use, whole days for each supply and limiting days, crew and minimum, fatigue, hull, vigor, speed, used and total hold and fire, leak, scurvy, rats and storm. Reuse day, hold and wage rules. Zero use has no finite estimate.
+rule Sailing Era choice (D106): Critical at zero days, insufficient crew, wreck, leak, fire or storm. Warn with up to two days, rats or scurvy. Otherwise clear.
+rule Sailing Era choice (D106): At sea everyone can steer by heading, wind, speed and sail setting from departure. Magnetic trouble hides bearing only. Unshelved Surveying 5 or a working equipped Surveying instrument or route map grants a local terrain map and own coordinates. Radius ten chart units per real rank, equipment alone rank one. No passive vigor cost. Hide instruments in port.
+data Survey equipment codes = 401300, 401304, 523900, 527009
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00456.cs | Function00456BB0 pushes 5904 and 12
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | Function00457080 pushes 5904 and 12
+ref [3] artifacts.a.interface/artifact.01131.client.ui.fleet.txt | setup 30244, refs 18 and 19
+ref [4] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Function0045D000 ship information
+ref [5] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Function0045D450 ship information
+ref [6] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Function0045D6C0 chart
+ref [7] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Function0045DB10 chart
+ref [8] artifacts.c.skills/artifact.00694.shared.catalog.skills.surveying.txt | client 5, English revision 99324 and JP Skill/List
+ref [9] artifacts.c.skills/artifact.00694.shared.catalog.skills.recognition.txt | client 16
+ref [10] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.quadrant.txt | fx, revision 86133
+ref [11] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.sextant.txt | fx, revision 122568
+ref [12] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.intro-to-surveying.txt | fx, revision 88266
+ref [13] artifacts.d.items-equipment/artifact.00307.shared.catalog.item-inspection.south-pacific-transverse-route-map.txt | fx, revision 110151
+ref [14] artifacts.n.player-fleets/artifact.00117.server.fleet.membership.txt | Party System, revision 99957, follow command
+ref [15] artifacts.f.sailing/artifact.00024.server.voyage.ship-day.port-source-notes.txt | Water and Food rows
+ref [16] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0091/Page00916.cs | JP Function00916EF0 rectangle before setup 30165
+ref [17] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part12/0091/Page00910.cs | Papaya Function009101B0 rectangle before setup 30165
+ref [18] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0091/Page00913.cs | JP Function00913D60 rectangle before setup 30159
+ref [19] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part12/0090/Page0090D.cs | Papaya Function0090D020 rectangle before setup 30159
+ref [20] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part11/008E/Page008E4.cs | JP Function008E47A0 setup 30198
+ref [21] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part11/008D/Page008DD.cs | Papaya Function008DD8E0 setup 30198
+ref [22] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/0076/Page0076F.cs | JP Function0076FC60 rectangle before setup 30244
+ref [23] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/0076/Page0076B.cs | Papaya Function0076B830 rectangle before setup 30244
+ref [24] https://wiki.papayaplay.com/uwo/doku.php?id=ship_navi | Ship Navigation, helm and sails
+ref [25] https://wiki.papayaplay.com/uwo/doku.php?id=sea | Sea, departure and dock supplies
+ref [26] https://w.atwiki.jp/wiki11_dol/pages/90.html | Surveying, effect and details
+ref [27] https://kamurai.fan.coocan.jp/syukkou.htm | provisioning and first departure
+test SeaCompass_should_show_close_coast_without_coordinates_when_no_survey_is_available
+test FleetManifest_should_report_follow_permission_when_the_admiral_is_in_reach
+test FleetManifest_should_name_the_port_nation_and_last_sea_when_a_member_is_offline
+test FleetManifest_should_return_ordered_private_rows_when_members_are_nearby
+test FleetManifest_should_hide_positions_when_outside_follow_range
+test FleetManifest_should_respect_surveying_when_reading_own_coordinates
+test VoyagePanel_should_quote_actual_consumption_when_skills_and_effects_apply
+test VoyagePanel_should_warn_and_show_current_troubles_when_stores_run_low
+test SeaCompass_should_show_only_basic_instruments_when_surveying_is_absent
+test SeaCompass_should_expand_the_map_when_surveying_rank_grows
+test SeaCompass_should_require_working_equipment_when_surveying_is_shelved
+open Which exact JP and Papaya HUD functions set compass, supplies panel, terrain extent and renewal cost? Ship and chart openers do not settle these.

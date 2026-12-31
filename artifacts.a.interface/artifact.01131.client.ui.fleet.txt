@@ -30,7 +30,7 @@ data 0562 Sketch = 858x508 | Fleet > [Nearby · Roster · Recruiting · Friends 
 data 0562 Sailing Era routes by native menu ID = 1 ReadFleet | 35 ReadFriends | 38 ReadChatRoom | 40 SetChatStatus | 60 FollowFleetLeader | 61 PursueCaptain | 63 InviteToFleet | 65 Tell using SendChannelMessage | 69 TowCaptain | 164 InviteReinforcement or JoinBattleSide
 data 0562 Contact / Tow requests = ReadCaptainTow() | CaptainTowView? · Passenger, Tug, Accepted
 data 0562 Contact / Tow captain = TowCaptain(requestId, partner, action) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
-data 0562 Contact / Fleet interaction = ReadFleetInteraction() | FleetInteractionView · Pursuing, Hauling, RouteMapPortId, Invitations
+data 0562 Contact / Fleet interaction = ReadFleetInteraction() | FleetInteractionView · Pursuing, Hauling, RouteMapPortId, Invitations, InviteTargets
 data 0562 Contact / Pursue captain = PursueCaptain(requestId, target) | SocialResult
 data 0562 Contact / Scout captain = ScoutCaptain(target) | ScoutingView? · Adventure, Trade, Battle, Crew, Durability
 data 0562 Contact / Attack captain = AttackCaptain(target, ambush) | EngageResult · Outcome, Battle
@@ -46,7 +46,7 @@ data 0562 Relief / Redeem letters (0350) = RedeemLetters(requestId, passage, ben
 data 0562 Relief / Anchor for rescue (0350) = AnchorForRescue(requestId, person) | SocialResult
 data 0562 Relief / Relieve ship (0350) = RelieveShip(requestId, encounter, remedy) | ReliefResult · Refusal, Letters, Distress
 data 0562 Roster / Set mentoring (0320) = SetMentoring(requestId, senior, junior, accept) | SocialResult
-data 0562 Roster / Roster (0320) = ReadFleet() | FleetRoster · Leader, Members, Invitations
+data 0562 Roster / Roster (0320) = ReadFleet() | FleetRoster · Leader, Members, Invitations, Rows, Applicants, Recruiting, CanReady, CanFollow (01330–01333)
 data 0562 Roster / Invite to fleet (0320) = InviteToFleet(requestId, captainId) | SocialResult
 data 0562 Roster / Accept fleet (0320) = AcceptFleet(requestId, invitationId) | SocialResult
 data 0562 Roster / Assign admiral (0320) = AssignAdmiral(requestId, member) | SocialResult
@@ -90,7 +90,7 @@ data 0562 Push = NoticeReceived | captain · channel · PlayerNotice · Code, Na
 data 0562 Row = FleetInvite · Id, Inviter, ExpiresAtUtc
 data 0562 Row = FleetInvitationView · BattleId, Initiating
 data 0562 Row = FriendInvite · Id, Sender, Recipient
-data 0562 Gap = FleetRoster has IDs without member ships, roles beyond leader or a general invitation-retract call. No full chat history or guaranteed transport grace countdown on CaptainTowView.
+data 0562 Gap = No roles beyond leader or general invitation-retract call. No full chat history or guaranteed transport grace countdown on CaptainTowView.
 data 0562 Player robot = With two captains invite > accept > send tell > block > inspect room > apply and withdraw > offer tow > accept > steer passenger > verify release > inspect side before joining.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00456.cs | JP Function00456BB0 title 5904
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | Papaya Function00457080 title 5904

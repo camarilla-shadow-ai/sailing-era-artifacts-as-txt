@@ -1,0 +1,27 @@
+title Fleet and navigation models
+status processing
+depends server.fleet.instruments, server.fleet.directory, server.fleet.squadron, client.ui.fleet
+identity 01333 client.voyage.instruments
+rule Display the server compass coast, heading and wind on the lower right. A spoiled heading suppresses the orientation arrow on the large chart too.
+rule In Nearby show the same fleet group as on the chart and offer invitations for server-approved contacts only. Disable follow on a server refusal even with a visible admiral.
+rule Bind the private roster, local join, consent, search, invite and follow actions to server replies. Group public chart contacts by fleet.
+rule Replace the voyage bar and compass together on a current reply or push. Hide on docking or disconnect. Ignore stale results. Keep the map on magnetic trouble and hide the bearing.
+rule Refresh heading, speed, sail and wind from new authoritative movement and snapshots without using raw helm data for survey coordinates. A fresh stream invalidates old replies.
+rule Display server port and nation names on the private roster.
+rule Keep confirmation tied to identity, membership and authority as ships move. A refusal leaves membership unchanged.
+data Movement update coverage = VoyageInstruments_should_follow_authoritative_speed_and_heading_between_panel_updates
+test VoyageInstruments_should_show_the_compass_coast_when_sailing_without_surveying
+test VoyageInstruments_should_hide_the_chart_arrow_when_the_compass_is_spoiled
+test FleetControls_should_offer_invite_when_a_sea_contact_is_eligible
+test FleetControls_should_disable_follow_when_the_visible_leader_is_ineligible
+test FleetControls_should_show_named_port_and_nation_when_the_server_supplies_them
+test FleetControls_should_show_rows_and_send_invite_when_search_allows_it
+test VoyageInstruments_should_reject_stale_answers_when_pushed_or_disconnected
+test VoyageInstruments_should_keep_map_and_hide_bearing_when_spoiled
+test FleetControls_should_match_hub_when_sending_new_commands
+test FleetControls_should_mark_groups_on_chart_when_contacts_change_fleet
+test FleetControls_should_ask_for_passage_when_the_admiral_is_docked
+test VoyageInstruments_should_render_only_authorized_maps_and_coordinates_when_under_way
+test VoyageInstruments_should_restore_heading_when_a_fresh_snapshot_ends_magnetic_trouble
+test FleetControls_should_preserve_the_confirmation_when_only_the_admiral_moves
+test FleetControls_should_report_refusal_when_a_join_request_is_denied

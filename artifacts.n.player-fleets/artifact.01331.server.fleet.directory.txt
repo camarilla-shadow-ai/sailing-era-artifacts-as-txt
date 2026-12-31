@@ -1,0 +1,32 @@
+title Captain search and local fleet requests
+status processing
+depends server.fleet.membership
+identity 01331 server.fleet.directory
+fact Both clients open 7302 with 49 for companies and use 6308 with 67 on a separate social path. [1] [2] [3] [4]
+fact The client separates Recruit, Invite, Fleet Recruitment Posting Board, Join Fleet and Cancel Fleet Entry Request. The association posting board permits distant applications. [5] [6]
+fact JP and Papaya both stop partial match search at 100. Company search 7302 uses 30081 at 624 by 310 in both. [7] [8] [9] [10]
+fact The Papaya fleet guide describes local search, awaiting invitations, inviting as admiral and accepting from a notification. The older language restriction there was removed in a JP update. [11] [12]
+rule ReadFleetInteraction returns invite targets for captains in sea contact using the same membership, distance, presence and capacity checks as search.
+rule Sailing Era choice (D106): Free captains and admirals can advertise local recruitment for their session without association membership. Search reports recruiting for an open local session or a posted listing with room. Keep the existing world search and restrict the actions to eligible targets.
+rule Allow a free captain to start a fleet and only the current admiral to invite to an existing one. Check again at acceptance, including after a handover.
+rule Filter before the hundred result limit by online state, fleet membership and recruiting as well as existing criteria. Show authoritative invite and request availability.
+rule Sailing Era choice (D106): Allow invitations across the same docked port and within configured contact range in the same sea. Preserve local scene limits elsewhere and association-only remote recruitment. Let any online free captain request an unlisted local admiral. Recheck proximity, capacity, authority and session on approval.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | Function00457B60 title 7302
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | Function00458030 title 7302
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0090/Page0090B.cs | Function0090BEA0 title 6308
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part12/0090/Page00905.cs | Function00905160 title 6308
+ref [5] artifacts.a.interface/artifact.00820.client.ui.game-menus.menu-catalog.txt | commands 9, 63, 388, 456, 457
+ref [6] artifacts.n.player-fleets/artifact.00117.server.fleet.membership.txt | association recruitment and Party System
+ref [7] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006D/Page006DF.cs | JP Function006DF260 Both
+ref [8] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006D/Page006DA.cs | Papaya Function006DAE90 Both
+ref [9] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006E/Page006ED.cs | JP Function006ED1B0 rectangle before setup 30081
+ref [10] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006E/Page006E9.cs | Papaya Function006E9420 rectangle before setup 30081
+ref [11] https://wiki.papayaplay.com/uwo/doku.php?id=fleets | Starting a fleet, Inviting a fleet member
+ref [12] https://www.gamecity.ne.jp/dol/news/update/body.htm | invitation and trade change for characters with no common language
+test CaptainDirectory_should_list_only_eligible_invite_targets_when_at_sea
+test LocalFleet_should_require_admiral_authority_when_inviting_after_a_handover
+test CaptainDirectory_should_filter_presence_membership_and_recruitment_when_searching
+test LocalFleet_should_recheck_port_when_accepting_a_distant_scene_invitation
+test LocalFleet_should_accept_requests_without_guild_when_admiral_is_local
+test LocalFleet_should_require_contact_when_inviting_at_sea
+open Which proximity checks did the original server apply to search results and requests outside the association board?

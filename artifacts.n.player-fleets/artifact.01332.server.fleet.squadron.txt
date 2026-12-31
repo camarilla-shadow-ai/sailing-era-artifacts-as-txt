@@ -1,0 +1,57 @@
+title Joint departure and support at sea
+status processing
+depends server.fleet.follow-course, server.fleet.shared-skill, server.voyage.departure, server.combat.fleet-interaction
+identity 01332 server.fleet.squadron
+fact Both editions pass 5812 and 225 on the departure path, 5902 and 11 on the party path. [1] [2] [3] [4]
+fact Both departure handlers select between prompts 22020 and 22019 before child 10065. Neither identifies a fleet permission. Both party windows use 30040 with a computed base plus 378. [25] [26] [27] [28]
+fact The Papaya fleet guide describes two to five players, team battle and a compass button to follow or stop following the admiral. [29]
+fact The JP port guide describes companions making a normal departure and following a ship on an automatic course without buying its navigation permit. It places Follow at the lower left of the radar at the bottom right. [30]
+fact The JP skill guide marks Eradication as fleet-wide for rats and algae, unlike the personal item. Wining and Dining affects the fleet and Rescue can aid a disabled ship outside combat. [31]
+fact The party guide describes manual follow, team combat and borrowing nearby trading and language skills. [5]
+fact A Japanese update combines fleet Caution ranks for NPC attack prevention with level and ship modifiers. [6]
+fact Nearby companions with the same clue can share a discovery without their own Search or Recognition. [7]
+fact The skill catalog distinguishes targeted help from lending rank. Eradication clears rats and algae. Repair uses timber for nearby hulls. Rescue helps disabled ships and overboard crew. Wining and Dining spends alcohol on vigor and fatigue. [8] [9] [10] [11]
+fact Fleet effects include specific speed and disaster bonuses and naval map wind, aiming, waves and heading information. Fleet Unity takes the highest penetration and reloading ranks. Negotiation Techniques explicitly excludes sharing. [12] [13] [14] [15] [16] [17] [18] [19]
+fact Caution improves in fleets. Specific aide and mentor bonuses apply to attacks, discovery, trade and sea battle rewards. These descriptions do not grant passive use of every skill. [20] [21] [22] [23] [24]
+rule Sailing Era choice (D106): One explicit ready signal per trip, connection, fleet, admiral and port. On successful admiral departure take only willing online members at the same port through their own departure checks. A refusal leaves that ship in port. Follow remains manual.
+rule Publish the common fleet identifier on chart contacts without private roster information.
+rule Sailing Era choice (D106): Use same sea and follow range to share active Caution for the existing reduced hidden ambush risk. Keep base training personal. No quest sharing under D117.
+rule Sailing Era choice (D106): Bring nearby connected fleet members into an ordinary sea fight on their captain's side subject to reinforcement checks, capacity, blocks and player protection. Keep practice opt-in.
+rule Sailing Era choice (D106): When a captain clears algae with Eradication 19 or exterminates rats with that skill, also clear rats and algae on active nearby fleet voyages in follow range. Keep untrained extermination personal. Do not lift magnetic trouble or restore lost goods.
+data Shared effects in Sailing Era = Nearby trading and languages at the counter (00406). Repair and Surgery for battle allies, Rescue for the caster in battle. Navigator aide checks for Windbreak, Breakwater and Detour. Caution and trained Eradication in this task. Discovery prerequisites, attack rewards and other skill or equipment bonuses remain separate.
+ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006F/Page006F0.cs | Function006F08F0 departure path 5812
+ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006E/Page006EC.cs | Function006ECBB0 departure path 5812
+ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00456.cs | Function00456EB0 party title
+ref [4] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | Function00457380 party title
+ref [5] artifacts.n.player-fleets/artifact.00117.server.fleet.membership.txt | Party System revision 99957
+ref [6] https://www.gamecity.ne.jp/dol/hangame/static/developer/han_updata1303.htm | NPC assault conditions, fleet Caution rank total 10
+ref [7] https://www.gamecity.ne.jp/dol/developer/room_0124_01.htm | shared discoveries
+ref [8] artifacts.c.skills/artifact.00694.shared.catalog.skills.eradication.txt | skill 19 | Name Eradication
+ref [9] artifacts.c.skills/artifact.00694.shared.catalog.skills.repair.txt | skill 120 | Name Repair
+ref [10] artifacts.c.skills/artifact.00694.shared.catalog.skills.rescue.txt | skill 18 | Name Rescue
+ref [11] artifacts.c.skills/artifact.00694.shared.catalog.skills.wining-and-dining.txt | skill 31 | Name Wining and Dining
+ref [12] artifacts.c.skills/artifact.00694.shared.catalog.skills.sailing-speed-up.txt | skill 3219 | Name Sailing Speed Up
+ref [13] artifacts.c.skills/artifact.00694.shared.catalog.skills.lower-risk-of-disasters.txt | skill 5003 | Name Lower Risk of Disasters
+ref [14] artifacts.c.skills/artifact.00694.shared.catalog.skills.naval-battle-map-wind.txt | skill 2841 | Name Naval Battle Map (Wind)
+ref [15] artifacts.c.skills/artifact.00694.shared.catalog.skills.naval-battle-map-aiming.txt | skill 2843 | Name Naval Battle Map (Aiming)
+ref [16] artifacts.c.skills/artifact.00694.shared.catalog.skills.naval-battle-map-waves.txt | skill 2840 | Name Naval Battle Map (Waves)
+ref [17] artifacts.c.skills/artifact.00694.shared.catalog.skills.naval-battle-map-ships.txt | skill 2842 | Name Naval Battle Map (Ships)
+ref [18] artifacts.c.skills/artifact.00694.shared.catalog.skills.fleet-unity.txt | skill 2149 | Name Fleet Unity
+ref [19] artifacts.c.skills/artifact.00694.shared.catalog.skills.negotiation-techniques.txt | skill 6400 | Name Negotiation Techniques
+ref [20] artifacts.c.skills/artifact.00694.shared.catalog.skills.caution.txt | skill 75 | Name Caution
+ref [21] artifacts.c.skills/artifact.00694.shared.catalog.skills.reduce-incidence-of-attacks.txt | skill 3202 | Name Reduce Incidence of Attacks
+ref [22] artifacts.c.skills/artifact.00694.shared.catalog.skills.adv-mentors-teachings-1.txt | skill 3330 | Name Adv. Mentor's Teachings 1
+ref [23] artifacts.c.skills/artifact.00694.shared.catalog.skills.mer-mentors-teachings-1.txt | skill 3368 | Name Mer. Mentor's Teachings 1
+ref [24] artifacts.c.skills/artifact.00694.shared.catalog.skills.mrt-mentors-teachings-1.txt | skill 3416 | Name Mrt. Mentor's Teachings 1
+ref [25] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006F/Page006F0.cs | JP Function006F0A50 paired control path
+ref [26] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006E/Page006EC.cs | Papaya Function006ECD10 paired control path
+ref [27] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part08/0077/Page00770.cs | JP Function007709B0 rectangle before setup 30040
+ref [28] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part08/0076/Page0076C.cs | Papaya Function0076C580 rectangle before setup 30040
+ref [29] https://wiki.papayaplay.com/uwo/doku.php?id=fleets | Fleet and follow
+ref [30] https://wikiwiki.jp/gvo/Port | delegated navigation and fleet departure
+ref [31] https://kamurai.fan.coocan.jp/skill/skill-bouken.htm | Wining and Dining, Eradication, Rescue
+test FleetDeparture_should_require_current_consent_when_admiral_sails
+test FleetSupport_should_lend_active_caution_only_when_in_range
+test FleetSupport_should_join_nearby_members_when_fighting_at_sea
+test FleetSupport_should_clear_only_nearby_rats_and_algae_when_a_member_uses_eradication
+open Which departure confirmation and combat join radius did the original server enforce? The party and port paths do not identify the consent flag.
