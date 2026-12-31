@@ -20,6 +20,7 @@ rule Sailing Era choice (D106) 0553 Keep street 21–22 and frontage 41–42 cle
 rule Sailing Era choice (D106) 0553 Show Cycle, NextCycle, Population, Capacity, Gauges, Plots, Waiting, Missing and Affordable. Confirm founding at the selected site and require two distinct abandonment confirmations. Keep Materials, Goods and NextGoods separate. Claims and active services drive daily counters, Justine, arsenal, wares, donations, recruits and workshops.
 rule Sailing Era choice (D106) 0553 Group registrations by place but keep colony identity. Distinguish a member's controls from a visitor's. Reload on ColonyChanged. Close controls if Details disappears or access is revoked. Use the existing trade, travel, crew and recipe pages at verified local counters.
 rule Sailing Era choice (D106) 0553 The full grid uses a 16 pixel pitch at native zoom with a one pixel separator. Pan to both build strips in a clipped view. Cells 1–20 and 23–42 in rows 1–40 are the buildable bands. Respect the returned footprint restrictions inside them.
+rule Sailing Era choice (D106) 0553 Pan between the two build strips and between rows 1–20 and 21–40. At half pitch show the full 42 by 42 grid. Use column and row entry for keyboard placement.
 rule Sailing Era choice (D106) 0553 A ticket opens through UseItem on the selected stack. Stay on the board until the server confirms travel. A local visit uses the selected colony instance even where place names coincide.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
@@ -86,5 +87,12 @@ ref [18] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part09/0
 ref [19] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part09/007D/Page007D1.cs | Papaya Function007D1F40 rectangle before setup 30260
 test ColonyPanel_should_block_the_street_when_previewing_a_plot
 test ColonyPanel_should_close_editing_when_access_is_revoked
+test ColonyPanel_should_use_the_registered_port_when_the_company_is_absent_from_the_atlas
+test ColonyPanel_should_keep_remote_workshops_closed_when_colonies_share_a_landing
+test ColonyPanel_should_close_counters_when_a_push_revokes_guest_access
+test ColonyPanel_should_keep_the_verified_port_when_the_register_no_longer_lists_it
+test ColonyPanel_should_keep_the_group_local_when_the_revision_changes
+test ColonyPanel_should_ask_twice_when_abandoning_a_colony
+test ColonyPanel_should_reach_both_strips_when_panning_and_zooming
 test ColonyPanel_should_send_one_group_when_two_plots_swap
 open 0553 Which native brush operations permit multi-plot edits and what does each rejected placement highlight? Use the D106 layout and bindings where unverified.
