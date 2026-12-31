@@ -28,12 +28,12 @@ data 0569 Accept song = AcceptSong(request, leader, instrument, relaxed) | strin
 data 0569 Leave ensemble = LeaveEnsemble(request) | string?
 data 0569 Tip musician = TipMusician(request, performance, musician, ducats) | string?
 data 0569 Share display = ShareDisplay(request, inventory) | string?
-data 0569 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0569 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects, Definitions
 data 0569 Push = SongInvited | leader · song
 data 0569 Push = PerformanceChanged | PerformanceView · Id, Captain, Scene, Song, Family, Start, Seconds, Chart, Score, Grade
 data 0569 Push = DisplayChanged | DisplayView · Captain, Scene, Code, Kind, Paused
 data 0569 Row = SongView · Code, Title, Rank, Seconds, Port, Price, Kind, Families, Learned
-data 0569 Gap = The rhythm chart and ensemble are original D115 behavior. SongView gives Families but InventoryStackView does not identify instrument family. No invite list for reconnect.
+data 0569 Server fields = Match InventoryStackView.InstrumentFamily against SongView.Families. Reconnect does not restore a pending invitation list.
 data 0569 Player robot = Learn > invite second captain > accept with instrument > play relaxed > finish > inspect score and buff > depart > verify buff persists while Start is unavailable.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part01/0046/Page00468.cs | JP Function00468D20 title 34000
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part01/0046/Page00469.cs | Papaya Function004692C0 title 34000

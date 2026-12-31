@@ -168,7 +168,8 @@ data 0360 Push = SeaEntered | SeaSnapshot · Revision, ServerTime, SeaCode, SeaN
 data 0360 Push = SeaMoved | SeaMovement · SeaCode, Revision, ServerTime, Weather, Fleets, Players, Order
 data 0360 Row = ShipMove · Id, Position, SailSetting, Speed, CompassReliable, Wrecked, Escorts, IceStatus, Motion
 data 0360 Row = WeatherView · WindFromRadians, WindStrength, MaximumSpeedUpPercent, Security, Sky
-data 0360 Gap = No full chart geometry, port approach list or arbitrary region query on IGameHub. Use reviewed chart data and live positions separately. WeatherView.Security applies to the current sea.
+data 0360 Selected port (0420) = ReadPortApproach(portCode) | PortResult · DistanceChartUnits, RadiusChartUnits, Refusal
+data 0360 Server fields = Check a selected port through ReadPortApproach from 0420. Use the local chart and current sea weather. No remote region scan.
 data 0360 Player robot = Open M > zoom into a reviewed port > inspect a sea-only place > verify travel disabled > select a dispatch leg > hail once > inspect restored vigor > refresh.
 ref [1] artifacts.f.seas/artifact.00040.shared.catalog.sea-areas.ocean.english-client.txt | Ocean (US client / ocean) / English block 4, ocean, all rows, native key at array offset 0, 130 records, native IDs 1 to 130
 ref [2] artifacts.f.navigation/artifact.00301.shared.catalog.sea-chart.txt | Ocean group (US client / ocean_group) / English block 4, ocean_group, all rows, native key at array offset 0, 26 records, native IDs 1 to 26

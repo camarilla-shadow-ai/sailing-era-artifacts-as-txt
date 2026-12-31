@@ -14,23 +14,24 @@ fact The 6817 path prepares resource 30005 with a 685 by 400 rectangle in both c
 rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
 rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
 rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
-rule Sailing Era choice (D106) 0552 Keep seller and counter in the title to explain D6. Match ListingId and ItemId within one seller. A sale also needs a verified carried inventoryItemId. Show BuybackDucats as an estimate and echo UnitDucats in ShopCommand. Disable empty finite stock for buys and protected stock for sales. Do not infer stock from absence of a listing.
+rule Sailing Era choice (D106) 0552 Keep seller and counter in the title to explain D6. Match ListingId and ItemId within one seller. A sale also needs a verified carried inventoryItemId. Show the selected stack’s BuybackDucats and echo UnitDucats in ShopCommand. Disable empty finite stock for buys and protected stock for sales. Do not infer stock from absence of a listing.
 rule Sailing Era choice (D106) 0552 Show one-item review and 0559 fitting preview side by side. Keep stale rows disabled until refreshed. Distinguish ChargedDucats and PaidDucats. Never route cannons through the item shopkeeper.
-rule Sailing Era choice (D106) 0552 Use the ID returned by our own accepted purchase for a matching stack only while it is still verifiable. Display the listing buyback as indicative. The sale may change it for condition. PaidDucats is final.
+rule Sailing Era choice (D106) 0552 Select InventoryItemId only from ShopOfferView.Stacks. Use the price for that stack, including its condition and origin. PaidDucats is final.
 rule Sailing Era choice (D106) 0552 Use Seller Ship for ship parts and ItemShopkeeper for personal goods. Keep the same Seller, ListingId, ItemId and UnitDucats through the review.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 0552 Sketch = 780x486 | Shopkeeper or ship supplier [Buy / Sell] [purse] / [item · unit · stock · condition | selected stack · buyback · fit] / [Buy one · Sell one · Buy and fit]
 data 0552 Sailing Era routes by native menu ID = 85 sails, 86 cannons, 87 armour, 88 special, 89 figurehead and 90 crest open the ship seller. Without verified categories show a single ship list. 91 SellShopItem there. 95 BuyShopItem and 98 SellShopItem at the item counter.
-data 0552 Seller list (0540) = ReadItemShop(seller) | ShopOfferView[] · ListingId, ItemId, Name, UnitDucats, BuybackDucats, RemainingUnits
+data 0552 Seller list (0540) = ReadItemShop(seller) | ShopOfferView[] · ListingId, ItemId, Name, UnitDucats, BuybackDucats, RemainingUnits, Category, IconKey, Equipment, CarriedQuantity, Stacks
 data 0552 Buy one (0540) = BuyShopItem(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}) | ShopResult · Refusal, InventoryItemId, ChargedDucats, PaidDucats
 data 0552 Sell one (0540) = SellShopItem(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}, inventoryItemId) | ShopResult
-data 0552 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
-data 0552 Captain / refresh (0330) = ReadCharacter() | CharacterView · Ducats, DockedPort
+data 0552 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects, Definitions
+data 0552 Captain / refresh (0330) = ReadCharacter() | CharacterView · Ducats, DockedPort, CourtRank, BountyDucats, Honor, Permits, EpithetExpiresAtUtc
 data 0552 Preview buy and equip (0559) = PreviewBuyAndEquip(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}, FittingPositionView{Slot, Direction, MountNumber, DecorationPosition}) | FitPreview · Refusal, Replaced, Price
 data 0552 Buy and equip (0559) = BuyAndEquip(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}, FittingPositionView{Slot, Direction, MountNumber, DecorationPosition}) | ShopResult
-data 0552 Row = InventoryStackView · Id, Code, Name, Kind, Description, Quantity, Durability, MaximumDurability, RemainingCharges, ExpiresAtUtc, IsLocked, RecordedEffects, EquipmentIconId, Equipment, HasUseEffect, CanUseInMelee
-data 0552 Gap = ShopOfferView lacks category, comparison stats and a carried stack ID. InventoryStackView lacks definition ID. No bulk quantity or final per-stack sale quote.
+data 0552 Row = InventoryStackView · Id, Code, Name, Kind, Description, Quantity, Durability, MaximumDurability, RemainingCharges, ExpiresAtUtc, IsLocked, RecordedEffects, EquipmentIconId, Equipment, HasUseEffect, CanUseInMelee, InstrumentFamily, Contents
+data 0552 Row = SaleStackView · InventoryItemId, Quantity, BuybackDucats
+data 0552 Server fields = ShopOfferView has Category, IconKey, Equipment, CarriedQuantity and Stacks. Select a Stacks.InventoryItemId with its Quantity and BuybackDucats. Settle one unit and refresh.
 data 0552 Player robot = Open ship counter > choose cannon > preview mount > cancel > buy > inspect receipt > attempt sale at wrong counter > sell at correct one.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00451.cs | JP Function00451FB0 opener 6901
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function00452360 opener 6901

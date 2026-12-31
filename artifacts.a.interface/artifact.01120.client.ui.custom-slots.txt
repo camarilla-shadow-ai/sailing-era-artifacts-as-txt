@@ -19,16 +19,16 @@ data Drawing = Logical pixels at default scale. Read left to right, then down. B
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 0551 Sketch = 576x220 | System > Custom slots F10 or Ctrl+Z [1–6 / 7–12] / [selected key · item or skill · current state] / [Assign · Clear · Close]
 data 0551 Sailing Era routes by native menu ID = 42 local settings | 43 local slots with skill and inventory pickers. No hub persistence.
-data 0551 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
-data 0551 Captain / refresh (0330) = ReadCharacter() | CharacterView · Skills, Effects, Vigor
+data 0551 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects, Definitions
+data 0551 Captain / refresh (0330) = ReadCharacter() | CharacterView · Skills, Effects, Vigor, CourtRank, BountyDucats, Honor, Permits, EpithetExpiresAtUtc
 data 0551 Use learned skill (0330) = UseSkill(UseSkillCommand{RequestId, SkillCode}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
 data 0551 Use item (live) = UseItem(UseItemCommand{RequestId, InventoryItemId}) | ItemUseResult · Refusal, Vigor, Ready
 data 0551 Use battle item (live) = UseBattleItem(BattleItemCommand{BattleId, RequestId, Code}) | BattleItemUsed • result
 data 0551 Grid start / active cancel (live) = SetBattleSkill(BattleSkillCommand{BattleId, Code, Enabled, AideContractId}) | BattleMoved • Captain.Skills
-data 0551 Row = SkillView · Code, Name, Career, RealRank, ShownRank, IsFavoured, NotePlace, ProficiencyBonusPercent, StoredRealRank, RankCap, JobCap, Proficiency, RequiredProficiency, IsExpert, ExpertBonusRanks, IsRefined, RefinementBonusRanks, RefinementEffectActive, Contributions
-data 0551 Row = InventoryStackView · Id, Code, Name, Kind, Description, Quantity, Durability, MaximumDurability, RemainingCharges, ExpiresAtUtc, IsLocked, RecordedEffects, EquipmentIconId, Equipment, HasUseEffect, CanUseInMelee
-data 0551 Row = BattleSkillView · Code, Name, Rank, Cost, RemainingSeconds, CanChange
-data 0551 Gap = No custom-slot save or load hub method. ReadCustomMove describes techniques only. Keep bindings local, with no cross-device claim.
+data 0551 Row = SkillView · Code, Name, Career, RealRank, ShownRank, IsFavoured, NotePlace, ProficiencyBonusPercent, StoredRealRank, RankCap, JobCap, Proficiency, RequiredProficiency, IsExpert, ExpertBonusRanks, IsRefined, RefinementBonusRanks, RefinementEffectActive, Contributions, HasUseAction, UseRefusal
+data 0551 Row = InventoryStackView · Id, Code, Name, Kind, Description, Quantity, Durability, MaximumDurability, RemainingCharges, ExpiresAtUtc, IsLocked, RecordedEffects, EquipmentIconId, Equipment, HasUseEffect, CanUseInMelee, InstrumentFamily, Contents
+data 0551 Row = BattleSkillView · Code, Name, Rank, Cost, RemainingSeconds, CanChange, Refusal
+data 0551 Server fields = Keep bindings local. Use SkillView.HasUseAction and UseRefusal for UseSkill. Combat actions use the private Captain controls.
 data 0551 Player robot = Bind an item > reopen > hit F1 once > inspect one use > remove the item > F1 shows missing > close > F1 restores the underlying context.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0046/Page00460.cs | JP Function00460840 title 6402
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0046/Page00460.cs | Papaya Function00460AF0 title 6402

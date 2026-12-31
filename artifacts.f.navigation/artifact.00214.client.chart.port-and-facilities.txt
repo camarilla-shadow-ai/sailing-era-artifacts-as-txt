@@ -53,7 +53,7 @@ data 0370 Tavern / Tavern condition = ReadTavernCondition() | TavernCondition? �
 data 0370 Tavern / Order course = OrderCourse(requestId, TavernCourse{Drink, Appetizer, First, Second, Dessert, Quote}) | TavernMealResult · Refusal, PaidDucats, VigorRestored, Vigor, SecondsLeft, RequiredValue, MissingDucats
 data 0370 Tavern / Treat sailors = TreatSailors(requestId, drink, quote) | TavernCrewResult · Refusal, PaidDucats, Fatigue, Loyalty
 data 0370 Tavern / Corsair advice = ReadCorsairAdvice() | string?
-data 0370 Tavern / Ask corsair advice = AskCorsairAdvice(requestId, kind) | PortResult · Refusal
+data 0370 Tavern / Ask corsair advice = AskCorsairAdvice(requestId, kind) | PortResult · Refusal, DistanceChartUnits, RadiusChartUnits
 data 0370 Tavern / Visit tavern host = VisitTavernHost(requestId, action, target, drink, quote) | HostView · Refusal, Name, Rapport, Vigor, Gift
 data 0370 Tavern / Tavern standing = ReadTavernStanding() | TavernStandingView? · Nation, Hostility
 data 0370 Tavern / Tavern menu = ReadTavernMenu() | TavernServingView[] · Code, Name, ServingType, PriceDucats, VigorRestored, QualifiesForPairBonus
@@ -92,7 +92,7 @@ data 0370 Research / Sea survey = ReadSeaSurvey() | SeaSurveyView
 data 0370 Research / Observe sea survey = ObserveSeaSurvey(requestId) | SeaSurveyView
 data 0370 Research / Report discovery = ReportDiscovery(requestId, discoveryId) | DiscoveryResult · Refusal, Reputation
 data 0370 Wrecks / Find shipwrecks = FindShipwrecks(name) | ShipwreckView[] · NativeId, Name, Difficulty, SeaArea, Destination, East, South, Skill, Loot
-data 0370 Wrecks / Wreck maps = ReadWreckMaps() | WreckMapView[] · MapId, NativeId, Fragments, Required, Sea, East, South, RaisedPercent, WreckId, Status, Fortune
+data 0370 Wrecks / Wreck maps = ReadWreckMaps() | WreckMapView[] · MapId, NativeId, Fragments, Required, Sea, East, South, RaisedPercent, WreckId, Status, Fortune, FortuneFeeDucats, RequiredRaises, RaisedCount
 data 0370 Wrecks / Ask wreck fortune = AskWreckFortune(requestId, mapId) | WreckFortuneView · Refusal, Fee, Seas, Bonus, RequiredValue, MissingDucats
 data 0370 Wrecks / Raise wreck = RaiseWreck(RaiseWreckCommand{RequestId, MapId, ToolId}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
 data 0370 Wrecks / Drop tow = DropTow(DropTowCommand{RequestId}) | PossessionResult
@@ -104,7 +104,7 @@ data 0370 Push = TownMoved | TownPosition
 data 0370 Push = DuelChanged | DuelView
 data 0370 Row = WreckLootView · Category, NativeId, Name, RecordedLabels
 data 0370 Discoveries (0330) = ReadDiscoveries() | DiscoveryView[] · DiscoveryId, Name, FirstExperience, CardExperience, CardInventoryItemId, Reported, Recipient, ReportReputation
-data 0370 Gap = ReadTownRoster supplies NPC markers. CommandWindow has no door coordinates or complete map. WreckFortuneView comes from the action or saved reading, no standalone pre-purchase fortune quote.
+data 0370 Server fields = ReadTownRoster supplies NPC markers. Use local geometry. ReadWreckMaps gives FortuneFeeDucats, RequiredRaises and RaisedCount. Only AskWreckFortune confirms current access and reveals the reading.
 data 0370 Player robot = Zoom Seville > hit Market > return > refuse town entry > retry > enter a door > verify service list > inspect tavern expiry > order > inspect vigor > open partial wreck > assemble > board > try a guarded chest.
 ref [1] artifacts.b.npcs/artifact.00017.shared.research.world-npc-catalog.txt | Markers (Research / markers) / city_id=1 marker_id=10, map_x and map_y, block_offset=12
 ref [2] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045C.cs | JP Function0045CA30 title 6205

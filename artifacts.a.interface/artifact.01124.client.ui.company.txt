@@ -26,7 +26,7 @@ rule Sailing Era choice (D106) While awaiting a result disable repeat submission
 rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
 rule Sailing Era choice (D106) 0555 Filter companies by minimum rank and recruiting. Select by Id. Inspect a captain by exact ID using only public name, levels, nation, title, Epithet, visible gear, ships, aides, album count and company. Keep private balances off public cards.
 rule Sailing Era choice (D106) 0555 Keep selected member beside permissions and History to make the target unambiguous. Publish recruitment, Reject or Retract applications, Grant or Revoke withdrawal, Promote, Demote, Lead and Remove via ManageCompany. Confirm irreversible actions. Application and approval use 0350.
-rule Sailing Era choice (D106) 0555 House opens only returned Services, meals and gift. Goods lists unit price, category, wear and charges. Page at 30 by offset. Keep three listing slots and 999 units distinct from free capacity. Show the D112 commission at review. Use QuoteConsignment before purchase.
+rule Sailing Era choice (D106) 0555 House opens only returned Services, meals and gift. Goods lists unit price, category, wear and charges. Page at 30 by offset. Read limits from CompanyStatus.Seller. Show UsedSlots, Slots and Units separately. Show the D112 commission at review. Use QuoteConsignment before purchase.
 rule Sailing Era choice (D106) 0555 House Services opens 0450 for bank and vault. Offer recipe sources 1800409 or 1800286 through 1800288 only when returned. Pass the exact station and recipe source through 0568. Show the D112 five percent sale fee and the server quote separately.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
@@ -38,7 +38,7 @@ data 0555 Search / Find captains = FindCaptains(name, nation, minimumLevel, port
 data 0555 Search / Inspect captain = InspectCaptain(target) | PublicProfile? · Captain, Nation, Title, Company, Equipment, Ships, Aides, Albums, Epithet
 data 0555 Members / Administration = ReadCompanyPanel() | CompanyPanel? · Company, Members, Applicants, History
 data 0555 Members / Selected member action = ManageCompany(requestId, CompanyChange{Action, Target, Comment, MinimumLevel, Closed}) | SocialResult
-data 0555 Members / Company (0350) = ReadCompany() | CompanyStatus · Company, Role, Applications, AdmissionNotices
+data 0555 Members / Company (0350) = ReadCompany() | CompanyStatus · Company, Role, Applications, AdmissionNotices, FoundingDucats, Seller
 data 0555 Members / Apply to company (0350) = ApplyToCompany(requestId, name) | SocialResult
 data 0555 Members / Approve application (0350) = ApproveApplication(requestId, applicationId) | SocialResult
 data 0555 House / Enter company house = EnterCompanyHouse(requestId) | HouseVisit · Refusal, Services
@@ -55,14 +55,14 @@ data 0555 Consignment / Cancel consignment (0350) = CancelConsignment(requestId,
 data 0555 Push = NoticeReceived | captain · channel · PlayerNotice · Code, Name, Value, Sides, East, South, Hour, Minute
 data 0555 Row = MemberView · Captain, Role, Withdraw, Points
 data 0555 Row = ApplicantView · Id, Captain
-data 0555 Balances (0450) = ReadBank() | BankView? · Ducats, BankDepositDucats
+data 0555 Balances (0450) = ReadBank() | BankView? · Ducats, BankDepositDucats, VaultSlots, Vault, Cheques, Issue, Policy, Claims
 data 0555 Select stored service and item (0450) = ReadVaultFee(inventoryItemId) | long?
 data 0555 Deposit in vault (0450) = DepositInVault(DepositInVaultCommand{RequestId, InventoryItemId, QuotedFeeDucats}) | PossessionResult
 data 0555 Return from vault (0450) = ReturnFromVault(VaultCommand{RequestId, InventoryItemId}) | PossessionResult
 data 0555 Recipe list (0568) = ReadRecipes(RecipeQuery{Code, Source, Skill, Search, Research, Offset, StationSessionId, ProductCode}) | RecipeView[] · Code, Name, RecipeId, Version, CostDucats, Skills, Ingredients, Products, Sources, Reasons, Conflicts, Gates, Editions, IsDesigned, Design, DesignTemplate, VigorPerCraft, Chances
 data 0555 Produce (0568) = ExecuteRecipe(ExecuteRecipeCommand{RequestId, RecipeId, Version, RecipeSourceId, BatchSize, BookInventoryItemId, StationSessionId, FromMyRecipe, ExperimentCellId, GuaranteedGreatSuccessInventoryItemId, TargetInventoryItemId}) | ProductionResult · Refusal, ReceiptId, CostDucats, Vigor, Crafts
 data 0555 Found company (0350) = FoundCompany(requestId, name) | SocialResult
-data 0555 Gap = PublicProfile has no private state by design. CompanyPanel lacks explicit available management actions per member and ConsignmentOffer lacks seller slot usage or price bounds.
+data 0555 Server fields = ReadCompany returns Seller with UsedSlots, Slots, Units, MinimumPrice, GoodsLimit, ConsumableLimit and EquipmentLimit. Private management decisions remain with the server.
 data 0555 Player robot = Search > inspect another captain > confirm private fields absent > apply > approve as leader > grant then revoke withdrawal > inspect log > list a worn item > reopen house menu.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | JP Function00457C00 opener 7301
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | Papaya Function004580D0 opener 7301

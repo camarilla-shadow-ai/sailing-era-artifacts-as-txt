@@ -14,7 +14,7 @@ fact The 6010 path prepares resource 30173 with a 648 by 394 rectangle in JP and
 rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
 rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
 rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
-rule Sailing Era choice (D106) 0440 Show functional and cosmetic columns together so swapping appearance never implies a power change. Resolve Slots by FunctionalInventoryItemId and OverlayInventoryItemId against Stacks.Id. Display Equipment.Stats, SkillBoosts, court rank, disguise and skill limits apart from use effects.
+rule Sailing Era choice (D106) 0440 Show functional and cosmetic columns together so swapping appearance never implies a power change. Display Slots.FunctionalName and OverlayName beside their inventory IDs. Display Equipment.Stats, SkillBoosts, court rank, disguise and skill limits apart from use effects.
 rule Sailing Era choice (D106) 0440 Disable an empty removal or incompatible slot. Preserve current appearance on failure. Reload ReadCharacter and ReadInventory after success. Show SessionMember.Outfit changes on remote actors. EquipmentIconId zero has no art. Rotation and offline preview are local.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
@@ -24,16 +24,16 @@ data 0440 Equip = Equip(EquipCommand{RequestId, InventoryItemId}) | PossessionRe
 data 0440 Unequip = Unequip(UnequipCommand{RequestId, InventoryItemId}) | PossessionResult
 data 0440 Set overlay = SetOverlay(SetOverlayCommand{RequestId, InventoryItemId}) | PossessionResult
 data 0440 Remove overlay = RemoveOverlay(RemoveOverlayCommand{RequestId, InventoryItemId}) | PossessionResult
-data 0440 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
-data 0440 Captain / refresh (0330) = ReadCharacter() | CharacterView · Stats, Slots, Skills, SkillCatalogLinks
+data 0440 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects, Definitions
+data 0440 Captain / refresh (0330) = ReadCharacter() | CharacterView · Stats, Slots, Skills, SkillCatalogLinks, CourtRank, BountyDucats, Honor, Permits, EpithetExpiresAtUtc
 data 0440 Push = SessionChanged | SessionSnapshot · SessionId, RecipientPlayerId, Players, Order
-data 0440 Row = LoadoutSlotView · Slot, FunctionalInventoryItemId, OverlayInventoryItemId, VisibleModelCode, Stats
+data 0440 Row = LoadoutSlotView · Slot, FunctionalInventoryItemId, OverlayInventoryItemId, VisibleModelCode, Stats, FunctionalName, OverlayName
 data 0440 Row = EquipmentInspectionView · Slot, Stats, SkillBoosts, RequiredCourtRank, RequiredDisguise, RequiredSkillId, MinimumSkillRank
 data 0440 Row = SkillBoostView · SkillId, Ranks
 data 0440 Row = OutfitPieceView · Slot, VisibleModelCode, Stats
-data 0440 Row = InventoryStackView · Id, Code, Name, Kind, Description, Quantity, Durability, MaximumDurability, RemainingCharges, ExpiresAtUtc, IsLocked, RecordedEffects, EquipmentIconId, Equipment, HasUseEffect, CanUseInMelee
+data 0440 Row = InventoryStackView · Id, Code, Name, Kind, Description, Quantity, Durability, MaximumDurability, RemainingCharges, ExpiresAtUtc, IsLocked, RecordedEffects, EquipmentIconId, Equipment, HasUseEffect, CanUseInMelee, InstrumentFamily, Contents
 data 0440 Court visit (0540) = ReadCourt() | CourtView? · CurrentRank, Refusal
-data 0440 Gap = CharacterView has no court rank. ReadCourt can provide CurrentRank during a court visit. Slots alone lack an equipped item name.
+data 0440 Server fields = ReadCharacter returns CourtRank and Slots with FunctionalName and OverlayName. Inventory contains carried items only.
 data 0440 Player robot = Press I > rotate > wear a weapon > overlay > compare unchanged functional attack > refuse another change > clear overlay > verify the second client sees the saved outfit.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | JP Function0045D200 title 6004
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page0045D.cs | Papaya Function0045D650 title 6004

@@ -1,0 +1,21 @@
+title Dock quotes and vessel directory
+status done
+depends none
+identity 01151 server.views.harbour
+rule Sailing Era choice (D106) The recruit pool has no local cap. Show remaining berths and affordable headcount separately. Quote supplies and recruits together against current offers, capacity and purse. Each command still settles one line.
+rule Reject a combined draft over capacity even when each line fits.
+rule Read the captain's docks, hulls, fleet slots, names, sizes, refit and extension terms together. Keep stored hulls out of fleet IDs.
+rule Show distance in chart units and the arrival refusal for the selected port without docking.
+rule Quote next daily wages and construction contribution from ship day rules without spending.
+rule Keep local offers visible without a ship. Refuse the draft and show no available hires.
+rule Report active battle or wreck in the approach check before offering arrival. Keep the measured approach distance.
+rule Keep approach distance when combat is active in the arena even before the sailing state updates.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7236/7236 | timeout 2400 ./command.e.tests.endtoend.run.sh --no-terminal --no-build passed 197/197
+test Approach_should_keep_distance_when_the_arena_already_has_the_captain
+test Approach_should_keep_distance_and_refuse_when_in_battle
+test Dock_should_retain_the_port_offers_when_the_captain_has_no_ship
+test Dock_should_price_the_whole_draft_without_writes_when_hiring_and_loading
+test Dock_should_refuse_the_combined_load_when_separate_lines_fit
+test Yard_should_list_stored_hulls_and_free_slots_with_flat_reads_when_ships_share_a_type
+test Approach_should_match_arrival_refusal_when_out_of_range
+test Ship_should_report_next_wages_when_construction_pays_part

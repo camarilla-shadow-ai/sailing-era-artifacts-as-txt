@@ -9,7 +9,7 @@ rule Sailing Era choice (D106) While awaiting a result disable repeat submission
 rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
 rule Sailing Era choice (D106) 1000 Click or Tab to cycle live opponents. Draw heading-relative fans and excluded near zone on water from current battery limits and shared rules. Keep labels clear of names. Show armour, readiness and charge in words as well as colour.
 rule Sailing Era choice (D106) 1000 Use side, bow then stern occupied slots on F1–F7. Gauge below 100 is loading, 100 ready red, Charged pulses red. Space requests a volley with no slot. Send selected TargetId and battle. No target, spectator or own melee disables fire. Ballistics uses B and CanChange without requiring a target.
-rule Sailing Era choice (D106) 1000 Use a 38 by 6 pixel gauge frame and stretch the 2 by 4 fill as in 00365. Expose readiness from Gauge and Charged. No per-slot seconds to ready, legal targets list or per-shot preview on BatteryView.
+rule Sailing Era choice (D106) 1000 Use a 38 by 6 pixel gauge frame and stretch the 2 by 4 fill as in 00365. Expose readiness from Gauge and Charged. Read HalfArcDegrees on BatteryView and target and mount refusals on Captain.Fire. Keep hit odds hidden.
 rule Sailing Era choice (D106) 1000 When another mode captures F1–F7, dim the gun hotkey labels. Restore the labels on close. Never send two commands for one release.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
@@ -19,10 +19,11 @@ data 1000 B toggle (live) = SetBallistics(BallisticsCommand{BattleId, Enabled}) 
 data 1000 Mount or volley (live) = Fire(FireCommand{TargetId, Slot, RequestId, BattleId}) | BattleMoved • Shots
 data 1000 Push = BattleStarted | BattleView · BattleId, FleetId, SeaCode, Centre, RadiusMetres, Ships, IsMock
 data 1000 Push = BattleMoved | BattleMovement · BattleId, Step, ServerTime, Ships, Shots, Melees
-data 1000 Row = BatteryView · Slot, Direction, Mount, Name, Gauge, Charged, MinimumMetres, RangeMetres
+data 1000 Row = BatteryView · Slot, Direction, Mount, Name, Gauge, Charged, MinimumMetres, RangeMetres, HalfArcDegrees
 data 1000 Row = BattleShipMove · Id, Position, Speed, SailSetting, Durability, Crew, Munitions, State, Batteries, Captain, Motion, Melee, TornRigging, DamagedRudder, Armour, Ballistics
-data 1000 Row = BallisticsView · Rank, Vigor, Cost, RemainingSeconds, CanChange
-data 1000 Gap = BatteryView lacks arc angles and per-target hit chance. Use only shared geometry for aiming assistance. No server result can be inferred from a fan.
+data 1000 Row = BallisticsView · Rank, Vigor, Cost, RemainingSeconds, CanChange, Refusal
+data 1000 Row = FireTargetView · TargetId, Refusal, Mounts
+data 1000 Server fields = BatteryView.HalfArcDegrees gives the firing sector. BattleCaptainView.Fire has TargetId, Refusal and Mounts indexed by Slot. Null means no current block. No hit odds.
 data 1000 Player robot = Tab > inspect near limit > cross firing band > observe 99 then 100 > fire one slot > wait for charge > Space > toggle B > inspect new range.
 data 1000 Existing test = BattleHud_should_show_near_dead_zone_when_accuracy_is_inactive
 data 1000 Existing test = BattleHud_should_display_ready_when_gauge_reaches_100

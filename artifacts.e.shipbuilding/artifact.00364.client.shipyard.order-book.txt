@@ -40,8 +40,8 @@ rule Sailing Era choice (D106) Keep selection, filters and Back local. Use match
 rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
 rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
 rule Sailing Era choice (D106) 0480 Filter by name, expand a known ShipTypeId to its ports, distinguish city development from personal investment. Show UnavailableReason and UnmetRequirements beside locked designs to avoid trial orders. Keep craft shop and yard prices separate. Show Ranges, multipliers and inference markers.
-rule Sailing Era choice (D106) 0480 Refresh ReadYard and ReadInvestment on PortDeveloped. Invalidate an obsolete QuoteId. Confirm displayed selection, mode, volume and ExpectedDucats. Keep ShipOrderId after refusal of delivery. Enable collection only for an undelivered ready order.
-rule Sailing Era choice (D106) 0490 Keep current and projected columns together. Refit uses RefitFeeDucats and caps from the active ship. Preserve unknown versus zero. QuoteImprovement after changing parts or volume. Show MinimumVolume, MaximumVolume, RequiredShipbuildingRank, MeanGains and Penalties as projections only.
+rule Sailing Era choice (D106) 0480 Refresh ReadYard and ReadInvestment on PortDeveloped. Invalidate an obsolete QuoteId. Confirm displayed selection, mode, volume and ExpectedDucats. Keep ShipOrderId after refusal of delivery. Enable collection only for an undelivered ready order when CollectsOrders is true.
+rule Sailing Era choice (D106) 0490 Keep current and projected columns together. Refit uses RefitFeeDucats and caps from the selected YardShipView. Preserve unknown versus zero. QuoteImprovement after changing parts or volume. Show MinimumVolume, MaximumVolume, RequiredShipbuildingRank, MeanGains and Penalties as projections only.
 rule Sailing Era choice (D106) 0490 Confirm the same selection and fee, display actual gains after ImproveHull. Extend only with an explicit fee. Initialize opens a separate loss review from QuoteInitialization. Never conflate it with grade reset.
 rule Sailing Era choice (D106) 0500 Prevent self-donation. Keep the lost hull visible beside the resulting grade to reduce accidental destruction. Requote every donor, bonus or skill edit. Show FeeDucats, Options, RequiredUnloadUnits, RequiresRefit and ReturnedInventoryItemIds. Confirm the latest selection and QuoteId once.
 rule Sailing Era choice (D106) 0500 Blueprints uses a carried stack and quantity, no donor. Dismantle has its own quote, lost hull and blueprint returns. Grade reset goes to 0559. Permit exchange routes to 0510.
@@ -52,18 +52,18 @@ data Drawing = Logical pixels at default scale. Read left to right, then down. B
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 0480 Sketch = 920x566 | Yard [Designs · Parts · Orders · Improve · Grade · Skills] / [search · hull · port · rank · days · fee | material · sails · guns · panel · volume] / [shortfalls · Order · Collect]
 data 0480 Sailing Era routes by native menu ID = 80, 81, 82 and 418 open supported ReadYard modes only. PlaceOrder uses the reviewed selection. Direct installed skill work opens 0510.
-data 0480 Designs / refresh = ReadYard() | YardView? · Port, Version, Builds, Parts, Orders, SkillOrders, OwnedShipIds
+data 0480 Designs / refresh = ReadYard() | YardView? · Port, Version, Builds, Parts, Orders, SkillOrders, OwnedShipIds, Ships, Docks, FreeFleetSlots, PermitExchange, CollectsOrders
 data 0480 Find yard builds = FindYardBuilds(shipTypeId) | YardBuildView[] · Port, ShipTypeId, Code, Name, HullItemId, SailItemId, GunportItemId, PanelItemId, Ducats, SeaDays, ShipbuildingRank, PersonalInvestmentDucats, CityDevelopmentPoints, YardRank, BuilderNationId, AdventureLevel, TradeLevel, BattleLevel, UnavailableReason, QuoteId, IsMarginal, BaseVolume, UnmetRequirements
 data 0480 Buy yard part = BuyYardPart(BuyYardPartCommand{RequestId, ItemId, ExpectedDucats, CraftShop}) | PossessionResult · Refusal, InventoryItemId, Vigor, CrewFatigue, Durability, MissingDucats, RequiredValue, SecondsLeft, TributeAccepted, Learning
 data 0480 Place order = PlaceOrder(PlaceOrderCommand{RequestId, ShipTypeId, QuoteId, HullItemId, SailItemId, GunportItemId, PanelItemId, ExpectedDucats, Mode, FirstArmamentItemId, SecondArmamentItemId, Volume}) | ShipOrderResult · Refusal, ShipOrderId, DeliveredShipId, RemainingDays, MissingDucats
 data 0480 Take delivery = TakeDelivery(TakeDeliveryCommand{RequestId, OrderId}) | ShipOrderResult
-data 0480 Share terms (0470) = ReadInvestment() | InvestmentView? · Port, SharePriceDucats, AffordableShares, InvestedDucats, Rank, DevelopmentPoints, NextReward, RemainingDucats, InfluenceBonusPercent, LateShare, DucatsPerPoint, LateCaptains
-data 0480 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, BuildPorts, DefaultHull, DefaultMaterial, MaximumFsStars, MaximumExtensions
+data 0480 Share terms (0470) = ReadInvestment() | InvestmentView? · Port, SharePriceDucats, AffordableShares, InvestedDucats, Rank, DevelopmentPoints, NextReward, RemainingDucats, InfluenceBonusPercent, LateShare, DucatsPerPoint, LateCaptains, TotalDucats, LeadershipDucats, LeaderIds, Refusal
+data 0480 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, BuildPorts, DefaultHull, DefaultMaterial, MaximumFsStars, MaximumExtensions, ExtensionFeeDucats, NextWage
 data 0480 Push = PortDeveloped | PortDevelopmentView · Port, DevelopmentPoints
 data 0480 Row = YardPartView · ItemId, Name, Type, UnitPriceDucats, Acquisition, ReplacementRank, PricePercent, Ranges, DurabilityMultiplier, SailMultiplier, FittedSkills, IsInferred, IsPlannerGapFill, CraftShopPriceDucats, CanTrade, Slot, BoostSource
 data 0480 Row = ShipOrderView · ShipOrderId, DeliveredShipId, ShipTypeId, Material, Volume, Ducats, SeaDays, RemainingDays, TermsEvidence
 data 0480 Quote grade (0500) = QuoteGrade(GradeSelectionView{ShipId, DonorShipId, BonusCode, SkillId}) | GradeQuoteView
-data 0480 Gap = FindYardBuilds requires a known ship type ID. No global text lookup in that method or explicit eligible collection ports on ShipOrderView.
+data 0480 Server fields = YardView.CollectsOrders marks a local collection counter. Check order days and fleet space separately. FindYardBuilds requires a known ship type ID.
 data 0480 Player robot = Search a hull > compare another port > pick materials > change development from another client > inspect refreshed gates > order > attempt early delivery > collect at readiness.
 data 0490 Sketch = 880x532 | Yard > Improve [hull · star · extensions] / [cabin · guns · hold | ranges · source · penalty] / [Refit · Improve · Extend · Initialize] [loss review]
 data 0490 Sailing Era routes by native menu ID = 94 RefitCapacity | 418 Improve opens QuoteImprovement
@@ -73,10 +73,10 @@ data 0490 Improve hull = ImproveHull(ImproveHullCommand{RequestId, Selection, Ex
 data 0490 Extend improvements = ExtendImprovements(ExtendImprovementsCommand{RequestId, ShipId, ExpectedDucats}) | PossessionResult
 data 0490 Quote initialization = QuoteInitialization(shipId) | GradeQuoteView · Refusal, QuoteId, ShipId, ShipName, LostShipId, LostHullName, LostGrade, LostSize, FeeDucats, RequiredRank, ReturnedInventoryItemIds, Blueprints, Options, Before, Result, Differences, RequiredUnloadUnits, RequiresRefit
 data 0490 Initialize improvements = InitializeImprovements(ConfirmShipWorkCommand{RequestId, ShipId, QuoteId}) | PossessionResult
-data 0490 Designs / refresh (0480) = ReadYard() | YardView? · Port, Version, Builds, Parts, Orders, SkillOrders, OwnedShipIds
-data 0490 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, RefitCabin, RefitGuns, RefitHold, RefitFeeDucats, Stars, Extensions, MaximumExtensions, MaximumFsStars, CabinCap, GunsCap, HoldCap, CapacityPenalties, PerformanceCaps
+data 0490 Designs / refresh (0480) = ReadYard() | YardView? · Port, Version, Builds, Parts, Orders, SkillOrders, OwnedShipIds, Ships, Docks, FreeFleetSlots, PermitExchange, CollectsOrders
+data 0490 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, RefitCabin, RefitGuns, RefitHold, RefitFeeDucats, Stars, Extensions, MaximumExtensions, MaximumFsStars, CabinCap, GunsCap, HoldCap, CapacityPenalties, PerformanceCaps, ExtensionFeeDucats, NextWage
 data 0490 Row = ShipModifiersView · Performance, Cabin, Guns, Hold
-data 0490 Gap = ExtendImprovements needs ExpectedDucats but neither ShipView nor YardView quotes the extension fee. Inactive hull refit details are missing.
+data 0490 Server fields = Use YardShipView.RefitCabin, RefitGuns, RefitHold, RefitFeeDucats and ExtensionFeeDucats for the selected ShipId. ShipView also returns ExtensionFeeDucats. Null means no quote.
 data 0490 Player robot = Change hold > inspect capacity > change sail > verify preview replaced > decline initialization > confirm improvement > compare receipt and ship.
 data 0500 Sketch = 904x554 | Yard > Grade [recipient | donor] / [name · size · grade · skill | before → result · gains · returns] / [Bonus · Rebuild · Blueprints · Dismantle]
 data 0500 Sailing Era routes by native menu ID = 418 Grade opens QuoteGrade. Keep blueprint, teardown and donor reviews independent.
@@ -85,14 +85,14 @@ data 0500 Raise grade = RaiseGrade(RaiseGradeCommand{RequestId, Selection, Quote
 data 0500 Apply blueprints = ApplyBlueprints(ApplyBlueprintsCommand{RequestId, ShipId, InventoryItemId, Quantity}) | PossessionResult
 data 0500 Quote dismantling = QuoteDismantling(shipId) | GradeQuoteView
 data 0500 Dismantle grade = DismantleGrade(ConfirmShipWorkCommand{RequestId, ShipId, QuoteId}) | PossessionResult
-data 0500 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, Grade, GradeType, GradeProfile, GradeExperience, GradeExperienceCap, GradeChoices, Skills
-data 0500 Designs / refresh (0480) = ReadYard() | YardView? · Port, Version, Builds, Parts, Orders, SkillOrders, OwnedShipIds
-data 0500 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
+data 0500 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, Grade, GradeType, GradeProfile, GradeExperience, GradeExperienceCap, GradeChoices, Skills, ExtensionFeeDucats, NextWage
+data 0500 Designs / refresh (0480) = ReadYard() | YardView? · Port, Version, Builds, Parts, Orders, SkillOrders, OwnedShipIds, Ships, Docks, FreeFleetSlots, PermitExchange, CollectsOrders
+data 0500 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects, Definitions
 data 0500 Row = GradeOptionView · Code, Name, SkillId, Gains, AccelerationIndexIncrease, AddedCannonMount, OptionalSlotLimit, ConversionEffect
 data 0500 Row = BlueprintView · Code, Name, Quantity
 data 0500 Row = GradeValuesView · Grade, GradeType, GradeExperience, Stars, HandlingCapPoints, MaximumDurability, CurrentDurability, Performance, Caps, MaximumCabin, MaximumGuns, Cabin, Guns, Hold, TotalVolume, Installed, Effective, OptionalSkillSlots, AccelerationIndexIncrease, Skills
 data 0500 Exchange ship permit (0510) = ExchangeShipPermit(ExchangeShipPermitCommand{RequestId}) | PossessionResult
-data 0500 Gap = OwnedShipIds lacks donor names and sizes before QuoteGrade. ApplyBlueprints has no preview of experience gained.
+data 0500 Server fields = Select the donor by ShipId in YardView.Ships with Name, Size and Grade. Verify through QuoteGrade. Blueprint gain appears only after settlement.
 data 0500 Player robot = Pick two hulls > choose a bonus > change donor > verify old confirmation disabled > rebuild > reopen > preview dismantle > cancel > compare ownership.
 data 0510 Sketch = 856x522 | Yard > Skills [hull · slot · mode] / [skill · edition · source | parts · permits · rank · fee · days · loss] / [Exchange permit · Order · Collect]
 data 0510 Sailing Era routes by native menu ID = 82 and 418 open available ReadShipFittings alongside ReadShipSkills. Never infer a mode from a native number.
@@ -102,12 +102,13 @@ data 0510 Ship skills = ReadShipSkills() | ShipSkillView[] · Id, NativeId, Name
 data 0510 Quote ship skill = QuoteShipSkill(ShipSkillSelectionView{ShipId, Mode, Edition, SkillId, Occurrence, SlotNumber}) | ShipSkillQuoteView · Refusal, QuoteId, Selection, ShipName, YardName, Skill, SlotNumber, OptionalSlots, LostSkill, Parts, RequiredPermits, FeeDucats, RequiredSeaDays, RequiredShipbuildingRank, PersonalShipbuildingRank, IsMarginal, ResultingStars, MeanGains, SailItemId, GunportItemId, FirstArmamentItemId, SecondArmamentItemId, RequiredInvestment, RequiredDevelopment, RequiredYardRank, UnmetRequirements
 data 0510 Install ship skill = InstallShipSkill(InstallShipSkillCommand{RequestId, Selection, QuoteId}) | ShipOrderResult · Refusal, ShipOrderId, DeliveredShipId, RemainingDays, MissingDucats
 data 0510 Collect ship skill = CollectShipSkill(TakeDeliveryCommand{RequestId, OrderId}) | ShipOrderResult
-data 0510 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, Skills, OptionalSkillSlots, Places
-data 0510 Designs / refresh (0480) = ReadYard() | YardView? · Port, Version, Builds, Parts, Orders, SkillOrders, OwnedShipIds
+data 0510 Active ship / refresh (0380) = ReadShip() | ShipView · ShipId, Skills, OptionalSkillSlots, Places, ExtensionFeeDucats, NextWage
+data 0510 Designs / refresh (0480) = ReadYard() | YardView? · Port, Version, Builds, Parts, Orders, SkillOrders, OwnedShipIds, Ships, Docks, FreeFleetSlots, PermitExchange, CollectsOrders
 data 0510 Row = ShipSkillSelectionView · ShipId, Mode, Edition, SkillId, Occurrence, SlotNumber
 data 0510 Row = DedicatedFittingView · MinimumShipbuildingRank, RankUnconfirmed, RequiredPermits, Parts, AllowedSizes, AllowedPropulsions, Restrictions
 data 0510 Row = ShipSkillOrderView · OrderId, ShipId, NativeId, YardId, RequiredSeaDays, RemainingDays
-data 0510 Gap = ExchangeShipPermit has no quote argument or independent exchange terms read. ShipSkillView alone cannot specify an individual hull's usable slots.
+data 0510 Row = PermitExchangeView · AwardCode, AwardsPerPermit, PermitCode
+data 0510 Server fields = YardShipView.OptionalSkillSlots and YardView.PermitExchange give hull slots and AwardCode, AwardsPerPermit, PermitCode. Settlement rechecks inventory.
 data 0510 Player robot = Select an unavailable skill > inspect reason > choose Extra > inspect lost skill > change slot > requote > order > wait for ready > collect > reopen Parts.
 ref [1] artifacts.f.sailing/artifact.00316.shared.catalog.activity-guide.txt | Command (US client / command) / English block 4, record 80
 ref [2] artifacts.e.shipbuilding/artifact.00031.shared.catalog.fs-yard-profile.txt | City directory / all city IDs, site, order_count and ship_count

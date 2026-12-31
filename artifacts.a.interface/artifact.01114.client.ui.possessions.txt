@@ -37,15 +37,17 @@ data 0430 Open numbered lot = OpenNumberedLot(requestId, inventoryItemId) | Dail
 data 0430 Split = Split(SplitCommand{RequestId, InventoryItemId, Quantity}) | PossessionResult
 data 0430 Discard = Discard(DiscardCommand{RequestId, InventoryItemId, Quantity}) | PossessionResult
 data 0430 Activate translation = ActivateTranslation(TranslationCommand{RequestId, InventoryItemId}) | LanguageResult · Refusal, Granted, VigorSpent, ExpiresAtTick
-data 0430 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects
-data 0430 Captain / refresh (0330) = ReadCharacter() | CharacterView · UsedInventoryPlaces, InventoryCapacity, Effects
+data 0430 Bag / refresh (live) = ReadInventory() | InventoryView · Places, Stacks, DiscoveryCards, Uses, Effects, Definitions
+data 0430 Captain / refresh (0330) = ReadCharacter() | CharacterView · UsedInventoryPlaces, InventoryCapacity, Effects, CourtRank, BountyDucats, Honor, Permits, EpithetExpiresAtUtc
 data 0430 Use item (live) = UseItem(UseItemCommand{RequestId, InventoryItemId}) | ItemUseResult · Refusal, Vigor, Ready
 data 0430 Use battle item (live) = UseBattleItem(BattleItemCommand{BattleId, RequestId, Code}) | BattleItemUsed • result
-data 0430 Balances (0450) = ReadBank() | BankView? · Ducats, BankDepositDucats
-data 0430 Row = InventoryStackView · Id, Code, Name, Kind, Description, Quantity, Durability, MaximumDurability, RemainingCharges, ExpiresAtUtc, IsLocked, RecordedEffects, EquipmentIconId, Equipment, HasUseEffect, CanUseInMelee
+data 0430 Balances (0450) = ReadBank() | BankView? · Ducats, BankDepositDucats, VaultSlots, Vault, Cheques, Issue, Policy, Claims
+data 0430 Row = InventoryStackView · Id, Code, Name, Kind, Description, Quantity, Durability, MaximumDurability, RemainingCharges, ExpiresAtUtc, IsLocked, RecordedEffects, EquipmentIconId, Equipment, HasUseEffect, CanUseInMelee, InstrumentFamily, Contents
 data 0430 Row = ItemUseView · UnitsConsumed, ChargesConsumed, Restrictions
 data 0430 Row = BoxStackView · Id, ItemId, Quantity, Durability, Slot
-data 0430 Gap = InventoryStackView.Code does not include an item definition GUID or complete pack contents. No visible eligibility list for every box kind and number.
+data 0430 Row = Definitions[stack.Id] · ItemId, Category, IconKey
+data 0430 Row = PackContentView · ItemId, Name, Quantity
+data 0430 Server fields = InventoryView.Definitions[stack.Id] gives ItemId, Category and IconKey for every stack. InventoryStackView.Contents holds documented pack rows only. Open each numbered box for its own access.
 data 0430 Player robot = Open O > lock a stack > inspect blocked discard > unlock > split > reorder inventory before confirming > verify no replacement consumed > use translation > inspect expiry > pick up a drop.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part10/0088/Page00887.cs | JP Function008879F0 title 6001
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part10/0087/Page0087F.cs | Papaya Function0087FB70 title 6001

@@ -1,0 +1,15 @@
+title Repeated screen read budgets
+status done
+depends none
+identity 01157 server.views.reads
+rule Keep inventory, character, active ship, company and dock reads flat as carried inventory and permits grow. Measure provider reads including the hub call.
+rule Keep the selected port check flat across a large permit book.
+rule Quoting is a read. No scene presence update or extra provider call per line.
+data Direct provider calls = Counts from FakeUnitOfWork in the named fixtures. A filtered list is one call. Counts include conditional reads only on the paths described. These are query counts at the provider boundary, without network or timing measurements.
+data Repeated hub reads = ReadInventory 8, ReadCharacter 44, ReadShip 18, ReadCompany 7, ReadDock 8. Same counts after 100 additional carried stacks and permits. QuoteDock 8 for a combined draft. No scene update on quote.
+data Service reads = Bank with vault and policy 12, item shop with gathered equipment 7, yard with stored ships 24, investment draft 12, pending parcels 3, seller terms 1 within ReadCompany.
+data Other reads = Starting directory 6, approach outside the required gate 4, farm inspection 16 plus voyage state in the handler. Approaching within range runs admission checks. A pending construction adds one order lookup. A timed epithet can add two reads. Railway day reads 2 plus 1 when an active trade good is present. Nanban adds 1 filtered visit query for any number of cargo lots. Yard collection and fixed railway terms add none. Wreck maps use 3 provider reads for maps, wreck sites and seas. Promotion, fortune terms, battle controls and sighting range reuse loaded state.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7236/7236 | timeout 2400 ./command.e.tests.endtoend.run.sh --no-terminal --no-build passed 197/197
+test DockQuote_should_use_the_same_reads_as_the_counter_when_pricing_a_draft
+test ScreenReads_should_stay_flat_when_the_captain_has_many_items_and_permits
+test Approach_should_read_only_the_selected_gate_when_many_permits_are_held

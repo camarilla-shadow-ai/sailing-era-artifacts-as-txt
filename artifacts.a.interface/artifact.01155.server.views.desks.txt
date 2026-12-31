@@ -1,0 +1,15 @@
+title Company, parcel and progression details
+status done
+depends none
+identity 01155 server.views.desks
+rule Return configured founding cost and seller limits on the caller's company status even with no public offers. Count only the seller's live company listings.
+rule Count the current captain's live slots in one query.
+rule Resolve names for the recipient's pending page in a single item query.
+rule Return the recorded promotion time from the same pursuit progress.
+rule Return the first expiry among the selected epithet words on the private sheet.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7236/7236 | timeout 2400 ./command.e.tests.endtoend.run.sh --no-terminal --no-build passed 197/197
+test Company_should_quote_founding_and_listing_terms_when_the_shop_is_empty
+test Company_should_count_only_personal_slots_when_another_seller_has_goods
+test Parcels_should_name_the_attachment_when_waiting_for_collection
+test Pursuit_should_show_last_promotion_when_category_is_reopened
+test Epithet_should_show_first_expiry_when_one_word_is_temporary

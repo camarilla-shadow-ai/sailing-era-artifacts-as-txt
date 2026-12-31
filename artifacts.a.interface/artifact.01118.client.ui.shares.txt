@@ -12,20 +12,21 @@ fact The 7001 path prepares resource 30028 with a 556 by 390 rectangle in JP and
 rule Sailing Era choice (D106) Keep selection, filters and Back local. Use matching press and release. Tab follows the sketch, arrows select, Enter activates the focused control, Escape backs out. Focused text or a named mode takes priority. Never default to a destructive action.
 rule Sailing Era choice (D106) While awaiting a result disable repeat submissions for that target. Show the supplied refusal at the affected row. Keep a valid draft. Invalidate stale terms on a change of context and refresh after success. Retry an identical request with its original ID where supported.
 rule Sailing Era choice (D106) Without required identity, terms or authority keep the affected action unavailable and name the missing input. Show unknown values as a dash. Use only authoritative replies and ordered updates. D117 excludes quest routes.
-rule Sailing Era choice (D106) 0470 Show city and personal progress together with distinct units. For whole shares within AffordableShares show SharePriceDucats times count as a draft. Echo ExpectedTotalDucats and ExpectedInfluenceBonusPercent. Show LateShare and DucatsPerPoint. Disable when terms change and require another review.
+rule Sailing Era choice (D106) 0470 Show city and personal progress together with distinct units. For whole shares show ReadInvestmentDraft.TotalDucats or its Refusal. Echo ExpectedTotalDucats and ExpectedInfluenceBonusPercent. Show LateShare and DucatsPerPoint. Disable when terms change and require another review.
 rule Sailing Era choice (D106) 0470 Use ReadMayor for schedule and ties. Reopen ReadInvestment after settlement or PortDeveloped. Show FameGained from receipt and refresh the yard. Route development leadership to 0567.
 data Drawing = Logical pixels at default scale. Read left to right, then down. Brackets group controls, a vertical bar divides panes. Keep the action row visible and scroll the body on smaller screens.
 data Binding = Control or trigger | IGameHub method with inputs | response fields, expanded on first use. A number after a label names the supplying task. Push means IGameClient. Refresh on reopen. Pushes and automatic refreshes have no button.
 data 0470 Sketch = 728x442 | City official > Invest [city points | my ducats · rank] / [price · affordable shares · whole count · expected total | next reward · late captains · influence] / [Mayor · Review · Invest]
 data 0470 Sailing Era routes by native menu ID = 100 ReadInvestment then Invest | 101 status with ReadMayor and ReadInvestorRankings from 0566
 data 0470 Mayor / ties = ReadMayor() | MayorView? · Captain, EndsUtc, NextAssessmentUtc, Schedule, Eligibility, Ties
-data 0470 Share terms = ReadInvestment() | InvestmentView? · Port, SharePriceDucats, AffordableShares, InvestedDucats, Rank, DevelopmentPoints, NextReward, RemainingDucats, InfluenceBonusPercent, LateShare, DucatsPerPoint, LateCaptains
+data 0470 Share terms = ReadInvestment() | InvestmentView? · Port, SharePriceDucats, AffordableShares, InvestedDucats, Rank, DevelopmentPoints, NextReward, RemainingDucats, InfluenceBonusPercent, LateShare, DucatsPerPoint, LateCaptains, TotalDucats, LeadershipDucats, LeaderIds, Refusal
 data 0470 Invest = Invest(InvestCommand{RequestId, Shares, ExpectedTotalDucats, ExpectedInfluenceBonusPercent}) | InvestmentResult · Refusal, Investment, FameGained
 data 0470 Lead development (0567) = LeadDevelopment(requestId, source) | SocialResult · Refusal, Id, MissingDucats, RequiredValue, SecondsLeft
-data 0470 Designs / refresh (0480) = ReadYard() | YardView? · Port, Version, Builds, Parts, Orders, SkillOrders, OwnedShipIds
+data 0470 Designs / refresh (0480) = ReadYard() | YardView? · Port, Version, Builds, Parts, Orders, SkillOrders, OwnedShipIds, Ships, Docks, FreeFleetSlots, PermitExchange, CollectsOrders
 data 0470 Push = PortDeveloped | PortDevelopmentView · Port, DevelopmentPoints
 data 0470 Investor rankings (0566) = ReadInvestorRankings() | RailwayStandings · Campaign, Beneficiary, Ends, Lifetime, Emergency
-data 0470 Gap = InvestmentView supplies unit terms, no server-computed basket total, version token or complete investor roster. Never promise a rank change.
+data 0470 Review = ReadInvestmentDraft(shares) | InvestmentView? · TotalDucats, SharePriceDucats, AffordableShares, InfluenceBonusPercent, Refusal, LeadershipDucats, LeaderIds
+data 0470 Server fields = ReadInvestmentDraft(shares) returns InvestmentView.TotalDucats, Refusal and InfluenceBonusPercent. Refresh stale terms. Only published rankings are visible.
 data 0470 Player robot = Choose one share > change terms from another captain > confirm old amount > inspect rejection > review updated total > send > inspect rank and points separately.
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | JP Function004525F0 opener 7004
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00452.cs | Papaya Function004529A0 opener 7004

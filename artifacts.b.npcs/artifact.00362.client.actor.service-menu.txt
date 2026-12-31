@@ -39,14 +39,15 @@ data 0540 Court / Visit palace = VisitPalace(requestId) | CourtResult
 data 0540 Court / Attend court = AttendCourt(requestId) | CourtResult
 data 0540 Pedlar / Pedlar = ReadPedlar() | PedlarOfferView[] · ListingId, InventoryItemId, Name, Available, ListedDucats, UnitDucats
 data 0540 Pedlar / Sell pedlar = SellPedlar(PedlarCommand{RequestId, ListingId, InventoryItemId, UnitDucats, Quantity}) | ShopResult · Refusal, InventoryItemId, ChargedDucats, PaidDucats
-data 0540 Shop / Seller list = ReadItemShop(seller) | ShopOfferView[] · ListingId, ItemId, Name, UnitDucats, BuybackDucats, RemainingUnits
+data 0540 Shop / Seller list = ReadItemShop(seller) | ShopOfferView[] · ListingId, ItemId, Name, UnitDucats, BuybackDucats, RemainingUnits, Category, IconKey, Equipment, CarriedQuantity, Stacks
 data 0540 Shop / Buy one = BuyShopItem(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}) | ShopResult
 data 0540 Shop / Sell one = SellShopItem(ShopCommand{RequestId, Seller, ListingId, ItemId, UnitDucats}, inventoryItemId) | ShopResult
 data 0540 Dish counter / Dish stock = ReadDishStock(npcId) | DishOfferView[] · StockId, ItemId, Name, AvailablePortions, UnitPriceDucats, BuybackUnitDucats, Unlimited
 data 0540 Dish counter / Sell dish = SellDish(SellDishCommand{RequestId, NpcId, StockId, InventoryItemId, Quantity, QuotedUnitDucats}) | DishSaleResult · Refusal, PortionsSold, CreditedDucats
 data 0540 Row = ActorChoice · Id, Name
 data 0540 Report discovery (0370) = ReportDiscovery(requestId, discoveryId) | DiscoveryResult · Refusal, Reputation
-data 0540 Gap = No actor removal callback or complete permit list. Refresh actor and court reads on focus and before commitment. No verified notebook exchange endpoint by speaker.
+data 0540 Permits (0330) = ReadCharacter() | CharacterView · Permits, CourtRank, BountyDucats, Honor, EpithetExpiresAtUtc
+data 0540 Server fields = CharacterView.Permits contains Id, Code and Name. Refresh actors on focus. Use only verified speaker actions.
 data 0540 Player robot = Select merchant by keyboard > inspect language gate > retry Talk > open market > move out of range > verify closure > return > open court > check rank after ceremony.
 ref [1] artifacts.b.cities/artifact.00300.shared.catalog.port-directory.txt | City npc type (US client / city_npc_type) / English block 4, record 1
 ref [2] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00454.cs | JP Function00454F30 opener 7801
