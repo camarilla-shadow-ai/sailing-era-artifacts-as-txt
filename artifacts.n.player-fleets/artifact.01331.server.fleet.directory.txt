@@ -1,5 +1,5 @@
 title Captain search and local fleet requests
-status processing
+status done
 depends server.fleet.membership
 identity 01331 server.fleet.directory
 fact Both clients open 7302 with 49 for companies and use 6308 with 67 on a separate social path. [1] [2] [3] [4]
@@ -11,6 +11,7 @@ rule Sailing Era choice (D106): Free captains and admirals can advertise local r
 rule Allow a free captain to start a fleet and only the current admiral to invite to an existing one. Check again at acceptance, including after a handover.
 rule Filter before the hundred result limit by online state, fleet membership and recruiting as well as existing criteria. Show authoritative invite and request availability.
 rule Sailing Era choice (D106): Allow invitations across the same docked port and within configured contact range in the same sea. Preserve local scene limits elsewhere and association-only remote recruitment. Let any online free captain request an unlisted local admiral. Recheck proximity, capacity, authority and session on approval.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 9421/9421 | ./command.e.tests.endtoend.run.sh --no-terminal passed 198/198, 6 opt-in load tests skipped
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | Function00457B60 title 7302
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00458.cs | Function00458030 title 7302
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part12/0090/Page0090B.cs | Function0090BEA0 title 6308

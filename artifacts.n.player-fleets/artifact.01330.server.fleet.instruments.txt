@@ -1,5 +1,5 @@
 title Private roster and voyage instruments
-status processing
+status done
 depends server.fleet.membership, server.voyage.ship-day, server.voyage.navigation-disorder
 identity 01330 server.fleet.instruments
 fact Both editions pass fleet management title 5904 and selector 12. The setup rectangle is 484 by 375 for resource 30244. [1] [2] [3]
@@ -22,6 +22,7 @@ rule ReadVoyagePanel and private updates share the current ship day, stores, gro
 rule Sailing Era choice (D106): Critical at zero days, insufficient crew, wreck, leak, fire or storm. Warn with up to two days, rats or scurvy. Otherwise clear.
 rule Sailing Era choice (D106): At sea everyone can steer by heading, wind, speed and sail setting from departure. Magnetic trouble hides bearing only. Unshelved Surveying 5 or a working equipped Surveying instrument or route map grants a local terrain map and own coordinates. Radius ten chart units per real rank, equipment alone rank one. No passive vigor cost. Hide instruments in port.
 data Survey equipment codes = 401300, 401304, 523900, 527009
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 9421/9421 | ./command.e.tests.endtoend.run.sh --no-terminal passed 198/198, 6 opt-in load tests skipped
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00456.cs | Function00456BB0 pushes 5904 and 12
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part00/0045/Page00457.cs | Function00457080 pushes 5904 and 12
 ref [3] artifacts.a.interface/artifact.01131.client.ui.fleet.txt | setup 30244, refs 18 and 19

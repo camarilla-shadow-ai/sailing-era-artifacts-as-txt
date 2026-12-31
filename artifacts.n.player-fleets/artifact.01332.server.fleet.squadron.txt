@@ -1,5 +1,5 @@
 title Joint departure and support at sea
-status processing
+status done
 depends server.fleet.follow-course, server.fleet.shared-skill, server.voyage.departure, server.combat.fleet-interaction
 identity 01332 server.fleet.squadron
 fact Both editions pass 5812 and 225 on the departure path, 5902 and 11 on the party path. [1] [2] [3] [4]
@@ -19,6 +19,7 @@ rule Sailing Era choice (D106): Use same sea and follow range to share active Ca
 rule Sailing Era choice (D106): Bring nearby connected fleet members into an ordinary sea fight on their captain's side subject to reinforcement checks, capacity, blocks and player protection. Keep practice opt-in.
 rule Sailing Era choice (D106): When a captain clears algae with Eradication 19 or exterminates rats with that skill, also clear rats and algae on active nearby fleet voyages in follow range. Keep untrained extermination personal. Do not lift magnetic trouble or restore lost goods.
 data Shared effects in Sailing Era = Nearby trading and languages at the counter (00406). Repair and Surgery for battle allies, Rescue for the caster in battle. Navigator aide checks for Windbreak, Breakwater and Detour. Caution and trained Eradication in this task. Discovery prerequisites, attack rewards and other skill or equipment bonuses remain separate.
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 9421/9421 | ./command.e.tests.endtoend.run.sh --no-terminal passed 198/198, 6 opt-in load tests skipped
 ref [1] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part06/006F/Page006F0.cs | Function006F08F0 departure path 5812
 ref [2] /home/jaime/projects.active/uwo.papaya.recompiled/Modules/GVOnline/Part06/006E/Page006EC.cs | Function006ECBB0 departure path 5812
 ref [3] /home/jaime/projects.active/uwo.jp.recompiled/Modules/GVOnline/Part00/0045/Page00456.cs | Function00456EB0 party title

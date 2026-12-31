@@ -1,5 +1,5 @@
 title Fleet and navigation models
-status processing
+status done
 depends server.fleet.instruments, server.fleet.directory, server.fleet.squadron, client.ui.fleet
 identity 01333 client.voyage.instruments
 rule Display the server compass coast, heading and wind on the lower right. A spoiled heading suppresses the orientation arrow on the large chart too.
@@ -10,6 +10,7 @@ rule Refresh heading, speed, sail and wind from new authoritative movement and s
 rule Display server port and nation names on the private roster.
 rule Keep confirmation tied to identity, membership and authority as ships move. A refusal leaves membership unchanged.
 data Movement update coverage = VoyageInstruments_should_follow_authoritative_speed_and_heading_between_panel_updates
+data Test result = 2026-12-31 ./command.e.tests.unit.run.sh --no-terminal passed 9421/9421 | ./command.e.tests.endtoend.run.sh --no-terminal passed 198/198, 6 opt-in load tests skipped
 test VoyageInstruments_should_show_the_compass_coast_when_sailing_without_surveying
 test VoyageInstruments_should_hide_the_chart_arrow_when_the_compass_is_spoiled
 test FleetControls_should_offer_invite_when_a_sea_contact_is_eligible
