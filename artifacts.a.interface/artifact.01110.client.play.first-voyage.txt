@@ -1,0 +1,46 @@
+title Local captain and first voyage
+status done
+depends client.session.join, client.port.outfit-panel, client.chart.port-and-facilities, client.trade.market-panel, client.voyage.helm-and-dock, server.windows.commands
+identity 01110 client.play.first-voyage
+rule Sailing Era choice (D106): launch without arguments at loopback port 28110 as Marina, nation 1 and profession 1 in Seville. Create only for a session recipient without a captain. Offer retry on failure.
+rule Sailing Era choice (D106): use a schematic town and a 1280 by 720 logical surface scaled to fit. Choose a bearing on the chart and lower sails to stop. Keep manual steering available.
+rule Sailing Era choice (D106): show six nearby ports at a time. Lists show six rows and inventory shows four rows of ten. A tooltip opens after 600 ms.
+rule A window has a close control and title. Escape dismisses the top window. A disabled choice shows its reason and sends nothing.
+rule Select list and grid rows by keyboard or mouse and scroll to keep the selection visible. Filter text and edit quantities before confirming.
+rule Read local commands and service offers. Display refusal sentences, pending travel and receipts. Preserve a submission identifier when retrying after a lost reply.
+rule Before tavern dismissal, request a stationary town step if EnterTown left the scene unset. Never dismiss after a refused step.
+rule Sailing Era choice (D106): steer towards a selected bearing until the returned heading is within 0.085 radians. Allow 15 degree key changes.
+rule When all berths are full, offer dismissal of surplus sailors in a town with a tavern before recruitment at the harbour.
+rule Show ship stores, cargo and carried inventory from the server. Show the bank and purse before and after a transfer.
+rule Start a fresh stack, drive the SDL window by real pointer and keyboard events, wait for drawn labels and capture each step through profitable sale, deposit and restart.
+rule Show a readable sentence for each refusal. Keep the current order editable if a settlement fails without a replacement offer.
+rule A full cabin or hold shows no available room instead of an impossible occupancy. Clear a typed market filter on request.
+rule After leaving town identify the sea from the current sea snapshot.
+rule When a sale empties the hold, keep its receipt visible.
+rule When the purse is empty and a withdrawal is available, keep the bank open. Show a short reference only for a matching receipt.
+rule Use the latest server ship and captain read on inspection at sea. A closed session offers retry.
+rule Shorten the order preview only when the current quantity exceeds capacity. An empty search accepts text directly.
+rule Keep the purchased good selected when the new market list still contains it.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7244/7244
+test FirstVoyage_should_create_only_for_the_recipient_when_the_roster_arrives
+test FirstVoyage_should_keep_the_request_when_retrying_after_a_lost_reply
+test Windows_should_dismiss_only_the_confirmation_when_escape_is_pressed
+test Windows_should_explain_a_disabled_command_when_selected
+test Windows_should_scroll_to_the_selection_when_moving_through_a_grid
+test Windows_should_filter_goods_when_text_changes
+test FirstVoyage_should_limit_dismissal_to_surplus_when_berths_are_full
+test FirstVoyage_should_show_cargo_and_carried_stacks_when_inspecting_the_ship
+test FirstVoyage_should_show_both_refreshed_balances_when_deposit_is_confirmed
+test FirstVoyage_should_show_deadlines_and_receipt_when_reading_local_commands
+test FirstVoyage_should_request_a_street_position_when_town_entry_has_no_scene
+test Windows_should_explain_refusals_when_crew_or_clothing_blocks_a_service
+test Windows_should_restore_the_goods_list_when_search_is_cleared
+test MarketPanel_should_return_to_editing_when_settlement_refused_without_requote
+test FirstVoyage_should_show_sea_name_when_the_ship_has_left_port
+test OutfitPanel_should_show_full_when_order_exceeds_capacity
+test FirstVoyage_should_show_proceeds_and_profit_when_sale_empties_the_hold
+test FirstVoyage_should_offer_withdrawal_when_a_deposit_is_blocked
+test FirstVoyage_should_show_reference_only_when_matching_receipt_returns
+test FirstVoyage_should_allow_retry_when_connection_closes
+test MarketPanel_should_keep_purchased_good_selected_when_the_list_refreshes
+test Windows_should_explain_academic_refusals_when_the_server_requires_credits_or_a_free_slot

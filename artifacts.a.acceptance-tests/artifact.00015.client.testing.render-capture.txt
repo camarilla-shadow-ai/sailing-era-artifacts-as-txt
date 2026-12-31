@@ -1,11 +1,15 @@
 title Render capture
-status undone
+status done
 depends client.session.join, client.art.starter-ship, client.art.sea-surface
 identity 00015 client.testing.render-capture
 rule command.test.visual.sh starts the actual client from the terminal with a fixed viewport, seed, camera and scripted input.
 rule For the first fixture, render a hull on water. Capture the scene before and after a scripted camera turn at fixed simulation ticks.
 rule Save both rendered frames as PNG files and print their paths. Use the normal client renderer. Exit with failure if rendering or capture fails.
 rule Run the fixture headlessly with a graphics context or on a display. Inspect both frames for a visible hull, waterline and changed view before marking the fixture done.
+rule Sailing Era choice (D106): capture at 60 and 120 simulation steps at 60 Hz, turning the camera 65 degrees for the second view at 1280 by 720.
+rule Hide menus and chat for both inspection frames so the hull and waterline are fully visible.
+data Test result = 2026-12-31 timeout 900 ./command.e.tests.unit.run.sh --no-terminal --no-build passed 7244/7244
 test RenderCapture_should_save_both_frames_when_script_reaches_capture_ticks
 test RenderCapture_should_change_view_when_script_turns_camera
 test RenderCapture_should_exit_with_failure_when_renderer_cannot_produce_a_frame
+test RenderCapture_should_leave_waterline_visible_when_framing_the_ship
